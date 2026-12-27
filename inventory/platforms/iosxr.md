@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **149** have primary examples, **39** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **149** have primary examples, **41** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -35,8 +35,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Console and VTY | V | — | [Path](../schema/search.md#match-iosxr-console-and-vty) | [Inspect 1](../../fixtures/research/iosxr.json#L794) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxr-local-users-and-rbac) | [Inspect 1](../../fixtures/research/iosxr.json#L801) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-iosxr-aaa-method-lists) | [Inspect 1](../../fixtures/research/iosxr.json#L808) | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | — | [Path](../schema/search.md#match-iosxr-radius) | [Inspect 1](../../fixtures/research/iosxr.json#L815) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | — | [Path](../schema/search.md#match-iosxr-tacacs) | [Inspect 1](../../fixtures/research/iosxr.json#L822) | Legacy hosts, named groups, deadtime and command authorization |
+| RADIUS | V | — | [Path](../schema/search.md#match-iosxr-radius) | [Strict 1](../../fixtures/research/iosxr.json#L815) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | V | — | [Path](../schema/search.md#match-iosxr-tacacs) | [Strict 1](../../fixtures/research/iosxr.json#L822) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-iosxr-ssh) | [Vector 1](../../fixtures/typed/iosxr.json#L1354) · [Candidate 1](../../fixtures/research/iosxr.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxr-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxr.json#L829) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxr-file-services) | [Inspect 1](../../fixtures/research/iosxr.json#L1235) | SCP, SFTP and TFTP source, VRF and permissions |

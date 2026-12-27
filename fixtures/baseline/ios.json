@@ -2881,7 +2881,27 @@
     "native_sha256": "877c637a10fb18dbccfa6e43c16a74f784ae8b05ccce26abe37ef863d4d624e5",
     "statements": 2,
     "syntax_sha256": "80292694763ab6d11fc91100ca7b2ea595c40bb691de42d9f1dd26649e3c2ea5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.20"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-trunk-allow-list": {
     "native_sha256": "8be395073bfa1520fae3d132311140a46ce124d04d20e49618dccd538802a0ef",

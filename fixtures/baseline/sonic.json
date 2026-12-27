@@ -2554,7 +2554,23 @@
     "native_sha256": "ed46e2d86aa68b81093e62f9cc58e3b9d6a798c6eae7a49c3202d3de1d30640b",
     "statements": 1,
     "syntax_sha256": "3e04edfc99bea4cf3aec25aff02707d258132a536069dfccb482efb6885c843a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.77",
+              "auth-port": 1812,
+              "priority": 10,
+              "protocol": "radius",
+              "retransmit": 2,
+              "timeout": 8
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-redistribute-static-bgp": {
     "native_sha256": "4cc0e0593a24a63026f02d1dc7ef64734e0cb7e6e31d25a95ba49038d1264fe3",
@@ -3175,7 +3191,29 @@
     "native_sha256": "7e589647ce5678f37fe3d2992929be85bbabd6357ed109e850b39acd6a781969",
     "statements": 2,
     "syntax_sha256": "bcc4571e4f9ca8b50b542a8eb7e5a3311977fdc62cdc9f768eef7f9965405c22",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.79",
+              "port": 49,
+              "priority": 1,
+              "protocol": "tacacs-plus",
+              "timeout": 4
+            },
+            {
+              "address": "192.0.2.80",
+              "port": 49,
+              "priority": 2,
+              "protocol": "tacacs-plus",
+              "timeout": 5
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-telemetry": {
     "native_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d",

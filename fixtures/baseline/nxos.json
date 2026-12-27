@@ -2637,7 +2637,19 @@
     "native_sha256": "3e2e03682d4a526cc91547889456309d5d4495b67da245c41123e96a1befa5de",
     "statements": 1,
     "syntax_sha256": "dda4363bd7ed373c2b7994cbe99c9311fd0dbb808f54486f579111142e970edc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-rapid-pvst-priority": {
     "native_sha256": "0b4e073d3c10f99af920c66d78234c4485c53737e33bef087747d80a93d7e9a8",

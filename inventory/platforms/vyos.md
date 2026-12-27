@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **139** have primary examples, **43** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **45** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -35,8 +35,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Console and VTY | P | — | [Path](../schema/search.md#match-vyos-console-and-vty) | [Inspect 1](../../fixtures/research/vyos.json#L696) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-vyos-local-users-and-rbac) | [Inspect 1](../../fixtures/research/vyos.json#L703) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | P | — | — | — | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | — | [Path](../schema/search.md#match-vyos-radius) | [Inspect 1](../../fixtures/research/vyos.json#L1039) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | P | — | [Path](../schema/search.md#match-vyos-tacacs) | [Inspect 1](../../fixtures/research/vyos.json#L1207) | Legacy hosts, named groups, deadtime and command authorization |
+| RADIUS | V | — | [Path](../schema/search.md#match-vyos-radius) | [Strict 1](../../fixtures/research/vyos.json#L1039) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | P | — | [Path](../schema/search.md#match-vyos-tacacs) | [Strict 1](../../fixtures/research/vyos.json#L1207) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-ssh) | [Vector 1](../../fixtures/typed/vyos.json#L1100) · [Strict 1](../../fixtures/research/vyos.json#L353) · [Inspect 2](../../fixtures/research/vyos.json#L633) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1214) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | [Path](../schema/search.md#match-vyos-file-services) | [Inspect 1](../../fixtures/research/vyos.json#L661) | SCP, SFTP and TFTP source, VRF and permissions |

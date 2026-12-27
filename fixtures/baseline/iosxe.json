@@ -3064,7 +3064,27 @@
     "native_sha256": "877c637a10fb18dbccfa6e43c16a74f784ae8b05ccce26abe37ef863d4d624e5",
     "statements": 2,
     "syntax_sha256": "80292694763ab6d11fc91100ca7b2ea595c40bb691de42d9f1dd26649e3c2ea5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.20"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-telemetry-periodic": {
     "native_sha256": "fc04a9dd8183dadd21f535efac94cb65b5be8ad6c7f435332dad9d2c021b0307",

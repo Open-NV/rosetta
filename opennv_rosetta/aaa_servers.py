@@ -1,0 +1,758 @@
+"""Typed, non-secret RADIUS and TACACS+ server configuration subset.
+
+This module intentionally excludes AAA method lists, local users, shared
+secrets, key-encryption controls, and login/authorization policy.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass
+from ipaddress import ip_address
+
+from .model import ConfigError
+
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos", "sonic"}
+PROTOCOLS = {"radius", "tacacs+"}
+SECRET_WORDS = re.compile(
+    r"(?:^|[-_ ])(?:key|secret|passkey|password|credential|token)(?:$|[-_ ])", re.I
+)
+_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
+
+
+def _fail(message="Unsupported or secret-bearing AAA configuration"):
+    raise ConfigError(message)
+
+
+def _address(value):
+    if not isinstance(value, str) or not value or value != value.strip() or "%" in value:
+        _fail("Invalid AAA server address")
+    try:
+        return str(ip_address(value))
+    except (ValueError, TypeError):
+        if re.fullmatch(r"[0-9.]+", value):
+            _fail("Invalid AAA server address")
+        labels = value.rstrip(".").split(".")
+        if (
+            len(value) > 253
+            or not labels
+            or any(
+                not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+                for label in labels
+            )
+        ):
+            _fail("Invalid AAA server address")
+        return value.rstrip(".").lower()
+
+
+def _integer(value, low, high, field_name):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (str, int))
+        or not re.fullmatch(r"(?:0|[1-9][0-9]{0,4})", str(value))
+    ):
+        _fail(f"Invalid {field_name}")
+    number = int(value)
+    if not low <= number <= high:
+        _fail(f"Invalid {field_name}")
+    return number
+
+
+@dataclass(frozen=True)
+class Server:
+    protocol: str
+    address: str
+    name: str | None = None
+    port: int | None = None
+    auth_port: int | None = None
+    accounting_port: int | None = None
+    timeout: int | None = None
+    retransmit: int | None = None
+    priority: int | None = None
+    disabled: bool = False
+    vrf: str | None = None
+
+
+@dataclass(frozen=True)
+class Group:
+    protocol: str
+    name: str
+    members: tuple[str, ...]
+    vrf: str | None = None
+
+
+@dataclass(frozen=True)
+class AAAConfig:
+    servers: tuple[Server, ...] = ()
+    groups: tuple[Group, ...] = ()
+    source_address: str | None = None
+
+    def data(self):
+        return asdict(self)
+
+    def candidate(self):
+        """Return the OpenNV device-level YANG shape."""
+        names = {"auth_port": "auth-port", "accounting_port": "accounting-port"}
+        return {
+            "server": [
+                {
+                    names.get(key, key): (
+                        value.replace("tacacs+", "tacacs-plus") if key == "protocol" else value
+                    )
+                    for key, value in asdict(row).items()
+                    if value is not None and (key != "disabled" or value)
+                }
+                for row in self.servers
+            ],
+            "group": [
+                {
+                    "protocol": row.protocol.replace("tacacs+", "tacacs-plus"),
+                    "name": row.name,
+                    "member": list(row.members),
+                    **({"vrf": row.vrf} if row.vrf else {}),
+                }
+                for row in self.groups
+            ],
+            **({"source-address": self.source_address} if self.source_address else {}),
+        }
+
+
+def _server(protocol, address, name=None, **kwargs):
+    if not isinstance(protocol, str) or protocol not in PROTOCOLS:
+        _fail()
+    if name is not None and (not isinstance(name, str) or not _NAME.fullmatch(name)):
+        _fail("Invalid AAA server name")
+    address = _address(address)
+    limits = {
+        "port": (1, 65535),
+        "auth_port": (1, 65535),
+        "accounting_port": (1, 65535),
+        "timeout": (1, 60),
+        "retransmit": (0, 10),
+        "priority": (1, 64),
+    }
+    for key, value in list(kwargs.items()):
+        if key in limits and value is not None:
+            kwargs[key] = _integer(value, *limits[key], key)
+    if set(kwargs) - set(limits) - {"disabled", "vrf"}:
+        _fail()
+    if "disabled" in kwargs and not isinstance(kwargs["disabled"], bool):
+        _fail("Invalid disabled flag")
+    if kwargs.get("vrf") is not None and (
+        not isinstance(kwargs["vrf"], str) or not _NAME.fullmatch(kwargs["vrf"])
+    ):
+        _fail("Invalid AAA VRF")
+    return Server(protocol, address, name, **kwargs)
+
+
+def validate(config):
+    if not isinstance(config, AAAConfig):
+        _fail("Expected typed AAA configuration")
+    if not isinstance(config.servers, tuple) or not isinstance(config.groups, tuple):
+        _fail("Invalid AAA collection type")
+    for server in config.servers:
+        if not isinstance(server, Server):
+            _fail("Invalid AAA server object")
+        normalized = _server(
+            server.protocol,
+            server.address,
+            server.name,
+            port=server.port,
+            auth_port=server.auth_port,
+            accounting_port=server.accounting_port,
+            timeout=server.timeout,
+            retransmit=server.retransmit,
+            priority=server.priority,
+            disabled=server.disabled,
+            vrf=server.vrf,
+        )
+        if normalized != server:
+            _fail("Noncanonical AAA server object")
+    server_ids = {(s.protocol, s.name or s.address) for s in config.servers}
+    address_ids = {(s.protocol, s.address) for s in config.servers}
+    if len(server_ids) != len(config.servers):
+        _fail("Duplicate AAA server")
+    if len(address_ids) != len(config.servers):
+        _fail("Duplicate AAA server address")
+    for group in config.groups:
+        if (
+            not isinstance(group, Group)
+            or not isinstance(group.protocol, str)
+            or group.protocol not in PROTOCOLS
+            or not isinstance(group.name, str)
+            or not _NAME.fullmatch(group.name)
+            or not isinstance(group.members, tuple)
+            or not group.members
+            or any(not isinstance(member, str) for member in group.members)
+        ):
+            _fail("Invalid AAA group object")
+    group_ids = {(g.protocol, g.name) for g in config.groups}
+    if len(group_ids) != len(config.groups):
+        _fail("Duplicate AAA group")
+    for group in config.groups:
+        if group.vrf is not None and (
+            not isinstance(group.vrf, str) or not _NAME.fullmatch(group.vrf)
+        ):
+            _fail("Invalid AAA group VRF")
+        if len(set(group.members)) != len(group.members):
+            _fail("Duplicate AAA group member")
+        for member in group.members:
+            if not isinstance(member, str) or not _NAME.fullmatch(member):
+                _fail("Invalid AAA group member")
+            if (group.protocol, member) not in server_ids and (
+                group.protocol,
+                _address(member),
+            ) not in server_ids:
+                _fail("AAA group references an undefined server")
+    if config.source_address is not None:
+        if not isinstance(config.source_address, str) or "%" in config.source_address:
+            _fail("Invalid AAA source address")
+        try:
+            if str(ip_address(config.source_address)) != config.source_address:
+                _fail("Noncanonical AAA source address")
+        except ValueError:
+            _fail("Invalid AAA source address")
+    return config
+
+
+def from_data(data):
+    if not isinstance(data, dict) or set(data) - {"servers", "groups", "source_address"}:
+        _fail("Invalid AAA data")
+    if not isinstance(data.get("servers", []), (list, tuple)) or not isinstance(
+        data.get("groups", []), (list, tuple)
+    ):
+        _fail("Invalid AAA collection")
+    servers = []
+    for row in data.get("servers", []):
+        if not isinstance(row, dict) or set(row) - {
+            "protocol",
+            "address",
+            "name",
+            "port",
+            "auth_port",
+            "accounting_port",
+            "timeout",
+            "retransmit",
+            "priority",
+            "disabled",
+            "vrf",
+        }:
+            _fail("Invalid AAA server fields")
+        protocol = row.get("protocol")
+        kwargs = {k: v for k, v in row.items() if k not in {"protocol", "address", "name"}}
+        servers.append(_server(protocol, row.get("address"), row.get("name"), **kwargs))
+    groups = []
+    for row in data.get("groups", []):
+        if not isinstance(row, dict) or set(row) - {"protocol", "name", "members", "vrf"}:
+            _fail("Invalid AAA group fields")
+        members = row.get("members", [])
+        if not isinstance(members, (list, tuple)):
+            _fail("Invalid AAA group members")
+        groups.append(Group(row.get("protocol"), row.get("name"), tuple(members), row.get("vrf")))
+    return validate(AAAConfig(tuple(servers), tuple(groups), data.get("source_address")))
+
+
+def _opts(tokens, *, allow):
+    result = {}
+    i = 0
+    names = {
+        "auth-port": "auth_port",
+        "acct-port": "accounting_port",
+        "port": "port",
+        "timeout": "timeout",
+        "retransmit": "retransmit",
+        "priority": "priority",
+    }
+    while i < len(tokens):
+        key = tokens[i]
+        if key not in names or names[key] not in allow or i + 1 >= len(tokens):
+            _fail()
+        name = names[key]
+        if name in result:
+            _fail("Duplicate AAA server option")
+        result[name] = tokens[i + 1]
+        i += 2
+    return result
+
+
+def parse(platform, text):
+    """Parse the supported server subset from native CLI or SONiC CONFIG_DB JSON."""
+    if platform not in PROFILES or not isinstance(text, str):
+        _fail("Unsupported AAA profile")
+    if platform == "sonic":
+        return _parse_sonic(text)
+    servers: dict[tuple[str, str], Server] = {}
+    groups: dict[tuple[str, str], dict] = {}
+    context = None
+    source = None
+    vyos = {}
+    named_seen = set()
+    lines = text.splitlines()
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        if line == "!":
+            context = None
+            continue
+        if platform == "vyos":
+            if not line.startswith("set system login "):
+                continue
+            if SECRET_WORDS.search(line) or re.search(
+                r"\b(?:authentication|authorization|accounting)\b", line, re.I
+            ):
+                _fail()
+            tokens = line.split()
+            if len(tokens) < 6 or tokens[:3] != ["set", "system", "login"]:
+                _fail()
+            proto, tail = tokens[3], tokens[4:]
+            if proto == "radius" and tail and tail[0] == "source-address" and len(tail) == 2:
+                if source is not None:
+                    _fail("Duplicate AAA source address")
+                source = _address(tail[1])
+                continue
+            if proto not in {"radius", "tacacs"} or len(tail) < 3 or tail[0] != "server":
+                _fail()
+            protocol, address = ("radius" if proto == "radius" else "tacacs+"), _address(tail[1])
+            opt = vyos.setdefault((protocol, address), {})
+            if tail[2:] == ["disable"]:
+                if "disabled" in opt:
+                    _fail("Duplicate AAA server option")
+                opt["disabled"] = True
+                continue
+            if len(tail) != 4 or tail[2] not in {"port", "timeout"}:
+                _fail()
+            key = "port" if tail[2] == "port" else "timeout"
+            if key in opt:
+                _fail("Duplicate AAA server option")
+            opt[key] = tail[3]
+            continue
+        child_line = bool(raw[:1].isspace()) and context is not None
+        if child_line and SECRET_WORDS.search(line):
+            _fail()
+        # Group-child commands are parsed before the namespace guard because they
+        # begin with `server`, rather than with `aaa` or a protocol name.
+        if child_line and context[0] == "group":
+            _, proto, name = context
+            m = re.fullmatch(r"server(?:-private)? (\S+)(.*)", line)
+            if m:
+                members = groups[(proto, name)]["members"]
+                member = m[1]
+                if member in members:
+                    _fail("Duplicate AAA group member")
+                private = line.startswith("server-private ")
+                if private and not m[2].strip():
+                    _fail("Unmodeled server-private semantics")
+                members.append(member)
+                if m[2].strip():
+                    if proto != "radius" or not private:
+                        _fail()
+                    opts = _opts(m[2].split(), allow={"auth_port", "accounting_port"})
+                    previous = servers.get((proto, member))
+                    if previous:
+                        opts = {
+                            key: value
+                            for key, value in {
+                                "auth_port": previous.auth_port,
+                                "accounting_port": previous.accounting_port,
+                                "timeout": previous.timeout,
+                                "retransmit": previous.retransmit,
+                            }.items()
+                            if value is not None
+                        } | opts
+                    servers[(proto, member)] = _server(proto, member, **opts)
+                continue
+            m = re.fullmatch(r"use-vrf (\S+)", line)
+            if m and platform == "nxos":
+                if groups[(proto, name)]["vrf"] is not None:
+                    _fail("Duplicate AAA group VRF")
+                groups[(proto, name)]["vrf"] = m[1]
+                continue
+            _fail("Unsupported AAA group child")
+        if child_line and context[0] == "named":
+            if line.startswith("address ipv4 "):
+                m = re.fullmatch(r"address ipv4 (\S+)(.*)", line)
+                if not m:
+                    _fail()
+                opts = _opts(m[2].split(), allow={"auth_port", "accounting_port"})
+                if ("radius", context[2]) in servers:
+                    _fail("Duplicate AAA server address")
+                servers[("radius", context[2])] = _server("radius", m[1], name=context[2], **opts)
+                continue
+            _fail("Unsupported AAA server child")
+        if context is not None:
+            context = None
+        if not line.startswith(("aaa ", "radius", "tacacs")):
+            continue
+        if SECRET_WORDS.search(line) or re.match(
+            r"aaa\s+(?:authentication|authorization|accounting)\b", line, re.I
+        ):
+            _fail()
+        # Ignore lines from unrelated configuration families, but fail closed for AAA-looking lines.
+        if line.startswith(("aaa ", "radius", "tacacs")):
+            if line == "aaa new-model":
+                _fail("AAA activation is outside the server subset")
+            m = re.fullmatch(r"(radius|tacacs)-server host (\S+)(.*)", line)
+            if m:
+                proto = "radius" if m[1] == "radius" else "tacacs+"
+                allow = (
+                    {"auth_port", "accounting_port", "timeout", "retransmit"}
+                    if proto == "radius"
+                    else {"port", "timeout", "retransmit"}
+                )
+                opts = _opts(m[3].split(), allow=allow)
+                name = _address(m[2])
+                if (proto, name) in servers:
+                    _fail("Duplicate AAA server endpoint")
+                servers[(proto, name)] = _server(proto, m[2], **opts)
+                context = None
+                continue
+            m = re.fullmatch(r"(radius|tacacs)-server host (\S+)", line)
+            if m:
+                proto = "radius" if m[1] == "radius" else "tacacs+"
+                name = _address(m[2])
+                if (proto, name) in servers:
+                    _fail("Duplicate AAA server endpoint")
+                servers[(proto, name)] = _server(proto, m[2])
+                context = None
+                continue
+            m = re.fullmatch(r"radius server (\S+)", line)
+            if m and platform in {"ios", "iosxe", "iosxe_sdwan"}:
+                if m[1] in named_seen:
+                    _fail("Duplicate AAA server declaration")
+                named_seen.add(m[1])
+                context = ("named", "radius", m[1])
+                continue
+            m = re.fullmatch(r"aaa group server (radius|tacacs\+) (\S+)", line)
+            if m:
+                if (m[1], m[2]) in groups:
+                    _fail("Duplicate AAA server group")
+                context = ("group", m[1], m[2])
+                groups[(m[1], m[2])] = {"members": [], "vrf": None}
+                continue
+            if context and context[0] == "named":
+                if line.startswith("address ipv4 "):
+                    m = re.fullmatch(r"address ipv4 (\S+)(.*)", line)
+                    if not m:
+                        _fail()
+                    opts = _opts(m[2].split(), allow={"auth_port", "accounting_port"})
+                    servers[("radius", context[2])] = _server(
+                        "radius", m[1], name=context[2], **opts
+                    )
+                    continue
+            # A recognized AAA namespace line not supported by this subset is an error.
+            _fail()
+    if platform == "vyos":
+        servers = {(p, a): _server(p, a, **opts) for (p, a), opts in vyos.items()}
+    if any(("radius", name) not in servers for name in named_seen):
+        _fail("Named RADIUS server has no address")
+    # Resolve group references to implicit direct-host server declarations when native syntax permits.
+    for (protocol, name), row in groups.items():
+        for member in row["members"]:
+            sid = (protocol, member)
+            if sid not in servers and (protocol, _address(member)) not in servers:
+                if platform in {"eos", "nxos"}:
+                    _fail("Server group member requires a configured host endpoint")
+                address = _address(member)
+                servers[(protocol, address)] = _server(protocol, address)
+    cfg = AAAConfig(
+        tuple(servers.values()),
+        tuple(Group(p, n, tuple(v["members"]), v["vrf"]) for (p, n), v in groups.items()),
+        source,
+    )
+    return validate(cfg)
+
+
+def is_statement(platform, statement):
+    """Whether an inspected native statement belongs to this AAA subset."""
+    if platform == "sonic":
+        return bool(
+            statement.parents and statement.parents[0] in {"RADIUS_SERVER", "TACPLUS_SERVER"}
+        )
+    if platform == "vyos":
+        fields = statement.fields or ()
+        return (
+            len(fields) > 3
+            and fields[:3] == ("set", "system", "login")
+            and fields[3] in {"radius", "tacacs"}
+        )
+    line = statement.command
+    if line == "aaa new-model" or line.startswith(
+        ("radius-server ", "tacacs-server ", "radius server ", "aaa group server ")
+    ):
+        return True
+    return bool(
+        statement.parents
+        and (
+            statement.parents[0].startswith("aaa group server ")
+            or statement.parents[0].startswith("radius server ")
+        )
+    )
+
+
+def selected_native(platform, text, statements):
+    """Build a minimal native document containing only inspected AAA statements."""
+    if platform == "sonic":
+        db = {}
+        for statement in statements:
+            if statement.parents and statement.parents[0] in {"RADIUS_SERVER", "TACPLUS_SERVER"}:
+                db.setdefault(statement.parents[0], {})[statement.command] = statement.fields
+        return json.dumps(db)
+    selected = []
+    for statement in statements:
+        if platform == "vyos":
+            if is_statement(platform, statement):
+                selected.append(statement.command)
+            continue
+        if statement.parents:
+            parent = statement.parents[0]
+            if parent.startswith(("aaa group server ", "radius server ")):
+                if len(statement.parents) != 1:
+                    _fail("Unsupported AAA nesting")
+                selected.append(" " + statement.command)
+            elif is_statement(platform, statement):
+                _fail("Unsupported AAA scope")
+            continue
+        if is_statement(platform, statement):
+            selected.append(statement.command)
+    return "\n".join(selected)
+
+
+def _parse_sonic(text):
+    try:
+        value = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        _fail("Invalid SONiC CONFIG_DB JSON")
+    if not isinstance(value, dict):
+        _fail("Invalid SONiC CONFIG_DB JSON")
+    if "AAA" in value:
+        _fail("AAA authentication methods are outside the server subset")
+    rows = []
+    allowed = {
+        "RADIUS_SERVER": {"auth_port", "timeout", "retransmit", "priority", "vrf"},
+        "TACPLUS_SERVER": {"tcp_port", "timeout", "priority", "vrf"},
+    }
+    for table, protocol in (("RADIUS_SERVER", "radius"), ("TACPLUS_SERVER", "tacacs+")):
+        servers = value.get(table, {})
+        if not isinstance(servers, dict):
+            _fail("Invalid SONiC AAA table")
+        for addr, fields in servers.items():
+            if not isinstance(fields, dict) or set(fields) - allowed[table]:
+                _fail()
+            if any(not isinstance(v, (str, int)) or isinstance(v, bool) for v in fields.values()):
+                _fail()
+            mapped = {
+                "auth_port": "auth_port",
+                "tcp_port": "port",
+                "timeout": "timeout",
+                "priority": "priority",
+                "retransmit": "retransmit",
+                "vrf": "vrf",
+            }
+            rows.append(_server(protocol, addr, **{mapped[k]: v for k, v in fields.items()}))
+    return validate(AAAConfig(tuple(rows)))
+
+
+def from_candidate(config):
+    """Decode and validate a modeled list of server endpoints and groups."""
+    if isinstance(config, dict) and "server" in config:
+        if set(config) - {"server", "group", "source-address"}:
+            _fail("Invalid AAA candidate")
+        raw_servers = config.get("server", [])
+        raw_groups = config.get("group", [])
+        if (
+            not isinstance(raw_servers, (list, tuple))
+            or not isinstance(raw_groups, (list, tuple))
+            or any(not isinstance(row, dict) for row in raw_servers)
+            or any(not isinstance(row, dict) for row in raw_groups)
+        ):
+            _fail("Invalid AAA candidate")
+        for row in raw_groups:
+            if not isinstance(row.get("member", []), (list, tuple)):
+                _fail("Invalid AAA group members")
+        config = {
+            "servers": [
+                {
+                    **{
+                        k.replace("auth-port", "auth_port").replace(
+                            "accounting-port", "accounting_port"
+                        ): v
+                        for k, v in row.items()
+                    },
+                    "protocol": row.get("protocol", "").replace("tacacs-plus", "tacacs+"),
+                }
+                for row in raw_servers
+            ],
+            "groups": [
+                {
+                    "protocol": row.get("protocol", "").replace("tacacs-plus", "tacacs+"),
+                    "name": row.get("name"),
+                    "members": row.get("member", []),
+                    **({"vrf": row["vrf"]} if "vrf" in row else {}),
+                }
+                for row in raw_groups
+            ],
+            **({"source_address": config["source-address"]} if "source-address" in config else {}),
+        }
+    return from_data(config) if isinstance(config, dict) else validate(config)
+
+
+def render(platform, config):
+    """Render only explicitly modeled settings without emitting secrets."""
+    cfg = from_candidate(config)
+    if platform not in PROFILES:
+        _fail("Unsupported AAA profile")
+    for server in cfg.servers:
+        common = {"disabled": False, "vrf": None}
+        values = {
+            "port": server.port,
+            "auth_port": server.auth_port,
+            "accounting_port": server.accounting_port,
+            "timeout": server.timeout,
+            "retransmit": server.retransmit,
+            "priority": server.priority,
+            "disabled": server.disabled,
+            "vrf": server.vrf,
+        }
+        if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+            allowed = {"auth_port", "accounting_port"} if server.protocol == "radius" else set()
+            if server.protocol == "radius" and server.name is None:
+                _fail("IOS-style RADIUS requires a named server")
+        elif platform in {"eos", "nxos"}:
+            allowed = {"auth_port", "accounting_port"} if server.protocol == "radius" else {"port"}
+            if server.name is not None:
+                _fail("This profile uses the server address as its native key")
+        elif platform == "iosxr":
+            allowed = (
+                {"auth_port", "accounting_port", "timeout", "retransmit"}
+                if server.protocol == "radius"
+                else {"port", "timeout", "retransmit"}
+            )
+            if server.name is not None:
+                _fail("This profile uses the server address as its native key")
+        elif platform == "vyos":
+            allowed = {"port", "timeout"}
+            if server.name is not None:
+                _fail("This profile uses the server address as its native key")
+        else:
+            allowed = (
+                {"auth_port", "timeout", "retransmit", "priority", "vrf"}
+                if server.protocol == "radius"
+                else {"port", "timeout", "priority", "vrf"}
+            )
+            if server.name is not None:
+                _fail("This profile uses the server address as its native key")
+        if server.disabled and platform != "vyos":
+            _fail("Server disable is unsupported on this profile")
+        if server.vrf is not None and platform not in {"nxos", "sonic"}:
+            _fail("Server VRF is unsupported on this profile")
+        if any(
+            value is not None
+            for key, value in values.items()
+            if key not in allowed and key not in common
+        ):
+            _fail("Server fields cannot be represented on this profile")
+    if cfg.groups and platform in {"vyos", "sonic"}:
+        _fail("Server groups unavailable on this profile")
+    if any(g.vrf for g in cfg.groups) and platform != "nxos":
+        _fail("Group VRF is unsupported on this profile")
+    if cfg.source_address and platform != "vyos":
+        _fail("AAA source address is unsupported on this profile")
+    if platform == "sonic":
+        result = {}
+        for s in cfg.servers:
+            table = "RADIUS_SERVER" if s.protocol == "radius" else "TACPLUS_SERVER"
+            fields = {}
+            for attr, native in (
+                ("auth_port", "auth_port"),
+                ("port", "tcp_port"),
+                ("timeout", "timeout"),
+                ("retransmit", "retransmit"),
+                ("priority", "priority"),
+                ("vrf", "vrf"),
+            ):
+                value = getattr(s, attr)
+                if value is not None:
+                    fields[native] = str(value)
+            result.setdefault(table, {})[s.address] = fields
+        if cfg.groups or cfg.source_address or any(s.disabled for s in cfg.servers):
+            _fail("Unsupported SONiC AAA server feature")
+        return json.dumps(result, indent=2, sort_keys=True) + "\n"
+    lines = []
+    by_id = {(s.protocol, s.name or s.address): s for s in cfg.servers}
+    grouped = {(g.protocol, m) for g in cfg.groups for m in g.members}
+    if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        for s in cfg.servers:
+            if s.protocol == "radius" and s.name:
+                suffix = ""
+                if s.auth_port is not None:
+                    suffix += f" auth-port {s.auth_port}"
+                if s.accounting_port is not None:
+                    suffix += f" acct-port {s.accounting_port}"
+                lines += [f"radius server {s.name}", f" address ipv4 {s.address}{suffix}", "!"]
+            elif (s.protocol, s.name or s.address) not in grouped:
+                _fail("This profile requires named RADIUS or grouped TACACS servers")
+    else:
+        for s in cfg.servers:
+            if platform in {"eos", "nxos"}:
+                base = "radius-server host" if s.protocol == "radius" else "tacacs-server host"
+                suffix = (
+                    f" auth-port {s.auth_port}"
+                    if s.auth_port
+                    else (f" port {s.port}" if s.port else "")
+                )
+                if s.accounting_port:
+                    suffix += f" acct-port {s.accounting_port}"
+                lines.append(f"{base} {s.address}{suffix}")
+            elif platform == "iosxr":
+                base = "radius-server host" if s.protocol == "radius" else "tacacs-server host"
+                opts = (
+                    ("auth-port", s.auth_port),
+                    ("acct-port", s.accounting_port),
+                    ("port", s.port),
+                    ("timeout", s.timeout),
+                    ("retransmit", s.retransmit),
+                )
+                lines.append(
+                    base + " " + s.address + "".join(f" {k} {v}" for k, v in opts if v is not None)
+                )
+            elif platform == "vyos":
+                if s.name:
+                    _fail()
+                proto = "radius" if s.protocol == "radius" else "tacacs"
+                if s.port:
+                    lines.append(f"set system login {proto} server {s.address} port {s.port}")
+                if s.timeout:
+                    lines.append(f"set system login {proto} server {s.address} timeout {s.timeout}")
+                if s.disabled:
+                    lines.append(f"set system login {proto} server {s.address} disable")
+        if platform == "vyos" and cfg.source_address:
+            lines.append(f"set system login radius source-address {cfg.source_address}")
+    for g in cfg.groups:
+        if platform == "vyos" or platform == "sonic":
+            _fail("Server groups unavailable on this profile")
+        lines.append(f"aaa group server {g.protocol} {g.name}")
+        for member in g.members:
+            s = by_id.get((g.protocol, member)) or by_id.get((g.protocol, _address(member)))
+            if s is None:
+                _fail("Missing AAA group member")
+            prefix = (
+                "server-private"
+                if platform == "iosxr"
+                and g.protocol == "radius"
+                and (s.auth_port or s.accounting_port)
+                else "server"
+            )
+            line = f" server{'' if prefix == 'server' else '-private'} {member}"
+            if prefix == "server-private":
+                if s.auth_port:
+                    line += f" auth-port {s.auth_port}"
+                if s.accounting_port:
+                    line += f" acct-port {s.accounting_port}"
+            lines.append(line)
+        if g.vrf:
+            if platform != "nxos":
+                _fail("Group VRF is unsupported on this profile")
+            lines.append(f" use-vrf {g.vrf}")
+    return "".join(line + "\n" for line in lines)

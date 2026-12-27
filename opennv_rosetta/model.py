@@ -110,6 +110,10 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     validate_management(system)
+    if "aaa-servers" in device:
+        from .aaa_servers import from_candidate
+
+        from_candidate(device["aaa-servers"])
     if "voice" in device:
         voice.validate(device["voice"])
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
@@ -384,6 +388,8 @@ def merge(candidate, running):
             modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
             if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):
                 raise ConfigError("Cannot merge different routing process profiles")
+        if member == "aaa-servers" and old != new:
+            raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
         if member == "bgp":

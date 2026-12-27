@@ -2009,7 +2009,27 @@
     "native_sha256": "833a9cf5099b3dca77df0b9a84c86f7c44ffafb8aa0c828c9b2bcad856f65c83",
     "statements": 3,
     "syntax_sha256": "485733f2b04a13faf92a0b690248f3d4c4cd3dcc7656763b9af15337b028ddfd",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.50"
+              ],
+              "name": "LAB-RADIUS",
+              "protocol": "radius"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.50",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-restconf-management-enable": {
     "native_sha256": "4cd27e2334724c147ed98d47536fecd82233a2f8376e6ee1a720301b6c6d7de9",
@@ -2349,7 +2369,27 @@
     "native_sha256": "0e7d53d60c96904d369d3645c110bd59a884463279912a457ec28955ffb225e6",
     "statements": 3,
     "syntax_sha256": "9eb2f920eecdd9b525d9494400902954fa67cda4faff1b573df89b5a2eca41fc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.51"
+              ],
+              "name": "LAB-TACACS",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.51",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-trunk-native-vlan": {
     "native_sha256": "44e57a4246b7d89354df72cdad4f28c3c82a8215770528f046edfd92b1ca0d86",

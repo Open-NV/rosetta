@@ -2230,7 +2230,31 @@
     "native_sha256": "c795d65b7d6de19315b489296098a01081a07f6a02ed27847e6be40dc10d162d",
     "statements": 3,
     "syntax_sha256": "5435f40de5236e3aee5b00ffe1c85141c15dca9519c8ea235f376f7be9f23c49",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.20"
+              ],
+              "name": "LAB-RADIUS",
+              "protocol": "radius"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "192.0.2.20",
+              "auth-port": 1812,
+              "protocol": "radius",
+              "retransmit": 2,
+              "timeout": 3
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-replace-delimiters": {
     "native_sha256": "4130b55c8ed5d8ed69a9d32c109ee849dd4f33b777aecf8687ef7c385c44eb82",
@@ -2612,7 +2636,28 @@
     "native_sha256": "4cc289791ab94f4f44ab09c7847c69b15ca9a82108ee8d352cc444ddd912ed71",
     "statements": 3,
     "syntax_sha256": "feefbbee041a7747f55427bd502d05eb3fc23fe09d68cf67632269717f30b455",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.30"
+              ],
+              "name": "LAB-TACACS",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.30",
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-telemetry-destination": {
     "native_sha256": "0d97cdfac068abf7e81adc3de3840ea925d65c88b03ed8c792658527ffed393b",

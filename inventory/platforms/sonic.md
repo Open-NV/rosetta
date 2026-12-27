@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **57** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **59** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -35,8 +35,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Console and VTY | ? | [local-readback 267](#source-267) · [local-readback 268](#source-268) · [local-readback 269](#source-269) | [Path](../schema/search.md#match-sonic-console-and-vty) | [Inspect 3](../../fixtures/research/sonic.json#L612) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | P | — | — | — | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | P | [local-readback 231](#source-231) · [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-aaa-method-lists) | [Inspect 2](../../fixtures/research/sonic.json#L360) | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | [local-readback 232](#source-232) | [Path](../schema/search.md#match-sonic-radius) | [Inspect 1](../../fixtures/research/sonic.json#L367) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | [local-readback 233](#source-233) | [Path](../schema/search.md#match-sonic-tacacs) | [Inspect 1](../../fixtures/research/sonic.json#L374) | Legacy hosts, named groups, deadtime and command authorization |
+| RADIUS | V | [local-readback 232](#source-232) | [Path](../schema/search.md#match-sonic-radius) | [Strict 1](../../fixtures/research/sonic.json#L367) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | V | [local-readback 233](#source-233) | [Path](../schema/search.md#match-sonic-tacacs) | [Strict 1](../../fixtures/research/sonic.json#L374) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | [local-readback 234](#source-234) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-sonic-ssh) | [Inspect 2](../../fixtures/research/sonic.json#L381) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | [local-readback 292](#source-292) | — | [Inspect 1](../../fixtures/research/sonic.json#L787) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |

@@ -7,6 +7,7 @@ import re
 from ipaddress import ip_interface, ip_network
 
 from . import (
+    aaa_servers,
     acl,
     bgp_controls,
     bmp,
@@ -591,6 +592,18 @@ def translate(platform, candidate):
         ) + _vyos(*args)
     else:
         result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists)
+    if aaa := device.get("aaa-servers"):
+        aaa_native = aaa_servers.render(platform, aaa)
+        if platform == "sonic":
+            current = json.loads(result)
+            additions = json.loads(aaa_native)
+            for table, rows in additions.items():
+                if table in current and set(current[table]) & set(rows):
+                    raise ConfigError("SONiC AAA row conflicts with existing table data")
+                current.setdefault(table, {}).update(rows)
+            result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
+        else:
+            result = aaa_native + result
     if relay:
         relay_native = dhcp_relay.render(platform, relay)
         if platform == "nxos" and "dhcp" in args[0].get("nxos-feature", []):

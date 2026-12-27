@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
 from . import (
+    aaa_servers,
     acl,
     bgp_controls,
     bmp,
@@ -97,6 +98,7 @@ class Projection:
     sonic_services_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
+    aaa: aaa_servers.AAAConfig | None = None
 
     def __post_init__(self):
         self.relay_parser = (
@@ -300,6 +302,9 @@ class Projection:
 
     def data(self):
         device = {}
+        if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
+            device["aaa-servers"] = self.aaa.candidate()
+            aaa_servers.render(self.platform, device["aaa-servers"])
         relay = self.relay_parser.data() if self.relay_parser else {}
         if relay.get("relay") or relay.get("global"):
             for row in relay.get("relay", []):
@@ -1036,12 +1041,17 @@ class Projection:
 def parse(platform, text):
     snapshot = inspect(platform, text)
     project = Projection(platform)
+    project.aaa = aaa_servers.parse(
+        platform, aaa_servers.selected_native(platform, text, snapshot.statements)
+    )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
     for index, stmt in enumerate(statements):
+        if aaa_servers.is_statement(platform, stmt):
+            continue
         if platform == "iosxr" and (stmt.parents or (stmt.command,))[0] in xr_gateway.ROOTS:
             has_child = index + 1 < len(snapshot.statements) and snapshot.statements[
                 index + 1

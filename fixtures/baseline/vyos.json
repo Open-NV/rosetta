@@ -1645,7 +1645,22 @@
     "native_sha256": "1eaa87d9516bace9080f57348777d4f51672283fd128f54e56fc4a2a5756b177",
     "statements": 3,
     "syntax_sha256": "3c158001bb7c65ad837479c2c5d99a164901e690aa2ce48321da4057deb63b0d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "port": 1812,
+              "protocol": "radius",
+              "timeout": 3
+            }
+          ],
+          "source-address": "192.0.2.1"
+        }
+      }
+    }
   },
   "vyos-phase3-span-egress-mirror": {
     "native_sha256": "4fd59c3391d9dd4d6d3d58ba0ba732aa2902a22c537a5fdc2f0f6ac9b694fe50",
@@ -2089,7 +2104,21 @@
     "native_sha256": "4263383b5032ab6a77a3c4608a28da17783181bda467d8a635abd340d28254bc",
     "statements": 2,
     "syntax_sha256": "8676e13ab7e246558ec540ed4b4ea485326780d2035bd68a53372c2a21dac310",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.44",
+              "disabled": true,
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-tftp-readonly-root": {
     "native_sha256": "14a330b6278ae1a88eac452ab376be7b9cea253ce0d7c90bbf8d2df03658303c",

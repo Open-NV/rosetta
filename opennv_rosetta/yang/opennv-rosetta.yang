@@ -159,6 +159,32 @@ module opennv-rosetta {
     leaf last { type uint16; }
   }
   container device {
+    container aaa-servers {
+      description "Non-secret RADIUS and TACACS+ server endpoints and groups; excludes AAA access policy.";
+      list server {
+        key "protocol address";
+        leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }
+        leaf address { type identifier; mandatory true; }
+        leaf name { type identifier; }
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf auth-port { type uint16 { range "1..65535"; } }
+        leaf accounting-port { type uint16 { range "1..65535"; } }
+        leaf timeout { type uint8 { range "1..60"; } }
+        leaf retransmit { type uint8 { range "0..10"; } }
+        leaf priority { type uint8 { range "1..64"; } }
+        leaf disabled { type boolean; }
+        leaf vrf { type identifier; }
+      }
+      list group {
+        key "protocol name";
+        ordered-by user;
+        leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }
+        leaf name { type identifier; mandatory true; }
+        leaf-list member { type identifier; min-elements 1; ordered-by user; }
+        leaf vrf { type identifier; }
+      }
+      leaf source-address { type ip-literal; }
+    }
     container dhcp-relay {
       description "Profile-bound DHCP relay or UDP broadcast-helper configuration.";
       list relay {
