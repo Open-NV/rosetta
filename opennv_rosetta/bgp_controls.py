@@ -32,6 +32,8 @@ def parse_cli(profile, command):
     if command == "route-reflector-client" and profile != "iosxe_sdwan":
         return {"route-reflector-client": True}
     if profile == "eos":
+        if match := re.fullmatch(r"weight ([0-9]+)", command):
+            return {"weight": decimal(match[1])}
         if match := re.fullmatch(r"route-map (\S+) (in|out)", command):
             return {"route-map-" + match[2]: match[1]}
         if match := re.fullmatch(r"maximum-routes ([0-9]+) warning-limit ([0-9]+)", command):
@@ -79,6 +81,8 @@ def lines(profile, config, lead):
         if "restart-minutes" in opts:
             cmd += " restart " + str(opts["restart-minutes"])
         yield cmd
+    if "weight" in opts:
+        yield lead + "weight " + str(opts["weight"])
     if opts.get("route-reflector-client"):
         yield lead + "route-reflector-client"
     for direction in ("in", "out"):
@@ -115,7 +119,7 @@ def render_sonic(peer, db):
         db.setdefault("BGP_NEIGHBOR_AF", {})[key] = values
 
 
-def _validate(config, allowed, local_as, remote_as):
+def _validate(config, allowed, local_as, remote_as, *, session=False):
     if not (options := config.get("peer-controls")):
         return
     profile = options["profile"]
@@ -129,8 +133,12 @@ def _validate(config, allowed, local_as, remote_as):
         raise ConfigError("Prefix limit exceeds the Nexus 9000 10.2 profile")
     if profile == "iosxe_sdwan" and options.keys() & {"route-reflector-client", "warning-only"}:
         raise ConfigError("Unsupported qualified managed neighbor option")
-    if profile != "eos" and options.keys() & {"threshold-routes", "route-map-in", "route-map-out"}:
+    if profile != "eos" and options.keys() & {"threshold-routes", "weight"}:
         raise ConfigError("Expected an EOS neighbor option")
+    if options.keys() & {"route-map-in", "route-map-out"} and not (
+        profile == "eos" or (profile in {"ios", "iosxe"} and session)
+    ):
+        raise ConfigError("Unsupported route-map location on this peer")
     if profile == "vyos" and set(options) - {"maximum-prefix", "route-reflector-client", "profile"}:
         raise ConfigError("Unexpected VyOS prefix option")
     if (
@@ -186,7 +194,7 @@ def validate(bgp):
         config = peer["config"]
         remote_as = config.get("remote-as")
         neighbors[peer["address"]] = remote_as
-        _validate(config, {"ios", "iosxe", "eos"}, local_as, remote_as)
+        _validate(config, {"ios", "iosxe", "eos"}, local_as, remote_as, session=True)
         for af in peer.get("neighbor-afi-safi", []):
             profile = af["profile"]
             cfg = af["config"]

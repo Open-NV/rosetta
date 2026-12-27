@@ -619,11 +619,80 @@
       }
     }
   },
+  "iosxe-bgp-add-paths-all": {
+    "native_sha256": "832ed56ddadbd8db40a7666e6dff83a8009e51e51318391fefb7a4bae1b57284",
+    "statements": 4,
+    "syntax_sha256": "08dd00fcecf544dc4a5e2e8380fb3cf4ed7e64516be7f73acbebe7cb4ef17352",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "profile": "iosxe",
+                  "select-all": true
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-add-paths-three": {
+    "native_sha256": "80f39c7b47fa00f404bf6eab936a415e926ccef81e7b6a41c6c6dfcb58d92670",
+    "statements": 4,
+    "syntax_sha256": "fc1f40b427991f2987f89c5eccbda0b8497e89ff8c21b12154bc2a4c957f0eab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "profile": "iosxe",
+                  "select-best": 3
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-bgp-additional-path-selection": {
     "native_sha256": "4093de3c4cf6ae50c3ef1428ca4c27139874316540c6e01f918095b462113587",
     "statements": 3,
     "syntax_sha256": "5b9751c03eac1597fe0b2897b1020294bfc83337b31f6dd5ce7ecedb3b32b3e7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "profile": "iosxe",
+                  "select-best": 2
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-flowspec": {
     "native_sha256": "bf24494bfe2a05aff3f151398d9d1d41f79747209456fba42e5b524ce311c3d1",
@@ -827,11 +896,46 @@
       }
     }
   },
+  "iosxe-bgp-med-comparison-pair": {
+    "native_sha256": "44545d89c34d677ade982f0460c32c4e5b66e1031a1463ffce1d42d77da045a5",
+    "statements": 3,
+    "syntax_sha256": "243a3c9ac15e1b14e9105206dd096d82e18ad9a04067d664ec088c85c05610cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64521,
+              "path-selection": {
+                "always-compare-med": true,
+                "deterministic-med": true,
+                "profile": "iosxe"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-bgp-missing-med-preference": {
     "native_sha256": "3a679c6bae30fae1d28092af0423688917da8a0343601b78731d4c47df797da0",
     "statements": 2,
     "syntax_sha256": "117179d5e26150587971aef0dc7263a669e441f1f2da9e914fe2dbc258d9f653",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "path-selection": {
+                "missing-med-worst": true,
+                "profile": "iosxe"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-peer-policy-template": {
     "native_sha256": "eb2dd244f4cdb823cbe3447f83128c0009e474608e17fc2ea7e8f5be4e2a9003",

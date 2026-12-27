@@ -309,11 +309,64 @@
       }
     }
   },
+  "vyos-bgp-dual-stack-multipath": {
+    "native_sha256": "810054985ee95e1d4fc772b541301f95a040eec97627b6ebdd393a3f2fd55c4b",
+    "statements": 5,
+    "syntax_sha256": "cfafcd8ca7a2794c51d7f83be6a00d8db3202cabeafb342119432d88b266725a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 8,
+                  "maximum-ibgp": 4,
+                  "profile": "vyos"
+                }
+              },
+              {
+                "name": "ipv6-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 2,
+                  "maximum-ibgp": 2,
+                  "profile": "vyos"
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            }
+          }
+        }
+      }
+    }
+  },
   "vyos-bgp-ebgp-multipath": {
     "native_sha256": "d7e974db246b8f1bd4307ba1e948742d8b155ad3a385085d1a5b7f4dacf0b2b4",
     "statements": 2,
     "syntax_sha256": "ab29c7831cf89e87f9d7545329aec6b7ed5995b6517ee3ca2498f2e2b13cafa5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 4,
+                  "profile": "vyos"
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "vyos-bgp-ebgp-ttl-security": {
     "native_sha256": "ba101e10cf34e3ea6a2075d650371d00d7948c5f2c85b502cf9a202c760ff387",

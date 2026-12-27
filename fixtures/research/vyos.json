@@ -1293,5 +1293,12 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
     "assumption": "Pinned command tree permits multiple command subtrees and group memberships. This is an offline policy fragment for an existing synthetic operator. Verify actual allowed subcommands and session restrictions separately.",
     "native": "set system login operator-group OBSERVE command-policy allow 'show interfaces'\nset system login operator-group OBSERVE command-policy allow 'show ip route'\nset system login user netops operator group OBSERVE\n"
+  },
+  {
+    "id": "vyos-bgp-dual-stack-multipath",
+    "feature": "path-selection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "native": "set protocols bgp system-as '64523'\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp '8'\nset protocols bgp address-family ipv4-unicast maximum-paths ibgp '4'\nset protocols bgp address-family ipv6-unicast maximum-paths ebgp '2'\nset protocols bgp address-family ipv6-unicast maximum-paths ibgp '2'\n",
+    "assumption": "Both families set independent internal and external limits. No equal-cost candidates, kernel routes or data-plane load distribution are assumed."
   }
 ]

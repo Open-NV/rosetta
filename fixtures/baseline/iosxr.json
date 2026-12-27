@@ -599,11 +599,57 @@
     "syntax_sha256": "a0d202357693a50736c794aeeccd1b54a2fc2e016cdd6eb78d3988d66ae7b480",
     "typed": null
   },
+  "iosxr-bgp-add-paths-both": {
+    "native_sha256": "0165b2d655e5d1f3e31415db1c96fa6b7aa5dbf6a0a3dc142ce7872f196b458a",
+    "statements": 4,
+    "syntax_sha256": "04de4fae47f14cc8a12e7334f3a5bb2c1424decce618c9ac0fa61dd5b8d55095",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "profile": "iosxr",
+                  "receive": true,
+                  "send": true
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxr-bgp-add-paths-ebgp": {
     "native_sha256": "62bb04051f00c94c6b1efb18b9f0782dae7b778edfa9b03bc2a82c535a7d20ff",
     "statements": 4,
     "syntax_sha256": "844e8e92ec058e8251df0bae99615e5754fd24af1465a388acd35efe24b2d494",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "profile": "iosxr",
+                  "selection-policy": "LAB-ADD-PATHS",
+                  "send": true
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-bmp-server": {
     "native_sha256": "ee7495a17b91b969c633b92cd43b62d4170dfa37a77cd3ba3f2dc85d2007d1ba",

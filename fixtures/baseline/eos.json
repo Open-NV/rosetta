@@ -552,7 +552,22 @@
     "native_sha256": "539070915d459ee93e0ae6ccdedc7b0f7b32473d4103826299196e1aeaee9b74",
     "statements": 2,
     "syntax_sha256": "56e0aef1c9010e6f6bf0ea43243c013370a2b2a14578828ca3b09fec61476960",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "path-selection": {
+                "ecmp-limit": 8,
+                "maximum-paths": 4,
+                "profile": "eos"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "eos-bgp-evpn": {
     "native_sha256": "da695dc7f06cfda6334dc3eff2dc8a36ef00c4e1cbc47a64fedeba19b84ddb48",
@@ -782,13 +797,66 @@
     "native_sha256": "4a11d10a94993ca0843ef2560823f567d3828d8dbf4c09481ff7594ef3306486",
     "statements": 3,
     "syntax_sha256": "9fae1b0ce33f5eed9ee6a0e8845d2178dcc35f8bd0a76f8e7ed2740d524ce9b7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "path-selection": {
+                "maximum-paths": 4,
+                "multipath-relax": true,
+                "profile": "eos"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "eos-bgp-mpls-vrf": {
     "native_sha256": "673411dd2a3a27bcbdca1132c7bebf309064722e286f558e583940732a4e7636",
     "statements": 5,
     "syntax_sha256": "e5f58d2f1ae44c24cf42a66d63c337b8e83b54093eb09ca2b387fcac8cd75d79",
     "typed": null
+  },
+  "eos-bgp-neighbor-weights": {
+    "native_sha256": "1165b735dd840776b2a1ffd7a7174c2ab9a27a01e368b63fbc9f8d542cde16c5",
+    "statements": 5,
+    "syntax_sha256": "ef370e6af95b22b3dc5c93810e48711d8c443fb8a8fb881cb2b707cb9d2b43ed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64523
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "weight": 4000
+                  },
+                  "remote-as": 64524
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "weight": 1
+                  },
+                  "remote-as": 64525
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-origination": {
     "native_sha256": "2d5454834084d6a7b55c39205013c3f7592868b827eb2731eb9c09c7680c6c55",
@@ -813,7 +881,29 @@
     "native_sha256": "a698447b574912f84c9f60b0175411c0f0f67886a2861901dfb807feae9d8492",
     "statements": 3,
     "syntax_sha256": "c3693781ce121bac85396772a260bc8d4eecd9a53cce9b9d5c8a5bb54a93f07c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "weight": 125
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-peer-group": {
     "native_sha256": "64f8bfcf13cf1dd8316ba7329fac6bd5e091fe28fcaad0e72c831f52d1462a0e",

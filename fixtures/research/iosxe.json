@@ -1475,5 +1475,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
     "assumption": "One-to-one inside source translation for an isolated test subnet. Verify return routing, interface roles, ARP and existing mappings independently. No port overloading intended.",
     "native": "ip nat inside source static 192.0.2.18 198.51.100.18\n"
+  },
+  {
+    "id": "iosxe-bgp-med-comparison-pair",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "native": "router bgp 64521\n bgp always-compare-med\n bgp deterministic-med\n",
+    "assumption": "Autonomous IOS XE BGP router mode. Preserve both explicit MED controls. This can change best-path choice. No competing routes or policy defaults are included."
+  },
+  {
+    "id": "iosxe-bgp-add-paths-all",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "native": "router bgp 64523\n address-family ipv4 unicast\n  bgp additional-paths select all\n exit-address-family\n",
+    "assumption": "Only the IPv4 additional-path selection policy is present. Advertising multiple paths to a neighbor also requires compatible send and receive capabilities."
+  },
+  {
+    "id": "iosxe-bgp-add-paths-three",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "native": "router bgp 64523\n address-family ipv4 unicast\n  bgp additional-paths select best 3\n exit-address-family\n",
+    "assumption": "An IOS XE IPv4 unicast fragment selects up to three best paths. No ECMP installation, neighbor or negotiated capability is implied."
   }
 ]

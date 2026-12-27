@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **62** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **63** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -188,7 +188,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy attachment | V | [local-readback 265](#source-265) | — | [Inspect 1](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | [local-readback 264](#source-264) · [local-readback 370](#source-370) · [local-readback 371](#source-371) · [local-readback 372](#source-372) | — | [Strict 4](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 261](#source-261) | [Path](../schema/search.md#match-sonic-origination) | [Inspect 1](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | [local-readback 260](#source-260) | — | [Inspect 1](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Path selection | V | [local-readback 260](#source-260) | — | [Strict 2](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | [local-readback 263](#source-263) · [local-readback 373](#source-373) · [local-readback 374](#source-374) | — | [Strict 3](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | [local-readback 253](#source-253) · [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-bgp-monitoring) | [Strict 2](../../fixtures/research/sonic.json#L514) | BMP targets, pre/post policy, initial dump, VRF and timestamps |

@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 99 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 97 | 0 | 142 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [128](../fixtures/research/iosxe_sdwan.json) | 90 | 0 | 71 |
-| nxos | [139](../fixtures/typed/nxos.json) | [217](../fixtures/research/nxos.json) | 103 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [198](../fixtures/research/iosxr.json) | 52 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 69 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 120 | 0 | 101 |
-| vyos | [85](../fixtures/typed/vyos.json) | [185](../fixtures/research/vyos.json) | 70 | 0 | 132 |
+| ios | [139](../fixtures/typed/ios.json) | [187](../fixtures/research/ios.json) | 103 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [214](../fixtures/research/iosxe.json) | 102 | 0 | 142 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [131](../fixtures/research/iosxe_sdwan.json) | 93 | 0 | 72 |
+| nxos | [139](../fixtures/typed/nxos.json) | [218](../fixtures/research/nxos.json) | 106 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [199](../fixtures/research/iosxr.json) | 54 | 28 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [175](../fixtures/research/eos.json) | 73 | 0 | 136 |
+| sonic | [91](../fixtures/typed/sonic.json) | [189](../fixtures/research/sonic.json) | 122 | 0 | 101 |
+| vyos | [85](../fixtures/typed/vyos.json) | [186](../fixtures/research/vyos.json) | 72 | 0 | 132 |
 
 ## ios
 
@@ -109,7 +109,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-address-family | address-families | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-ttl-security | session-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-timers | timers-and-restart | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
-| ios-bgp-policy | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-bgp-policy | policy-attachment | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-max-prefix | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-origination | origination | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-reflector | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
@@ -141,7 +141,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vrf-lite | vrf-and-route-leaking | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
 | ios-hsrp | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_01010.html) |
 | ios-vrrp | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_01010.html) |
-| ios-bgp-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-bgp-path-selection | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-mpls-l3vpn | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
 | ios-cdp-suppression | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html) |
 | ios-cdp-v1-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html) |
@@ -204,6 +204,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nat44-pool-pat | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
 | ios-nat44-static-two-ports | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
 | ios-nat44-host-only | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
+| ios-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
+| ios-bgp-missing-med-worst | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
 
 ## iosxe
 
@@ -371,8 +373,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-local-as-process | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-peer-session-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-peer-policy-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-bgp-additional-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
-| iosxe-bgp-missing-med-preference | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-bgp-additional-path-selection | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-missing-med-preference | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
 | iosxe-bgp-inbound-update-retention | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html) |
 | iosxe-bgp-link-state-export | link-state | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
 | iosxe-evpn-all-active-ethernet-segment | evpn-multihoming | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html) |
@@ -420,6 +422,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nat44-pool-pat | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
 | iosxe-nat44-static-two-ports | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
 | iosxe-nat44-host-only | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
+| iosxe-bgp-add-paths-all | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-add-paths-three | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
 
 ## iosxe_sdwan
 
@@ -553,6 +558,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-default-ipv4-af-limit-community | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-peer-group-limit-af | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
 | iosxe-sdwan-local-view-privilege | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
+| iosxe-sdwan-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-missing-med-worst | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-relax-and-tie-break | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 
 ## nxos
 
@@ -623,7 +631,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-policy-attachment | policy-attachment | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-prefix-limits | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-origination | origination | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
-| nxos-bgp-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-bgp-path-selection | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-route-reflection | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-igmp-vlan | igmp-and-mld | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-igmp-snooping.html) |
 | nxos-igmp-snooping-vlan | snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-igmp-snooping.html) |
@@ -686,7 +694,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-nat-dynamic-pool | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
 | nxos-pbr-ipv4-next-hop | policy-based-routing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html) |
 | nxos-pbr-ipv6-next-hop | policy-based-routing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html) |
-| nxos-ecmp-bgp-maxpaths | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-ecmp-bgp-maxpaths | ecmp-and-hashing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bfd-interface-profile | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_bidirectional_forwarding_detection_93x.html) |
 | nxos-rip-ipv4-process | rip-and-ripng | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
 | nxos-rip-redistribution-filter | rip-and-ripng | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
@@ -775,6 +783,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcp-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcp-shared-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcp-same-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-bgp-ibgp-and-ebgp-max | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 
 ## iosxr
 
@@ -886,7 +895,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-vpn-multicast-mdt-default | vpn-multicast | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html) |
 | iosxr-vpn-multicast-mdt-data | vpn-multicast | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html) |
 | iosxr-bgp-vpnv6-address-family | address-families | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
-| iosxr-bgp-add-paths-ebgp | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-bgp-add-paths-ebgp | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-bgp-graceful-restart-neighbor | timers-and-restart | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-bgp-route-reflector-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-qos-egress-shape-policy-map | shaping-and-scheduling | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/qos/25xx/configuration/b-qos-cg-8k-25xx.pdf#page=200) |
@@ -978,6 +987,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-ipv4-ibgp-reflector-client-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-neighbor-group-two-members | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 | iosxr-rbac-task-pair | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
+| iosxr-bgp-add-paths-both | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 
 ## eos
 
@@ -1044,7 +1054,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-policy-attachment | policy-attachment | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-prefix-limit | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-origination | origination | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-bgp-path-weight | path-selection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-path-weight | path-selection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-route-reflector | route-reflection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-igmp-interface | igmp-and-mld | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping) |
 | eos-igmp-snooping | snooping | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping) |
@@ -1099,7 +1109,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dynamic-nat-overload-profile | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-urpf-loose-mode | reverse-path-validation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-pbr-class-and-policy | policy-based-routing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
-| eos-bgp-ecmp-limit | ecmp-and-hashing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-ecmp-limit | ecmp-and-hashing | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bfd-profile-intervals | bfd | Typed | [Source](https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection) |
 | eos-rip-v2-interface | rip-and-ripng | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 | eos-ospfv3-interface | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
@@ -1119,7 +1129,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-isis-passive-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-isis-ipv6-multitopology | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-flow-spec-counter-poll | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-bgp-maximum-paths-aspath-relax | ecmp-and-hashing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-maximum-paths-aspath-relax | ecmp-and-hashing | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-private-vlan-promiscuous | private-vlan | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
 | eos-ospfv3-area-range | ospf-areas | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
 | eos-pbr-ipv6-policy | policy-based-routing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
@@ -1157,6 +1167,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-max-routes-absolute-warning | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-max-routes-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-neighbor-weights | path-selection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 
@@ -1242,7 +1253,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-warm-restart-timers | failure-and-upgrade-behavior | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
 | sonic-vxlan-l3-association | l3vpn | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang) |
 | sonic-bgp-instance-id | instance-and-as | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
-| sonic-bgp-med-selection | path-selection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
+| sonic-bgp-med-selection | path-selection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
 | sonic-bgp-path-originate | origination | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
 | sonic-bgp-timed-neighbor | timers-and-restart | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-family-rr | route-reflection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang) |
@@ -1350,6 +1361,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-nat44-pool-pat | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-nat44-disabled-timeouts | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-nat44-twice-id | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
+| sonic-bgp-explicit-med-flags | path-selection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
 
 ## vyos
 
@@ -1416,7 +1428,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-neighbor-timers | timers-and-restart | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-prefix-policy-attachment | policy-attachment | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-inbound-prefix-limit | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-ebgp-multipath | path-selection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-ebgp-multipath | path-selection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-route-reflector-client | route-reflection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-rpki-cache | rpki | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rpki.html) |
 | vyos-bgp-bmp-monitor-target | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
@@ -1540,3 +1552,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-nat44-snat-pinned-host | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-nat44-paired-loopback | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-operator-show-membership | local-users-and-rbac | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in) |
+| vyos-bgp-dual-stack-multipath | path-selection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

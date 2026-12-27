@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **149** have primary examples, **46** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **149** have primary examples, **47** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -188,7 +188,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy attachment | V | — | — | [Candidate 1](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | [Path](../schema/search.md#match-iosxr-prefix-limits) | [Strict 4](../../fixtures/research/iosxr.json#L1319) · [Inspect 1](../../fixtures/research/iosxr.json#L178) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L2036) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Path selection | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxr-route-reflection) | [Strict 3](../../fixtures/research/iosxr.json#L759) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | [Path](../schema/search.md#match-iosxr-rpki) | [Inspect 1](../../fixtures/research/iosxr.json#L1081) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-iosxr-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxr.json#L1088) | BMP targets, pre/post policy, initial dump, VRF and timestamps |

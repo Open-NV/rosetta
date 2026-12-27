@@ -3,7 +3,7 @@
 import re
 from ipaddress import ip_network
 
-from . import bgp_controls, bgp_templates
+from . import bgp_controls, bgp_paths, bgp_templates
 from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
@@ -103,12 +103,14 @@ def render_families(platform, bgp):
             raise ConfigError("BGP address family is bound to another native profile")
         name = af["name"]
         if platform == "vyos":
+            lines.extend(bgp_paths.family_lines(af, platform))
             for prefix in af.get("network", []):
                 lines.append(f"set protocols bgp address-family {name} network {prefix}")
             continue
         family = name.split("-")[0]
         suffix = " unicast" if platform in {"nxos", "iosxr"} else ""
         lines.append(f" address-family {family}{suffix}")
+        lines.extend(bgp_paths.family_lines(af, platform))
         for prefix in af.get("network", []):
             lines.append("  " + network_line(platform, prefix))
         for peer in af.get("peer", []):
@@ -173,6 +175,7 @@ def render_vrf_families(platform, bgp):
 def validate_bgp(bgp):
     bgp_templates.validate(bgp)
     bgp_controls.validate(bgp)
+    bgp_paths.validate(bgp)
     local_as = bgp.get("config", {}).get("local-as")
     profiles = set()
     for peer in bgp.get("neighbor", []):

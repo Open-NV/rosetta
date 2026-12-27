@@ -442,6 +442,20 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "local-access" and old != new:
             raise ConfigError("Review replacement of local access metadata separately")
+        if member == "path-selection" and old != new:
+            raise ConfigError("Review replacement of BGP path selection separately")
+        if member == "prefix-list":
+            previous = {(group["family"], group["name"]): group for group in old}
+            for group in new:
+                prior = previous.get((group["family"], group["name"]))
+                if (
+                    prior
+                    and prior != group
+                    and (
+                        "implicit-sequence-profile" in prior or "implicit-sequence-profile" in group
+                    )
+                ):
+                    raise ConfigError("Cannot merge implicitly numbered prefix-list edits")
         if member == "aaa-servers" and old != new:
             raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):

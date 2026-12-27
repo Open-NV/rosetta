@@ -4,7 +4,7 @@ Rosetta keeps prefix selection, route disposition and controller-managed objects
 
 ## Ordered lists and maps
 
-The common profile preserves a list name, address family, sequence number, permit or deny, canonical network and optional prefix-length bounds. It accepts explicit sequences only. It emits numeric sequence order and rejects duplicate keys. A host prefix cannot be replaced with a covering network. Check release-specific sequence and prefix-length limits separately.
+The common profile preserves a list name, address family, sequence number, permit or deny, canonical network and optional prefix-length bounds. Explicit rules retain numeric sequence order. The IOS IPv4 exception is described below. Duplicate keys are rejected. A host prefix cannot be replaced with a covering network. Check release-specific sequence and prefix-length limits separately.
 
 In a route map, Rosetta can model an explicit disposition, one named IPv4 or IPv6 prefix-list match, local preference and one additive standard community. A community replacement, multiple match clauses in one family, call, continue, or set action on a deny clause requires additional modeling. Community display format, address-family support and attachment semantics vary. A prefix-list denial used in a match can cause evaluation to continue to another route-map clause. Do not turn it into an unconditional route-map denial.
 
@@ -57,3 +57,16 @@ and overlapping paths and community sets before attaching policy.
 In [trial 5](../fixtures/captures/eos/campaign/trial-5.json), cEOSarm 4.35.8M rejected the legacy `ip community-list standard NAME` form. [The older manual](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=1755) includes it. Preserve that input through inspection. Typed EOS uses [the current named form](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432) without `standard`. The [AS-path command reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) describes an optional origin selector. Rosetta preserves explicit `any`, `igp`, `egp` and `incomplete` separately from an omitted selector. This allows comparisons with the exact running form.
 
 [Trial 6](../fixtures/captures/eos/campaign/trial-6.json) returned both corrected list commands and the matching clauses in their separate route maps on cEOSarm 4.35.8M. In a separate guest, [VyOS rolling](../fixtures/captures/vyos/policy/) returned all 34 policy commands after commit. These runs leave route selection and advertisement through those policies untested.
+
+## Implicit IOS IPv4 prefix-list order
+
+[IOS prefix-list syntax](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp2.html) permits omitted sequence
+numbers. For IOS and autonomous IOS XE, a wholly unnumbered IPv4 list stores
+the original order as consecutive positions with `implicit-sequence-profile`.
+The renderer omits sequence numbers. Those positions cannot identify entries
+in a running list. The merger rejects edits to an existing implicit list or a
+change between implicit and explicit numbering. Mixed numbering and duplicate
+implicit matches also fail. Compare a device's assigned sequences separately.
+
+An [IOS neighbor route map](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) under the
+BGP process retains its scope and direction. See the [path-selection cases](bgp-paths.md).

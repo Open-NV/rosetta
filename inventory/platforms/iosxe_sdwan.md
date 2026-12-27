@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **140** have primary examples, **64** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **140** have primary examples, **65** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -187,7 +187,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy attachment | C | [documented 118](#source-118) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L59) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | C | [documented 117](#source-117) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L843) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L543) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | C | [documented 120](#source-120) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3822) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | C | [documented 119](#source-119) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L534) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Path selection | C | [documented 119](#source-119) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L899) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L534) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | C | — | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |

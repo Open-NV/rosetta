@@ -608,6 +608,29 @@
       }
     }
   },
+  "sonic-bgp-explicit-med-flags": {
+    "native_sha256": "8f22b38ae76c50df7e2be4a4388afa5956f8c349bb3252ed583289e3aaa048b2",
+    "statements": 1,
+    "syntax_sha256": "947ca6db6fd0f283d86b1591ca4f7988de694c27a05ff72253058eaa578cb863",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64523,
+              "path-selection": {
+                "always-compare-med": false,
+                "deterministic-med": true,
+                "med-confederation": false,
+                "missing-med-worst": true,
+                "profile": "sonic"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "sonic-bgp-family-limits": {
     "native_sha256": "3f98afab11af5e9d85c8d22b1df20d3088a10f69ad407e760c31deabae066d89",
     "statements": 3,
@@ -725,7 +748,23 @@
     "native_sha256": "ec86e199d2b4db8adf9e4afda1c109f7a579cd0a66a892c0f0ed1effa61b8bb3",
     "statements": 1,
     "syntax_sha256": "a61b76c780567e15267cfbb1d2856bb458e08d1d79c7b4197781df67c141b9af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "path-selection": {
+                "always-compare-med": true,
+                "deterministic-med": true,
+                "profile": "sonic"
+              },
+              "router-id": "192.0.2.1"
+            }
+          }
+        }
+      }
+    }
   },
   "sonic-bgp-neighbor": {
     "native_sha256": "2c04cb75a5d2c32f00ad5843730bc1388a86eb6027d701cddc6807aef2fa331d",

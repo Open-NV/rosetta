@@ -1216,5 +1216,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "EOS accepts IPv4 or IPv6 neighbor identifiers for route-reflector-client. This configures an iBGP client over a synthetic RFC 3849 endpoint. Reachability, AF activation and matching AS are separate prerequisites.",
     "native": "router bgp 64512\n neighbor 2001:db8:100::2 remote-as 64512\n neighbor 2001:db8:100::2 route-reflector-client\n"
+  },
+  {
+    "id": "eos-bgp-neighbor-weights",
+    "feature": "path-selection",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "native": "router bgp 64523\n   neighbor 192.0.2.2 remote-as 64524\n   neighbor 192.0.2.2 weight 4000\n   neighbor 192.0.2.3 remote-as 64525\n   neighbor 192.0.2.3 weight 1\n",
+    "assumption": "Two distinct peer-local weights under the default process. Input routes, propagation and outcomes require separate observation."
   }
 ]

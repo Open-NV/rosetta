@@ -740,6 +740,32 @@
     "syntax_sha256": "768a836593f2bce1df8d5d62a7b7b881e51d38b9edd29f9dcf9796c4d09c5bde",
     "typed": null
   },
+  "nxos-bgp-ibgp-and-ebgp-max": {
+    "native_sha256": "4132137d403c64ec8c7e26f401319def918e58b26ad6045d6a19bf3b7ee6ecb2",
+    "statements": 4,
+    "syntax_sha256": "d6dc85c688cd54d11f17f69f7094745bee08475abe27ef017c2ad211b7253781",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 8,
+                  "maximum-ibgp": 2,
+                  "profile": "nxos"
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            }
+          }
+        }
+      }
+    }
+  },
   "nxos-bgp-instance-as": {
     "native_sha256": "7acd31348256b570c2b0d41133ae7e9213bbdeeb20a658d29d75333ec910879d",
     "statements": 3,
@@ -876,7 +902,26 @@
     "native_sha256": "f3620360ba642e1b4737a79d62995784302445576127a53301f41e109cf721cf",
     "statements": 3,
     "syntax_sha256": "30cf8212c3161ac33b99b15d90e4ea7b50ed51652189af98d77429a78fb7ae4b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 4,
+                  "profile": "nxos"
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-policy-attachment": {
     "native_sha256": "25527a4994358f27f5bed68d147c096a802b1b347129c36d404d6eeb0ed87b29",
@@ -1619,7 +1664,26 @@
     "native_sha256": "eaa110f50e9afccc3eda10f6ff0f3b8cd0c2bcc45cd3f7367ef0a70324ea8a31",
     "statements": 3,
     "syntax_sha256": "30cf8212c3161ac33b99b15d90e4ea7b50ed51652189af98d77429a78fb7ae4b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "path-selection": {
+                  "maximum-ebgp": 4,
+                  "profile": "nxos"
+                }
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-eem-safe-notify": {
     "native_sha256": "977cd5a3b71865edabb6f454d53655fec4337002dce90a1698c3a4213a02a2c4",

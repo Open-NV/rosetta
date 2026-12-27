@@ -136,6 +136,7 @@ iosxr,typed,rpl-1-100,route-policy-prefix-set,1
 iosxr,typed,rpl-1-300,route-policy-prefix-set,1
 iosxr,typed,vrf,interface-vrf,1
 iosxr,research,iosxr-aaa-method-list-radius-fallback,aaa-radius-servers,1
+iosxr,research,iosxr-bgp-add-paths-ebgp,bgp-add-path-policy,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1

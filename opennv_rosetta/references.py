@@ -125,6 +125,8 @@ def check_references(
         if "update-source" in config:
             ref("bgp-template-source-interface", index, config["update-source"] in interface_names)
     for index, family in enumerate(bgp.get("afi-safi", []), start=1):
+        if selection := family.get("path-selection", {}).get("selection-policy"):
+            ref("bgp-add-path-policy", index, selection in route_policies)
         if "redistribute-omp-route-map" in family:
             ref("bgp-route-map", index, family["redistribute-omp-route-map"] in route_maps)
         for peer in family.get("peer", []):

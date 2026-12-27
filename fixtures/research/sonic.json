@@ -1314,5 +1314,12 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
     "assumption": "Static source and destination translations use the same twice NAT ID. Verify source and destination zones, session creation in both directions and actual hardware support separately.",
     "native": "{\n  \"STATIC_NAT\": {\n    \"198.51.100.51\": {\n      \"local_ip\": \"192.0.2.51\",\n      \"nat_type\": \"snat\",\n      \"twice_nat_id\": \"31\"\n    },\n    \"198.51.100.52\": {\n      \"local_ip\": \"192.0.2.52\",\n      \"nat_type\": \"dnat\",\n      \"twice_nat_id\": \"31\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-explicit-med-flags",
+    "feature": "path-selection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64523\",\n      \"always_compare_med\": \"false\",\n      \"deterministic_med\": \"true\",\n      \"med_confed\": \"false\",\n      \"med_missing_as_worst\": \"true\"\n    }\n  }\n}\n",
+    "assumption": "Explicit false and true values are separate from absent fields. String booleans follow CONFIG_DB representation. FRR template and live route behavior require independent tests."
   }
 ]

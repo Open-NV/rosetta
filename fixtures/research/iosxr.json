@@ -1384,5 +1384,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
     "assumption": "Two explicit read tasks under one XR task group. Check the task catalog and effective user-group inheritance on the target release. No assignment or transaction action is included.",
     "native": "taskgroup LAB-ROUTING\n task read bgp\n task read ospf\n"
+  },
+  {
+    "id": "iosxr-bgp-add-paths-both",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "native": "router bgp 64523\n address-family ipv4 unicast\n  additional-paths send\n  additional-paths receive\n !\n!\n",
+    "assumption": "Process-level IPv4 unicast capability in both directions. Peers and outbound selection policy are separate. Treat session reset requirements as a deployment check."
   }
 ]

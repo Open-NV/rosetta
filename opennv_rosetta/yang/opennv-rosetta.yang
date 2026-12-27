@@ -100,6 +100,7 @@ module opennv-rosetta {
       leaf maximum-prefix { type uint32; }
       leaf threshold-percent { type uint8 { range "0..100"; } units percent; }
       leaf threshold-routes { type uint32; }
+      leaf weight { type uint16 { range "1..65535"; } description "Explicit EOS per-neighbor weight."; }
       leaf warning-only { type boolean; }
       leaf restart-seconds { type uint16 { range "1..65535"; } units seconds; }
       leaf restart-minutes { type uint16 { range "1..65535"; } units minutes; }
@@ -463,6 +464,10 @@ module opennv-rosetta {
       }
       list prefix-list {
         key "family name";
+        leaf implicit-sequence-profile {
+          type enumeration { enum ios; enum iosxe; }
+          description "Rules have ordinal positions only. No sequence was present in the native input.";
+        }
         leaf family { type enumeration { enum ipv4; enum ipv6; } }
         leaf name { type identifier; }
         list rule {
@@ -1490,6 +1495,18 @@ module opennv-rosetta {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
           leaf router-id { type ip-literal; }
           leaf log-neighbor-changes { type boolean; }
+          container path-selection {
+            presence "Process-wide native BGP decision controls.";
+            leaf profile { type cli-profile; mandatory true; }
+            leaf always-compare-med { type boolean; }
+            leaf deterministic-med { type boolean; }
+            leaf missing-med-worst { type boolean; }
+            leaf med-confederation { type boolean; }
+            leaf multipath-relax { type boolean; }
+            leaf compare-router-id { type boolean; }
+            leaf maximum-paths { type uint8 { range "1..32"; } }
+            leaf ecmp-limit { type uint8 { range "1..32"; } }
+          }
           leaf-list network { type prefix; ordered-by user; }
         }
         container peer-templates {
@@ -1522,6 +1539,17 @@ module opennv-rosetta {
         }
         list afi-safi {
           key "name";
+          container path-selection {
+            presence "Native unicast multipath limits and additional-path selection.";
+            leaf profile { type cli-profile; mandatory true; }
+            leaf maximum-ebgp { type uint16 { range "1..256"; } }
+            leaf maximum-ibgp { type uint16 { range "1..256"; } }
+            leaf select-best { type uint8 { range "2..3"; } }
+            leaf select-all { type boolean; }
+            leaf send { type boolean; }
+            leaf receive { type boolean; }
+            leaf selection-policy { type identifier; }
+          }
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
           leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; } }
           leaf-list network { type prefix; ordered-by user; }

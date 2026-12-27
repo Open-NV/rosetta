@@ -834,6 +834,47 @@
       }
     }
   },
+  "ios-bgp-med-comparison-pair": {
+    "native_sha256": "15d148f1873939a77de9a819311afe16e8d5770403b492c30040042e3718dfb3",
+    "statements": 3,
+    "syntax_sha256": "933672b062640038dee10f4d0c3e42912b847e2a982e495b78fe4a9fd0e222d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520,
+              "path-selection": {
+                "always-compare-med": true,
+                "deterministic-med": true,
+                "profile": "ios"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-bgp-missing-med-worst": {
+    "native_sha256": "8a818ddd51147d3a7825f98b0221005a14ab29f2a93ba4dc22fa8eef21c5691e",
+    "statements": 2,
+    "syntax_sha256": "d1193ef8e41e7edd2c16a31158f4410b2c741314c377b0d2557bad6aa038c0c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520,
+              "path-selection": {
+                "missing-med-worst": true,
+                "profile": "ios"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "ios-bgp-neighbor": {
     "native_sha256": "b688f3884964c00ae17c241812bb341cc68702d4934e256dc86c0b9ab20c5471",
     "statements": 2,
@@ -881,7 +922,58 @@
     "native_sha256": "73c17c9c511e7a2b79ecb5362588e85df78c03f9bba9096e3d3b3b6f9ab6f1fa",
     "statements": 7,
     "syntax_sha256": "975d65f16b49df5738bcf5578a470192b5796503870320c81f4377a670f55594",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "ios",
+                    "route-map-in": "LAB-PREFER"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "implicit-sequence-profile": "ios",
+              "name": "LAB-PFX",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PREFER",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 150,
+                  "match-ipv4-prefix-list": "LAB-PFX",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-bgp-peer-af": {
     "native_sha256": "235e63c0ec91a8119d90c4b9a8c353bd0aa91dfdc9709ff84b979b7b129bc786",
@@ -1029,7 +1121,57 @@
     "native_sha256": "275fc3018021b686c119d31e1e680f42ec98957b56531acc1803357168e5fe67",
     "statements": 6,
     "syntax_sha256": "9fbca6c6c2da90a1cba45ebb22cecc9ab1008d899c9219c91cdedbe79b4e6231",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "ios",
+                    "route-map-out": "LAB-OUT"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "implicit-sequence-profile": "ios",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 1
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-bgp-reflector": {
     "native_sha256": "93b50b9be74eb5ee37d18115fd47ee8f9bd5c1c6417ffe46dd3e4e611dbba452",

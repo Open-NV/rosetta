@@ -11,6 +11,7 @@ from . import (
     acl,
     bfd,
     bgp_controls,
+    bgp_paths,
     bgp_templates,
     bmp,
     dhcp_relay,
@@ -263,6 +264,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if "router-id" in cfg:
             command = "bgp router-id" if legacy or xr else "router-id"
             lines.append(f" {command} {cfg['router-id']}")
+        lines.extend(bgp_paths.process_lines(cfg, os))
         if cfg.get("log-neighbor-changes") and legacy:
             lines.append(" bgp log-neighbor-changes")
         for prefix in cfg.get("network", []):
@@ -347,6 +349,7 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set protocols static {kind} {route['prefix']} {suffix}")
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
+        bgp_paths.options(cfg, "vyos")
         lines.extend(render_families("vyos", bgp))
         lines.append(f"set protocols bgp system-as {cfg['local-as']}")
         if "router-id" in cfg:
@@ -430,6 +433,7 @@ def _sonic(
         fields = {"local_asn": str(cfg["local-as"])}
         if "router-id" in cfg:
             fields["router_id"] = cfg["router-id"]
+        fields.update(bgp_paths.sonic_fields(cfg))
         result["BGP_GLOBALS"] = {"default": fields}
         for peer in bgp.get("neighbor", []):
             cfg = peer["config"]

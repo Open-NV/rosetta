@@ -62,6 +62,17 @@ def validate_rule(rule, family=None):
 
 def validate_policy(policy):
     for group in policy.get("prefix-list", []):
+        if "implicit-sequence-profile" in group:
+            if group["family"] != "ipv4" or [r["sequence"] for r in group["rule"]] != list(
+                range(1, len(group["rule"]) + 1)
+            ):
+                raise ConfigError("Expected contiguous implicit IPv4 prefix-list positions")
+            seen = set()
+            for rule in group["rule"]:
+                identity = tuple(rule.get(k) for k in ("prefix", "ge", "le", "eq"))
+                if identity in seen or "eq" in rule:
+                    raise ConfigError("Duplicate or unsupported implicit prefix-list match")
+                seen.add(identity)
         for rule in group["rule"]:
             validate_rule(rule, 4 if group["family"] == "ipv4" else 6)
     for group in policy.get("prefix-set", []):
@@ -74,6 +85,7 @@ def validate_policy(policy):
 @dataclass
 class Policy:
     lists: dict = field(default_factory=dict)
+    implicit: dict = field(default_factory=dict)
     sets: dict = field(default_factory=dict)
     opened: str | None = None
     comma: bool = False
@@ -84,6 +96,14 @@ class Policy:
         return rules.setdefault(index, {"sequence": index})
 
     def flat(self, platform, version, name, body):
+        key = (version, name)
+        if platform in {"ios", "iosxe"} and version == 4 and body.startswith(("permit ", "deny ")):
+            if key in self.lists and key not in self.implicit:
+                raise ConfigError("Cannot mix explicit and implicit prefix-list numbering")
+            self.implicit[key] = platform
+            body = f"seq {len(self.lists.get(key, {})) + 1} {body}"
+        elif key in self.implicit:
+            raise ConfigError("Cannot mix explicit and implicit prefix-list numbering")
         m = re.fullmatch(r"seq ([0-9]+) (permit|deny) (\S+)(?: (.+))?", body)
         if not m:
             return False
@@ -197,7 +217,16 @@ class Policy:
             ]
         if self.lists:
             policy["prefix-list"] = [
-                {"name": n, "family": f"ipv{v}", "rule": [rules[k] for k in sorted(rules)]}
+                {
+                    "name": n,
+                    "family": f"ipv{v}",
+                    "rule": [rules[k] for k in sorted(rules)],
+                    **(
+                        {"implicit-sequence-profile": self.implicit[v, n]}
+                        if (v, n) in self.implicit
+                        else {}
+                    ),
+                }
                 for (v, n), rules in self.lists.items()
             ]
         return policy
@@ -224,6 +253,9 @@ def render(platform, policy, db=None):
     for group in policy.get("prefix-list", []):
         name = group["name"]
         version = group["family"][-1]
+        implicit = group.get("implicit-sequence-profile")
+        if implicit and implicit != platform:
+            raise ConfigError("Implicit prefix numbering requires the original profile")
         eos_v6 = platform == "eos" and version == "6"
         if eos_v6:
             lines.append(f"ipv6 prefix-list {name}")
@@ -249,7 +281,8 @@ def render(platform, policy, db=None):
                 if "ge" in rule and rule["ge"] <= ip_network(rule["prefix"]).prefixlen:
                     raise ConfigError("CLI ge must be longer than the prefix")
                 lead = "   " if eos_v6 else f"{kind} prefix-list {name} "
-                lines.append(f"{lead}seq {index} {rule['action']} " + clause(rule))
+                sequence = "" if implicit else f"seq {index} "
+                lines.append(f"{lead}{sequence}{rule['action']} " + clause(rule))
             else:
                 raise ConfigError("Target needs distinct prefix matching semantics")
     return lines

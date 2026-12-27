@@ -81,7 +81,21 @@
     "native_sha256": "433f546f58fe67e2c62cb705bb4c30102084402596d4bbfe8142663dccee967e",
     "statements": 2,
     "syntax_sha256": "30b1147fda37be1c8dc437817da1a98250d65c2fceae23de1ea42bc0a7189e80",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64532,
+              "path-selection": {
+                "always-compare-med": true,
+                "profile": "iosxe_sdwan"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-bgp-peer-timers": {
     "native_sha256": "a636eae5e152553758324f07b6ab03cd4e0120adbbda840bd5d7d53d4bb1dd78",

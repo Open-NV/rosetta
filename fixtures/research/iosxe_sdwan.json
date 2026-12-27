@@ -894,5 +894,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
     "assumption": "The qualified username example includes a privilege-only line. This is an incomplete, non-deployable account fragment with no authentication data. Check AAA, device template ownership and fallback separately.",
     "native": "username LAB-OP privilege 5\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-med-comparison-pair",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "native": "router bgp 64522\n bgp always-compare-med\n bgp deterministic-med\n",
+    "assumption": "Managed IOS XE qualified router mode on a compatible release. Check Manager ownership and preview. Preserve both explicit MED controls. This can change best-path choice. No competing routes or policy defaults are included."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-missing-med-worst",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "native": "router bgp 64522\n bgp bestpath med missing-as-worst\n",
+    "assumption": "Managed IOS XE qualified router mode on a compatible release. Check Manager ownership and preview. A missing MED is treated as least preferred in comparisons. No advertisement or selected path is asserted."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-relax-and-tie-break",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "native": "router bgp 64523\n bgp bestpath as-path multipath-relax\n bgp bestpath compare-routerid\n",
+    "assumption": "Two explicit qualified cEdge BGP router settings. The number of paths and subsequent route installation remain separate. Verify the specific CLI template release and preview."
   }
 ]

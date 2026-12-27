@@ -1293,5 +1293,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html",
     "assumption": "One-to-one inside source translation for an isolated test subnet. Verify return routing, interface roles, ARP and existing mappings independently. No port overloading intended.",
     "native": "ip nat inside source static 192.0.2.18 198.51.100.18\n"
+  },
+  {
+    "id": "ios-bgp-med-comparison-pair",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "native": "router bgp 64520\n bgp always-compare-med\n bgp deterministic-med\n",
+    "assumption": "Classic IOS BGP router mode. Preserve both explicit MED controls. This can change best-path choice. No competing routes or policy defaults are included."
+  },
+  {
+    "id": "ios-bgp-missing-med-worst",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html",
+    "native": "router bgp 64520\n bgp bestpath med missing-as-worst\n",
+    "assumption": "Classic IOS BGP router mode. A missing MED is treated as least preferred in comparisons. No advertisement or selected path is asserted."
   }
 ]

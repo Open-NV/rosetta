@@ -942,6 +942,47 @@
       }
     }
   },
+  "iosxe-sdwan-bgp-med-comparison-pair": {
+    "native_sha256": "5a0a2c82b4934a3c5e8dd17302f29e31008e2ce2d3cf17536a716d834360539f",
+    "statements": 3,
+    "syntax_sha256": "f2fc97f53eb027ff6493236bc2c653ef2fd39982e6e62b9ad51adf0dc6770a4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64522,
+              "path-selection": {
+                "always-compare-med": true,
+                "deterministic-med": true,
+                "profile": "iosxe_sdwan"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bgp-missing-med-worst": {
+    "native_sha256": "6a26d11a7dfd4eb704c6e075275d4ef7c6c0e5010a2239611e9293590f45f2fd",
+    "statements": 2,
+    "syntax_sha256": "abb16fb4d19ade5070eabbe0f04bf1d491cfc7dd530e11609a86dac05eb4a35a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64522,
+              "path-selection": {
+                "missing-med-worst": true,
+                "profile": "iosxe_sdwan"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-bgp-neighbor-ipv4-basic": {
     "native_sha256": "13470de80a6734efb185fb28e6c4c038bd09a4b610e569969c3f03d29ee20ea0",
     "statements": 5,
@@ -1001,6 +1042,27 @@
                 "vrf": "10"
               }
             ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-bgp-relax-and-tie-break": {
+    "native_sha256": "32103dbcb89cdf6187ad51c1f9ff60ec1de2e05cfe22540adee9c1346dd2cb70",
+    "statements": 3,
+    "syntax_sha256": "5803d6031e7ff603ddb77738435084075f82bd845d42a46f7f3fde63cadab358",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64523,
+              "path-selection": {
+                "compare-router-id": true,
+                "multipath-relax": true,
+                "profile": "iosxe_sdwan"
+              }
+            }
           }
         }
       }

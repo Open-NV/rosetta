@@ -1517,5 +1517,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
     "assumption": "The SVI and server share the LOCAL VRF. Includes the VLAN, interface-vlan feature and VRF. Nexus Cloudscale ToR on compatible NX-OS 10.6(2) or later, IPv4, no vPC. An external-to-NX-OS server runs in Guest Shell or a host-networked container. No DHCP pool, lease, reply or CML support is inferred.",
     "native": "feature interface-vlan\nvrf context LOCAL\n!\nvlan 221\n!\nfeature dhcp\ninterface Vlan221\n vrf member LOCAL\n ip address 203.0.113.1/24\n ip dhcp relay address localhost\n"
+  },
+  {
+    "id": "nxos-bgp-ibgp-and-ebgp-max",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "native": "router bgp 64523\n address-family ipv4 unicast\n  maximum-paths 8\n  maximum-paths ibgp 2\n",
+    "assumption": "The unqualified external and explicitly qualified internal path limits are distinct. Requires feature bgp and a supported forwarding profile."
   }
 ]

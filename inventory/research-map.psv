@@ -1485,3 +1485,16 @@ iosxr-rbac-task-pair|Local users and RBAC
 nxos-dhcp-local-vrf|DHCP relay
 nxos-dhcp-shared-local-vrf|DHCP relay
 nxos-dhcp-same-local-vrf|DHCP relay
+ios-bgp-med-comparison-pair|Path selection
+ios-bgp-missing-med-worst|Path selection
+iosxe-bgp-med-comparison-pair|Path selection
+iosxe-bgp-add-paths-all|Path selection
+iosxe-bgp-add-paths-three|Path selection
+iosxe-sdwan-bgp-med-comparison-pair|Path selection
+iosxe-sdwan-bgp-missing-med-worst|Path selection
+iosxe-sdwan-bgp-relax-and-tie-break|Path selection
+nxos-bgp-ibgp-and-ebgp-max|Path selection
+iosxr-bgp-add-paths-both|Path selection
+eos-bgp-neighbor-weights|Path selection
+sonic-bgp-explicit-med-flags|Path selection
+vyos-bgp-dual-stack-multipath|Path selection

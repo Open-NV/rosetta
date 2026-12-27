@@ -12,6 +12,7 @@ from . import (
     acl,
     bfd,
     bgp_controls,
+    bgp_paths,
     bgp_templates,
     bmp,
     dhcp_relay,
@@ -123,6 +124,8 @@ class Projection:
 
     def bgp_af(self, name, line):
         af = self.family(name)
+        if bgp_paths.family_cli(af, self.platform, line):
+            return True
         version = 4 if name == "ipv4-unicast" else 6
         if prefix := network_prefix(self.platform, line, version):
             append(af, "network", prefix)
@@ -788,6 +791,8 @@ class Projection:
                     self.open_family = s.parents
                     self.family(af)
                     return True
+                if bgp_paths.process_cli(self.bgp, os, line):
+                    return True
                 if legacy and line == "bgp log-neighbor-changes":
                     assign(self.bgp, "log-neighbor-changes", True)
                     return True
@@ -802,6 +807,15 @@ class Projection:
                 if not xr and (m := re.fullmatch(r"neighbor (\S+) remote-as (\d+)", line)):
                     return self.peer(m[1], {"remote-as": number(m[2])})
                 if os in PEER_ACTIVATION and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
+                    if os in {"ios", "iosxe"} and (
+                        route_map := re.fullmatch(r"route-map (\S+) (in|out)", m[2])
+                    ):
+                        bgp_controls.attach(
+                            self.peers.setdefault(ip(m[1]), {}),
+                            os,
+                            {"route-map-" + route_map[2]: route_map[1]},
+                        )
+                        return True
                     if controls := bgp_controls.parse_cli(os, m[2]):
                         bgp_controls.attach(self.peers.setdefault(ip(m[1]), {}), os, controls)
                         return True
@@ -894,6 +908,19 @@ class Projection:
                     "network",
                     ip(prefix, "network", 4 if af == "ipv4-unicast" else 6),
                 )
+            case (
+                "set",
+                "protocols",
+                "bgp",
+                "address-family",
+                family,
+                "maximum-paths",
+                kind,
+                count,
+            ):
+                if family not in bgp_controls.FAMILIES or kind not in ("ebgp", "ibgp"):
+                    return False
+                return bgp_paths.vyos(self.family(family), kind, count)
             case ("set", "protocols", "bgp", "system-as", asn):
                 assign(self.bgp, "local-as", number(asn))
             case ("set", "protocols", "bgp", "parameters", "router-id", addr):
@@ -1089,8 +1116,9 @@ class Projection:
             table == "BGP_GLOBALS"
             and key == "default"
             and "local_asn" in fields
-            and set(fields) <= {"local_asn", "router_id"}
+            and set(fields) <= ({"local_asn", "router_id"} | bgp_paths.SONIC_FIELDS.keys())
         ):
+            bgp_paths.sonic(self.bgp, fields)
             assign(self.bgp, "local-as", number(fields["local_asn"]))
             if "router_id" in fields:
                 assign(self.bgp, "router-id", ip(fields["router_id"], family=4))
