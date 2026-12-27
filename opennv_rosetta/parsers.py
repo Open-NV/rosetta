@@ -6,6 +6,8 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
+from .bgp import PEER_ACTIVATION, family_header, network_prefix
+from .instances import declaration
 from .macsec import parse_binding
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
@@ -38,9 +40,34 @@ class Projection:
     interfaces: dict = field(default_factory=dict)
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
+    instances: dict = field(default_factory=dict)
+    scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
     peers: dict = field(default_factory=dict)
+    families: dict = field(default_factory=dict)
+
+    def family(self, name):
+        return self.families.setdefault(name, {"name": name})
+
+    def bgp_af(self, name, line):
+        af = self.family(name)
+        version = 4 if name == "ipv4-unicast" else 6
+        if prefix := network_prefix(self.platform, line, version):
+            append(af, "network", prefix)
+            return True
+        if self.platform in PEER_ACTIVATION and (
+            m := re.fullmatch(r"neighbor (\S+) (activate|route-map (\S+) (in|out))", line)
+        ):
+            addr = ip(m[1])
+            peers = af.setdefault("peer", {})
+            peer = peers.setdefault(addr, {"address": addr, "config": {}})
+            if m[2] == "activate":
+                assign(peer["config"], "activate", True)
+            else:
+                assign(peer["config"], "route-map-" + m[4], m[3])
+            return True
+        return False
 
     def interface(self, name):
         return self.interfaces.setdefault(name, {"name": name})
@@ -48,6 +75,39 @@ class Projection:
     def vlan(self, vid):
         key = number(vid)
         return self.vlans.setdefault(key, {"vlan-id": key})
+
+    def vrf_route(self, vrf, prefix, hop, family):
+        self.scoped_routes.append(
+            {
+                "vrf": vrf,
+                "prefix": ip(prefix, "network", family),
+                "next-hop": "Null0" if hop.lower() == "null0" else ip(hop, family=family),
+            }
+        )
+
+    def ntp(self, server, **options):
+        addr = ip(server)
+        append(self.system, "ntp-server", addr)
+        if options:
+            append(self.system, "ntp-options", {"address": addr, "config": options})
+
+    def ntp_cli(self, line):
+        if self.platform == "nxos" and (m := re.fullmatch(r"server (\S+) use-vrf (\S+)", line)):
+            self.ntp(m[1], vrf=m[2])
+            return True
+        if m := re.fullmatch(r"server (\S+)(?: version ([1-4]))?( prefer)?", line):
+            options = {}
+            if m[2]:
+                if self.platform not in {"ios", "iosxe", "iosxr", "nxos"}:
+                    return False
+                options["version"] = number(m[2])
+            if m[3]:
+                if self.platform == "iosxe_sdwan":
+                    return False
+                options["prefer"] = True
+            self.ntp(m[1], **options)
+            return True
+        return False
 
     def route(self, prefix, hop):
         self.routes.append({"prefix": ip(prefix, "network"), "next-hop": ip(hop)})
@@ -61,13 +121,21 @@ class Projection:
         for key, parent, items, leaf in [
             ("interface", "interfaces", self.interfaces, "name"),
             ("vlan", "vlans", self.vlans, "vlan-id"),
+            ("network-instance", "network-instances", self.instances, "name"),
         ]:
             if items:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
         if self.routes:
             device["routing"] = {"static-route": self.routes}
-        if self.bgp or self.peers:
+        if self.scoped_routes:
+            device.setdefault("routing", {})["vrf-static-route"] = self.scoped_routes
+        if self.bgp or self.peers or self.families:
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.families:
+                bgp["afi-safi"] = [
+                    {**row, **({"peer": list(row["peer"].values())} if "peer" in row else {})}
+                    for row in self.families.values()
+                ]
             if self.peers:
                 bgp["neighbor"] = [
                     {"address": n, "config": {"remote-as": a}} for n, a in self.peers.items()
@@ -84,14 +152,20 @@ class Projection:
                 if os == "iosxe_sdwan":
                     return False
                 assign(self.system, "hostname", m[1])
+            elif name := declaration(os, line):
+                self.instances.setdefault(name, {"name": name})
+            elif legacy and (m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\S+) (\S+)", line)):
+                self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4)
+            elif legacy and (m := re.fullmatch(r"ipv6 route vrf (\S+) (\S+/[0-9]+) (\S+)", line)):
+                self.vrf_route(m[1], m[2], m[3], 6)
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+)", line)):
                 append(self.system, "nxos-feature", m[1])
             elif m := re.fullmatch(r"interface (\S+)", line):
                 self.interface(m[1])
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
-            elif (m := re.fullmatch(r"ntp server (\S+)", line)) and not xr:
-                append(self.system, "ntp-server", ip(m[1]))
+            elif not xr and line.startswith("ntp server "):
+                return self.ntp_cli(line[4:])
             elif m := re.fullmatch(r"router bgp (\d+)", line):
                 assign(self.bgp, "local-as", number(m[1]))
             elif legacy and (m := re.fullmatch(r"ip route (\S+) (\S+) (\S+)", line)):
@@ -108,6 +182,18 @@ class Projection:
                 return False
             return True
         parent = s.parents[0]
+        if len(s.parents) == 1 and (name := declaration(os, parent)):
+            cfg = self.instances[name]
+            if os in {"ios", "iosxe", "nxos"} and (m := re.fullmatch(r"rd (\S+)", line)):
+                assign(cfg, "route-distinguisher", m[1])
+                return True
+            if os in {"iosxe", "iosxe_sdwan"}:
+                if line in {"address-family ipv4", "address-family ipv6"}:
+                    append(cfg, "address-family", line.split()[1])
+                    return True
+                if line == "exit-address-family" and "address-family" in cfg:
+                    return True
+            return False
         if (
             len(s.parents) == 1
             and parent.startswith("interface ")
@@ -131,6 +217,8 @@ class Projection:
                 m := re.fullmatch(r"switchport trunk allowed vlan (.+)", line)
             ):
                 cfg["trunk-allowed"] = allowed_vlans(m[1], cfg.get("trunk-allowed"))
+            elif xr and (m := re.fullmatch(r"bundle id ([0-9]+) mode (active|passive|on)", line)):
+                assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
             elif os in SWITCHES and (
                 m := re.fullmatch(r"channel-group ([0-9]+) mode (active|passive|on)", line)
             ):
@@ -196,9 +284,8 @@ class Projection:
                 else:
                     assign(self.wan, key, number(val) if key == "site-id" else val)
                 return True
-        if xr and s.parents == ("ntp",) and (m := re.fullmatch(r"server (\S+)", line)):
-            append(self.system, "ntp-server", ip(m[1]))
-            return True
+        if xr and s.parents == ("ntp",):
+            return self.ntp_cli(line)
         if xr and parent == "router static":
             if len(s.parents) == 1 and line in {
                 "address-family ipv4 unicast",
@@ -212,7 +299,20 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
+            if len(s.parents) == 2 and (af := family_header(os, s.parents[1])):
+                return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if af := family_header(os, line):
+                    self.family(af)
+                    return True
+                if legacy and self.families and line == "exit-address-family":
+                    return True
+                if legacy and line == "bgp log-neighbor-changes":
+                    assign(self.bgp, "log-neighbor-changes", True)
+                    return True
+                if os in PEER_ACTIVATION and (prefix := network_prefix(os, line, 4)):
+                    append(self.bgp, "network", prefix)
+                    return True
                 if m := re.fullmatch(r"(bgp )?router-id (\S+)", line):
                     if bool(m[1]) != (legacy or xr):
                         return False
@@ -241,10 +341,14 @@ class Projection:
 
     def vyos(self, s):
         match s.fields:
+            case ("set", "vrf", "name", name, "table", table):
+                assign(self.instances.setdefault(name, {"name": name}), "table", number(table))
             case ("set", "system", "host-name", name):
                 assign(self.system, "hostname", name)
             case ("set", "service", "ntp", "server", server):
-                append(self.system, "ntp-server", ip(server))
+                self.ntp(server)
+            case ("set", "service", "ntp", "server", server, "prefer"):
+                self.ntp(server, prefer=True)
             case (
                 "set",
                 "protocols",
@@ -255,6 +359,22 @@ class Projection:
                 hop,
             ):
                 self.route(ip(prefix, "network", 4 if kind == "route" else 6), hop)
+            case (
+                "set",
+                "protocols",
+                "bgp",
+                "address-family",
+                ("ipv4-unicast" | "ipv6-unicast") as af,
+                "network",
+                prefix,
+            ):
+                if "/" not in prefix:
+                    return False
+                append(
+                    self.family(af),
+                    "network",
+                    ip(prefix, "network", 4 if af == "ipv4-unicast" else 6),
+                )
             case ("set", "protocols", "bgp", "system-as", asn):
                 assign(self.bgp, "local-as", number(asn))
             case ("set", "protocols", "bgp", "parameters", "router-id", addr):
@@ -293,8 +413,17 @@ class Projection:
             return False
         if table == "DEVICE_METADATA" and key == "localhost" and set(fields) == {"hostname"}:
             assign(self.system, "hostname", fields["hostname"])
-        elif table == "NTP_SERVER" and not fields:
-            append(self.system, "ntp-server", ip(key))
+        elif table == "NTP_SERVER" and set(fields) <= {"server_address", "admin_state", "version"}:
+            if fields.get("server_address", key) != key:
+                raise ConfigError("Mismatched NTP server key")
+            options = {}
+            if "admin_state" in fields:
+                options["admin-state"] = fields["admin_state"]
+            if "version" in fields:
+                options["version"] = number(fields["version"])
+            self.ntp(key, **options)
+        elif table == "NTP" and key == "global" and set(fields) == {"src_intf"}:
+            assign(self.system, "ntp-source-interface", fields["src_intf"])
         elif (
             table == "PORT"
             and re.fullmatch("Ethernet[0-9]+", key)

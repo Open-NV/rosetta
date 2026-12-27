@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from opennv_rosetta import PLATFORMS, inspect, parse, translate
+from opennv_rosetta import PLATFORMS, inspect, parse, parse_xr_session, translate
 from tools.inventory import generate, read_features
 from tools.syntax_baseline import fingerprint
 
@@ -39,6 +39,13 @@ def test_research_regression(platform, case):
     assert snap.statements and snap.native() == text
     expected = BASELINE[platform][case["id"]]
     assert fingerprint(platform, text) == expected
+    if "xr_session" in expected:
+        session = parse_xr_session(text)
+        assert session.candidate == expected["xr_session"]["candidate"]
+        rendered = translate(platform, session.candidate)
+        assert "commit" not in rendered.split()
+        assert parse(platform, rendered) == session.candidate
+        assert parse_xr_session(rendered + session.boundary) == session
     if expected["typed"] is not None:
         assert parse(platform, translate(platform, expected["typed"])) == expected["typed"]
 

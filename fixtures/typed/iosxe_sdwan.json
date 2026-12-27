@@ -345,6 +345,139 @@
     }
   },
   {
+    "id": "vrf-declaration",
+    "native": "vrf definition 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "10",
+              "config": {
+                "name": "10"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv4",
+    "native": "vrf definition 10\n address-family ipv4\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "10",
+              "config": {
+                "name": "10",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv6",
+    "native": "vrf definition 10\n address-family ipv6\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "10",
+              "config": {
+                "name": "10",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv4-ipv6",
+    "native": "vrf definition 10\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "10",
+              "config": {
+                "name": "10",
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-0",
+    "native": "ip route vrf 10 198.51.100.0 255.255.255.0 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "10",
+              "prefix": "198.51.100.0/24",
+              "next-hop": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-1",
+    "native": "ip route vrf 10 198.51.100.0 255.255.255.0 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "10",
+              "prefix": "198.51.100.0/24",
+              "next-hop": "Null0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-2",
+    "native": "ipv6 route vrf 10 2001:db8:120::/48 2001:db8::1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "10",
+              "prefix": "2001:db8:120::/48",
+              "next-hop": "2001:db8::1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "static-0",
     "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\n",
     "expected": {
@@ -473,6 +606,52 @@
                 "config": {
                   "remote-as": 64512
                 }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-ipv4",
+    "native": "router bgp 64512\n address-family ipv4\n  network 192.0.2.0 mask 255.255.255.0\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "192.0.2.0/24"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-ipv6",
+    "native": "router bgp 64512\n address-family ipv6\n  network 2001:db8:1::/48\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "network": [
+                  "2001:db8:1::/48"
+                ]
               }
             ]
           }

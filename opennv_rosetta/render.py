@@ -6,13 +6,19 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
+from .bgp import PEER_ACTIVATION, network_line, render_families
+from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, validate
 from .parsers import parse
 from .switching import SWITCHES, trunk_commands
 
 
-def _cli(os, system, interfaces, vlans, routing, wan):
+def _ntp_options(system):
+    return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
+
+
+def _cli(os, system, interfaces, vlans, routing, wan, vrfs):
     lines = []
     xr = os == "iosxr"
     legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
@@ -31,10 +37,23 @@ def _cli(os, system, interfaces, vlans, routing, wan):
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    lines.extend(instances(os, vrfs))
     if servers := system.get("ntp-server"):
         if xr:
             lines.append("ntp")
-        lines.extend((" server " if xr else "ntp server ") + n for n in servers)
+        attributes = _ntp_options(system)
+        for server in servers:
+            cfg = attributes.get(server, {})
+            suffix = ""
+            if "vrf" in cfg:
+                if os != "nxos" or len(cfg) != 1:
+                    raise ConfigError("Unsupported NTP VRF combination")
+                suffix = " use-vrf " + cfg["vrf"]
+            if "version" in cfg:
+                suffix += f" version {cfg['version']}"
+            if cfg.get("prefer"):
+                suffix += " prefer"
+            lines.append((" server " if xr else "ntp server ") + server + suffix)
         if xr:
             lines.append("!")
     for row in vlans:
@@ -57,9 +76,7 @@ def _cli(os, system, interfaces, vlans, routing, wan):
             lines.append(" switchport mode " + cfg["mode"])
         if "access-vlan" in cfg:
             lines.append(f" switchport access vlan {cfg['access-vlan']}")
-        if {"trunk-allowed", "native-vlan", "channel-group", "edge-port"}.intersection(
-            cfg
-        ) and os not in SWITCHES:
+        if {"trunk-allowed", "native-vlan", "edge-port"}.intersection(cfg) and os not in SWITCHES:
             raise ConfigError("No switchport mapping for this target")
         if "native-vlan" in cfg:
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
@@ -72,7 +89,10 @@ def _cli(os, system, interfaces, vlans, routing, wan):
                 " spanning-tree port type edge" if os == "nxos" else " spanning-tree portfast"
             )
         if group := cfg.get("channel-group"):
-            lines.append(f" channel-group {group['id']} mode {group['mode']}")
+            if not xr and os not in SWITCHES:
+                raise ConfigError("No link aggregation mapping for this target")
+            keyword = "bundle id" if xr else "channel-group"
+            lines.append(f" {keyword} {group['id']} mode {group['mode']}")
         if "vrf" in cfg:
             vrf = {
                 "ios": "ip vrf forwarding",
@@ -96,6 +116,7 @@ def _cli(os, system, interfaces, vlans, routing, wan):
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
+    lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
     if xr and routes:
         lines.append("router static")
@@ -122,12 +143,19 @@ def _cli(os, system, interfaces, vlans, routing, wan):
         if "router-id" in cfg:
             command = "bgp router-id" if legacy or xr else "router-id"
             lines.append(f" {command} {cfg['router-id']}")
+        if cfg.get("log-neighbor-changes") and legacy:
+            lines.append(" bgp log-neighbor-changes")
+        for prefix in cfg.get("network", []):
+            if os not in PEER_ACTIVATION:
+                raise ConfigError("Target requires explicit address families")
+            lines.append(" " + network_line(os, prefix))
         for peer in bgp.get("neighbor", []):
             name, asn = peer["address"], peer["config"]["remote-as"]
             if xr or os == "nxos":
                 lines.extend([f" neighbor {name}", f"  remote-as {asn}"])
             else:
                 lines.append(f" neighbor {name} remote-as {asn}")
+        lines.extend(render_families(os, bgp))
         lines.append("!")
     return "".join(line + "\n" for line in lines)
 
@@ -138,8 +166,10 @@ def _vyos(system, interfaces, vlans, routing):
     lines = []
     if "hostname" in system:
         lines.append(f"set system host-name {system['hostname']}")
+    attributes = _ntp_options(system)
     for server in system.get("ntp-server", []):
-        lines.append(f"set service ntp server {server}")
+        suffix = " prefer" if attributes.get(server, {}).get("prefer") else ""
+        lines.append(f"set service ntp server {server}{suffix}")
     for row in interfaces:
         name = row["name"]
         if name != "lo" and not re.fullmatch("(eth|lan)[0-9]+", name):
@@ -163,6 +193,7 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set protocols static {kind} {route['prefix']} next-hop {route['next-hop']}")
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
+        lines.extend(render_families("vyos", bgp))
         lines.append(f"set protocols bgp system-as {cfg['local-as']}")
         if "router-id" in cfg:
             lines.append("set protocols bgp parameters router-id " + cfg["router-id"])
@@ -179,6 +210,14 @@ def _sonic(system, interfaces, vlans, routing):
         result["DEVICE_METADATA"] = {"localhost": {"hostname": system["hostname"]}}
     if "ntp-server" in system:
         result["NTP_SERVER"] = {n: {} for n in system["ntp-server"]}
+        for addr, cfg in _ntp_options(system).items():
+            fields = result["NTP_SERVER"][addr]
+            if "admin-state" in cfg:
+                fields["admin_state"] = cfg["admin-state"]
+            if "version" in cfg:
+                fields["version"] = str(cfg["version"])
+    if "ntp-source-interface" in system:
+        result["NTP"] = {"global": {"src_intf": system["ntp-source-interface"]}}
     for row in interfaces:
         cfg = row["config"]
         name = row["name"]
@@ -244,12 +283,15 @@ def translate(platform, candidate):
     )
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
+    vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
+        if vrfs:
+            raise ConfigError("SONiC VRF table mapping is required")
         result = _sonic(*args)
     elif platform == "vyos":
-        result = _vyos(*args)
+        result = "".join(line + "\n" for line in instances("vyos", vrfs)) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}).get("config", {}))
+        result = _cli(platform, *args, device.get("sd-wan", {}).get("config", {}), vrfs)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

@@ -1,0 +1,81 @@
+"""Network-instance declarations and explicitly scoped static route syntax."""
+
+from __future__ import annotations
+
+import re
+from ipaddress import ip_network
+
+from .model import ConfigError, ip
+
+HEADERS = {
+    "ios": "ip vrf",
+    "iosxe": "vrf definition",
+    "iosxe_sdwan": "vrf definition",
+    "nxos": "vrf context",
+    "iosxr": "vrf",
+    "eos": "vrf instance",
+}
+
+
+def declaration(platform, command):
+    head = HEADERS[platform] + " "
+    if command.startswith(head) and re.fullmatch(r"\S+", command[len(head) :]):
+        return command[len(head) :]
+    return None
+
+
+def validate_rd(rd):
+    # RFC 4364 section 4.2 allows a two-byte AS with a four-byte assigned
+    # number, or an IPv4 address/four-byte AS with a two-byte assigned number.
+    owner, sep, local = rd.partition(":")
+    if not sep or not re.fullmatch(r"0|[1-9][0-9]{0,9}", local):
+        raise ConfigError("Invalid route distinguisher")
+    if "." in owner:
+        ip(owner, family=4)
+        limit = 65535
+    elif re.fullmatch(r"[1-9][0-9]{0,9}", owner) and int(owner) <= 4294967295:
+        limit = 4294967295 if int(owner) <= 65535 else 65535
+    else:
+        raise ConfigError("Invalid route distinguisher administrator")
+    if int(local) > limit:
+        raise ConfigError("Route distinguisher value exceeds encoding width")
+
+
+def instances(platform, rows):
+    lines = []
+    for row in rows:
+        cfg = row["config"]
+        name = row["name"]
+        if platform == "vyos":
+            if set(cfg) != {"name", "table"}:
+                raise ConfigError("VyOS requires a unique routing table ID for the VRF")
+            lines.append(f"set vrf name {name} table {cfg['table']}")
+        elif platform in HEADERS:
+            lines.append(f"{HEADERS[platform]} {name}")
+            if "route-distinguisher" in cfg:
+                if platform not in {"ios", "iosxe", "nxos"}:
+                    raise ConfigError("No route distinguisher mapping in this context")
+                lines.append(" rd " + cfg["route-distinguisher"])
+            for af in cfg.get("address-family", []):
+                if platform not in {"iosxe", "iosxe_sdwan"}:
+                    raise ConfigError("Explicit VRF address family requires an IOS XE target")
+                lines.extend([" address-family " + af, " exit-address-family"])
+            lines.append("!")
+        else:
+            raise ConfigError("No VRF declaration mapping for this target")
+    return lines
+
+
+def render_vrf_routes(platform, rows):
+    if rows and platform not in {"ios", "iosxe", "iosxe_sdwan"}:
+        raise ConfigError("No VRF route mapping in this profile")
+    lines = []
+    for row in rows:
+        vrf = row["vrf"]
+        network = ip_network(row["prefix"])
+        hop = row["next-hop"]
+        if network.version == 4:
+            lines.append(f"ip route vrf {vrf} {network.network_address} {network.netmask} {hop}")
+        else:
+            lines.append(f"ipv6 route vrf {vrf} {network} {hop}")
+    return lines

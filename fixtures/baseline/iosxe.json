@@ -123,7 +123,25 @@
     "native_sha256": "7a5646572f0d1e7a946e511f45009839ddfb44c8aa0bfe159653fea986f7481a",
     "statements": 1,
     "syntax_sha256": "9df52085032e5fd8451974b92d89b2f7a68cc1205f0a97b6c858a2aa40b45895",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-ospf-network-type": {
     "native_sha256": "874564379abd46512f73c637ce19ab5e07c8b53766ec2535124169bad596e525",
@@ -212,7 +230,24 @@
     "native_sha256": "50c0e0e467e59c2147056e25ac343d444a8ababcd0bc027158726abc6713ccc7",
     "statements": 4,
     "syntax_sha256": "6ecc87ba68a9cc1a3f2f77a2463ccb7454e7161f094905221c5f6756dfa5591e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-RED",
+                "route-distinguisher": "64512:120"
+              },
+              "name": "LAB-RED"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-vrf-interface": {
     "native_sha256": "d81344b9e9589b6f3d85d7f07acc4a728e8c10d3c8ca8737de520d64f49a02c9",
@@ -243,6 +278,18 @@
     "native_sha256": "123a2f2d82b0afb776279d911cbbdbdf6e8647180b61e0819b4d42a0939f4f66",
     "statements": 1,
     "syntax_sha256": "af2c6d595403539bb02d560168cf5cbe44970867ee38307b62fb559117ff56ee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "10.30.0.0/16",
+              "vrf": "LAB-RED"
+            }
+          ]
+        }
+      }
+    }
   }
 }

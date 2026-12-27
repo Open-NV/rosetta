@@ -9,7 +9,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from opennv_rosetta import PLATFORMS, ConfigError, inspect, parse, translate
+from opennv_rosetta import PLATFORMS, ConfigError, inspect, parse, parse_xr_session, translate
 
 BASE = Path(__file__).resolve().parents[1]
 INV = BASE / "inventory"
@@ -91,7 +91,7 @@ def generate():
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
-        "[Per-feature test cases](matrix.csv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
+        "[Per-feature test cases](matrix.csv) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
         "",
         "| Code | Interpretation |",
         "|---|---|",
@@ -179,12 +179,12 @@ def generate():
     report = [
         "# Offline fixture coverage",
         "",
-        "Each typed vector supplies independent expected YANG data. Each research case carries a reference URL and the author's assumptions. The research column counts curated fragments. The strict column counts how many of those fragments also pass full typed parse and render. The remaining cases exercise native syntax inspection, including rejection by strict mode. No offline case establishes device acceptance.",
+        "Each typed vector supplies independent expected YANG data. Each research case carries a reference URL and the author's assumptions. The research column counts curated fragments. The strict column counts how many of those fragments also pass full typed parse and render. Candidate only means the IOS XR session reader separately preserved one plain final commit and round-tripped the candidate. Those sessions are excluded from the strict column. Other examples exercise native syntax inspection and rejection by strict mode. No offline case establishes device acceptance.",
         "",
-        "The [per-feature matrix](matrix.csv) identifies native cases and test gaps by platform. Each example has one primary objective. A blank cell means no primary fixture of that kind. Incidental commands and tests of a related feature do not qualify the whole family. The lab plan column uses the [inventory legend](README.md).",
+        "The [per-feature matrix](matrix.csv) identifies native cases and test gaps by platform. Each example has one primary objective. A blank cell means no primary fixture of that kind. Incidental commands and tests of a related feature do not qualify the whole family. The lab plan column uses the [inventory legend](README.md). Image references give the source lines in [virtual-evidence.psv](virtual-evidence.psv). Read each image separately. Vendor-published results, documented support, caveats, exclusions and local readbacks have different meanings. Missing evidence leaves the question open.",
         "",
-        "| Profile | Typed vectors | Research | Strict | Research topics |",
-        "|---|---:|---:|---:|---:|",
+        "| Profile | Typed vectors | Research | Strict | Candidate only | Research topics |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
     detail = []
     for p in PLATFORMS:
@@ -207,12 +207,19 @@ def generate():
                 state = "Typed"
             except ConfigError:
                 state = "Inspect only"
+                if p == "iosxr":
+                    try:
+                        translate(p, parse_xr_session(case["native"]).candidate)
+                    except ConfigError:
+                        pass
+                    else:
+                        state = "Candidate only"
             results[state] += 1
             detail.append(
                 f"| {case['id']} | {case['feature']} | {state} | [Source]({case['source']}) |"
             )
         report.append(
-            f"| {p} | [{len(typed)}](../fixtures/typed/{p}.json) | [{len(cases)}](../fixtures/research/{p}.json) | {results['Typed']} | {len(topics)} |"
+            f"| {p} | [{len(typed)}](../fixtures/typed/{p}.json) | [{len(cases)}](../fixtures/research/{p}.json) | {results['Typed']} | {results['Candidate only']} | {len(topics)} |"
         )
         detail.append("")
     yield INV / "coverage.md", "\n".join([*report, "", *detail])

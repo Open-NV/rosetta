@@ -90,6 +90,75 @@
     }
   },
   {
+    "id": "ntp-enabled",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"admin_state\": \"up\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "admin-state": "up"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-disabled",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"admin_state\": \"down\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "admin-state": "down"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-version-4",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"version\": \"4\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "version": 4
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "mtu-1500",
     "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"mtu\": \"1500\"\n    }\n  }\n}\n",
     "expected": {

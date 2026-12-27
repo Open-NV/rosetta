@@ -9,7 +9,34 @@
     "native_sha256": "ec37926c8357f1ec811bdeb8e3b22a63146d8d28f7e1bbbb304f8a28f03e0594",
     "statements": 4,
     "syntax_sha256": "caf2da13e405412662d6b833585a59de576311b195b52f0f0ca98d49b4ac24fa",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "192.0.2.0/24"
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "198.51.100.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-bgp-policy": {
     "native_sha256": "7e6050fa28cac96bf086204270bd983d416b7c346d9087965966ec9b875a8e44",
@@ -202,7 +229,35 @@
     "native_sha256": "bde7541aa04d99677cc93d0f9b834daf43edd48021a614d1bcc7a39a65e8b982",
     "statements": 3,
     "syntax_sha256": "33ff4d56e71c08143a199c65856b5cd400231f5d3fae3d617c44212536bcceef",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "eth6",
+                "vrf": "TENANT-A"
+              },
+              "name": "eth6"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "TENANT-A",
+                "table": 1001
+              },
+              "name": "TENANT-A"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-vrrp": {
     "native_sha256": "1ca92adc312488533c674dd207e69fc9123321537f72b915121fdc461965af83",

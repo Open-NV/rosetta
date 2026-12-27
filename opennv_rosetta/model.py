@@ -71,7 +71,22 @@ def validate(candidate):
     for server in system.get("ntp-server", []):
         if ip(server) != server:
             raise ConfigError("Use canonical NTP addresses")
+    for options in system.get("ntp-options", []):
+        if not options.get("config") or options["address"] not in system.get("ntp-server", []):
+            raise ConfigError("NTP options require an associated server and attributes")
+    from .bgp import validate_bgp
+    from .instances import validate_rd
     from .switching import allowed_vlans
+
+    tables = set()
+    for row in device.get("network-instances", {}).get("network-instance", []):
+        cfg = row["config"]
+        if "route-distinguisher" in cfg:
+            validate_rd(cfg["route-distinguisher"])
+        if "table" in cfg:
+            if cfg["table"] in tables:
+                raise ConfigError("Duplicate routing table ID")
+            tables.add(cfg["table"])
 
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
@@ -100,7 +115,14 @@ def validate(candidate):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix or ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
+    for row in routing.get("vrf-static-route", []):
+        prefix, hop = row["prefix"], row["next-hop"]
+        if ip(prefix, "network") != prefix or (
+            hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
+        ):
+            raise ConfigError("Use canonical VRF route keys")
     bgp = routing.get("bgp", {})
+    validate_bgp(bgp)
     if "router-id" in bgp.get("config", {}):
         ip(bgp["config"]["router-id"], family=4)
     for row in bgp.get("neighbor", []):
@@ -116,8 +138,13 @@ def validate(candidate):
 
 KEYS = {
     "interface": ("name",),
+    "network-instance": ("name",),
+    "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "neighbor": ("address",),
+    "afi-safi": ("name",),
+    "peer": ("address",),
+    "ntp-options": ("address",),
     "static-route": ("prefix", "next-hop"),
 }
 

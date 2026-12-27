@@ -90,6 +90,44 @@ def vectors(platform):
             ),
             system={"config": {"ntp-server": [addr]}},
         )
+    server = "192.0.2.123"
+    if not managed:
+        options = []
+        if platform != "sonic":
+            options.append(("prefer", {"prefer": True}))
+        if platform in {"ios", "iosxe", "iosxr", "nxos"}:
+            options.extend(
+                [
+                    ("version 3", {"version": 3}),
+                    ("version 4 prefer", {"version": 4, "prefer": True}),
+                ]
+            )
+        if platform == "nxos":
+            options.append(("use-vrf management", {"vrf": "management"}))
+        if platform == "sonic":
+            options.extend(
+                [
+                    ("enabled", {"admin-state": "up"}),
+                    ("disabled", {"admin-state": "down"}),
+                    ("version 4", {"version": 4}),
+                ]
+            )
+        for suffix, attrs in options:
+            fields = {key.replace("-", "_"): str(value) for key, value in attrs.items()}
+            yield case(
+                "ntp-" + suffix.replace(" ", "-"),
+                choose(
+                    ("ntp\n server " if xr else "ntp server ") + server + " " + suffix,
+                    "set service ntp server '" + server + "' prefer",
+                    {"NTP_SERVER": {server: fields}},
+                ),
+                system={
+                    "config": {
+                        "ntp-server": [server],
+                        "ntp-options": [{"address": server, "config": attrs}],
+                    }
+                },
+            )
     for mtu in (1500, 9000, 9216):
         yield iface(
             "mtu-" + str(mtu),
@@ -149,6 +187,70 @@ def vectors(platform):
     yield iface(
         "vrf", op + " " + vrf, "vrf " + vrf, {"INTERFACE": {port: {"vrf_name": vrf}}}, vrf=vrf
     )
+    if platform != "sonic":
+        instance_header = {
+            "ios": "ip vrf",
+            "iosxe": "vrf definition",
+            "iosxe_sdwan": "vrf definition",
+            "nxos": "vrf context",
+            "iosxr": "vrf",
+            "eos": "vrf instance",
+            "vyos": "set vrf name",
+        }[platform]
+        options = {"name": vrf}
+        tail = ""
+        if platform == "vyos":
+            options["table"] = 1001
+            tail = " table 1001"
+        yield case(
+            "vrf-declaration",
+            f"{instance_header} {vrf}{tail}",
+            **{"network-instances": {"network-instance": [{"name": vrf, "config": options}]}},
+        )
+        if platform in {"ios", "iosxe", "nxos"}:
+            for idx, rd in enumerate(("64512:65536", "65536:65535", "192.0.2.2:301")):
+                yield case(
+                    f"vrf-rd-{idx}",
+                    f"{instance_header} {vrf}\n rd {rd}",
+                    **{
+                        "network-instances": {
+                            "network-instance": [
+                                {"name": vrf, "config": {"name": vrf, "route-distinguisher": rd}}
+                            ]
+                        }
+                    },
+                )
+        if platform in {"iosxe", "iosxe_sdwan"}:
+            for family in (["ipv4"], ["ipv6"], ["ipv4", "ipv6"]):
+                sections = "".join(f"\n address-family {af}\n exit-address-family" for af in family)
+                yield case(
+                    "vrf-af-" + "-".join(family),
+                    f"{instance_header} {vrf}{sections}",
+                    **{
+                        "network-instances": {
+                            "network-instance": [
+                                {"name": vrf, "config": {"name": vrf, "address-family": family}}
+                            ]
+                        }
+                    },
+                )
+        if ios:
+            for idx, (command, prefix, hop) in enumerate(
+                (
+                    (
+                        f"ip route vrf {vrf} 198.51.100.0 255.255.255.0",
+                        "198.51.100.0/24",
+                        "192.0.2.1",
+                    ),
+                    (f"ip route vrf {vrf} 198.51.100.0 255.255.255.0", "198.51.100.0/24", "Null0"),
+                    (f"ipv6 route vrf {vrf} 2001:db8:120::/48", "2001:db8:120::/48", "2001:db8::1"),
+                )
+            ):
+                yield case(
+                    f"static-vrf-{idx}",
+                    f"{command} {hop}",
+                    routing={"vrf-static-route": [{"vrf": vrf, "prefix": prefix, "next-hop": hop}]},
+                )
     if platform in {"ios", "iosxe", "eos", "nxos", "sonic"}:
         for vid in (10, 110, 4094):
             vlan_name = f"LAB_{vid}"
@@ -290,6 +392,58 @@ def vectors(platform):
                     "neighbor": [{"address": peer, "config": {"remote-as": remote}}],
                 }
             },
+        )
+    if platform != "sonic":
+        for version, prefix in [(4, "192.0.2.0/24"), (6, "2001:db8:1::/48")]:
+            family = f"ipv{version}-unicast"
+            if platform == "vyos":
+                body = f"set protocols bgp system-as 64512\nset protocols bgp address-family {family} network {prefix}"
+            else:
+                suffix = " unicast" if platform in {"nxos", "iosxr"} else ""
+                net = "192.0.2.0 mask 255.255.255.0" if ios and version == 4 else prefix
+                body = f"router bgp 64512\n address-family ipv{version}{suffix}\n  network {net}"
+                if ios:
+                    body += "\n exit-address-family"
+            yield case(
+                f"origination-ipv{version}",
+                body,
+                routing={
+                    "bgp": {
+                        "config": {"local-as": 64512},
+                        "afi-safi": [{"name": family, "network": [prefix]}],
+                    }
+                },
+            )
+    if platform in {"ios", "iosxe", "eos"}:
+        body = "router bgp 64512\n neighbor 192.0.2.1 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.1 activate\n  neighbor 192.0.2.1 route-map EXPORT out"
+        if ios:
+            body += "\n exit-address-family"
+        yield case(
+            "policy-out",
+            body,
+            routing={
+                "bgp": {
+                    "config": {"local-as": 64512},
+                    "neighbor": [{"address": "192.0.2.1", "config": {"remote-as": 64513}}],
+                    "afi-safi": [
+                        {
+                            "name": "ipv4-unicast",
+                            "peer": [
+                                {
+                                    "address": "192.0.2.1",
+                                    "config": {"activate": True, "route-map-out": "EXPORT"},
+                                }
+                            ],
+                        }
+                    ],
+                }
+            },
+        )
+        network = "192.0.2.1 mask 255.255.255.255" if ios else "192.0.2.1/32"
+        yield case(
+            "origination-implicit",
+            f"router bgp 64512\n network {network}",
+            routing={"bgp": {"config": {"local-as": 64512, "network": ["192.0.2.1/32"]}}},
         )
     if managed:
         yield case(

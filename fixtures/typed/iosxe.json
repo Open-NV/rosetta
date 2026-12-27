@@ -92,6 +92,76 @@
     }
   },
   {
+    "id": "ntp-prefer",
+    "native": "ntp server 192.0.2.123 prefer\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-version-3",
+    "native": "ntp server 192.0.2.123 version 3\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "version": 3
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-version-4-prefer",
+    "native": "ntp server 192.0.2.123 version 4 prefer\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "version": 4,
+                  "prefer": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "mtu-1500",
     "native": "interface GigabitEthernet1\n mtu 1500\n!\n",
     "expected": {
@@ -361,6 +431,196 @@
                 "name": "GigabitEthernet1",
                 "vrf": "VrfBlue"
               }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-declaration",
+    "native": "vrf definition VrfBlue\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-rd-0",
+    "native": "vrf definition VrfBlue\n rd 64512:65536\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "route-distinguisher": "64512:65536"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-rd-1",
+    "native": "vrf definition VrfBlue\n rd 65536:65535\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "route-distinguisher": "65536:65535"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-rd-2",
+    "native": "vrf definition VrfBlue\n rd 192.0.2.2:301\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "route-distinguisher": "192.0.2.2:301"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv4",
+    "native": "vrf definition VrfBlue\n address-family ipv4\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv6",
+    "native": "vrf definition VrfBlue\n address-family ipv6\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-af-ipv4-ipv6",
+    "native": "vrf definition VrfBlue\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "VrfBlue",
+              "config": {
+                "name": "VrfBlue",
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-0",
+    "native": "ip route vrf VrfBlue 198.51.100.0 255.255.255.0 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "VrfBlue",
+              "prefix": "198.51.100.0/24",
+              "next-hop": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-1",
+    "native": "ip route vrf VrfBlue 198.51.100.0 255.255.255.0 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "VrfBlue",
+              "prefix": "198.51.100.0/24",
+              "next-hop": "Null0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-vrf-2",
+    "native": "ipv6 route vrf VrfBlue 2001:db8:120::/48 2001:db8::1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "vrf": "VrfBlue",
+              "prefix": "2001:db8:120::/48",
+              "next-hop": "2001:db8::1"
             }
           ]
         }
@@ -887,6 +1147,107 @@
                 }
               }
             ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-ipv4",
+    "native": "router bgp 64512\n address-family ipv4\n  network 192.0.2.0 mask 255.255.255.0\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "192.0.2.0/24"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-ipv6",
+    "native": "router bgp 64512\n address-family ipv6\n  network 2001:db8:1::/48\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "network": [
+                  "2001:db8:1::/48"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-out",
+    "native": "router bgp 64512\n neighbor 192.0.2.1 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.1 activate\n  neighbor 192.0.2.1 route-map EXPORT out\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.1",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ],
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.1",
+                    "config": {
+                      "activate": true,
+                      "route-map-out": "EXPORT"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-implicit",
+    "native": "router bgp 64512\n network 192.0.2.1 mask 255.255.255.255\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "network": [
+                "192.0.2.1/32"
+              ]
+            }
           }
         }
       }

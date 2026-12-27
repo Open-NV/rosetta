@@ -42,13 +42,82 @@
     "native_sha256": "a280ec6e9434e3f435f5631c28845aa7338720e8b00c942e2a0a6685b7457c40",
     "statements": 6,
     "syntax_sha256": "a21ab0adc634ba479178dcf566a908d03a958ec163686106b1d80ee5b8a2fdbd",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "192.0.2.0/24"
+                ],
+                "peer": [
+                  {
+                    "address": "198.51.100.1",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "198.51.100.1",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-ipv6-neighbor": {
     "native_sha256": "7cd86872b5727408cb8546b682059f3ff1bd060b7bccc4ef0bd832b5b5270821",
     "statements": 5,
     "syntax_sha256": "f6e1fcf9d8561000bf06069c2187546ad81abb623a9f7427876232a446af81af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "network": [
+                  "2001:db8:120::/48"
+                ],
+                "peer": [
+                  {
+                    "address": "2001:db8:0:1::2",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:0:1::2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-peer-group": {
     "native_sha256": "64f8bfcf13cf1dd8316ba7329fac6bd5e091fe28fcaad0e72c831f52d1462a0e",
@@ -135,7 +204,26 @@
     "native_sha256": "e1ef9a9d7fcc2e9b9aa2462a64bfe454bf104ec81645ca14c282ea8c681417d0",
     "statements": 2,
     "syntax_sha256": "1c082e59e1231c7efd1f6dd62ca1f34db2c7bf41f71eb63b2e92b4516d772af8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123",
+              "192.0.2.124"
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-ospf-authentication": {
     "native_sha256": "f397377d157808205cb8d70c8de2a3b69f74bb53601b6425325be87fcbf27783",
@@ -339,7 +427,35 @@
     "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",
     "statements": 5,
     "syntax_sha256": "6bb7c9c5ce245122fc515bb833657bb0c0d26426f8e6a7761e2f4c4dd4075945",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "name": "Ethernet9",
+                "routed": true,
+                "vrf": "TENANT-A"
+              },
+              "name": "Ethernet9"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "TENANT-A"
+              },
+              "name": "TENANT-A"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-vrrp": {
     "native_sha256": "48934f535941de03cef171064eb8131c0cf6236c614a1b9a023ba7ac0bc40713",

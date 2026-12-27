@@ -124,7 +124,26 @@
     "native_sha256": "439f9173d10bc401caa9935a79729739ef7c5519655061545f2056fa08199314",
     "statements": 2,
     "syntax_sha256": "f068f3a2d64f93c2c60a6489c149a4d7ae887d85dbe51066f4716ba6e892b1b7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "admin-state": "up"
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ],
+            "ntp-source-interface": "Management0"
+          }
+        }
+      }
+    }
   },
   "sonic-port-basic": {
     "native_sha256": "f2dbf6ff04571379130e0330be3c2578b2f288049077d28f16056750ce810626",

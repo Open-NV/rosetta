@@ -176,7 +176,25 @@
     "native_sha256": "1576ccc4af42b86a0767adc91b3357bb9a9400beb5bae16e4ac953c29490c9b4",
     "statements": 1,
     "syntax_sha256": "0f851e9b7144cf11315045422bbef42dfdb42903bcd61f8b58d56a5fa5f9e174",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "vrf": "management"
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-ospf-feature": {
     "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
@@ -388,6 +406,20 @@
     "native_sha256": "8ac6401caa31e6cb40513c82de0b56dd8ff933d76dbd6735a18d288a27546683",
     "statements": 2,
     "syntax_sha256": "1e828385691a4aa3034792f5848d6f1dcc9d119b5caa8957e8c54268cde78ad8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-RED",
+                "route-distinguisher": "64512:120"
+              },
+              "name": "LAB-RED"
+            }
+          ]
+        }
+      }
+    }
   }
 }

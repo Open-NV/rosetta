@@ -170,13 +170,42 @@
     "native_sha256": "197683a4151a550f3c4bc345c687aaced337893ac7b8ec79f1fb6d38557c535f",
     "statements": 5,
     "syntax_sha256": "92bbf77337eedadcbbe009641ba6f624aebef279d25af51f01311d1f2e9ce37a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "10"
+              },
+              "name": "10"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-static-route-service-vrf": {
     "native_sha256": "1da189b16a7df583c28e8411ad410769d441a650f3df27166ff6f50f0a783657",
     "statements": 1,
     "syntax_sha256": "32c64400d3ffe8453b03ae320cc3d2f5da7d2aa2a9ca0e9195bf33ddb79e223a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "10.10.10.2",
+              "prefix": "10.20.0.0/16",
+              "vrf": "10"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-syslog-manager-template": {
     "native_sha256": "b9f6a4432c07fc27f51bb94e7c59fc5824dbe5b738b8ceae2326a1be0f496145",

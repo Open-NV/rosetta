@@ -7,7 +7,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from opennv_rosetta import PLATFORMS, ConfigError, inspect, parse, translate
+from opennv_rosetta import PLATFORMS, ConfigError, inspect, parse, parse_xr_session, translate
 
 BASE = Path(__file__).resolve().parents[1] / "fixtures"
 
@@ -27,6 +27,14 @@ def fingerprint(platform, text):
         result["typed"] = model
     except ConfigError:
         result["typed"] = None
+        if platform == "iosxr":
+            try:
+                session = parse_xr_session(text)
+                translate(platform, session.candidate)
+            except ConfigError:
+                pass
+            else:
+                result["xr_session"] = asdict(session)
     return result
 
 

@@ -37,6 +37,35 @@ module opennv-rosetta {
         }
         leaf hostname { type identifier; }
         leaf-list ntp-server { type ip-literal; ordered-by user; }
+        list ntp-options {
+          key "address";
+          leaf address { type leafref { path "../../ntp-server"; } }
+          container config {
+            leaf prefer { type boolean; }
+            leaf vrf { type identifier; }
+            leaf version { type uint8 { range "1..4"; } }
+            leaf admin-state { type enumeration { enum up; enum down; } }
+          }
+        }
+        leaf ntp-source-interface { type identifier; }
+      }
+    }
+    container network-instances {
+      list network-instance {
+        key "name";
+        leaf name { type leafref { path "../config/name"; } }
+        container config {
+          leaf name { type identifier; mandatory true; }
+          leaf route-distinguisher {
+            type string { length "3..32"; }
+            description "RFC 4364 route distinguisher in administrator:number notation.";
+          }
+          leaf-list address-family {
+            type enumeration { enum ipv4; enum ipv6; }
+            ordered-by user;
+          }
+          leaf table { type uint32 { range "1..4294967295"; } }
+        }
       }
     }
     container interfaces {
@@ -91,6 +120,13 @@ module opennv-rosetta {
       }
     }
     container routing {
+      list vrf-static-route {
+        key "vrf prefix next-hop";
+        description "Routes may refer to pre-existing VRFs outside the fragment.";
+        leaf vrf { type identifier; }
+        leaf prefix { type prefix; }
+        leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; } } }
+      }
       list static-route {
         key "prefix next-hop";
         leaf prefix { type prefix; }
@@ -101,6 +137,22 @@ module opennv-rosetta {
         container config {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
           leaf router-id { type ip-literal; }
+          leaf log-neighbor-changes { type boolean; }
+          leaf-list network { type prefix; ordered-by user; }
+        }
+        list afi-safi {
+          key "name";
+          leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+          leaf-list network { type prefix; ordered-by user; }
+          list peer {
+            key "address";
+            leaf address { type leafref { path "../../../neighbor/address"; } }
+            container config {
+              leaf activate { type boolean; }
+              leaf route-map-in { type identifier; }
+              leaf route-map-out { type identifier; }
+            }
+          }
         }
         list neighbor {
           key "address";

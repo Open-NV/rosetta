@@ -33,19 +33,93 @@
     "native_sha256": "10fedf9863e8180f7fc323691d6cff93c34205e559136bce5341936910f9f064",
     "statements": 6,
     "syntax_sha256": "04f2274f322568d5591156ddde40987ab5a69d34e40e94745a6d31395750f675",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "address": [
+                    "198.51.100.1/30"
+                  ],
+                  "description": "LAB-LAG",
+                  "name": "Bundle-Ether10"
+                },
+                "name": "Bundle-Ether10"
+              },
+              {
+                "config": {
+                  "channel-group": {
+                    "id": 10,
+                    "mode": "active"
+                  },
+                  "name": "GigabitEthernet0/0/0/2"
+                },
+                "name": "GigabitEthernet0/0/0/2"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-bundle-member": {
     "native_sha256": "5c9f1259beb30b3024bf120b053628fa4cae73fd34435b0ea051b713590993ad",
     "statements": 3,
     "syntax_sha256": "b26a4170e686c342f549f8cb5b34cd65626f7855cb7e151268d22ec61ac65688",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "channel-group": {
+                    "id": 10,
+                    "mode": "active"
+                  },
+                  "name": "HundredGigE0/0/0/0"
+                },
+                "name": "HundredGigE0/0/0/0"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-interface-ipv4": {
     "native_sha256": "a199f4ef80c0e2c8cf343e37dde6894316eabddcd9d9c8b0479b4dcdf052b1d7",
     "statements": 5,
     "syntax_sha256": "54aaf7c2a99c6435d0676a2d7139ef4d3fe9ba2732e23a8ba5829cf7308ac8ac",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": " commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "address": [
+                    "192.0.2.1/30"
+                  ],
+                  "description": "LAB-PEER",
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0"
+                },
+                "name": "GigabitEthernet0/0/0/0"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-ipv6-prefix-set": {
     "native_sha256": "42c17885cf13e108fce47d9d5d3487c4595f30bcb8accfb17228f642aff1fe34",
@@ -69,13 +143,55 @@
     "native_sha256": "641657f0297e0e08a6b14b082ace5a249b485828a289e46336a5f82a50364950",
     "statements": 3,
     "syntax_sha256": "bce95b2df03e57a6acb5cc34aeeb3e3973a00bffd65a4ee3696a024380f903d9",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "address": [
+                    "192.0.2.100/32"
+                  ],
+                  "name": "Loopback100"
+                },
+                "name": "Loopback100"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-macsec-fallback-chain": {
     "native_sha256": "646a6bb884351f9448a72ef128f10525fa51ae036ce48bcd247f0babeac78671",
     "statements": 3,
     "syntax_sha256": "e6543004520f9d94cbb99b7dfbfffc423d4ccb38c89119c202e98ccea4e0243f",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "macsec": {
+                    "fallback-key-chain": "LAB-MKA-BACKUP",
+                    "key-chain": "LAB-MKA",
+                    "policy": "LAB-MACSEC"
+                  },
+                  "name": "HundredGigE0/1/0/0"
+                },
+                "name": "HundredGigE0/1/0/0"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-macsec-policy": {
     "native_sha256": "e39d6d789136e696c88e53d96fecf3cde1577f255219a37b839e96541a517318",
@@ -87,13 +203,56 @@
     "native_sha256": "1bf81e46a275dd058bd5785a596e6db15fba46fd213698d572129a80496aedac",
     "statements": 3,
     "syntax_sha256": "59807abd73add866c0635f000e96f951958eca90984282ef517003d2023dce0c",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "macsec": {
+                    "key-chain": "LAB-MKA",
+                    "policy": "LAB-MACSEC"
+                  },
+                  "name": "HundredGigE0/1/0/0"
+                },
+                "name": "HundredGigE0/1/0/0"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-ntp-server": {
     "native_sha256": "90990a850879a3fc1d517b6bd37334110d8f219cb97d8efb10fa65f61496cec5",
     "statements": 3,
     "syntax_sha256": "fe7e7590dad7398ea93c64d6872ec8cd25461231d7d9c6a1acf9df2680877778",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "ntp-options": [
+                {
+                  "address": "192.0.2.123",
+                  "config": {
+                    "prefer": true
+                  }
+                }
+              ],
+              "ntp-server": [
+                "192.0.2.123"
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-ospf-area-interface": {
     "native_sha256": "b708571e1bd3628fe275a4aa00833b3efb57ef5c5db7a5c6ecaf33050646bf02",

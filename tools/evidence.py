@@ -24,6 +24,8 @@ VECTOR_FEATURE = {
     "trunk": "Trunk VLANs",
     "static": "Static routes",
     "bgp": "Neighbors",
+    "origination": "Origination",
+    "policy": "Policy attachment",
     "system": "Mode and onboarding",
     "macsec": "MACsec policy",
     "edge": "STP edge protection",
@@ -42,6 +44,41 @@ def typed_feature(case):
     return VECTOR_FEATURE[vector.split("-")[0]]
 
 
+def image_evidence(rows):
+    indexed = defaultdict(list)
+    features = {row["feature"]: row for row in rows}
+    with (BASE / "inventory/virtual-evidence.psv").open() as stream:
+        for i, item in enumerate(csv.DictReader(stream, delimiter="|"), start=2):
+            platform = item["platform"]
+            grade = item["evidence"]
+            if platform not in PLATFORMS or grade not in {
+                "documented",
+                "caveat",
+                "vendor-pass",
+                "excluded",
+                "local-readback",
+            }:
+                raise ValueError(f"Unknown virtual evidence at line {i}")
+            source = item["source"]
+            if grade == "local-readback":
+                path = (BASE / "inventory" / source).resolve()
+                if not path.is_relative_to(BASE / "fixtures/captures") or not path.is_file():
+                    raise ValueError("Missing local capture")
+            elif not source.startswith("https://"):
+                raise ValueError("Missing vendor source")
+            for key in item["feature"].split(","):
+                if key not in features:
+                    raise ValueError(f"Unknown feature {key}")
+                indexed[platform, key].append((grade, item["image"], i))
+    for feature, row in features.items():
+        for platform in PLATFORMS:
+            if row[platform] in {"T", "X"}:
+                required = {"T": "vendor-pass", "X": "excluded"}.get(row[platform])
+                if required and required not in {kind for kind, _, _ in indexed[platform, feature]}:
+                    raise ValueError(f"Missing evidence {platform} {feature}")
+    return indexed
+
+
 def matrix(rows):
     """One row per platform/family. Link only explicit primary coverage."""
     with (BASE / "inventory/research-map.psv").open() as stream:
@@ -49,6 +86,7 @@ def matrix(rows):
     mapping = {row["case_id"]: row["primary_feature"] for row in pairs}
     if len(mapping) != len(pairs):
         raise ValueError("Duplicate research case mapping")
+    observations = image_evidence(rows)
     result = io.StringIO()
     writer = csv.writer(result, lineterminator="\n")
     writer.writerow(
@@ -57,28 +95,35 @@ def matrix(rows):
             "domain",
             "feature",
             "lab_plan",
+            "image_evidence",
+            "virtual_evidence_lines",
             "typed_vectors",
             "typed_research",
+            "candidate_only_research",
             "inspect_only_research",
         )
     )
     for platform in PLATFORMS:
-        indexed = defaultdict(lambda: [[], [], []])
+        indexed = defaultdict(lambda: [[], [], [], []])
         for case in json.loads((BASE / f"fixtures/typed/{platform}.json").read_text()):
             indexed[typed_feature(case)][0].append(case["id"])
         for case_id, case in json.loads(
             (BASE / f"fixtures/baseline/{platform}.json").read_text()
         ).items():
-            indexed[mapping.pop(case_id)][1 if case["typed"] is not None else 2].append(case_id)
+            column = 1 if case["typed"] is not None else 2 if "xr_session" in case else 3
+            indexed[mapping.pop(case_id)][column].append(case_id)
         for row in rows:
             feature = row["feature"]
-            ids = indexed.pop(feature, [[], [], []])
+            ids = indexed.pop(feature, [[], [], [], []])
+            observed = observations[platform, feature]
             writer.writerow(
                 (
                     platform,
                     row["domain"],
                     feature,
                     row[platform],
+                    " / ".join(f"{image} ({grade})" for grade, image, _ in observed),
+                    " ".join(str(i) for _, _, i in observed),
                     *(" ".join(sorted(group)) for group in ids),
                 )
             )

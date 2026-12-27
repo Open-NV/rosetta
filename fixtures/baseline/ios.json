@@ -44,7 +44,43 @@
     "native_sha256": "235e63c0ec91a8119d90c4b9a8c353bd0aa91dfdc9709ff84b979b7b129bc786",
     "statements": 8,
     "syntax_sha256": "44d716ae64e954ca15bc315b33dfb3d5034e896741a586b37465cd666661911e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "10.20.0.0/16"
+                ],
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "route-map-out": "LAB-OUT"
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "log-neighbor-changes": true
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-bgp-route-map-in": {
     "native_sha256": "2297f392c8da8bdae7cef3a4868edc742b7077245029476ec219037011545a40",
@@ -152,7 +188,25 @@
     "native_sha256": "7a5646572f0d1e7a946e511f45009839ddfb44c8aa0bfe159653fea986f7481a",
     "statements": 1,
     "syntax_sha256": "9df52085032e5fd8451974b92d89b2f7a68cc1205f0a97b6c858a2aa40b45895",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.123",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-ospf-area": {
     "native_sha256": "f975df1847895c21ef096147f77c8cb8f8ebd2160d2af2cfac1347684a0dc9fd",
