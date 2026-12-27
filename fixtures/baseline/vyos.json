@@ -261,7 +261,25 @@
     "native_sha256": "e0c9afc6bbdfb726059531702d68df5e315210d686f39cde6c885fd9d5ad46f6",
     "statements": 3,
     "syntax_sha256": "7a1d8988c6728a503928d1d07c25f1bc2a8a983391edf407490ff3df6997879c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-LAB",
+                "kind": "named-profile",
+                "multiplier": 3,
+                "name": "LAB",
+                "profile": "vyos",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-bgp-bmp-monitor-target": {
     "native_sha256": "10897b7c9e7b09f235fd6c956880f75b2e8ce91352fa85ad64f39a524c73f688",
@@ -1028,7 +1046,28 @@
     "native_sha256": "4a3c81f5a28d0609749f93e260026dff5ebecf7e2c0c0ed056d3a0dbb0da6fe7",
     "statements": 2,
     "syntax_sha256": "e3249a7fce7e8e7fa3b799175b2205a042c1397dfb9b2d1ed17ecc0ec3a33fa9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "default",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "eth6",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "net": [
+                "49.0001.1920.0200.2010.00"
+              ],
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-lldp": {
     "native_sha256": "e16189cba7b21c303fbcf0471a5ca3096c3500cd42b3d91741f59cc18fb94029",

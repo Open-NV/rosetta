@@ -452,13 +452,76 @@
     "native_sha256": "4d7fd7a2e499f1b9888c9a1fdf712d13407b74933986c5bb245a28b749bb3cd2",
     "statements": 3,
     "syntax_sha256": "5f43d85797ac6b6fd2b200198dc1dbe148dd4945ba454f86209fc0cdad0e8e13",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/20"
+              },
+              "name": "Ethernet1/20"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet1/20",
+                "interface": "Ethernet1/20",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "nxos",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bfd"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bfd-short-interface": {
     "native_sha256": "9f320f04cf9d2c8857dc1e6dbcb97f3caa7b5bb925762b7969262c42a3e849d0",
     "statements": 2,
     "syntax_sha256": "38df16a195443a5777d4e096fc351c090304cc57a7f8ac07ceec2fdf5914b436",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/27"
+              },
+              "name": "Ethernet1/27"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet1/27",
+                "interface": "Ethernet1/27",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "nxos",
+                "receive-interval-ms": 100,
+                "transmit-interval-ms": 100
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-address-family": {
     "native_sha256": "6e58fe34de44d53417eb174cda736f6b90565d66510f5fbe2aa7b8a1d79631f1",

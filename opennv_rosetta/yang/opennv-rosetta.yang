@@ -972,6 +972,43 @@ module opennv-rosetta {
       }
     }
     container routing {
+      container bfd {
+        description "Strict native BFD constructs; no session state is inferred.";
+        list setting {
+          key "id";
+          leaf id { type identifier; }
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; enum vyos; }
+            mandatory true;
+          }
+          leaf kind {
+            type enumeration { enum interface-timers; enum protocol-binding; enum interface-detection; enum named-profile; enum peer-session; }
+            mandatory true;
+          }
+          leaf interface { type identifier; }
+          leaf name { type identifier; }
+          leaf protocol { type enumeration { enum ospfv2; } }
+          leaf process-id { type identifier; }
+          leaf scope { type enumeration { enum all-interfaces; } }
+          leaf mode { type enumeration { enum ietf; } }
+          leaf ipv4-fast-detect { type boolean; }
+          leaf ipv6-fast-detect { type boolean; }
+          leaf transmit-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
+          leaf receive-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
+          leaf multiplier { type uint16 { range "1..255"; } }
+          leaf peer { type ip-literal; }
+          leaf source-address { type ip-literal; }
+          leaf multihop { type boolean; }
+          leaf echo-mode { type boolean; }
+          leaf echo-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
+          leaf passive { type boolean; }
+          leaf shutdown { type boolean; }
+          leaf profile-name { type identifier; }
+          leaf minimum-ttl { type uint8 { range "1..254"; } }
+          leaf source-interface { type identifier; }
+          leaf vrf { type identifier; }
+        }
+      }
       list sonic-vrrp {
         key "interface family vrid";
         description
@@ -1235,6 +1272,40 @@ module opennv-rosetta {
               leaf load { type uint8 { range "1..255"; } }
               leaf mtu { type uint16 { range "1..65535"; } }
             }
+          }
+        }
+      }
+      list isis-process {
+        key id;
+        description "Profile-bound native IS-IS subset; NET contents are validated by opennv_rosetta.isis.";
+        leaf id { type identifier; }
+        leaf profile { type cli-profile; mandatory true; }
+        leaf-list net { type string { length "8..80"; } min-elements 1; }
+        leaf level {
+          type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
+        }
+        leaf metric-style { type enumeration { enum wide; } }
+        leaf-list address-family {
+          type enumeration { enum ipv4-unicast; enum ipv6-unicast; }
+        }
+        leaf-list passive-interface { type identifier; }
+        list interface {
+          key name;
+          leaf name { type identifier; }
+          leaf enabled { type boolean; mandatory true; }
+          leaf circuit-type {
+            type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
+          }
+          leaf metric { type uint32 { range "1..16777215"; } }
+          leaf metric-level-1 { type uint32 { range "1..16777215"; } }
+          leaf metric-level-2 { type uint32 { range "1..16777215"; } }
+          leaf network-type { type enumeration { enum point-to-point; } }
+          leaf passive { type boolean; }
+          leaf passive-level {
+            type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
+          }
+          leaf-list address-family {
+            type enumeration { enum ipv4-unicast; enum ipv6-unicast; }
           }
         }
       }

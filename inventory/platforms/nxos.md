@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **157** have primary examples, **61** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2592) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Inspect 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/nxos.json#L1102) · [Inspect 3](../../fixtures/research/nxos.json#L899) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Inspect 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | — | — | [Inspect 4](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |

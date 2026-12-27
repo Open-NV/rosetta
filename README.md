@@ -21,6 +21,8 @@ The eight target profiles have different evidence and implementation coverage.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
 - [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.
+- [BFD](docs/bfd.md) distinguishes timer settings, protocol bindings and explicit peers.
+- [IS-IS](docs/isis.md) covers NETs, native levels, interface membership and metrics across six profiles.
 - [EIGRP profiles](docs/eigrp.md) cover Cisco process, family, VRF, interface and topology forms.
 - [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles.
 - [IPv6 neighbor discovery](docs/neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
@@ -29,7 +31,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [AAA server configuration](docs/aaa-servers.md) models non-secret RADIUS and TACACS+ endpoints, groups and selected transport options.
-- [NAT44 profiles](docs/nat44.md) preserves the native match and translation settings of static, pool, interface and selected service mappings.
+- [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.

@@ -9,6 +9,7 @@ from ipaddress import ip_interface, ip_network
 from . import (
     aaa_servers,
     acl,
+    bfd,
     bgp_controls,
     bgp_templates,
     bmp,
@@ -17,6 +18,7 @@ from . import (
     encapsulation,
     fhrp,
     filter_native,
+    isis,
     management,
     nat44,
     neighbor_discovery,
@@ -61,6 +63,17 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     lines = []
     xr = os == "iosxr"
     legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+    isis_links = isis.attachments(os, routing.get("isis-process", []))
+    bfd_interfaces = {}
+    bfd_processes = {}
+    if config := routing.get("bfd"):
+        bfd.validate(config, os)
+        for setting in config["setting"]:
+            children = bfd.children(setting)
+            if "interface" in setting:
+                bfd_interfaces[setting["interface"]] = children
+            else:
+                bfd_processes["router ospf " + setting["process-id"]] = children
     if os == "iosxe_sdwan":
         if wan or "hostname" in system:
             lines.append("system")
@@ -131,6 +144,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             if "lldp-" + action in cfg:
                 keyword = "" if cfg["lldp-" + action] else "no "
                 lines.append(f" {keyword}lldp {action}")
+
         lines.extend(eigrp.interface_lines(cfg))
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
@@ -149,6 +163,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
+        lines.extend(bfd_interfaces.pop(row["name"], []))
+        lines.extend(isis_links.pop(row["name"], []))
         if "mode" in cfg:
             lines.append(" switchport mode " + cfg["mode"])
         if "access-vlan" in cfg:
@@ -200,7 +216,14 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     lines.extend(sdwan.lines(overlay))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
-    lines.extend(ospf.settings(os, routing.get("ospfv2-process", [])))
+    lines.extend(isis.settings(os, routing.get("isis-process", [])))
+    for ospf_line in ospf.settings(os, routing.get("ospfv2-process", [])):
+        lines.append(ospf_line)
+        lines.extend(bfd_processes.pop(ospf_line, []))
+    if isis_links:
+        raise ConfigError("IS-IS attachment requires a matching interface")
+    if bfd_interfaces or bfd_processes:
+        raise ConfigError("BFD requires a matching interface or routing process")
     lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
@@ -305,7 +328,10 @@ def _vyos(system, interfaces, vlans, routing):
             lines.append(base + " disable")
         if cfg.get("enabled") is True:
             raise ConfigError("Explicit VyOS enable requires a delete operation")
+    if "bfd" in routing:
+        lines.extend(bfd.render("vyos", routing["bfd"]))
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
+    lines.extend(isis.settings("vyos", routing.get("isis-process", [])))
     lines.extend(ospfv3.settings("vyos", routing.get("ospfv3-process", [])))
     for route in routing.get("static-route", []):
         kind = "route6" if ":" in route["prefix"] else "route"
@@ -528,6 +554,8 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    if "bfd" in args[3]:
+        bfd.validate(args[3]["bfd"], platform)
     translation = device.get("nat44")
     if (translation and translation["profile"] != platform) or any(
         role["profile"] != platform for row in args[1] if (role := row["config"].get("nat44-role"))

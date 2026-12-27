@@ -84,10 +84,12 @@ def validate(candidate):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
     from . import (
+        bfd,
         bmp,
         dhcp_relay,
         eigrp,
         fhrp,
+        isis,
         nat44,
         neighbor_discovery,
         ospfv3,
@@ -111,6 +113,12 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     nat44.validate(device)
+    isis.validate(
+        device.get("routing", {}).get("isis-process", []),
+        nxos_feature="isis" in system.get("nxos-feature", []),
+    )
+    if "bfd" in device.get("routing", {}):
+        bfd.validate_parents(device)
     validate_management(system)
     if "aaa-servers" in device:
         from .aaa_servers import from_candidate
@@ -314,6 +322,7 @@ KEYS = {
     "ospfv3-range": ("area", "prefix"),
     "ospfv3-link": ("name",),
     "eigrp-process": ("id",),
+    "isis-process": ("id",),
     "eigrp-family": ("family", "vrf"),
     "eigrp-network": ("address", "wildcard"),
     "eigrp-interface": ("name",),
@@ -390,6 +399,12 @@ def merge(candidate, running):
             modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
             if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):
                 raise ConfigError("Cannot merge different routing process profiles")
+        if member == "isis-process":
+            modes = {r["id"]: r["profile"] for r in old}
+            if any(r["id"] in modes and modes[r["id"]] != r["profile"] for r in new):
+                raise ConfigError("Cannot merge different IS-IS process profiles")
+        if member == "bfd" and isinstance(new, dict) and old != new:
+            raise ConfigError("Review BFD session changes separately")
         if member in {"nat44", "nat44-role"} and old != new:
             raise ConfigError("Review replacement of NAT44 policy separately")
         if member == "aaa-servers" and old != new:

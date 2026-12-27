@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **68** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **70** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -159,14 +159,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2403) · [Strict 1](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Inspect 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L689) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Inspect 1](../../fixtures/research/iosxe.json#L696) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 1](../../fixtures/research/iosxe.json#L696) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Inspect 1](../../fixtures/research/iosxe.json#L703) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-iosxe-eigrp) | [Strict 4](../../fixtures/research/iosxe.json#L710) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-ospfv2) | [Vector 7](../../fixtures/typed/iosxe.json#L743) · [Strict 1](../../fixtures/research/iosxe.json#L17) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxe-ospfv3) | [Vector 5](../../fixtures/typed/iosxe.json#L638) · [Strict 1](../../fixtures/research/iosxe.json#L717) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-iosxe-ospf-areas) | [Strict 1](../../fixtures/research/iosxe.json#L1109) · [Inspect 2](../../fixtures/research/iosxe.json#L1095) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L185) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | — | [Path](../schema/search.md#match-iosxe-is-is) | [Inspect 1](../../fixtures/research/iosxe.json#L724) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | — | [Path](../schema/search.md#match-iosxe-is-is) | [Strict 1](../../fixtures/research/iosxe.json#L724) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Inspect 1](../../fixtures/research/iosxe.json#L731) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-iosxe-redistribution) | [Inspect 1](../../fixtures/research/iosxe.json#L738) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1038) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |

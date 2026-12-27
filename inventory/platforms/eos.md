@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **54** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **56** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -158,14 +158,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2116) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-eos-policy-based-routing) | [Inspect 2](../../fixtures/research/eos.json#L808) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-eos-bfd) | [Inspect 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | V | — | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L618) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 2](../../fixtures/research/eos.json#L836) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | [Strict 2](../../fixtures/research/eos.json#L843) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | — | [Path](../schema/search.md#match-eos-is-is) | [Inspect 4](../../fixtures/research/eos.json#L850) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | — | [Path](../schema/search.md#match-eos-is-is) | [Strict 1](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-eos-redistribution) | [Inspect 1](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 220](#source-220) · [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 363](#source-363) · [local-control-plane 364](#source-364) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L849) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |

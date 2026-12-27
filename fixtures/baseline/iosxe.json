@@ -559,7 +559,29 @@
     "native_sha256": "6f46db3bda25d17d7b8017cf2ffc7be0a326a3e609fd9ba31c829a1f43670013",
     "statements": 2,
     "syntax_sha256": "8285e9ce7327e62591c0870f198f2d7f5cbe070e7ac59cf486d1febb5df38098",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "ospf-120",
+                "kind": "protocol-binding",
+                "process-id": "120",
+                "profile": "iosxe",
+                "protocol": "ospfv2",
+                "scope": "all-interfaces"
+              }
+            ]
+          },
+          "ospfv2-process": [
+            {
+              "id": "120"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-bgp-additional-path-selection": {
     "native_sha256": "4093de3c4cf6ae50c3ef1428ca4c27139874316540c6e01f918095b462113587",
@@ -1873,7 +1895,39 @@
     "native_sha256": "aba6b8848ea38d94c48cf2ea2f1f365bb0dd794283a69f71419272fae8935ed9",
     "statements": 6,
     "syntax_sha256": "f78cdf7c6a7c441fcb20a845721fa2413c2976527410757e00d1f7aa08f61f9b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB-CORE",
+              "interface": [
+                {
+                  "circuit-type": "level-2-only",
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0"
+                }
+              ],
+              "metric-style": "wide",
+              "net": [
+                "49.0001.0000.0000.0012.00"
+              ],
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-l2vpn-vpws": {
     "native_sha256": "e7734c8f4e74b5e443444441ce071f98ba6575ef9a71d324ae23588bc2e64d6c",

@@ -23,6 +23,8 @@ def interface_name(profile, value):
     """Normalize documented two-token CLI forms only."""
     if profile == "nxos" and (m := re.fullmatch(r"(?i:ethernet) ([0-9]+(?:/[0-9]+){1,2})", value)):
         return "Ethernet" + m[1]
+    if profile == "eos" and (m := re.fullmatch(r"(?i:ethernet) ([0-9]+(?:/[0-9]+){0,2})", value)):
+        return "Ethernet" + m[1]
     if profile == "eos" and (m := re.fullmatch(r"(?i:vlan) ([1-9][0-9]{0,3})", value)):
         if int(m[1]) > 4094:
             raise ConfigError("Invalid SVI number")

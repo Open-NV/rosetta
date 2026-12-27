@@ -56,6 +56,16 @@ def check_references(
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
 
+    bfd = routing.get("bfd", {}).get("setting", [])
+    profiles = {r["name"] for r in bfd if r["kind"] == "named-profile"}
+    for index, row in enumerate(bfd, 1):
+        if "profile-name" in row:
+            ref("bfd-profile", index, row["profile-name"] in profiles)
+        if "source-interface" in row:
+            ref("bfd-source-interface", index, row["source-interface"] in interface_names)
+        if "vrf" in row:
+            ref("bfd-vrf", index, row["vrf"] in vrfs)
+
     translation = device.get("nat44", {})
     pools = {r["name"] for r in translation.get("address-pool", [])}
     for index, mapping in enumerate(translation.get("dynamic-mapping", []), 1):

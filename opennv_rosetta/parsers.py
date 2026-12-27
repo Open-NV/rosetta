@@ -10,6 +10,7 @@ from ipaddress import ip_interface
 from . import (
     aaa_servers,
     acl,
+    bfd,
     bgp_controls,
     bgp_templates,
     bmp,
@@ -18,6 +19,7 @@ from . import (
     encapsulation,
     fhrp,
     filter_native,
+    isis,
     management,
     nat44,
     neighbor_discovery,
@@ -75,6 +77,7 @@ class Projection:
     overlay: dict = field(default_factory=dict)
     v3_processes: dict = field(default_factory=dict)
     eigrp_config: eigrp.Projection = field(default_factory=eigrp.Projection)
+    isis_config: isis.Projection = field(init=False)
     ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
@@ -102,9 +105,11 @@ class Projection:
     vrf_families: dict = field(default_factory=dict)
     aaa: aaa_servers.AAAConfig | None = None
     translations: nat44.Parser = field(default_factory=nat44.Parser)
+    bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
 
     def __post_init__(self):
+        self.isis_config = isis.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
         )
@@ -315,6 +320,8 @@ class Projection:
 
     def data(self):
         device = {}
+        if bfd_data := self.bfd_config.data():
+            device.setdefault("routing", {})["bfd"] = bfd_data
         if self.translations.data:
             device["nat44"] = {"profile": self.platform, **self.translations.data}
         if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
@@ -382,6 +389,10 @@ class Projection:
             device.setdefault("routing", {})["ospfv3-process"] = list(self.v3_processes.values())
         if processes := self.eigrp_config.data():
             device.setdefault("routing", {})["eigrp-process"] = processes
+        if self.isis_config.processes:
+            device.setdefault("routing", {})["isis-process"] = list(
+                self.isis_config.processes.values()
+            )
         if self.ospf_processes:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
@@ -441,9 +452,16 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.bfd_config.cli(os, s):
+            return True
         if self.translations.cli(os, s) or self.templates.cli(self, s):
             self.open_family = None
             return True
+        if self.isis_config.cli(s):
+            return True
+        if len(s.parents) == 1 and s.parents[0].startswith("interface "):
+            if self.isis_config.interface_cli(ospfv3.interface_name(os, s.parents[0][10:]), line):
+                return True
         if self.relay_parser:
             relay_statement = self.relay_parser.cli(s)
             if relay_statement:
@@ -785,6 +803,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.bfd_config.vyos(s):
+            return True
         if self.translations.vyos(s.fields) or self.templates.vyos(self, s.fields):
             return True
         if self.relay_parser and self.relay_parser.cli(s):
@@ -796,6 +816,8 @@ class Projection:
         if management.vyos(self.system, s.fields):
             return True
         if self.filters.vyos(s.fields):
+            return True
+        if self.isis_config.vyos(s.fields):
             return True
         if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
             return True

@@ -423,7 +423,35 @@
     "native_sha256": "7b3aa0adc58790489a7a013d0df173fd8ebc0d5ef81f61e24e644f9e11371302",
     "statements": 2,
     "syntax_sha256": "6907942a2ebd5379a9fe2ef775df6f85874198a551bdc99f6b6c006791c76144",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-Ethernet3",
+                "interface": "Ethernet3",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "eos",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-as-path-list": {
     "native_sha256": "69c92dcc6984f40d2b51845d1fe4c7cb4de86b8a8b14e9e93e4012f7fb5ae3ab",
@@ -1450,7 +1478,40 @@
     "native_sha256": "ce7a02f9acf5e365d50aa2098c8a12fc40f8a74f95b2a727985f0f80ea18d1ec",
     "statements": 5,
     "syntax_sha256": "6d8f6b7a941c03a40145ebbc2353e0231f6ca10cadfac3ffe47f135124f57956",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet3"
+                }
+              ],
+              "net": [
+                "49.0001.0000.0000.0010.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-isis-passive-interface": {
     "native_sha256": "b3b3b377be7fcf24571f185be00daeab7b17ee141e08613c0bc3b9ba1b279e75",

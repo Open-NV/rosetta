@@ -513,7 +513,35 @@
     "native_sha256": "338573d7889a84f4b8484530a90c75e7db68931fbf0cd8c0e771b028c1874691",
     "statements": 2,
     "syntax_sha256": "dfd804910b6eb91b3a006226262ec877c4c726fc9f8fff52285dbd3992b3197a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "interface-GigabitEthernet0/0",
+                "interface": "GigabitEthernet0/0",
+                "kind": "interface-timers",
+                "multiplier": 3,
+                "profile": "ios",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-bgp-address-family": {
     "native_sha256": "02664b4c59d3bbbb519f0b931c35977037d13cea86ac6e246501d9f1d803f139",
@@ -1788,7 +1816,38 @@
     "native_sha256": "be5424d4483b834eb5a4d06550014c32f0380b9e00c67465e6d97051d68173fa",
     "statements": 5,
     "syntax_sha256": "f37552cd001281fc44d3572f821e94b2aa3540a05e312befb8e3bdf4dc508dbc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.1920.0002.0001.00"
+              ],
+              "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-l2vpn-static-ethernet-pseudowire": {
     "native_sha256": "9ceb2b42bb617770e865241ba0fcedf22bd872cc9b7c791ff828bde1242a1a1f",
