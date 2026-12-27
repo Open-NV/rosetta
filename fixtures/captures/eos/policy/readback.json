@@ -1,0 +1,24 @@
+{
+  "captured_utc": "2026-12-27T21:15:40.925049+00:00",
+  "container_network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "synthetic_policy": {
+    "accepted_inbound": "203.0.113.0/25",
+    "denied_inbound": "203.0.113.128/25",
+    "accepted_outbound": "198.51.100.0/25",
+    "denied_outbound": "198.51.100.128/25"
+  },
+  "checks": {
+    "inbound_allowed_selected_via_peer": true,
+    "inbound_denied_absent": true,
+    "both_export_candidates_selected_locally": true,
+    "outbound_exact_set": [
+      "198.51.100.0/25"
+    ],
+    "outbound_denied_absent": true,
+    "accepted_inbound_absent_after_withdrawal": true,
+    "local_allowed_export_still_present": true,
+    "local_denied_export_still_present": true
+  },
+  "raw_cli_output_retained": false
+}

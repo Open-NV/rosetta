@@ -23,6 +23,7 @@ Commands:
   routing  run an isolated cEOS routing/BGP configuration readback variant
   campaign run additional VLAN, routing, ACL and gateway readbacks on a fresh guest
   peer     run routing mode with one isolated local BGP speaker and withdrawal
+  policy   run a fresh isolated two-way BGP prefix-policy peer campaign
   status   inspect only the recorded container after ownership checks
   cleanup  stop/remove only the recorded container after ownership checks
   help     print this help
@@ -145,6 +146,40 @@ load_image() {
 run_configuration() {
   local cid="$1" mode="${2:-baseline}"
   need_cmd python3
+  if [[ "$mode" == 'policy' ]]; then
+    local policy_dir="$CAPTURE_DIR/policy"
+    mkdir -p "$policy_dir"
+    chmod 700 "$policy_dir"
+    local config_log="$policy_dir/config-session.log"
+    local setup_log="$policy_dir/peer-namespace-setup.log"
+    local policy_log="$policy_dir/policy-session.log"
+    if run_bounded 900 "$config_log" python3 "$SCRIPT_DIR/policy/session.py" "$cid" "$policy_dir"; then
+      chmod 600 "$config_log"
+    else
+      local config_status=$?
+      chmod 600 "$config_log" 2>/dev/null || true
+      echo 'EOS BGP policy configuration/readback failed; private output remains in the external EOS cache.' >&2
+      return "$config_status"
+    fi
+    if run_bounded 40 "$setup_log" python3 "$SCRIPT_DIR/peer/prepare.py" "$cid"; then
+      chmod 600 "$setup_log"
+    else
+      local setup_status=$?
+      chmod 600 "$setup_log" 2>/dev/null || true
+      echo 'EOS BGP policy peer namespace setup failed closed.' >&2
+      return "$setup_status"
+    fi
+    if run_bounded 180 "$policy_log" python3 "$SCRIPT_DIR/policy/invoke.py" "$cid"; then
+      chmod 600 "$policy_log"
+      echo 'EOS BGP policy checks completed; sanitized readback is in the external EOS cache.'
+    else
+      local policy_status=$?
+      chmod 600 "$policy_log" 2>/dev/null || true
+      echo 'EOS BGP policy check did not pass; private output remains in the external EOS cache.' >&2
+      return "$policy_status"
+    fi
+    return 0
+  fi
   if [[ "$mode" == 'campaign' ]]; then
     local campaign_log="$CACHE_ROOT/campaign-session.log"
     if run_bounded 960 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid"; then
@@ -215,7 +250,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -238,7 +273,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -325,7 +360,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -359,6 +394,7 @@ case "$command_name" in
   start) start_container baseline ;;
   routing) start_container routing ;;
   peer) start_container peer ;;
+  policy) start_container policy ;;
   campaign) start_container campaign ;;
   status)
     need_cmd docker

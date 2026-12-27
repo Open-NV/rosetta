@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Run the narrowly allowlisted route-policy exchange in the isolated guest."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+PEER_DIR = Path(__file__).resolve().parents[1] / "peer"
+sys.path.insert(0, str(PEER_DIR))
+import invoke as peer_invoke  # noqa: E402
+
+ALLOWED_IN = "203.0.113.0/25"
+DENIED_IN = "203.0.113.128/25"
+ALLOWED_OUT = "198.51.100.0/25"
+DENIED_OUT = "198.51.100.128/25"
+peer_invoke.WORKER_EVENTS = set(peer_invoke.WORKER_EVENTS) | {
+    "peer_prefixes_sent",
+    "export_policy_verified",
+}
+
+
+class PolicyError(RuntimeError):
+    pass
+
+
+def query(cid: str, prefix: str) -> str:
+    return peer_invoke.eos_query(cid, prefix)
+
+
+def accepted_and_denied(output: str) -> tuple[str | None, bool]:
+    rows = peer_invoke.best_route_rows(output, ALLOWED_IN)
+    accepted = rows[0] if rows else None
+    denied_present = any(DENIED_IN in line.split() for line in output.splitlines())
+    if accepted is not None:
+        fields = accepted.split()
+        idx = fields.index(ALLOWED_IN)
+        if idx + 1 >= len(fields) or fields[idx + 1] != peer_invoke.PEER_IP:
+            accepted = None
+    return accepted, denied_present
+
+
+def local_exports_selected(output: str) -> bool:
+    return (
+        peer_invoke.valid_eos_response(output, ALLOWED_OUT)
+        and peer_invoke.selected_route_readback(output, ALLOWED_OUT) is not None
+        and peer_invoke.selected_route_readback(output, DENIED_OUT) is not None
+    )
+
+
+def post_withdrawal_ok(output: str) -> bool:
+    if not peer_invoke.valid_eos_response(output, ALLOWED_OUT):
+        return False
+    return local_exports_selected(output) and not any(
+        prefix in line.split() for line in output.splitlines() for prefix in (ALLOWED_IN, DENIED_IN)
+    )
+
+
+def save_evidence(fields: dict[str, object]) -> Path:
+    root = (
+        Path(
+            os.environ.get(
+                "ROSETTA_CACHE_DIR",
+                str(Path.home() / "Library" / "Caches" / "opennv-rosetta" / "eos"),
+            )
+        )
+        / "policy"
+    )
+    root.mkdir(parents=True, exist_ok=True)
+    root.chmod(0o700)
+    now = dt.datetime.now(dt.timezone.utc)
+    report = {
+        "captured_utc": now.isoformat(),
+        "container_network_mode": "none",
+        "peer_namespace": "rosetta-peer",
+        "synthetic_policy": {
+            "accepted_inbound": ALLOWED_IN,
+            "denied_inbound": DENIED_IN,
+            "accepted_outbound": ALLOWED_OUT,
+            "denied_outbound": DENIED_OUT,
+        },
+        "checks": fields,
+        "raw_cli_output_retained": False,
+    }
+    path = root / ("policy-" + now.strftime("%Y%m%dT%H%M%SZ") + ".json")
+    temp = path.with_suffix(".json.part")
+    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2)
+        stream.write("\n")
+    temp.replace(path)
+    path.chmod(0o600)
+    return path
+
+
+def worker_source() -> str:
+    codec = (PEER_DIR / "peer_worker.py").read_text(encoding="utf-8")
+    codec = codec.split('\nif __name__ == "__main__":', 1)[0]
+    policy = Path(__file__).with_name("peer_worker.py").read_text(encoding="utf-8")
+    return codec + "\n" + policy
+
+
+def run(cid: str) -> int:
+    peer_invoke.verify_container(cid)
+    proc: subprocess.Popen[bytes] | None = None
+    try:
+        proc = subprocess.Popen(
+            peer_invoke.peer_command(cid, worker_source()),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            bufsize=0,
+        )
+        events = peer_invoke.EventReader(proc)
+        peer_invoke.next_event(events, "peer_listener_ready", 10)
+        peer_invoke.next_event(events, "bgp_established", 55)
+        peer_invoke.next_event(events, "peer_prefixes_sent", 5)
+
+        accepted_row = None
+        denied_present = True
+        deadline = time.monotonic() + 25
+        while time.monotonic() < deadline:
+            output = query(cid, ALLOWED_IN)
+            accepted_row, denied_present = accepted_and_denied(output)
+            if accepted_row is not None and not denied_present and local_exports_selected(output):
+                break
+            time.sleep(1)
+        else:
+            raise PolicyError("inbound policy or local export candidates did not match")
+        peer_invoke.control(proc, "CHECK_INBOUND")
+        peer_invoke.next_event(events, "export_policy_verified", 15)
+
+        peer_invoke.control(proc, "WITHDRAW")
+        peer_invoke.next_event(events, "withdraw_sent", 5)
+        withdrawn = False
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            if post_withdrawal_ok(query(cid, ALLOWED_OUT)):
+                withdrawn = True
+                break
+            time.sleep(1)
+        if not withdrawn:
+            raise PolicyError("inbound accepted prefix remained after withdrawal")
+
+        peer_invoke.control(proc, "FINISH")
+        peer_invoke.next_event(events, "completed", 5)
+        if proc.wait(timeout=5) != 0:
+            raise PolicyError("peer worker did not exit cleanly")
+        saved = save_evidence(
+            {
+                "inbound_allowed_selected_via_peer": True,
+                "inbound_denied_absent": True,
+                "both_export_candidates_selected_locally": True,
+                "outbound_exact_set": [ALLOWED_OUT],
+                "outbound_denied_absent": True,
+                "accepted_inbound_absent_after_withdrawal": True,
+                "local_allowed_export_still_present": True,
+                "local_denied_export_still_present": True,
+            }
+        )
+        print("inbound_allow_verified")
+        print("inbound_deny_verified")
+        print("outbound_exact_allowlist_verified")
+        print("accepted_inbound_withdrawal_verified")
+        print(f"sanitized_policy_readback_saved {saved}")
+        return 0
+    finally:
+        if proc is not None and proc.stdin is not None:
+            try:
+                peer_invoke.control(proc, "ABORT")
+            except Exception:
+                pass
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=3)
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("Usage: invoke.py OWNED_CONTAINER_ID", file=sys.stderr)
+        return 2
+    try:
+        return run(sys.argv[1])
+    except (PolicyError, peer_invoke.CheckError, OSError, subprocess.SubprocessError) as exc:
+        detail = (
+            str(exc)
+            if isinstance(exc, (PolicyError, peer_invoke.CheckError))
+            else type(exc).__name__
+        )
+        print(f"EOS BGP policy check failed: {detail}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

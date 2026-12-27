@@ -103,6 +103,10 @@ class CliPty:
             mode_ok = (
                 re.fullmatch(re.escape(expected_name) + r"\(config-if-[^)]*\)#", prompt) is not None
             )
+        elif expected_mode == "route-map":
+            mode_ok = re.fullmatch(
+                re.escape(expected_name) + r"\(config-route-map-[A-Za-z0-9_.-]+\)#", prompt
+            ) is not None
         elif expected_mode == "bgp":
             mode_ok = (
                 re.fullmatch(re.escape(expected_name) + r"\(config-router-bgp\)#", prompt)
