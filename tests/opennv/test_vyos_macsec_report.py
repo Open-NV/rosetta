@@ -84,8 +84,16 @@ assert args.count("-netdev") == 2
 assert all("tap," not in arg and "user," not in arg for arg in args)
 input("login: ")
 input("Password: ")
-assert "sudo -n" in input("vyos@vyos:~$ ")
+root = input("vyos@vyos:~$ ")
+assert "sudo -n" in root
+assert r"\\nROSETTA_ROOT\\n" in root
+print("\\x1b[?2004l\\r")
+print("ROSETTA_ROOT")
+assert "/dev/vda" in input("# ")
+print("ROSETTA_DISK")
+assert "sha256sum" in input("# ")
 print("ROSETTA_READY")
+assert "timeout 320 python3" in input("# ")
 print("unrelated terminal text")
 print(os.environ["FAKE_RESPONSE"])
 print("vyos@vyos:~$ ")
@@ -117,7 +125,7 @@ def test_guest_checksum_command_preserves_the_required_separator(tmp_path):
     import shlex
 
     line = next(line for line in RUNNER.read_text().splitlines() if "sha256sum -c -" in line)
-    producer = line.split(" && echo ", 1)[1].split(" | sha256sum -c -", 1)[0]
+    producer = line.split('issue "echo ', 1)[1].split(" | sha256sum -c -", 1)[0]
     digest = hashlib.sha256(b"probe").hexdigest()
     args = shlex.split(producer.replace(r"\"", '"').replace("$sha", digest))
     assert " ".join(args) == digest + "  /run/rosetta.py"
@@ -133,9 +141,29 @@ def test_guest_checksum_command_preserves_the_required_separator(tmp_path):
         )
 
 
-def test_incomplete_first_attempt_has_no_counter_claim():
+@pytest.mark.parametrize(
+    "reason", ["sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"]
+)
+def test_boot_failure_cannot_be_reported_as_success(reason):
+    lines = START.replace("verified", "fail " + reason)
+    report = decode_progress(lines, SHA, 1)
+    assert report["reason"] == reason and report["last_step"] == "shell"
+    with pytest.raises(ValueError):
+        decode_progress(lines, SHA, 0)
+
+
+@pytest.mark.parametrize("attempt", [1, 2])
+def test_incomplete_attempt_has_no_counter_claim(attempt):
     import json
 
-    first = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-1.json").read_text())
+    first = json.loads((ROOT / f"fixtures/captures/vyos/macsec/trial-{attempt}.json").read_text())
     assert first["last_step"] == "shell" and first["reason"] == "incomplete"
     assert first["status"] == "fail" and "counters" not in first
+
+
+def test_third_attempt_did_not_qualify_traffic():
+    import json
+
+    record = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-3.json").read_text())
+    assert record["last_step"] == "shell" and record["reason"] == "timeout"
+    assert record["status"] == "fail" and "counters" not in record

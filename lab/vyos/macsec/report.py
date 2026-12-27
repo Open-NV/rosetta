@@ -17,6 +17,7 @@ COLUMNS = (
     "peer_tx_encrypted_delta",
     "peer_rx_decrypted_delta",
 )
+BOOT_FAILURES = {"sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"}
 FAILURES = {
     "preflight",
     "namespace",
@@ -40,6 +41,11 @@ def decode_progress(progress: str, probe_sha256: str, return_code: int) -> dict:
         raise ValueError("Missing probe identity")
     lines = progress.splitlines()
     steps = [f"start {probe_sha256}", "login", "shell", "verified"]
+    bootstrap = len(lines) == 4 and lines[-1] in {f"fail {reason}" for reason in BOOT_FAILURES}
+    if bootstrap:
+        if not return_code:
+            raise ValueError("Launch failure reported as success")
+        reason = lines.pop()[5:]
     if not lines or len(lines) > 5 or lines[:4] != steps[: len(lines)]:
         raise ValueError("Unrecognized guest milestones")
     evidence = {
@@ -50,6 +56,8 @@ def decode_progress(progress: str, probe_sha256: str, return_code: int) -> dict:
         "topology": "single live ISO, two virtio ports on isolated QEMU hub, Linux namespace peer",
         "last_step": steps[min(4, len(lines)) - 1].split()[0],
     }
+    if bootstrap:
+        return dict(evidence, status="fail", reason=reason)
     if return_code:
         if len(lines) <= 4:
             reason = "timeout" if return_code == 124 else "incomplete"

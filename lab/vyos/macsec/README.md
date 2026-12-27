@@ -24,3 +24,5 @@ Recover only the allowlisted `trial.json` in the private `.lab-cache/vyos-macsec
 - [Linux MACsec management](https://man7.org/linux/man-pages/man8/ip-macsec.8.html)
 
 [The first attempt](../../../fixtures/captures/vyos/macsec/trial-1.json) reached the shell but did not confirm the script digest. The shell command passed two unquoted spaces to `echo` and produced a malformed checksum record. This error was reproduced offline. The runner now quotes the record and [tests](../../../tests/opennv/test_vyos_macsec_report.py) verify its separator. The failed attempt provides no MKA or packet evidence.
+
+[Trial two](../../../fixtures/captures/vyos/macsec/trial-2.json) again returned from the shell without a verified launch. [Trial three](../../../fixtures/captures/vyos/macsec/trial-3.json) timed out after login while waiting for an exact launch milestone. Neither result identifies a MACsec implementation failure. The driver now sends one bounded step at a time. It prints explicit newlines around each milestone and distinguishes elevation, disk copy and digest failures or timeouts. It still records no shell or key output.

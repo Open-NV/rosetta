@@ -39,13 +39,37 @@ expect {
 }
 # The only additional disk is a read-only copy of the tracked guest probe.
 # Verify a private RAM copy before executing it. No key material crosses serial.
-send -- "sudo -n sh -c 'umask 077 && head -c $size /dev/vda > /run/rosetta.py && echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && echo ROSETTA_READY && exec timeout 320 python3 -I /run/rosetta.py'\r"
-expect {
-    -re {\nROSETTA_READY\r*\n} { puts $out "verified" }
-    -re {vyos@[^\r\n]+\$ *$} { exit 1 }
-    timeout { exit 124 }
-    eof { exit 1 }
+# Wait for each shell boundary. An interactive line editor can redraw the
+# initial prompt while still receiving a long paste on a slow serial console.
+set timeout 45
+set send_slow {12 0.04}
+proc issue {line good bad} {
+    global out timeout send_slow
+    send -s -- "$line\r"
+    expect {
+        -re "\\nROSETTA_${good}\\r*\\n" { return }
+        -re "\\nROSETTA_${bad}\\r*\\n" {
+            puts $out "fail [string tolower $bad]"
+            exit 1
+        }
+        -re {(?i)(invalid command|command not found|not permitted|permission denied|password is required|syntax error)} {
+            puts $out "fail [string tolower $bad]"
+            exit 1
+        }
+        timeout {
+            puts $out "fail [string tolower $bad]_timeout"
+            exit 124
+        }
+        eof { exit 1 }
+    }
 }
+# Serial shells may print a terminal-mode escape and CR without LF before
+# the first byte of command output. Print a hard line boundary ourselves.
+issue {sudo -n /bin/sh -c 'printf "\nROSETTA_ROOT\n" && exec /bin/sh -s' || printf '\nROSETTA_SUDO\n'} ROOT SUDO
+issue "umask 077 && head -c $size /dev/vda > /run/rosetta.py && printf '\\nROSETTA_DISK\\n' || printf '\\nROSETTA_COPY\\n'" DISK COPY
+issue "echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && printf '\\nROSETTA_READY\\n' || printf '\\nROSETTA_DIGEST\\n'" READY DIGEST
+puts $out "verified"
+send -s -- "exec timeout 320 python3 -I /run/rosetta.py\r"
 set timeout 360
 expect {
     -re {(^|\n)(ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 tx_encrypted_delta=[1-9][0-9]{0,9} rx_decrypted_delta=[1-9][0-9]{0,9} peer_tx_encrypted_delta=[1-9][0-9]{0,9} peer_rx_decrypted_delta=[1-9][0-9]{0,9})\r*\n} {
