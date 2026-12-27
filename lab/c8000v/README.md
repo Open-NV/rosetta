@@ -41,3 +41,9 @@ On 2026-12-27, the local disk image SHA-512 was verified, copied into a private 
 ## Initial setup on a fresh disk
 
 The runner declines setup, stops AutoInstall when prompted and never saves a startup configuration. Some [IOS XE 17.18 releases](https://www.cisco.com/c/en/us/td/docs/routers/secure-routers/sec-8100-series/software-config-guide/cisco-8100-series-secure-routers-software-configuration-guide/m-using-cisco-ios-xe-software.pdf#page=16) require an enable secret even if the user declines setup. This is a conditional path, pending C8000V confirmation. Only after the initial dialog, the runner can generate a random disposable secret for this fresh guest. It recognizes the explicit option to proceed without saving. It may reuse that secret once for its own enable request. The secret is excluded from logs and captures. It never supplies a preexisting account, accepts terms or saves a disk change.
+
+## Second trial and readback bounds
+
+The [second trial](../../fixtures/captures/iosxe/c8000v-trial-2/result.json) on the same day reached the privileged IOS XE prompt. All 13 scripted inputs returned their expected prompt. The first running-config query timed out after 60 seconds. The cause remains unknown. The [input fixture](../../fixtures/captures/iosxe/c8000v-trial-2/input.cfg) preserves the configuration commands with indentation restored and the transaction wrapper removed. No running configuration, persisted state or forwarding behavior was verified. The isolated guest was removed.
+
+The next runner issues four queries, one each for hostname, VRF, loopback and static route. It allows up to 300 seconds per query within the existing 50-minute overall deadline. The checker requires whole lines in order in their own response. It rejects repeated lines, a different parent, a partial result and substrings in unrelated messages. Synthetic console tests exercise these conditions independently of Cisco images.

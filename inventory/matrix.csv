@@ -214,7 +214,7 @@ ios,SD-WAN,Service insertion,-,,,,,,,
 ios,SD-WAN,Endpoint tracking,-,,,,,,,
 ios,SD-WAN,Underlay transport limits,-,,,,,,,
 ios,SD-WAN,Device identity and location,-,,,,,,,
-iosxe,System,Hostname,V,,,hostname-SITE2 hostname-a9 hostname-edge-01,,,,
+iosxe,System,Hostname,V,Catalyst 8000V 17.18.5 (local-incomplete),229,hostname-SITE2 hostname-a9 hostname-edge-01,,,,
 iosxe,System,Domain and resolver,V,,,resolver-0 resolver-1,iosxe-system-domain-resolver,,,
 iosxe,System,Banners,V,,,banner-login banner-motd,iosxe-system-banner-motd,,,
 iosxe,System,Clock,V,,,,iosxe-system-clock-ntp,,,
@@ -250,7 +250,7 @@ iosxe,Visibility,Active probes,V,,,,,,iosxe-active-probe-icmp iosxe-ip-sla-jitte
 iosxe,Visibility,Counters and thresholds,P,,,,,,iosxe-counters-threshold-track,
 iosxe,Visibility,Environmental alarms,H,,,,,,,iosxe-lab-c9300-environment-traps
 iosxe,Interfaces,Ethernet identity,V,,,description-0 description-1 description-2,,,,
-iosxe,Interfaces,Administrative state,V,,,enabled-false enabled-true,,,,
+iosxe,Interfaces,Administrative state,V,Catalyst 8000V 17.18.5 (local-incomplete),229,enabled-false enabled-true,,,,
 iosxe,Interfaces,Frame size,P,,,mtu-1500 mtu-9000 mtu-9216,,,,
 iosxe,Interfaces,Port speed and duplex,H,,,,,,,iosxe-c9300-port-autoneg
 iosxe,Interfaces,Optics and PHY,H,Catalyst 9300 IOS XE 17.18.x transceiver monitoring (caveat),63,,,,,iosxe-c9300-monitor-interval
@@ -261,7 +261,7 @@ iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10
 iosxe,Interfaces,PoE,H,,,,,,,iosxe-c9300-poe-cap
 iosxe,Interfaces,Chassis and stacking,H,,,,,,,iosxe-c9300-stackwise-priority
 iosxe,Interfaces,Link detection,P,,,,,,iosxe-udld-link-detection,
-iosxe,Interfaces,Loopback,V,,,,,,,
+iosxe,Interfaces,Loopback,V,Catalyst 8000V 17.18.5 (local-incomplete),229,,,,,
 iosxe,Interfaces,Routed Ethernet,V,,,,,,,
 iosxe,Interfaces,802.1Q subinterfaces,T,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat) / IOS XE 17.x VLAN routing (documented),12 13 90,dot1q-1 dot1q-120 dot1q-4094 dot1q-native,,,,
 iosxe,Interfaces,QinQ and EVC,P,IOS XE 17.x QinQ (documented),91,qinq-specific,,,,
@@ -294,10 +294,10 @@ iosxe,Switching,ARP inspection and IP source guard,P,,,,,,iosxe-arp-inspection-s
 iosxe,Switching,IPv6 first-hop security,P,,,,,,iosxe-ipv6-first-hop-security,
 iosxe,IP,Global IPv4 routing,V,Catalyst 9500 IOS XE 17.17.x (documented),58,routing4-0 routing4-1,,,,
 iosxe,IP,Global IPv6 unicast routing,V,Catalyst 9500 IOS XE 17.15.x (documented),59,routing6-0 routing6-1,,,,
-iosxe,IP,IPv4 addressing,V,,,address-24 address-31 address-32,,,,
+iosxe,IP,IPv4 addressing,V,Catalyst 8000V 17.18.5 (local-incomplete),229,address-24 address-31 address-32,,,,
 iosxe,IP,IPv6 addressing,V,,,address-127 address-64,,,,
 iosxe,IP,Neighbor discovery,V,,,,,,,
-iosxe,IP,VRF and route leaking,V,,,vrf vrf-af-ipv4 vrf-af-ipv4-ipv6 vrf-af-ipv6 vrf-declaration vrf-rd-0 vrf-rd-1 vrf-rd-2,iosxe-vrf-definition iosxe-vrf-interface,,,
+iosxe,IP,VRF and route leaking,V,Catalyst 8000V 17.18.5 (local-incomplete),229,vrf vrf-af-ipv4 vrf-af-ipv4-ipv6 vrf-af-ipv6 vrf-declaration vrf-rd-0 vrf-rd-1 vrf-rd-2,iosxe-vrf-definition iosxe-vrf-interface,,,
 iosxe,IP,DHCP server,T,CML Catalyst 8000V (vendor-pass),12,,iosxe-dhcp-relay-alternate,,iosxe-dhcp-server-pool,
 iosxe,IP,DHCP relay,V,,,dhcp-relay-profile,iosxe-dhcp-relay,,,
 iosxe,IP,DHCPv6,V,,,,,,iosxe-dhcpv6-stateful,
@@ -311,7 +311,7 @@ iosxe,IP,NAT64 and NPTv6,P,,,,,,iosxe-nat64-prefix,
 iosxe,IP,Carrier-grade NAT,H,,,,,,,iosxe-asr-cgn-mode
 iosxe,IP,Reverse path validation,V,,,,,,iosxe-rpf-check,
 iosxe,IP,ICMP and path discovery,V,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat),12 13,,,,iosxe-icmp-rate-limit,
-iosxe,Routing,Static routes,V,,,static-0 static-1 static-2 static-3 static-4-null0 static-6-null0 static-vrf-0 static-vrf-1 static-vrf-2,iosxe-vrf-static-route,,,
+iosxe,Routing,Static routes,V,Catalyst 8000V 17.18.5 (local-incomplete),229,static-0 static-1 static-2 static-3 static-4-null0 static-6-null0 static-vrf-0 static-vrf-1 static-vrf-2,iosxe-vrf-static-route,,,
 iosxe,Routing,Policy-based routing,V,,,,,,iosxe-pbr-track iosxe-route-map-pbr,
 iosxe,Routing,ECMP and hashing,P,,,,,,iosxe-ecmp-max-paths,
 iosxe,Routing,BFD,V,,,,,,iosxe-bfd-ospf,

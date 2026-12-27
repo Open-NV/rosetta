@@ -75,12 +75,14 @@ spawn qemu-system-x86_64 \
   -drive if=pflash,format=raw,file=$ovmf_vars_file \
   -drive "file=$image,format=qcow2,if=none,id=nxosdisk,snapshot=on" \
   -device ide-hd,bus=ide.0,drive=nxosdisk,id=nxosdisk-device \
-  -display none -monitor none -serial stdio -no-reboot \
+  -display none -monitor none -serial stdio \
   -netdev socket,id=mgmt,listen=127.0.0.1:22001 -device e1000,netdev=mgmt \
   -netdev socket,id=eth1,listen=127.0.0.1:22002 -device e1000,netdev=eth1
 
 milestone "QEMU TCG started with OVMF"
 set deadline [expr {[clock seconds] + 2400}]
+set linux_seen 0
+set warm_restarts 0
 puts "NX-OS trial started; waiting for serial milestones"
 set timeout 60
 while {!$cli_ready && [clock seconds] < $deadline} {
@@ -88,9 +90,31 @@ while {!$cli_ready && [clock seconds] < $deadline} {
     -nocase -re $terms_prompt_re {fail "interactive license or terms prompt detected"}
     -nocase -re {(qemu-system-x86_64:|no bootable device|could not open drive)} {fail "QEMU disk or firmware error"}
     -nocase -re {(kernel panic|unable to mount root fs|no init found)} {fail "Linux kernel or root filesystem startup failure detected"}
-    -nocase -re {(reboot: Power down|Reached target Power-Off|systemd-shutdown)} {fail "guest powered off before the NX-OS prompt appeared"}
-    -nocase -re {(BdsDxe:|UEFI Interactive Shell|BootOrder:)} {
-      milestone "OVMF firmware output detected"
+    -nocase -re {(reboot: Power down|Reached target Power-Off)} {fail "guest powered off before the NX-OS prompt appeared"}
+    -nocase -re {Press ESC[^\r\n]*boot manager|Press any key[^\r\n]*boot menu} {
+      if {!$firmware_menu_logged} {
+        milestone "firmware boot-menu text observed; no key sent"
+        set firmware_menu_logged 1
+      }
+      exp_continue -continue_timer
+    }
+    -nocase -re {(BdsDxe:|UEFI Interactive Shell|BootOrder:|Linux version|Starting Linux|INIT: version)} {
+      # One expression consumes firmware and kernel messages in arrival order,
+      # even when a single serial read includes several boot stages.
+      if {[regexp -nocase {Linux version|Starting Linux|INIT: version} $expect_out(0,string)]} {
+        set linux_seen 1
+        milestone "Linux startup output detected"
+      } else {
+        if {$linux_seen} {
+          incr warm_restarts
+          if {$warm_restarts > 1} {
+            fail "guest repeatedly returned to firmware following Linux startup"
+          }
+          set linux_seen 0
+          milestone "first warm restart detected after Linux startup"
+        }
+        milestone "OVMF firmware output detected"
+      }
       exp_continue -continue_timer
     }
     -nocase -re {(loader>|grub>|\(grub\))\s*$} {
@@ -99,17 +123,6 @@ while {!$cli_ready && [clock seconds] < $deadline} {
     }
     -nocase -re {(Loading system software|Booting nxos|Booting from)} {
       milestone "NX-OS boot loader output detected"
-      exp_continue -continue_timer
-    }
-    -nocase -re {Press ESC[^\r\n]*boot manager|Press any key[^\r\n]*boot menu} {
-      if {!$firmware_menu_logged} {
-        milestone "firmware boot-menu text observed; no key sent"
-        set firmware_menu_logged 1
-      }
-      exp_continue -continue_timer
-    }
-    -nocase -re {(Linux version|Starting Linux|INIT: version)} {
-      milestone "Linux startup output detected"
       exp_continue -continue_timer
     }
     -nocase -re {(PXE-E[0-9]+|Start PXE over|No bootable option)} {

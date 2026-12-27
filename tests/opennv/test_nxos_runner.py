@@ -14,6 +14,8 @@ FAKE_QEMU = r"""#!/usr/bin/env python3
 import os
 import sys
 
+assert "-no-reboot" not in sys.argv
+assert any("snapshot=on" in arg for arg in sys.argv)
 scenario = os.environ["TEST_CONSOLE"]
 if scenario == "interactive_terms":
     print("Do you accept the software license terms? [yes/no]: ", end="", flush=True)
@@ -23,6 +25,13 @@ elif scenario == "static_banner":
 elif scenario == "kernel_panic":
     print("Linux version synthetic-test", flush=True)
     print("Kernel panic - not syncing: synthetic test", flush=True)
+elif scenario in ("warm_restart", "warm_loop"):
+    for _ in range(2 if scenario == "warm_loop" else 1):
+        print("Linux version synthetic-test", flush=True)
+        print("systemd-shutdown: Rebooting", flush=True)
+        print("BdsDxe: boot order", flush=True)
+        print("BdsDxe: booting", flush=True)
+    print("Linux version synthetic-test", flush=True)
 elif scenario == "poweroff":
     print("Linux version synthetic-test", flush=True)
     print("reboot: Power down", flush=True)
@@ -54,6 +63,16 @@ sys.exit(0)
             "kernel_panic",
             "Linux kernel or root filesystem startup failure detected",
             "QEMU TCG started with OVMF",
+        ),
+        (
+            "warm_restart",
+            "serial console ended before the NX-OS prompt",
+            "first warm restart detected after Linux startup",
+        ),
+        (
+            "warm_loop",
+            "guest repeatedly returned to firmware following Linux startup",
+            "first warm restart detected after Linux startup",
         ),
         (
             "poweroff",

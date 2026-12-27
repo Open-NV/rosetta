@@ -172,8 +172,14 @@ checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave loopback interface"
 checked_command "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0" {ROSETTA-C8000V\(config\)# *$} "configure VRF static route"
 checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
 
-proc readback_line {command expected description} {
+# Emulated guests can take several minutes to construct the first running config.
+# Keep the overall container deadline. Issue only one query for each context.
+proc readback_section {command description expected} {
     global matched_lines terms_prompt_pattern
+    set timeout 300
+    set seen {}
+    set received 0
+    puts stderr "C8000V stage: requesting $description"
     send -- "$command\r"
     expect {
         -nocase -re $terms_prompt_pattern {
@@ -184,34 +190,42 @@ proc readback_line {command expected description} {
             puts stderr "IOS XE rejected readback command: $description"
             exit 1
         }
-        -re $expected {
-            set matched $expect_out(0,string)
-            set matched [string trim $matched "\r\n"]
-            lappend matched_lines $matched
+        -re {([^\r\n]*)[\r\n]+} {
+            set line $expect_out(1,string)
+            if {!$received && $line ne "" && ![string match "*show running-config*" $line]} {
+                puts stderr "C8000V stage: received serial response for $description"
+                set received 1
+            }
+            if {[lsearch -exact $expected $line] >= 0} {
+                if {[lindex $expected [llength $seen]] ne $line} {
+                    puts stderr "Unexpected readback order or repeated line: $description"
+                    exit 1
+                }
+                lappend seen $line
+            } elseif {[llength $seen] && [regexp {^[a-zA-Z]} $line]} {
+                puts stderr "Unexpected context in readback: $description"
+                exit 1
+            }
+            exp_continue -continue_timer
         }
-        -re {ROSETTA-C8000V# *$} {
-            puts stderr "IOS XE omitted the expected running-config line: $description"
-            exit 1
+        -re {^ROSETTA-C8000V# *$} {
+            if {[llength $seen] != [llength $expected]} {
+                puts stderr "IOS XE omitted a required running-config line: $description"
+                exit 1
+            }
         }
         timeout { puts stderr "TIMED OUT confirming readback: $description"; exit 124 }
         eof { qemu_failure "running-config readback" }
     }
+    lappend matched_lines {*}$seen
     puts stderr "C8000V stage: readback confirmed $description"
-    expect {
-        -re {ROSETTA-C8000V# *$} { }
-        timeout { puts stderr "TIMED OUT returning to privileged EXEC after $description"; exit 124 }
-        eof { qemu_failure "returning to privileged prompt" }
-    }
 }
 
 puts stderr "C8000V stage: verifying actual running-config serial output"
-readback_line "show running-config | include ^hostname" {hostname ROSETTA-C8000V} "hostname"
-readback_line "show running-config | section ^vrf definition LAB-RED" {\r*\nvrf definition LAB-RED\r*\n} "VRF definition"
-readback_line "show running-config | section ^vrf definition LAB-RED" {\r*\n address-family ipv4\r*\n} "VRF IPv4 address family"
-readback_line "show running-config | section ^interface Loopback101" {\r*\ninterface Loopback101\r*\n} "loopback interface"
-readback_line "show running-config | section ^interface Loopback101" {\r*\n description LAB-ROSETTA-LOOPBACK\r*\n} "loopback description"
-readback_line "show running-config | section ^interface Loopback101" {\r*\n ip address 192\.0\.2\.101 255\.255\.255\.255\r*\n} "loopback IPv4 address"
-readback_line "show running-config | include ^ip route vrf LAB-RED" {\r*\nip route vrf LAB-RED 198\.51\.100\.0 255\.255\.255\.0 Null0\r*\n} "VRF static route"
+readback_section "show running-config | include ^hostname" "hostname" [list "hostname ROSETTA-C8000V"]
+readback_section "show running-config | section ^vrf definition LAB-RED" "VRF and IPv4 family" [list "vrf definition LAB-RED" " address-family ipv4"]
+readback_section "show running-config | section ^interface Loopback101" "loopback and addresses" [list "interface Loopback101" " description LAB-ROSETTA-LOOPBACK" " ip address 192.0.2.101 255.255.255.255"]
+readback_section "show running-config | include ^ip route vrf LAB-RED" "VRF static route" [list "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0"]
 
 set capture_handle [open $capture w]
 puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"

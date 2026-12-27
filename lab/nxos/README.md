@@ -105,3 +105,7 @@ recommendation, then test a supported KVM host or adjust TCG guest resources
 within the host's limits. The existing Apple Silicon one-CPU TCG run is outside
 Cisco's documented KVM support boundary. A successful CLI smoke test would not
 establish forwarding, interface behavior, scale, or Cisco supportability.
+
+## Bounded restart diagnostic
+
+The initial test used QEMU's `-no-reboot` option, under which a guest restart can end the process. The next diagnostic allows a warm restart inside the same guest with the same disposable disk overlay. A second observed return to firmware after Linux starts causes an early stop. The original 40-minute startup deadline and CPU and memory bounds still apply. The previous exit alone cannot distinguish restart from shutdown.

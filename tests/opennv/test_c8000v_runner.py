@@ -51,13 +51,23 @@ for mode in ["config","config","config-vrf","config-vrf-af","config-vrf","config
         sys.exit(8)
     name = "Router" if command=="configure terminal" else "ROSETTA-C8000V"
     state = name + ("("+mode+")" if mode else "") + "#"
-for n in range(7):
+for n in range(4):
     command = prompt(state)
     assert command.startswith("show running-config | ")
     if "hostname" in command:
-        print("hostname ROSETTA-C8000V")
+        if scenario == "noise":
+            print("NOTICE: REDACTME")
+            print("noise hostname ROSETTA-C8000V")
+        else:
+            print("hostname ROSETTA-C8000V")
+        if scenario == "repeated":
+            print("hostname ROSETTA-C8000V")
     elif "interface" in command:
-        print("interface Loopback101\n description LAB-ROSETTA-LOOPBACK\n ip address 192.0.2.101 255.255.255.255")
+        parent = "interface Loopback102" if scenario == "other_parent" else "interface Loopback101"
+        if scenario == "wrong_context":
+            print("interface Loopback101")
+            parent = "interface Loopback102"
+        print(parent+"\n description LAB-ROSETTA-LOOPBACK\n ip address 192.0.2.101 255.255.255.255")
     elif "ip route" in command:
         if scenario != "missing":
             print("ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0")
@@ -76,6 +86,10 @@ print(state, end="", flush=True)
         ("password", 2),
         ("invalid", 1),
         ("missing", 1),
+        ("other_parent", 1),
+        ("wrong_context", 1),
+        ("noise", 1),
+        ("repeated", 1),
     ],
 )
 def test_fresh_console_responses(tmp_path, scenario, code):
@@ -95,6 +109,7 @@ def test_fresh_console_responses(tmp_path, scenario, code):
         timeout=5,
     )
     assert result.returncode == code, result.stderr
+    assert "REDACTME" not in result.stdout + result.stderr
     assert capture.exists() == (code == 0)
     if code == 0:
         evidence = capture.read_text()
