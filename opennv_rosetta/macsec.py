@@ -4,8 +4,26 @@ import re
 
 from .model import ConfigError
 
+MANAGED_FLAGS = {
+    "delay-protection",
+    "confidentiality-offset",
+    "include-icv-indicator",
+    "use-updated-eth-header",
+}
+
 
 def parse_binding(platform, command):
+    if platform == "iosxe_sdwan":
+        if m := re.fullmatch(
+            r"mka pre-shared-key key-chain (\S+)(?: fallback-key-chain (\S+))?", command
+        ):
+            return {"key-chain": m[1], **({"fallback-key-chain": m[2]} if m[2] else {})}
+        if m := re.fullmatch(r"macsec access-control (must-secure|should-secure)", command):
+            return {"access-control": m[1]}
+    if platform in {"iosxe", "iosxe_sdwan"} and (
+        m := re.fullmatch(r"macsec replay-protection window-size ([0-9]{1,10})", command)
+    ):
+        return {"replay-window": int(m[1])}
     if platform == "iosxe":
         for literal, name in (
             ("mka policy", "policy"),
@@ -36,6 +54,20 @@ def parse_binding(platform, command):
 
 
 def lines(platform, binding):
+    if platform == "iosxe_sdwan":
+        result = []
+        if primary := binding.get("key-chain"):
+            fallback = (
+                " fallback-key-chain " + binding["fallback-key-chain"]
+                if "fallback-key-chain" in binding
+                else ""
+            )
+            result.append(f" mka pre-shared-key key-chain {primary}{fallback}")
+        if "access-control" in binding:
+            result.append(" macsec access-control " + binding["access-control"])
+        if "replay-window" in binding:
+            result.append(f" macsec replay-protection window-size {binding['replay-window']}")
+        return result
     policy = binding["policy"]
     primary = binding.get("key-chain")
     fallback = binding.get("fallback-key-chain")
@@ -47,6 +79,8 @@ def lines(platform, binding):
             result.append(f" mka pre-shared-key key-chain {primary}")
         if "access-control" in binding:
             result.append(" macsec access-control " + binding["access-control"])
+        if "replay-window" in binding:
+            result.append(f" macsec replay-protection window-size {binding['replay-window']}")
         if binding.get("network-link"):
             result.append(" macsec network-link")
         return result
@@ -62,12 +96,14 @@ def lines(platform, binding):
 
 HEADERS = {
     "iosxe": "mka policy",
+    "iosxe_sdwan": "mka policy",
     "iosxr": "macsec-policy",
     "nxos": "macsec policy",
     "eos": "profile",
 }
 PRIORITY = {
     "iosxe": "key-server priority",
+    "iosxe_sdwan": "key-server priority",
     "iosxr": "key-server-priority",
     "nxos": "key-server-priority",
     "eos": "mka key-server priority",
@@ -100,7 +136,12 @@ def policy_setting(platform, line):
             return "include-sci", True
         if m := re.fullmatch(r"cipher-suite enforce-peer (\S+(?: \S+){0,3})", line):
             return "allowed-peer-cipher", m[1].split()
-    if platform == "iosxe" and (
+    if platform == "iosxe_sdwan":
+        if m := re.fullmatch(r"sak-rekey interval ([0-9]{1,5})", line):
+            return "sak-rekey-interval", int(m[1])
+        if line.removeprefix("no ") in MANAGED_FLAGS:
+            return line.removeprefix("no "), not line.startswith("no ")
+    if platform in {"iosxe", "iosxe_sdwan"} and (
         m := re.fullmatch(r"macsec-cipher-suite (gcm-aes-(?:xpn-)?(?:128|256))", line)
     ):
         return "cipher-suite", m[1].upper()
@@ -126,10 +167,17 @@ def policy_lines(platform, policies):
                 if cipher not in reverse:
                     raise ConfigError("Unsupported EOS cipher")
                 commands.append("cipher " + reverse[cipher])
-            elif platform == "iosxe":
+            elif platform in {"iosxe", "iosxe_sdwan"}:
                 commands.append("macsec-cipher-suite " + cipher.lower())
             else:
                 commands.append("cipher-suite " + cipher)
+        if (MANAGED_FLAGS | {"sak-rekey-interval"}) & cfg.keys():
+            if platform != "iosxe_sdwan":
+                raise ConfigError("Managed MACsec policy requires the managed target")
+            for flag in sorted(MANAGED_FLAGS & cfg.keys()):
+                commands.append(("" if cfg[flag] else "no ") + flag)
+            if "sak-rekey-interval" in cfg:
+                commands.append(f"sak-rekey interval {cfg['sak-rekey-interval']}")
         if allowed := cfg.get("allowed-peer-cipher"):
             if platform != "nxos":
                 raise ConfigError("Target cannot enforce the peer cipher list")

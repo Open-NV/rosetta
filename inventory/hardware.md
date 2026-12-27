@@ -54,6 +54,22 @@ Aggressive UDLD is suitable only when both ends support UDLD and the port role i
 
 **Verification required**  show udld GigabitEthernet1/0/4 reports the port enabled and its neighbor state when a compatible fiber peer is present.
 
+### ios-macsec-linksec-must-secure
+
+**MACsec forwarding** · Catalyst 3750-X or 3560-X on IOS 15.0(2)SE with a MACsec-capable access link. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html)
+
+The authenticator, AAA integration, EAP credentials and supplicant are already configured separately. This is a single interface policy delta.
+
+**Verification required**  Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic.
+
+### ios-macsec-linksec-should-secure
+
+**MACsec forwarding** · Catalyst 3750-X or 3560-X on IOS 15.0(2)SE with a MACsec-capable access link. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html)
+
+The authenticator, AAA integration, EAP credentials and supplicant are already configured separately. This is a single interface policy delta.
+
+**Verification required**  Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -103,6 +119,22 @@ The EXEC priority setting changes a future election preference and does not imme
 Queue-limit units and thresholds are ASIC and policy dependent. The sample policy is synthetic and unattached.
 
 **Verification required**  show policy-map LAB-QUEUE reports queue-limit programming. Platform queue counters confirm hardware realization when attached in a lab.
+
+### iosxe-macsec-link-a
+
+**MACsec forwarding** · Catalyst 9500 IOS XE 17.18 on two eligible network ports. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.
+
+**Verification required**  Use the other link case for the peer. Compare MKA session status, elected key server, bidirectional protected octets and replay drops with baseline. Test loss and restoration of the peer in an isolated network.
+
+### iosxe-macsec-link-b
+
+**MACsec forwarding** · Catalyst 9500 IOS XE 17.18 on two eligible network ports. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.
+
+**Verification required**  Use the other link case for the peer. Compare MKA session status, elected key server, bidirectional protected octets and replay drops with baseline. Test loss and restoration of the peer in an isolated network.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -154,6 +186,30 @@ IOS XE cEdge interface support is constrained by the physical platform, installe
 
 **Verification required**  On hardware, show interfaces GigabitEthernet0/0/2 reports operational speed, duplex, transceiver, and link state on the physical router. On the controller, the interface's transport or service role is present in the managed device configuration.
 
+### iosxe-sdwan-macsec-template-settings
+
+**MACsec policy** · Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+Qualified template commands define a policy only. Establish interface linkage and supported options separately in the Manager preview. No association with a transport is inferred.
+
+**Verification required**  Preview the variables, confirm every command is accepted on the selected edge and verify effective MKA policy and rekey timer after delivery. Restore the prior template revision.
+
+### iosxe-sdwan-macsec-edge-must-secure
+
+**MACsec forwarding** · Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.
+
+**Verification required**  Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext.
+
+### iosxe-sdwan-macsec-edge-should-secure
+
+**MACsec forwarding** · Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.
+
+**Verification required**  Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on
@@ -204,6 +260,22 @@ RS-FEC IEEE is appropriate only for supported 25G optics and PHY combinations. P
 
 **Verification required**  show interface fec reports administrative and operational FEC state for Ethernet1/1 with a compatible optic and peer.
 
+### nxos-macsec-link-a
+
+**MACsec forwarding** · Nexus 9000 NX-OS 10.7 with a MACsec-capable line card and matched physical peer. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.
+
+**Verification required**  Verify both peer sessions and encrypted packet deltas. Confirm the applied window and election. Test a planned rollover using separate key provisioning, then verify traffic continuity and counters across the transition.
+
+### nxos-macsec-link-b
+
+**MACsec forwarding** · Nexus 9000 NX-OS 10.7 with a MACsec-capable line card and matched physical peer. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.
+
+**Verification required**  Verify both peer sessions and encrypted packet deltas. Confirm the applied window and election. Test a planned rollover using separate key provisioning, then verify traffic continuity and counters across the transition.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -253,6 +325,22 @@ Carrier-delay changes link-state propagation timing, not physical failure detect
 The documented 1G copper/fiber port speed behavior is limited to supported Gigabit Ethernet hardware. Speed and autonegotiation must match the peer.
 
 **Verification required**  show controller GigabitEthernet0/0/0/31 and show interface GigabitEthernet0/0/0/31 report configured and operational speed on the PHY.
+
+### iosxr-macsec-link-a
+
+**MACsec forwarding** · Cisco 8000 IOS XR with the supported line card, license and security package. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=23)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples. LAB-MKA-BACKUP must be provisioned independently. Commit and rollback belong to the lab session.
+
+**Verification required**  Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test.
+
+### iosxr-macsec-link-b
+
+**MACsec forwarding** · Cisco 8000 IOS XR with the supported line card, license and security package. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=23)
+
+Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples. LAB-MKA-BACKUP must be provisioned independently. Commit and rollback belong to the lab session.
+
+**Verification required**  Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test.
 
 ## [eos](../fixtures/hardware/eos.json)
 

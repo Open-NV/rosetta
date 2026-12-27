@@ -11,6 +11,82 @@
     "syntax_sha256": "7b0478b2fd8ffcca7650830e3d18859f6d3af7a1a7157465143bbf634747b6d2",
     "typed": null
   },
+  "iosxr-macsec-link-a": {
+    "native_sha256": "523dfac1ae5e7c36950ee95f41c5bbc95c5e17e047075e92d0deb2ad43b66d2d",
+    "statements": 7,
+    "syntax_sha256": "50497282cb1626d192ef461543f1f661c8411c82f8f474a0144ff4cf7aed5e27",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "fallback-key-chain": "LAB-MKA-BACKUP",
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-WAN"
+                },
+                "name": "HundredGigE0/0/0/1"
+              },
+              "name": "HundredGigE0/0/0/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 32,
+                "name": "LAB-WAN",
+                "replay-window": 64,
+                "security-policy": "must-secure"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-macsec-link-b": {
+    "native_sha256": "d07f4ed347da7c6e831d7ee59b873a4c7d91ff70fb4cd45c968f5568883436d4",
+    "statements": 7,
+    "syntax_sha256": "a6f819dbac329a78938b43e1c34d5e3336660de84fb72d47daf21ca5c7431ef0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "fallback-key-chain": "LAB-MKA-BACKUP",
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-WAN"
+                },
+                "name": "HundredGigE0/0/0/2"
+              },
+              "name": "HundredGigE0/0/0/2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 96,
+                "name": "LAB-WAN",
+                "replay-window": 64,
+                "security-policy": "must-secure"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-ncs5500-breakout-4x25": {
     "native_sha256": "5917467508535cd9c0e23f3bece47b14b4d09adc2101dcd3834cf1c147e2a5d3",
     "statements": 1,

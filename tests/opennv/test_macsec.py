@@ -12,7 +12,7 @@ from opennv_rosetta import ROOT, ConfigError, merge, parse, translate
         ("iosxe", "mka policy P", "key-server priority 256"),
         ("iosxe", "mka policy P", "security-policy must-secure"),
         ("ios", "mka policy P", "key-server priority 20"),
-        ("iosxe_sdwan", "mka policy P", "key-server priority 20"),
+        ("iosxe_sdwan", "mka policy P", "key-server priority 256"),
         ("nxos", "macsec policy P", "security-policy never-secure"),
         ("nxos", "macsec policy P", "cipher-suite GCM-AES-512"),
         ("nxos", "macsec policy P", "cipher-suite enforce-peer GCM-AES-128 GCM-AES-128"),
@@ -88,3 +88,75 @@ def test_merge_interface_reference_is_a_scalar_not_a_policy_list():
     before = parse("eos", "interface Ethernet1\n mac security profile FIRST")
     after = parse("eos", "interface Ethernet1\n mac security profile NEXT")
     assert merge(after, before) == after
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "delay-protection",
+        "confidentiality-offset",
+        "include-icv-indicator",
+        "use-updated-eth-header",
+    ],
+)
+@pytest.mark.parametrize("enabled", [False, True])
+def test_managed_explicit_policy_flags(field, enabled):
+    command = field if enabled else "no " + field
+    native = "mka policy SITE\n " + command
+    doc = parse("iosxe_sdwan", native)
+    assert doc[ROOT]["macsec"]["policy"][0]["config"][field] is enabled
+    assert command in translate("iosxe_sdwan", doc)
+    with pytest.raises(ConfigError):
+        translate("iosxe", doc)
+
+
+@pytest.mark.parametrize("n", [30, 300, 65535])
+def test_managed_rekey_interval(n):
+    doc = parse("iosxe_sdwan", f"mka policy EDGE\n sak-rekey interval {n}")
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", doc)) == doc
+
+
+@pytest.mark.parametrize(
+    "cfg",
+    [
+        "mka policy EDGE\n sak-rekey interval 29",
+        "mka policy EDGE\n sak-rekey interval 65536",
+        "mka policy EDGE\n include-icv-indicator\n no include-icv-indicator",
+        "interface GigabitEthernet0/0/1\n macsec replay-protection window-size 4294967296",
+        "interface GigabitEthernet0/0/1.10\n macsec access-control must-secure",
+        "interface GigabitEthernet0/0/1\n mka pre-shared-key key-chain LAB fallback-key-chain LAB",
+        "interface GigabitEthernet0/0/1\n macsec network-link",
+        "interface GigabitEthernet0/0/1\n mka pre-shared-key key-chain LAB key-string TEST",
+        "interface GigabitEthernet0/0/1\n macsec access-control unknown",
+    ],
+)
+def test_managed_limits_and_scope(cfg):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", cfg)
+
+
+@pytest.mark.parametrize("n", [0, 10, 4294967295])
+def test_managed_interface_window_is_separate_from_policy(n):
+    cfg = f"interface GigabitEthernet0/0/1\n macsec replay-protection window-size {n}"
+    model = parse("iosxe_sdwan", cfg)
+    assert model[ROOT]["interfaces"]["interface"][0]["config"]["managed-macsec"] == {
+        "replay-window": n
+    }
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
+
+
+@pytest.mark.parametrize("v", ["should-secure", "must-secure", "must-not-secure"])
+def test_classic_linksec_is_a_distinct_policy(v):
+    model = parse("ios", f"interface GigabitEthernet1/0/3\n authentication linksec policy {v}")
+    assert model[ROOT]["interfaces"]["interface"][0]["config"]["linksec-policy"] == v
+    with pytest.raises(ConfigError):
+        translate("iosxe_sdwan", model)
+
+
+def test_qualified_managed_key_server_priority():
+    native = "mka policy P\n key-server priority 20"
+    model = parse("iosxe_sdwan", native)
+    assert model[ROOT]["macsec"]["policy"][0]["config"]["key-server-priority"] == 20
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", model)) == model

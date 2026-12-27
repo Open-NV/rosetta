@@ -52,5 +52,32 @@
     "native": "interface GigabitEthernet0/0/2\n negotiation auto\n no shutdown\n",
     "scope": "Cisco Catalyst C8200L-1N-4T onboard physical Ethernet/SFP port, IOS XE Catalyst SD-WAN 17.15.x",
     "verification": "On hardware, show interfaces GigabitEthernet0/0/2 reports operational speed, duplex, transceiver, and link state on the physical router. On the controller, the interface's transport or service role is present in the managed device configuration."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-template-settings",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "scope": "Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility.",
+    "assumption": "Qualified template commands define a policy only. Establish interface linkage and supported options separately in the Manager preview. No association with a transport is inferred.",
+    "native": "mka policy LAB-EDGE\n key-server priority 33\n macsec-cipher-suite gcm-aes-256\n delay-protection\n include-icv-indicator\n sak-rekey interval 300\n",
+    "verification": "Preview the variables, confirm every command is accepted on the selected edge and verify effective MKA policy and rekey timer after delivery. Restore the prior template revision."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-edge-must-secure",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "scope": "Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility.",
+    "assumption": "Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.",
+    "native": "interface TenGigabitEthernet0/0/5\n mka pre-shared-key key-chain LAB-MKA fallback-key-chain LAB-MKA-BACKUP\n macsec access-control must-secure\n macsec replay-protection window-size 10\n",
+    "verification": "Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-edge-should-secure",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "scope": "Managed Catalyst SD-WAN IOS XE 17.12.1a or later. Confirm Manager and MACsec-capable hardware compatibility.",
+    "assumption": "Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.",
+    "native": "interface TenGigabitEthernet0/0/5\n mka pre-shared-key key-chain LAB-MKA fallback-key-chain LAB-MKA-BACKUP\n macsec access-control should-secure\n macsec replay-protection window-size 10\n",
+    "verification": "Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext."
   }
 ]

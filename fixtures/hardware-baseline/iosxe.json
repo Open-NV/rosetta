@@ -34,5 +34,79 @@
     "statements": 1,
     "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
     "typed": null
+  },
+  "iosxe-macsec-link-a": {
+    "native_sha256": "c69e04d7df8c76fa82b3f6a39c10dc8c9aa71e20afece8393c5b24522c00c617",
+    "statements": 8,
+    "syntax_sha256": "37641cd48f3e24b70c79711928d1a7b3a02ed8b6f2b949eac2ceeeb1be702bbc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "network-link": true,
+                  "policy": "LAB-WAN",
+                  "replay-window": 0
+                },
+                "name": "TenGigabitEthernet1/0/1"
+              },
+              "name": "TenGigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 32,
+                "name": "LAB-WAN"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-macsec-link-b": {
+    "native_sha256": "017eb25c137caf25c1fcce036a6ebc8afd2d1a83b3f9cd58c1b70b4a10dcad16",
+    "statements": 8,
+    "syntax_sha256": "c7c8bf68fd5faa4154d919529fd44b066ba48a7671c79b1a20999ad65a0288c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "network-link": true,
+                  "policy": "LAB-WAN",
+                  "replay-window": 0
+                },
+                "name": "TenGigabitEthernet1/0/2"
+              },
+              "name": "TenGigabitEthernet1/0/2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 96,
+                "name": "LAB-WAN"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        }
+      }
+    }
   }
 }

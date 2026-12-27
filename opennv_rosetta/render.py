@@ -87,7 +87,17 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f" {keyword}lldp {action}")
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
+        if "linksec-policy" in cfg:
+            if os != "ios":
+                raise ConfigError("No matching classic IOS LinkSec policy")
+            lines.append(" authentication linksec policy " + cfg["linksec-policy"])
+        if "managed-macsec" in cfg:
+            if os != "iosxe_sdwan":
+                raise ConfigError("Controller-owned MACsec reference requires managed XE")
+            lines.extend(macsec_lines(os, cfg["managed-macsec"]))
         if "macsec" in cfg:
+            if os == "iosxe_sdwan":
+                raise ConfigError("Managed MACsec needs an explicit controller binding")
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")

@@ -288,9 +288,20 @@ class Projection:
                 append(cfg, "access-group", binding)
             elif attachment := ospf.attachment(os, line):
                 assign(cfg, "ospfv2", attachment)
+            elif os == "ios" and (
+                m := re.fullmatch(
+                    r"authentication linksec policy (must-secure|should-secure|must-not-secure)",
+                    line,
+                )
+            ):
+                assign(cfg, "linksec-policy", m[1])
             elif binding := parse_binding(os, line):
                 for k, v in binding.items():
-                    assign(cfg.setdefault("macsec", {}), k, v)
+                    assign(
+                        cfg.setdefault("managed-macsec" if os == "iosxe_sdwan" else "macsec", {}),
+                        k,
+                        v,
+                    )
             elif line.startswith("description "):
                 assign(cfg, "description", line[12:])
             elif line in {"shutdown", "no shutdown"}:

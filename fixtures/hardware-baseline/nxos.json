@@ -1,4 +1,92 @@
 {
+  "nxos-macsec-link-a": {
+    "native_sha256": "d51921ee1cbc41f3ef80fd0cfaa6dfe0d5053a81ce911d870a75dcbab80e4c53",
+    "statements": 8,
+    "syntax_sha256": "9cc7900a744a575935b2280667de3a20f2b31f213047ece2f1c122aa6e1ff637",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-WAN"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 32,
+                "name": "LAB-WAN",
+                "replay-window": 64,
+                "security-policy": "must-secure"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "macsec"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-macsec-link-b": {
+    "native_sha256": "d6ecd30d03a17af284721a3799160a306fe52b69ce5f3b1e8d0b7edf3dabed5c",
+    "statements": 8,
+    "syntax_sha256": "727ebd478ec74022452e96658e85b1f5be8b2f6bd0271963ed97962954104957",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-WAN"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "key-server-priority": 96,
+                "name": "LAB-WAN",
+                "replay-window": 64,
+                "security-policy": "must-secure"
+              },
+              "name": "LAB-WAN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "macsec"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-n9k-breakout-4x10": {
     "native_sha256": "299a469fc4ac9c4893ce291160e8d6384937bf617efae8ff73a52631b644abd8",
     "statements": 1,

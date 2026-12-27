@@ -56,5 +56,79 @@
     "statements": 13,
     "syntax_sha256": "04b1964c13509cefb400d1c608f6299dcd42d725ee6ca101e3dd0016fae00502",
     "typed": null
+  },
+  "iosxe-sdwan-macsec-edge-must-secure": {
+    "native_sha256": "c90db3b6810fd73ae39f8ac474bdce32a1417968236e91367001949a048759c6",
+    "statements": 4,
+    "syntax_sha256": "d5d012ff815b9f9a5442ecd7611eb212265f2f29b51cfd78003c39b77a2c2a48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "access-control": "must-secure",
+                  "fallback-key-chain": "LAB-MKA-BACKUP",
+                  "key-chain": "LAB-MKA",
+                  "replay-window": 10
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-edge-should-secure": {
+    "native_sha256": "9065a47e7956d416a5fb6a4c31e11d344a377fa140fb4fd6c14ec13b115ec951",
+    "statements": 4,
+    "syntax_sha256": "04760906840c7132f0536678f73e894eab7018a3550ac79d2f0e47fca8f2f024",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "access-control": "should-secure",
+                  "fallback-key-chain": "LAB-MKA-BACKUP",
+                  "key-chain": "LAB-MKA",
+                  "replay-window": 10
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-template-settings": {
+    "native_sha256": "44955de3818f2bb7d3b8d80836600f13ef596a3839a1314cb7dc76a3f86ab560",
+    "statements": 6,
+    "syntax_sha256": "d3ddd8f172ebf394155c1f7e7045c21599d8881f0a7cb3edba5adb566161f062",
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "delay-protection": true,
+                "include-icv-indicator": true,
+                "key-server-priority": 33,
+                "name": "LAB-EDGE",
+                "sak-rekey-interval": 300
+              },
+              "name": "LAB-EDGE"
+            }
+          ]
+        }
+      }
+    }
   }
 }

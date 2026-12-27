@@ -52,5 +52,23 @@
     "native": "interface GigabitEthernet1/0/4\n udld port aggressive",
     "scope": "Cisco Catalyst 3750-X fiber uplink, IOS 15.2(4)E",
     "verification": "show udld GigabitEthernet1/0/4 reports the port enabled and its neighbor state when a compatible fiber peer is present."
+  },
+  {
+    "id": "ios-macsec-linksec-must-secure",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html",
+    "scope": "Catalyst 3750-X or 3560-X on IOS 15.0(2)SE with a MACsec-capable access link.",
+    "assumption": "The authenticator, AAA integration, EAP credentials and supplicant are already configured separately. This is a single interface policy delta.",
+    "native": "interface GigabitEthernet1/0/3\n authentication linksec policy must-secure\n",
+    "verification": "Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic."
+  },
+  {
+    "id": "ios-macsec-linksec-should-secure",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html",
+    "scope": "Catalyst 3750-X or 3560-X on IOS 15.0(2)SE with a MACsec-capable access link.",
+    "assumption": "The authenticator, AAA integration, EAP credentials and supplicant are already configured separately. This is a single interface policy delta.",
+    "native": "interface GigabitEthernet1/0/3\n authentication linksec policy should-secure\n",
+    "verification": "Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic."
   }
 ]

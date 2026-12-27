@@ -253,8 +253,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Control-plane policing | P | P | C | P | P | P | P | P | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | P | V | C | ? | ? | ? | ? | V | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | P | C | - | - | - | - | P | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | P | ? | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
-| MACsec forwarding | H | H | ? | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | P | C | - | P | - | - | V | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |

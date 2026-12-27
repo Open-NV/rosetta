@@ -115,6 +115,10 @@ def validate(candidate):
             untagged.add(member["interface"])
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
+        if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
+            raise ConfigError("Multiple MACsec binding representations")
+        if "." in row["name"] and "access-control" in cfg.get("managed-macsec", {}):
+            raise ConfigError("Managed XE access-control is configured on the physical interface")
         if "alias" in cfg:
             text_value(cfg["alias"])
         if "lanes" in cfg:

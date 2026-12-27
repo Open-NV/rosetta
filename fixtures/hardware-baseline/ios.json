@@ -34,5 +34,45 @@
     "statements": 2,
     "syntax_sha256": "aa96cfe9340ae0b73b2010112b2e1e5f3418a9499a6d6b69c6ef67f159ee554a",
     "typed": null
+  },
+  "ios-macsec-linksec-must-secure": {
+    "native_sha256": "3b0738cfd7178cbb0197f029ade3bfc77ecfef5ff5944289752ceb8cd308548b",
+    "statements": 2,
+    "syntax_sha256": "c87d1b7502c9d6c9b0a6b35225c3341e62f4f64ed23650048f0b5b79aca1b499",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "linksec-policy": "must-secure",
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-macsec-linksec-should-secure": {
+    "native_sha256": "df8acf14260b4f4b1a12866e471e8aebd2a01bd1803d7881dbf720c89389c36e",
+    "statements": 2,
+    "syntax_sha256": "51b1b4459ce1a27e00632e6b41d892f86cb46f59a8050b2455a2a0e9c65dee08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "linksec-policy": "should-secure",
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        }
+      }
+    }
   }
 }
