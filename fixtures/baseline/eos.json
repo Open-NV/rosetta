@@ -2674,11 +2674,106 @@
     "syntax_sha256": "71d8ac373a2d5eb961003b20dc45afbd8768bcd889e94d230650499d97cfbe3f",
     "typed": null
   },
+  "eos-static-fdb-access": {
+    "native_sha256": "bf5d84a8efbcc32a66719b34474b6ae4404ed0dd8e25c476c203220a6845c959",
+    "statements": 6,
+    "syntax_sha256": "453ee3de520f0f66277c0638ea10f7ab3c3333f1f99a8ccd2889d432db358e3e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet3",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-static-fdb-entry": {
     "native_sha256": "0c74e8a42eed036605c4cc6cecffdd9d43f3fc8bed8b24c7f74934b9687b6940",
     "statements": 1,
     "syntax_sha256": "a18d5992bc843314a897566745adc8ef494cf14be02d6521691e33b0593d8483",
     "typed": null
+  },
+  "eos-static-fdb-trunk": {
+    "native_sha256": "16241a282f5116933fe3308539a58d3fd2150c8578db7773176fe5d7577a74b6",
+    "statements": 8,
+    "syntax_sha256": "dcd1d51908a0e83cdb6cca4a93bf4f072b7b81d7fde7da8d7a09567eb477b16e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet3",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet3",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            },
+            {
+              "interface": "Ethernet3",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 130
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-static-route": {
     "native_sha256": "2f3c56df2bf14a8878bd1832d4e2d7dd0151a22f065915483cd09bb3b5fd203e",

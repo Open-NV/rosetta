@@ -3787,6 +3787,143 @@
     "syntax_sha256": "46a9579045cea984a98e58225c53e575a6b60ccf6d3ab9479b05cda162442869",
     "typed": null
   },
+  "nxos-static-fdb-access": {
+    "native_sha256": "5da787336702fc6365412b74c2a9af8ca4d2ef3b6f5ac1ea1fc730c36c9c72ee",
+    "statements": 6,
+    "syntax_sha256": "6b6015b8ce23e02b09b78100c8510ddc0a6cbfc1604ef2c723c3e1e6e234440f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet1/2",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-fdb-aggregate": {
+    "native_sha256": "74b090cc1b494e24e5b9f862192c84423b076c6603d29b6ea30143b24a258b57",
+    "statements": 6,
+    "syntax_sha256": "dff11d60ae3d1569378292728c0fd2b84cabaa6ed9c4758bf25bdf9835ec6e66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "port-channel20",
+                "routed": false
+              },
+              "name": "port-channel20"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "port-channel20",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-static-fdb-trunk": {
+    "native_sha256": "1b8b8973cb10d53480cab951ada9188f6dac662a6d007c429ec41c7f3089cbe2",
+    "statements": 8,
+    "syntax_sha256": "831e07233e27d554ceae2be707b35b2a54a61dc13a2b01c0fadbf4c83f1f0faf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/2",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "Ethernet1/2",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            },
+            {
+              "interface": "Ethernet1/2",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 130
+            }
+          ],
+          "profile": "nxos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-static-mac-entry": {
     "native_sha256": "e64d06f9e7966486b152f43d9c228a6f250f2a2af1c4d7963e284d0e1a72d86e",
     "statements": 1,

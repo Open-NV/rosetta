@@ -3596,11 +3596,106 @@
     "syntax_sha256": "0ce58bb87d5a70d617c59b28ba2a336e099acc2df060aeae547afed6815412eb",
     "typed": null
   },
+  "iosxe-static-fdb-access": {
+    "native_sha256": "10c9a05bd3b7e6b8160a0f60ec903be79bb61a4e1a17077a8cb3de2d2c9d116f",
+    "statements": 6,
+    "syntax_sha256": "f40d20e6f014d0ecb36f7a8686539ed46580195e73388ca2b6939b404ccc0cac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-static-fdb-entry": {
     "native_sha256": "5540cf6356215900c8c07663a53684b7e4740f0a3e4051781ea10dfc042b4eb0",
     "statements": 1,
     "syntax_sha256": "6e195f1bec462a5a8752496af7d6c230aafdb1571198a15066721f33d8497ddf",
     "typed": null
+  },
+  "iosxe-static-fdb-trunk": {
+    "native_sha256": "4dcc350ef6d3953e700f4137417dd7998da2685b1cefe750290d9feffaedc05f",
+    "statements": 8,
+    "syntax_sha256": "047fc5c9377cf101d832b82e0e27b9680a63e0bfa159bc38fc6da1800e23eba7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/1",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            },
+            {
+              "interface": "GigabitEthernet1/0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 130
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-storm-control": {
     "native_sha256": "60bc1b808d2d041ef4ef6094060665606c86d8bfd2de773691be218a4e0763d0",

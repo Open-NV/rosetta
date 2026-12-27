@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **77** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **78** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -112,7 +112,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxe-svi-and-irb) | [Strict 1](../../fixtures/research/iosxe.json#L164) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | P | — | [Path](../schema/search.md#match-iosxe-vtp-and-dtp) | [Inspect 2](../../fixtures/research/iosxe.json#L528) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-iosxe-private-vlan) | [Inspect 2](../../fixtures/research/iosxe.json#L542) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Inspect 1](../../fixtures/research/iosxe.json#L1088) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Strict 2](../../fixtures/research/iosxe.json#L1536) · [Inspect 1](../../fixtures/research/iosxe.json#L1088) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Inspect 1](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2824) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | [Path](../schema/search.md#match-iosxe-storm-control) | [Inspect 1](../../fixtures/research/iosxe.json#L556) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |

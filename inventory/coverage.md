@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [192](../fixtures/research/ios.json) | 110 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [219](../fixtures/research/iosxe.json) | 107 | 0 | 142 |
+| ios | [139](../fixtures/typed/ios.json) | [194](../fixtures/research/ios.json) | 112 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [221](../fixtures/research/iosxe.json) | 109 | 0 | 142 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [133](../fixtures/research/iosxe_sdwan.json) | 95 | 0 | 73 |
-| nxos | [139](../fixtures/typed/nxos.json) | [223](../fixtures/research/nxos.json) | 112 | 0 | 134 |
+| nxos | [139](../fixtures/typed/nxos.json) | [226](../fixtures/research/nxos.json) | 115 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [180](../fixtures/research/eos.json) | 79 | 0 | 136 |
+| eos | [118](../fixtures/typed/eos.json) | [182](../fixtures/research/eos.json) | 81 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [191](../fixtures/research/sonic.json) | 125 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [188](../fixtures/research/vyos.json) | 75 | 0 | 133 |
 
@@ -211,6 +211,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/command/reference/cr_2960.pdf#page=200) |
 | ios-relay6-paired | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130) |
 | ios-relay6-link-local | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130) |
+| ios-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
 
 ## iosxe
 
@@ -435,6 +437,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
 | iosxe-relay6-paired | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html) |
 | iosxe-relay6-link-local | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html) |
+| iosxe-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf#page=55) |
+| iosxe-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf#page=55) |
 
 ## iosxe_sdwan
 
@@ -801,6 +805,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
 | nxos-relay6-vrf | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-relay6-egress | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
+| nxos-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
+| nxos-static-fdb-aggregate | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
 
 ## iosxr
 
@@ -1192,6 +1199,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-relay6-source | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-dhcp) |
 | eos-relay6-simple | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-dhcp) |
+| eos-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 
 ## sonic
 

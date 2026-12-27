@@ -37,6 +37,7 @@ from . import (
     sonic_services,
     sonic_vrrp,
     sonic_vxlan,
+    static_fdb,
     tunnels,
     voice,
     vyos_macsec,
@@ -115,9 +116,11 @@ class Projection:
     translations: nat44.Parser = field(default_factory=nat44.Parser)
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
+    fdb_config: static_fdb.Projection = field(init=False)
     l2_protection: l2_protection.Projection = field(init=False)
 
     def __post_init__(self):
+        self.fdb_config = static_fdb.Projection.create(self.platform)
         self.isis_config = isis.Projection(self.platform)
         self.dhcpv6_config = dhcpv6.Projection(self.platform)
         self.l2_protection = l2_protection.Projection(self.platform)
@@ -391,6 +394,10 @@ class Projection:
         ]:
             if items:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
+        if fdb := self.fdb_config.data(
+            interface_rows=device.get("interfaces", {}).get("interface", [])
+        ):
+            device["static-fdb"] = fdb
         if self.members:
             device.setdefault("vlans", {})["member"] = self.members
         if any(
@@ -479,6 +486,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.fdb_config.cli(s):
+            return True
         if self.dhcpv6_config.cli(s):
             return True
         if self.l2_protection.cli(s):

@@ -1526,3 +1526,12 @@ vyos-relay6-hops|DHCPv6
 vyos-relay6-id|DHCPv6
 sonic-relay6-interface-id-true|DHCPv6
 sonic-relay6-interface-id-false|DHCPv6
+ios-static-fdb-access|Bridging and FDB
+ios-static-fdb-trunk|Bridging and FDB
+iosxe-static-fdb-access|Bridging and FDB
+iosxe-static-fdb-trunk|Bridging and FDB
+nxos-static-fdb-access|Bridging and FDB
+nxos-static-fdb-trunk|Bridging and FDB
+nxos-static-fdb-aggregate|Bridging and FDB
+eos-static-fdb-access|Bridging and FDB
+eos-static-fdb-trunk|Bridging and FDB

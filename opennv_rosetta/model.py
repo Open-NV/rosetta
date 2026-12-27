@@ -73,6 +73,18 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     system = device.get("system", {}).get("config", {})
+    if "static-fdb" in device:
+        from . import static_fdb
+
+        profile, entries = static_fdb.from_candidate(device["static-fdb"])
+        if profile not in PLATFORMS:
+            raise ConfigError("Invalid static FDB profile")
+        static_fdb.validate(
+            profile,
+            entries,
+            vlan_rows=device.get("vlans", {}).get("vlan", []),
+            interface_rows=device.get("interfaces", {}).get("interface", []),
+        )
     if "l2-protection" in device:
         from . import l2_protection
 
@@ -511,6 +523,8 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "dhcpv6" and old != new:
             raise ConfigError("Replace DHCPv6 relay as a reviewed unit")
+        if member == "static-fdb" and old != new:
+            raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:
             raise ConfigError("Replace Layer 2 protection as a reviewed unit")
         if member == "local-access" and old != new:

@@ -38,6 +38,7 @@ from . import (
     sonic_services,
     sonic_vrrp,
     sonic_vxlan,
+    static_fdb,
     tunnels,
     voice,
     vyos_macsec,
@@ -729,6 +730,13 @@ def translate(platform, candidate):
         else:
             result += dhcpv6_native
     result = voice_cli + result
+    if fdb := device.get("static-fdb"):
+        result += static_fdb.render(
+            fdb,
+            profile=platform,
+            vlan_rows=device.get("vlans", {}).get("vlan", []),
+            interface_rows=device.get("interfaces", {}).get("interface", []),
+        )
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

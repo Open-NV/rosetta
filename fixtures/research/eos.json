@@ -1258,5 +1258,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-configuring-dhcp",
     "assumption": "Assume a routed port with IPv6 reachability. Confirm source selection, global relay state and return traffic on EOS.",
     "native": "interface Ethernet4\n no switchport\n ipv6 address 2001:db8:120::1/64\n ipv6 dhcp relay destination 2001:db8::53\n"
+  },
+  {
+    "id": "eos-static-fdb-access",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "The static unicast MAC overrides any dynamic entry in VLAN 120. Check current ownership, port state and actual forwarding in an isolated lab.",
+    "native": "vlan 120\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 120\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface Ethernet3\n"
+  },
+  {
+    "id": "eos-static-fdb-trunk",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "Two VLAN-scoped entries reference the same synthetic MAC on a tagged trunk. Validate the VLAN allow list, peer configuration and FDB hardware capacity.",
+    "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet3\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface Ethernet3\nmac address-table static 0200.0000.00a1 vlan 130 interface Ethernet3\n"
   }
 ]

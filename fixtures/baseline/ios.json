@@ -3350,6 +3350,101 @@
     "syntax_sha256": "a37dc5a6506f4dc061685c2f55d2f5b35ea3603c6041a527cc60e3b113d97560",
     "typed": null
   },
+  "ios-static-fdb-access": {
+    "native_sha256": "3070fe348377d43be95a76ccca7aad0943bd0851991f8bd21fba7d70ba28df42",
+    "statements": 6,
+    "syntax_sha256": "40d40d34ae99124a133d9d48c0f9a010b44365c68d341f0c2c0fda535f3ce082",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet0/1",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-static-fdb-trunk": {
+    "native_sha256": "792c691bf0524ef38cc32fba814cf77e1dcb1aa53fe98de211a7e3d7aa95a1ea",
+    "statements": 8,
+    "syntax_sha256": "77dc1b9d6c8adae70b6c284505f7b591471808c230a05ebfae5266f017c178b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet0/1",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "static-fdb": {
+          "entry": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 120
+            },
+            {
+              "interface": "GigabitEthernet0/1",
+              "mac-address": "0200.0000.00a1",
+              "vlan": 130
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            },
+            {
+              "config": {
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-static-route": {
     "native_sha256": "9bb4936ad13fb152263db1ac1d27baae25aa59226f4f6c2ea214092e4c9a24df",
     "statements": 1,

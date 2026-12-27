@@ -160,6 +160,19 @@ module opennv-rosetta {
     leaf last { type uint16; }
   }
   container device {
+    container static-fdb {
+      presence "Explicit static unicast forwarding database entries.";
+      description "Static VLAN-scoped MAC forwarding entries mapped to explicit Layer 2 interfaces.";
+      leaf profile { type cli-profile; mandatory true; }
+      list entry {
+        key "vlan mac-address";
+        leaf vlan { type uint16 { range "1..4094"; } }
+        leaf mac-address {
+          type string { pattern '[0-9a-f]{4}([.][0-9a-f]{4}){2}'; }
+        }
+        leaf interface { type identifier; mandatory true; }
+      }
+    }
     container l2-protection {
       presence "Explicit typed Layer 2 protection configuration.";
       description "Conservative Layer 2 DHCP snooping, DAI and IPv4 source-guard configuration.";

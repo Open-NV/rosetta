@@ -1559,5 +1559,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
     "assumption": "Routed Nexus 9000 port with an explicit relay destination. Confirm DHCP service state, referenced VRF or outbound SVI, image capability and return route.",
     "native": "feature dhcp\ninterface Ethernet2/3\n no switchport\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay address 2001:db8:3::53 interface vlan 25\n"
+  },
+  {
+    "id": "nxos-static-fdb-access",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
+    "assumption": "The static unicast MAC overrides any dynamic entry in VLAN 120. Check current ownership, port state and actual forwarding in an isolated lab.",
+    "native": "vlan 120\n!\ninterface Ethernet1/2\n switchport\n switchport mode access\n switchport access vlan 120\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface ethernet 1/2\n"
+  },
+  {
+    "id": "nxos-static-fdb-trunk",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
+    "assumption": "Two VLAN-scoped entries reference the same synthetic MAC on a tagged trunk. Validate the VLAN allow list, peer configuration and FDB hardware capacity.",
+    "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet1/2\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface ethernet 1/2\nmac address-table static 0200.0000.00a1 vlan 130 interface ethernet 1/2\n"
+  },
+  {
+    "id": "nxos-static-fdb-aggregate",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
+    "assumption": "Use the logical NX-OS aggregate as the destination. Member configuration, vPC consistency, switch model and live bundle state require separate checks.",
+    "native": "vlan 120\n!\ninterface port-channel20\n switchport\n switchport mode access\n switchport access vlan 120\n!\nmac address-table static 0200.0000.00a1 vlan 120 port-channel 20\n"
   }
 ]
