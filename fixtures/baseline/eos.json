@@ -780,7 +780,41 @@
     "native_sha256": "7cd159cd1b14de44ccfe93aff7cba792f63c065898e61dbd64f874d38ba019b4",
     "statements": 5,
     "syntax_sha256": "6986eb5758d3f67db6063f6c43ccfef65a2f750bc5fdbda37313398747375425",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-group",
+                    "name": "LAB-IBGP"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64512,
+                    "update-source": "Loopback0"
+                  },
+                  "kind": "peer-group",
+                  "name": "LAB-IBGP"
+                }
+              ],
+              "profile": "eos"
+            }
+          }
+        }
+      }
+    }
   },
   "eos-bgp-peer-timers": {
     "native_sha256": "4f7169acc6116afa174049c89fbe55b75129b7200cee4e677864972224426a40",

@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **139** have primary examples, **45** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **46** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -181,7 +181,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Instance and AS | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-instance-and-as) | [Strict 1](../../fixtures/research/vyos.json#L381) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1570) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | — | [Path](../schema/search.md#match-vyos-templates) | [Inspect 1](../../fixtures/research/vyos.json#L388) | Peer groups, session/policy templates, inheritance order and overrides |
+| Templates | V | — | [Path](../schema/search.md#match-vyos-templates) | [Strict 1](../../fixtures/research/vyos.json#L388) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/vyos.json#L1668) · [Inspect 1](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 1](../../fixtures/typed/vyos.json#L1642) · [Strict 1](../../fixtures/research/vyos.json#L409) · [Inspect 1](../../fixtures/research/vyos.json#L458) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |

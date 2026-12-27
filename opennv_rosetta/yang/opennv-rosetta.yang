@@ -1228,6 +1228,34 @@ module opennv-rosetta {
           leaf log-neighbor-changes { type boolean; }
           leaf-list network { type prefix; ordered-by user; }
         }
+        container peer-templates {
+          presence "Profile-bound BGP definitions referenced by name.";
+          leaf profile { type cli-profile; mandatory true; }
+          list definition {
+            key "kind name";
+            min-elements 1;
+            ordered-by user;
+            leaf kind {
+              type enumeration {
+                enum peer-group; enum peer-session; enum peer-policy;
+                enum peer; enum session-group; enum neighbor-group;
+              }
+            }
+            leaf name { type identifier; }
+            container config {
+              leaf remote-as { type uint32 { range "1..4294967295"; } }
+              leaf description { type string { length "1..80"; } }
+              leaf update-source { type identifier; }
+              leaf keepalive { type uint16 { range "1..65535"; } units "seconds"; }
+              leaf hold-time { type uint16 { range "0 | 3..65535"; } units "seconds"; }
+              leaf address-family { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+              leaf parent-policy { type identifier; }
+              leaf sequence { type uint16 { range "1..65535"; } }
+              leaf route-map-in { type identifier; }
+              leaf route-map-out { type identifier; }
+            }
+          }
+        }
         list afi-safi {
           key "name";
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
@@ -1240,6 +1268,7 @@ module opennv-rosetta {
             leaf address { type leafref { path "../../../neighbor/address"; } }
             container config {
               leaf send-community { type enumeration { enum both; } }
+              leaf inherit-policy { type identifier; }
               uses bgp-peer-controls;
               leaf activate { type boolean; }
               leaf route-map-in { type identifier; }
@@ -1276,7 +1305,21 @@ module opennv-rosetta {
           leaf address { type ip-literal; }
           container config {
             uses bgp-session-options;
-            leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
+            choice session-origin {
+              mandatory true;
+              leaf remote-as { type uint32 { range "1..4294967295"; } }
+              container inherit-session {
+                presence "Reference a session definition instead of a local AS setting.";
+                leaf kind {
+                  type enumeration {
+                    enum peer-group; enum peer-session; enum peer;
+                    enum session-group; enum neighbor-group;
+                  }
+                  mandatory true;
+                }
+                leaf name { type identifier; mandatory true; }
+              }
+            }
           }
           list neighbor-afi-safi {
             key "profile name";

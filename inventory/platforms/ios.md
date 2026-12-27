@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **150** have primary examples, **61** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **150** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -182,7 +182,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Instance and AS | V | — | — | [Strict 1](../../fixtures/research/ios.json#L591) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | [documented 4](#source-4) | — | [Vector 3](../../fixtures/typed/ios.json#L2675) · [Strict 1](../../fixtures/research/ios.json#L598) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L605) | Peer groups, session/policy templates, inheritance order and overrides |
+| Templates | V | — | — | [Strict 1](../../fixtures/research/ios.json#L605) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | — | [Strict 2](../../fixtures/research/ios.json#L31) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2773) · [Inspect 1](../../fixtures/research/ios.json#L619) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2747) · [Inspect 1](../../fixtures/research/ios.json#L626) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |

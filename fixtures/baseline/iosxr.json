@@ -958,7 +958,41 @@
     "native_sha256": "a2bceedc0939e677d69e70bc90245d1ec94ecea0ceb3aee78459bafafca61548",
     "statements": 6,
     "syntax_sha256": "1ed3bf7d948233d89ec8f39a0b70f31b99663426f2e200cb9ad328801b24688e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.81",
+                "config": {
+                  "inherit-session": {
+                    "kind": "session-group",
+                    "name": "LAB-EBGP"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513,
+                    "update-source": "Loopback0"
+                  },
+                  "kind": "session-group",
+                  "name": "LAB-EBGP"
+                }
+              ],
+              "profile": "iosxr"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-vpnv6-address-family": {
     "native_sha256": "4077880874c6938cbd2470155e9c83054e665a5b061e36f145286a9f1796145d",
@@ -2005,7 +2039,55 @@
     "native_sha256": "bde90d4c52cdd1f30b406f835520837f6dacf23bb7b1e8972ad2477b468e2626",
     "statements": 9,
     "syntax_sha256": "9c2eb199f3c11c423ceb1c57788ad8d8e13d912b88d29d61d5bea3427683172a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast"
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.171",
+                "config": {
+                  "inherit-session": {
+                    "kind": "neighbor-group",
+                    "name": "LAB-IBGP4"
+                  }
+                }
+              },
+              {
+                "address": "192.0.2.172",
+                "config": {
+                  "inherit-session": {
+                    "kind": "neighbor-group",
+                    "name": "LAB-IBGP4"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "address-family": "ipv4-unicast",
+                    "remote-as": 64512
+                  },
+                  "kind": "neighbor-group",
+                  "name": "LAB-IBGP4"
+                }
+              ],
+              "profile": "iosxr"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-netconf-ssh-agent": {
     "native_sha256": "f4da7ee047c8b87e955cd1a9c8c79aae40e1ef299026d59d82bcb76bc4265504",

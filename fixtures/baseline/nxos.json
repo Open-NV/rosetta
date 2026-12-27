@@ -946,7 +946,41 @@
     "native_sha256": "400a361945cf30231246a5bac39179970915299b9611dba4f665a0c2a2b317ea",
     "statements": 6,
     "syntax_sha256": "5bc9d99301126f4a86ada6adbcb437b8126b59150bdf2054680a758b68d6d3a7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer",
+                    "name": "LAB-PEER"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513,
+                    "update-source": "loopback0"
+                  },
+                  "kind": "peer",
+                  "name": "LAB-PEER"
+                }
+              ],
+              "profile": "nxos"
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-timers-restart": {
     "native_sha256": "13bcc3cebc15923750f76e7b8a541265911a9c4131270a237977cf59e28753d7",

@@ -10,6 +10,7 @@ from . import (
     aaa_servers,
     acl,
     bgp_controls,
+    bgp_templates,
     bmp,
     dhcp_relay,
     eigrp,
@@ -238,7 +239,13 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             if os not in PEER_ACTIVATION:
                 raise ConfigError("Target requires explicit address families")
             lines.append(" " + network_line(os, prefix))
+        lines.extend(bgp_templates.render(os, bgp))
         for peer in bgp.get("neighbor", []):
+            if binding := peer["config"].get("inherit-session"):
+                if peer["address"] in monitored:
+                    raise ConfigError("Inherited peers with monitoring are outside the profile")
+                lines.extend(bgp_templates.binding_lines(os, peer["address"], binding))
+                continue
             name, asn = peer["address"], peer["config"]["remote-as"]
             if xr or os == "nxos":
                 lines.extend([f" neighbor {name}", f"  remote-as {asn}"])
@@ -308,7 +315,11 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set protocols bgp system-as {cfg['local-as']}")
         if "router-id" in cfg:
             lines.append("set protocols bgp parameters router-id " + cfg["router-id"])
+        lines.extend(bgp_templates.render("vyos", bgp))
         for peer in bgp.get("neighbor", []):
+            if binding := peer["config"].get("inherit-session"):
+                lines.extend(bgp_templates.binding_lines("vyos", peer["address"], binding))
+                continue
             lines.append(
                 f"set protocols bgp neighbor {peer['address']} remote-as {peer['config']['remote-as']}"
             )
@@ -514,6 +525,9 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    template_data = args[3].get("bgp", {}).get("peer-templates")
+    if template_data and template_data["profile"] != platform:
+        raise ConfigError("BGP templates require the original platform")
     voice_cli = voice.render(platform, device["voice"]) if "voice" in device else ""
     if platform != "sonic" and any(
         "sonic-options" in route or "outgoing-interface" in route

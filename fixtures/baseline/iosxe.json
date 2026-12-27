@@ -779,13 +779,57 @@
     "native_sha256": "eb2dd244f4cdb823cbe3447f83128c0009e474608e17fc2ea7e8f5be4e2a9003",
     "statements": 4,
     "syntax_sha256": "059d7e4771ba403024c294e48089cda85861656d0d909c381231c919ec1c5f08",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "route-map-in": "LAB-POLICY"
+                  },
+                  "kind": "peer-policy",
+                  "name": "LAB-IN"
+                }
+              ],
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-peer-session-template": {
     "native_sha256": "c61c00a1f84cb11bf5f2c2debd4a60ae10849cbd6a26972ea36318b9645b883f",
     "statements": 4,
     "syntax_sha256": "09c3abdb22622549f0a98bedf89f4fbdf069d51216ef1b4e56006e70f1043f24",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-session",
+                  "name": "LAB-SESSION"
+                }
+              ],
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-prefix-limit": {
     "native_sha256": "7a6a92a3e4a406bc54e0086b3c7b488282917ad08830c08b45632324ecbe0bd3",
@@ -2567,7 +2611,60 @@
     "native_sha256": "db8cc7c383d6cc5eb87f356cf9ff74530b090ae51689f085212dd680595d8096",
     "statements": 13,
     "syntax_sha256": "c6963fd30da6af4ffdacc5d0816001402ab831940d2cd1b88b3610ad554cd6bf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.172",
+                    "config": {
+                      "activate": true,
+                      "inherit-policy": "LAB-SITE"
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.172",
+                "config": {
+                  "remote-as": 64514
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "route-map-in": "LAB-IN"
+                  },
+                  "kind": "peer-policy",
+                  "name": "LAB-BASE"
+                },
+                {
+                  "config": {
+                    "parent-policy": "LAB-BASE",
+                    "route-map-out": "LAB-OUT",
+                    "sequence": 20
+                  },
+                  "kind": "peer-policy",
+                  "name": "LAB-SITE"
+                }
+              ],
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-port-security-sticky": {
     "native_sha256": "c3da7e7b8bbbf33fddff710f03c11995b10f71f7536c21d8d9bbe6f312f8e28a",
@@ -2770,7 +2867,55 @@
     "native_sha256": "efb41442e04ab5387f619acb51aab29112e1495522af2af52c90346e8b6823ba",
     "statements": 9,
     "syntax_sha256": "f58ecb3757737afb85877b4fc589601d2e5d36d47aafa7b131c2d818c2284bfb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.171",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.171",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-session",
+                    "name": "LAB-EXT"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "hold-time": 90,
+                    "keepalive": 30,
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-session",
+                  "name": "LAB-EXT"
+                }
+              ],
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sip-target-voip": {
     "native_sha256": "0ea468b98d98c07195dee246cdd1750dbe5bdb551a165f597b9535b5659c57a2",

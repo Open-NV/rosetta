@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [182](../fixtures/research/ios.json) | 88 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [208](../fixtures/research/iosxe.json) | 83 | 0 | 141 |
+| ios | [139](../fixtures/typed/ios.json) | [182](../fixtures/research/ios.json) | 89 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [208](../fixtures/research/iosxe.json) | 87 | 0 | 141 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [127](../fixtures/research/iosxe_sdwan.json) | 85 | 0 | 70 |
-| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 89 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 45 | 26 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 62 | 0 | 136 |
+| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 90 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 47 | 26 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 63 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [184](../fixtures/research/sonic.json) | 111 | 0 | 101 |
-| vyos | [85](../fixtures/typed/vyos.json) | [181](../fixtures/research/vyos.json) | 59 | 0 | 132 |
+| vyos | [85](../fixtures/typed/vyos.json) | [181](../fixtures/research/vyos.json) | 60 | 0 | 132 |
 
 ## ios
 
@@ -105,7 +105,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bfd | bfd | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
 | ios-bgp-as | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-neighbor | neighbors | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
-| ios-bgp-peer-group | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
+| ios-bgp-peer-group | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-address-family | address-families | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-ttl-security | session-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-bgp-timers | timers-and-restart | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
@@ -366,8 +366,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ospf-nssa-area | ospf-areas | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-ospf-multiple-area-membership | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-bgp-local-as-process | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-bgp-peer-session-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-bgp-peer-policy-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-bgp-peer-session-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-bgp-peer-policy-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-additional-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
 | iosxe-bgp-missing-med-preference | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
 | iosxe-bgp-inbound-update-retention | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html) |
@@ -412,8 +412,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-vrf-prefix-limit-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-ipv6-af-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-ipv4-af-ibgp-reflection-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-session-binding-ipv4 | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
-| iosxe-policy-inheritance-sequence | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-session-binding-ipv4 | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-policy-inheritance-sequence | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 
 ## iosxe_sdwan
 
@@ -609,7 +609,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-vrrpv3-tracked-uplink | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
 | nxos-vrrpv3-ipv6-virtual-gateway | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
 | nxos-bgp-instance-as | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
-| nxos-bgp-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-bgp-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-address-family | address-families | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-session-protection | session-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-timers-restart | timers-and-restart | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
@@ -922,7 +922,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospf-redistribute-connected | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html) |
 | iosxr-community-set-standard | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html) |
 | iosxr-as-path-set-private-asn | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html) |
-| iosxr-bgp-session-group-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
+| iosxr-bgp-session-group-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 | iosxr-bgp-rpki-cache | rpki | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-session-security-mechanisms/c-bgp-prefix-origin-validation-mechanisms.html) |
 | iosxr-bgp-bmp-server | bgp-monitoring | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 | iosxr-bgp-link-state-af | link-state | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html) |
@@ -965,7 +965,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-ipv6-neighbor-limit-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-ipv4-neighbor-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-ipv4-ibgp-reflector-client-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
-| iosxr-neighbor-group-two-members | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
+| iosxr-neighbor-group-two-members | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 
 ## eos
 
@@ -1025,7 +1025,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-vrrp-v3-ipv6-priority | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-vrrp-tracked-object-decrement | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-bgp-instance-as | instance-and-as | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-bgp-peer-template | templates | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-peer-template | templates | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-ipv6-family | address-families | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-gtsm | session-protection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-peer-timers | timers-and-restart | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -1394,7 +1394,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-vrrp-tracked-delayed-preempt | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |
 | vyos-vrrp-unicast-peers | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |
 | vyos-bgp-instance-private-as | instance-and-as | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-peer-group-ebgp | templates | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-peer-group-ebgp | templates | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ipv4-ipv6-unicast | address-families | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ebgp-ttl-security | session-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-neighbor-timers | timers-and-restart | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

@@ -943,7 +943,41 @@
     "native_sha256": "1ab921bf7f0094eb8cc4243fb2dcf5efc081fa859487110bd035b97ebf00737d",
     "statements": 5,
     "syntax_sha256": "29b0f4cac1c1a6162f23ef496629a117d83e7876cf693ac3fa341752e84ea7c2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-group",
+                    "name": "LAB-PEERS"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "description": "synthetic lab peers",
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-group",
+                  "name": "LAB-PEERS"
+                }
+              ],
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
   },
   "ios-bgp-policy": {
     "native_sha256": "275fc3018021b686c119d31e1e680f42ec98957b56531acc1803357168e5fe67",

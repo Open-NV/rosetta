@@ -392,6 +392,8 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
+        if member in {"peer-templates", "inherit-session", "inherit-policy"} and old != new:
+            raise ConfigError("Review BGP inheritance changes separately")
         if member == "bgp":
             from .bgp_controls import native_profiles
 

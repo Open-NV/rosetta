@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **66** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **67** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -181,7 +181,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Instance and AS | V | — | [Path](../schema/search.md#match-iosxe-instance-and-as) | [Strict 1](../../fixtures/research/iosxe.json#L1116) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | — | [Path](../schema/search.md#match-iosxe-neighbors) | [Vector 3](../../fixtures/typed/iosxe.json#L2939) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | [Inspect 4](../../fixtures/research/iosxe.json#L1123) | Peer groups, session/policy templates, inheritance order and overrides |
+| Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | [Strict 4](../../fixtures/research/iosxe.json#L1123) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Strict 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L3037) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxe.json#L3011) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |

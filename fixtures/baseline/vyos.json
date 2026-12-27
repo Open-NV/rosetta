@@ -550,7 +550,40 @@
     "native_sha256": "41d1dc0ea14d6b601e9006d969e3af2a7286749d77870d026fde3fe3ef94bb48",
     "statements": 4,
     "syntax_sha256": "3e4c4b106d8ce1e51fd656cc79e4b058a2a36e54cf69bac70af20209833a754f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.12",
+                "config": {
+                  "inherit-session": {
+                    "kind": "peer-group",
+                    "name": "LAB-EDGE"
+                  }
+                }
+              }
+            ],
+            "peer-templates": {
+              "definition": [
+                {
+                  "config": {
+                    "remote-as": 64513
+                  },
+                  "kind": "peer-group",
+                  "name": "LAB-EDGE"
+                }
+              ],
+              "profile": "vyos"
+            }
+          }
+        }
+      }
+    }
   },
   "vyos-bgp-policy": {
     "native_sha256": "7e6050fa28cac96bf086204270bd983d416b7c346d9087965966ec9b875a8e44",

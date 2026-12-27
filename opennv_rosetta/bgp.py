@@ -3,7 +3,7 @@
 import re
 from ipaddress import ip_network
 
-from . import bgp_controls
+from . import bgp_controls, bgp_templates
 from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
@@ -119,6 +119,8 @@ def render_families(platform, bgp):
             lines.extend(bgp_controls.lines(platform, cfg, neighbor + " "))
             if cfg.get("activate"):
                 lines.append(neighbor + " activate")
+            if "inherit-policy" in cfg:
+                lines.append(neighbor + " inherit peer-policy " + cfg["inherit-policy"])
             if cfg.get("send-community"):
                 lines.append(neighbor + " send-community " + cfg["send-community"])
             for direction in ("in", "out"):
@@ -169,11 +171,13 @@ def render_vrf_families(platform, bgp):
 
 
 def validate_bgp(bgp):
+    bgp_templates.validate(bgp)
     bgp_controls.validate(bgp)
     local_as = bgp.get("config", {}).get("local-as")
     profiles = set()
     for peer in bgp.get("neighbor", []):
-        validate_session(peer, local_as)
+        if "inherit-session" not in peer.get("config", {}):
+            validate_session(peer, local_as)
         families = set()
         for row in peer.get("neighbor-afi-safi", []):
             profiles.add(row["profile"])

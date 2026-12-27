@@ -11,6 +11,7 @@ from . import (
     aaa_servers,
     acl,
     bgp_controls,
+    bgp_templates,
     bmp,
     dhcp_relay,
     eigrp,
@@ -99,6 +100,7 @@ class Projection:
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
     aaa: aaa_servers.AAAConfig | None = None
+    templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
 
     def __post_init__(self):
         self.relay_parser = (
@@ -126,6 +128,15 @@ class Projection:
             af["redistribute-omp"] = True
             if m:
                 af["redistribute-omp-route-map"] = m[1]
+            return True
+        if self.platform == "iosxe" and (
+            m := re.fullmatch(r"neighbor (\S+) inherit peer-policy (\S+)", line)
+        ):
+            addr = ip(m[1])
+            peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
+            if "inherit-policy" in peer["config"]:
+                raise ConfigError("Duplicate BGP peer policy assignment")
+            peer["config"]["inherit-policy"] = m[2]
             return True
         if self.platform == "iosxe_sdwan" and (
             m := re.fullmatch(r"neighbor (\S+) send-community both", line)
@@ -371,8 +382,17 @@ class Projection:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
             device.setdefault("routing", {})["vrf-static-route"] = self.scoped_routes
-        if self.bgp or self.peers or self.peer_families or self.families or self.vrf_families:
+        if (
+            self.bgp
+            or self.templates.rows
+            or self.peers
+            or self.peer_families
+            or self.families
+            or self.vrf_families
+        ):
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.templates.rows:
+                bgp["peer-templates"] = self.templates.data(self.platform)
             if self.families:
                 bgp["afi-safi"] = [
                     {**row, **({"peer": list(row["peer"].values())} if "peer" in row else {})}
@@ -417,6 +437,9 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.templates.cli(self, s):
+            self.open_family = None
+            return True
         if self.relay_parser:
             relay_statement = self.relay_parser.cli(s)
             if relay_statement:
@@ -753,6 +776,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.templates.vyos(self, s.fields):
+            return True
         if self.relay_parser and self.relay_parser.cli(s):
             return True
         if self.monitoring.vyos(s.fields):
