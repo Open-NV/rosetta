@@ -70,6 +70,62 @@ def vectors(platform):
                 {},
                 macsec={**binding, "fallback-key-chain": "LAB-NEXT"},
             )
+    if platform in {"iosxe", "nxos", "iosxr", "eos"}:
+        headers = {
+            "iosxe": "mka policy LAB-ONE",
+            "nxos": "macsec policy LAB-ONE",
+            "iosxr": "macsec-policy LAB-ONE",
+            "eos": "mac security\n profile LAB-ONE",
+        }
+        priority = {"iosxe": "key-server priority", "eos": "mka key-server priority"}.get(
+            platform, "key-server-priority"
+        )
+
+        def policy(label, commands, **settings):
+            indent = "  " if platform == "eos" else " "
+            native = headers[platform] + "".join("\n" + indent + c for c in commands)
+            cfg = {"name": "LAB-ONE", **settings}
+            return case(
+                "macsec-policy-" + label,
+                native,
+                macsec={"policy": [{"name": "LAB-ONE", "config": cfg}]},
+            )
+
+        for value in [0, 16, 255]:
+            yield policy(
+                f"priority-{value}", [f"{priority} {value}"], **{"key-server-priority": value}
+            )
+        for bits in ("128", "256"):
+            for extended in (False, True):
+                if platform == "eos" and not extended:
+                    continue
+                suite = ("GCM-AES-XPN-" if extended else "GCM-AES-") + bits
+                cli = "cipher-suite " + suite
+                if platform == "eos":
+                    cli = f"cipher aes{bits}-gcm-xpn"
+                elif platform == "iosxe":
+                    cli = "macsec-cipher-suite " + suite.lower()
+                yield policy(suite.lower(), [cli], **{"cipher-suite": suite})
+        if platform in {"nxos", "iosxr"}:
+            for mode in ["should-secure", "must-secure"]:
+                yield policy(mode, ["security-policy " + mode], **{"security-policy": mode})
+            for size in (0, 64, 1024 if xr else 596000000):
+                yield policy(f"window-{size}", [f"window-size {size}"], **{"replay-window": size})
+        if platform == "nxos":
+            yield policy("sci", ["include-sci"], **{"include-sci": True})
+            yield policy(
+                "enforce-order",
+                ["cipher-suite enforce-peer GCM-AES-XPN-256 GCM-AES-XPN-128"],
+                **{"allowed-peer-cipher": ["GCM-AES-XPN-256", "GCM-AES-XPN-128"]},
+            )
+        if platform == "iosxe":
+            yield iface(
+                "macsec-access-control",
+                "mka policy LAB-ONE\n macsec access-control should-secure",
+                "",
+                {},
+                macsec={"policy": "LAB-ONE", "access-control": "should-secure"},
+            )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

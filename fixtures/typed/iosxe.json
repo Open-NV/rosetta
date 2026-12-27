@@ -23,6 +23,161 @@
     }
   },
   {
+    "id": "macsec-policy-priority-0",
+    "native": "mka policy LAB-ONE\n key-server priority 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-priority-16",
+    "native": "mka policy LAB-ONE\n key-server priority 16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 16
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-priority-255",
+    "native": "mka policy LAB-ONE\n key-server priority 255\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 255
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-128",
+    "native": "mka policy LAB-ONE\n macsec-cipher-suite gcm-aes-128\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-128"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-xpn-128",
+    "native": "mka policy LAB-ONE\n macsec-cipher-suite gcm-aes-xpn-128\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-128"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-256",
+    "native": "mka policy LAB-ONE\n macsec-cipher-suite gcm-aes-256\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-256"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-xpn-256",
+    "native": "mka policy LAB-ONE\n macsec-cipher-suite gcm-aes-xpn-256\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-256"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-access-control",
+    "native": "interface GigabitEthernet1\n mka policy LAB-ONE\n macsec access-control should-secure\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "macsec": {
+                  "policy": "LAB-ONE",
+                  "access-control": "should-secure"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

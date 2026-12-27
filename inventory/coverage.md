@@ -7,11 +7,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [59](../fixtures/typed/ios.json) | [30](../fixtures/research/ios.json) | 5 | 0 | 19 |
-| iosxe | [63](../fixtures/typed/iosxe.json) | [30](../fixtures/research/iosxe.json) | 6 | 0 | 20 |
+| iosxe | [71](../fixtures/typed/iosxe.json) | [30](../fixtures/research/iosxe.json) | 7 | 0 | 20 |
 | iosxe_sdwan | [36](../fixtures/typed/iosxe_sdwan.json) | [30](../fixtures/research/iosxe_sdwan.json) | 6 | 0 | 13 |
-| nxos | [69](../fixtures/typed/nxos.json) | [30](../fixtures/research/nxos.json) | 11 | 0 | 18 |
-| iosxr | [34](../fixtures/typed/iosxr.json) | [30](../fixtures/research/iosxr.json) | 0 | 7 | 19 |
-| eos | [51](../fixtures/typed/eos.json) | [31](../fixtures/research/eos.json) | 11 | 0 | 31 |
+| nxos | [83](../fixtures/typed/nxos.json) | [30](../fixtures/research/nxos.json) | 13 | 0 | 18 |
+| iosxr | [46](../fixtures/typed/iosxr.json) | [30](../fixtures/research/iosxr.json) | 0 | 8 | 19 |
+| eos | [56](../fixtures/typed/eos.json) | [31](../fixtures/research/eos.json) | 11 | 0 | 31 |
 | sonic | [33](../fixtures/typed/sonic.json) | [30](../fixtures/research/sonic.json) | 5 | 0 | 30 |
 | vyos | [29](../fixtures/typed/vyos.json) | [30](../fixtures/research/vyos.json) | 5 | 0 | 29 |
 
@@ -82,7 +82,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-vrf-static-route | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25) |
 | iosxe-ospf-network-type | routing-ospf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-route-map-local-pref | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/unicast_routing_commands.pdf#page=90) |
-| iosxe-macsec-should-secure | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) |
+| iosxe-macsec-should-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) |
 | iosxe-macsec-physical-link | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) |
 
 ## iosxe_sdwan
@@ -145,8 +145,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-telemetry-destination | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-telemetry-sensor | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
-| nxos-macsec-policy-should-secure | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
-| nxos-macsec-policy-must-secure | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
+| nxos-macsec-policy-should-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
+| nxos-macsec-policy-must-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-macsec-port-channel-member | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-macsec-keychain-rotation | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-vlan-trunk-allowed | switching-trunk-port | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html) |
@@ -173,7 +173,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-telemetry-sensor-cpu | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-event-driven | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
-| iosxr-macsec-policy | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
+| iosxr-macsec-policy | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
 | iosxr-macsec-psk-interface | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
 | iosxr-macsec-fallback-chain | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
 | iosxr-ntp-server | services-time | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ntp.html) |

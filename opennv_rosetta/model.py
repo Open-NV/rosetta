@@ -137,6 +137,7 @@ def validate(candidate):
 
 
 KEYS = {
+    "policy": ("name",),
     "interface": ("name",),
     "network-instance": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
@@ -158,7 +159,7 @@ def merge(candidate, running):
             for field, value in new.items():
                 result[field] = overlay(old[field], value, field) if field in old else value
             return result
-        if member in KEYS:
+        if isinstance(new, list) and member in KEYS:
 
             def key(row):
                 return tuple(row[k] for k in KEYS[member])

@@ -137,13 +137,50 @@
     "native_sha256": "50c0f017047a5a2d32b13e03ff176bd960c8a981e359005ad9232e11e9c69c99",
     "statements": 3,
     "syntax_sha256": "de868d28a59d8995018df18992f575782ba74289b5fbb4c319ad68ebe138a25c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-256",
+                "name": "LAB-MUST",
+                "security-policy": "must-secure"
+              },
+              "name": "LAB-MUST"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-macsec-policy-should-secure": {
     "native_sha256": "bae39515dc71398311e2eb28596c6fd6ec22f31aa9a76aecb7edac07e53bcb44",
     "statements": 4,
     "syntax_sha256": "8a4eb7d2a0ca689b92d668d25b6a19515dd17e0d569be6f0228c69f852b52f79",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-128",
+                "name": "LAB-SHOULD",
+                "security-policy": "should-secure"
+              },
+              "name": "LAB-SHOULD"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "macsec"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-macsec-port-channel-member": {
     "native_sha256": "6c45d775b8fc78d4318c44685f138e5a7edfd470e9a0bfd3383e2165919b85a9",

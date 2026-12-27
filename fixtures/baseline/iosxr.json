@@ -197,7 +197,25 @@
     "native_sha256": "e39d6d789136e696c88e53d96fecf3cde1577f255219a37b839e96541a517318",
     "statements": 3,
     "syntax_sha256": "83599125a48d24b5db42e62565d51d0b558ce4e1bf17c55a028bdc38fefb1481",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "macsec": {
+            "policy": [
+              {
+                "config": {
+                  "name": "LAB-MACSEC",
+                  "security-policy": "must-secure"
+                },
+                "name": "LAB-MACSEC"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-macsec-psk-interface": {
     "native_sha256": "1bf81e46a275dd058bd5785a596e6db15fba46fd213698d572129a80496aedac",

@@ -9,6 +9,7 @@ from ipaddress import ip_interface, ip_network
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
+from .macsec import policy_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, validate
 from .parsers import parse
 from .switching import SWITCHES, trunk_commands
@@ -18,7 +19,7 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, wan, vrfs):
+def _cli(os, system, interfaces, vlans, routing, wan, vrfs, policies):
     lines = []
     xr = os == "iosxr"
     legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
@@ -37,6 +38,7 @@ def _cli(os, system, interfaces, vlans, routing, wan, vrfs):
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    lines.extend(policy_lines(os, policies))
     lines.extend(instances(os, vrfs))
     if servers := system.get("ntp-server"):
         if xr:
@@ -266,7 +268,7 @@ def _sonic(system, interfaces, vlans, routing):
 def normalized(data, field=None):
     if isinstance(data, dict):
         return {k: normalized(v, k) for k, v in data.items()}
-    if field in KEYS:
+    if isinstance(data, list) and field in KEYS:
         return {tuple(row[k] for k in KEYS[field]): normalized(row) for row in data}
     return data
 
@@ -283,6 +285,9 @@ def translate(platform, candidate):
     )
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
+    policies = device.get("macsec", {}).get("policy", [])
+    if policies and platform in {"vyos", "sonic"}:
+        raise ConfigError("Target requires separate MACsec key provisioning")
     vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
         if vrfs:
@@ -291,7 +296,7 @@ def translate(platform, candidate):
     elif platform == "vyos":
         result = "".join(line + "\n" for line in instances("vyos", vrfs)) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}).get("config", {}), vrfs)
+        result = _cli(platform, *args, device.get("sd-wan", {}).get("config", {}), vrfs, policies)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

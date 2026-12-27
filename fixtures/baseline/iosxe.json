@@ -87,7 +87,37 @@
     "native_sha256": "18798ebb8b1d74f9354b7ac6441f535839183cffb16f6991257e4d7d92767381",
     "statements": 7,
     "syntax_sha256": "be9fc04c95444d4c72b5c3c1519adfc49d82d0f6e35da4ab9f5013200839911c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "access-control": "should-secure",
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-MKA-POLICY"
+                },
+                "name": "TenGigabitEthernet1/0/1"
+              },
+              "name": "TenGigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-128",
+                "key-server-priority": 100,
+                "name": "LAB-MKA-POLICY"
+              },
+              "name": "LAB-MKA-POLICY"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-nat-overload": {
     "native_sha256": "6f0da450ea49aa409ef90c578461be10d03127c3f08114488058f7c5126b84ad",

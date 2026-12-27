@@ -1,4 +1,4 @@
-"""MACsec policy references only. Inline CAKs, CKNs and SAKs never enter this model."""
+"""MACsec policy settings and interface references. Inline CAKs, CKNs and SAKs never enter this model."""
 
 import re
 
@@ -13,6 +13,8 @@ def parse_binding(platform, command):
         ):
             if match := re.fullmatch(literal + r" (\S+)", command):
                 return {name: match[1]}
+        if command == "macsec access-control should-secure":
+            return {"access-control": "should-secure"}
         if command == "macsec network-link":
             return {"network-link": True}
     if platform == "nxos" and (
@@ -43,6 +45,8 @@ def lines(platform, binding):
         result = [f" mka policy {policy}"]
         if primary:
             result.append(f" mka pre-shared-key key-chain {primary}")
+        if "access-control" in binding:
+            result.append(" macsec access-control " + binding["access-control"])
         if binding.get("network-link"):
             result.append(" macsec network-link")
         return result
@@ -54,3 +58,97 @@ def lines(platform, binding):
         extra = f" fallback-key-chain {fallback}" if fallback else ""
         return [f" macsec psk-keychain {primary}{extra} policy {policy}"]
     raise ConfigError("No MACsec binding renderer for this platform")
+
+
+HEADERS = {
+    "iosxe": "mka policy",
+    "iosxr": "macsec-policy",
+    "nxos": "macsec policy",
+    "eos": "profile",
+}
+PRIORITY = {
+    "iosxe": "key-server priority",
+    "iosxr": "key-server-priority",
+    "nxos": "key-server-priority",
+    "eos": "mka key-server priority",
+}
+EOS_CIPHER = {"aes128-gcm-xpn": "GCM-AES-XPN-128", "aes256-gcm-xpn": "GCM-AES-XPN-256"}
+WINDOW_LIMITS = {"nxos": 596000000, "iosxr": 1024}
+
+
+def policy_header(platform, line):
+    if platform in HEADERS and (m := re.fullmatch(HEADERS[platform] + r" (\S+)", line)):
+        return m[1]
+    return None
+
+
+def policy_setting(platform, line):
+    """One policy property. Key material and implicit device defaults are excluded."""
+    if m := re.fullmatch(PRIORITY[platform] + r" ([0-9]{1,3})", line):
+        return "key-server-priority", int(m[1])
+    if platform in WINDOW_LIMITS:
+        if m := re.fullmatch(r"security-policy (must-secure|should-secure)", line):
+            return "security-policy", m[1]
+        if m := re.fullmatch(r"window-size ([0-9]{1,9})", line):
+            if int(m[1]) > WINDOW_LIMITS[platform]:
+                raise ConfigError("MACsec replay window outside platform profile")
+            return "replay-window", int(m[1])
+        if m := re.fullmatch(r"cipher-suite (GCM-AES-(?:XPN-)?(?:128|256))", line):
+            return "cipher-suite", m[1]
+    if platform == "nxos":
+        if line == "include-sci":
+            return "include-sci", True
+        if m := re.fullmatch(r"cipher-suite enforce-peer (\S+(?: \S+){0,3})", line):
+            return "allowed-peer-cipher", m[1].split()
+    if platform == "iosxe" and (
+        m := re.fullmatch(r"macsec-cipher-suite (gcm-aes-(?:xpn-)?(?:128|256))", line)
+    ):
+        return "cipher-suite", m[1].upper()
+    if platform == "eos" and (m := re.fullmatch(r"cipher (\S+)", line)) and m[1] in EOS_CIPHER:
+        return "cipher-suite", EOS_CIPHER[m[1]]
+    raise ConfigError("Unknown MACsec policy setting")
+
+
+def policy_lines(platform, policies):
+    if not policies:
+        return []
+    if platform not in HEADERS:
+        raise ConfigError("Target has no MACsec policy renderer")
+    result = ["mac security"] if platform == "eos" else []
+    indent = " " if platform == "eos" else ""
+    for row in policies:
+        cfg = row["config"]
+        result.append(f"{indent}{HEADERS[platform]} {row['name']}")
+        commands = []
+        if cipher := cfg.get("cipher-suite"):
+            if platform == "eos":
+                reverse = {v: k for k, v in EOS_CIPHER.items()}
+                if cipher not in reverse:
+                    raise ConfigError("Unsupported EOS cipher")
+                commands.append("cipher " + reverse[cipher])
+            elif platform == "iosxe":
+                commands.append("macsec-cipher-suite " + cipher.lower())
+            else:
+                commands.append("cipher-suite " + cipher)
+        if allowed := cfg.get("allowed-peer-cipher"):
+            if platform != "nxos":
+                raise ConfigError("Target cannot enforce the peer cipher list")
+            commands.append("cipher-suite enforce-peer " + " ".join(allowed))
+        if "key-server-priority" in cfg:
+            commands.append(f"{PRIORITY[platform]} {cfg['key-server-priority']}")
+        if "security-policy" in cfg or "replay-window" in cfg:
+            if platform not in WINDOW_LIMITS:
+                raise ConfigError("Security policy or replay window unavailable at policy scope")
+            if "security-policy" in cfg:
+                commands.append("security-policy " + cfg["security-policy"])
+            if "replay-window" in cfg:
+                commands.append(f"window-size {cfg['replay-window']}")
+        if "include-sci" in cfg:
+            if platform != "nxos" or not cfg["include-sci"]:
+                raise ConfigError("Unsupported explicit SCI setting")
+            commands.append("include-sci")
+        result.extend(indent + " " + command for command in commands)
+        result.append(indent + "!")
+    if platform == "eos":
+        result.append("!")
+    return result

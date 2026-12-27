@@ -21,6 +21,101 @@
     }
   },
   {
+    "id": "macsec-policy-priority-0",
+    "native": "mac security\n profile LAB-ONE\n  mka key-server priority 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-priority-16",
+    "native": "mac security\n profile LAB-ONE\n  mka key-server priority 16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 16
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-priority-255",
+    "native": "mac security\n profile LAB-ONE\n  mka key-server priority 255\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "key-server-priority": 255
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-xpn-128",
+    "native": "mac security\n profile LAB-ONE\n  cipher aes128-gcm-xpn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-128"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-policy-gcm-aes-xpn-256",
+    "native": "mac security\n profile LAB-ONE\n  cipher aes256-gcm-xpn\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "macsec": {
+          "policy": [
+            {
+              "name": "LAB-ONE",
+              "config": {
+                "name": "LAB-ONE",
+                "cipher-suite": "GCM-AES-XPN-256"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

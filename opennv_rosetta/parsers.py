@@ -8,7 +8,7 @@ from ipaddress import ip_interface
 
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
-from .macsec import parse_binding
+from .macsec import parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
 from .switching import SWITCHES, allowed_vlans
@@ -41,6 +41,7 @@ class Projection:
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
+    policies: dict = field(default_factory=dict)
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
@@ -120,6 +121,7 @@ class Projection:
             device["sd-wan"] = {"config": self.wan}
         for key, parent, items, leaf in [
             ("interface", "interfaces", self.interfaces, "name"),
+            ("policy", "macsec", self.policies, "name"),
             ("vlan", "vlans", self.vlans, "vlan-id"),
             ("network-instance", "network-instances", self.instances, "name"),
         ]:
@@ -147,6 +149,16 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if os == "eos" and not s.parents and line == "mac security":
+            return True
+        base = ("mac security",) if os == "eos" else ()
+        if s.parents == base and (name := policy_header(os, line)):
+            self.policies.setdefault(name, {"name": name})
+            return True
+        if s.parents and s.parents[:-1] == base and (name := policy_header(os, s.parents[-1])):
+            key, value = policy_setting(os, line)
+            assign(self.policies[name], key, value)
+            return True
         if not s.parents:
             if m := re.fullmatch(r"hostname (\S+)", line):
                 if os == "iosxe_sdwan":
