@@ -1,0 +1,15 @@
+{
+  "case_id": "vyos-gre-ipv4-two-way-packet-path",
+  "profile": "vyos",
+  "expected": {
+    "forward_ping_tx": 3,
+    "forward_ping_rx": 3,
+    "reverse_ping_tx": 3,
+    "reverse_ping_rx": 3,
+    "vyos_gre_tx_delta_min": 6,
+    "vyos_gre_rx_delta_min": 6,
+    "peer_gre_tx_delta_min": 6,
+    "peer_gre_rx_delta_min": 6
+  },
+  "native_sha256": "7bd6ca2a3779b4026bf21352cbdafac94893bcd434c6414b362c70d6bd88b626"
+}

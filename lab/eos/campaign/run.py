@@ -330,7 +330,7 @@ MODES = {
     "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
     "acl4-routing": r"\(config-acl-EOS-NAT44-SOURCES\)#",
     "acl6": r"\(config-ipv6-acl-CAMPAIGN-ACL6\)#",
-    "nat": r"\(config-(?:ip-)?nat-profile(?:-EOS-NAT44-LAB)?\)#",
+    "nat": r"\(config-(?:ip-)?nat-profile-EOS-NAT44-LAB\)#",
 }
 CONFLICT_TOKENS = (
     "router bgp",
@@ -350,9 +350,17 @@ class CampaignError(RuntimeError):
 
 
 class StepError(CampaignError):
-    def __init__(self, category: str, reason: str | None = None):
+    def __init__(
+        self,
+        category: str,
+        reason: str | None = None,
+        prompt_family: str | None = None,
+        prompt_has_target: bool | None = None,
+    ):
         self.category = category
         self.reason = reason
+        self.prompt_family = prompt_family
+        self.prompt_has_target = prompt_has_target
         super().__init__(category)
 
 
@@ -540,6 +548,22 @@ def prompt_matches(hostname: str, prompt: str, mode: str) -> bool:
     return re.fullmatch(re.escape(hostname) + MODES[mode] + r"\s*", prompt) is not None
 
 
+def nat_prompt_classification(hostname: str, prompt: str) -> tuple[str, bool]:
+    """Return bounded diagnostics without retaining an unrecognized prompt."""
+    target = "EOS-NAT44-LAB"
+    if prompt_matches(hostname, prompt, "nat"):
+        family = "target_nat_profile"
+    elif prompt_matches(hostname, prompt, "global"):
+        family = "global_config"
+    elif re.fullmatch(re.escape(hostname) + r"\(config-[^()\n]*\)#\s*", prompt):
+        family = "other_config"
+    elif prompt_matches(hostname, prompt, "exec"):
+        family = "privileged_exec"
+    else:
+        family = "other"
+    return family, target in prompt.removeprefix(hostname)
+
+
 def verify_owned_container(container_id: str) -> None:
     result = subprocess.run(
         [
@@ -606,6 +630,11 @@ class CampaignCli:
             if error:
                 reason = cli_error_reason(response)
                 if not prompt_matches(self.hostname, prompt, mode):
+                    if mode == "nat":
+                        family, has_target = nat_prompt_classification(self.hostname, prompt)
+                        if family == "global_config":
+                            raise StepError("cli_rejected", reason, family, has_target)
+                        raise StepError("unexpected_prompt", None, family, has_target)
                     raise StepError("unexpected_prompt")
                 if reason == "unavailable_command" and attempt < retries:
                     wait = min(retry_delay, max(0, self.deadline - time.monotonic()))
@@ -615,6 +644,9 @@ class CampaignCli:
                     continue
                 raise StepError("cli_rejected", reason)
             if not prompt_matches(self.hostname, prompt, mode):
+                if mode == "nat":
+                    family, has_target = nat_prompt_classification(self.hostname, prompt)
+                    raise StepError("unexpected_prompt", None, family, has_target)
                 raise StepError("unexpected_prompt")
             lines = response.splitlines()
             if lines and lines[0].strip() == command.strip():
@@ -698,6 +730,9 @@ def run_campaign(
                         result["failure_category"] = exc.category
                         if exc.reason is not None:
                             command_record["cli_reason"] = exc.reason
+                        if exc.prompt_family is not None:
+                            result["prompt_family"] = exc.prompt_family
+                            result["prompt_has_target"] = exc.prompt_has_target
                         break
                     command_record["status"] = "accepted"
                     command_record["attempts"] = cli.last_attempts

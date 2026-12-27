@@ -89,3 +89,9 @@ The [first trial](../../fixtures/captures/vyos/igp/#first-trial) failed BFD
 commit validation for a missing IPv6 source address. After correction,
 [trial two](../../fixtures/captures/vyos/igp/#second-trial) matched all
 21 statements. Both inputs remain in the regression suite.
+
+### IPv4 GRE
+
+The [GRE trial](gre/) uses two isolated guest ports, a VyOS tunnel and
+a Linux namespace peer. Run `./lab/vyos/run.sh gre` to test configuration
+readback and six echo exchanges inside the guest.

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "vyos-gre-ipv4-two-way-packet-path",
+    "feature": "GRE and IP tunnels",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "One isolated QEMU hub connects two virtio ports in a single guest. A Linux network namespace owns the second port and GRE peer. The profile uses synthetic IPv4 addresses and requires guest GRE and iproute2 support. No tunnel key, host uplink or persistent installation. Replies and per-interface packet deltas are separate acceptance checks.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces tunnel tun10 encapsulation gre\nset interfaces tunnel tun10 source-address 192.0.2.1\nset interfaces tunnel tun10 remote 192.0.2.2\nset interfaces tunnel tun10 address 198.51.100.1/30\n"
+  }
+]

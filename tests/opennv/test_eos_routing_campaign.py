@@ -182,3 +182,115 @@ def test_native_isis_modes_are_distinct():
     assert campaign.prompt_matches("leaf", "leaf(config-router-isis-af)#", "isis-af")
     assert not campaign.prompt_matches("leaf", "leaf(config-router-isis-af)#", "isis")
     assert not campaign.prompt_matches("leaf", "leaf(config-router-isis)#", "isis-af")
+
+
+@pytest.mark.parametrize(
+    "prompt,family,has_target",
+    [
+        ("leaf(config-nat-profile-EOS-NAT44-LAB)#", "target_nat_profile", True),
+        ("leaf(config-ip-nat-profile-EOS-NAT44-LAB)#", "target_nat_profile", True),
+        ("leaf(config)#", "global_config", False),
+        ("leaf(config-router-bgp)#", "other_config", False),
+        ("leaf#", "privileged_exec", False),
+        ("unexpected", "other", False),
+    ],
+)
+def test_nat_prompt_diagnostics_are_bounded(prompt, family, has_target):
+    assert campaign.nat_prompt_classification("leaf", prompt) == (family, has_target)
+
+
+def test_nat_acceptance_requires_the_named_profile_prompt():
+    assert campaign.prompt_matches("leaf", "leaf(config-nat-profile-EOS-NAT44-LAB)#", "nat")
+    assert campaign.prompt_matches("leaf", "leaf(config-ip-nat-profile-EOS-NAT44-LAB)#", "nat")
+    assert not campaign.prompt_matches("leaf", "leaf(config-nat-profile)#", "nat")
+    assert not campaign.prompt_matches("leaf", "leaf(config-nat-profile-OTHER)#", "nat")
+
+
+def test_nat_cli_rejection_at_global_config_is_classified_without_accepting_prompt(monkeypatch):
+    class FakePty:
+        master = 123
+
+        def wait_prompt(self, timeout):
+            return "leaf(config)#", "% Invalid input\nleaf(config)#"
+
+    cli = campaign.CampaignCli.__new__(campaign.CampaignCli)
+    cli.pty = FakePty()
+    cli.deadline = campaign.time.monotonic() + 10
+    cli.hostname = "leaf"
+    cli.last_attempts = 0
+    monkeypatch.setattr(campaign.os, "write", lambda fd, payload: len(payload))
+
+    with pytest.raises(campaign.StepError) as excinfo:
+        cli.command("ip nat profile EOS-NAT44-LAB", "nat", retries=0)
+
+    error = excinfo.value
+    assert error.category == "cli_rejected"
+    assert error.reason == "invalid_input"
+    assert error.prompt_family == "global_config"
+    assert error.prompt_has_target is False
+
+
+def test_nat_unrecognized_prompt_remains_failure_with_only_bounded_classification(monkeypatch):
+    class FakePty:
+        master = 123
+
+        def wait_prompt(self, timeout):
+            return "leaf(config-other-EOS-NAT44-LAB)#", "leaf(config-other-EOS-NAT44-LAB)#"
+
+    cli = campaign.CampaignCli.__new__(campaign.CampaignCli)
+    cli.pty = FakePty()
+    cli.deadline = campaign.time.monotonic() + 10
+    cli.hostname = "leaf"
+    cli.last_attempts = 0
+    monkeypatch.setattr(campaign.os, "write", lambda fd, payload: len(payload))
+
+    with pytest.raises(campaign.StepError) as excinfo:
+        cli.command("ip nat profile EOS-NAT44-LAB", "nat", retries=0)
+
+    error = excinfo.value
+    assert error.category == "unexpected_prompt"
+    assert error.prompt_family == "other_config"
+    assert error.prompt_has_target is True
+
+
+def test_report_validator_accepts_value_free_nat_prompt_classification(tmp_path):
+    import json
+
+    report = _passing_report()
+    nat = next(row for row in report["cases"] if row["id"] == "nat44-profile-definition")
+    failed_index = 4
+    nat["commands"][failed_index].update(
+        status="cli_rejected", attempts=1, cli_reason="invalid_input"
+    )
+    nat["commands"][failed_index + 1].update(status="not_run", attempts=0)
+    nat.update(
+        cli_status="cli_rejected",
+        status="cli_rejected",
+        readback=nat["expected_readback"][:2],
+        missing=nat["expected_readback"][2:],
+        failed_command_index=failed_index,
+        failed_command=nat["commands"][failed_index]["command"],
+        failure_category="cli_rejected",
+        prompt_family="global_config",
+        prompt_has_target=False,
+    )
+    report["overall_status"] = "mismatches"
+    path = tmp_path / "nat-profile-rejection.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    summary = validate_report(path)
+    nat_summary = next(row for row in summary if row[0] == "nat44-profile-definition")
+    assert nat_summary[1] == "cli_rejected"
+
+    for family, has_target in [
+        ("unexpected private prompt", False),
+        ("global_config", True),
+        ("target_nat_profile", True),
+        ("privileged_exec", False),
+        ("other_config", False),
+        ("global_config", 0),
+    ]:
+        nat.update(prompt_family=family, prompt_has_target=has_target)
+        path.write_text(json.dumps(report), encoding="utf-8")
+        with pytest.raises(InvalidReport):
+            validate_report(path)

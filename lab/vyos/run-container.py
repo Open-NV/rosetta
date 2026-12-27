@@ -27,9 +27,10 @@ def main() -> int:
         "igp",
         "macsec",
         "nat44",
+        "gre",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
-    guest_probe = phase if phase in {"macsec", "nat44"} else None
+    guest_probe = phase if phase in {"macsec", "nat44", "gre"} else None
     extra = phase == "extra"
     config_phase = phase if phase in {"policy", "ospfv3", "bgpcontrols", "igp"} else None
     phases = ("routing", "services") if extra else ()

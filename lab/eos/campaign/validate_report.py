@@ -36,6 +36,14 @@ CASE_FIELDS = {
     "missing",
     "status",
 }
+NAT_PROMPT_FIELDS = {"prompt_family", "prompt_has_target"}
+NAT_PROMPT_FAMILIES = {
+    "target_nat_profile",
+    "global_config",
+    "other_config",
+    "privileged_exec",
+    "other",
+}
 COMMAND_FIELDS = {"index", "command", "mode", "status", "attempts"}
 CLI_REASONS = set(campaign.CLI_REASONS.values())
 COMMAND_STATUSES = {
@@ -89,16 +97,13 @@ def _typed_parse_status(expected: list[str]) -> str:
 
 def _check_case(record: Any, plan: dict[str, Any]) -> tuple[list[str], list[str]]:
     _require(isinstance(record, dict))
+    failure_fields = {"failed_command_index", "failed_command", "failure_category"}
     _require(
         set(record)
         in (
             CASE_FIELDS,
-            CASE_FIELDS
-            | {
-                "failed_command_index",
-                "failed_command",
-                "failure_category",
-            },
+            CASE_FIELDS | failure_fields,
+            CASE_FIELDS | failure_fields | NAT_PROMPT_FIELDS,
         )
     )
     _require(record.get("id") == plan["id"])
@@ -108,6 +113,12 @@ def _check_case(record: Any, plan: dict[str, Any]) -> tuple[list[str], list[str]
     _require(record.get("cli_status") in COMMAND_STATUSES)
     _require(_is_string_list(record.get("readback")))
     _require(_is_string_list(record.get("missing")))
+    if "prompt_family" in record or "prompt_has_target" in record:
+        _require("prompt_family" in record and "prompt_has_target" in record)
+        _require(record["id"] == "nat44-profile-definition")
+        _require(record["cli_status"] in {"cli_rejected", "unexpected_prompt"})
+        _require(record["prompt_family"] in NAT_PROMPT_FAMILIES)
+        _require(type(record["prompt_has_target"]) is bool)
     readback = record["readback"]
     missing = record["missing"]
     _require(len(readback) == len(set(readback)))
@@ -159,6 +170,14 @@ def _check_case(record: Any, plan: dict[str, Any]) -> tuple[list[str], list[str]
         failed = record.get("failed_command_index")
         _require(type(failed) is int and 0 <= failed < len(plan["steps"]))
         _require(commands[failed]["status"] == cli_status)
+        if "prompt_family" in record:
+            _require(commands[failed]["mode"] == "nat")
+            family = record["prompt_family"]
+            _require(family != "target_nat_profile")
+            if family in {"global_config", "privileged_exec"}:
+                _require(not record["prompt_has_target"])
+            if cli_status == "cli_rejected":
+                _require(family == "global_config")
         _require(all(c["status"] == "accepted" for c in commands[:failed]))
         _require(all(c["status"] == "not_run" for c in commands[failed + 1 : -1]))
     _require((status == "passed") == (cli_status == "accepted" and not missing))
