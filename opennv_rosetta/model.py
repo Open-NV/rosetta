@@ -267,6 +267,7 @@ KEYS = {
     "member": ("vlan-id", "interface"),
     "neighbor": ("address",),
     "afi-safi": ("name",),
+    "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
     "peer": ("address",),
     "ntp-options": ("address",),

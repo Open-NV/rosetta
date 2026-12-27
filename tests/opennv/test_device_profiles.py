@@ -68,6 +68,11 @@ def test_composite_device_semantics(profile):
         else:
             assert routing["ospfv2-process"][0]["router-id"] == "192.0.2.101"
             assert bgp["afi-safi"][0]["network"] == ["203.0.113.0/24"]
+    if platform in {"iosxr", "nxos"}:
+        (afi,) = peer["neighbor-afi-safi"]
+        assert afi["name"] == "ipv4-unicast" and afi["profile"] == platform
+        policy = "route-policy-out" if platform == "iosxr" else "route-map-out"
+        assert afi["config"] == {"activate": True, policy: "LAB-EXPORT"}
     assert peer["config"]["remote-as"] == 64513
     assert peer["config"]["description"] == "LAB PEER"
     assert peer["config"]["keepalive"] == 30

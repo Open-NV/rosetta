@@ -72,6 +72,7 @@ class Projection:
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
     peers: dict = field(default_factory=dict)
+    peer_families: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
     sonic_vxlan_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
@@ -121,6 +122,26 @@ class Projection:
         cfg = self.peers.setdefault(ip(address), {})
         for key, value in values.items():
             assign(cfg, key, value)
+        return True
+
+    def peer_family(self, profile, address, name, line=None):
+        address = ip(address)
+        key = (profile, address, name)
+        row = self.peer_families.setdefault(
+            key,
+            {"profile": profile, "name": name, "config": {"activate": True}},
+        )
+        if line is None:
+            return True
+        if profile == "iosxr":
+            match = re.fullmatch(r"route-policy (\S+) (in|out)", line)
+            kind = "route-policy-"
+        else:
+            match = re.fullmatch(r"route-map (\S+) (in|out)", line)
+            kind = "route-map-"
+        if not match:
+            return False
+        assign(row["config"], kind + match[2], match[1])
         return True
 
     def bgp_vrf_af(self, profile, vrf, name, line):
@@ -278,7 +299,7 @@ class Projection:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
             device.setdefault("routing", {})["vrf-static-route"] = self.scoped_routes
-        if self.bgp or self.peers or self.families or self.vrf_families:
+        if self.bgp or self.peers or self.peer_families or self.families or self.vrf_families:
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
             if self.families:
                 bgp["afi-safi"] = [
@@ -286,8 +307,20 @@ class Projection:
                     for row in self.families.values()
                 ]
             if self.peers:
+                peer_af_by_address = {}
+                for (_, address, _), row in self.peer_families.items():
+                    peer_af_by_address.setdefault(address, []).append(row)
                 bgp["neighbor"] = [
-                    {"address": n, "config": values} for n, values in self.peers.items()
+                    {
+                        "address": n,
+                        "config": values,
+                        **(
+                            {"neighbor-afi-safi": peer_af_by_address[n]}
+                            if n in peer_af_by_address
+                            else {}
+                        ),
+                    }
+                    for n, values in self.peers.items()
                 ]
             if self.vrf_families:
                 bgp["vrf-afi-safi"] = [
@@ -555,7 +588,26 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
+            if (
+                os in {"iosxr", "nxos"}
+                and len(s.parents) == 3
+                and (
+                    neighbor := re.fullmatch(r"neighbor (\S+)(?: remote-as [0-9]+)?", s.parents[1])
+                )
+                and (family := family_header(os, s.parents[2]))
+            ):
+                return self.peer_family(os, neighbor[1], family, line)
             if len(s.parents) == 2:
+                if (
+                    os in {"iosxr", "nxos"}
+                    and (
+                        neighbor := re.fullmatch(
+                            r"neighbor (\S+)(?: remote-as [0-9]+)?", s.parents[1]
+                        )
+                    )
+                    and (family := family_header(os, line))
+                ):
+                    return self.peer_family(os, neighbor[1], family)
                 if vrf_af := vrf_family_header(os, s.parents[1]):
                     name, vrf = vrf_af
                     return self.bgp_vrf_af(os, vrf, name, line)

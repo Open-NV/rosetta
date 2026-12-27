@@ -8,7 +8,7 @@ These are synthetic offline inputs. Each profile combines a named device, resolv
 | [Autonomous IOS XE](iosxe.cfg) | Multiprotocol VRF, OSPF and BGP export policy |
 | [Managed IOS XE](iosxe_sdwan.cfg) | The transport interface, overlay and BFD use one color. DHCP helper and BGP neighbor are in service VRF 10. Verify with Manager preview and the actual onboarding and policy workflow. |
 | [NX-OS](nxos.cfg) | Feature enables, trunk, two VLANs, SVI and OSPF. Verify port role, MTU and address-family activation on the target. |
-| [IOS XR](iosxr.cfg) | Hierarchical OSPF cost, static route and neighbor. This is committed-state syntax. No claim of successful commit or eBGP route exchange. |
+| [IOS XR](iosxr.cfg) | Hierarchical OSPF cost, static route and neighbor. The outbound route policy is an external reference. This is committed-state syntax. No claim of successful commit or eBGP route exchange. |
 | [Arista EOS](eos.cfg) | VLANs, trunk, SVI, OSPF and BGP export policy. The isolated peer experiment has [separate evidence](../captures/eos/peer/). |
 | [SONiC](sonic.json) | Partial CONFIG_DB with an untagged service port, VTEP, tenant VRF and L3 VNI association. A real switch requires further device and port data. |
 | [VyOS](vyos.set) | Set-form commands for service VRF, syslog, OSPF and prefix filter. Test commit and rollback in a disposable guest. |

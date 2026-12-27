@@ -647,6 +647,296 @@
     "syntax_sha256": "e8ab0c5677f934330bc0df3b52a46cb8eab036b08c8f75d88e7f8fb87523474e",
     "typed": null
   },
+  "vyos-more-bgp-as-path-filter": {
+    "native_sha256": "9758fbd5a556b0c15ec2570ce50ecf25369903c129ea04c5c7af423477e09ad7",
+    "statements": 2,
+    "syntax_sha256": "80dfb0f37ace94884c7e7d8fd04654494138c74b7397cac60d102374cba11972",
+    "typed": null
+  },
+  "vyos-more-bgp-community-list": {
+    "native_sha256": "d0062a72b86cf89711eb27c9251b8abf43a56681cdc674c5498f8416b6372de0",
+    "statements": 2,
+    "syntax_sha256": "630724c2b3dc6e0781f499d722ad235448882edcbc1c097396b17a379c3ed4e0",
+    "typed": null
+  },
+  "vyos-more-bond-active-backup": {
+    "native_sha256": "b2fc012e571d0b10aa2b8d14ffc626c0d60f63d4a1211c34fc05b812623aa337",
+    "statements": 4,
+    "syntax_sha256": "1cda3af88fd9d5bdf7d0b7673f0a121d2e372de8f3ad32518637c3250f160dae",
+    "typed": null
+  },
+  "vyos-more-bridge-isolated-member": {
+    "native_sha256": "a9a69b667a8cfa536785588e604403454360bc78828a0c6e9e4fd0b10f3eba94",
+    "statements": 2,
+    "syntax_sha256": "a41b485c1db343dc91784abee84c7c2448cea8dd328088d12059c12f1035b7b3",
+    "typed": null
+  },
+  "vyos-more-bridge-mac-filter": {
+    "native_sha256": "dd8e0cf42d8ed64d0dde6e944ad797118bd549dbb6fb3e52aec65a1d915b5ebb",
+    "statements": 3,
+    "syntax_sha256": "91911c3d0848f12f04c50209c39eef18bf3a2f102a9c9641613ccea48cbd33b0",
+    "typed": null
+  },
+  "vyos-more-bridge-native-vlan": {
+    "native_sha256": "107a39f466704159d662314ec661f3429bffe2ff49f314b48e04e7bbc273117e",
+    "statements": 4,
+    "syntax_sha256": "052aa1b09ace1b52c3af7c586ae96076c09e03e81b86605143945d375c81b2e9",
+    "typed": null
+  },
+  "vyos-more-bridge-root-guard": {
+    "native_sha256": "3d5e649867a689badaacd0f764da32c5fe64f773016c844dba2cfe634f467a35",
+    "statements": 2,
+    "syntax_sha256": "415cfd21e42a87f56665586552fdf7386121029bd6cc3d5fbd56070d4272291d",
+    "typed": null
+  },
+  "vyos-more-bridge-vlan-svi": {
+    "native_sha256": "5f6808af7aff64e576a2034c5de217a06a888cf6005975f29c5b54086fccfab4",
+    "statements": 3,
+    "syntax_sha256": "8ae6498e60f0c5b540983c47847b7992c1f32ea03496fe5e954db03309bae48d",
+    "typed": null
+  },
+  "vyos-more-config-archive-revisions": {
+    "native_sha256": "ac431cd2c3f37764037538fd645d043261b8d127a8f37beaf0397b9232384ef9",
+    "statements": 1,
+    "syntax_sha256": "b989a003bee5433fdfadfd9361b090d13f99cafb4fe70db3e08246f155f89bea",
+    "typed": null
+  },
+  "vyos-more-console-serial": {
+    "native_sha256": "a0743fc227e0fdc6101dd00e2914fbdb0a9a2bda8c79d32874923125ab505767",
+    "statements": 1,
+    "syntax_sha256": "5efd59da31dbf5e8d682a956f48a45e8e242630d5d8fbd3f533aeb5f92d4b9a3",
+    "typed": null
+  },
+  "vyos-more-control-plane-limit": {
+    "native_sha256": "e587b68cf7ff914bd6a952cba98ed9ef33f49faa8401c42f8330a1c300a49f45",
+    "statements": 5,
+    "syntax_sha256": "0f5278a8a444c03e9b5b227ec5dc9ca53ce2ec2d71a15b89ff14b2be6276e0bd",
+    "typed": null
+  },
+  "vyos-more-flow-export-version": {
+    "native_sha256": "c3ad7dd0e67faa1e99e962ec3f9cab4bddfb9d4f1e8e290909cc027f5649b4d3",
+    "statements": 3,
+    "syntax_sha256": "ad0ca9f27fd91606e7e7b17fc1dc2a62269721889f3bfa3d2bda70f871fe0439",
+    "typed": null
+  },
+  "vyos-more-geneve-basic": {
+    "native_sha256": "9df86f3347eef358389d6f2474e9c5db2e40ff9c9b1a833164b93b37c508b48a",
+    "statements": 3,
+    "syntax_sha256": "34f3f9a29050d8333321d45c95ab6161d646434796a6eb5393d4640658dcbc19",
+    "typed": null
+  },
+  "vyos-more-gre-keyed": {
+    "native_sha256": "44e23f6238bad9f6747a4e6b7d92fe60607dea75e46d325117e32b6c39a171f4",
+    "statements": 4,
+    "syntax_sha256": "c2a1a925d5887eac383833afcd88167a918063e5bba4dbfadb0613d114423450",
+    "typed": null
+  },
+  "vyos-more-icmp-input-rate": {
+    "native_sha256": "5ef4041f8d07c0f6510b524b53c2b3e1531b4caaa25011a3150010db6821cef2",
+    "statements": 5,
+    "syntax_sha256": "b727fb804f1f2b598d22bf0013867e132ac18c53a0e80c918c9e3de523853fa8",
+    "typed": null
+  },
+  "vyos-more-icmp-module": {
+    "native_sha256": "58adc7a5b9a2ffdfb38c873d677150856ea6d2939e093ed2451f0e65e90993ee",
+    "statements": 3,
+    "syntax_sha256": "029af7d9a0eae72e28d76adb0d9015e048acdf5be36b70a3e207b4ed5ff9ef73",
+    "typed": null
+  },
+  "vyos-more-ip-no-forwarding": {
+    "native_sha256": "9c402038f9e67c3d2bb0fa8ac8734e9adf59b655198c78286402f2bb1135f2f2",
+    "statements": 1,
+    "syntax_sha256": "15a13d13368381b380b997c033ea05dbc19a11d00ac42961bd9df1413a1e2170",
+    "typed": null
+  },
+  "vyos-more-ipv6-no-forwarding": {
+    "native_sha256": "a2fba36ed61058f07e124f00900241be83f3822d1aef38373cbfaede62bd58e6",
+    "statements": 1,
+    "syntax_sha256": "5fc74287309f2cf9fc0839f161dd5c8a11c304db8ea2974017cb2aab407df781",
+    "typed": null
+  },
+  "vyos-more-ipv6-source-validation": {
+    "native_sha256": "842dcc4f4a268e37c1f6529972844535ad9d9d52b82ef9ac2fb811e55a33a232",
+    "statements": 1,
+    "syntax_sha256": "df777b3dd7d97859e2549394d9eaaabe6383726c73fcccd1201fcda16ade8f14",
+    "typed": null
+  },
+  "vyos-more-isis-fast-reroute": {
+    "native_sha256": "fd4df760fc4180ffbe3a6112f02dd8d288264fb8e127f87f9724456fa874a955",
+    "statements": 1,
+    "syntax_sha256": "d2429bb0a6f34788b0a7ee3a2467ba0b9207b44273fbe971c2d8a958096bab26",
+    "typed": null
+  },
+  "vyos-more-link-detect-disable": {
+    "native_sha256": "35ed335f15132558a7971e1cbedaec878a6a6ae70109923747cff47001318a37",
+    "statements": 1,
+    "syntax_sha256": "e7a054064bc1fbbfb169dca3bdab6bc5c3ae716b0cc5c536cb6443ea55f1a79c",
+    "typed": null
+  },
+  "vyos-more-nat-subscriber-limit": {
+    "native_sha256": "7cf15344f826eb62ad6456375525dd9cd39618d3a78418d7c3f2e5f0d3438c55",
+    "statements": 6,
+    "syntax_sha256": "1151695f5064c818fd30ece31d86f2eb122ccaf9d991faa53a94a3d2cc573798",
+    "typed": null
+  },
+  "vyos-more-nat64-source-prefix": {
+    "native_sha256": "3cad51533ce2e7e5eae35f9350de925fbdef8d5700d99bcd11ad37c6fa11edd7",
+    "statements": 4,
+    "syntax_sha256": "f7bd42a70ae7a38b03d6521e9d92b2d036c094ec9ee6186596284cdbee7bb8d9",
+    "typed": null
+  },
+  "vyos-more-neighbor-discovery-ra": {
+    "native_sha256": "c901eec4038e0675cc905d720fd833b8ffaad670770d71d596d80dd1a7216ee1",
+    "statements": 2,
+    "syntax_sha256": "059783eb8c435b47d29bc6fa124cdac1fcb93c4a5b5c1f825b3283324891cf55",
+    "typed": null
+  },
+  "vyos-more-network-event-link": {
+    "native_sha256": "ad00bf8e079196d5362edf5d4e0f7337e66d65d1ba4dad3ae98f0a0cd3617fec",
+    "statements": 1,
+    "syntax_sha256": "e725bc3fed715a623a93c80c739c9a4a13924c2f71ab69c7feafd277869c3613",
+    "typed": null
+  },
+  "vyos-more-node-exporter": {
+    "native_sha256": "e2f879cfd624b4ce38f5c59bc8ef8601b0f95ccb38acbf85722cf8d4e6f6006b",
+    "statements": 2,
+    "syntax_sha256": "6919f7b0f18e776dd0cfef83c638d54ef468f98fed5f26da945d7c65ccd857c3",
+    "typed": null
+  },
+  "vyos-more-operator-group": {
+    "native_sha256": "b841607cebba4578e2dc8d24d610818d76b409c9e58423ed39648af624a7d70a",
+    "statements": 1,
+    "syntax_sha256": "b4aff05087e697d2407053289b7d669e8b974f9383f7ba32bc0c2dc45493ccd3",
+    "typed": null
+  },
+  "vyos-more-ospf-interface-timers": {
+    "native_sha256": "b5c368a78ca75af3fbde2bd9e218e444da3a4e91ca4f1fcd92347f299e54e714",
+    "statements": 3,
+    "syntax_sha256": "0b38c991938ffc13421e988f000250545c7999212ca05d59f60b88cfded88f89",
+    "typed": null
+  },
+  "vyos-more-ospf-redistribute-static": {
+    "native_sha256": "e2f1a75fca277c730a87a4aff004ad24c3b17f5efbe02a4315ea2de68375125d",
+    "statements": 1,
+    "syntax_sha256": "0e16512b387df16c9ba73ab7092b9f7af503f2e584a9918fb20c73e10f7b3ee9",
+    "typed": null
+  },
+  "vyos-more-ospfv3-area-range": {
+    "native_sha256": "491b20297ff573754ddb133c832333f6946143a6fb56072b66a76e25f11a4e29",
+    "statements": 1,
+    "syntax_sha256": "4e9fc5a5846d8115dcc1aa681045114a85b8cd6e77e595a5a4eb84d891d08bf1",
+    "typed": null
+  },
+  "vyos-more-qinq-vif-s": {
+    "native_sha256": "037a248dc4673d448d14cae596f39545641db7b995ec0244d28dfc4161bde565",
+    "statements": 2,
+    "syntax_sha256": "e1ef8b0394db90cd578154ff4fb804e6d0da3447049c26d632892c33c35c3da4",
+    "typed": null
+  },
+  "vyos-more-qos-limiter": {
+    "native_sha256": "d4b23b6bb46363ac9e259f92f467d450e02a9448b23827f83ca81c062ebeb231",
+    "statements": 4,
+    "syntax_sha256": "48dda7a93fd4c30c787b787e62f026964c61df6f2336a37461fd2395d0d8e167",
+    "typed": null
+  },
+  "vyos-more-qos-mark-dscp": {
+    "native_sha256": "38c040157a4a2d344a4280c5a13731badf31ab6c6ab8f002ade8443e00ff80b5",
+    "statements": 3,
+    "syntax_sha256": "18f6d6234c2fa4cbf4b35571c2973c27fbbac8f9b32c043a7e8eb2601b7fed86",
+    "typed": null
+  },
+  "vyos-more-qos-priority-match": {
+    "native_sha256": "aa4bbc9a6f86d448e1810476c38df627ef4b9fd8edf87c22965fe3d860b8c8a3",
+    "statements": 3,
+    "syntax_sha256": "77b11c2cab7e9fe65abda5e8afaa44688cdbbd45534d63f81e90b2bf9e423673",
+    "typed": null
+  },
+  "vyos-more-remote-pool": {
+    "native_sha256": "96fc82a6ffc2d45d60bab60e7289d70121bd8d81ef80df5b49078ebeafe4d279",
+    "statements": 4,
+    "syntax_sha256": "9b75ef936ce133f671fb3e84bb971c31556b4f8fbb18c3670cc5d9a94629851f",
+    "typed": null
+  },
+  "vyos-more-rest-api-strict": {
+    "native_sha256": "31f23fe93af0872abbada349e72d66ab13493bdad22987f589ec5fdb9a8cd691",
+    "statements": 1,
+    "syntax_sha256": "3953daa23eafae57603d1de491b8285f9ef9caa7500a77495f49b20deee89ba9",
+    "typed": null
+  },
+  "vyos-more-routed-ethernet-mtu": {
+    "native_sha256": "655dbe589e47773a3ae63daf198487356e0b0b36744fb4a4b59d60db7056dbdb",
+    "statements": 2,
+    "syntax_sha256": "fd707854efc72fe11c42f6b46f089262dbc65fd97aea42763796c1b30e5fab05",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "mtu": 9000,
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-more-source-pool": {
+    "native_sha256": "67d8717267611903c2eff04d96c798e4724ac477aa0dabb18856949cdaf8c96a",
+    "statements": 4,
+    "syntax_sha256": "f002cb0f25a2c94da6e913133c9a7e8f6161295d3feb8e99f429be22e1cbe767",
+    "typed": null
+  },
+  "vyos-more-ssh-listen-port": {
+    "native_sha256": "ab4f5b3fcbe3e51c98716249c3aec5c83878da8ff908493b4e26f8d304393457",
+    "statements": 2,
+    "syntax_sha256": "852134893dba15c7f5a3946dfe95cfcc07ad2ee75fce5ec303afedd676ecfaf5",
+    "typed": null
+  },
+  "vyos-more-static-ecmp": {
+    "native_sha256": "04c0a2f9a2918679584f9b40b4ad7a008f94ec86a7c19c77d4d5dacedf11ccb9",
+    "statements": 2,
+    "syntax_sha256": "69dbfd629f1effb9411e21d56e3ba382b8a7ca8ea714ea9f828d985eddc43e48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "next-hop": "192.0.2.6",
+              "prefix": "203.0.113.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-more-timer-entry": {
+    "native_sha256": "d1e718e4e16be8c064130beba3dfbe8a5f8f9be307b036a3896ee23a2d0c06bf",
+    "statements": 2,
+    "syntax_sha256": "14906d56ddf8a4c73403be2d979f1ab9c0a74b428534bd0a9691fe721eb7cb9d",
+    "typed": null
+  },
+  "vyos-more-vrf-admin-ssh": {
+    "native_sha256": "dbe33f0dd701f17b73b357ae1f3d92da7f1d517dd9738d870380e73168139236",
+    "statements": 4,
+    "syntax_sha256": "1c59d1df286d61f9f4015b58b5dcd58b659583160fc1559951c5d14c64ab8209",
+    "typed": null
+  },
+  "vyos-more-webproxy-safe-domain": {
+    "native_sha256": "87cff0fb6d5056be39a3497e99c1d5f9704b81f079d9a283ace74e0f280c749b",
+    "statements": 3,
+    "syntax_sha256": "d7af52c28564864075c4c6fa32bca85bcb922997cf2f0a8320e48314f103640a",
+    "typed": null
+  },
   "vyos-mpls-forwarding-ttl-profile": {
     "native_sha256": "c644657155b88e51f76e7bb3927262b5671828c9f059abb584f494d0538a1017",
     "statements": 3,

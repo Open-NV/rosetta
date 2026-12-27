@@ -21,7 +21,14 @@ from . import (
     sonic_vxlan,
     xr_gateway,
 )
-from .bgp import PEER_ACTIVATION, network_line, render_families, render_vrf_families, session_lines
+from .bgp import (
+    PEER_ACTIVATION,
+    network_line,
+    render_families,
+    render_peer_families,
+    render_vrf_families,
+    session_lines,
+)
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
 from .macsec import policy_lines
@@ -208,6 +215,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f" neighbor {name} remote-as {asn}")
             lead = "  " if xr or os == "nxos" else f" neighbor {name} "
             lines.extend(session_lines(peer["config"], lead))
+            lines.extend(render_peer_families(os, peer))
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
         lines.append("!")

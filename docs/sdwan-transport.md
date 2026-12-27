@@ -17,3 +17,20 @@ The tracker reference lists an interval of 20 through 600 seconds. The examples 
 ## Evidence still needed
 
 Verify continuity of management reachability and control connections through transport failures. Check BFD state and PMTU behavior independently, compare OMP send and install counts on both sides, then test tracker recovery and route withdrawal. Preserve a redacted Manager preview, validation response, post-attach running configuration and rollback result. A successful autonomous Catalyst 8000V boot cannot settle these checks.
+
+## Manager CLI add-on bodies
+
+The [Cisco CLI add-on guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-CLI-profile-config-group.html) warns that using a bang to exit submodes can cause deployment failures. Use the explicit add-on API when reviewing a configuration group. The ordinary translator produces running-configuration fragments.
+
+```python
+from opennv_rosetta import parse_cli_addon, render_cli_addon
+
+candidate = parse_cli_addon("interface Loopback42\n description LAB SITE\nexit\n")
+assert render_cli_addon(candidate).endswith("exit\n")
+```
+
+The API recognizes selected system, interface, VRF, BGP, route map, SD-WAN transport, OMP, BFD, tracker and global commands. Explicit mode exits determine the scope even without indentation. The parser rejects unbalanced bodies, unexpected top-level modes, transaction wrappers and bang delimiters. The renderer checks the result against the original model. It never uploads a profile. Check qualified commands and syntax for the target release, variable substitution, conflicting feature profile settings and the merged preview in Manager.
+
+- The [17.x segmentation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) includes service IDs through 65535. The [26.x routing guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=157) stops at 65530. This add-on profile accepts 1–511 and 513–65530. It permits references to the existing `Mgmt-intf` and rejects declaring it. The less restrictive running-configuration reader preserves `iosxe-sdwan-service-vrf-high` for comparison.
+- The [system command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) specifies a 5–60 minute upgrade confirmation window. The YANG leaf records that limit. A successful parse gives no evidence of successful upgrades or automatic recovery.
+- [Add-on tests](../tests/opennv/test_cli_addon.py) cover both nested and flattened input, ambiguity, the confirmation window and management isolation. Controller acceptance remains unverified.

@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **95** have primary examples, **40** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **95** have primary examples, **42** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -183,10 +183,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Instance and AS | V | — | [Path](../schema/search.md#match-nxos-instance-and-as) | [Strict 1](../../fixtures/research/nxos.json#L402) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-neighbors) | [Vector 3](../../fixtures/typed/nxos.json#L2583) · [Inspect 2](../../fixtures/research/nxos.json#L38) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L409) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | [documented 17](#source-17) | — | [Inspect 1](../../fixtures/research/nxos.json#L416) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | [documented 17](#source-17) | — | [Strict 1](../../fixtures/research/nxos.json#L416) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L2681) · [Inspect 1](../../fixtures/research/nxos.json#L423) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2655) · [Inspect 1](../../fixtures/research/nxos.json#L430) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L437) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L437) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L444) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2762) · [Strict 1](../../fixtures/research/nxos.json#L451) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L458) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |

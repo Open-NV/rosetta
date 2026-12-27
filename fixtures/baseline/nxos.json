@@ -440,7 +440,34 @@
     "native_sha256": "6e58fe34de44d53417eb174cda736f6b90565d66510f5fbe2aa7b8a1d79631f1",
     "statements": 4,
     "syntax_sha256": "92198f9deef4e2462627dbfd773c812dec35a5f8ac8d60586a31df2589ce69e3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:100::2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
@@ -506,7 +533,35 @@
     "native_sha256": "25527a4994358f27f5bed68d147c096a802b1b347129c36d404d6eeb0ed87b29",
     "statements": 5,
     "syntax_sha256": "93d87b4fade7346747631f57e557b7c8fa61bacc774f0df9b64cfbfc39627b0d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "route-map-out": "LAB-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "nxos"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-bgp-prefix-limits": {
     "native_sha256": "c84a553d24925322d93cc4fe2349d37790f35b8826f92147b302b3e5a25a01c5",

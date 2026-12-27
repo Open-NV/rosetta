@@ -721,6 +721,21 @@ module opennv-rosetta {
             uses bgp-session-options;
             leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
           }
+          list neighbor-afi-safi {
+            key "profile name";
+            description
+              "Neighbor activation and optional import/export policy in a
+               native IOS XR or NX-OS unicast address-family submode.";
+            leaf profile { type enumeration { enum iosxr; enum nxos; } mandatory true; }
+            leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } mandatory true; }
+            container config {
+              leaf activate { type boolean; mandatory true; }
+              leaf route-policy-in { type identifier; }
+              leaf route-policy-out { type identifier; }
+              leaf route-map-in { type identifier; }
+              leaf route-map-out { type identifier; }
+            }
+          }
         }
       }
     }
@@ -815,6 +830,11 @@ module opennv-rosetta {
         leaf control-session-pps { type uint16 { range "1..65535"; } }
         leaf max-omp-sessions { type uint8 { range "0..100"; } }
         leaf port-offset { type uint8 { range "0..19"; } }
+        leaf upgrade-confirm {
+          type uint8 { range "5..60"; }
+          units "minutes";
+          description "Time allowed to confirm an upgrade before automatic reversion.";
+        }
         leaf port-hop { type boolean; }
         leaf-list controller-group-list { type uint32; ordered-by user; }
         leaf organization-name { type string { length "1..128"; } }

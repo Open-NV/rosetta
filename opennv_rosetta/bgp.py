@@ -32,6 +32,23 @@ def session_lines(config, lead):
         yield lead + f"timers {config['keepalive']} {config['hold-time']}"
 
 
+def render_peer_families(platform, peer):
+    for row in peer.get("neighbor-afi-safi", []):
+        if platform not in {"iosxr", "nxos"} or row["profile"] != platform:
+            raise ConfigError("BGP neighbor address family is bound to another native profile")
+        family = row["name"].split("-")[0]
+        lines = [f"  address-family {family} unicast"]
+        cfg = row["config"]
+        route_key = "route-policy-" if platform == "iosxr" else "route-map-"
+        other_key = "route-map-" if platform == "iosxr" else "route-policy-"
+        if any(key.startswith(other_key) for key in cfg):
+            raise ConfigError("BGP neighbor policy type does not match native profile")
+        for direction in ("in", "out"):
+            if name := cfg.get(route_key + direction):
+                lines.append(f"   {route_key[:-1]} {name} {direction}")
+        yield from lines
+
+
 def validate_session(peer, local_as):
     cfg = peer.get("config", {})
     if not cfg.get("remote-as"):
@@ -147,9 +164,31 @@ def render_vrf_families(platform, bgp):
 
 def validate_bgp(bgp):
     local_as = bgp.get("config", {}).get("local-as")
+    profiles = set()
     for peer in bgp.get("neighbor", []):
         validate_session(peer, local_as)
+        families = set()
+        for row in peer.get("neighbor-afi-safi", []):
+            profiles.add(row["profile"])
+            if len(profiles) > 1:
+                raise ConfigError("Cannot mix native BGP neighbor address-family profiles")
+            key = (row["profile"], row["name"])
+            if key in families:
+                raise ConfigError("Duplicate BGP neighbor address family")
+            families.add(key)
+            cfg = row["config"]
+            if cfg.get("activate") is not True:
+                raise ConfigError("BGP neighbor address family must be activated")
+            if row["profile"] == "iosxr" and any(k.startswith("route-map-") for k in cfg):
+                raise ConfigError("IOS XR neighbor address family requires route-policy")
+            if row["profile"] == "nxos" and any(k.startswith("route-policy-") for k in cfg):
+                raise ConfigError("NX-OS neighbor address family requires route-map")
     neighbors = {r["address"] for r in bgp.get("neighbor", [])}
+    nested_families = {
+        (peer["address"], row["name"])
+        for peer in bgp.get("neighbor", [])
+        for row in peer.get("neighbor-afi-safi", [])
+    }
     for prefix in bgp.get("config", {}).get("network", []):
         if ip(prefix, "network", 4) != prefix:
             raise ConfigError("Implicit BGP networks must be canonical IPv4 prefixes")
@@ -166,6 +205,8 @@ def validate_bgp(bgp):
         for peer in family.get("peer", []):
             if peer["address"] not in neighbors or not peer.get("config"):
                 raise ConfigError("Address-family peer has no matching neighbor or settings")
+            if (peer["address"], family["name"]) in nested_families:
+                raise ConfigError("Conflicting BGP neighbor address-family representations")
     for family in bgp.get("vrf-afi-safi", []):
         if family["profile"] not in VRF_AFI_PROFILES:
             raise ConfigError("VRF BGP address family requires an IOS XE or IOS profile")

@@ -535,7 +535,48 @@
     "native_sha256": "64d838f2736e13a88d5cc26841cf1636e1548eb573a50a636cdfb643a31c9c23",
     "statements": 9,
     "syntax_sha256": "fad6a904302770f0ceb15a63755d8e49cc44e64f687adc9e53b5b72af0c622b0",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "bgp": {
+              "afi-safi": [
+                {
+                  "name": "ipv4-unicast",
+                  "network": [
+                    "10.20.0.0/16"
+                  ]
+                }
+              ],
+              "config": {
+                "local-as": 64512,
+                "router-id": "192.0.2.10"
+              },
+              "neighbor": [
+                {
+                  "address": "192.0.2.2",
+                  "config": {
+                    "remote-as": 64513
+                  },
+                  "neighbor-afi-safi": [
+                    {
+                      "config": {
+                        "activate": true,
+                        "route-policy-out": "LAB-OUT"
+                      },
+                      "name": "ipv4-unicast",
+                      "profile": "iosxr"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-route-reflector-client": {
     "native_sha256": "f574625891c32fd5680494f1d091c1bc0f0583fe84751b575c5b8f731272bb02",

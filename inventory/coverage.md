@@ -8,12 +8,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [131](../fixtures/typed/ios.json) | [124](../fixtures/research/ios.json) | 59 | 0 | 92 |
 | iosxe | [144](../fixtures/typed/iosxe.json) | [136](../fixtures/research/iosxe.json) | 47 | 0 | 107 |
-| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [72](../fixtures/research/iosxe_sdwan.json) | 53 | 0 | 34 |
-| nxos | [134](../fixtures/typed/nxos.json) | [99](../fixtures/research/nxos.json) | 45 | 0 | 72 |
-| iosxr | [93](../fixtures/typed/iosxr.json) | [112](../fixtures/research/iosxr.json) | 18 | 25 | 55 |
+| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [104](../fixtures/research/iosxe_sdwan.json) | 63 | 0 | 62 |
+| nxos | [134](../fixtures/typed/nxos.json) | [99](../fixtures/research/nxos.json) | 47 | 0 | 72 |
+| iosxr | [93](../fixtures/typed/iosxr.json) | [112](../fixtures/research/iosxr.json) | 18 | 26 | 55 |
 | eos | [113](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 42 | 0 | 77 |
 | sonic | [87](../fixtures/typed/sonic.json) | [87](../fixtures/research/sonic.json) | 40 | 0 | 74 |
-| vyos | [73](../fixtures/typed/vyos.json) | [99](../fixtures/research/vyos.json) | 38 | 0 | 70 |
+| vyos | [73](../fixtures/typed/vyos.json) | [142](../fixtures/research/vyos.json) | 40 | 0 | 109 |
 
 ## ios
 
@@ -361,6 +361,38 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-wifi-wlan-enterprise-profile | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
 | iosxe-sdwan-wifi-management-interface | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
 | iosxe-sdwan-serial-frame-relay-lmi-dlci | serial | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html) |
+| iosxe-sdwan-evc-name | qinq-and-evc | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html#GUID-55D456C5-68D3-468F-84F1-BB913E9F0122__GUID-040DB5A8-F109-4078-BF92-77255941C13C) |
+| iosxe-sdwan-cts-manual | trustsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html#GUID-C7074D33-756F-460A-92EB-33D8997D8B88__GUID-D11E61C9-7B72-4CC3-A975-55736BCA90EC) |
+| iosxe-sdwan-pki-anchor | tls-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-0447E1FC-0851-4A3F-A727-8CAEEFB84A62__GUID-F0D2B53E-88E1-44F5-9BFC-BBB88534F4AD) |
+| iosxe-sdwan-ike-policy | ipsec-and-ike | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-72D11419-977D-46B3-8C71-DFA5D9961D48__GUID-580D327F-9140-44A3-BFB8-5F994EF280EB) |
+| iosxe-sdwan-processor-threshold | counters-and-thresholds | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title11) |
+| iosxe-sdwan-lacp-passive | port-aggregation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title3) |
+| iosxe-sdwan-service-dhcp | dhcp-server | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E89D0701-3F0B-418E-BAD8-B526CA67C103__GUID-690044EC-027E-4751-9604-A2684D2D48AE) |
+| iosxe-sdwan-community-allow | community-sets | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16) |
+| iosxe-sdwan-community-deny | community-sets | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16) |
+| iosxe-sdwan-ssm-map-dns | igmp-and-mld | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E09089F4-4E9C-4AE3-AAF7-A4823D98D3FA__GUID-B8145A74-9697-4458-BAC1-CED2817A5A67) |
+| iosxe-sdwan-aspath-filter | as-path-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/private-app-access.html) |
+| iosxe-sdwan-sig-action | cloud-and-security-integration | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title58) |
+| iosxe-sdwan-dot1q-cos | marking-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html#GUID-BF65C688-1D29-4B87-B8EF-8FF5C7F53918__GUID-F4B83E17-C13A-48AE-BCCE-AD3597C25D41) |
+| iosxe-sdwan-dot1x-global | 802-1x-and-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-E89ABE77-BFD2-4CA6-AA6E-0C39BD4A7E9D__GUID-5496A985-B051-49AA-B7AA-E959827C7589) |
+| iosxe-sdwan-port-protection | port-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-3DA52081-AA0F-4994-9670-9C6976FBF5AB__GUID-7C32FC9E-F37D-40FF-88C3-D9DE673A8AC1) |
+| iosxe-sdwan-scp-service | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-813D5C5A-C265-4248-A45F-CE4AC5D086BC__GUID-A1B5A33B-5CB3-4CEC-904B-AABA0F07B5EB) |
+| iosxe-sdwan-confirm-5 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
+| iosxe-sdwan-confirm-20 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
+| iosxe-sdwan-confirm-60 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
+| iosxe-sdwan-ips-unified | threat-and-content-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7) |
+| iosxe-sdwan-zone-pair-prerequisites | firewall | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0) |
+| iosxe-sdwan-switch-trunk | trunk-vlans | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BFCCE54B-BC36-40C0-92AB-C3321364A008__GUID-FCCB6F48-5B64-4738-AA01-CFCF2B78B0DF) |
+| iosxe-sdwan-service-loopback | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-0D6BDFCD-3FBB-4D26-A274-C1221F8592DF__GUID-200AC4FB-35A8-4565-A515-5B532C39CD38) |
+| iosxe-sdwan-service-ethernet | routed-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-81BCCDD5-5964-494E-B47C-E0F625125B0E__GUID-E30C5E70-E652-4485-A200-9314A478DC14) |
+| iosxe-sdwan-oob-interface | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) |
+| iosxe-sdwan-oob-reachability | management-vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-C113D412-DF30-4450-880E-0E9004C10E13__GUID-3ED9E957-7388-416C-95D9-0D039D1B6C32) |
+| iosxe-sdwan-addon-interface | configuration-groups | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-CLI-profile-config-group.html) |
+| iosxe-sdwan-addon-multi-mode | configuration-groups | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-CLI-profile-config-group.html) |
+| iosxe-sdwan-gre-service | gre-and-ip-tunnels | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x.pdf#page=617) |
+| iosxe-sdwan-ospfv3-lan | ospfv3 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospfv3-ipsec-authentication.html) |
+| iosxe-sdwan-flow-visibility-dual | netflow-and-ipfix | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title19) |
+| iosxe-sdwan-service-vrf-high | service-vpns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) |
 
 ## nxos
 
@@ -425,10 +457,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-vrrpv3-ipv6-virtual-gateway | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
 | nxos-bgp-instance-as | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
-| nxos-bgp-address-family | address-families | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-bgp-address-family | address-families | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-session-protection | session-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-timers-restart | timers-and-restart | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
-| nxos-bgp-policy-attachment | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-bgp-policy-attachment | policy-attachment | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-prefix-limits | prefix-limits | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-origination | origination | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-bgp-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
@@ -474,7 +506,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-subinterface-dot1q | interfaces-vlan | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=100) |
 | iosxr-prefix-set | routing-policy-prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-route-policy | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
-| iosxr-bgp-neighbor-policy | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
+| iosxr-bgp-neighbor-policy | routing-bgp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-ospf-area-interface | routing-ospf | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 | iosxr-acl-definition | security-acl | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html) |
 | iosxr-bundle-ether | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
@@ -872,3 +904,46 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-pim6-static-rp-groups | pim | Inspect only | [Source](https://docs.vyos.io/en/latest/configuration/protocols/pim6.html) |
 | vyos-multicast-static-rpf-next-hop | pim | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/multicast.html) |
 | vyos-bridge-igmp-snooping | snooping | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-console-serial | console-and-vty | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/console.html) |
+| vyos-more-operator-group | local-users-and-rbac | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-more-rest-api-strict | vendor-apis | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/https.html) |
+| vyos-more-network-event-link | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
+| vyos-more-flow-export-version | netflow-and-ipfix | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-more-link-detect-disable | link-detection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-routed-ethernet-mtu | routed-ethernet | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-qinq-vif-s | qinq-and-evc | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-bond-active-backup | port-aggregation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html) |
+| vyos-more-bridge-native-vlan | trunk-vlans | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-root-guard | stp-edge-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-isolated-member | bridging-and-fdb | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-vlan-svi | svi-and-irb | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-ipv6-source-validation | reverse-path-validation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-nat64-source-prefix | nat64-and-nptv6 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat64.html) |
+| vyos-more-source-pool | nat44 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-more-icmp-input-rate | icmp-and-path-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-more-static-ecmp | ecmp-and-hashing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-more-ospf-interface-timers | ospf-convergence | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-more-ospfv3-area-range | ospfv3 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-more-ospf-redistribute-static | redistribution | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-more-isis-fast-reroute | igp-fast-reroute | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/isis.html) |
+| vyos-more-bgp-community-list | community-sets | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-more-bgp-as-path-filter | as-path-lists | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-more-geneve-basic | geneve-and-gretap | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-more-gre-keyed | gre-and-ip-tunnels | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-more-bridge-mac-filter | mac-acls | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
+| vyos-more-control-plane-limit | control-plane-policing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-more-webproxy-safe-domain | threat-and-content-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/webproxy.html) |
+| vyos-more-ssh-listen-port | ssh | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
+| vyos-more-qos-priority-match | classification | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-more-qos-mark-dscp | marking-and-trust | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-more-qos-limiter | policing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-more-neighbor-discovery-ra | neighbor-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-more-config-archive-revisions | configuration-transactions | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/) |
+| vyos-more-nat-subscriber-limit | carrier-grade-nat | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/cgnat.html) |
+| vyos-more-ip-no-forwarding | global-ipv4-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ip.html) |
+| vyos-more-ipv6-no-forwarding | global-ipv6-unicast-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/ipv6.html) |
+| vyos-more-vrf-admin-ssh | management-vrf | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
+| vyos-more-remote-pool | remote-access | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/l2tp.html) |
+| vyos-more-node-exporter | telemetry | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
+| vyos-more-icmp-module | active-probes | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
+| vyos-more-timer-entry | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html) |

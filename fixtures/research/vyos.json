@@ -691,5 +691,306 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
     "assumption": "VyOS rolling. Enables IGMP/MLD snooping on a synthetic software bridge. Requires the bridge and member interfaces to exist. Verify bridge multicast database behavior and querier availability on the connected L2 segment.",
     "native": "set interfaces bridge 'br20' member interface 'eth2'\nset interfaces bridge 'br20' member interface 'eth3'\nset interfaces bridge 'br20' igmp snooping\n"
+  },
+  {
+    "id": "vyos-more-console-serial",
+    "feature": "console-and-vty",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/console.html",
+    "assumption": "Recent rolling VyOS. Serial console device naming depends on the appliance image. Verify serial hardware and boot console separately.",
+    "native": "set system console device ttyS0 speed 115200"
+  },
+  {
+    "id": "vyos-more-operator-group",
+    "feature": "local-users-and-rbac",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Recent rolling VyOS. Defines an operator command allow entry only. Creating a user and authentication is intentionally omitted because it requires a credential source.",
+    "native": "set system login operator-group LAB-OPS command-policy allow show"
+  },
+  {
+    "id": "vyos-more-rest-api-strict",
+    "feature": "vendor-apis",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/https.html",
+    "assumption": "Recent rolling VyOS HTTPS API. Restrict listen/allow-client addresses and configure authentication before exposing the endpoint. This only enables strict REST API behavior.",
+    "native": "set service https api rest strict"
+  },
+  {
+    "id": "vyos-more-network-event-link",
+    "feature": "event-automation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Recent rolling VyOS network-event monitor. Enables link event monitoring only. It does not run arbitrary scripts or change configuration.",
+    "native": "set service monitoring network-event event link"
+  },
+  {
+    "id": "vyos-more-flow-export-version",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "Recent rolling VyOS flow accounting. Exporter requires a reachable collector. TEST-NET endpoint and port are illustrative, and implementation/export format depends on installed packages.",
+    "native": "set system flow-accounting netflow server 192.0.2.70 port 2055\nset system flow-accounting netflow version 9\nset system flow-accounting netflow interface eth1"
+  },
+  {
+    "id": "vyos-more-link-detect-disable",
+    "feature": "link-detection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Recent rolling VyOS Ethernet interface. Disables carrier detection for a virtual or unusual link only. Verify that operational state handling is appropriate.",
+    "native": "set interfaces ethernet eth1 disable-link-detect"
+  },
+  {
+    "id": "vyos-more-routed-ethernet-mtu",
+    "feature": "routed-ethernet",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Recent rolling VyOS routed Ethernet interface. Jumbo MTU must be supported end-to-end by hardware and underlay.",
+    "native": "set interfaces ethernet eth1 address 192.0.2.1/30\nset interfaces ethernet eth1 mtu 9000"
+  },
+  {
+    "id": "vyos-more-qinq-vif-s",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Recent rolling VyOS service VLAN subinterface. Outer/inner VLAN IDs and hardware offload vary by NIC and switch. Verify QinQ support.",
+    "native": "set interfaces ethernet eth1 vif-s 120 description LAB-QINQ\nset interfaces ethernet eth1 vif-s 120 vif-c 7 address 198.51.100.1/30"
+  },
+  {
+    "id": "vyos-more-bond-active-backup",
+    "feature": "port-aggregation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html",
+    "assumption": "Recent rolling VyOS bonding interface in active-backup mode. Member links must be dedicated and not independently configured with conflicting addressing.",
+    "native": "set interfaces bonding bond1 mode active-backup\nset interfaces bonding bond1 member interface eth2\nset interfaces bonding bond1 member interface eth3\nset interfaces bonding bond1 address 192.0.2.9/30"
+  },
+  {
+    "id": "vyos-more-bridge-native-vlan",
+    "feature": "trunk-vlans",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Recent rolling VyOS Linux bridge VLAN-aware port. Match bridge VLAN filtering and peer trunk configuration. Verify NIC/driver bridge offload behavior.",
+    "native": "set interfaces bridge br20 enable-vlan\nset interfaces bridge br20 member interface eth2 native-vlan 20\nset interfaces bridge br20 member interface eth2 allowed-vlan 20\nset interfaces bridge br20 member interface eth2 allowed-vlan 30"
+  },
+  {
+    "id": "vyos-more-bridge-root-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Recent rolling VyOS bridge STP member protection. BPDU guard is suitable only for designated edge/downstream ports. Validate topology before applying.",
+    "native": "set interfaces bridge br20 stp\nset interfaces bridge br20 member interface eth3 bpdu-guard"
+  },
+  {
+    "id": "vyos-more-bridge-isolated-member",
+    "feature": "bridging-and-fdb",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Linux bridge port isolation. Verify the intended isolated peers. No private VLAN association or interoperability is implied.",
+    "native": "set interfaces bridge br21 enable-vlan\nset interfaces bridge br21 member interface eth4 isolated"
+  },
+  {
+    "id": "vyos-more-bridge-vlan-svi",
+    "feature": "svi-and-irb",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Recent rolling VyOS bridge interface with L3 address. Bridge membership and VLAN awareness are separate. Confirm the desired L2/L3 boundary.",
+    "native": "set interfaces bridge br30 enable-vlan\nset interfaces bridge br30 member interface eth6\nset interfaces bridge br30 address 192.0.2.1/24"
+  },
+  {
+    "id": "vyos-more-ipv6-source-validation",
+    "feature": "reverse-path-validation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Recent rolling VyOS IPv6 source validation on a routed interface. Strict validation can drop asymmetric traffic. Verify the return path before enabling.",
+    "native": "set interfaces ethernet eth1 ipv6 source-validation strict"
+  },
+  {
+    "id": "vyos-more-nat64-source-prefix",
+    "feature": "nat64-and-nptv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat64.html",
+    "assumption": "Recent rolling VyOS NAT64 source translation. Requires correct translation pool and address family design. Documentation addresses are examples only.",
+    "native": "set nat64 source rule 120 source prefix 2001:db8:120::/64\nset nat64 source rule 120 translation pool LAB-V4 address 198.51.100.10\nset nat64 source rule 120 translation pool LAB-V4 protocol tcp\nset nat64 source rule 120 translation pool LAB-V4 protocol udp"
+  },
+  {
+    "id": "vyos-more-source-pool",
+    "feature": "nat44",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "An IPv4 address pool translates a shared-address subnet. No deterministic allocation or per-user limit is specified.",
+    "native": "set nat source rule 120 description LAB-POOL\nset nat source rule 120 outbound-interface name eth0\nset nat source rule 120 source address 100.64.10.0/24\nset nat source rule 120 translation address 198.51.100.20-198.51.100.29"
+  },
+  {
+    "id": "vyos-more-icmp-input-rate",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Recent rolling VyOS stateful IPv4 firewall. Limits ICMP echo to a synthetic management source. Ruleset attachment and ordering must be configured separately.",
+    "native": "set firewall ipv4 input filter default-action drop\nset firewall ipv4 input filter rule 20 action accept\nset firewall ipv4 input filter rule 20 protocol icmp\nset firewall ipv4 input filter rule 20 source address 192.0.2.0/24\nset firewall ipv4 input filter rule 20 limit rate 10/second"
+  },
+  {
+    "id": "vyos-more-static-ecmp",
+    "feature": "ecmp-and-hashing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Recent rolling VyOS multipath static route example with two next hops. Both next hops must be reachable and forwarding behavior is kernel/platform dependent.",
+    "native": "set protocols static route 203.0.113.0/24 next-hop 192.0.2.2\nset protocols static route 203.0.113.0/24 next-hop 192.0.2.6"
+  },
+  {
+    "id": "vyos-more-ospf-interface-timers",
+    "feature": "ospf-convergence",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Recent rolling VyOS OSPF interface timer example. Timer values must match the adjacency peer and link characteristics.",
+    "native": "set protocols ospf interface eth1 hello-interval 5\nset protocols ospf interface eth1 dead-interval 20\nset protocols ospf interface eth1 cost 20"
+  },
+  {
+    "id": "vyos-more-ospfv3-area-range",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Recent rolling VyOS OSPFv3 route aggregation. Confirm area membership and summary correctness before advertising the aggregate.",
+    "native": "set protocols ospfv3 area 0.0.0.1 range 2001:db8:120::/48"
+  },
+  {
+    "id": "vyos-more-ospf-redistribute-static",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Recent rolling VyOS OSPF redistribution of static routes. A route-map is recommended for production filtering and is omitted from this small fragment.",
+    "native": "set protocols ospf redistribute static"
+  },
+  {
+    "id": "vyos-more-isis-fast-reroute",
+    "feature": "igp-fast-reroute",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/isis.html",
+    "assumption": "Recent rolling VyOS IS-IS TI-LFA support depends on FRR version and topology. Configure only where the target image exposes these paths and validate backup coverage.",
+    "native": "set protocols isis interface eth1 fast-reroute ti-lfa level-2 node-protection link-fallback"
+  },
+  {
+    "id": "vyos-more-bgp-community-list",
+    "feature": "community-sets",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Recent rolling VyOS BGP policy community-list candidate. Exact community-list node availability can depend on FRR/YANG model revision. Validate against pinned paths.",
+    "native": "set policy community-list LAB-COMMUNITY rule 10 action permit\nset policy community-list LAB-COMMUNITY rule 10 regex 64512:120"
+  },
+  {
+    "id": "vyos-more-bgp-as-path-filter",
+    "feature": "as-path-lists",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Recent rolling VyOS BGP AS-path access-list. Apply through a route-map before using it with a peer.",
+    "native": "set policy as-path-list LAB-PRIVATE rule 10 action permit\nset policy as-path-list LAB-PRIVATE rule 10 regex _64513$"
+  },
+  {
+    "id": "vyos-more-geneve-basic",
+    "feature": "geneve-and-gretap",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "Recent rolling VyOS GENEVE interface with synthetic VNI and remote endpoint. Kernel/module and peer compatibility are prerequisites. GRETAP is not shown.",
+    "native": "set interfaces geneve gnv120 vni 120\nset interfaces geneve gnv120 remote 192.0.2.22\nset interfaces geneve gnv120 address 198.51.100.1/30"
+  },
+  {
+    "id": "vyos-more-gre-keyed",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "Recent rolling VyOS GRE tunnel with synthetic endpoints. Underlay reachability, MTU and key agreement on the peer are required.",
+    "native": "set interfaces tunnel tun120 encapsulation gre\nset interfaces tunnel tun120 source-address 192.0.2.21\nset interfaces tunnel tun120 remote 192.0.2.22\nset interfaces tunnel tun120 address 198.51.100.1/30"
+  },
+  {
+    "id": "vyos-more-bridge-mac-filter",
+    "feature": "mac-acls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html",
+    "assumption": "Recent rolling VyOS bridge firewall rule matching a synthetic MAC address. Attach the bridge filter to the correct bridge hook and check nftables backend support.",
+    "native": "set firewall bridge forward filter default-action drop\nset firewall bridge forward filter rule 10 action accept\nset firewall bridge forward filter rule 10 source mac-address 02:00:00:00:12:34"
+  },
+  {
+    "id": "vyos-more-control-plane-limit",
+    "feature": "control-plane-policing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "Local firewall input rate limit for TCP port 22. This partial filter drops unmatched traffic. Check established sessions and routing dependencies in an isolated guest.",
+    "native": "set firewall ipv4 input filter default-action drop\nset firewall ipv4 input filter rule 10 action accept\nset firewall ipv4 input filter rule 10 protocol tcp\nset firewall ipv4 input filter rule 10 destination port 22\nset firewall ipv4 input filter rule 10 limit rate 30/minute"
+  },
+  {
+    "id": "vyos-more-webproxy-safe-domain",
+    "feature": "threat-and-content-policy",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/webproxy.html",
+    "assumption": "Recent rolling VyOS web proxy access policy skeleton. Does not enable TLS interception. Validate proxy mode, ACL order, and privacy requirements before use.",
+    "native": "set service webproxy listen-address 192.0.2.1\nset service webproxy default-port 3128\nset service webproxy domain-block example.invalid"
+  },
+  {
+    "id": "vyos-more-ssh-listen-port",
+    "feature": "ssh",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ssh.html",
+    "assumption": "This binds SSH to one local address and an alternate TCP port. It does not restrict permitted source networks or configure authentication.",
+    "native": "set service ssh listen-address 192.0.2.1\nset service ssh port 2222"
+  },
+  {
+    "id": "vyos-more-qos-priority-match",
+    "feature": "classification",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
+    "assumption": "Recent rolling VyOS priority queue policy. Queue matching and interface attachment are intentionally scoped. Confirm supported driver and line-rate behavior.",
+    "native": "set qos policy priority-queue LAB-PRIO class 10 match 10 ip dscp ef\nset qos policy priority-queue LAB-PRIO class 10 queue-type priority\nset qos interface eth1 egress LAB-PRIO"
+  },
+  {
+    "id": "vyos-more-qos-mark-dscp",
+    "feature": "marking-and-trust",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
+    "assumption": "Recent rolling VyOS firewall action marks DSCP for one synthetic class. Attach to an appropriate traffic path and confirm policy ordering.",
+    "native": "set firewall ipv4 forward filter rule 120 action accept\nset firewall ipv4 forward filter rule 120 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 120 set dscp ef"
+  },
+  {
+    "id": "vyos-more-qos-limiter",
+    "feature": "policing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
+    "assumption": "Recent rolling VyOS traffic limiter. Rate and burst are synthetic. Check ingress/egress application support and interface bandwidth.",
+    "native": "set qos policy limiter LAB-LIMIT class 10 bandwidth 10mbit\nset qos policy limiter LAB-LIMIT class 10 burst 256k\nset qos policy limiter LAB-LIMIT class 10 exceed drop\nset qos interface eth1 ingress LAB-LIMIT"
+  },
+  {
+    "id": "vyos-more-neighbor-discovery-ra",
+    "feature": "neighbor-discovery",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Recent rolling VyOS IPv6 interface host behavior. Router advertisement acceptance is appropriate only on an expected client-facing link.",
+    "native": "set interfaces ethernet eth1 ipv6 address autoconf\nset interfaces ethernet eth1 ipv6 accept-dad 1"
+  },
+  {
+    "id": "vyos-more-config-archive-revisions",
+    "feature": "configuration-transactions",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/",
+    "assumption": "Recent rolling VyOS config-management revision retention. This controls stored revisions and does not perform a commit or alter transaction semantics.",
+    "native": "set system config-management commit-revisions 20"
+  },
+  {
+    "id": "vyos-more-nat-subscriber-limit",
+    "feature": "carrier-grade-nat",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/cgnat.html",
+    "assumption": "CGNAT allocation with a subscriber port cap. Verify resource sizing, logging volume and port exhaustion behavior. Documentation addresses stand in for the external allocation.",
+    "native": "set nat cgnat pool internal LAB-USERS range 100.64.12.0/24\nset nat cgnat pool external LAB-PUBLIC range 203.0.113.32/28 seq 10\nset nat cgnat pool external LAB-PUBLIC per-user-limit port 1024\nset nat cgnat rule 42 source pool LAB-USERS\nset nat cgnat rule 42 translation pool LAB-PUBLIC\nset nat cgnat log-allocation\n"
+  },
+  {
+    "id": "vyos-more-ip-no-forwarding",
+    "feature": "global-ipv4-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/ip.html",
+    "assumption": "Explicit global forwarding disable for IPv4. This disruptive negative case is for offline comparison. Check the independent state of the other family after rollback.",
+    "native": "set system ip disable-forwarding\n"
+  },
+  {
+    "id": "vyos-more-ipv6-no-forwarding",
+    "feature": "global-ipv6-unicast-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/ipv6.html",
+    "assumption": "Explicit global forwarding disable for IPv6. This disruptive negative case is for offline comparison. Check the independent state of the other family after rollback.",
+    "native": "set system ipv6 disable-forwarding\n"
+  },
+  {
+    "id": "vyos-more-vrf-admin-ssh",
+    "feature": "management-vrf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "A separate VRF for management access. Authentication, filtering, route reachability and out-of-band recovery are preconditions to any live test.",
+    "native": "set vrf name mgmt table 101\nset interfaces ethernet eth3 vrf mgmt\nset interfaces ethernet eth3 address 192.0.2.12/24\nset service ssh vrf mgmt\n"
+  },
+  {
+    "id": "vyos-more-remote-pool",
+    "feature": "remote-access",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/l2tp.html",
+    "assumption": "L2TP client pool and gateway only. Authentication, IPsec protection, firewall, policy and return routing are deliberately omitted. This cannot be used as a complete server configuration.",
+    "native": "set vpn l2tp remote-access client-ip-pool LAB-USERS range 192.0.2.20-192.0.2.60\nset vpn l2tp remote-access default-pool LAB-USERS\nset vpn l2tp remote-access outside-address 198.51.100.12\nset vpn l2tp remote-access gateway-address 192.0.2.1\n"
+  },
+  {
+    "id": "vyos-more-node-exporter",
+    "feature": "telemetry",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Prometheus metrics endpoint for a trusted management address. Check collector authentication, filtering, intervals and counter resets separately.",
+    "native": "set service monitoring prometheus node-exporter listen-address 192.0.2.60\nset service monitoring prometheus node-exporter port 9102\n"
+  },
+  {
+    "id": "vyos-more-icmp-module",
+    "feature": "active-probes",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "An ICMP probe module with family fallback. Restrict target selection and verify results using an isolated collector. No packets are sent by this fixture.",
+    "native": "set service monitoring prometheus blackbox-exporter listen-address 192.0.2.60\nset service monitoring prometheus blackbox-exporter modules icmp name LAB-IPV4 preferred-ip-protocol ipv4\nset service monitoring prometheus blackbox-exporter modules icmp name LAB-IPV4 ip-protocol-fallback\n"
+  },
+  {
+    "id": "vyos-more-timer-entry",
+    "feature": "event-automation",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html",
+    "assumption": "Synthetic scheduled no-op. Verify executable availability and scheduler permissions. The offline tests never install or execute the task.",
+    "native": "set system task-scheduler task LAB-NOOP interval 30m\nset system task-scheduler task LAB-NOOP executable path /usr/bin/true\n"
   }
 ]

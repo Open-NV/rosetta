@@ -817,3 +817,78 @@ iosxe-qos-shaping|Shaping and scheduling
 iosxe-acl-binding|ACL bindings
 iosxe-remote-access-ssh-vty|Remote access
 iosxe-pppoe-bba|PPPoE and subscribers
+iosxe-sdwan-evc-name|QinQ and EVC
+iosxe-sdwan-cts-manual|TrustSec
+iosxe-sdwan-pki-anchor|TLS and trust
+iosxe-sdwan-ike-policy|IPsec and IKE
+iosxe-sdwan-processor-threshold|Counters and thresholds
+iosxe-sdwan-lacp-passive|Port aggregation
+iosxe-sdwan-service-dhcp|DHCP server
+iosxe-sdwan-community-allow|Community sets
+iosxe-sdwan-community-deny|Community sets
+iosxe-sdwan-ssm-map-dns|IGMP and MLD
+iosxe-sdwan-aspath-filter|AS path lists
+iosxe-sdwan-sig-action|Cloud and security integration
+iosxe-sdwan-dot1q-cos|Marking and trust
+iosxe-sdwan-dot1x-global|802.1X and MAB
+iosxe-sdwan-port-protection|Port security
+iosxe-sdwan-scp-service|File services
+iosxe-sdwan-confirm-5|Failure and upgrade behavior
+iosxe-sdwan-confirm-20|Failure and upgrade behavior
+iosxe-sdwan-confirm-60|Failure and upgrade behavior
+iosxe-sdwan-ips-unified|Threat and content policy
+iosxe-sdwan-zone-pair-prerequisites|Firewall
+iosxe-sdwan-switch-trunk|Trunk VLANs
+iosxe-sdwan-service-loopback|Loopback
+iosxe-sdwan-service-ethernet|Routed Ethernet
+iosxe-sdwan-oob-interface|Management VRF
+iosxe-sdwan-oob-reachability|Management VPN
+iosxe-sdwan-addon-interface|Configuration groups
+iosxe-sdwan-addon-multi-mode|Configuration groups
+iosxe-sdwan-gre-service|GRE and IP tunnels
+iosxe-sdwan-ospfv3-lan|OSPFv3
+iosxe-sdwan-flow-visibility-dual|NetFlow and IPFIX
+iosxe-sdwan-service-vrf-high|Service VPNs
+vyos-more-console-serial|Console and VTY
+vyos-more-operator-group|Local users and RBAC
+vyos-more-rest-api-strict|Vendor APIs
+vyos-more-network-event-link|Event automation
+vyos-more-flow-export-version|NetFlow and IPFIX
+vyos-more-link-detect-disable|Link detection
+vyos-more-routed-ethernet-mtu|Routed Ethernet
+vyos-more-qinq-vif-s|QinQ and EVC
+vyos-more-bond-active-backup|Port aggregation
+vyos-more-bridge-native-vlan|Trunk VLANs
+vyos-more-bridge-root-guard|STP edge protection
+vyos-more-bridge-isolated-member|Bridging and FDB
+vyos-more-bridge-vlan-svi|SVI and IRB
+vyos-more-ipv6-source-validation|Reverse path validation
+vyos-more-nat64-source-prefix|NAT64 and NPTv6
+vyos-more-source-pool|NAT44
+vyos-more-icmp-input-rate|ICMP and path discovery
+vyos-more-static-ecmp|ECMP and hashing
+vyos-more-ospf-interface-timers|OSPF convergence
+vyos-more-ospfv3-area-range|OSPFv3
+vyos-more-ospf-redistribute-static|Redistribution
+vyos-more-isis-fast-reroute|IGP fast reroute
+vyos-more-bgp-community-list|Community sets
+vyos-more-bgp-as-path-filter|AS path lists
+vyos-more-geneve-basic|GENEVE and GRETAP
+vyos-more-gre-keyed|GRE and IP tunnels
+vyos-more-bridge-mac-filter|MAC ACLs
+vyos-more-control-plane-limit|Control-plane policing
+vyos-more-webproxy-safe-domain|Threat and content policy
+vyos-more-ssh-listen-port|SSH
+vyos-more-qos-priority-match|Classification
+vyos-more-qos-mark-dscp|Marking and trust
+vyos-more-qos-limiter|Policing
+vyos-more-neighbor-discovery-ra|Neighbor discovery
+vyos-more-config-archive-revisions|Configuration transactions
+vyos-more-nat-subscriber-limit|Carrier-grade NAT
+vyos-more-ip-no-forwarding|Global IPv4 routing
+vyos-more-ipv6-no-forwarding|Global IPv6 unicast routing
+vyos-more-vrf-admin-ssh|Management VRF
+vyos-more-remote-pool|Remote access
+vyos-more-node-exporter|Telemetry
+vyos-more-icmp-module|Active probes
+vyos-more-timer-entry|Event automation

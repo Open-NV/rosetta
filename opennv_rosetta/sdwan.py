@@ -5,7 +5,13 @@ import re
 from .model import ConfigError, ip
 from .policy import clause, qualifiers, validate_rule
 
-SYSTEM_NUMBERS = ("control-session-pps", "max-omp-sessions", "overlay-id", "port-offset")
+SYSTEM_NUMBERS = (
+    "control-session-pps",
+    "max-omp-sessions",
+    "overlay-id",
+    "port-offset",
+    "upgrade-confirm",
+)
 TUNNEL_NUMBERS = (
     "hello-interval",
     "hello-tolerance",

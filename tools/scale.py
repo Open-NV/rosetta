@@ -10,7 +10,18 @@ from time import perf_counter
 
 from opennv_rosetta import ROOT, parse, translate
 
+NESTED = {"nexus-peers": "nxos", "xr-peers": "iosxr"}
 CASES = {
+    **{
+        family: (
+            "router bgp 64501",
+            " neighbor {addr}\n  remote-as 64512\n  address-family ipv4 unicast\n   "
+            + ("route-map" if platform == "nxos" else "route-policy")
+            + " EDGE-{index} out",
+            ("routing", "bgp", "neighbor"),
+        )
+        for family, platform in NESTED.items()
+    },
     "neighbors": (
         "router bgp 64501",
         " neighbor {addr} remote-as 64512",
@@ -43,20 +54,21 @@ def generate(kind, size):
 def check(kind, size):
     native = generate(kind, size)
     start = perf_counter()
-    document = parse("iosxe", native)
+    platform = NESTED.get(kind, "iosxe")
+    document = parse(platform, native)
     decoded = perf_counter()
     rows = document[ROOT]
     for path in CASES[kind][2]:
         rows = rows[path]
     if len(rows) != size:
         raise ValueError("Incorrect decoded row count")
-    rendered = translate("iosxe", document)
+    rendered = translate(platform, document)
     finished = perf_counter()
     # Compare with the independent input in addition to the renderer's typed self-check.
     if [line for line in rendered.splitlines() if line != "!"] != native.splitlines():
         raise ValueError("Generated statements changed in translation")
     return {
-        "profile": "iosxe",
+        "profile": platform,
         "family": kind,
         "entries": size,
         "input_bytes": len(native.encode()),

@@ -502,5 +502,229 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html",
     "assumption": "Cisco qualifies serial Frame Relay LMI and DLCI commands for SD-WAN Manager templates from 17.3.1a. Requires a serial-capable NIM and matching Frame Relay switch/LMI/DLCI. verify hardware and carrier support.",
     "native": "interface Serial 0/1/0\n encapsulation frame-relay\n frame-relay lmi-type ansi\n frame-relay interface-dlci 301\n"
+  },
+  {
+    "id": "iosxe-sdwan-evc-name",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html#GUID-55D456C5-68D3-468F-84F1-BB913E9F0122__GUID-040DB5A8-F109-4078-BF92-77255941C13C",
+    "assumption": "EVC name on a supporting Ethernet platform. The service instance, tag rewrite and bridge domain need separate binding.",
+    "native": "ethernet evc LAB-ACCESS\n"
+  },
+  {
+    "id": "iosxe-sdwan-cts-manual",
+    "feature": "trustsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html#GUID-C7074D33-756F-460A-92EB-33D8997D8B88__GUID-D11E61C9-7B72-4CC3-A975-55736BCA90EC",
+    "assumption": "Switch module with TrustSec support. No identity, tag, key material, authorization result or encryption is implied.",
+    "native": "interface GigabitEthernet0/1/2\n cts manual\n"
+  },
+  {
+    "id": "iosxe-sdwan-pki-anchor",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-0447E1FC-0851-4A3F-A727-8CAEEFB84A62__GUID-F0D2B53E-88E1-44F5-9BFC-BBB88534F4AD",
+    "assumption": "Local trustpoint and strict CA check are candidates for Manager validation. Enrollment, certificate chain and ownership of controller trust are separate.",
+    "native": "crypto pki trustpoint LAB-ISSUER\n ca-check-strict\n"
+  },
+  {
+    "id": "iosxe-sdwan-ike-policy",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-72D11419-977D-46B3-8C71-DFA5D9961D48__GUID-580D327F-9140-44A3-BFB8-5F994EF280EB",
+    "assumption": "Named IKEv2 proposal must exist first. This is a separate tunnel policy and does not replace overlay key management.",
+    "native": "crypto ikev2 policy LAB-WAN\n proposal LAB-PROPOSAL\n"
+  },
+  {
+    "id": "iosxe-sdwan-processor-threshold",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title11",
+    "assumption": "Threshold in kilobytes. Use platform-specific memory sizing and verify notifications independently.",
+    "native": "memory free low-watermark processor 65536\n"
+  },
+  {
+    "id": "iosxe-sdwan-lacp-passive",
+    "feature": "port-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title3",
+    "assumption": "Managed physical member. Passive is common to the grammar and parameter descriptions. The guide uses different spellings for active operation. Verify with an active peer.",
+    "native": "interface GigabitEthernet0/1/2\n no ip address\n channel-group 12 mode passive\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-dhcp",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E89D0701-3F0B-418E-BAD8-B526CA67C103__GUID-690044EC-027E-4751-9604-A2684D2D48AE",
+    "assumption": "Service VPN 25 exists with a matching gateway. Check exclusion ranges and lease allocation independently on an isolated segment.",
+    "native": "ip dhcp pool LAB-SERVICE\n vrf 25\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-sdwan-community-allow",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16",
+    "assumption": "Modern standard list syntax. Check changes to list syntax and policy attachment against the deployed 17.x release.",
+    "native": "ip community-list standard LAB-EXPORT permit 64512:25 64512:26\n"
+  },
+  {
+    "id": "iosxe-sdwan-community-deny",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16",
+    "assumption": "A single deny entry is a syntax specimen. It does not represent a complete import policy.",
+    "native": "ip community-list standard LAB-BLOCK deny no-export\n"
+  },
+  {
+    "id": "iosxe-sdwan-ssm-map-dns",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E09089F4-4E9C-4AE3-AAF7-A4823D98D3FA__GUID-B8145A74-9697-4458-BAC1-CED2817A5A67",
+    "assumption": "Global DNS lookup for IPv4 SSM mapping requires working DNS, a source mapping and receiver tests. No MLD claim.",
+    "native": "ip igmp ssm-map query dns\n"
+  },
+  {
+    "id": "iosxe-sdwan-aspath-filter",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/private-app-access.html",
+    "assumption": "Match the exact AS as a path element. Bind a direction and address family before testing imported routes. This narrow case omits the application access service.",
+    "native": "ip as-path access-list 15 permit _64513_\nroute-map LAB-PEER permit 10\n match as-path 15\n"
+  },
+  {
+    "id": "iosxe-sdwan-sig-action",
+    "feature": "cloud-and-security-integration",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title58",
+    "assumption": "Controller-side centralized policy for a target cEdge. Provision the VPN list, site scope and SIG tunnel first. Never paste this fragment into an edge CLI.",
+    "native": "policy\n data-policy LAB-INTERNET\n  vpn-list LAB-SERVICE\n   sequence 20\n    match\n     destination-ip 198.51.100.45/32\n     protocol 17\n    action accept\n     sig\n"
+  },
+  {
+    "id": "iosxe-sdwan-dot1q-cos",
+    "feature": "marking-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html#GUID-BF65C688-1D29-4B87-B8EF-8FF5C7F53918__GUID-F4B83E17-C13A-48AE-BCCE-AD3597C25D41",
+    "assumption": "The class must exist and egress must carry a tagged frame. Verify actual CoS preservation at the peer.",
+    "native": "policy-map LAB-MARK\n class LAB-VOICE\n  set cos 5\n"
+  },
+  {
+    "id": "iosxe-sdwan-dot1x-global",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-E89ABE77-BFD2-4CA6-AA6E-0C39BD4A7E9D__GUID-5496A985-B051-49AA-B7AA-E959827C7589",
+    "assumption": "Requires an appropriate switch module and separate AAA and per-port settings. No access policy or authorization claim.",
+    "native": "dot1x system-auth-control\n"
+  },
+  {
+    "id": "iosxe-sdwan-port-protection",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-3DA52081-AA0F-4994-9670-9C6976FBF5AB__GUID-7C32FC9E-F37D-40FF-88C3-D9DE673A8AC1",
+    "assumption": "An existing access VLAN and switch module are assumed. Check learned addresses, violation action and recovery on physical hardware.",
+    "native": "interface GigabitEthernet0/1/3\n switchport mode access\n switchport access vlan 125\n switchport port-security\n"
+  },
+  {
+    "id": "iosxe-sdwan-scp-service",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-813D5C5A-C265-4248-A45F-CE4AC5D086BC__GUID-A1B5A33B-5CB3-4CEC-904B-AABA0F07B5EB",
+    "assumption": "Syntax only. A secured SSH service, AAA and source restrictions must be reviewed independently before enabling file access.",
+    "native": "ip scp server enable\n"
+  },
+  {
+    "id": "iosxe-sdwan-confirm-5",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22",
+    "assumption": "Confirmation window in minutes. No installation, confirmation or rollback is performed. Check the previous image and recovery path separately.",
+    "native": "system\n upgrade-confirm 5\n"
+  },
+  {
+    "id": "iosxe-sdwan-confirm-20",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22",
+    "assumption": "Confirmation window in minutes. No installation, confirmation or rollback is performed. Check the previous image and recovery path separately.",
+    "native": "system\n upgrade-confirm 20\n"
+  },
+  {
+    "id": "iosxe-sdwan-confirm-60",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22",
+    "assumption": "Confirmation window in minutes. No installation, confirmation or rollback is performed. Check the previous image and recovery path separately.",
+    "native": "system\n upgrade-confirm 60\n"
+  },
+  {
+    "id": "iosxe-sdwan-ips-unified",
+    "feature": "threat-and-content-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7",
+    "assumption": "Requires a supported inspection engine, subscription, policy and signature set. Compare generated policy and inspection counters in a disposable lab.",
+    "native": "utd engine standard unified-policy\n threat-inspection profile LAB-BRANCH\n"
+  },
+  {
+    "id": "iosxe-sdwan-zone-pair-prerequisites",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0",
+    "assumption": "Only two zone declarations. No membership, pair, inspection policy or traffic behavior is asserted.",
+    "native": "zone security LAB-TRUST\nzone security LAB-OUTSIDE\n"
+  },
+  {
+    "id": "iosxe-sdwan-switch-trunk",
+    "feature": "trunk-vlans",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BFCCE54B-BC36-40C0-92AB-C3321364A008__GUID-FCCB6F48-5B64-4738-AA01-CFCF2B78B0DF",
+    "assumption": "Requires a supported LAN switch module. Verify tagged and native traffic and release-specific VLAN reservations.",
+    "native": "interface GigabitEthernet0/1/4\n switchport mode trunk\n switchport trunk allowed vlan 120,125,130\n switchport trunk native vlan 125\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-loopback",
+    "feature": "loopback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-0D6BDFCD-3FBB-4D26-A274-C1221F8592DF__GUID-200AC4FB-35A8-4565-A515-5B532C39CD38",
+    "assumption": "An existing service VPN owns the loopback. Route propagation to OMP must be configured and verified separately.",
+    "native": "interface Loopback125\n vrf forwarding 125\n ip address 192.0.2.125 255.255.255.255\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-ethernet",
+    "feature": "routed-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-81BCCDD5-5964-494E-B47C-E0F625125B0E__GUID-E30C5E70-E652-4485-A200-9314A478DC14",
+    "assumption": "Routed LAN port in an existing service VRF. Verify point-to-point addressing and next-hop behavior on both sides.",
+    "native": "interface GigabitEthernet3\n vrf forwarding 25\n ip address 198.51.100.4 255.255.255.254\n"
+  },
+  {
+    "id": "iosxe-sdwan-oob-interface",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12",
+    "assumption": "Assume a platform with a dedicated out-of-band port. Verify the physical port name and pre-existing management VRF before Manager preview.",
+    "native": "interface GigabitEthernet0\n vrf forwarding Mgmt-intf\n ip address 192.0.2.6 255.255.255.0\n"
+  },
+  {
+    "id": "iosxe-sdwan-oob-reachability",
+    "feature": "management-vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-C113D412-DF30-4450-880E-0E9004C10E13__GUID-3ED9E957-7388-416C-95D9-0D039D1B6C32",
+    "assumption": "The preconfigured management VRF represents VPN 512. Check Manager ownership, management interface and gateway reachability. Do not create a service VRF called 512.",
+    "native": "ip route vrf Mgmt-intf 198.51.100.23 255.255.255.255 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-sdwan-addon-interface",
+    "feature": "configuration-groups",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-CLI-profile-config-group.html",
+    "assumption": "A CLI add-on body with an explicit exit. Resolve precedence against feature profiles and inspect the Manager preview before deployment.",
+    "native": "interface Loopback125\n description LAB ADDON\nexit\n"
+  },
+  {
+    "id": "iosxe-sdwan-addon-multi-mode",
+    "feature": "configuration-groups",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/m-CLI-profile-config-group.html",
+    "assumption": "Independent add-on modes use explicit exits. Check the generated interface and service-VPN ownership against the configuration group.",
+    "native": "vrf definition 42\n address-family ipv4\n exit-address-family\nexit\ninterface Loopback42\n vrf forwarding 42\n ip address 192.0.2.42 255.255.255.255\nexit\n"
+  },
+  {
+    "id": "iosxe-sdwan-gre-service",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x.pdf#page=617",
+    "assumption": "This is a separate GRE service tunnel. Verify the supported tunnel type, underlay lookup and reachability. The SD-WAN transport tunnel mode has different syntax.",
+    "native": "interface Tunnel125\n vrf forwarding 25\n ip address 192.0.2.9 255.255.255.252\n tunnel source 198.51.100.9\n tunnel mode gre ip\n tunnel destination 203.0.113.9\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospfv3-lan",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospfv3-ipsec-authentication.html",
+    "assumption": "Assume a service VPN with IPv6 enabled and a matching OSPFv3 process. Configuration group support differs from CLI add-on support. No authentication credentials included.",
+    "native": "interface GigabitEthernet3\n vrf forwarding 25\n ipv6 address 2001:db8:25::1/64\n ospfv3 25 ipv6 area 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-flow-visibility-dual",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title19",
+    "assumption": "LAN flow monitoring, separate from collector export and sampling. Verify cflowd records and supported fields per release.",
+    "native": "policy\n flow-visibility\n flow-visibility-ipv6\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-vrf-high",
+    "feature": "service-vpns",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12",
+    "assumption": "The 17.x segmentation guide lists 65535. The 26.x routing guide ends at 65530. Preserve this running syntax for reference and reject it in the strict add-on profile.",
+    "native": "vrf definition 65535\n address-family ipv4\n exit-address-family\nexit\n"
   }
 ]
