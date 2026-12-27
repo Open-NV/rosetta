@@ -654,7 +654,7 @@ This toggles alarm handling only. A BFD session and reachable logging target are
 
 **Endpoint tracking** · Managed Catalyst IOS XE 17.7.1a qualification, static-route probe · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html)
 
-The target is synthetic. The example defines the probe only and omits the route attachment.
+The target is synthetic. The example defines the probe only and omits the route attachment. Cisco examples show interval 10, below the documented 20 to 600 second range. Strict parsing rejects this example pending release-specific evidence.
 
 **Verification required**  Check the timer, multiplier and state after the target is made reachable and later withdrawn.
 
@@ -662,7 +662,7 @@ The target is synthetic. The example defines the probe only and omits the route 
 
 **Endpoint tracking** · Managed Catalyst IOS XE 17.7.1a qualification, TCP endpoint · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html)
 
-An isolated listener supplies the transport response. A successful connection does not prove application health.
+An isolated listener supplies the transport response. A successful connection does not prove application health. Cisco examples show interval 10, below the documented 20 to 600 second range. Strict parsing rejects this example pending release-specific evidence.
 
 **Verification required**  Compare tracker and track-object states for an accepting endpoint, a refused connection and a timeout.
 

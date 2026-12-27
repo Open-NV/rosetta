@@ -394,6 +394,605 @@
     }
   },
   {
+    "id": "underlay-hello-interval-100",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   hello-interval 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "hello-interval": 100
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-hello-interval-600000",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   hello-interval 600000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "hello-interval": 600000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-hello-tolerance-12",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   hello-tolerance 12\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "hello-tolerance": 12
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-hello-tolerance-6000",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   hello-tolerance 6000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "hello-tolerance": 6000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-max-control-connections-0",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   max-control-connections 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "max-control-connections": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-max-control-connections-100",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   max-control-connections 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "max-control-connections": 100
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-vmanage-connection-preference-0",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   vmanage-connection-preference 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "vmanage-connection-preference": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-vmanage-connection-preference-8",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   vmanage-connection-preference 8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "vmanage-connection-preference": 8
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-nat-refresh-interval-1",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   nat-refresh-interval 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "nat-refresh-interval": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-nat-refresh-interval-60",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   nat-refresh-interval 60\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "nat-refresh-interval": 60
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-carrier-carrier1",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   carrier carrier1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "carrier": "carrier1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-carrier-carrier8",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   carrier carrier8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "carrier": "carrier8"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-carrier-default",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   carrier default\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "carrier": "default"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-low-bandwidth-link-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   low-bandwidth-link\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "low-bandwidth-link": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-low-bandwidth-link-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no low-bandwidth-link\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "low-bandwidth-link": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-last-resort-circuit-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   last-resort-circuit\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "last-resort-circuit": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-last-resort-circuit-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no last-resort-circuit\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "last-resort-circuit": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-port-hop-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   port-hop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "port-hop": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "underlay-port-hop-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no port-hop\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "port-hop": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-port-offset-0",
+    "native": "system\n port-offset 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "port-offset": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-port-offset-19",
+    "native": "system\n port-offset 19\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "port-offset": 19
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "identity-overlay-id-0",
+    "native": "system\n overlay-id 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "overlay-id": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "identity-overlay-id-4294967295",
+    "native": "system\n overlay-id 4294967295\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "overlay-id": 4294967295
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-control-session-pps-1",
+    "native": "system\n control-session-pps 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "control-session-pps": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-control-session-pps-65535",
+    "native": "system\n control-session-pps 65535\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "control-session-pps": 65535
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-max-omp-sessions-0",
+    "native": "system\n max-omp-sessions 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "max-omp-sessions": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "connection-max-omp-sessions-100",
+    "native": "system\n max-omp-sessions 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "max-omp-sessions": 100
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ecmp-limit-1",
+    "native": "sdwan\n omp\n  ecmp-limit 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "ecmp-limit": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ecmp-limit-16",
+    "native": "sdwan\n omp\n  ecmp-limit 16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "ecmp-limit": 16
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-send-path-limit-1",
+    "native": "sdwan\n omp\n  send-path-limit 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "send-path-limit": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-send-path-limit-32",
+    "native": "sdwan\n omp\n  send-path-limit 32\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "send-path-limit": 32
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "colorbfd-mpls",
+    "native": "bfd color mpls\n hello-interval 100\n pmtu-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "hello-interval": 100,
+              "pmtu-discovery": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "colorbfd-biz-internet",
+    "native": "bfd color biz-internet\n hello-interval 310000\n no pmtu-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "biz-internet",
+              "hello-interval": 310000,
+              "pmtu-discovery": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tracker-LAB-ECHO",
+    "native": "endpoint-tracker LAB-ECHO\n tracker-type static-route\n endpoint-ip 192.0.2.53\n threshold 100\n interval 20\n multiplier 1\ntrack LAB-ECHO endpoint-tracker\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "LAB-ECHO",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.53",
+              "threshold": 100,
+              "interval": 20,
+              "multiplier": 1,
+              "tracked": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tracker-LAB-DNS",
+    "native": "endpoint-tracker LAB-DNS\n tracker-type static-route\n endpoint-ip 192.0.2.53 udp 53\n threshold 300\n interval 60\n multiplier 3\ntrack LAB-DNS endpoint-tracker\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "LAB-DNS",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.53",
+              "threshold": 300,
+              "interval": 60,
+              "multiplier": 3,
+              "tracked": true,
+              "protocol": "udp",
+              "port": 53
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tracker-LAB-HTTPS",
+    "native": "endpoint-tracker LAB-HTTPS\n tracker-type static-route\n endpoint-ip 192.0.2.53 tcp 443\n threshold 1000\n interval 600\n multiplier 10\ntrack LAB-HTTPS endpoint-tracker\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "endpoint-tracker": [
+            {
+              "name": "LAB-HTTPS",
+              "tracker-type": "static-route",
+              "endpoint-ip": "192.0.2.53",
+              "threshold": 1000,
+              "interval": 600,
+              "multiplier": 10,
+              "tracked": true,
+              "protocol": "tcp",
+              "port": 443
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "system-validator-192-0-2-1",
     "native": "system\n vbond 192.0.2.1\n",
     "expected": {

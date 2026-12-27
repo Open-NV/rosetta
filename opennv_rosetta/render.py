@@ -47,6 +47,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             for key in ("system-ip", "site-id", "organization-name"):
                 if key in wan:
                     lines.append(f" {key} {wan[key]}")
+            lines.extend(" " + s for s in sdwan.system_lines(wan))
             if "validator" in wan:
                 lines.append(" vbond " + wan["validator"])
             lines.append("!")

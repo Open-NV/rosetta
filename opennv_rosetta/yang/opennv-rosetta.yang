@@ -9,6 +9,15 @@ module opennv-rosetta {
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
   }
+  typedef transport-color {
+    type enumeration {
+      enum biz-internet; enum public-internet; enum mpls; enum lte;
+      enum metro-ethernet; enum red; enum blue; enum green; enum gold;
+      enum silver; enum bronze; enum default;
+      enum private1; enum private2; enum private3; enum private4;
+      enum private5; enum private6;
+    }
+  }
   typedef identifier {
     type string {
       length "1..128";
@@ -724,6 +733,24 @@ module opennv-rosetta {
           uses prefix-match;
         }
       }
+      list bfd-color {
+        key "color";
+        leaf color { type transport-color; }
+        leaf hello-interval { type uint32 { range "100..310000"; } units "milliseconds"; }
+        leaf pmtu-discovery { type boolean; }
+      }
+      list endpoint-tracker {
+        key "name";
+        leaf name { type identifier; }
+        leaf tracked { type boolean; }
+        leaf tracker-type { type enumeration { enum static-route; } mandatory true; }
+        leaf endpoint-ip { type ip-literal; mandatory true; }
+        leaf protocol { type enumeration { enum tcp; enum udp; } must "../port"; }
+        leaf port { type uint16 { range "1..65535"; } must "../protocol"; }
+        leaf interval { type uint16 { range "20..600"; } units "seconds"; }
+        leaf multiplier { type uint8 { range "1..10"; } }
+        leaf threshold { type uint16 { range "100..1000"; } units "milliseconds"; }
+      }
       list transport {
         key "name";
         leaf name { type identifier; }
@@ -731,15 +758,19 @@ module opennv-rosetta {
         container tunnel {
           presence "Explicit SD-WAN tunnel-interface.";
           leaf encapsulation { type enumeration { enum ipsec; enum gre; } }
-          leaf color {
-            type enumeration {
-              enum biz-internet; enum public-internet; enum mpls; enum lte;
-              enum metro-ethernet; enum red; enum blue; enum green; enum gold;
-              enum silver; enum bronze; enum default;
-              enum private1; enum private2; enum private3; enum private4;
-              enum private5; enum private6;
-            }
+          leaf color { type transport-color; }
+          leaf carrier { type string { pattern 'carrier[1-8]|default'; } }
+          leaf hello-interval { type uint32 { range "100..600000"; } units "milliseconds"; }
+          leaf hello-tolerance { type uint16 { range "12..6000"; } units "seconds"; }
+          must "not(hello-interval and hello-tolerance) or hello-tolerance * 1000 >= 2 * hello-interval" {
+            error-message "Allow at least two hello intervals before transport timeout.";
           }
+          leaf max-control-connections { type uint8 { range "0..100"; } }
+          leaf nat-refresh-interval { type uint8 { range "1..60"; } units "seconds"; }
+          leaf vmanage-connection-preference { type uint8 { range "0..8"; } }
+          leaf port-hop { type boolean; }
+          leaf last-resort-circuit { type boolean; }
+          leaf low-bandwidth-link { type boolean; }
           leaf restricted { type boolean; must "../color"; }
           leaf bind { type identifier; }
           list service {
@@ -758,6 +789,8 @@ module opennv-rosetta {
         presence "Overlay Management Protocol.";
         leaf enabled { type boolean; }
         leaf graceful-restart { type boolean; }
+        leaf ecmp-limit { type uint8 { range "1..16"; } }
+        leaf send-path-limit { type uint8 { range "1..32"; } }
         list omp-family {
           key "family";
           leaf family { type enumeration { enum ipv4; enum ipv6; } }
@@ -770,6 +803,12 @@ module opennv-rosetta {
         leaf system-ip { type ip-literal; }
         leaf validator { type string { length "1..253"; } }
         leaf site-id { type uint32; }
+        leaf overlay-id { type uint32; }
+        leaf control-session-pps { type uint16 { range "1..65535"; } }
+        leaf max-omp-sessions { type uint8 { range "0..100"; } }
+        leaf port-offset { type uint8 { range "0..19"; } }
+        leaf port-hop { type boolean; }
+        leaf-list controller-group-list { type uint32; ordered-by user; }
         leaf organization-name { type string { length "1..128"; } }
       }
     }

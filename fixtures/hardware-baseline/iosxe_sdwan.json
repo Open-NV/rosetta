@@ -3,7 +3,19 @@
     "native_sha256": "15105fe2c418f38f7559822f89fb619afe1c04671e9d243906d1fdfe53f0ed0d",
     "statements": 3,
     "syntax_sha256": "6665686501f88e68992c8a2569733f6155c2ad68053f904e852b5130eca8c393",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "bfd-color": [
+            {
+              "color": "mpls",
+              "hello-interval": 2000,
+              "pmtu-discovery": true
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-atm-pvc": {
     "native_sha256": "d9b901f803417e232f6de8006706409c39931c69fc5dd63a2de75b1d802797e2",
@@ -419,7 +431,18 @@
     "native_sha256": "43d95886151eda4455435ecbf8cc88771d5a535dabff72ce42a2ab4a31f39f8c",
     "statements": 2,
     "syntax_sha256": "384b2e0aa8d8ee379454d390df3498e849e5ffe3ca09e2db5b8f2d037c120d33",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "controller-group-list": [
+              3,
+              5
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-system-eem-manual": {
     "native_sha256": "4bcc82cf2860989ce52525e28c20af5b999e357c88154ffb40a110f972d14763",
@@ -473,25 +496,78 @@
     "native_sha256": "923914f310087ab77c19745de369c7e7f084a0302a20eae311b7cdd3e5e6e1af",
     "statements": 4,
     "syntax_sha256": "89806058c4f16ae2b8ab75a7980c15a8492fb8660f3f86f233b6b596a6edbe1c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet2",
+              "tunnel": {
+                "max-control-connections": 2
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-tunnel-hello": {
     "native_sha256": "07e75169f6d69ea4083d93a5fed25737b853d80fd26d78c0d16400235a80831e",
     "statements": 5,
     "syntax_sha256": "f38cf34648a0614102a9ba7fa46e8dbeaf32fd9a945b4b2f3d71c5ee81aed7f1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet3",
+              "tunnel": {
+                "hello-interval": 1500,
+                "hello-tolerance": 15
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-tunnel-preference": {
     "native_sha256": "b1f4ea82e32ddbe32be0a64d2f1ec18f40d66de000c85a1aa332bd2ff8196616",
     "statements": 4,
     "syntax_sha256": "14cc216cb27e64fe8287d0c6fb3021c7b97f89d8a035a54ed83f86d97365754d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet2",
+              "tunnel": {
+                "vmanage-connection-preference": 3
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-tunnel-standby": {
     "native_sha256": "f7bca5c353e203597a3c65b750ed3646302ac98e64efc0e8e5ced906da5d37d6",
     "statements": 4,
     "syntax_sha256": "29a4749d4dce58f14eedf6056829feb649b9de73e87564f02038efb33a301944",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet3",
+              "tunnel": {
+                "last-resort-circuit": true
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-vdsl-auto": {
     "native_sha256": "92bef710a80e416932c8a3f2eb1751bb04830f926b722a8affb2c315d3d09587",

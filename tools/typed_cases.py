@@ -340,6 +340,76 @@ def vectors(platform):
                 **{"sd-wan": {"transport": [{"name": port, "tunnel": tunnel}]}},
             )
 
+        for name, bounds in {
+            "hello-interval": (100, 600000),
+            "hello-tolerance": (12, 6000),
+            "max-control-connections": (0, 100),
+            "vmanage-connection-preference": (0, 8),
+            "nat-refresh-interval": (1, 60),
+            "carrier": ("carrier1", "carrier8", "default"),
+        }.items():
+            for value in bounds:
+                vector = transport(f"{name}-{value}", [f"{name} {value}"], {name: value})
+                vector["id"] = vector["id"].replace(
+                    "transport-",
+                    "connection-" if name == "vmanage-connection-preference" else "underlay-",
+                    1,
+                )
+                yield vector
+        for key in ("low-bandwidth-link", "last-resort-circuit", "port-hop"):
+            for enabled in (True, False):
+                command = key if enabled else "no " + key
+                vector = transport(f"{key}-{enabled}", [command], {key: enabled})
+                vector["id"] = vector["id"].replace("transport-", "underlay-", 1)
+                yield vector
+        for name, bounds in {
+            "port-offset": (0, 19),
+            "overlay-id": (0, 4294967295),
+            "control-session-pps": (1, 65535),
+            "max-omp-sessions": (0, 100),
+        }.items():
+            for value in bounds:
+                label = "identity" if name == "overlay-id" else "connection"
+                yield case(
+                    f"{label}-{name}-{value}",
+                    f"system\n {name} {value}",
+                    **{"sd-wan": {"config": {name: value}}},
+                )
+        for name, maximum in (("ecmp-limit", 16), ("send-path-limit", 32)):
+            for value in (1, maximum):
+                yield case(
+                    f"omp-{name}-{value}",
+                    f"sdwan\n omp\n  {name} {value}",
+                    **{"sd-wan": {"omp": {name: value}}},
+                )
+        for color, interval, discover in (("mpls", 100, True), ("biz-internet", 310000, False)):
+            text = "pmtu-discovery" if discover else "no pmtu-discovery"
+            body = {"color": color, "hello-interval": interval, "pmtu-discovery": discover}
+            yield case(
+                f"colorbfd-{color}",
+                f"bfd color {color}\n hello-interval {interval}\n {text}",
+                **{"sd-wan": {"bfd-color": [body]}},
+            )
+        for name, transport_name, probe_port, interval, multiplier, threshold in (
+            ("LAB-ECHO", None, None, 20, 1, 100),
+            ("LAB-DNS", "udp", 53, 60, 3, 300),
+            ("LAB-HTTPS", "tcp", 443, 600, 10, 1000),
+        ):
+            row = {
+                "name": name,
+                "tracker-type": "static-route",
+                "endpoint-ip": "192.0.2.53",
+                "threshold": threshold,
+                "interval": interval,
+                "multiplier": multiplier,
+                "tracked": True,
+            }
+            target = "192.0.2.53"
+            if transport_name:
+                row.update(protocol=transport_name, port=probe_port)
+                target += f" {transport_name} {probe_port}"
+            body = f"endpoint-tracker {name}\n tracker-type static-route\n endpoint-ip {target}\n threshold {threshold}\n interval {interval}\n multiplier {multiplier}\ntrack {name} endpoint-tracker"
+            yield case("tracker-" + name, body, **{"sd-wan": {"endpoint-tracker": [row]}})
         for host in ["192.0.2.1", "validator.lab.example"]:
             yield case(
                 "system-validator-" + host.replace(".", "-"),

@@ -5,6 +5,52 @@ import re
 from .model import ConfigError, ip
 from .policy import clause, qualifiers, validate_rule
 
+SYSTEM_NUMBERS = ("control-session-pps", "max-omp-sessions", "overlay-id", "port-offset")
+TUNNEL_NUMBERS = (
+    "hello-interval",
+    "hello-tolerance",
+    "max-control-connections",
+    "nat-refresh-interval",
+    "vmanage-connection-preference",
+)
+TUNNEL_SWITCHES = ("last-resort-circuit", "low-bandwidth-link", "port-hop")
+OMP_LIMITS = ("ecmp-limit", "send-path-limit")
+PROBE_NUMBERS = ("threshold", "interval", "multiplier")
+
+
+def parse_option(cfg, line, numbers, switches=()):
+    if (m := re.fullmatch(r"(\S+) (0|[1-9][0-9]{0,9})", line)) and m[1] in numbers:
+        set_once(cfg, m[1], int(m[2]))
+        return True
+    if (m := re.fullmatch(r"(no )?(\S+)", line)) and m[2] in switches:
+        set_once(cfg, m[2], not m[1])
+        return True
+    return False
+
+
+def option_lines(cfg, numbers, switches=()):
+    for name in numbers:
+        if name in cfg:
+            yield f"{name} {cfg[name]}"
+    for name in switches:
+        if name in cfg:
+            yield toggle(name, cfg[name])
+
+
+def system_option(cfg, line):
+    if m := re.fullmatch(
+        r"controller-group-list ((?:0|[1-9][0-9]{0,9})(?: (?:0|[1-9][0-9]{0,9}))*)", line
+    ):
+        set_once(cfg, "controller-group-list", [int(value) for value in m[1].split()])
+        return True
+    return parse_option(cfg, line, SYSTEM_NUMBERS, ("port-hop",))
+
+
+def system_lines(cfg):
+    yield from option_lines(cfg, SYSTEM_NUMBERS, ("port-hop",))
+    if groups := cfg.get("controller-group-list"):
+        yield "controller-group-list " + " ".join(str(value) for value in groups)
+
 
 def is_service_vpn(value):
     """Match canonical controller-mode service VPN IDs, excluding reserved IDs."""
@@ -57,7 +103,34 @@ def prefix_object(state, parents, line):
 def parse_statement(state, stmt):
     """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
     parents, line = stmt.parents, stmt.command
-    if (parents or (line,))[0] == "policy":
+    top = (parents or (line,))[0]
+    if m := re.fullmatch(r"bfd color (\S+)", top):
+        rows = state.setdefault("bfd-color", {})
+        if not parents:
+            set_once(rows, m[1], {"color": m[1]})
+            return True
+        return len(parents) == 1 and parse_option(
+            rows[m[1]], line, ("hello-interval",), ("pmtu-discovery",)
+        )
+    if m := re.fullmatch(r"endpoint-tracker (\S+)", top):
+        rows = state.setdefault("endpoint-tracker", {})
+        if not parents:
+            set_once(rows, m[1], {"name": m[1]})
+            return True
+        if len(parents) != 1:
+            return False
+        tracker = rows[m[1]]
+        if line == "tracker-type static-route":
+            set_once(tracker, "tracker-type", "static-route")
+        elif endpoint := re.fullmatch(r"endpoint-ip (\S+)(?: (tcp|udp) ([1-9][0-9]{0,4}))?", line):
+            set_once(tracker, "endpoint-ip", ip(endpoint[1], family=4))
+            if endpoint[2]:
+                set_once(tracker, "protocol", endpoint[2])
+                set_once(tracker, "port", int(endpoint[3]))
+        else:
+            return parse_option(tracker, line, PROBE_NUMBERS)
+        return True
+    if top == "policy":
         return prefix_object(state, parents, line)
     if not parents:
         return line == "sdwan"
@@ -72,6 +145,8 @@ def parse_statement(state, stmt):
     if parents[1] == "omp":
         omp = state["omp"]
         if len(parents) == 2:
+            if parse_option(omp, line, OMP_LIMITS):
+                return True
             if line in ("shutdown", "no shutdown"):
                 set_once(omp, "enabled", line == "no shutdown")
             elif line in ("graceful-restart", "no graceful-restart"):
@@ -101,7 +176,11 @@ def parse_statement(state, stmt):
     if len(parents) != 3 or parents[2] != "tunnel-interface":
         return False
     tunnel = cfg["tunnel"]
-    if m := re.fullmatch(r"color (\S+)( restrict)?", line):
+    if parse_option(tunnel, line, TUNNEL_NUMBERS, TUNNEL_SWITCHES):
+        return True
+    if m := re.fullmatch(r"carrier (\S+)", line):
+        set_once(tunnel, "carrier", m[1])
+    elif m := re.fullmatch(r"color (\S+)( restrict)?", line):
         set_once(tunnel, "color", m[1])
         if m[2]:
             tunnel["restricted"] = True
@@ -117,7 +196,13 @@ def parse_statement(state, stmt):
 
 
 def data(state):
-    wan = {}
+    for name in state.get("tracked", {}):
+        if name not in state.get("endpoint-tracker", {}):
+            raise ConfigError("Track object requires a matching endpoint tracker")
+        state["endpoint-tracker"][name]["tracked"] = True
+    wan = {
+        key: list(state[key].values()) for key in ("bfd-color", "endpoint-tracker") if key in state
+    }
     if "prefix-object" in state:
         if not state["prefix-object"]:
             raise ConfigError("Expected at least one managed prefix object")
@@ -136,6 +221,14 @@ def data(state):
 
 
 def validate_wan(wan):
+    for probe in wan.get("endpoint-tracker", []):
+        if probe.get("tracked") is False:
+            raise ConfigError("A candidate only models an explicit track object")
+        if ip(probe["endpoint-ip"], family=4) != probe["endpoint-ip"]:
+            raise ConfigError("Expected a canonical IPv4 endpoint")
+    for group in wan.get("bfd-color", []):
+        if len(group) < 2:
+            raise ConfigError("Expected BFD color settings")
     for group in wan.get("prefix-object", []):
         family = 6 if "ipv6" in group["kind"] else 4
         for i, entry in enumerate(group["prefix-entry"], start=1):
@@ -183,6 +276,20 @@ def lines(wan):
             result.extend("   " + cmd + " " + clause(entry) for entry in group["prefix-entry"])
             result.append("  !")
         result.append("!")
+    for row in wan.get("bfd-color", []):
+        result.append("bfd color " + row["color"])
+        result.extend(" " + s for s in option_lines(row, ("hello-interval",), ("pmtu-discovery",)))
+        result.append("!")
+    for row in wan.get("endpoint-tracker", []):
+        result.extend(["endpoint-tracker " + row["name"], " tracker-type static-route"])
+        target = " endpoint-ip " + row["endpoint-ip"]
+        if "protocol" in row:
+            target += f" {row['protocol']} {row['port']}"
+        result.append(target)
+        result.extend(" " + s for s in option_lines(row, PROBE_NUMBERS))
+        result.append("!")
+        if row.get("tracked"):
+            result.append(f"track {row['name']} endpoint-tracker")
     if not ("transport" in wan or "omp" in wan):
         return result
     result.append("sdwan")
@@ -193,10 +300,11 @@ def lines(wan):
         else:
             tunnel = iface["tunnel"]
             result.append("  tunnel-interface")
-            for name in ("encapsulation", "color", "bind"):
+            for name in ("encapsulation", "color", "bind", "carrier"):
                 if name in tunnel:
                     suffix = " restrict" if name == "color" and tunnel.get("restricted") else ""
                     result.append(f"   {name} {tunnel[name]}{suffix}")
+            result.extend("   " + s for s in option_lines(tunnel, TUNNEL_NUMBERS, TUNNEL_SWITCHES))
             for svc in tunnel.get("service", []):
                 result.append("   " + toggle("allow-service " + svc["name"], svc["enabled"]))
             result.append("  !")
@@ -208,6 +316,7 @@ def lines(wan):
             result.append("  " + toggle("shutdown", not omp["enabled"]))
         if "graceful-restart" in omp:
             result.append("  " + toggle("graceful-restart", omp["graceful-restart"]))
+        result.extend("  " + s for s in option_lines(omp, OMP_LIMITS))
         for af in omp.get("omp-family", []):
             result.append("  address-family " + af["family"])
             for protocol in ("connected", "static", "bgp"):

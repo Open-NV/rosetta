@@ -1,0 +1,19 @@
+# Managed IOS XE transport and probes
+
+These models describe offline Cisco Catalyst SD-WAN edge configuration. They do not enter controller mode, enroll devices, apply templates or change a running overlay. Manager and the control components must support the chosen release and commands. Always inspect the effective, merged configuration in the correct device and site context.
+
+| Context | Modeled settings | Scope of the offline check |
+|---|---|---|
+| [System](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) | System IP, site, hostname, organization, Validator, overlay ID, controller group list, session rate and count limits, port hopping and offset | Ordered group IDs are preserved. The group count needs a controller topology and effective connection limits to validate. |
+| [Transport tunnel](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) | Color, carrier, encapsulation, bind, per-service toggles, hello timers, NAT refresh, connection limit, Manager preference, port hopping, low-bandwidth and last-resort controls | When both hello timers are present, tolerance in seconds must cover at least twice the interval in milliseconds. An omitted value may come from an existing device or template. |
+| [BFD color](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html) | Color-specific interval and path MTU discovery | Each color has its own timer and explicit discovery state. These settings remain independent from transport control hellos. |
+| [OMP](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) | Address-family advertisements, graceful restart, shutdown, ECMP and sent paths | Installation and advertisement limits are distinct. Values above 16 for sent paths depend on release and architecture. The upper schema bound of 32 does not prove a specific cEdge can install or advertise that many routes. |
+| [Endpoint tracker](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html) | Static-route IPv4 probes, optional TCP or UDP port, threshold, multiplier, interval and matching track object | A tracker needs an endpoint. A track object in this subset needs a matching tracker definition. Route attachment and actual probe state are separate checks. |
+
+## Documentation conflict
+
+The tracker reference lists an interval of 20 through 600 seconds. The examples in that chapter also use 10 seconds. The [managed qualification corpus](../fixtures/hardware/iosxe_sdwan.json) preserves the shorter examples as unverified assumptions with IDs ending in `tracking-ip` and `tracking-tcp`. Strict parsing follows the published range. [Independent vectors](../fixtures/typed/iosxe_sdwan.json) exercise 20, 60 and 600 seconds. Check both forms on a managed, release-matched lab edge and retain the Manager validation and device readback before widening the range.
+
+## Evidence still needed
+
+Verify continuity of management reachability and control connections through transport failures. Check BFD state and PMTU behavior independently, compare OMP send and install counts on both sides, then test tracker recovery and route withdrawal. Preserve a redacted Manager preview, validation response, post-attach running configuration and rollback result. A successful autonomous Catalyst 8000V boot cannot settle these checks.

@@ -254,6 +254,8 @@ KEYS = {
     "omp-family": ("family",),
     "service": ("name",),
     "transport": ("name",),
+    "bfd-color": ("color",),
+    "endpoint-tracker": ("name",),
     "prefix-object": ("kind", "name"),
     "interface": ("name",),
     "network-instance": ("name",),

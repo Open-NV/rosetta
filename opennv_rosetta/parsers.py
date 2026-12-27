@@ -331,7 +331,17 @@ class Projection:
             self.open_family = None
         if (s.parents or (line,))[0].startswith("router ospf "):
             return ospf.cli(os, self.ospf_processes, s)
-        if os == "iosxe_sdwan" and (s.parents or (line,))[0] in {"sdwan", "policy"}:
+        if (
+            os == "iosxe_sdwan"
+            and not s.parents
+            and (m := re.fullmatch(r"track (\S+) endpoint-tracker", line))
+        ):
+            sdwan.set_once(self.overlay.setdefault("tracked", {}), m[1], True)
+            return True
+        if os == "iosxe_sdwan" and (
+            (s.parents or (line,))[0] in {"sdwan", "policy"}
+            or (s.parents or (line,))[0].startswith(("bfd color ", "endpoint-tracker "))
+        ):
             return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
             return True
@@ -505,6 +515,8 @@ class Projection:
             assign(self.vlan(m[1]), "name", line[5:])
             return True
         if os == "iosxe_sdwan" and s.parents == ("system",):
+            if sdwan.system_option(self.wan, line):
+                return True
             if m := re.fullmatch(r"vbond (\S+)", line):
                 assign(self.wan, "validator", m[1])
                 return True
