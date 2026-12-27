@@ -1,0 +1,5 @@
+{
+  "file": "/etc/radius_nss.conf",
+  "format": "sonic-radius-nss-privilege-map",
+  "contents": "user_priv=15;pw_info=lab_admin;gid=1000;group=lab_ops,lab_review;shell=/usr/bin/sonic-launch-shell\nuser_priv=1;pw_info=lab_observer;gid=100;group=lab_readonly;shell=/usr/bin/sonic-launch-shell\n"
+}

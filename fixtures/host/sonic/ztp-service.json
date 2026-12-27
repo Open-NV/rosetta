@@ -1,0 +1,5 @@
+{
+  "file": "/host/ztp/ztp_cfg.json",
+  "format": "sonic-ztp-service-options",
+  "contents": "{\n  \"feat-inband\": false\n}\n"
+}

@@ -37,3 +37,9 @@ passed.
 | [Access, QoS and provisioning](../fixtures/captures/sonic/campaigns/sonic-access-36/manifest.json) | 36 of 36 | None |
 
 These 121 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+
+## Database test ledger
+
+Across eight isolated runs of the same VS build, 180 of 182 distinct synthetic inputs exactly matched the projected CONFIG_DB values and JSON types. The two differences were LLDP and the syslog port. [Campaign regression tests](../tests/opennv/test_sonic_capture.py) reconcile every manifest and reject repeated case IDs. [Captured rows and image identities](../fixtures/captures/sonic/) remain available for replay.
+
+A database match is one stage. The [OSPF rendering checks](sonic-frr.md) found two independent cases in which exact storage did not preserve the intended generated FRR configuration. Review those results separately before relying on the affected templates.

@@ -85,7 +85,7 @@ expect {
         puts $out $expect_out(2,string)
         exit 0
     }
-    -re {(^|\n)ROSETTA_MACSEC_PROBE status=FAIL reason=(preflight|namespace|peer_driver|peer_start|config|commit|mka_timeout|counter_read|ping|counter_validation|cleanup|internal)\r*\n} {
+    -re {(^|\n)ROSETTA_MACSEC_PROBE status=FAIL reason=(preflight_template|preflight_ram|preflight_ip|preflight_ping|preflight_supplicant|preflight_sudo|preflight_eth0|preflight_eth1|preflight_routes|preflight_default|preflight_namespace|preflight_macsec|preflight_peer|preflight|namespace|peer_driver|peer_start|config|commit|mka_timeout|counter_read|ping|counter_validation|cleanup|internal)\r*\n} {
         puts $out "fail $expect_out(2,string)"
         exit 1
     }

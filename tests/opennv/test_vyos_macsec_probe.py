@@ -101,6 +101,19 @@ def test_marker_contract_is_single_allowlisted_line():
 
 def test_failure_enum_is_closed_and_fixed():
     assert probe.FAILURE_REASONS == {
+        "preflight_template",
+        "preflight_ram",
+        "preflight_ip",
+        "preflight_ping",
+        "preflight_supplicant",
+        "preflight_sudo",
+        "preflight_eth0",
+        "preflight_eth1",
+        "preflight_routes",
+        "preflight_default",
+        "preflight_namespace",
+        "preflight_macsec",
+        "preflight_peer",
         "preflight",
         "namespace",
         "peer_driver",

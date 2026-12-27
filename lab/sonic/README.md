@@ -90,3 +90,10 @@ The [five service and policy cases](campaign-services-5.json) returned [five exa
 bash lab/sonic/run.sh campaign lab/sonic/campaign-services-5.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-services-5.json
 ```
+
+The [gateway and BGP campaign](campaign-gateway-9.json) adds four VRRP rows and five BGP neighbor address-family configurations. [All nine cases](../../fixtures/captures/sonic/campaigns/sonic-gateway-9/manifest.json) preserved the supplied values and types. CI parses and renders each projected readback, including ordered VIP lists, timer fields, explicit boolean spellings, reflection and prefix limits.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-gateway-9.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-gateway-9.json
+```

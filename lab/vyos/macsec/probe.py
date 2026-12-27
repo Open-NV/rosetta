@@ -28,6 +28,19 @@ PEER_ADDR = "192.0.2.2/30"
 PING_COUNT = 3
 FAILURE_REASONS = frozenset(
     {
+        "preflight_template",
+        "preflight_ram",
+        "preflight_ip",
+        "preflight_ping",
+        "preflight_supplicant",
+        "preflight_sudo",
+        "preflight_eth0",
+        "preflight_eth1",
+        "preflight_routes",
+        "preflight_default",
+        "preflight_namespace",
+        "preflight_macsec",
+        "preflight_peer",
         "preflight",
         "namespace",
         "peer_driver",
@@ -178,14 +191,15 @@ def _run(runtime, argv, reason: str, *, input_data: bytes | None = None, timeout
 
 
 def _link_mac(runtime, ifname: str) -> str:
-    output = _run(runtime, ["ip", "-j", "link", "show", "dev", ifname], "preflight")
+    reason = "preflight_eth0" if ifname == LOCAL_UNDERLAY else "preflight_eth1"
+    output = _run(runtime, ["ip", "-j", "link", "show", "dev", ifname], reason)
     try:
         rows = json.loads(output)
         if len(rows) != 1 or rows[0].get("ifname") != ifname:
             raise ValueError
         return rows[0].get("address", "").lower()
     except (ValueError, TypeError, AttributeError) as exc:
-        raise ProbeFailure("preflight") from exc
+        raise ProbeFailure(reason) from exc
 
 
 def _macsec_listing(runtime, namespace: str | None = None) -> list[dict]:
@@ -255,37 +269,47 @@ def _vyos_script(cak: str, ckn: str) -> bytes:
 
 
 def _verify_preflight(runtime) -> None:
-    if (
-        os.geteuid() != 0
-        or Path(__file__).resolve() != Path("/run/rosetta.py")
-        or not Path("/opt/vyatta/etc/functions/script-template").is_file()
-    ):
+    if os.geteuid() != 0 or Path(__file__).resolve() != Path("/run/rosetta.py"):
         raise ProbeFailure("preflight")
+    if not Path("/opt/vyatta/etc/functions/script-template").is_file():
+        raise ProbeFailure("preflight_template")
     if not any(
         line.split()[1:3] == ["/run", "tmpfs"]
         for line in Path("/proc/mounts").read_text().splitlines()
     ):
-        raise ProbeFailure("preflight")
-    for binary in ("ip", "ping", "wpa_supplicant", "sudo"):
+        raise ProbeFailure("preflight_ram")
+    for binary, reason in (
+        ("ip", "preflight_ip"),
+        ("ping", "preflight_ping"),
+        ("wpa_supplicant", "preflight_supplicant"),
+        ("sudo", "preflight_sudo"),
+    ):
         if shutil.which(binary, path=_safe_env()["PATH"]) is None:
-            raise ProbeFailure("preflight")
+            raise ProbeFailure(reason)
     if _link_mac(runtime, LOCAL_UNDERLAY) != LOCAL_MAC:
-        raise ProbeFailure("preflight")
+        raise ProbeFailure("preflight_eth0")
     if _link_mac(runtime, PEER_UNDERLAY) != PEER_MAC:
-        raise ProbeFailure("preflight")
-    routes = _run(runtime, ["ip", "-j", "route", "show", "default"], "preflight")
+        raise ProbeFailure("preflight_eth1")
+    routes = _run(runtime, ["ip", "-j", "route", "show", "default"], "preflight_routes")
     try:
-        if json.loads(routes):
-            raise ProbeFailure("preflight")
+        entries = json.loads(routes)
+        if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
+            raise ProbeFailure("preflight_routes")
+        if any(
+            entry.get("type") not in {"unreachable", "prohibit", "blackhole"}
+            or {"dev", "gateway", "nexthops"} & entry.keys()
+            for entry in entries
+        ):
+            raise ProbeFailure("preflight_default")
     except json.JSONDecodeError as exc:
-        raise ProbeFailure("preflight") from exc
-    namespaces = _run(runtime, ["ip", "netns", "list"], "preflight")
+        raise ProbeFailure("preflight_routes") from exc
+    namespaces = _run(runtime, ["ip", "netns", "list"], "preflight_namespace")
     if any(line.split()[:1] == [PEER_NS] for line in namespaces.splitlines()):
-        raise ProbeFailure("preflight")
+        raise ProbeFailure("preflight_namespace")
     if _macsec_listing(runtime):
-        raise ProbeFailure("preflight")
+        raise ProbeFailure("preflight_macsec")
     if PEER_CONF.exists() or PEER_CTRL.exists():
-        raise ProbeFailure("preflight")
+        raise ProbeFailure("preflight_peer")
     help_result = runtime.run(["wpa_supplicant", "-h"], timeout=3.0, capture_stderr=True)
     help_text = ((help_result.stdout or b"") + (help_result.stderr or b"")).decode(
         "utf-8", errors="ignore"

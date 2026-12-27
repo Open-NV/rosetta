@@ -1,0 +1,11 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "84c63d287a8d17a78cd7a1ecd260af2d568a5b97e0c1ce1601ccc9930b6d136e",
+  "topology": "single live ISO, two virtio ports on isolated QEMU hub, Linux namespace peer",
+  "last_step": "started",
+  "status": "fail",
+  "reason": "preflight",
+  "capture_time_utc": "2026-12-27T21:19:59.386815+00:00"
+}

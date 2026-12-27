@@ -143,7 +143,9 @@ ACCESS = json.loads((ROOT / "lab/sonic/campaign-access-36.json").read_text())
 RESEARCH = json.loads((ROOT / "lab/sonic/campaign-research-21.json").read_text())
 FRR = json.loads((ROOT / "lab/sonic/campaign-frr-26.json").read_text())
 PROFILES = json.loads((ROOT / "lab/sonic/campaign-services-5.json").read_text())
+GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
 CAMPAIGNS = [
+    (GATEWAY, 9, 0),
     (PROFILES, 5, 0),
     (FRR, 26, 0),
     (CAMPAIGN, 20, 2),
@@ -226,3 +228,32 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
         data[table][row][field] = value
     assert _READBACK._strict_equal(data, actual)
     assert case["status"] == record["status"] == ("failed" if issues else "passed")
+
+
+@pytest.mark.parametrize("key", GATEWAY["source_fixture_ids"])
+def test_gateway_typed_translation_matches_observed_fields_and_types(key):
+    from opennv_rosetta import parse, translate
+
+    folder = CAPTURES / "campaigns" / GATEWAY["campaign_id"]
+    report = json.loads((folder / (key + ".json")).read_text())
+    observed = report["sanitized_readback_config"]
+    typed = parse("sonic", json.dumps(observed))
+    rendered = json.loads(translate("sonic", typed))
+    assert _READBACK._strict_equal(rendered, observed)
+
+
+def test_all_database_campaigns_are_accounted_for_without_double_counting():
+    plans = {p["campaign_id"] for p, _, _ in CAMPAIGNS}
+    assert plans == {p.parent.name for p in (CAPTURES / "campaigns").glob("*/manifest.json")}
+    assert plans == {
+        json.loads(p.read_text())["campaign_id"]
+        for p in (ROOT / "lab/sonic").glob("campaign-*.json")
+    }
+    results = [
+        case
+        for manifest in CAPTURES.rglob("manifest.json")
+        for case in json.loads(manifest.read_text())["cases"]
+    ]
+    assert len(results) == len({row["case_id"] for row in results}) == 182
+    assert sum(row["status"] == "passed" for row in results) == 180
+    assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)

@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-gateway-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-vrrp-dual-vip-v2",
+      "status": "passed",
+      "input_sha256": "62e3f0aab52473ff3ea252a6d1825bba880c1d1f7c91b7330518b3d8962b9f3b"
+    },
+    {
+      "case_id": "sonic-vrrp-dual-vip-v6",
+      "status": "passed",
+      "input_sha256": "bb728bef79e671517587e465e6eb53e86ab22100afc30f237e38c176e4793aad"
+    },
+    {
+      "case_id": "sonic-vrrp-portchannel-v3",
+      "status": "passed",
+      "input_sha256": "96bdffb648608b736b2983a8b22220789d20a42301a8ec8dd483687302a0dba3"
+    },
+    {
+      "case_id": "sonic-vrrp-ethernet-v6",
+      "status": "passed",
+      "input_sha256": "8af5da9e559e577f56e1da803b179ae2d4a2d0f1140247fa8fc6553b8ca6d4d2"
+    },
+    {
+      "case_id": "sonic-bgp-af-max-prefix-warning-percent",
+      "status": "passed",
+      "input_sha256": "b0371f9cb99f8c350f94f8d5fa65237d14b4dab1bfb7db7b6f7921c2175ea8c5"
+    },
+    {
+      "case_id": "sonic-bgp-af-max-prefix-restart-seconds",
+      "status": "passed",
+      "input_sha256": "3c4f44e69216e345f732514955a7b7c5c813d0943b4c5cf9128be311e4879cb8"
+    },
+    {
+      "case_id": "sonic-bgp-af-max-prefix-warning-only",
+      "status": "passed",
+      "input_sha256": "145ed88cf68f2dc2090a887222d09252530c0aa986c67ce2cfb536a033b31c83"
+    },
+    {
+      "case_id": "sonic-bgp-af-route-reflector-client-ipv4",
+      "status": "passed",
+      "input_sha256": "b9b9d3697eeb127b0679ba8925f3331728ae169912d1d450549f8eb9d6d1f17c"
+    },
+    {
+      "case_id": "sonic-bgp-af-route-reflector-client-ipv6",
+      "status": "passed",
+      "input_sha256": "272072d084a3578ff96d6153253e17b798f0ad5d2c70f9e22c7a247e092842f7"
+    }
+  ]
+}

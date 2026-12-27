@@ -19,6 +19,19 @@ COLUMNS = (
 )
 BOOT_FAILURES = {"sudo", "copy", "digest", "sudo_timeout", "copy_timeout", "digest_timeout"}
 FAILURES = {
+    "preflight_template",
+    "preflight_ram",
+    "preflight_ip",
+    "preflight_ping",
+    "preflight_supplicant",
+    "preflight_sudo",
+    "preflight_eth0",
+    "preflight_eth1",
+    "preflight_routes",
+    "preflight_default",
+    "preflight_namespace",
+    "preflight_macsec",
+    "preflight_peer",
     "preflight",
     "namespace",
     "peer_driver",
