@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **156** have primary examples, **58** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **58** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-nxos-netflow-and-ipfix) | [Inspect 3](../../fixtures/research/nxos.json#L759) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-nxos-sflow) | [Inspect 1](../../fixtures/research/nxos.json#L773) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | [Inspect 3](../../fixtures/research/nxos.json#L780) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | P | — | — | [Inspect 2](../../fixtures/research/nxos.json#L1480) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-nxos-active-probes) | [Inspect 3](../../fixtures/research/nxos.json#L794) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1298) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |

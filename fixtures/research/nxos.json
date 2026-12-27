@@ -1475,5 +1475,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-advanced-bgp-102x.pdf#page=95",
     "assumption": "Nexus 9000 NX-OS 10.3 BGP graceful restart timer settings in seconds. Assumes BGP feature and peer support. Check stale route lifetime, BFD interaction and actual ISSU behavior with a live peer. No image installation or reload is included.",
     "native": "router bgp 64512\n graceful-restart\n graceful-restart restart-time 300\n graceful-restart stalepath-time 450\n"
+  },
+  {
+    "id": "nxos-capture-cpu-physical-rx",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418",
+    "assumption": "Nexus 9000 NX-OS 10.6(x). Reserve a free session in the shut state. Select received traffic from a physical port for the CPU capture path. Verify supervisor policing, platform support and available CPU headroom in the lab before considering activation. Ethanalyzer is an operational step.",
+    "native": "monitor session 9 shut\nmonitor session 9\n source interface ethernet 1/15 rx\n destination interface sup-eth0\n"
+  },
+  {
+    "id": "nxos-capture-cpu-filtered-rx",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418",
+    "assumption": "Nexus 9000 NX-OS 10.6(x). LAB-RX is a preexisting, separately reviewed ACL. Select only an ingress source on a supported line card. Keep the session shut. Check hardware filtering and control-plane rate limits with a synthetic packet trace on an isolated switch.",
+    "native": "monitor session 10 shut\nmonitor session 10\n source interface ethernet 1/16 rx\n destination interface sup-eth0\n filter access-group LAB-RX\n"
   }
 ]

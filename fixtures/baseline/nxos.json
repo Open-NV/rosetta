@@ -1034,6 +1034,18 @@
     "syntax_sha256": "06150a2ff6ce70f37e8fcbe01e61cc6b00d286c783a350b643b2993da884dd4d",
     "typed": null
   },
+  "nxos-capture-cpu-filtered-rx": {
+    "native_sha256": "18024d20e5c7c9dd909f37447db8bbaa3de838dd6fba59d07e6b49d2caa34cde",
+    "statements": 5,
+    "syntax_sha256": "018ab1f4a436b1be125fa65d74439810941358cc737b1447ce24b0e07cade790",
+    "typed": null
+  },
+  "nxos-capture-cpu-physical-rx": {
+    "native_sha256": "ba8553d1c099baa4ce8bb9c94f9b312cb4b038e0521a45b679cfaa92a1b7ecf4",
+    "statements": 4,
+    "syntax_sha256": "a5049519bf8972e3826a4f94d0492e3aaee3f69ce1754b1caf043be99be7cd17",
+    "typed": null
+  },
   "nxos-cdp-suppression": {
     "native_sha256": "6eb2c9da64cbfb0059c133b5da644ffa3ffe4b56e898a755d0a4f190d73cf28e",
     "statements": 3,

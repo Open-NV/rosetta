@@ -9,7 +9,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [139](../fixtures/typed/ios.json) | [180](../fixtures/research/ios.json) | 85 | 0 | 129 |
 | iosxe | [152](../fixtures/typed/iosxe.json) | [203](../fixtures/research/iosxe.json) | 79 | 0 | 141 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [123](../fixtures/research/iosxe_sdwan.json) | 82 | 0 | 70 |
-| nxos | [139](../fixtures/typed/nxos.json) | [211](../fixtures/research/nxos.json) | 88 | 0 | 133 |
+| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 88 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [193](../fixtures/research/iosxr.json) | 40 | 26 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 60 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [184](../fixtures/research/sonic.json) | 109 | 0 | 101 |
@@ -751,6 +751,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
 | nxos-bgp-rr-ipv4-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
 | nxos-bgp-graceful-restart-issu | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-advanced-bgp-102x.pdf#page=95) |
+| nxos-capture-cpu-physical-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
+| nxos-capture-cpu-filtered-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
 
 ## iosxr
 

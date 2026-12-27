@@ -167,3 +167,39 @@ def test_key_free_candidate_matches_guest_commands():
     model = parse("vyos", candidate)
     assert model["opennv-rosetta:device"]["interfaces"]["interface"][0]["config"] == expected
     assert parse("vyos", translate("vyos", model)) == model
+
+
+def test_preflight_inventory_requires_real_device_kind_or_reserved_name(monkeypatch):
+    links = [
+        {"ifname": "lo"},
+        {"ifname": "eth0"},
+        {"ifname": "eth1", "linkinfo": {"info_kind": "virtio"}},
+    ]
+
+    def fake(runtime, argv, reason):
+        assert argv == ["ip", "-j", "-d", "link", "show"]
+        return json.dumps(links)
+
+    monkeypatch.setattr(probe, "_run", fake)
+    assert probe._macsec_listing(None) == []
+    links.append({"ifname": "protected", "linkinfo": {"info_kind": "macsec"}})
+    assert probe._macsec_listing(None) == [links[-1]]
+    links[-1] = {"ifname": "macsec0"}
+    assert probe._macsec_listing(None) == [links[-1]]
+    for invalid in ({}, {"ifname": "eth2", "linkinfo": None}, False, None):
+        links[-1] = invalid
+        with pytest.raises(probe.ProbeFailure, match="counter_read"):
+            probe._macsec_listing(None)
+
+
+def test_sixth_observation_stopped_at_link_inventory():
+    from pathlib import Path
+
+    trial = json.loads(
+        (Path(__file__).parents[2] / "fixtures/captures/vyos/macsec/trial-6.json").read_text()
+    )
+    assert (
+        trial["reason"] == "preflight_macsec"
+        and trial["status"] == "fail"
+        and "counters" not in trial
+    )

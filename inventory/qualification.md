@@ -11,12 +11,12 @@ Each count is a platform and feature pair. The working set excludes only the N a
 | [ios](platforms/ios.md) | 180 | 29 | 30 | 89 | 61 | 0 | 0 | 0 |
 | [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 108 | 66 | 0 | 0 | 0 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 75 | 64 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 174 | 15 | 18 | 97 | 59 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 98 | 59 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 109 | 40 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 171 | 18 | 23 | 97 | 51 | 27 | 6 | 9 |
 | [sonic](platforms/sonic.md) | 166 | 38 | 56 | 52 | 58 | 89 | 0 | 5 |
 | [vyos](platforms/vyos.md) | 163 | 20 | 24 | 96 | 43 | 26 | 0 | 1 |
-| Total | 1417 | 206 | 252 | 723 | 442 | 142 | 6 | 15 |
+| Total | 1417 | 206 | 251 | 724 | 442 | 142 | 6 | 15 |
 
 Missing, native only and typed example partition the working set. Operational commands are indexed separately and never close a configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

@@ -206,12 +206,29 @@ def _macsec_listing(runtime, namespace: str | None = None) -> list[dict]:
     base = ["ip"]
     if namespace:
         base += ["-n", namespace]
-    output = _run(runtime, base + ["-j", "-d", "link", "show", "type", "macsec"], "counter_read")
+    # Read unfiltered links. A non-empty JSON array alone says nothing about
+    # MACsec. Require detailed link identities and check the actual kind.
+    output = _run(runtime, base + ["-j", "-d", "link", "show"], "counter_read")
     try:
-        result = json.loads(output)
-        return result if isinstance(result, list) else []
+        links = json.loads(output)
     except json.JSONDecodeError as exc:
         raise ProbeFailure("counter_read") from exc
+    if not isinstance(links, list) or not links:
+        raise ProbeFailure("counter_read")
+    found = []
+    for link in links:
+        if (
+            not isinstance(link, dict)
+            or not isinstance(link.get("ifname"), str)
+            or not link["ifname"]
+        ):
+            raise ProbeFailure("counter_read")
+        info = link.get("linkinfo", {})
+        if not isinstance(info, dict):
+            raise ProbeFailure("counter_read")
+        if info.get("info_kind") == "macsec" or link["ifname"] == LOCAL_IF:
+            found.append(link)
+    return found
 
 
 def _macsec_stats(runtime, name: str, namespace: str | None = None) -> tuple[str, Counters]:
@@ -381,7 +398,7 @@ def _setup_peer(runtime, cak: str, ckn: str, peer_processes: list) -> str:
             peer_name = peer_macsec_name(
                 _run(
                     runtime,
-                    ["ip", "-n", PEER_NS, "-j", "-d", "link", "show", "type", "macsec"],
+                    ["ip", "-n", PEER_NS, "-j", "-d", "link", "show"],
                     "peer_start",
                 )
             )

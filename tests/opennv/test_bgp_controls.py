@@ -83,6 +83,10 @@ def test_bad_ios_controls(line):
     [
         (
             "iosxe_sdwan",
+            "router bgp 64512\n neighbor 192.0.2.1 remote-as 64513\n neighbor 192.0.2.1 maximum-prefix 500",
+        ),
+        (
+            "iosxe_sdwan",
             "router bgp 64512\n neighbor 192.0.2.1 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.1 maximum-prefix 500 warning-only",
         ),
         (

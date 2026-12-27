@@ -1448,3 +1448,5 @@ iosxe-flexvpn-authorization-pool|Remote access
 iosxr-ppp-subscriber-remote-pool|Remote access
 iosxr-dci-evpn-stitching-rt|DC interconnect
 nxos-bgp-graceful-restart-issu|Failure and upgrade behavior
+nxos-capture-cpu-physical-rx|Packet capture
+nxos-capture-cpu-filtered-rx|Packet capture

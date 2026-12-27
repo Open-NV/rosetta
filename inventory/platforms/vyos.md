@@ -246,8 +246,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L885) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | — | [Path](../schema/search.md#match-vyos-firewall) | [Inspect 1](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L892) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | V | [local-incomplete 359](#source-359) · [local-incomplete 360](#source-360) · [local-incomplete 361](#source-361) · [local-incomplete 362](#source-362) · [local-incomplete 365](#source-365) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 7](../../fixtures/typed/vyos.json#L155) · [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
-| MACsec forwarding | P | [local-incomplete 359](#source-359) · [local-incomplete 360](#source-360) · [local-incomplete 361](#source-361) · [local-incomplete 362](#source-362) · [local-incomplete 365](#source-365) | — | [Strict 1](../../fixtures/research/vyos.json#L1200) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| MACsec policy | V | [local-incomplete 359](#source-359) · [local-incomplete 360](#source-360) · [local-incomplete 361](#source-361) · [local-incomplete 362](#source-362) · [local-incomplete 365](#source-365) · [local-incomplete 375](#source-375) | [Path](../schema/search.md#match-vyos-macsec-policy) | [Vector 7](../../fixtures/typed/vyos.json#L155) · [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec forwarding | P | [local-incomplete 359](#source-359) · [local-incomplete 360](#source-360) · [local-incomplete 361](#source-361) · [local-incomplete 362](#source-362) · [local-incomplete 365](#source-365) · [local-incomplete 375](#source-375) | — | [Strict 1](../../fixtures/research/vyos.json#L1200) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | — | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | [Inspect 2](../../fixtures/research/vyos.json#L584) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | [Inspect 1](../../fixtures/research/vyos.json#L969) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | V | — | [Path](../schema/search.md#match-vyos-wireguard) | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
@@ -429,3 +429,9 @@ File verified. No confirmed probe start, commit or traffic counters.
 **local-incomplete** · [VyOS rolling 2026.12.24-0014 MACsec trial 5](../../fixtures/captures/vyos/macsec/trial-5.json)
 
 Script started. Guest preflight failed before key creation, configuration or packet checks.
+
+### Source 375
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 MACsec trial 6](../../fixtures/captures/vyos/macsec/trial-6.json)
+
+Guest preflight stopped at the initial link inventory. No commit or packet checks.
