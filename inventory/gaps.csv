@@ -1666,7 +1666,7 @@ vyos,Security,ACL bindings,V,missing,,,,example / typed coverage / readback / de
 vyos,Security,Control-plane policing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Security,Firewall,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,Threat and content policy,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-vyos,Security,MACsec policy,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+vyos,Security,MACsec policy,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,MACsec forwarding,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Security,IPsec and IKE,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,Remote access,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release

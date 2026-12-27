@@ -534,6 +534,26 @@ module opennv-rosetta {
             type enumeration { enum must-secure; enum should-secure; enum must-not-secure; }
             description "Classic IOS authentication linksec policy.";
           }
+          container vyos-macsec {
+            presence "A VyOS logical MACsec interface without secret material.";
+            leaf source-interface {
+              type string { length "4..15"; pattern '(eth|lan)[0-9]+'; }
+              mandatory true;
+            }
+            leaf cipher { type enumeration { enum gcm-aes-128; enum gcm-aes-256; } }
+            leaf encrypt { type boolean; must ". = 'true'"; }
+            leaf replay-window { type uint32; }
+            leaf mka-priority { type uint8; }
+            list static-peer {
+              key "name";
+              leaf name { type identifier; must "string-length(.) <= 100"; }
+              leaf mac {
+                type string { pattern '[0-9a-f]{2}(:[0-9a-f]{2}){5}'; }
+                mandatory true;
+              }
+              leaf disabled { type boolean; must ". = 'true'"; }
+            }
+          }
           container managed-macsec {
             presence "Qualified managed XE port commands. Key material is external.";
             must "key-chain or access-control or replay-window";

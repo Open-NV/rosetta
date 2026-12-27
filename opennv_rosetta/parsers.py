@@ -18,6 +18,7 @@ from . import (
     sdwan,
     sonic,
     sonic_vxlan,
+    vyos_macsec,
     xr_gateway,
 )
 from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
@@ -739,7 +740,7 @@ class Projection:
                 return self.peer(
                     peer, {"hold-time" if timer == "holdtime" else timer: number(value)}
                 )
-            case ("set", "interfaces", ("ethernet" | "loopback") as kind, name, *tail):
+            case ("set", "interfaces", ("ethernet" | "loopback" | "macsec") as kind, name, *tail):
                 if (
                     kind == "ethernet"
                     and not re.fullmatch(r"(eth|lan)\d+", name)
@@ -747,6 +748,10 @@ class Projection:
                     and name != "lo"
                 ):
                     return False
+                if kind == "macsec":
+                    settings = self.interface(name).setdefault("vyos-macsec", {})
+                    if tail and tail[0] in {"source-interface", "security"}:
+                        return vyos_macsec.security_option(settings, tail)
                 if len(tail) >= 2 and tail[0] == "vif":
                     if kind != "ethernet" or not re.fullmatch("[1-9][0-9]{0,3}", tail[1]):
                         return False

@@ -82,7 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import dhcp_relay, fhrp, xr_gateway
+    from . import dhcp_relay, fhrp, vyos_macsec, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -134,6 +134,7 @@ def validate(candidate):
         cfg = row["config"]
         validate_tags(cfg)
         fhrp.validate_interface(cfg)
+        vyos_macsec.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
         if "." in row["name"] and "access-control" in cfg.get("managed-macsec", {}):
@@ -265,6 +266,7 @@ KEYS = {
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "member": ("vlan-id", "interface"),
+    "static-peer": ("name",),
     "neighbor": ("address",),
     "afi-safi": ("name",),
     "neighbor-afi-safi": ("profile", "name"),

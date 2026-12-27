@@ -19,6 +19,7 @@ from . import (
     sdwan,
     sonic,
     sonic_vxlan,
+    vyos_macsec,
     xr_gateway,
 )
 from .bgp import (
@@ -237,7 +238,10 @@ def _vyos(system, interfaces, vlans, routing):
     for row in interfaces:
         name = row["name"]
         cfg = row["config"]
-        if "dot1q" in cfg:
+        if "vyos-macsec" in cfg:
+            base = f"set interfaces macsec {name}"
+            lines.extend(vyos_macsec.render(base, cfg["vyos-macsec"]))
+        elif "dot1q" in cfg:
             base = encapsulation.vyos_base(name, cfg)
             if set(cfg) == {"name", "dot1q"}:
                 lines.append(base)
@@ -464,6 +468,8 @@ def translate(platform, candidate):
             hop == "Null0" and platform in {"vyos", "sonic"}
         ):
             raise ConfigError("Target discard behavior requires an explicit mapping")
+    if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
+        raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
     policies = device.get("macsec", {}).get("policy", [])

@@ -157,6 +157,61 @@ def vectors(platform):
                             ]
                         },
                     )
+    if platform == "vyos":
+        base = "set interfaces macsec macsec5 "
+        for bits in (128, 256):
+            for window, priority, encrypt in (
+                (0, 0, True),
+                (64, 90, False),
+                (4294967295, 255, True),
+            ):
+                cipher = f"gcm-aes-{bits}"
+                commands = [
+                    "source-interface eth5",
+                    f"security cipher {cipher}",
+                    f"security mka priority {priority}",
+                    f"security replay-window {window}",
+                ]
+                fields = {
+                    "source-interface": "eth5",
+                    "cipher": cipher,
+                    "mka-priority": priority,
+                    "replay-window": window,
+                }
+                if encrypt:
+                    commands.append("security encrypt")
+                    fields["encrypt"] = True
+                cfg = {"name": "macsec5", "vyos-macsec": fields}
+                yield case(
+                    f"macsec-logical-{bits}-{window}",
+                    "\n".join(base + command for command in commands),
+                    interfaces={"interface": [{"name": "macsec5", "config": cfg}]},
+                )
+        yield case(
+            "macsec-static-disabled",
+            base
+            + "source-interface eth5\n"
+            + base
+            + "security static peer LAB-A mac 02:00:00:51:00:01\n"
+            + base
+            + "security static peer LAB-A disable",
+            interfaces={
+                "interface": [
+                    {
+                        "name": "macsec5",
+                        "config": {
+                            "name": "macsec5",
+                            "vyos-macsec": {
+                                "source-interface": "eth5",
+                                "static-peer": [
+                                    {"name": "LAB-A", "mac": "02:00:00:51:00:01", "disabled": True}
+                                ],
+                            },
+                        },
+                    }
+                ]
+            },
+        )
     if platform in {"iosxe", "iosxr", "nxos", "sonic", "eos"}:
         binding = {"policy": "LAB-MACSEC"}
         if platform in {"iosxe", "iosxr", "nxos"}:

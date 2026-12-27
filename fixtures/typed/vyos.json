@@ -152,6 +152,182 @@
     }
   },
   {
+    "id": "macsec-logical-128-0",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security mka priority 0\nset interfaces macsec macsec5 security replay-window 0\nset interfaces macsec macsec5 security encrypt\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-128",
+                  "mka-priority": 0,
+                  "replay-window": 0,
+                  "encrypt": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-logical-128-64",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security mka priority 90\nset interfaces macsec macsec5 security replay-window 64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-128",
+                  "mka-priority": 90,
+                  "replay-window": 64
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-logical-128-4294967295",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-128\nset interfaces macsec macsec5 security mka priority 255\nset interfaces macsec macsec5 security replay-window 4294967295\nset interfaces macsec macsec5 security encrypt\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-128",
+                  "mka-priority": 255,
+                  "replay-window": 4294967295,
+                  "encrypt": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-logical-256-0",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-256\nset interfaces macsec macsec5 security mka priority 0\nset interfaces macsec macsec5 security replay-window 0\nset interfaces macsec macsec5 security encrypt\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-256",
+                  "mka-priority": 0,
+                  "replay-window": 0,
+                  "encrypt": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-logical-256-64",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-256\nset interfaces macsec macsec5 security mka priority 90\nset interfaces macsec macsec5 security replay-window 64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-256",
+                  "mka-priority": 90,
+                  "replay-window": 64
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-logical-256-4294967295",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security cipher gcm-aes-256\nset interfaces macsec macsec5 security mka priority 255\nset interfaces macsec macsec5 security replay-window 4294967295\nset interfaces macsec macsec5 security encrypt\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "cipher": "gcm-aes-256",
+                  "mka-priority": 255,
+                  "replay-window": 4294967295,
+                  "encrypt": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "macsec-static-disabled",
+    "native": "set interfaces macsec macsec5 source-interface eth5\nset interfaces macsec macsec5 security static peer LAB-A mac 02:00:00:51:00:01\nset interfaces macsec macsec5 security static peer LAB-A disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "macsec5",
+              "config": {
+                "name": "macsec5",
+                "vyos-macsec": {
+                  "source-interface": "eth5",
+                  "static-peer": [
+                    {
+                      "name": "LAB-A",
+                      "mac": "02:00:00:51:00:01",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "set protocols ospf parameters router-id 192.0.2.1\n",
     "expected": {
