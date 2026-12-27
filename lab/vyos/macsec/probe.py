@@ -530,11 +530,12 @@ def marker(status: str, details: dict[str, int] | str) -> str:
 
 
 def main() -> int:
+    print("\nROSETTA_STARTED", flush=True)
     try:
         status, details = probe()
     except Exception:
         status, details = "FAIL", "internal"
-    print(marker(status, details), flush=True)
+    print("\n" + marker(status, details), flush=True)
     return 0 if status == "PASS" else 1
 
 

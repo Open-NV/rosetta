@@ -69,7 +69,16 @@ issue {sudo -n /bin/sh -c 'printf "\nROSETTA_ROOT\n" && exec /bin/sh -s' || prin
 issue "umask 077 && head -c $size /dev/vda > /run/rosetta.py && printf '\\nROSETTA_DISK\\n' || printf '\\nROSETTA_COPY\\n'" DISK COPY
 issue "echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && printf '\\nROSETTA_READY\\n' || printf '\\nROSETTA_DIGEST\\n'" READY DIGEST
 puts $out "verified"
-send -s -- "exec timeout 320 python3 -I /run/rosetta.py\r"
+# Keep the root shell alive through the startup handshake. No output except
+# fixed markers is exported, including on script or interpreter failure.
+send -s -- {timeout 320 python3 -I /run/rosetta.py 2>/dev/null; printf '\nROSETTA_EXIT\n'}
+send -- "\r"
+expect {
+    -re {(^|\n)ROSETTA_STARTED\r*\n} { puts $out "started" }
+    -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+    timeout { exit 124 }
+    eof { exit 1 }
+}
 set timeout 360
 expect {
     -re {(^|\n)(ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 tx_encrypted_delta=[1-9][0-9]{0,9} rx_decrypted_delta=[1-9][0-9]{0,9} peer_tx_encrypted_delta=[1-9][0-9]{0,9} peer_rx_decrypted_delta=[1-9][0-9]{0,9})\r*\n} {
@@ -80,7 +89,7 @@ expect {
         puts $out "fail $expect_out(2,string)"
         exit 1
     }
-    -re {vyos@[^\r\n]+\$ *$} { exit 1 }
+    -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
     timeout { exit 124 }
     eof { exit 1 }
 }

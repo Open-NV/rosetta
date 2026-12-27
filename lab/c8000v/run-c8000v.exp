@@ -1,5 +1,8 @@
 #!/usr/bin/expect -f
-set timeout 2700
+set boot_timeout_seconds 2700
+set command_timeout_seconds 60
+set readback_timeout_seconds 300
+set run_deadline_ms [expr {[clock milliseconds] + (50 * 60 * 1000) - 30000}]
 set image [lindex $argv 0]
 set capture [lindex $argv 1]
 set base_name ""
@@ -32,6 +35,25 @@ proc qemu_failure {stage} {
     exit 1
 }
 
+proc set_stage_timeout {stage maximum_seconds description} {
+    global run_deadline_ms timeout
+    set remaining_ms [expr {$run_deadline_ms - [clock milliseconds]}]
+    if {$remaining_ms <= 0} {
+        puts stderr "C8000V stage: timed out during $stage: $description (overall deadline)"
+        exit 124
+    }
+    set remaining_seconds [expr {int($remaining_ms / 1000)}]
+    if {$remaining_seconds < 1} {
+        puts stderr "C8000V stage: timed out during $stage: $description (overall deadline)"
+        exit 124
+    }
+    if {$remaining_seconds < $maximum_seconds} {
+        set timeout $remaining_seconds
+    } else {
+        set timeout $maximum_seconds
+    }
+}
+
 puts stderr "C8000V stage: starting QEMU TCG with the read-only disk"
 spawn qemu-system-x86_64 \
     -machine pc,accel=tcg \
@@ -48,6 +70,8 @@ spawn qemu-system-x86_64 \
     -device virtio-net-pci,netdev=isolated0 \
     -netdev hubport,id=isolated1,hubid=2 \
     -device virtio-net-pci,netdev=isolated1
+
+set_stage_timeout "boot" $boot_timeout_seconds "waiting for the privileged IOS XE prompt"
 
 expect {
     -nocase -re $terms_prompt_pattern {
@@ -130,15 +154,15 @@ expect {
         exp_continue -continue_timer
     }
     -re {([A-Za-z0-9_.-]+)# *$} { set base_name $expect_out(1,string) }
-    timeout { puts stderr "TIMED OUT waiting for an unauthenticated IOS XE privileged prompt"; exit 124 }
+    timeout { puts stderr "C8000V stage: timed out during boot waiting for the privileged IOS XE prompt"; exit 124 }
     eof { qemu_failure "boot" }
 }
 unset setup_secret
 puts stderr "C8000V stage: privileged IOS XE prompt reached"
 
-set timeout 60
 proc checked_command {command expected_prompt description} {
-    global sent_commands terms_prompt_pattern
+    global sent_commands terms_prompt_pattern command_timeout_seconds timeout
+    set_stage_timeout "configuration command" $command_timeout_seconds $description
     lappend sent_commands $command
     send -- "$command\r"
     expect {
@@ -151,7 +175,7 @@ proc checked_command {command expected_prompt description} {
             exit 1
         }
         -re $expected_prompt { }
-        timeout { puts stderr "TIMED OUT waiting for prompt after $description"; exit 124 }
+        timeout { puts stderr "C8000V stage: timed out during configuration command: $description"; exit 124 }
         eof { qemu_failure "configuration command" }
     }
     puts stderr "C8000V stage: confirmed $description"
@@ -202,8 +226,8 @@ proc readback_mismatch {description reason response_lines matched_lines required
 }
 
 proc readback_section {command description expected {separator ""} {footer ""}} {
-    global matched_lines terms_prompt_pattern
-    set timeout 300
+    global matched_lines terms_prompt_pattern readback_timeout_seconds timeout
+    set_stage_timeout "running-config readback" $readback_timeout_seconds $description
     set seen {}
     set separator_seen 0
     set footer_seen 0
@@ -270,7 +294,7 @@ proc readback_section {command description expected {separator ""} {footer ""}} 
                 readback_mismatch $description "incomplete-response" $response_line_count [llength $seen] $required_line_count $echo_line_count
             }
         }
-        timeout { puts stderr "TIMED OUT confirming readback: $description"; exit 124 }
+        timeout { puts stderr "C8000V stage: timed out during running-config readback: $description"; exit 124 }
         eof { qemu_failure "running-config readback" }
     }
     lappend matched_lines {*}$seen

@@ -192,3 +192,44 @@ def test_fresh_console_responses(tmp_path, scenario, code):
         assert " address-family ipv4" in observed
         assert " exit-address-family" in observed
         assert " description LAB-ROSETTA-LOOPBACK" in observed
+
+
+def test_overall_deadline_expiry_is_immediate_with_fake_clock(tmp_path):
+    emulator = tmp_path / "qemu-system-x86_64"
+    emulator.write_text(CONSOLE)
+    emulator.chmod(0o700)
+    capture = tmp_path / "readback.txt"
+    wrapper = tmp_path / "fake-clock.exp"
+    wrapper.write_text(
+        r"""rename ::clock ::real_clock
+set ::clock_call 0
+proc ::clock {subcommand args} {
+    if {$subcommand eq "milliseconds"} {
+        incr ::clock_call
+        if {$::clock_call == 1} { return 100000 }
+        return [expr {100000 + (50 * 60 * 1000) - 30000 + 1000}]
+    }
+    return [uplevel 1 [list ::real_clock $subcommand {*}$args]]
+}
+set runner [lindex $::argv 2]
+set ::argv [lrange $::argv 0 1]
+source $runner
+"""
+    )
+    result = subprocess.run(
+        ["expect", "-f", str(wrapper), "dummy.qcow2", str(capture), str(RUNNER)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "TEST_CONSOLE": "classic",
+        },
+        text=True,
+        capture_output=True,
+        timeout=5,
+    )
+    assert result.returncode == 124, result.stderr
+    assert (
+        "C8000V stage: timed out during boot: waiting for the privileged IOS XE prompt (overall deadline)"
+        in result.stderr
+    )
+    assert not capture.exists()

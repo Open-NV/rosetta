@@ -40,13 +40,13 @@ def decode_progress(progress: str, probe_sha256: str, return_code: int) -> dict:
     if not re.fullmatch("[0-9a-f]{64}", probe_sha256):
         raise ValueError("Missing probe identity")
     lines = progress.splitlines()
-    steps = [f"start {probe_sha256}", "login", "shell", "verified"]
+    steps = [f"start {probe_sha256}", "login", "shell", "verified", "started"]
     bootstrap = len(lines) == 4 and lines[-1] in {f"fail {reason}" for reason in BOOT_FAILURES}
     if bootstrap:
         if not return_code:
             raise ValueError("Launch failure reported as success")
         reason = lines.pop()[5:]
-    if not lines or len(lines) > 5 or lines[:4] != steps[: len(lines)]:
+    if not lines or len(lines) > 6 or lines[:5] != steps[: len(lines)]:
         raise ValueError("Unrecognized guest milestones")
     evidence = {
         "iso": ISO,
@@ -54,12 +54,12 @@ def decode_progress(progress: str, probe_sha256: str, return_code: int) -> dict:
         "minisign_verified": True,
         "probe_sha256": probe_sha256,
         "topology": "single live ISO, two virtio ports on isolated QEMU hub, Linux namespace peer",
-        "last_step": steps[min(4, len(lines)) - 1].split()[0],
+        "last_step": steps[min(5, len(lines)) - 1].split()[0],
     }
     if bootstrap:
         return dict(evidence, status="fail", reason=reason)
     if return_code:
-        if len(lines) <= 4:
+        if len(lines) <= 5:
             reason = "timeout" if return_code == 124 else "incomplete"
         else:
             reason = lines[-1].removeprefix("fail ")
@@ -70,7 +70,7 @@ def decode_progress(progress: str, probe_sha256: str, return_code: int) -> dict:
         f"{name}=([1-9][0-9]{{0,9}})" for name in COLUMNS
     )
     match = re.fullmatch(expression, lines[-1])
-    if len(lines) != 5 or not match:
+    if len(lines) != 6 or not match:
         raise ValueError("Incomplete MACsec test")
     counters = dict(zip(COLUMNS, map(int, match.groups()), strict=True))
     if counters["ping_tx"] != 3 or counters["ping_rx"] != 3:
