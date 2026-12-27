@@ -1281,7 +1281,29 @@
     "native_sha256": "44e23f6238bad9f6747a4e6b7d92fe60607dea75e46d325117e32b6c39a171f4",
     "statements": 4,
     "syntax_sha256": "c2a1a925d5887eac383833afcd88167a918063e5bba4dbfadb0613d114423450",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "ip-tunnel": {
+                  "destination": "192.0.2.22",
+                  "mode": "gre-ipv4",
+                  "profile": "vyos",
+                  "source-address": "192.0.2.21"
+                },
+                "name": "tun120"
+              },
+              "name": "tun120"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-icmp-input-rate": {
     "native_sha256": "5ef4041f8d07c0f6510b524b53c2b3e1531b4caaa25011a3150010db6821cef2",

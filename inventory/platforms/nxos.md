@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **157** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **64** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -226,7 +226,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1340) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L1340) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | ? | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [documented 16](#source-16) | — | [Inspect 1](../../fixtures/research/nxos.json#L535) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-evpn) | [Inspect 1](../../fixtures/research/nxos.json#L542) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |

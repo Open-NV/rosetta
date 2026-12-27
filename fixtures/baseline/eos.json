@@ -1178,7 +1178,29 @@
     "native_sha256": "f22ec7d5a029d331b072f20d6c08aa0780e4dc60c816ab5fc4f93fd37ab3c36a",
     "statements": 5,
     "syntax_sha256": "f133eb4302953d00cffab1ef507a80a3fecb33a038967ede7fa2beaf08f9dde4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "ip-tunnel": {
+                  "destination": "192.0.2.20",
+                  "mode": "gre-ipv4",
+                  "profile": "eos",
+                  "source-interface": "Loopback0"
+                },
+                "name": "Tunnel10"
+              },
+              "name": "Tunnel10"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-guest-kvm-definition": {
     "native_sha256": "519edda85b3f157cf2f842f005e35c0d46498b2fdc0e46893c59f576f3b76df0",

@@ -26,6 +26,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [EIGRP profiles](docs/eigrp.md) cover Cisco process, family, VRF, interface and topology forms.
 - [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles.
 - [IPv6 neighbor discovery](docs/neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
+- [GRE and NVGRE](docs/gre-tunnels.md) cover native encapsulation, outer endpoints, identifiers and VLAN mappings.
 - [Routing policy](docs/routing-policy.md) describes prefix lists, route maps, XR prefix sets and managed policy objects.
 - [Voice and SIP](docs/voice.md) covers dial peers, ranked codec classes and profile-specific SIP targets.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.

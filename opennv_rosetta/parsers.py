@@ -34,6 +34,7 @@ from . import (
     sonic_services,
     sonic_vrrp,
     sonic_vxlan,
+    tunnels,
     voice,
     vyos_macsec,
     xr_gateway,
@@ -100,6 +101,7 @@ class Projection:
     sonic_vrrp_rows: list = field(default_factory=list)
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
+    nvgre: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     sonic_services_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
@@ -326,6 +328,8 @@ class Projection:
             device.setdefault("routing", {})["bfd"] = bfd_data
         if self.translations.data:
             device["nat44"] = {"profile": self.platform, **self.translations.data}
+        if self.nvgre:
+            device.setdefault("overlays", {})["nvgre"] = self.nvgre
         if self.access.data:
             device["local-access"] = {"profile": self.platform, **self.access.data}
         if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
@@ -602,6 +606,8 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if tunnels.cli(os, interface_name, line, cfg):
+                return True
             if os in nat44.ROLES and line in {"ip nat inside", "ip nat outside"}:
                 if "nat44-role" in cfg:
                     raise ConfigError("Duplicate NAT role")
@@ -941,6 +947,12 @@ class Projection:
                         assign(self.interface(name), key, number(val) if key == "mtu" else val)
                 else:
                     return False
+            case ("set", "interfaces", "tunnel", name, *tail):
+                if not re.fullmatch(r"tun[0-9]+", name):
+                    return False
+                return tunnels.vyos(
+                    ("set", "interfaces", "tunnel", name, *tail), self.interface(name)
+                )
             case _:
                 return False
         return True
@@ -982,6 +994,8 @@ class Projection:
         if sonic_frr.consume(self.frr, table, key, fields):
             return True
         if sonic_qos.consume(self.qos, table, key, fields):
+            return True
+        if tunnels.nvgre_row(self.nvgre, table, key, fields):
             return True
         vxlan_tables = {
             "VXLAN_TUNNEL",

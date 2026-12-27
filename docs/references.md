@@ -26,6 +26,7 @@ values. `require_resolved()` returns the validated candidate or raises a
 The checker covers these references.
 
 - Route-map IPv4/IPv6 prefix-list, community-list, and AS-path-list matches.
+- GRE source interfaces and SONiC NVGRE VLAN mappings.
 - VyOS operator group membership.
 - VyOS BFD source interfaces, VRFs and named profiles.
 - IOS XR route-policy prefix-set references.

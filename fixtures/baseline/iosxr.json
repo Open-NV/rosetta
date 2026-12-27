@@ -1446,7 +1446,29 @@
     "native_sha256": "7ab5f24a3cfafbbae9d05db3e18d45cdec593976d2c0f9964e09fe0179ffc3c2",
     "statements": 5,
     "syntax_sha256": "ade22787c9a181722e984cbbca13698493f2ff541ff6eb5ce9d2d115afbe8227",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/31"
+                ],
+                "ip-tunnel": {
+                  "destination": "192.0.2.2",
+                  "mode": "gre-ipv4-encap",
+                  "profile": "iosxr",
+                  "source-address": "192.0.2.1"
+                },
+                "name": "tunnel-ip101"
+              },
+              "name": "tunnel-ip101"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-hsrp-ipv6-linklocal-global": {
     "native_sha256": "ab09b7c34a3ed631e5e2d9c38a1afb75316c95680d13f3c63652175ef488939a",

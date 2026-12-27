@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **140** have primary examples, **61** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **140** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -223,7 +223,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | C | [documented 150](#source-150) | [Path](../schema/search.md#match-iosxe_sdwan-gre-and-ip-tunnels) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L703) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | C | [documented 150](#source-150) | [Path](../schema/search.md#match-iosxe_sdwan-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L703) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dmvpn-and-nhrp) | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vxlan) | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-evpn) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |

@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **71** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **72** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Inspect 1](../../fixtures/research/iosxe.json#L871) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L871) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | V | — | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Inspect 1](../../fixtures/research/iosxe.json#L878) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Inspect 1](../../fixtures/research/iosxe.json#L885) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | — | [Path](../schema/search.md#match-iosxe-evpn) | [Inspect 1](../../fixtures/research/iosxe.json#L892) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |

@@ -99,6 +99,7 @@ def validate(candidate):
         sonic_routes,
         sonic_services,
         sonic_vrrp,
+        tunnels,
         voice,
         vyos_macsec,
         xr_gateway,
@@ -177,6 +178,13 @@ def validate(candidate):
             ospfv3.validate_attachment(cfg["ospfv3"])
         neighbor_discovery.validate(cfg)
         fhrp.validate_interface(cfg)
+        if "ip-tunnel" in cfg:
+            settings = cfg["ip-tunnel"]
+            if settings.get("profile") == "nxos" and "tunnel" not in system.get("nxos-feature", []):
+                raise ConfigError("NX-OS GRE requires feature tunnel in this profile")
+            if settings.get("profile") == "iosxe_sdwan" and "vrf" not in cfg:
+                raise ConfigError("Managed GRE requires an explicit service VRF")
+            tunnels.validate(settings.get("profile"), row["name"], settings)
         vyos_macsec.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
@@ -277,6 +285,8 @@ def validate(candidate):
         text_value(wan["organization-name"])
     overlays = device.get("overlays", {})
     vrf_rows = device.get("network-instances", {}).get("network-instance", [])
+    if "nvgre" in overlays:
+        tunnels.nvgre_tables(overlays["nvgre"])
     if overlays and "vxlan" in overlays:
         vlan_rows = device.get("vlans", {}).get("vlan", [])
         interface_rows = device.get("interfaces", {}).get("interface", [])
@@ -373,6 +383,8 @@ KEYS = {
     "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
     "peer": ("address",),
+    "nvgre-endpoint": ("name",),
+    "nvgre-map": ("endpoint", "name"),
     "ntp-options": ("address",),
     "static-route": ("prefix", "next-hop"),
 }
@@ -411,6 +423,10 @@ def merge(candidate, running):
             raise ConfigError("Review BFD session changes separately")
         if member in {"nat44", "nat44-role"} and old != new:
             raise ConfigError("Review replacement of NAT44 policy separately")
+        if member == "nvgre" and old != new:
+            raise ConfigError("Review NVGRE mapping changes separately")
+        if member == "ip-tunnel" and old != new:
+            raise ConfigError("Review replacement of tunnel endpoints separately")
         if member == "local-access" and old != new:
             raise ConfigError("Review replacement of local access metadata separately")
         if member == "aaa-servers" and old != new:

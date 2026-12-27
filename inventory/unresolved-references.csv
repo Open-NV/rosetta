@@ -17,6 +17,7 @@ ios,typed,static-vrf-2,static-route-vrf,1
 ios,typed,policy-out,bgp-route-map,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
+ios,research,ios-gre,gre-source-interface,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1
@@ -45,6 +46,7 @@ iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
 iosxe,research,iosxe-bgp-vrf,bgp-vrf,1
 iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
+iosxe,research,iosxe-gre-tunnel,gre-source-interface,1
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
 iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
 iosxe,research,iosxe-nat-overload,nat-egress-interface,1
@@ -85,6 +87,7 @@ iosxe_sdwan,research,iosxe-sdwan-cedge-hsrp-group,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-hsrp-v2-timers,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-vrrp-ipv4,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-cedge-vrrp-ipv6,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-gre-service,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-omp-bgp-policy,route-map-prefix-list,1
 iosxe_sdwan,research,iosxe-sdwan-oob-interface,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-oob-reachability,static-route-vrf,1
@@ -157,6 +160,7 @@ eos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
 eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1
+eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-system-domain-resolver,resolver-vrf,1
 eos,research,eos-system-domain-resolver,resolver-vrf,2
 eos,research,eos-v4-local-preference,route-map-prefix-list,1

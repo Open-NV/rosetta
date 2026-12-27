@@ -160,9 +160,16 @@ def check_references(
             if "vrf" in row:
                 ref("aaa-" + section + "-vrf", index, row["vrf"] in vrfs)
 
+    vlans = {r["vlan-id"] for r in device.get("vlans", {}).get("vlan", [])}
+    for index, mapping in enumerate(
+        device.get("overlays", {}).get("nvgre", {}).get("nvgre-map", []), 1
+    ):
+        ref("nvgre-vlan", index, mapping["vlan-id"] in vlans)
     policies = {r["name"] for r in device.get("macsec", {}).get("policy", [])}
     for index, interface in enumerate(interfaces, start=1):
         config = interface["config"]
+        if source := config.get("ip-tunnel", {}).get("source-interface"):
+            ref("gre-source-interface", index, source in interface_names)
         if "macsec" in config:
             ref("interface-macsec-policy", index, config["macsec"]["policy"] in policies)
         if "vyos-macsec" in config:

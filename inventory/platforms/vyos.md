@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **139** have primary examples, **50** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **51** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-vyos-gre-and-ip-tunnels) | [Inspect 1](../../fixtures/research/vyos.json#L871) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-vyos-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/vyos.json#L871) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | — | [Path](../schema/search.md#match-vyos-dmvpn-and-nhrp) | [Inspect 2](../../fixtures/research/vyos.json#L1088) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | — | [Path](../schema/search.md#match-vyos-vxlan) | [Inspect 1](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 227](#source-227) | [Path](../schema/search.md#match-vyos-evpn) | [Inspect 2](../../fixtures/research/vyos.json#L472) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |

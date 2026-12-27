@@ -1726,7 +1726,30 @@
     "native_sha256": "55c9dc2a6cdab9c3f035d9c89db547b863345bb346161ee4fe8d290a9559a619",
     "statements": 6,
     "syntax_sha256": "91d8b9e6419e4b72ec401ef53bea9e9cbc99b5f40ee5e8ea0b74f996f0027388",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "ip-tunnel": {
+                  "destination": "203.0.113.9",
+                  "mode": "gre-ipv4",
+                  "profile": "iosxe_sdwan",
+                  "source-address": "198.51.100.9"
+                },
+                "name": "Tunnel125",
+                "vrf": "25"
+              },
+              "name": "Tunnel125"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-ike-policy": {
     "native_sha256": "ca1e7aa0efe57246c2882d287cd6bf470a889aa4309519644fc1078d8524cc32",

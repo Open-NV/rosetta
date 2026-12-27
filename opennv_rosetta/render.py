@@ -35,6 +35,7 @@ from . import (
     sonic_services,
     sonic_vrrp,
     sonic_vxlan,
+    tunnels,
     voice,
     vyos_macsec,
     xr_gateway,
@@ -130,6 +131,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     for row in interfaces:
         cfg = row["config"]
         lines.append("interface " + row["name"])
+        if "ip-tunnel" in cfg:
+            lines.extend(tunnels.render_cli(os, row["name"], cfg["ip-tunnel"]))
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
         if "dot1q" in cfg:
@@ -306,7 +309,10 @@ def _vyos(system, interfaces, vlans, routing):
     for row in interfaces:
         name = row["name"]
         cfg = row["config"]
-        if "vyos-macsec" in cfg:
+        if "ip-tunnel" in cfg:
+            base = f"set interfaces tunnel {name}"
+            lines.extend(tunnels.render_vyos(name, cfg["ip-tunnel"]))
+        elif "vyos-macsec" in cfg:
             base = f"set interfaces macsec {name}"
             lines.extend(vyos_macsec.render(base, cfg["vyos-macsec"]))
         elif "dot1q" in cfg:
@@ -440,6 +446,8 @@ def _sonic(
                 values["ebgp_multihop"] = "true"
             bgp_controls.render_sonic(peer, result)
             result.setdefault("BGP_NEIGHBOR", {})["default|" + peer["address"]] = values
+    if nvgre := overlays.get("nvgre"):
+        result.update(tunnels.nvgre_tables(nvgre))
     if vxlan := overlays.get("vxlan"):
         typed = sonic_vxlan.from_candidate(
             vxlan,
@@ -602,6 +610,8 @@ def translate(platform, candidate):
     lists = device.get("access-lists", {}).get("cli-acl", [])
     if lists and platform not in acl.PROFILES:
         raise ConfigError("Access lists require the source platform")
+    if "nvgre" in device.get("overlays", {}) and platform != "sonic":
+        raise ConfigError("NVGRE requires SONiC")
     if device.get("overlays", {}).get("vxlan") and platform != "sonic":
         raise ConfigError("VXLAN overlay is supported only by the SONiC renderer")
     rules = device.get("routing-policy", {})

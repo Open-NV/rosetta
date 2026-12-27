@@ -1532,7 +1532,29 @@
     "native_sha256": "a452f560e52a41a518c3ff237e928e35429949ac595580ddb17cf6aa0da062ca",
     "statements": 5,
     "syntax_sha256": "a80ed6ba0ccb910ec248c6e58745e3d33908b41099a087dedaab4fc5d87979a6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "ip-tunnel": {
+                  "destination": "198.51.100.2",
+                  "mode": "gre-ipv4",
+                  "profile": "ios",
+                  "source-interface": "Loopback0"
+                },
+                "name": "Tunnel10"
+              },
+              "name": "Tunnel10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-gre-keepalive": {
     "native_sha256": "5358c86c424e509da2e5ed552aa5e43167038fb05671edf2c3e481e293d4be26",

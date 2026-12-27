@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **60** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **61** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | P | [local-readback 256](#source-256) | — | [Inspect 1](../../fixtures/research/sonic.json#L535) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | P | [local-readback 256](#source-256) | — | [Strict 1](../../fixtures/research/sonic.json#L535) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [local-readback 34](#source-34) | [Path](../schema/search.md#match-sonic-vxlan) | [Inspect 1](../../fixtures/research/sonic.json#L80) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-readback 48](#source-48) | [Path](../schema/search.md#match-sonic-evpn) | [Inspect 1](../../fixtures/research/sonic.json#L185) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |

@@ -497,7 +497,7 @@ module opennv-rosetta {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -695,6 +695,22 @@ module opennv-rosetta {
       }
     }
     container overlays {
+      container nvgre {
+        presence "SONiC NVGRE endpoint and virtual subnet mappings.";
+        list nvgre-endpoint {
+          key name;
+          min-elements 1;
+          leaf name { type identifier; }
+          leaf source { type ip-literal; mandatory true; }
+        }
+        list nvgre-map {
+          key "endpoint name";
+          leaf endpoint { type leafref { path "../../nvgre-endpoint/name"; } }
+          leaf name { type identifier; }
+          leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
+          leaf vsid { type uint32 { range "0..16777214"; } mandatory true; }
+        }
+      }
       container vxlan {
         description
           "SONiC VXLAN and EVPN mapping inputs. VLAN/VNI and VRF/VNI
@@ -729,6 +745,31 @@ module opennv-rosetta {
         container config {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
+          container ip-tunnel {
+            presence "Explicit GRE tunnel settings.";
+            description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum eos; enum vyos; enum nxos; enum iosxr; }
+              mandatory true;
+            }
+            leaf mode { type enumeration { enum gre-ipv4; enum gre-ipv6; enum gre-ipv4-encap; } mandatory true; }
+            leaf gre-identifier {
+              type uint32;
+              description "Optional GRE Key field. This identifies traffic flows and provides no confidentiality.";
+            }
+            choice source {
+              mandatory true;
+              leaf source-address { type ip-literal; }
+              leaf source-interface { type identifier; }
+            }
+            leaf destination { type ip-literal; mandatory true; }
+            leaf path-mtu-discovery { type boolean; }
+            container keepalive {
+              presence "GRE keepalive parameters.";
+              leaf period { type uint16 { range "1..32767"; } units seconds; mandatory true; }
+              leaf retries { type uint8 { range "1..255"; } mandatory true; }
+            }
+          }
           leaf enabled { type boolean; }
           leaf hsrp-version { type uint8 { range "1..2"; } }
           list gateway-group {

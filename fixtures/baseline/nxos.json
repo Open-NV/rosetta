@@ -1747,7 +1747,37 @@
     "native_sha256": "f4190f6d6f58ac387e4e130d3eb075d947784f66632b8b8fad358cad6ca9df3d",
     "statements": 7,
     "syntax_sha256": "9b667a1b7bda20c8bc9a0eb8d4aa673bfdba6a776356e880779265bcd7e7163f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/30"
+                ],
+                "enabled": true,
+                "ip-tunnel": {
+                  "destination": "198.51.100.1",
+                  "mode": "gre-ipv4",
+                  "profile": "nxos",
+                  "source-address": "192.0.2.1"
+                },
+                "name": "Tunnel10"
+              },
+              "name": "Tunnel10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tunnel"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-hsrp-uplink-track": {
     "native_sha256": "ebd7162c6e928a8d6c5289a9859046008f1df78b4c340c3142d2019270b6cfa9",

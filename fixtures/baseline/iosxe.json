@@ -1672,7 +1672,30 @@
     "native_sha256": "9e580d99f8c348af2a3856fefcc7a19ac794d0ca91d921cfb2116cb8bfef4350",
     "statements": 6,
     "syntax_sha256": "35c31e1ec33c7a61c6f7f29d0ea058deba4cb73d4f2ea35133e4871842acee37",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "description": "LAB-GRE",
+                "ip-tunnel": {
+                  "destination": "198.51.100.2",
+                  "mode": "gre-ipv4",
+                  "profile": "iosxe",
+                  "source-interface": "Loopback0"
+                },
+                "name": "Tunnel120"
+              },
+              "name": "Tunnel120"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-host-app-management": {
     "native_sha256": "c32314b0dbaadedaa3627f43b3ab1f5182fdbfb49545df152f44f7fc29f40b6e",
