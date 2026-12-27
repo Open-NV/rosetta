@@ -145,7 +145,9 @@ FRR = json.loads((ROOT / "lab/sonic/campaign-frr-26.json").read_text())
 PROFILES = json.loads((ROOT / "lab/sonic/campaign-services-5.json").read_text())
 GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
 NAT44 = json.loads((ROOT / "lab/sonic/campaign-nat-4.json").read_text())
+RELAY_PAC = json.loads((ROOT / "lab/sonic/campaign-relay-pac-8.json").read_text())
 CAMPAIGNS = [
+    (RELAY_PAC, 8, 2),
     (NAT44, 4, 0),
     (GATEWAY, 9, 0),
     (PROFILES, 5, 0),
@@ -156,6 +158,13 @@ CAMPAIGNS = [
     (RESEARCH, 21, 0),
 ]
 OBSERVED_TYPES = {
+    **{
+        f"sonic-pac-db-{variant}": {
+            "PAC_PORT_CONFIG:Ethernet4:reauth_period": "900",
+            "PAC_PORT_CONFIG:Ethernet4:max_users_per_port": "4",
+        }
+        for variant in ("example", "fields")
+    },
     "sonic-system-syslog": {"SYSLOG_SERVER:192.0.2.221:port": "514"},
     "sonic-system-lldp": {
         "LLDP:GLOBAL:enabled": "True",
@@ -256,6 +265,37 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 186
-    assert sum(row["status"] == "passed" for row in results) == 184
+    assert len(results) == len({row["case_id"] for row in results}) == 194
+    assert sum(row["status"] == "passed" for row in results) == 190
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
+
+
+@pytest.mark.parametrize("key", RELAY_PAC["source_fixture_ids"][:2])
+def test_relay_flags_match_captured_types_and_roundtrip(key):
+    from opennv_rosetta import ROOT as model_root
+    from opennv_rosetta import parse, translate
+
+    folder = CAPTURES / "campaigns" / RELAY_PAC["campaign_id"]
+    observed = json.loads((folder / (key + ".json")).read_text())["sanitized_readback_config"]
+    model = parse("sonic", json.dumps(observed))
+    assert model[model_root]["dhcpv6"]["relay"][0]["interface-id-option"] is key.endswith("-true")
+    assert _READBACK._strict_equal(json.loads(translate("sonic", model)), observed)
+
+
+@pytest.mark.parametrize(
+    "case_id",
+    ["sonic-pac-db-example", "sonic-pac-db-fields", "sonic-system-syslog", "sonic-system-lldp"],
+)
+def test_string_input_variants_reproduce_the_actual_observed_types(case_id):
+    current = CAPTURES / "campaigns" / RELAY_PAC["campaign_id"]
+    origin = (
+        current
+        if case_id.startswith("sonic-pac")
+        else CAPTURES / "campaigns" / CAMPAIGN["campaign_id"]
+    )
+    suffix = "-strings" if origin == current else "-observed-strings"
+    old = json.loads((origin / (case_id + ".json")).read_text())
+    retry = json.loads((current / (case_id + suffix + ".json")).read_text())
+    assert old["status"] == "failed" and retry["status"] == "passed"
+    assert _READBACK._strict_equal(old["sanitized_readback_config"], retry["expected_config"])
+    assert _READBACK._strict_equal(retry["expected_config"], retry["sanitized_readback_config"])

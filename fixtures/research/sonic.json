@@ -1349,5 +1349,33 @@
     "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
     "assumption": "The field descriptions use a hyphen and a string boolean. The worked JSON differs. Compare the actual table written by the image CLI before selecting a spelling. Offline inspection only. RADIUS, MAB, PAC support and authorization state need separate verification.",
     "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"true\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi-auth\",\n      \"reauth_period\": 900,\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": 4\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-syslog-observed-strings",
+    "feature": "syslog",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-syslog.yang",
+    "assumption": "Repeat the field types actually returned by sonic-extra-20, including string-valued numbers or flags. This tests database representation. Verify schema acceptance, service startup and behavior separately.",
+    "native": "{\n  \"SYSLOG_SERVER\": {\n    \"192.0.2.221\": {\n      \"port\": \"514\",\n      \"protocol\": \"udp\",\n      \"vrf\": \"default\",\n      \"severity\": \"notice\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-lldp-observed-strings",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "Repeat the field types actually returned by sonic-extra-20, including string-valued numbers or flags. This tests database representation. Verify schema acceptance, service startup and behavior separately.",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": \"True\",\n      \"hello_time\": \"30\",\n      \"multiplier\": \"4\"\n    }\n  },\n  \"LLDP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"True\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-pac-db-example-strings",
+    "feature": "802-1x-and-mab",
+    "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
+    "assumption": "Variant of sonic-pac-db-example with decimal fields encoded as strings. Test serialization independently of conflicting PAC field definitions, authentication services and actual authorization.",
+    "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"enable\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi_auth\",\n      \"reauth_period\": \"900\",\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-pac-db-fields-strings",
+    "feature": "802-1x-and-mab",
+    "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
+    "assumption": "Variant of sonic-pac-db-fields with decimal fields encoded as strings. Test serialization independently of conflicting PAC field definitions, authentication services and actual authorization.",
+    "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"true\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi-auth\",\n      \"reauth_period\": \"900\",\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": \"4\"\n    }\n  }\n}\n"
   }
 ]

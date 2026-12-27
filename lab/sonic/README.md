@@ -113,12 +113,27 @@ bash lab/sonic/run.sh campaign lab/sonic/campaign-nat-4.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-nat-4.json
 ```
 
-The initial probe and eight subsequent runs total 186 distinct cases.
-184 matched exactly. The original two type mismatches are still recorded.
+## DHCPv6 relay, PAC and scalar types
+
+[Six of eight inputs](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
+matched the supplied types. The two PAC rows with numeric reauthentication
+intervals and client limits came back with those fields converted to strings.
+The string-input variants, both Interface-ID settings and the Syslog and
+LLDP string retries matched. Neither the relay service nor the access
+control service ran. Expect a nonzero status for the original type
+differences. Export only after the runner has removed its guest.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-relay-pac-8.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-relay-pac-8.json
+```
+
+The [ten isolated runs](../../docs/sonic-readbacks.md) total 194 distinct
+cases. 190 matched exactly. All four original differences are retained.
 
 ## Separate MACsec storage check
 
 All four [profile and port comparisons](macsec/) passed using disposable
-fields created in the guest. These checks are separate from the 186 general
+fields created in the guest. These checks are separate from the 194 general
 database comparisons. The original placeholder fixtures remain excluded.
 No MKA daemon or forwarding plane was tested.

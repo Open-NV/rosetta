@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [139](../fixtures/typed/nxos.json) | [227](../fixtures/research/nxos.json) | 115 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [182](../fixtures/research/eos.json) | 81 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [193](../fixtures/research/sonic.json) | 125 | 0 | 102 |
+| sonic | [91](../fixtures/typed/sonic.json) | [197](../fixtures/research/sonic.json) | 127 | 0 | 102 |
 | vyos | [85](../fixtures/typed/vyos.json) | [192](../fixtures/research/vyos.json) | 75 | 0 | 135 |
 
 ## ios
@@ -1407,6 +1407,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-relay6-interface-id-false | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 | sonic-pac-db-example | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
 | sonic-pac-db-fields | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
+| sonic-system-syslog-observed-strings | syslog | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-syslog.yang) |
+| sonic-system-lldp-observed-strings | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-pac-db-example-strings | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
+| sonic-pac-db-fields-strings | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
 
 ## vyos
 

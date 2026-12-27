@@ -15,7 +15,7 @@ keeps the source profile and refuses automatic profile conversion.
 | [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/gre-tunnels-overview/gre-tunnels-intro.html) | Encapsulation-only `tunnel-ip` with `tunnel mode gre ipv4 encap` and two IPv4 addresses. Decapsulation requires a different configuration. |
 | [Arista EOS](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149) | GRE with IPv4 transport, address or interface source and selected path MTU discovery. No keepalive mapping. |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) | `gre` and `ip6gre` transport with inner addresses, MTU, VRF, disable and description where present |
-| [SONiC](undefined) | CONFIG_DB endpoints, per-tunnel map names, VLAN 1–4094 and virtual subnet ID 0–16777214 |
+| [SONiC](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nvgre-tunnel.yang) | CONFIG_DB endpoints, per-tunnel map names, VLAN 1–4094 and virtual subnet ID 0–16777214 |
 
 The [IOS tunnel key](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-t2.html) and
 [VyOS GRE key](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/interface/parameters-key.xml.i)

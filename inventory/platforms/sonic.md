@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **111** have primary examples, **64** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **111** have primary examples, **64** have strict offline cases and **93** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -61,7 +61,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [local-mismatch 83](#source-83) | [Path](../schema/search.md#match-sonic-syslog) | [Strict 1](../../fixtures/research/sonic.json#L318) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| Syslog | V | [local-mismatch 83](#source-83) · [local-readback 409](#source-409) | [Path](../schema/search.md#match-sonic-syslog) | [Strict 2](../../fixtures/research/sonic.json#L318) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | [local-readback 87](#source-87) | [Path](../schema/search.md#match-sonic-snmp) | [Vector 2](../../fixtures/typed/sonic.json#L1092) · [Strict 1](../../fixtures/research/sonic.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | ? | — | — | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | [local-readback 238](#source-238) · [local-readback 239](#source-239) | [Path](../schema/search.md#match-sonic-sflow) | [Inspect 2](../../fixtures/research/sonic.json#L409) | Collectors, polling, agent ID, ingress/egress and sample rates |
@@ -117,13 +117,13 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | [local-readback 243](#source-243) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Inspect 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | [local-readback 241](#source-241) · [local-readback 242](#source-242) | — | [Inspect 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | [local-mismatch 86](#source-86) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 1](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | [local-mismatch 86](#source-86) · [local-readback 409](#source-409) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 244](#source-244) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Inspect 1](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | [local-readback 291](#source-291) · [local-readback 296](#source-296) · [local-readback 297](#source-297) | — | [Inspect 3](../../fixtures/research/sonic.json#L780) | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | — | [Inspect 2](../../fixtures/research/sonic.json#L1340) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [local-mismatch 410](#source-410) · [local-readback 411](#source-411) | — | [Inspect 4](../../fixtures/research/sonic.json#L1340) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 321](#source-321) · [local-mismatch 353](#source-353) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 3](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | ? | [local-readback 276](#source-276) · [local-readback 277](#source-277) · [local-readback 278](#source-278) · [local-readback 279](#source-279) · [local-readback 280](#source-280) · [local-readback 281](#source-281) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Inspect 6](../../fixtures/research/sonic.json#L675) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 43](#source-43) | [Path](../schema/search.md#match-sonic-dhcp-relay) | [Vector 1](../../fixtures/typed/sonic.json#L1819) · [Strict 1](../../fixtures/research/sonic.json#L150) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | V | [local-readback 246](#source-246) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Strict 3](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DHCPv6 | V | [local-readback 246](#source-246) · [local-readback 408](#source-408) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Strict 3](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | P | [local-readback 356](#source-356) · [local-readback 366](#source-366) · [local-readback 367](#source-367) · [local-readback 368](#source-368) · [local-readback 369](#source-369) | — | [Strict 5](../../fixtures/research/sonic.json#L1207) | v2/v3, VRID, owner, sync group, authentication and preemption |
@@ -1353,3 +1353,27 @@ sonic-nat44-twice-id. Exact supplied rows and field types. No service or forward
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB MACsec metadata](../../fixtures/captures/sonic/macsec/metadata.json)
 
 Four independent profile and port comparisons matched inside VS with disposable fields. No validation by MKA, no forwarding, no hardware programming.
+
+### Source 408
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB relay and PAC](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
+
+Both Interface-ID variants retained the provided VLAN and DHCP_RELAY fields including types. No relay daemon or client traffic.
+
+### Source 409
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB relay and PAC](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
+
+New inputs using the earlier observed string values matched exactly. The original numeric and boolean input differences remain recorded. No service behavior tested.
+
+### Source 410
+
+**local-mismatch** · [SONiC VS 70edc086 CONFIG_DB relay and PAC](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
+
+Two PAC variants returned string values for both numeric fields. No authentication daemon or authorization test.
+
+### Source 411
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB relay and PAC](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
+
+Both conflicting PAC spellings matched when the timer and client limit were encoded as strings. Database storage cannot resolve service semantics.

@@ -2408,10 +2408,22 @@
     "syntax_sha256": "e85de0a97777f96e01c1b558cd917404a198bc7ae63a3e0f9c1b2c919c75e2a4",
     "typed": null
   },
+  "sonic-pac-db-example-strings": {
+    "native_sha256": "4ba98d01391ab8f1a46239085a1fc3ac184a4124bc4f3c4b6b977cee9e125195",
+    "statements": 2,
+    "syntax_sha256": "6e63d6fef6eb82ea57a321d061fec9a20d7bd92bbee0d4edfb61ac6e1e3f590c",
+    "typed": null
+  },
   "sonic-pac-db-fields": {
     "native_sha256": "5d7b3d33b1c68209bc60408161f8464a2864d9e7d5848808320c32e47a84346d",
     "statements": 2,
     "syntax_sha256": "b970dbb133a56426c2dc7247d07295d561d5b554db21e14d73eacbf31f6a194b",
+    "typed": null
+  },
+  "sonic-pac-db-fields-strings": {
+    "native_sha256": "94fcb7e2d0185e9deaa37f1dbdd33c309694eb9eab06bdca5ed6d7c67b4140a4",
+    "statements": 2,
+    "syntax_sha256": "1147fd96cae08312c47c356ccf0a5811b53457ffce5965d545c95488f7906ca9",
     "typed": null
   },
   "sonic-policer-bytes-sr-tcm-profile": {
@@ -3489,6 +3501,28 @@
       }
     }
   },
+  "sonic-system-lldp-observed-strings": {
+    "native_sha256": "53581ebde54ee4596e0b7ab7c40b5ecd64415c66e87bd8a2eb3109114587171c",
+    "statements": 2,
+    "syntax_sha256": "fca275a6242054e1ecd0927b90bb42dac9d834456069d568195edc67e0b2e448",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-multiplier": 4,
+            "lldp-port": [
+              {
+                "enabled": true,
+                "name": "Ethernet0"
+              }
+            ],
+            "lldp-timer": 30
+          }
+        }
+      }
+    }
+  },
   "sonic-system-snmp-metadata": {
     "native_sha256": "4394a4a485e7c747c9e0ad28f1f74ca78343a4c4f96d72c644fe619a95ff8598",
     "statements": 2,
@@ -3508,6 +3542,28 @@
     "native_sha256": "755adc8f68d7d5a7688b2f251895bc6e3aaa10eb1e3531903e35a70929d3a0be",
     "statements": 1,
     "syntax_sha256": "5886b85b672e5e76e2d3271c02b7031f713307c30999fd2d9c50c599cf592dd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.221",
+                "port": 514,
+                "sonic-severity": "notice",
+                "transport": "udp",
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-syslog-observed-strings": {
+    "native_sha256": "055e548f19f073e1d8ea393ae45e2a500d54eb8b4832dff8dc04ffdc9e2fe61b",
+    "statements": 1,
+    "syntax_sha256": "3af90ab82dbce0b99f29ab60fc714bf70a90807aedd2726f86d0242aff619f08",
     "typed": {
       "opennv-rosetta:device": {
         "system": {

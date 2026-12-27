@@ -146,7 +146,7 @@ def test_conflicting_db_examples_remain_inspection_only():
 
     rows = json.loads((ROOT / "fixtures/research/sonic.json").read_text())
     cases = [r for r in rows if r["id"].startswith("sonic-pac-db-")]
-    assert len(cases) == 2
+    assert len(cases) == 4
     variants = set()
     for case in cases:
         cfg = json.loads(case["native"])

@@ -1549,3 +1549,7 @@ iosxe-sdwan-omp-advertise-eigrp-ipv6|OMP
 iosxe-sdwan-omp-advertise-isis-ipv4|OMP
 iosxe-sdwan-omp-advertise-isis-ipv6|OMP
 iosxe-sdwan-omp-advertise-ospf-external-ipv4|OMP
+sonic-system-syslog-observed-strings|Syslog
+sonic-system-lldp-observed-strings|LLDP
+sonic-pac-db-example-strings|802.1X and MAB
+sonic-pac-db-fields-strings|802.1X and MAB

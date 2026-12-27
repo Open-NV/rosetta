@@ -23,11 +23,10 @@ JSON booleans and numbers from that typed model. `inspect("sonic", native)`
 retains the exact input string for callers that need the original readback
 representation.
 
-The campaign capture files retain their original readback evidence and status;
-normalization does not rewrite those records or mark their campaign result as
+The campaign capture files retain their original readback evidence and status. Normalization does not rewrite those records or mark their campaign result as
 passed.
 
-## Scope of the four runs
+## Isolated database comparisons
 
 | Isolated run | Exact CONFIG_DB matches | Differences |
 |---|---:|---|
@@ -35,11 +34,26 @@ passed.
 | [Additional settings](../fixtures/captures/sonic/campaigns/sonic-extra-20/manifest.json) | 18 of 20 | The syslog and LLDP scalar types above |
 | [Services and routing](../fixtures/captures/sonic/campaigns/sonic-services-37/manifest.json) | 37 of 37 | None |
 | [Access, QoS and provisioning](../fixtures/captures/sonic/campaigns/sonic-access-36/manifest.json) | 36 of 36 | None |
+| [Research](../fixtures/captures/sonic/campaigns/sonic-research-21/manifest.json) | 21 of 21 | None |
+| [FRR](../fixtures/captures/sonic/campaigns/sonic-frr-26/manifest.json) | 26 of 26 | None at the database layer. Check the [separate routing template findings](sonic-frr.md). |
+| [Services](../fixtures/captures/sonic/campaigns/sonic-services-5/manifest.json) | 5 of 5 | None |
+| [Gateway](../fixtures/captures/sonic/campaigns/sonic-gateway-9/manifest.json) | 9 of 9 | None |
+| [NAT](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json) | 4 of 4 | None |
+| [DHCPv6, PAC and scalar retries](../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json) | 6 of 8 | Two PAC cases returned strings for both numeric fields |
+| Total | 190 of 194 | Four distinct input cases with type changes |
 
-These 121 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+These 194 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 
 ## Database test ledger
 
-Across eight isolated runs of the same VS build, 180 of 182 distinct synthetic inputs exactly matched the projected CONFIG_DB values and JSON types. The two differences were LLDP and the syslog port. [Campaign regression tests](../tests/opennv/test_sonic_capture.py) reconcile every manifest and reject repeated case IDs. [Captured rows and image identities](../fixtures/captures/sonic/) remain available for replay.
+[Campaign regression tests](../tests/opennv/test_sonic_capture.py) reconcile every manifest and reject repeated case IDs. [Captured rows and image identities](../fixtures/captures/sonic/) remain available for replay.
 
 A database match is one stage. The [OSPF rendering checks](sonic-frr.md) found two independent cases in which exact storage did not preserve the intended generated FRR configuration. Review those results separately before relying on the affected templates.
+
+In the last run, both DHCPv6 Interface-ID choices matched. Using the
+originally observed strings for Syslog and LLDP also gave exact matches.
+Both [PAC](sonic-pac.md) spellings stored the 900-second reauthentication
+period and four-client limit as strings. Sending those fields as strings
+gave two exact matches. Redis can store both spellings, so these results
+cannot tell us which the authentication service accepts. PAC database
+configuration remains inspection-only.

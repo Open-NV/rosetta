@@ -1,0 +1,52 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-relay-pac-8",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 2,
+  "cases": [
+    {
+      "case_id": "sonic-relay6-interface-id-true",
+      "status": "passed",
+      "input_sha256": "ae420dd3cf88c76f432c1b3208526c535abef773a5ef3b07520b26cc6a45a302"
+    },
+    {
+      "case_id": "sonic-relay6-interface-id-false",
+      "status": "passed",
+      "input_sha256": "b3d3dc2287a23bf6cb638532d7be3fe9fbad4781d3877fdef9acac32957cedc3"
+    },
+    {
+      "case_id": "sonic-pac-db-example",
+      "status": "failed",
+      "input_sha256": "c2b690656ae7ef2ef8d561aca96a6bb56e203793eec1011ea90fa9b0c3cb411d"
+    },
+    {
+      "case_id": "sonic-pac-db-fields",
+      "status": "failed",
+      "input_sha256": "5d7b3d33b1c68209bc60408161f8464a2864d9e7d5848808320c32e47a84346d"
+    },
+    {
+      "case_id": "sonic-system-syslog-observed-strings",
+      "status": "passed",
+      "input_sha256": "055e548f19f073e1d8ea393ae45e2a500d54eb8b4832dff8dc04ffdc9e2fe61b"
+    },
+    {
+      "case_id": "sonic-system-lldp-observed-strings",
+      "status": "passed",
+      "input_sha256": "53581ebde54ee4596e0b7ab7c40b5ecd64415c66e87bd8a2eb3109114587171c"
+    },
+    {
+      "case_id": "sonic-pac-db-example-strings",
+      "status": "passed",
+      "input_sha256": "4ba98d01391ab8f1a46239085a1fc3ac184a4124bc4f3c4b6b977cee9e125195"
+    },
+    {
+      "case_id": "sonic-pac-db-fields-strings",
+      "status": "passed",
+      "input_sha256": "94fcb7e2d0185e9deaa37f1dbdd33c309694eb9eab06bdca5ed6d7c67b4140a4"
+    }
+  ]
+}
