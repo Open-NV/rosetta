@@ -1,0 +1,65 @@
+{
+  "case_set_id": "eos-routing-native-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "cases": [
+    {
+      "id": "bfd-loopback-intervals",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Loopback30", "mode": "interface", "retries": 6, "retry_delay": 15},
+        {"command": "bfd interval 200 min-rx 250 multiplier 5", "mode": "interface"}
+      ],
+      "expected": ["interface Loopback30", "bfd interval 200 min-rx 250 multiplier 5"],
+      "source": "https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection",
+      "assumption": "EOS documents per-interface transmit and min-rx intervals in milliseconds and a missed-packet multiplier. Values 200/250/5 are non-default and within documented ranges. No routing protocol is bound to this interface, so no BFD session or failure-detection claim is made."
+    },
+    {
+      "id": "isis-passive-loopback",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "router isis EOS-ISIS-LAB", "mode": "isis"},
+        {"command": "net 49.0001.1920.0000.0031.00", "mode": "isis"},
+        {"command": "is-type level-2", "mode": "isis"},
+        {"command": "address-family ipv4 unicast", "mode": "isis-af"},
+        {"command": "exit", "mode": "isis"},
+        {"command": "exit", "mode": "global"},
+        {"command": "interface Loopback31", "mode": "interface"},
+        {"command": "ip address 192.0.2.31/32", "mode": "interface"},
+        {"command": "isis enable EOS-ISIS-LAB", "mode": "interface"},
+        {"command": "isis passive", "mode": "interface"}
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "net 49.0001.1920.0000.0031.00",
+        "is-type level-2",
+        "address-family ipv4 unicast",
+        "interface Loopback31",
+        "ip address 192.0.2.31/32",
+        "isis enable EOS-ISIS-LAB",
+        "isis passive"
+      ],
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "EOS documents one IS-IS instance per VRF, NET configuration, interface activation, and passive-interface behavior. Passive Loopback31 does not send or receive IS-IS packets or form adjacencies. Synthetic identity/address only; no peer or route-convergence claim."
+    },
+    {
+      "id": "nat44-profile-definition",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip access-list EOS-NAT44-SOURCES", "mode": "acl4-routing"},
+        {"command": "10 permit ip 192.0.2.0/24 any", "mode": "acl4-routing"},
+        {"command": "exit", "mode": "global"},
+        {"command": "ip nat profile EOS-NAT44-LAB", "mode": "nat"},
+        {"command": "ip nat source dynamic access-list EOS-NAT44-SOURCES overload", "mode": "nat"}
+      ],
+      "expected": [
+        "ip access-list EOS-NAT44-SOURCES",
+        "10 permit ip 192.0.2.0/24 any",
+        "ip nat profile EOS-NAT44-LAB",
+        "ip nat source dynamic access-list EOS-NAT44-SOURCES overload"
+      ],
+      "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+      "assumption": "EOS documents the named dynamic source-NAT profile and ACL overload rule. The case defines the profile. It omits `ip nat service-profile EOS-NAT44-LAB` to a tunnel and therefore makes no active translation or forwarding claim."
+    }
+  ],
+  "collision_markers": ["EOS-ISIS-LAB", "EOS-NAT44-LAB", "EOS-NAT44-SOURCES", "interface Loopback30", "interface Loopback31"]
+}

@@ -260,6 +260,14 @@ class Projection:
                         "level-2-only" if passive[1] == "level-2" else passive[1],
                     )
                     return True
+        if self.profile == "eos" and line == "isis passive":
+            for process in self.processes.values():
+                row = next(
+                    (x for x in process.get("interface", []) if x["name"] == interface), None
+                )
+                if row is not None:
+                    _put(row, "passive", True)
+                    return True
         if self.profile == "nxos" and line == "medium p2p":
             for process in self.processes.values():
                 row = next(
@@ -390,6 +398,8 @@ def attachments(profile, processes):
                 out.append(f" isis circuit-type {_native_level(row['circuit-type'], profile)}")
             if row.get("network-type") == "point-to-point" and profile == "nxos":
                 out.append(" medium p2p")
+            if row.get("passive") and profile == "eos":
+                out.append(" isis passive")
             if row.get("passive-level") and profile == "nxos":
                 passive_level = _native_level(row["passive-level"], profile)
                 out.append(f" isis passive {passive_level}")
@@ -491,7 +501,7 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
                 row["network-type"] != "point-to-point" or profile not in {"iosxr", "vyos", "nxos"}
             ):
                 raise ConfigError("Invalid IS-IS network type")
-            if "passive" in row and (row["passive"] is not True or profile != "vyos"):
+            if "passive" in row and (row["passive"] is not True or profile not in {"vyos", "eos"}):
                 raise ConfigError("Unsupported IS-IS passive interface")
             if "passive-level" in row and (profile != "nxos" or row["passive-level"] not in LEVELS):
                 raise ConfigError("Unsupported IS-IS passive interface level")

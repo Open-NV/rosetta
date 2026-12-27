@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and summarize one sanitized 16-case cEOS campaign report."""
+"""Validate and summarize a fixed sanitized cEOS campaign report."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ TOP_LEVEL_FIELDS = {
     "overall_status",
     "captured_utc",
 }
+CASE_SET_FIELD = "case_set_id"
 CASE_FIELDS = {
     "id",
     "expected_readback",
@@ -149,8 +150,17 @@ def _check_case(record: Any, plan: dict[str, Any]) -> tuple[list[str], list[str]
 
     cli_status = record["cli_status"]
     status = record["status"]
-    _require(not failed_statuses or cli_status in failed_statuses)
-    _require(not failed_statuses or status != "passed")
+    _require(commands[-1]["status"] == "accepted")
+    if cli_status == "accepted":
+        _require(not failed_statuses and not missing_commands)
+        _require("failed_command_index" not in record)
+    else:
+        _require(failed_statuses == [cli_status])
+        failed = record.get("failed_command_index")
+        _require(type(failed) is int and 0 <= failed < len(plan["steps"]))
+        _require(commands[failed]["status"] == cli_status)
+        _require(all(c["status"] == "accepted" for c in commands[:failed]))
+        _require(all(c["status"] == "not_run" for c in commands[failed + 1 : -1]))
     _require((status == "passed") == (cli_status == "accepted" and not missing))
     _require((status == "readback_mismatch") == (cli_status == "accepted" and bool(missing)))
     _require((status == "cli_rejected") == (cli_status == "cli_rejected"))
@@ -173,7 +183,15 @@ def validate_report(path: Path) -> list[tuple[str, str, list[str], list[str], st
         report = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         raise InvalidReport from None
-    _require(isinstance(report, dict) and set(report) == TOP_LEVEL_FIELDS)
+    _require(
+        isinstance(report, dict)
+        and set(report) in (TOP_LEVEL_FIELDS, TOP_LEVEL_FIELDS | {CASE_SET_FIELD})
+    )
+    case_set_id = report.get(CASE_SET_FIELD, campaign.DEFAULT_CASE_SET_ID)
+    try:
+        _, plans, _ = campaign.get_case_set(case_set_id)
+    except (ValueError, OSError):
+        raise InvalidReport from None
     _require(report["container_name"] == campaign.LAB_NAME)
     _require(report["network_mode"] == "none")
     _require(type(report["campaign_deadline_seconds"]) is int)
@@ -188,9 +206,8 @@ def validate_report(path: Path) -> list[tuple[str, str, list[str], list[str], st
     _require(captured.tzinfo is not None)
     _require(captured.isoformat() == report["captured_utc"])
 
-    plans = campaign.CASES
     cases = report["cases"]
-    _require(isinstance(cases, list) and len(cases) == len(plans) == 16)
+    _require(isinstance(cases, list) and len(cases) == len(plans))
     summary = []
     for record, plan in zip(cases, plans, strict=True):
         missing_readback, missing_commands = _check_case(record, plan)

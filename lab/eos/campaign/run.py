@@ -25,6 +25,8 @@ OWNER_LABEL = "lab-eos"
 RUN_DEADLINE_SECONDS = 900
 COMMAND_TIMEOUT_SECONDS = 30
 MAX_UNAVAILABLE_RETRIES = 2
+DEFAULT_CASE_SET_ID = "eos-campaign-default-v1"
+ROUTING_CASE_SET_PATH = Path(__file__).with_name("routing-cases-v1.json")
 
 
 def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
@@ -322,9 +324,13 @@ MODES = {
     "route-map": r"\(config-route-map-[^)]*\)#",
     "vrf": r"\(config-vrf-[^)]*\)#",
     "ospf": r"\(config-router-ospf[^)]*\)#",
+    "isis": r"\(config-router-isis(?:-EOS-ISIS-LAB)?\)#",
+    "isis-af": r"\(config-router-isis-af(?:-ipv4(?:-unicast)?)?\)#",
     "ipv6-pfx": r"\(config-ipv6-pfx(?:-[^)]*)?\)#",
     "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
+    "acl4-routing": r"\(config-acl-EOS-NAT44-SOURCES\)#",
     "acl6": r"\(config-ipv6-acl-CAMPAIGN-ACL6\)#",
+    "nat": r"\(config-(?:ip-)?nat-profile(?:-EOS-NAT44-LAB)?\)#",
 }
 CONFLICT_TOKENS = (
     "router bgp",
@@ -391,12 +397,50 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
             raise ValueError("campaign readback allowlist failed the static-input check")
 
 
-def initial_config_conflict(config: str) -> str | None:
+def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == DEFAULT_CASE_SET_ID:
+        validate_cases(CASES)
+        return DEFAULT_CASE_SET_ID, CASES, ()
+    if case_set_id != "eos-routing-native-v1":
+        raise ValueError("unknown fixed EOS campaign case set")
+    try:
+        manifest = json.loads(ROUTING_CASE_SET_PATH.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        raise ValueError("fixed EOS campaign manifest is unavailable") from None
+    if (
+        not isinstance(manifest, dict)
+        or set(manifest) != {"case_set_id", "platform_scope", "cases", "collision_markers"}
+        or manifest["case_set_id"] != case_set_id
+        or manifest["platform_scope"] != "Arista EOS documented CLI for a cEOS lab candidate"
+        or not isinstance(manifest["cases"], list)
+        or not isinstance(manifest["collision_markers"], list)
+        or any(
+            not isinstance(marker, str) or not marker for marker in manifest["collision_markers"]
+        )
+    ):
+        raise ValueError("fixed EOS campaign manifest failed static validation")
+    cases = manifest["cases"]
+    validate_cases(cases)
+    for case in cases:
+        if not isinstance(case.get("source"), str) or not case["source"].startswith(
+            "https://www.arista.com/"
+        ):
+            raise ValueError("fixed EOS campaign provenance failed static validation")
+        if not isinstance(case.get("assumption"), str) or not case["assumption"]:
+            raise ValueError("fixed EOS campaign scope failed static validation")
+    return case_set_id, cases, tuple(manifest["collision_markers"])
+
+
+def initial_config_conflict(config: str, markers: tuple[str, ...] = ()) -> str | None:
     lowered = config.lower()
     if re.search(r"(?im)^\s*router\s+bgp\b", config):
         return "pre-existing BGP configuration"
+    if re.search(r"(?im)^\s*router\s+isis\b", config):
+        return "pre-existing IS-IS configuration"
     if any(token.lower() in lowered for token in CONFLICT_TOKENS[1:]):
         return "pre-existing campaign object or VLAN"
+    if any(marker.lower() in lowered for marker in markers):
+        return "pre-existing routing campaign object"
     return None
 
 
@@ -404,7 +448,8 @@ def _parent_header(line: str) -> bool:
     return bool(
         re.match(
             r"^(?:interface\s+|vlan\s+\d+\b|vrf\s+instance\s+|route-map\s+|"
-            r"ip access-list\s+|ipv6 access-list\s+|ipv6 prefix-list\s+|router ospf\s+)",
+            r"ip access-list\s+|ipv6 access-list\s+|ipv6 prefix-list\s+|router ospf\s+|"
+            r"router isis\s+|ip nat profile\s+)",
             line,
             re.IGNORECASE,
         )
@@ -437,18 +482,26 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
     present: set[tuple[str | None, str]] = set()
     actual: list[str] = []
     scope: str | None = None
+    indent = None
     for raw_line in config.splitlines():
         line = raw_line.strip()
         if not line:
             continue
         if line == "!":
-            scope = None
+            if not raw_line[:1].isspace():
+                scope = None
             continue
         if raw_line[:1].isspace():
             if scope is None:
                 continue
+            depth = len(raw_line) - len(raw_line.lstrip())
+            if indent is None:
+                indent = depth
+            if depth != indent:
+                continue
             key = (scope, line)
         elif _parent_header(line):
+            indent = None
             scope = line
             key = (None, line)
         else:
@@ -597,8 +650,10 @@ def save_report(report: dict[str, Any]) -> Path:
     return path
 
 
-def run_campaign(container_id: str) -> tuple[int, Path | None]:
-    validate_cases()
+def run_campaign(
+    container_id: str, case_set_id: str = DEFAULT_CASE_SET_ID
+) -> tuple[int, Path | None]:
+    case_set_id, cases, collision_markers = get_case_set(case_set_id)
     verify_owned_container(container_id)
     deadline = time.monotonic() + RUN_DEADLINE_SECONDS
     cli: CampaignCli | None = None
@@ -606,6 +661,7 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
     report: dict[str, Any] = {
         "container_name": LAB_NAME,
         "network_mode": "none",
+        "case_set_id": case_set_id,
         "campaign_deadline_seconds": RUN_DEADLINE_SECONDS,
         "cases": results,
         "raw_cli_output_retained": False,
@@ -614,11 +670,11 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
         cli = CampaignCli(container_id, deadline)
         cli.command("terminal length 0", "exec", retries=0)
         initial_config = cli.command("show running-config", "exec", retries=0)
-        conflict = initial_config_conflict(initial_config)
+        conflict = initial_config_conflict(initial_config, collision_markers)
         if conflict:
             raise CampaignError(conflict)
 
-        for case in CASES:
+        for case in cases:
             result = new_case_report(case)
             results.append(result)
             failed_step = None
@@ -669,7 +725,7 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
                 raise
 
         running = cli.command("show running-config", "exec", retries=0)
-        for result, case in zip(results, CASES, strict=True):
+        for result, case in zip(results, cases, strict=True):
             actual, missing = filter_readback(running, case["expected"])
             result["readback"] = actual
             result["missing"] = missing
@@ -716,11 +772,15 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
-        print("Usage: python3 lab/eos/campaign/run.py OWNED_CONTAINER_ID", file=sys.stderr)
+    if len(sys.argv) not in (2, 3):
+        print(
+            "Usage: python3 lab/eos/campaign/run.py OWNED_CONTAINER_ID [FIXED_CASE_SET_ID]",
+            file=sys.stderr,
+        )
         return 2
     try:
-        return run_campaign(sys.argv[1])[0]
+        case_set_id = sys.argv[2] if len(sys.argv) == 3 else DEFAULT_CASE_SET_ID
+        return run_campaign(sys.argv[1], case_set_id)[0]
     except (CampaignError, OSError, subprocess.SubprocessError) as exc:
         detail = str(exc) if isinstance(exc, CampaignError) else type(exc).__name__
         print(f"EOS campaign refused: {detail}", file=sys.stderr)

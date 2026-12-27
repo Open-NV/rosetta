@@ -22,6 +22,7 @@ Commands:
   start    create/start the isolated cEOS container and capture CLI readback
   routing  run an isolated cEOS routing/BGP configuration readback variant
   campaign run additional VLAN, routing, ACL and gateway readbacks on a fresh guest
+  campaign-routing run the separate BFD, passive IS-IS and NAT profile definition cases
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   policy   run a fresh isolated two-way BGP prefix-policy peer campaign
   status   inspect only the recorded container after ownership checks
@@ -191,6 +192,18 @@ run_configuration() {
       return "$campaign_status"
     fi
   fi
+  if [[ "$mode" == 'campaign-routing' ]]; then
+    local campaign_log="$CACHE_ROOT/routing-campaign-session.log"
+    if run_bounded 600 "$campaign_log" python3 \
+      "$SCRIPT_DIR/campaign/run.py" "$cid" eos-routing-native-v1; then
+      echo "EOS routing feature readbacks matched the fixed allowlists."
+      return 0
+    else
+      local campaign_status=$?
+      echo 'EOS routing feature campaign stopped or has unmatched cases. Review private results in the EOS cache.' >&2
+      return "$campaign_status"
+    fi
+  fi
   if [[ "$mode" == 'routing' || "$mode" == 'peer' ]]; then
     local routing_capture_dir="$CAPTURE_DIR/routing"
     mkdir -p "$routing_capture_dir"
@@ -250,7 +263,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -273,7 +286,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -360,7 +373,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'policy' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'policy' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -396,6 +409,7 @@ case "$command_name" in
   peer) start_container peer ;;
   policy) start_container policy ;;
   campaign) start_container campaign ;;
+  campaign-routing) start_container campaign-routing ;;
   status)
     need_cmd docker
     cid="$(owned_container_id)"

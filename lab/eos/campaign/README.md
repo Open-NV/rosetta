@@ -27,3 +27,9 @@ Run the offline checks from the repository root.
 [Trial 7](../../../fixtures/captures/eos/campaign/trial-7.json) added a routed Ethernet2 baseline and independent inbound IPv4 and IPv6 ACL cases. Both bindings matched on Ethernet2. Vlan110 rejected the same commands with `unavailable_command` on three attempts each. The CLI accepted `no shutdown` on Ethernet2 and the explicit line did not appear in the filtered readback. Keep that mismatch even if the device suppresses its default. Traffic enforcement and operational port state still need independent checks.
 
 Run `.venv/bin/python lab/eos/campaign/validate_report.py LOCAL_REPORT_PATH` before retaining a report from this 16-case plan. It checks the exact command allowlist, readback lines and failure categories without printing unrecognized values.
+
+## Separate routing-feature readback set
+
+`bash lab/eos/run.sh campaign-routing` runs the fixed `eos-routing-native-v1` set in its own fresh, network-isolated guest. It checks a non-default interface BFD interval, a passive loopback IS-IS configuration, and an unbound EOS NAT44 profile definition. Its exact command and readback allowlists are in [routing-cases-v1.json](routing-cases-v1.json); each case includes an official Arista source and its scope limitation. This set does not change the existing `campaign` case list or older report interpretation.
+
+The BFD values are configuration readback only. The test creates no BFD session. The IS-IS interface is passive, so it sends and receives no IS-IS packets and forms no adjacency. The NAT profile is not attached with `ip nat service-profile`, so it does not enable address translation. The report includes a distinct `case_set_id`; validate it with the same report validator before retaining it. No guest, device, or traffic test has been run for this set.
