@@ -1014,3 +1014,65 @@ nxos-rapid-pvst-priority|STP
 nxos-mst-mode|STP
 iosxe-sdwan-cdp-global|CDP
 iosxe-sdwan-cdp-port|CDP
+eos-management-vrf-http-api|Management VRF
+eos-console-ssh-idle-timeout|Console and VTY
+eos-local-user-role-reference|Local users and RBAC
+eos-aaa-local-fallback|AAA method lists
+eos-radius-server-group|RADIUS
+eos-tacacs-server-group|TACACS+
+eos-ssh-session-limit|SSH
+eos-config-session-description|Configuration transactions
+eos-netconf-management-enable|NETCONF
+eos-restconf-management-enable|RESTCONF
+eos-span-filtered-local-mirror|SPAN and ERSPAN
+eos-storm-control-unknown-unicast|Storm control
+eos-twamp-light-reflector|Active probes
+eos-loopback-description|Loopback
+eos-private-vlan-isolated|Private VLAN
+eos-static-fdb-entry|Bridging and FDB
+eos-stp-edge-bpdu-guard|STP edge protection
+eos-storm-control-broadcast|Storm control
+eos-dot1x-authenticator-baseline|802.1X and MAB
+eos-dhcp-snooping-option82|DHCP snooping
+eos-ip-source-guard|ARP inspection and IP source guard
+eos-ipv6-neighbor-advertisement-timers|Neighbor discovery
+eos-dhcpv4-synthetic-scope|DHCP server
+eos-dhcpv6-subnet-dns|DHCPv6
+eos-dynamic-nat-overload-profile|NAT44
+eos-urpf-loose-mode|Reverse path validation
+eos-pbr-class-and-policy|Policy-based routing
+eos-bgp-ecmp-limit|ECMP and hashing
+eos-bfd-profile-intervals|BFD
+eos-rip-v2-interface|RIP and RIPng
+eos-ospfv3-interface|OSPFv3
+eos-ospfv3-stub-area|OSPF areas
+eos-isis-net-and-interface|IS-IS
+eos-isis-ti-lfa-link-protection|IGP fast reroute
+eos-isis-redistribute-connected|Redistribution
+eos-bgp-community-list|Community sets
+eos-bgp-as-path-list|AS path lists
+eos-bgp-flowspec-family|FlowSpec
+eos-bgp-link-state-af|Link state
+eos-srv6-default-vrf-local-address|SRv6
+eos-ipsec-key-length-check|IPsec and IKE
+eos-mac-address-learning-aging|Bridging and FDB
+eos-neighbor-discovery-ra-60|Neighbor discovery
+eos-ospfv3-passive-interface|OSPFv3
+eos-isis-passive-interface|IS-IS
+eos-isis-ipv6-multitopology|IS-IS
+eos-flow-spec-counter-poll|FlowSpec
+eos-bgp-maximum-paths-aspath-relax|ECMP and hashing
+eos-private-vlan-promiscuous|Private VLAN
+eos-ospfv3-area-range|OSPF areas
+eos-pbr-ipv6-policy|Policy-based routing
+eos-bgp-flow-spec-interface-enable|FlowSpec
+eos-mgmt-ssh-access-list|SSH
+eos-restconf-vrf-context|RESTCONF
+eos-netconf-vrf-context|NETCONF
+eos-dhcp-server-global-domain|DHCP server
+eos-isis-metric-interface|IS-IS
+eos-rpki-cache-reference|RPKI
+eos-sr-policy-static-candidate|SR policy and PCEP
+eos-dns-proxy-disable|DNS proxy and forwarding
+eos-event-handler-echo-onboot|Event automation
+eos-https-client-certificate-request|TLS and trust

@@ -621,5 +621,439 @@
     "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
     "assumption": "EOS PFC candidate enables no-drop behavior for priority 5. PFC requires matching peer, QoS classification, buffer, and DCBX settings. Use only on supported lossless traffic paths.",
     "native": "interface Ethernet1\n   priority-flow-control priority 5 no-drop\n"
+  },
+  {
+    "id": "eos-management-vrf-http-api",
+    "feature": "management-vrf",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37 API server configuration example. This selects a VRF for the HTTP commands API. The VRF must have usable addressing and routes before a remote client can connect.",
+    "native": "management api http-commands\n   vrf MGMT-LAB\n      protocol https\n"
+  },
+  {
+    "id": "eos-console-ssh-idle-timeout",
+    "feature": "console-and-vty",
+    "source": "https://www.arista.com/en/um-eos/eos-connection-management",
+    "assumption": "EOS 4.37 session management example. Applies a finite idle timeout to console and SSH sessions. Verify local policy and release-specific command availability before deployment.",
+    "native": "management console\n   idle-timeout 30\nmanagement ssh\n   idle-timeout 30\n"
+  },
+  {
+    "id": "eos-local-user-role-reference",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "EOS role assignment for a synthetic unprovisioned account. No credential or authentication policy is supplied. Offline parsing only. Never replay this partial account definition.",
+    "native": "username lab-operator privilege 5 role network-operator\n"
+  },
+  {
+    "id": "eos-aaa-local-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "EOS 4.37 AAA login method-list syntax. Uses local authentication only and avoids changing an active remote access path. Test named/default-list precedence on the target release.",
+    "native": "aaa authentication login default local\n"
+  },
+  {
+    "id": "eos-radius-server-group",
+    "feature": "radius",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "EOS RADIUS server-group example using a documentation-only address. No shared secret is included. The group is not attached to an authentication method list.",
+    "native": "radius-server host 192.0.2.50\naaa group server radius LAB-RADIUS\n   server 192.0.2.50\n"
+  },
+  {
+    "id": "eos-tacacs-server-group",
+    "feature": "tacacs",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "EOS TACACS+ server-group syntax with a documentation-only server address. No key is included and the group is not bound to login or command authorization.",
+    "native": "tacacs-server host 192.0.2.51\naaa group server tacacs+ LAB-TACACS\n   server 192.0.2.51\n"
+  },
+  {
+    "id": "eos-ssh-session-limit",
+    "feature": "ssh",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "The SSH management context can constrain total and per-host connections. Verify the limits with independent clients and console recovery in a disposable lab.",
+    "native": "management ssh\n   connection limit 20 per-host 4\n"
+  },
+  {
+    "id": "eos-config-session-description",
+    "feature": "configuration-transactions",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS configuration sessions are staged and committed separately. The named session is illustrative and left uncommitted. Session commit replaces running-config with the session snapshot plus edits, so concurrency behavior needs explicit review.",
+    "native": "configure session LAB-CHECK description documentation-only\n"
+  },
+  {
+    "id": "eos-netconf-management-enable",
+    "feature": "netconf",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37 documents the NETCONF API management mode. This enables the API configuration node only. Transport and authentication requirements remain release and policy dependent.",
+    "native": "management api netconf\n"
+  },
+  {
+    "id": "eos-restconf-management-enable",
+    "feature": "restconf",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37 documents the RESTCONF API management mode. This enables the API configuration node only. Transport and authentication requirements remain release and policy dependent.",
+    "native": "management api restconf\n"
+  },
+  {
+    "id": "eos-span-filtered-local-mirror",
+    "feature": "span-and-erspan",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS local port-mirroring example using a synthetic ACL and unused lab ports. Port availability and mirror-session limits vary by hardware. Validate source and destination selection before applying.",
+    "native": "ip access-list LAB-MIRROR\n   10 permit ip 192.0.2.0/24 any\n   20 deny ip any any\nmonitor session LAB-MIRROR source ethernet 1 rx ip access-group LAB-MIRROR\nmonitor session LAB-MIRROR destination ethernet 2\n"
+  },
+  {
+    "id": "eos-storm-control-unknown-unicast",
+    "feature": "storm-control",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS documentation shows threshold-based storm control and show storm-control readback. The threshold is synthetic and platform capacity/units affect the programmed hardware value.",
+    "native": "interface ethernet 3\n   storm-control unknown-unicast level pps 1000\n"
+  },
+  {
+    "id": "eos-twamp-light-reflector",
+    "feature": "active-probes",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS documents TWAMP Light for active path measurement and IS-IS delay input. Exact reflector profile and interface requirements vary by EOS release. This is a protocol enablement candidate only.",
+    "native": "twamp\n   twamp-light\n"
+  },
+  {
+    "id": "eos-loopback-description",
+    "feature": "loopback",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS loopback interface and address example uses a documentation-only prefix. A loopback remains local and does not imply route advertisement.",
+    "native": "interface loopback 10\n   description LAB-ROUTER-ID\n   ip address 192.0.2.10/32\n"
+  },
+  {
+    "id": "eos-private-vlan-isolated",
+    "feature": "private-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS private VLAN example is platform dependent and requires forwarding-ID feature/profile prerequisites. The manual notes some changes require reboot. Synthetic VLAN IDs are used.",
+    "native": "vlan 100\n   private-vlan primary\n   private-vlan association 101\nvlan 101\n   private-vlan isolated\ninterface ethernet 3\n   switchport mode private-vlan host\n   switchport private-vlan host-association 100 101\n"
+  },
+  {
+    "id": "eos-static-fdb-entry",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS static MAC table entry uses a locally administered synthetic MAC and lab VLAN. Interface and VLAN must exist. Forwarding behavior should be checked on the selected platform.",
+    "native": "mac address-table static 0200.0000.0010 vlan 100 interface ethernet 3\n"
+  },
+  {
+    "id": "eos-stp-edge-bpdu-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+    "assumption": "EOS documents BPDU Guard on portfast/edge ports. The example is for a lab edge port. Receiving BPDUs may put the port into an error-disabled state.",
+    "native": "interface ethernet 3\n   spanning-tree portfast\n   spanning-tree bpduguard enable\n"
+  },
+  {
+    "id": "eos-storm-control-broadcast",
+    "feature": "storm-control",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS broadcast storm-control threshold is synthetic and applies to inbound traffic. Hardware accounting and exact threshold support depend on platform and interface type.",
+    "native": "interface ethernet 3\n   storm-control broadcast level pps 1000\n"
+  },
+  {
+    "id": "eos-dot1x-authenticator-baseline",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+    "assumption": "EOS dot1x configuration requires a reachable RADIUS service and client policy for operational authentication. The example enables system support but does not attach an access policy or alter a port.",
+    "native": "dot1x system-auth-control\n"
+  },
+  {
+    "id": "eos-dhcp-snooping-option82",
+    "feature": "dhcp-snooping",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS DHCP snooping needs global enablement, Option 82, a configured VLAN, and relay for the documented operational path. This fragment enables only global state and option insertion.",
+    "native": "ip dhcp snooping\nip dhcp snooping information option\n"
+  },
+  {
+    "id": "eos-ip-source-guard",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS documents IP source guard for Layer 2 access ports, with DHCP snooping or static bindings as prerequisites. Hardware and VLAN support are platform specific. This is a lab interface candidate.",
+    "native": "interface ethernet 3\n   ip verify source\n"
+  },
+  {
+    "id": "eos-ipv6-neighbor-advertisement-timers",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "EOS IPv6 neighbor-discovery settings are interface scoped. The documentation prefix is reserved for examples. Router advertisements require a routed IPv6 interface and should be checked against release syntax.",
+    "native": "interface vlan 100\n   ipv6 address 2001:db8:100::1/64\n   ipv6 nd ra interval 30\n"
+  },
+  {
+    "id": "eos-dhcpv4-synthetic-scope",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS DHCP server subnet/range and DNS syntax from the current manual. The documentation-only subnet is isolated. Do not enable on a shared L2 segment without checking for an existing DHCP server.",
+    "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.120\n      dns server ipv4 192.0.2.53\n      default-gateway 192.0.2.1\n"
+  },
+  {
+    "id": "eos-dhcpv6-subnet-dns",
+    "feature": "dhcpv6",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS DHCPv6 server is stateful/stateless per subnet and clients require suitable IPv6 router advertisements. Example values use RFC 3849 documentation space and do not imply a working client service.",
+    "native": "dhcp server\n   subnet 2001:db8:100::/64\n      dns server ipv6 2001:db8:100::53\n"
+  },
+  {
+    "id": "eos-dynamic-nat-overload-profile",
+    "feature": "nat44",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS dynamic source NAT overload needs routed inside/outside interfaces and suitable ACL/pool policy. The profile uses a documentation-only source address and is not attached to an interface.",
+    "native": "ip access-list LAB-NAT-SOURCES\n   10 permit ip 192.0.2.0/24 any\nip nat profile LAB-PAT\n   ip nat source dynamic access-list LAB-NAT-SOURCES overload\n"
+  },
+  {
+    "id": "eos-urpf-loose-mode",
+    "feature": "reverse-path-validation",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS uRPF loose mode validates a return route without requiring it on the ingress interface. It can drop traffic when route state is incomplete. Apply only to a lab interface after route review.",
+    "native": "interface vlan 100\n   ip verify unicast source reachable-via any\n"
+  },
+  {
+    "id": "eos-pbr-class-and-policy",
+    "feature": "policy-based-routing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "EOS PBR uses ACL-backed class maps, a type pbr policy map, and interface service-policy attachment. The next hop is documentation-only. Hardware capability and next-hop reachability must be verified.",
+    "native": "ip access-list LAB-PBR-MATCH\n   10 permit ip 192.0.2.0/24 any\nclass-map type pbr match-any LAB-PBR-CLASS\n   match ip access-group LAB-PBR-MATCH\npolicy-map type pbr LAB-PBR\n   class LAB-PBR-CLASS\n      set nexthop 192.0.2.254\ninterface vlan 100\n   service-policy type pbr input LAB-PBR\n"
+  },
+  {
+    "id": "eos-bgp-ecmp-limit",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP maximum-paths controls parallel paths and ECMP installation. The configured value is a lab candidate. Hardware path limits and route attribute equality determine effective multipath.",
+    "native": "router bgp 64512\n   maximum-paths 4 ecmp 8\n"
+  },
+  {
+    "id": "eos-bfd-profile-intervals",
+    "feature": "bfd",
+    "source": "https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection",
+    "assumption": "EOS BFD timers are configured globally or on an interface. Interface values override global values. This fragment configures timers only and forms no session without protocol enablement and a reachable peer.",
+    "native": "interface ethernet 3\n   bfd interval 300 min-rx 300 multiplier 3\n"
+  },
+  {
+    "id": "eos-rip-v2-interface",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "EOS RIP example uses a documentation-only IPv4 network and passive interface to avoid forming an adjacency. Confirm the target release includes RIP support.",
+    "native": "router rip\n   network 192.0.2.0/24\n   passive-interface default\n"
+  },
+  {
+    "id": "eos-ospfv3-interface",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS OSPFv3 is independent of OSPFv2 and requires a 32-bit router ID. The interface is an isolated documentation-only lab SVI and requires a compatible peer for adjacency.",
+    "native": "ipv6 router ospf 10\n   router-id 192.0.2.10\ninterface vlan 100\n   ipv6 address 2001:db8:100::1/64\n   ipv6 ospf 10 area 0.0.0.0\n"
+  },
+  {
+    "id": "eos-ospfv3-stub-area",
+    "feature": "ospf-areas",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS OSPFv3 area 45 stub example follows the manual. All routers in the area must agree on area type. This config does not create peers or routes.",
+    "native": "ipv6 router ospf 10\n   router-id 192.0.2.10\n   area 45 stub\n"
+  },
+  {
+    "id": "eos-isis-net-and-interface",
+    "feature": "is-is",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS IS-IS example uses a documentation NET and one interface. NET and interface addressing must be unique and consistent with the intended lab topology.",
+    "native": "router isis LAB\n   net 49.0001.0000.0000.0010.00\n   address-family ipv4 unicast\ninterface ethernet 3\n   isis enable LAB\n"
+  },
+  {
+    "id": "eos-isis-ti-lfa-link-protection",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS documents IS-IS TI-LFA link protection. Operational repair paths require an eligible topology and segment-routing configuration. Exact family/platform prerequisites must be checked.",
+    "native": "router isis LAB\n   address-family ipv4 unicast\n      fast-reroute ti-lfa mode link-protection\n"
+  },
+  {
+    "id": "eos-isis-redistribute-connected",
+    "feature": "redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS supports redistribution in protocol address-family configuration. This candidate uses a named route-map to constrain the export. Confirm exact source protocol and direction on the target release.",
+    "native": "route-map LAB-REDIST permit 10\n   match ip address prefix-list LAB-PREFIXES\nip prefix-list LAB-PREFIXES seq 10 permit 192.0.2.0/24\nrouter isis LAB\n   address-family ipv4 unicast\n      redistribute connected route-map LAB-REDIST\n"
+  },
+  {
+    "id": "eos-bgp-community-list",
+    "feature": "community-sets",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS community-list syntax is used by route maps to match BGP communities. The test value is synthetic and no policy is attached to a live neighbor.",
+    "native": "ip community-list standard LAB-COMMUNITY permit 64512:100\nroute-map LAB-COMMUNITY-MATCH permit 10\n   match community LAB-COMMUNITY\n"
+  },
+  {
+    "id": "eos-bgp-as-path-list",
+    "feature": "as-path-lists",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS AS-path access-list is a policy match object for BGP routes. It is not attached to an import/export policy in this fixture.",
+    "native": "ip as-path access-list LAB-AS-PATH permit ^64512$\nroute-map LAB-AS-MATCH permit 10\n   match as-path LAB-AS-PATH\n"
+  },
+  {
+    "id": "eos-bgp-flowspec-family",
+    "feature": "flowspec",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP FlowSpec requires multi-agent routing and TCAM support/profile prerequisites. The manual lists platform and scale limitations. This enables AFI only and applies no rule to traffic.",
+    "native": "router bgp 64512\n   address-family flow-spec ipv4\n"
+  },
+  {
+    "id": "eos-bgp-link-state-af",
+    "feature": "link-state",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP link-state AF capability and peer activation depend on release and routing-model support. The fragment only enters the AF and does not establish an external session.",
+    "native": "router bgp 64512\n   address-family link-state\n"
+  },
+  {
+    "id": "eos-srv6-default-vrf-local-address",
+    "feature": "srv6",
+    "source": "https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6",
+    "assumption": "EOS SRv6 is documented for specific platform families and may require a TCAM profile feature. This enables a documentation-only local address in the default VRF but does not create a locator or forwarding path.",
+    "native": "router srv6\n   vrf default\n      local address 2001:db8:ffff::1\n"
+  },
+  {
+    "id": "eos-ipsec-key-length-check",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS IPsec documents IKE/SA policies and a key-length alignment control. This safe global setting includes no credentials, keys, peers, or tunnel and does not establish a VPN.",
+    "native": "ip security\n   encryption key-length aligned\n"
+  },
+  {
+    "id": "eos-mac-address-learning-aging",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS bridge-table aging applies globally and affects learned MAC retention. The short lab interval is for an isolated test only. The same feature already has a separate static-FDB candidate.",
+    "native": "mac address-table aging-time 300\n"
+  },
+  {
+    "id": "eos-neighbor-discovery-ra-60",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "EOS IPv6 ND documentation defines the RA transmission interval on routed VLAN interfaces. Setting an interval advertises the configured IPv6 prefix. Verify the intended host SLAAC/default-router behavior first.",
+    "native": "interface vlan 100\n   ipv6 address 2001:db8:100::1/64\n   ipv6 nd ra interval 60\n"
+  },
+  {
+    "id": "eos-ospfv3-passive-interface",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS OSPFv3 passive-interface prevents protocol packets on the selected interface while retaining connected prefix advertisement behavior. Verify exact interface command availability in the target release.",
+    "native": "ipv6 router ospf 10\n   router-id 192.0.2.10\n   passive-interface vlan 100\n"
+  },
+  {
+    "id": "eos-isis-passive-interface",
+    "feature": "is-is",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS IS-IS passive interface variation prevents adjacency formation on the configured interface. The named interface must exist and the routing instance must be in the intended VRF.",
+    "native": "router isis LAB\n   passive-interface ethernet 4\n"
+  },
+  {
+    "id": "eos-isis-ipv6-multitopology",
+    "feature": "is-is",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS IS-IS interface multi-topology IPv6 example is documented. Multi-topology behavior requires matching configuration on adjacent routers. This is a separate IPv6 variation of the IS-IS family.",
+    "native": "interface ethernet 4\n   isis multi-topology address-family ipv6 unicast\n"
+  },
+  {
+    "id": "eos-flow-spec-counter-poll",
+    "feature": "flowspec",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS FlowSpec counter polling is documented for intervals 30–300 seconds. Requires supported multi-agent and TCAM configuration. Counters are periodic and consume hardware resources.",
+    "native": "router bgp 64512\n   address-family flow-spec ipv4\n      flow-spec counters poll interval 60 seconds\n"
+  },
+  {
+    "id": "eos-bgp-maximum-paths-aspath-relax",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP multipath relax allows eligible eBGP paths with same-length differing AS paths to be considered for ECMP. It can change forwarding path selection and should be lab-tested with explicit route attributes.",
+    "native": "router bgp 64512\n   bgp bestpath as-path multipath-relax\n   maximum-paths 4\n"
+  },
+  {
+    "id": "eos-private-vlan-promiscuous",
+    "feature": "private-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS private VLAN promiscuous-port mapping requires configured primary/secondary VLANs and platform prerequisites. Some profile changes require reboot. This example is a separate port role variation.",
+    "native": "interface ethernet 4\n   switchport mode private-vlan promiscuous\n   switchport private-vlan mapping 100 101\n"
+  },
+  {
+    "id": "eos-ospfv3-area-range",
+    "feature": "ospf-areas",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS OSPFv3 area range summarizes prefixes on an ABR. This documentation-only prefix is not advertised unless matching area topology and routes exist.",
+    "native": "ipv6 router ospf 10\n   router-id 192.0.2.10\n   area 10 range 2001:db8:100::/48\n"
+  },
+  {
+    "id": "eos-pbr-ipv6-policy",
+    "feature": "policy-based-routing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "EOS PBR includes IPv6 support on supported routable interfaces. This is a separate IPv6 policy variation. Class-map and next-hop hardware support must be verified on the platform.",
+    "native": "ipv6 access-list LAB-PBR-V6\n   10 permit ipv6 2001:db8:100::/64 any\nclass-map type pbr match-any LAB-PBR-V6-CLASS\n   match ipv6 access-group LAB-PBR-V6\npolicy-map type pbr LAB-PBR-V6\n   class LAB-PBR-V6-CLASS\n      set nexthop 2001:db8:ffff::1\n"
+  },
+  {
+    "id": "eos-bgp-flow-spec-interface-enable",
+    "feature": "flowspec",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS manual says FlowSpec must be explicitly enabled on routed interfaces and enables IPv4 and IPv6 together. This is a local interface variation with TCAM/profile prerequisites. No policy rule is supplied.",
+    "native": "interface ethernet 5\n   flow-spec ipv4 ipv6\n"
+  },
+  {
+    "id": "eos-mgmt-ssh-access-list",
+    "feature": "ssh",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS applies a service ACL to inbound management SSH. This reference requires a separately defined ACL permitting the management source. Attachment can cause lockout. Use a disposable lab with console recovery.",
+    "native": "management ssh\n   ip access-group LAB-SSH-SOURCES in\n"
+  },
+  {
+    "id": "eos-restconf-vrf-context",
+    "feature": "restconf",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS RESTCONF has a distinct management API configuration mode and can be assigned a VRF. The named VRF is synthetic. Verify transport behavior and route reachability before enabling a listener.",
+    "native": "management api restconf\n   vrf MGMT-LAB\n"
+  },
+  {
+    "id": "eos-netconf-vrf-context",
+    "feature": "netconf",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS NETCONF configuration is documented independently from RESTCONF and management HTTP commands. This fragment is limited to the API node and synthetic VRF selection. Client transport setup is outside scope.",
+    "native": "management api netconf\n   vrf MGMT-LAB\n"
+  },
+  {
+    "id": "eos-dhcp-server-global-domain",
+    "feature": "dhcp-server",
+    "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
+    "assumption": "EOS DHCP server global DNS/domain options affect DHCP clients in configured subnets. Documentation-only values are used. No active interface or subnet is attached in this global options variation.",
+    "native": "dhcp server\n   dns server ipv4 192.0.2.53\n   dns domain name ipv4 lab.example.invalid\n"
+  },
+  {
+    "id": "eos-isis-metric-interface",
+    "feature": "is-is",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS IS-IS interface metric is configured per interface and affects route costs. The metric value is illustrative and may need adjustment to the deployed topology.",
+    "native": "interface ethernet 4\n   isis metric 30\n"
+  },
+  {
+    "id": "eos-rpki-cache-reference",
+    "feature": "rpki",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222",
+    "assumption": "Arista's official advisory shows an RPKI cache configured under BGP. The cache address is documentation-only and the fragment does not establish transport or origin validation. RPKI cache connectivity and software release need review.",
+    "native": "router bgp 64512\n   rpki cache LAB-RPKI\n      host 192.0.2.60\n"
+  },
+  {
+    "id": "eos-sr-policy-static-candidate",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "EOS documents local SR-MPLS policy configuration for DCS-7500 and DCS-7280 families and explicitly states that PCEP is unsupported. This synthetic policy requires a supported platform, valid BSID, and resolvable label path.",
+    "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 192.0.2.20 color 100\n         binding-sid 16020\n         path-group preference 100\n            segment-list label-stack 16001 16020\n"
+  },
+  {
+    "id": "eos-dns-proxy-disable",
+    "feature": "dns-proxy-and-forwarding",
+    "source": "https://www.arista.com/en/support/advisories-notices/security-advisory/12135-security-advisory-61",
+    "assumption": "Arista's advisory identifies `ip domain proxy` as the EOS DNS proxy control. This synthetic negative configuration keeps EOS from answering proxy queries. DNS forwarding behavior still depends on the local resolver configuration.",
+    "native": "no ip domain proxy\n"
+  },
+  {
+    "id": "eos-event-handler-echo-onboot",
+    "feature": "event-automation",
+    "source": "https://www.arista.com/en/um-eos/eos-command-line-interface-cli",
+    "assumption": "EOS event handlers can run one Bash command on a documented trigger. The action is a harmless echo for an isolated lab and can run when leaving handler configuration mode as well as on boot. Do not replace it with an unreviewed command.",
+    "native": "event-handler LAB-ECHO\n   action bash echo LAB_EVENT\n   trigger onboot\n"
+  },
+  {
+    "id": "eos-https-client-certificate-request",
+    "feature": "tls-and-trust",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS HTTPS API can be configured to request an X.509 client certificate. This only enables certificate request behavior. No private key, trust anchor, certificate, or client-authentication policy is included, so test certificate validation separately.",
+    "native": "management api http-commands\n   protocol https certificate\n"
   }
 ]

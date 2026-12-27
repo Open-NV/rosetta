@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **88** have primary examples, **43** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **133** have primary examples, **43** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -30,19 +30,19 @@ Example links open the first case in each group. Vector includes independent exp
 | Clock | V | — | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1294) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
-| Management VRF | V | — | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | — | — | — | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | — | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | — | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | — | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | — | [Path](../schema/search.md#match-eos-tacacs) | — | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | — | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | P | — | — | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| Management VRF | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
+| Console and VTY | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
+| Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Inspect 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
+| AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | [Inspect 1](../../fixtures/research/eos.json#L647) | Login, exec, commands, accounting, named/default and fallback |
+| RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | [Inspect 1](../../fixtures/research/eos.json#L654) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | V | — | [Path](../schema/search.md#match-eos-tacacs) | [Inspect 1](../../fixtures/research/eos.json#L661) | Legacy hosts, named groups, deadtime and command authorization |
+| SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | [Inspect 2](../../fixtures/research/eos.json#L668) | Version, source filtering, idle timeout, host key references and algorithms |
+| TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
-| Configuration transactions | V | — | — | — | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Event automation | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -50,8 +50,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | V | — | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | V | — | — | — | Data paths, media types, PATCH, DELETE and errors |
+| NETCONF | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L682) | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L689) | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L549) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L542) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L556) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -64,9 +64,9 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | V | — | — | [Vector 2](../../fixtures/typed/eos.json#L1153) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-eos-sflow) | [Inspect 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | — | — | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | P | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 1](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
-| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | — | — | Numbered, host routes, secondary addresses, VRF, source use |
+| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | — | [Inspect 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | [local-readback 88](#source-88) | — | [Strict 1](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 96](#source-96) | [Path](../schema/search.md#match-eos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/eos.json#L963) · [Strict 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
@@ -110,11 +110,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Trunk VLANs | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-trunk-vlans) | [Vector 9](../../fixtures/typed/eos.json#L1758) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | [local-readback 222](#source-222) | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | P | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | — | — | — | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Private VLAN | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L724) | Isolated, community, promiscuous, associations and trunk mapping |
+| Bridging and FDB | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | V | — | [Path](../schema/search.md#match-eos-stp) | [Inspect 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | — | [Path](../schema/search.md#match-eos-stp-edge-protection) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | — | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| STP edge protection | V | — | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Inspect 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Storm control | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | — | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-eos-lldp) | [Vector 5](../../fixtures/typed/eos.json#L1205) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | — | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Inspect 1](../../fixtures/research/eos.json#L38) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
@@ -122,9 +122,9 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L157) | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | — | — | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | — | — | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| 802.1X and MAB | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L752) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| DHCP snooping | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L759) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L766) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
@@ -135,20 +135,20 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | V | [documented 61](#source-61) | — | [Vector 2](../../fixtures/typed/eos.json#L937) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-ipv4-addressing) | [Vector 3](../../fixtures/typed/eos.json#L1499) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-ipv6-addressing) | [Vector 2](../../fixtures/typed/eos.json#L1562) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L773) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L1604) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | P | — | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L780) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2387) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | P | — | [Path](../schema/search.md#match-eos-dhcpv6) | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
+| DHCPv6 | P | — | [Path](../schema/search.md#match-eos-dhcpv6) | [Inspect 1](../../fixtures/research/eos.json#L787) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DNS proxy and forwarding | ? | — | — | [Inspect 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1029) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | [Path](../schema/search.md#match-eos-anycast-gateway) | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | — | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | P | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -156,21 +156,21 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2011) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | P | — | [Path](../schema/search.md#match-eos-policy-based-routing) | — | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | — | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-eos-bfd) | — | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | — | — | — | Versions, default origination, authentication, passive, offset and timers |
+| Policy-based routing | P | — | [Path](../schema/search.md#match-eos-policy-based-routing) | [Inspect 2](../../fixtures/research/eos.json#L808) | Source, destination, marks, next-hop groups, tracking and local traffic |
+| ECMP and hashing | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| BFD | V | — | [Path](../schema/search.md#match-eos-bfd) | [Inspect 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| RIP and RIPng | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L513) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPFv3 | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L836) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | [Inspect 2](../../fixtures/research/eos.json#L843) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | — | [Path](../schema/search.md#match-eos-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | [Path](../schema/search.md#match-eos-redistribution) | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| IS-IS | V | — | [Path](../schema/search.md#match-eos-is-is) | [Inspect 4](../../fixtures/research/eos.json#L850) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IGP fast reroute | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| Redistribution | V | — | [Path](../schema/search.md#match-eos-redistribution) | [Inspect 1](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 220](#source-220) · [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L744) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | — | [Path](../schema/search.md#match-eos-community-sets) | — | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | — | [Path](../schema/search.md#match-eos-as-path-lists) | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Community sets | V | — | [Path](../schema/search.md#match-eos-community-sets) | [Inspect 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | — | [Path](../schema/search.md#match-eos-as-path-lists) | [Inspect 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | [local-readback 222](#source-222) | — | [Vector 7](../../fixtures/typed/eos.json#L588) · [Strict 3](../../fixtures/research/eos.json#L248) · [Inspect 2](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
@@ -189,10 +189,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Origination | V | [local-readback 88](#source-88) · [local-control-plane 219](#source-219) | — | [Vector 3](../../fixtures/typed/eos.json#L2286) · [Strict 1](../../fixtures/research/eos.json#L423) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-eos-route-reflection) | [Inspect 1](../../fixtures/research/eos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | V | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| RPKI | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1025) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | — | — | — | Match components, address families, validation, actions and TCAM distribution |
-| Link state | V | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
+| FlowSpec | P | — | — | [Inspect 3](../../fixtures/research/eos.json#L885) | Match components, address families, validation, actions and TCAM distribution |
+| Link state | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L892) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -215,8 +215,8 @@ Example links open the first case in each group. Vector includes independent exp
 | VPLS | P | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L500) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L507) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | V | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
-| SR policy and PCEP | V | — | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
+| SRv6 | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L899) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SR policy and PCEP | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1032) | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L75) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
@@ -247,7 +247,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-eos-macsec-policy) | [Vector 6](../../fixtures/typed/eos.json#L397) · [Inspect 2](../../fixtures/research/eos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 3](../../fixtures/hardware/eos.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | P | — | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L906) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | - | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |

@@ -11,7 +11,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [106](../fixtures/research/iosxe_sdwan.json) | 65 | 0 | 63 |
 | nxos | [134](../fixtures/typed/nxos.json) | [174](../fixtures/research/nxos.json) | 56 | 0 | 109 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [112](../fixtures/research/iosxr.json) | 18 | 26 | 55 |
-| eos | [113](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 42 | 0 | 77 |
+| eos | [113](../fixtures/typed/eos.json) | [151](../fixtures/research/eos.json) | 42 | 0 | 122 |
 | sonic | [87](../fixtures/typed/sonic.json) | [123](../fixtures/research/sonic.json) | 51 | 0 | 83 |
 | vyos | [80](../fixtures/typed/vyos.json) | [142](../fixtures/research/vyos.json) | 40 | 0 | 109 |
 
@@ -794,6 +794,68 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-port-shaping | shaping-and-scheduling | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-queue-shaping | buffers-and-wred | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
+| eos-management-vrf-http-api | management-vrf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-console-ssh-idle-timeout | console-and-vty | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
+| eos-local-user-role-reference | local-users-and-rbac | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-aaa-local-fallback | aaa-method-lists | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-radius-server-group | radius | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-tacacs-server-group | tacacs | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-ssh-session-limit | ssh | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-config-session-description | configuration-transactions | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-netconf-management-enable | netconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-restconf-management-enable | restconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-span-filtered-local-mirror | span-and-erspan | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-storm-control-unknown-unicast | storm-control | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-twamp-light-reflector | active-probes | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-loopback-description | loopback | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-private-vlan-isolated | private-vlan | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-static-fdb-entry | bridging-and-fdb | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-stp-edge-bpdu-guard | stp-edge-protection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
+| eos-storm-control-broadcast | storm-control | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-dot1x-authenticator-baseline | 802-1x-and-mab | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
+| eos-dhcp-snooping-option82 | dhcp-snooping | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-ip-source-guard | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-ipv6-neighbor-advertisement-timers | neighbor-discovery | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-dhcpv4-synthetic-scope | dhcp-server | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dhcpv6-subnet-dns | dhcpv6 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-dynamic-nat-overload-profile | nat44 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-urpf-loose-mode | reverse-path-validation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-pbr-class-and-policy | policy-based-routing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-bgp-ecmp-limit | ecmp-and-hashing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bfd-profile-intervals | bfd | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection) |
+| eos-rip-v2-interface | rip-and-ripng | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-ospfv3-interface | ospfv3 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-stub-area | ospf-areas | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-isis-net-and-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-ti-lfa-link-protection | igp-fast-reroute | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-redistribute-connected | redistribution | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-bgp-community-list | community-sets | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-bgp-as-path-list | as-path-lists | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-bgp-flowspec-family | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-link-state-af | link-state | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-srv6-default-vrf-local-address | srv6 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6) |
+| eos-ipsec-key-length-check | ipsec-and-ike | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-mac-address-learning-aging | bridging-and-fdb | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-neighbor-discovery-ra-60 | neighbor-discovery | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-ospfv3-passive-interface | ospfv3 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-isis-passive-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-ipv6-multitopology | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-flow-spec-counter-poll | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-maximum-paths-aspath-relax | ecmp-and-hashing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-private-vlan-promiscuous | private-vlan | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-ospfv3-area-range | ospf-areas | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-pbr-ipv6-policy | policy-based-routing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-bgp-flow-spec-interface-enable | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-mgmt-ssh-access-list | ssh | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-restconf-vrf-context | restconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-netconf-vrf-context | netconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-dhcp-server-global-domain | dhcp-server | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-isis-metric-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-rpki-cache-reference | rpki | Inspect only | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/25044-security-advisory-0222) |
+| eos-sr-policy-static-candidate | sr-policy-and-pcep | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-dns-proxy-disable | dns-proxy-and-forwarding | Inspect only | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/12135-security-advisory-61) |
+| eos-event-handler-echo-onboot | event-automation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-https-client-certificate-request | tls-and-trust | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 
 ## sonic
 
