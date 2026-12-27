@@ -81,18 +81,24 @@ def generate():
     if __package__:
         from .evidence import hardware_plan, matrix
         from .feature_paths import guide, references
+        from .operations import guide as operation_guide
+        from .operations import index as operation_index
         from .profile_report import profiles
         from .qualification import build as qualification
     else:
         from evidence import hardware_plan, matrix
         from feature_paths import guide, references
+        from operations import guide as operation_guide
+        from operations import index as operation_index
         from profile_report import profiles
         from qualification import build as qualification
 
     rows = read_features()
     csv_data = matrix(rows)
     yield INV / "matrix.csv", csv_data
-    gaps, summary_md = qualification(csv_data)
+    ops = operation_index()
+    yield INV / "operations.md", operation_guide(ops)
+    gaps, summary_md = qualification(csv_data, ops)
     yield INV / "gaps.csv", gaps
     yield INV / "qualification.md", summary_md
     hints = references({row["feature"]: row for row in rows}, PLATFORMS)
@@ -106,7 +112,7 @@ def generate():
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
-        "[Qualification gaps](qualification.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)",
+        "[Qualification gaps](qualification.md) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)",
         "",
         "| Code | Interpretation |",
         "|---|---|",

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sonic-show-clock",
+    "feature": "Clock",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/show/main.py",
+    "assumption": "Current upstream sonic-utilities CLI implements show clock by displaying system date/time. Read-only. Timezone and clock source are platform/config dependent.",
+    "native": "show clock"
+  },
+  {
+    "id": "sonic-show-boot-images",
+    "feature": "Boot and upgrade",
+    "source": "https://github.com/sonic-net/sonic-utilities/blob/master/show/main.py",
+    "assumption": "Current upstream CLI maps show boot to sonic-installer list. It reports installed/default image state without installing or rebooting. Output may include version/platform details.",
+    "native": "show boot"
+  },
+  {
+    "id": "sonic-show-reboot-cause",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/system-telemetry/reboot-cause.md",
+    "assumption": "Read-only last reboot cause. Command/data availability depends on SONiC release and platform integration. History may expose usernames or comments.",
+    "native": "show reboot-cause"
+  },
+  {
+    "id": "sonic-ping-documentation-prefix",
+    "feature": "ICMP and path discovery",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/sonic_stretch_management_vrf_design.md",
+    "assumption": "Uses the standard SONiC/Linux ping utility and an RFC 5737 documentation address. This sends three ICMP probes and is only a documented syntax example. Do not execute as part of fixture validation.",
+    "native": "ping -c 3 192.0.2.1"
+  },
+  {
+    "id": "sonic-traceroute-documentation-prefix",
+    "feature": "ICMP and path discovery",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/sonic_stretch_management_vrf_design.md",
+    "assumption": "Uses the standard SONiC/Linux traceroute utility and an RFC 5737 documentation address. The command sends probes. Do not execute as part of fixture validation. Exact options vary with installed traceroute implementation.",
+    "native": "traceroute -m 5 192.0.2.1"
+  }
+]

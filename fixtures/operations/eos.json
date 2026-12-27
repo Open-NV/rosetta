@@ -1,0 +1,37 @@
+[
+  {
+    "id": "eos-show-boot-config",
+    "feature": "Boot and upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "EOS 4.36+ operational inspection of boot settings. Output can disclose image names and system details, so sanitize before sharing. This does not install or select an image.",
+    "native": "show boot-config"
+  },
+  {
+    "id": "eos-show-reload-cause",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://www.arista.com/en/um-eos/eos-system-reset",
+    "assumption": "Read-only inspection of the most recent reset/reload cause on EOS. Availability and detail depend on platform and release. Review output for identifiers before exporting.",
+    "native": "show reload cause"
+  },
+  {
+    "id": "eos-show-extensions",
+    "feature": "EOS extensions",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-eos-extensions",
+    "assumption": "Read-only inventory of extensions available/installed on EOS 4.35.1+. Extension package names can disclose installed software. Use on supported hardware/image only.",
+    "native": "show extensions"
+  },
+  {
+    "id": "eos-show-license",
+    "feature": "Licensing",
+    "source": "https://www.arista.com/en/cg-veos-router/veos-router-license-management",
+    "assumption": "CloudEOS/vEOS Router license inspection only. This product-specific command is not evidence that every EOS switch platform uses this licensing model. Output can reveal serial/MAC/license information.",
+    "native": "show license"
+  },
+  {
+    "id": "eos-capture-control-plane-packets",
+    "feature": "Packet capture",
+    "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.20.1F-Manual.pdf#page=191",
+    "assumption": "Bounded read operation syntax for EOS native tcpdump. Captures can contain sensitive payloads and reveal addresses. This example is not to be executed or saved without explicit scope and authorization. Ethernet1 and packet-count support vary by platform.",
+    "native": "tcpdump interface Ethernet1 packet-count 10"
+  }
+]

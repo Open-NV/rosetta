@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vyos-show-system-image",
+    "feature": "Boot and upgrade",
+    "source": "https://docs.vyos.io/en/rolling/installation/image.html",
+    "assumption": "Read-only listing of installed images and running/default status on image-based VyOS. Image labels and storage details vary by release and installation. Sanitize output before sharing.",
+    "native": "show system image"
+  },
+  {
+    "id": "vyos-show-version",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://docs.vyos.io/en/rolling/operation/information.html",
+    "assumption": "Read-only current system/build information for VyOS. Version and boot-source fields vary by release. Output can identify the installed image.",
+    "native": "show version"
+  },
+  {
+    "id": "vyos-monitor-interface-traffic",
+    "feature": "Packet capture",
+    "source": "https://docs.vyos.io/en/rolling/troubleshooting/monitoring.html",
+    "assumption": "Operational tcpdump-based live capture on an explicitly named interface. This can expose packet contents and runs continuously until interrupted with Ctrl-C. Never execute from fixture validation and only use with authorization.",
+    "native": "monitor traffic interface eth0"
+  },
+  {
+    "id": "vyos-show-log-tail",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/syslog.html",
+    "assumption": "Read-only inspection of VyOS system messages. Logs may contain sensitive details. Limit and sanitize output before sharing.",
+    "native": "show log"
+  }
+]

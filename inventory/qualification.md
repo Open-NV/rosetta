@@ -2,7 +2,7 @@
 
 **Broad rollout remains unqualified.** Use this report to select tests for a specific deployment. No row certifies every command form, a product family or a release.
 
-[Open checks by platform and feature](gaps.csv) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)
+[Open checks by platform and feature](gaps.csv) · [Operational examples](operations.md) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)
 
 Each count is a platform and feature pair. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.
 
@@ -18,7 +18,7 @@ Each count is a platform and feature pair. The working set excludes only the N a
 | [vyos](platforms/vyos.md) | 163 | 20 | 24 | 98 | 41 | 26 | 0 | 1 |
 | Total | 1417 | 206 | 255 | 738 | 424 | 141 | 3 | 15 |
 
-Missing, native only and typed example partition the working set. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
+Missing, native only and typed example partition the working set. Operational commands are indexed separately and never close a configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
 Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
 

@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 BASE = Path(__file__).resolve().parents[1]
-FIXTURE_DIRS = ("fixtures/research", "fixtures/hardware")
+FIXTURE_DIRS = ("fixtures/research", "fixtures/hardware", "fixtures/operations")
 ALLOWED_HOSTS = frozenset(
     {
         "community.cisco.com",
@@ -88,7 +88,7 @@ def _id_lines(text: str) -> dict[str, int]:
 
 
 def inventory(root: Path = BASE) -> tuple[AuditRow, ...]:
-    """Read only research and hardware JSON fixtures into deterministic URL groups."""
+    """Read research, hardware and operational JSON fixtures into deterministic URL groups."""
     grouped: dict[str, list[Reference]] = defaultdict(list)
     for directory in FIXTURE_DIRS:
         for path in sorted((root / directory).glob("*.json")):

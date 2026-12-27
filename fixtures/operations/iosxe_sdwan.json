@@ -1,0 +1,37 @@
+[
+  {
+    "id": "iosxe-sdwan-ops-controller-connections",
+    "feature": "Controller connections",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN Qualified Command Reference. Privileged EXEC on a controller-managed cEdge, command introduced in 17.2.1v. Reports active overlay/control-plane connections only. It does not reset sessions. Output may contain system and peer addresses.",
+    "native": "show sdwan control connections"
+  },
+  {
+    "id": "iosxe-sdwan-ops-omp-peers",
+    "feature": "OMP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "assumption": "Qualified command reference for cEdge and SD-WAN controllers; `show sdwan omp peers` was introduced in 16.12.1. Privileged EXEC readout of OMP peers and route counts. It does not reset peering. Do not apply to vEdge CLI syntax.",
+    "native": "show sdwan omp peers"
+  },
+  {
+    "id": "iosxe-sdwan-ops-overlay-bfd-summary",
+    "feature": "Overlay BFD",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=159",
+    "assumption": "Cisco Catalyst SD-WAN Monitor and Maintain guide documents cEdge `show sdwan bfd summary`. Read-only aggregate overlay BFD session state. Requires an operational SD-WAN overlay for meaningful counts. It does not clear counters or alter sessions.",
+    "native": "show sdwan bfd summary"
+  },
+  {
+    "id": "iosxe-sdwan-ops-software-status",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/install-upgrade-17-2-later.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN 17.2.1r and later install/upgrade guide. Privileged EXEC readback of active and previous software versions on cEdge. It does not install, activate, or set a default image. Version output is device-specific.",
+    "native": "show sdwan software"
+  },
+  {
+    "id": "iosxe-sdwan-ops-capture-status",
+    "feature": "Packet capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=1066",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN Qualified Command Reference. Use on cEdge releases supporting the `show monitor capture` command. Inspect capture state/details only. It neither creates nor starts the capture. Captured packet metadata may be sensitive.",
+    "native": "show monitor capture"
+  }
+]

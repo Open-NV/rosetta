@@ -1,0 +1,23 @@
+[
+  {
+    "id": "nxos-ops-ethanalyzer-bounded-mgmt",
+    "feature": "Packet capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-tools-and-methodology/ethanalyzer.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 Ethanalyzer guide. Bounded supervisor capture on the management interface, limited to five frames and without writing a capture file. This is a transient operational capture and does not capture hardware-forwarded data traffic. Use only where management-plane packet inspection is authorized.",
+    "native": "ethanalyzer local interface mgmt limit-captured-frames 5"
+  },
+  {
+    "id": "nxos-ops-install-status",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/software-upgrade-and-reboot-recovery/verification-commands-for-software-upgrades.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 upgrade troubleshooting guide. Read-only view of current or last install-all status and stage details. It does not launch or resume an upgrade. Output depends on whether a prior install operation exists.",
+    "native": "show install all status"
+  },
+  {
+    "id": "nxos-ops-install-impact-dry-run",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/command-reference/show/b_n9k_show_commands_1021/m_i_showcmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.2 show-command reference. Non-executing compatibility and impact check for a candidate image already staged at the given local URI. The literal lab URI must be replaced with a valid staged image before use. The command does not install or reboot.",
+    "native": "show install all impact nxos bootflash:nxos64.10.2.1.bin"
+  }
+]

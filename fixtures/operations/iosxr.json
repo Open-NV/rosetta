@@ -1,0 +1,23 @@
+[
+  {
+    "id": "iosxr-ops-install-request-brief",
+    "feature": "Boot and upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-software-package-mgmt-commands.html",
+    "assumption": "Cisco 8000 IOS XR software package command reference; `show install request brief` is available from IOS XR 7.0.12. XR EXEC read-only status for active/incomplete install requests. It does not start, abort, or complete an install.",
+    "native": "show install request brief"
+  },
+  {
+    "id": "iosxr-ops-ztp-information",
+    "feature": "Zero-touch provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-setup/26xx/b-system-setup-cg-26xx-ncs540/ztp-over-lag.html",
+    "assumption": "Cisco NCS 540 IOS XR 26.1 and later ZTP-over-LAG guidance. XR EXEC status inspection only. Command does not initiate, clean, or restart ZTP. Detailed LAG fetcher state is platform-specific and requires the documented NCS540L environment.",
+    "native": "show ztp information"
+  },
+  {
+    "id": "iosxr-ops-license-summary",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/cmd/ios-xr-licensing-command-reference.pdf#page=36",
+    "assumption": "IOS XR Smart Licensing command reference; `show license summary` is XR EXEC read-only and was introduced in 6.1.1. Availability and columns vary by platform and licensing mode. It only displays status/usage and cannot activate or reserve entitlements.",
+    "native": "show license summary"
+  }
+]

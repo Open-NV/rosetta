@@ -1,0 +1,23 @@
+[
+  {
+    "id": "iosxe-ops-license-status",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sl_using_policy/b-sl-using-policy/cmd_ref.html",
+    "assumption": "IOS XE Smart Licensing Using Policy command reference, Cisco IOS XE Amsterdam 17.3.2 guidance. Privileged EXEC status read only. Availability and displayed fields depend on release and licensing mode. It neither authorizes nor modifies an entitlement. Treat device and account metadata in output as private.",
+    "native": "show license status"
+  },
+  {
+    "id": "iosxe-ops-epc-capture-summary",
+    "feature": "Packet capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book/nm-packet-capture-xe.html",
+    "assumption": "Autonomous IOS XE Embedded Packet Capture guide. Inspect an already-defined capture only. This show command does not start, stop, export, or clear capture data. EPC support and capture-point details vary by platform and release. Existing output can expose packet-derived information.",
+    "native": "show monitor capture LAB parameter"
+  },
+  {
+    "id": "iosxe-ops-archive-readback",
+    "feature": "Failure and upgrade behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/system-management/system-management/m_cm-config-rollback-0.html",
+    "assumption": "IOS XE configuration archive and rollback guide. Read-only inspection of configured archive history and available archived configurations. Result depends on archive configuration and retained files. This command does not initiate rollback or alter running configuration.",
+    "native": "show archive"
+  }
+]

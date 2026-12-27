@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ios-ops-license-status",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/csa/command/csa-cr-book/csa-s1.html",
+    "assumption": "Classic Cisco IOS software activation command reference. Privileged EXEC readback of entitlement and license state only. Release and platform support vary. Output can expose device identity and entitlement metadata, so keep collected output private. This does not activate, reserve, or change a license.",
+    "native": "show license status"
+  },
+  {
+    "id": "ios-ops-epc-capture-summary",
+    "feature": "Packet capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/command/epc-cr-book/epc-cr-m1.html",
+    "assumption": "Cisco IOS EPC command reference. Use where EPC is supported (command history begins at IOS 12.4(20)T, with platform-specific integrations). Read-only inspection of existing capture configuration and state. Does not start or clear a capture. Output can contain packet-derived data.",
+    "native": "show monitor capture point all"
+  }
+]
