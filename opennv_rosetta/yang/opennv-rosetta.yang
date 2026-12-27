@@ -238,7 +238,15 @@ module opennv-rosetta {
         leaf kind { type enumeration { enum udp-broadcast-helper; enum dhcpv4-relay; enum dhcp-relay-service; } mandatory true; }
         leaf interface { type identifier; }
         leaf family { type enumeration { enum ipv4; } mandatory true; }
-        leaf-list servers { type ip-literal; min-elements 1; ordered-by user; }
+        choice relay-target {
+          mandatory true;
+          leaf-list servers { type ip-literal; min-elements 1; ordered-by user; }
+          leaf local-guest {
+            type boolean;
+            must ". = 'true' and ../profile = 'nxos'";
+            description "Explicit NX-OS localhost DHCPv4 destination for an on-box server.";
+          }
+        }
         leaf interface-vrf { type identifier; }
         leaf server-vrf { type identifier; }
         leaf source-interface { type string { length "1..64"; } }

@@ -1482,3 +1482,6 @@ iosxe-sdwan-local-view-privilege|Local users and RBAC
 vyos-operator-show-membership|Local users and RBAC
 nxos-rbac-feature-group-order|Local users and RBAC
 iosxr-rbac-task-pair|Local users and RBAC
+nxos-dhcp-local-vrf|DHCP relay
+nxos-dhcp-shared-local-vrf|DHCP relay
+nxos-dhcp-same-local-vrf|DHCP relay

@@ -48,3 +48,25 @@ The common parser preserves interface state alongside relay state. cEdge DHCP he
 - [Arista EOS 4.37 IPv4 configuration guide](https://www.arista.com/en/um-eos/eos-ipv4)
 - [VyOS 1.5 DHCP relay guide](https://docs.vyos.io/en/1.5/configuration/service/dhcp-relay.html)
 - [SONiC DHCPv4 relay YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang)
+
+## NX-OS on-box guest destination
+
+The [Nexus 9000 DHCP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
+describes DHCPv4 relay to a server hosted in Guest Shell or host-mode Docker
+starting in NX-OS 10.6(2) on selected Cloudscale ToR families. The server runs
+in a single VRF. Client interfaces in several VRFs may select that same server.
+The guide excludes vPC and identifies a migration from the literal address
+`127.0.0.1`. Rosetta rejects that legacy destination on NX-OS so the operator
+can review the upgrade before choosing the `localhost` form.
+
+The [synthetic fragments](../fixtures/research/nxos.json) use a routed port
+or SVI. The YANG choice records either IP addresses or `local-guest: true`.
+Within a complete candidate a local target without `use-vrf` is assumed to
+use the client VRF, falling back to the default instance when it is absent.
+The renderer preserves the presence or absence of `use-vrf`. The profile
+declines mixed local and remote destinations on one interface, explicit
+switchport mode, and conflicting local server VRFs.
+
+These are relay settings only. No server pool has been configured. Validate
+a matching SKU, release, interface mode, VRFs, guest networking and server
+policy on hardware. Check the lease and return path on each segment.

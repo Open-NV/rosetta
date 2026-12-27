@@ -89,6 +89,8 @@ def _insert(rows, record):
     key = (record.get("interface"), record.get("family"))
     if key in rows:
         current = rows[key]
+        if "local-guest" in current or "local-guest" in record:
+            raise ConfigError("Duplicate or mixed local DHCP relay targets")
         # Server-specific options belong to the helper command, so identical
         # interface scope with different options remains an explicit conflict.
         if {k: v for k, v in current.items() if k != "servers"} != {
@@ -108,6 +110,7 @@ def validate(model):
     if not isinstance(rows, list):
         raise ConfigError("Relay list must be an array")
     seen = set()
+    guest_vrfs = set()
     for row in rows:
         if not isinstance(row, dict):
             raise ConfigError("Relay record must be an object")
@@ -136,7 +139,8 @@ def validate(model):
             if profile == "iosxe_sdwan":
                 allowed -= {"server-vrf"}
             if profile == "nxos":
-                allowed -= {"source-address"}
+                allowed -= {"source-address", "interface-vrf"}
+                allowed.add("local-guest")
             if profile == "sonic":
                 allowed |= {
                     "link-selection",
@@ -152,11 +156,30 @@ def validate(model):
             if family != expected_family:
                 raise ConfigError("This native relay profile only represents DHCPv4")
             servers = row.get("servers")
-            if not isinstance(servers, list) or not servers:
-                raise ConfigError("At least one DHCP server is required")
-            for address in servers:
-                if _address(address, family) != address:
-                    raise ConfigError("Use canonical relay server addresses")
+            if "local-guest" in row:
+                if row["local-guest"] is not True or "servers" in row:
+                    raise ConfigError("A local guest is an exclusive DHCP relay target")
+                if not re.fullmatch(
+                    r"(?:Ethernet[1-9]\d*/[1-9]\d*(?:/[1-9]\d*)?|Vlan[1-9]\d{0,3})",
+                    row["interface"],
+                ):
+                    raise ConfigError("Expected a physical NX-OS interface or SVI for local relay")
+                if row["interface"].startswith("Vlan") and int(row["interface"][4:]) > 4094:
+                    raise ConfigError("Invalid local relay SVI")
+                if "server-vrf" in row:
+                    guest_vrfs.add(_name(row["server-vrf"]))
+                    if len(guest_vrfs) > 1:
+                        raise ConfigError("Only one local DHCP server VRF is supported")
+            else:
+                if not isinstance(servers, list) or not servers:
+                    raise ConfigError("At least one DHCP server is required")
+                for address in servers:
+                    if _address(address, family) != address:
+                        raise ConfigError("Use canonical relay server addresses")
+                    if profile == "nxos" and address == "127.0.0.1":
+                        raise ConfigError("Review the NX-OS localhost migration before use")
+                if len(set(servers)) != len(servers):
+                    raise ConfigError("Duplicate DHCP server address")
             for key in ("interface-vrf", "server-vrf", "source-interface"):
                 if key in row:
                     _interface_ref(row[key]) if key == "source-interface" else _name(row[key])
@@ -326,7 +349,7 @@ class RelayParser:
             return True
         if platform == "nxos":
             match = re.fullmatch(
-                r"ip dhcp relay address (\d+\.\d+\.\d+\.\d+)(?: use-vrf (\S+))?", line
+                r"ip dhcp relay address (localhost|\d+\.\d+\.\d+\.\d+)(?: use-vrf (\S+))?", line
             )
             if not match:
                 return False
@@ -335,7 +358,11 @@ class RelayParser:
                 row["interface-vrf"] = self.interface_vrf
             if match[2]:
                 row["server-vrf"] = _name(match[2])
-            _server(row, match[1])
+            if match[1] == "localhost":
+                del row["servers"]
+                row["local-guest"] = True
+            else:
+                _server(row, match[1])
             _insert(self.rows, row)
             return True
         if platform == "eos":
@@ -557,7 +584,8 @@ def render(platform, model):
             lines.append(" vrf forwarding " + row["interface-vrf"])
         if platform == "nxos" and "source-interface" in row:
             lines.append(" ip dhcp relay source-interface " + row["source-interface"])
-        for server in row["servers"]:
+        targets = ("localhost",) if row.get("local-guest") else row["servers"]
+        for server in targets:
             if platform in HELPER:
                 suffix = ""
                 if "server-vrf" in row:

@@ -9,7 +9,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 97 | 0 | 129 |
 | iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 95 | 0 | 142 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [128](../fixtures/research/iosxe_sdwan.json) | 88 | 0 | 71 |
-| nxos | [139](../fixtures/typed/nxos.json) | [214](../fixtures/research/nxos.json) | 98 | 0 | 134 |
+| nxos | [139](../fixtures/typed/nxos.json) | [217](../fixtures/research/nxos.json) | 102 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [198](../fixtures/research/iosxr.json) | 51 | 28 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 68 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 118 | 0 | 101 |
@@ -763,7 +763,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-app-hosting-declaration | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html) |
 | nxos-eigrp-ipv6-link | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) |
 | nxos-poap-perpetual | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-using-poap.html) |
-| nxos-dhcp-local-guest-relay | dhcp-relay | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html) |
+| nxos-dhcp-local-guest-relay | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html) |
 | nxos-srte-dynamic-pcep | sr-policy-and-pcep | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/label-switching/b-cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-93x.pdf#page=137) |
 | nxos-bgp-limit-ipv4-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
 | nxos-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
@@ -772,6 +772,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-capture-cpu-physical-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
 | nxos-capture-cpu-filtered-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
 | nxos-rbac-feature-group-order | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
+| nxos-dhcp-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-shared-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-same-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 
 ## iosxr
 

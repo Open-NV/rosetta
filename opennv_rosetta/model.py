@@ -145,6 +145,19 @@ def validate(candidate):
             ],
         }
         dhcp_relay.validate(relay_model)
+        interfaces_by_name = {
+            item["name"]: item["config"]
+            for item in device.get("interfaces", {}).get("interface", [])
+        }
+        guest_vrfs = set()
+        for row in relay_model["relay"]:
+            if row.get("local-guest"):
+                config = interfaces_by_name.get(row["interface"], {})
+                if config.get("routed") is False or "access-vlan" in config:
+                    raise ConfigError("Local DHCP guest relay requires a routed interface")
+                guest_vrfs.add(row.get("server-vrf", config.get("vrf", "default")))
+        if len(guest_vrfs) > 1:
+            raise ConfigError("Only one local DHCP server VRF is supported")
         if any(
             row.get("profile") == "nxos" for row in relay.get("relay", [])
         ) and "dhcp" not in system.get("nxos-feature", []):

@@ -1258,7 +1258,101 @@
     "native_sha256": "e2c35e2943d24a3cf5eb99299e2fefc8240f3c0bd978ed85ad1066b7a3c4b74c",
     "statements": 5,
     "syntax_sha256": "8bbbd94486e8c9fd2dd5c17ada5c7f3e5d0ac108defbd0e928bc96e5770eb2f4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Ethernet1/10",
+              "kind": "dhcpv4-relay",
+              "local-guest": true,
+              "profile": "nxos"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "Ethernet1/10",
+                "routed": true
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-dhcp-local-vrf": {
+    "native_sha256": "de62ef2935a84f8594cea16c925ac2f387627a361c9cee11639857bb2da5c74c",
+    "statements": 8,
+    "syntax_sha256": "cadaf562d77340f606ba3abee99ca609bf36e70fa7dea0c50e385199ca27c77c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Ethernet1/13",
+              "kind": "dhcpv4-relay",
+              "local-guest": true,
+              "profile": "nxos",
+              "server-vrf": "SERVICES"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Ethernet1/13",
+                "routed": true,
+                "vrf": "CLIENTS"
+              },
+              "name": "Ethernet1/13"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "SERVICES"
+              },
+              "name": "SERVICES"
+            },
+            {
+              "config": {
+                "name": "CLIENTS"
+              },
+              "name": "CLIENTS"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-dhcp-relay": {
     "native_sha256": "3336ab93f819edef2cf576282688ff50d1d813195933a66488c1c4fa8b27ff0f",
@@ -1295,6 +1389,167 @@
               "dhcp"
             ]
           }
+        }
+      }
+    }
+  },
+  "nxos-dhcp-same-local-vrf": {
+    "native_sha256": "82cdd888dfd59856056decf691cd050e3c3b5a065c1a17d749b06db538c98c63",
+    "statements": 8,
+    "syntax_sha256": "77e6356f6bf83af3fb897acb86e3398f347893a907587ad5db102fae75d02824",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan221",
+              "kind": "dhcpv4-relay",
+              "local-guest": true,
+              "profile": "nxos"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "name": "Vlan221",
+                "vrf": "LOCAL"
+              },
+              "name": "Vlan221"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LOCAL"
+              },
+              "name": "LOCAL"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "interface-vlan",
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 221
+              },
+              "vlan-id": 221
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-dhcp-shared-local-vrf": {
+    "native_sha256": "e3245982330cc57dcca5f984a05455f86926266609e6b374d789a7c3bce89e97",
+    "statements": 15,
+    "syntax_sha256": "6d92cda976ae5e0ef6b9d27b189ddc445ca17e3c622095c01d0659db9536baab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan210",
+              "kind": "dhcpv4-relay",
+              "local-guest": true,
+              "profile": "nxos",
+              "server-vrf": "SERVICES"
+            },
+            {
+              "family": "ipv4",
+              "interface": "Vlan220",
+              "kind": "dhcpv4-relay",
+              "local-guest": true,
+              "profile": "nxos",
+              "server-vrf": "SERVICES"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "Vlan210",
+                "vrf": "BLUE"
+              },
+              "name": "Vlan210"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "name": "Vlan220",
+                "vrf": "GREEN"
+              },
+              "name": "Vlan220"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            },
+            {
+              "config": {
+                "name": "GREEN"
+              },
+              "name": "GREEN"
+            },
+            {
+              "config": {
+                "name": "SERVICES"
+              },
+              "name": "SERVICES"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "interface-vlan",
+              "dhcp"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 210
+              },
+              "vlan-id": 210
+            },
+            {
+              "config": {
+                "vlan-id": 220
+              },
+              "vlan-id": 220
+            }
+          ]
         }
       }
     }
