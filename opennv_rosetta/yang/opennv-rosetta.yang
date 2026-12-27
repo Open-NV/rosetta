@@ -204,7 +204,20 @@ module opennv-rosetta {
       }
     }
     container aaa-servers {
-      description "Non-secret RADIUS and TACACS+ server endpoints and groups; excludes AAA access policy.";
+      description "Non-secret AAA endpoints and ordered login/EXEC method lists; excludes users, secrets, and line bindings.";
+      leaf enabled {
+        type boolean;
+        must ". = 'true'";
+        description "Explicit IOS or IOS XE aaa new-model command. Missing leaves activation unknown.";
+      }
+      list method-list {
+        key "profile kind name";
+        ordered-by user;
+        leaf profile { type cli-profile; mandatory true; }
+        leaf kind { type enumeration { enum authentication-login; enum authorization-exec; } mandatory true; }
+        leaf name { type identifier; mandatory true; }
+        leaf-list method { type string { length "1..80"; } min-elements 1; ordered-by user; }
+      }
       list server {
         key "protocol address";
         leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }

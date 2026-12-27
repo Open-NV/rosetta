@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 97 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 95 | 0 | 142 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [128](../fixtures/research/iosxe_sdwan.json) | 88 | 0 | 71 |
-| nxos | [139](../fixtures/typed/nxos.json) | [217](../fixtures/research/nxos.json) | 102 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [198](../fixtures/research/iosxr.json) | 51 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 68 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 118 | 0 | 101 |
+| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 99 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 97 | 0 | 142 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [128](../fixtures/research/iosxe_sdwan.json) | 90 | 0 | 71 |
+| nxos | [139](../fixtures/typed/nxos.json) | [217](../fixtures/research/nxos.json) | 103 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [198](../fixtures/research/iosxr.json) | 52 | 28 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 69 | 0 | 136 |
+| sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 120 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [185](../fixtures/research/vyos.json) | 70 | 0 | 132 |
 
 ## ios
@@ -151,7 +151,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-management-vrf-lite | management-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
 | ios-console-vty-session-limits | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html) |
 | ios-local-operator-privilege | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html) |
-| ios-aaa-named-local-method-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/configuring_authentication.html) |
+| ios-aaa-named-local-method-list | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/configuring_authentication.html) |
 | ios-tacacs-group-no-key | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_tacacs/configuration/15-s/sec-usr-tacacs-15-s-book/sec-cfg-tacacs.html) |
 | ios-pki-trustpoint-stub | tls-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_pki/configuration/15-s/sec-pki-15-s-book/sec-cert-enroll-pki.html) |
 | ios-eem-syslog-marker | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
@@ -170,7 +170,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dmvpn-nhrp-mgre-base | dmvpn-and-nhrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-mt/sec-conn-dmvpn-15-mt-book/sec-conn-dmvpn-dmvpn.html) |
 | ios-zbf-lab-zone-policy | firewall | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html) |
 | ios-pppoe-profile-and-template | pppoe-and-subscribers | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/bba-15-mt-book/bba-pppoe-baa.html) |
-| ios-management-aaa-session-auth | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html) |
+| ios-management-aaa-session-auth | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html) |
 | ios-tacacs-command-authorization-policy | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
 | ios-l2vpn-vpls-vfi-peer | vpls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf) |
 | ios-ipv6-dhcp-prefix-delegation | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/ip6-dhcp-prefix.html) |
@@ -357,8 +357,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-console-timeout | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
 | iosxe-vty-ssh-only | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
 | iosxe-local-user-privilege-stub | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
-| iosxe-aaa-local-login-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
-| iosxe-aaa-exec-authorization-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-aaa-local-login-list | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
+| iosxe-aaa-exec-authorization-list | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
 | iosxe-tacacs-named-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-tacacs-0.html) |
 | iosxe-tftp-read-only-file-map | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_ifs-file-trans-0.html) |
 | iosxe-asr900-install-boot-path | boot-and-upgrade | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html) |
@@ -491,8 +491,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-eigrp-omp-redistribute-metric | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html) |
 | iosxe-sdwan-rip-v2-service-network | rip | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
 | iosxe-sdwan-rip-v2-interface-policy | rip | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
-| iosxe-sdwan-aaa-named-local-login-list | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
-| iosxe-sdwan-aaa-radius-fallback-list | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-named-local-login-list | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-radius-fallback-list | aaa | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
 | iosxe-sdwan-aaa-tacacs-login-and-accounting | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
 | iosxe-sdwan-wifi-wlan-enterprise-profile | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
 | iosxe-sdwan-wifi-management-interface | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
@@ -660,7 +660,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-management-mgmt0-vrf | management-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-console-line-timeout | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/fundamentals/cisco-nexus-9000-nx-os-fundamentals-configuration-guide-102x/m-configuring-terninal-settings.html) |
 | nxos-rbac-bgp-reader | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
-| nxos-aaa-login-local-fallback | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html) |
+| nxos-aaa-login-local-fallback | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html) |
 | nxos-radius-server-address | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-radius.html) |
 | nxos-tacacs-group-aaa | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html) |
 | nxos-ssh-source-management | ssh | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html) |
@@ -895,7 +895,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-mgmt-vrf-interface | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
 | iosxr-console-vty-aaa-local | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-terminal-services-commands.html) |
 | iosxr-local-user-taskgroup | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
-| iosxr-aaa-method-list-radius-fallback | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
+| iosxr-aaa-method-list-radius-fallback | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-radius-server-group | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-tacacs-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-tls-trustpoint-skeleton | tls-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/secure-shell-and-secure-sockets-layer-commands.html) |
@@ -1075,7 +1075,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-management-vrf-http-api | management-vrf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-console-ssh-idle-timeout | console-and-vty | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
 | eos-local-user-role-reference | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
-| eos-aaa-local-fallback | aaa-method-lists | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-aaa-local-fallback | aaa-method-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-radius-server-group | radius | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-tacacs-server-group | tacacs | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-ssh-session-limit | ssh | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
@@ -1213,7 +1213,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-system-lldp | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-system-snmp-metadata | snmp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-snmp.yang) |
 | sonic-mgmt-vrf-state | management-vrf | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang) |
-| sonic-aaa-auth-order | aaa-method-lists | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
+| sonic-aaa-auth-order | aaa-method-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
 | sonic-radius-timeout | radius | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-radius.yang) |
 | sonic-tacacs-order | tacacs | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-tacacs.yang) |
 | sonic-ssh-policy | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
@@ -1287,7 +1287,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-console-ssh-hardening | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
 | sonic-bmp-rib-snapshot | bgp-monitoring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang) |
 | sonic-clock-ntp-pool | ntp | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
-| sonic-local-auth-order | aaa-method-lists | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
+| sonic-local-auth-order | aaa-method-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
 | sonic-gnmi-save-disabled | configuration-transactions | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
 | sonic-fdb-sync-fpm | bridging-and-fdb | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
 | sonic-erspan-capture | packet-capture | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |

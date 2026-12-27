@@ -3,7 +3,25 @@
     "native_sha256": "baf5d7da9bd54c7e78dbb2a6aa0b7f395c9925dfba2e5ee28e14b134cdcc87cb",
     "statements": 2,
     "syntax_sha256": "dbbf78055cf763abb7781be165353de7f77f4bb4e5f7e9f9cc82d4cd34379ad4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "LAB-LOCAL",
+              "profile": "ios"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "ios-aaa-radius-server": {
     "native_sha256": "552837d34b4c7b8646ea3e0c5ddc73e530b6f4046733edc7bc126daf60f4fd49",
@@ -1978,7 +1996,24 @@
     "native_sha256": "d8be6fc4ac8eedc477e86af276c980e5b89aae78415f23a9d0ab37ab9e5913cf",
     "statements": 1,
     "syntax_sha256": "f7b1174192415523b014b54bbd6bc86224f685c882e4a035147ea4c52db9bf00",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "LAB-CONSOLE",
+              "profile": "ios"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "ios-management-vrf-lite": {
     "native_sha256": "248f7939d24b31a81b925460f5710011fea1adb2cd426cf525377a055c08a32a",

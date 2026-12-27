@@ -1,7 +1,7 @@
 """Typed, non-secret RADIUS and TACACS+ server configuration subset.
 
-This module intentionally excludes AAA method lists, local users, shared
-secrets, key-encryption controls, and login/authorization policy.
+This module intentionally excludes local users, shared secrets, key-encryption
+controls, line bindings, accounting policy, and command authorization policy.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from ipaddress import ip_address
 
 from .model import ConfigError
+from .native import decode_json
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos", "sonic"}
 PROTOCOLS = {"radius", "tacacs+"}
@@ -83,10 +84,20 @@ class Group:
 
 
 @dataclass(frozen=True)
+class MethodList:
+    profile: str
+    kind: str
+    name: str
+    methods: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class AAAConfig:
     servers: tuple[Server, ...] = ()
     groups: tuple[Group, ...] = ()
     source_address: str | None = None
+    enabled: bool = False
+    method_lists: tuple[MethodList, ...] = ()
 
     def data(self):
         return asdict(self)
@@ -114,6 +125,22 @@ class AAAConfig:
                 }
                 for row in self.groups
             ],
+            **({"enabled": True} if self.enabled else {}),
+            **(
+                {
+                    "method-list": [
+                        {
+                            "profile": row.profile,
+                            "kind": row.kind,
+                            "name": row.name,
+                            "method": list(row.methods),
+                        }
+                        for row in self.method_lists
+                    ]
+                }
+                if self.method_lists
+                else {}
+            ),
             **({"source-address": self.source_address} if self.source_address else {}),
         }
 
@@ -149,7 +176,12 @@ def _server(protocol, address, name=None, **kwargs):
 def validate(config):
     if not isinstance(config, AAAConfig):
         _fail("Expected typed AAA configuration")
-    if not isinstance(config.servers, tuple) or not isinstance(config.groups, tuple):
+    if (
+        not isinstance(config.servers, tuple)
+        or not isinstance(config.groups, tuple)
+        or not isinstance(config.method_lists, tuple)
+        or not isinstance(config.enabled, bool)
+    ):
         _fail("Invalid AAA collection type")
     for server in config.servers:
         if not isinstance(server, Server):
@@ -205,6 +237,71 @@ def validate(config):
                 _address(member),
             ) not in server_ids:
                 _fail("AAA group references an undefined server")
+    method_ids = set()
+    groups_by_name = {g.name for g in config.groups}
+    for row in config.method_lists:
+        if not isinstance(row, MethodList):
+            _fail("Invalid AAA method list")
+        if not isinstance(row.profile, str) or row.profile not in {
+            "ios",
+            "iosxe",
+            "iosxe_sdwan",
+            "iosxr",
+            "nxos",
+            "eos",
+            "sonic",
+        }:
+            _fail("Unsupported AAA method-list profile")
+        if not isinstance(row.kind, str) or row.kind not in {
+            "authentication-login",
+            "authorization-exec",
+        }:
+            _fail("Unsupported AAA method-list kind")
+        if row.kind == "authorization-exec" and row.profile == "nxos":
+            _fail("NX-OS EXEC authorization is outside this subset")
+        if not isinstance(row.name, str) or not _NAME.fullmatch(row.name):
+            _fail("Invalid AAA method-list name")
+        if row.profile in {"nxos", "eos"} and row.name not in {"default", "console"}:
+            _fail("Unsupported AAA connection list name")
+        # NX-OS does not use an explicit local suffix after a server group.
+        # Keep multi-group NX-OS syntax outside this conservative subset.
+        maximum = 1 if row.profile == "nxos" else 4
+        if (
+            not isinstance(row.methods, tuple)
+            or not 1 <= len(row.methods) <= maximum
+            or any(not isinstance(method, str) for method in row.methods)
+        ):
+            _fail("Invalid AAA method order")
+        if len(set(row.methods)) != len(row.methods):
+            _fail("Duplicate AAA method")
+        if row.profile == "sonic":
+            if row.kind != "authentication-login" or row.name != "authentication":
+                _fail("Unsupported SONiC AAA function")
+            if "default" in row.methods and row.methods != ("default",):
+                _fail("Ambiguous SONiC AAA default selection")
+        for method in row.methods:
+            if row.profile == "sonic":
+                if method not in {"local", "radius", "ldap", "default"}:
+                    _fail("Unsupported SONiC login method or missing external credentials")
+                continue
+            if method == "local":
+                continue
+            match = re.fullmatch(r"group ([A-Za-z0-9][A-Za-z0-9_.+-]{0,63})", method)
+            if not match:
+                _fail("Unsupported AAA method")
+            group = match[1]
+            if group in {"radius", "tacacs+"}:
+                if group in groups_by_name:
+                    _fail("AAA built-in group conflicts with a named group")
+            elif sum(g.name == group for g in config.groups) != 1:
+                _fail("AAA method needs a unique named server group")
+        key = (row.profile, row.kind, row.name)
+        if key in method_ids:
+            _fail("Duplicate AAA method list")
+        method_ids.add(key)
+    profiles = {row.profile for row in config.method_lists}
+    if len(profiles) > 1 or (config.enabled and profiles - {"ios", "iosxe"}):
+        _fail("Inconsistent AAA method-list profiles")
     if config.source_address is not None:
         if not isinstance(config.source_address, str) or "%" in config.source_address:
             _fail("Invalid AAA source address")
@@ -217,7 +314,13 @@ def validate(config):
 
 
 def from_data(data):
-    if not isinstance(data, dict) or set(data) - {"servers", "groups", "source_address"}:
+    if not isinstance(data, dict) or set(data) - {
+        "servers",
+        "groups",
+        "source_address",
+        "enabled",
+        "method_lists",
+    }:
         _fail("Invalid AAA data")
     if not isinstance(data.get("servers", []), (list, tuple)) or not isinstance(
         data.get("groups", []), (list, tuple)
@@ -250,7 +353,27 @@ def from_data(data):
         if not isinstance(members, (list, tuple)):
             _fail("Invalid AAA group members")
         groups.append(Group(row.get("protocol"), row.get("name"), tuple(members), row.get("vrf")))
-    return validate(AAAConfig(tuple(servers), tuple(groups), data.get("source_address")))
+    method_lists = []
+    if not isinstance(data.get("method_lists", []), (list, tuple)):
+        _fail("Invalid AAA method-list collection")
+    for row in data.get("method_lists", []):
+        if not isinstance(row, dict) or set(row) != {"profile", "kind", "name", "methods"}:
+            _fail("Invalid AAA method-list fields")
+        if not isinstance(row["methods"], (list, tuple)) or any(
+            not isinstance(method, str) for method in row["methods"]
+        ):
+            _fail("Invalid AAA method order")
+        method_lists.append(
+            MethodList(row["profile"], row["kind"], row["name"], tuple(row["methods"]))
+        )
+    enabled = data.get("enabled", False)
+    if not isinstance(enabled, bool):
+        _fail("Invalid AAA activation flag")
+    return validate(
+        AAAConfig(
+            tuple(servers), tuple(groups), data.get("source_address"), enabled, tuple(method_lists)
+        )
+    )
 
 
 def _opts(tokens, *, allow):
@@ -288,6 +411,8 @@ def parse(platform, text):
     source = None
     vyos = {}
     named_seen = set()
+    enabled = False
+    method_lists: dict[tuple[str, str], MethodList] = {}
     lines = text.splitlines()
     for raw in lines:
         line = raw.strip()
@@ -385,14 +510,51 @@ def parse(platform, text):
             context = None
         if not line.startswith(("aaa ", "radius", "tacacs")):
             continue
-        if SECRET_WORDS.search(line) or re.match(
-            r"aaa\s+(?:authentication|authorization|accounting)\b", line, re.I
-        ):
+        if raw[:1].isspace():
+            _fail("AAA declarations require global scope")
+        if SECRET_WORDS.search(line):
             _fail()
         # Ignore lines from unrelated configuration families, but fail closed for AAA-looking lines.
         if line.startswith(("aaa ", "radius", "tacacs")):
             if line == "aaa new-model":
-                _fail("AAA activation is outside the server subset")
+                if platform not in {"ios", "iosxe"}:
+                    _fail("AAA activation is unsupported on this profile")
+                if enabled or method_lists:
+                    _fail("Duplicate or late AAA activation")
+                enabled = True
+                continue
+            match = re.fullmatch(r"aaa (authentication login|authorization exec) (\S+) (.+)", line)
+            if match:
+                kind = (
+                    "authentication-login"
+                    if match[1] == "authentication login"
+                    else "authorization-exec"
+                )
+                if kind == "authorization-exec" and platform == "nxos":
+                    _fail("NX-OS EXEC authorization is outside this subset")
+                words = match[3].split()
+                methods = []
+                index = 0
+                while index < len(words):
+                    if words[index] == "local":
+                        methods.append("local")
+                        index += 1
+                    elif words[index] == "group" and index + 1 < len(words):
+                        group = words[index + 1]
+                        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}", group):
+                            _fail("Invalid AAA method group")
+                        methods.append("group " + group)
+                        index += 2
+                    else:
+                        _fail("Unsupported AAA method")
+                key = (kind, match[2])
+                if key in method_lists:
+                    _fail("Duplicate AAA method list")
+                method_lists[key] = MethodList(platform, kind, match[2], tuple(methods))
+                context = None
+                continue
+            if re.match(r"aaa\s+(?:authentication|authorization|accounting)\b", line, re.I):
+                _fail("Unsupported AAA method-list form")
             m = re.fullmatch(r"(radius|tacacs)-server host (\S+)(.*)", line)
             if m:
                 proto = "radius" if m[1] == "radius" else "tacacs+"
@@ -460,6 +622,8 @@ def parse(platform, text):
         tuple(servers.values()),
         tuple(Group(p, n, tuple(v["members"]), v["vrf"]) for (p, n), v in groups.items()),
         source,
+        enabled,
+        tuple(method_lists.values()),
     )
     return validate(cfg)
 
@@ -468,7 +632,7 @@ def is_statement(platform, statement):
     """Whether an inspected native statement belongs to this AAA subset."""
     if platform == "sonic":
         return bool(
-            statement.parents and statement.parents[0] in {"RADIUS_SERVER", "TACPLUS_SERVER"}
+            statement.parents and statement.parents[0] in {"RADIUS_SERVER", "TACPLUS_SERVER", "AAA"}
         )
     if platform == "vyos":
         fields = statement.fields or ()
@@ -481,6 +645,8 @@ def is_statement(platform, statement):
     if line == "aaa new-model" or line.startswith(
         ("radius-server ", "tacacs-server ", "radius server ", "aaa group server ")
     ):
+        return True
+    if re.match(r"aaa (?:authentication login|authorization exec) ", line):
         return True
     return bool(
         statement.parents
@@ -496,7 +662,11 @@ def selected_native(platform, text, statements):
     if platform == "sonic":
         db = {}
         for statement in statements:
-            if statement.parents and statement.parents[0] in {"RADIUS_SERVER", "TACPLUS_SERVER"}:
+            if statement.parents and statement.parents[0] in {
+                "RADIUS_SERVER",
+                "TACPLUS_SERVER",
+                "AAA",
+            }:
                 db.setdefault(statement.parents[0], {})[statement.command] = statement.fields
         return json.dumps(db)
     selected = []
@@ -520,14 +690,22 @@ def selected_native(platform, text, statements):
 
 
 def _parse_sonic(text):
-    try:
-        value = json.loads(text)
-    except (json.JSONDecodeError, TypeError):
-        _fail("Invalid SONiC CONFIG_DB JSON")
+    value = decode_json(text)
     if not isinstance(value, dict):
         _fail("Invalid SONiC CONFIG_DB JSON")
+    methods = ()
     if "AAA" in value:
-        _fail("AAA authentication methods are outside the server subset")
+        table = value["AAA"]
+        if not isinstance(table, dict) or set(table) != {"authentication"}:
+            _fail("Unsupported SONiC AAA function")
+        row = table["authentication"]
+        if not isinstance(row, dict) or set(row) != {"login"} or not isinstance(row["login"], str):
+            _fail("Invalid SONiC AAA login row")
+        methods = (
+            MethodList(
+                "sonic", "authentication-login", "authentication", tuple(row["login"].split(","))
+            ),
+        )
     rows = []
     allowed = {
         "RADIUS_SERVER": {"auth_port", "timeout", "retransmit", "priority", "vrf"},
@@ -551,13 +729,15 @@ def _parse_sonic(text):
                 "vrf": "vrf",
             }
             rows.append(_server(protocol, addr, **{mapped[k]: v for k, v in fields.items()}))
-    return validate(AAAConfig(tuple(rows)))
+    return validate(AAAConfig(tuple(rows), method_lists=methods))
 
 
 def from_candidate(config):
     """Decode and validate a modeled list of server endpoints and groups."""
-    if isinstance(config, dict) and "server" in config:
-        if set(config) - {"server", "group", "source-address"}:
+    if isinstance(config, dict) and any(
+        key in config for key in ("server", "group", "source-address", "method-list")
+    ):
+        if set(config) - {"server", "group", "source-address", "enabled", "method-list"}:
             _fail("Invalid AAA candidate")
         raw_servers = config.get("server", [])
         raw_groups = config.get("group", [])
@@ -571,6 +751,16 @@ def from_candidate(config):
         for row in raw_groups:
             if not isinstance(row.get("member", []), (list, tuple)):
                 _fail("Invalid AAA group members")
+        if "enabled" in config and config["enabled"] is not True:
+            _fail("Only explicit AAA activation is supported")
+        raw_methods = config.get("method-list", [])
+        if not isinstance(raw_methods, (list, tuple)) or any(
+            not isinstance(row, dict) or set(row) != {"profile", "kind", "name", "method"}
+            for row in raw_methods
+        ):
+            _fail("Invalid AAA method-list candidate")
+        if any(not isinstance(row["method"], (list, tuple)) for row in raw_methods):
+            _fail("Invalid AAA method order")
         config = {
             "servers": [
                 {
@@ -594,6 +784,16 @@ def from_candidate(config):
                 for row in raw_groups
             ],
             **({"source_address": config["source-address"]} if "source-address" in config else {}),
+            "enabled": config.get("enabled", False),
+            "method_lists": [
+                {
+                    "profile": row.get("profile"),
+                    "kind": row.get("kind"),
+                    "name": row.get("name"),
+                    "methods": row.get("method", []),
+                }
+                for row in raw_methods
+            ],
         }
     return from_data(config) if isinstance(config, dict) else validate(config)
 
@@ -603,6 +803,10 @@ def render(platform, config):
     cfg = from_candidate(config)
     if platform not in PROFILES:
         _fail("Unsupported AAA profile")
+    if cfg.enabled and platform not in {"ios", "iosxe"}:
+        _fail("AAA activation is unsupported on this profile")
+    if any(row.profile != platform for row in cfg.method_lists):
+        _fail("AAA method lists require their original platform")
     for server in cfg.servers:
         common = {"disabled": False, "vrf": None}
         values = {
@@ -676,10 +880,14 @@ def render(platform, config):
                 if value is not None:
                     fields[native] = str(value)
             result.setdefault(table, {})[s.address] = fields
-        if cfg.groups or cfg.source_address or any(s.disabled for s in cfg.servers):
+        if cfg.groups or cfg.source_address or cfg.enabled or any(s.disabled for s in cfg.servers):
             _fail("Unsupported SONiC AAA server feature")
+        if cfg.method_lists:
+            result["AAA"] = {"authentication": {"login": ",".join(cfg.method_lists[0].methods)}}
         return json.dumps(result, indent=2, sort_keys=True) + "\n"
     lines = []
+    if cfg.enabled:
+        lines.append("aaa new-model")
     by_id = {(s.protocol, s.name or s.address): s for s in cfg.servers}
     grouped = {(g.protocol, m) for g in cfg.groups for m in g.members}
     if platform in {"ios", "iosxe", "iosxe_sdwan"}:
@@ -755,4 +963,11 @@ def render(platform, config):
             if platform != "nxos":
                 _fail("Group VRF is unsupported on this profile")
             lines.append(f" use-vrf {g.vrf}")
+    for row in cfg.method_lists:
+        command = (
+            "aaa authentication login "
+            if row.kind == "authentication-login"
+            else "aaa authorization exec "
+        )
+        lines.append(command + row.name + " " + " ".join(row.methods))
     return "".join(line + "\n" for line in lines)

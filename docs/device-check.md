@@ -68,3 +68,8 @@ compare previously captured SONiC type differences and test identical files
 that trigger known template hazards. Passing cannot establish feature parity,
 permission to deploy, native command acceptance, operational state,
 controller convergence, traffic behavior or rollback.
+
+The checker requires separate [AAA access review](aaa-method-lists.md) for
+explicit activation or method lists. The finding `aaa-access-review-required`
+can coexist with an identical or equivalent readback. A configuration
+comparison cannot show whether a management or recovery login will work.

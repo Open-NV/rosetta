@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **58** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **59** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -33,7 +33,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Management VRF | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Strict 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | [Inspect 1](../../fixtures/research/eos.json#L647) | Login, exec, commands, accounting, named/default and fallback |
+| AAA method lists | V | — | [Path](../schema/search.md#match-eos-aaa-method-lists) | [Strict 1](../../fixtures/research/eos.json#L647) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | [Path](../schema/search.md#match-eos-radius) | [Strict 1](../../fixtures/research/eos.json#L654) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | — | [Path](../schema/search.md#match-eos-tacacs) | [Strict 1](../../fixtures/research/eos.json#L661) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | [Inspect 2](../../fixtures/research/eos.json#L668) | Version, source filtering, idle timeout, host key references and algorithms |

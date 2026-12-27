@@ -3,7 +3,33 @@
     "native_sha256": "89a90b5c65f19cd989dd0252820f25d43009d3086b93fb3596e6878ad7a31ce4",
     "statements": 2,
     "syntax_sha256": "90560cbf045a51c8e2cf2d4c5a6ecac8d1d8bf9ac5a6838527f3db165730920f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group radius",
+                "local"
+              ],
+              "name": "default",
+              "profile": "iosxr"
+            },
+            {
+              "kind": "authorization-exec",
+              "method": [
+                "local"
+              ],
+              "name": "default",
+              "profile": "iosxr"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "iosxr-access-vlan-bridge-port": {
     "native_sha256": "9004a3024af635e605f666757c9b95423f0f3a2dc1fb7fc101f6fe39707ab168",

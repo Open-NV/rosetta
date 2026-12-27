@@ -18,6 +18,7 @@ ios,typed,policy-out,bgp-route-map,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
 ios,research,ios-gre,gre-source-interface,1
+ios,research,ios-management-aaa-session-auth,aaa-new-model,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1
@@ -40,6 +41,7 @@ iosxe,typed,static-vrf-2,static-route-vrf,1
 iosxe,typed,policy-out,bgp-route-map,1
 iosxe,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe,typed,dhcp-relay-profile,interface-vrf,1
+iosxe,research,iosxe-aaa-exec-authorization-list,aaa-tacacs-servers,1
 iosxe,research,iosxe-bgp-ipv4-af-ibgp-reflection-policy,bgp-route-map,1
 iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
 iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
@@ -76,6 +78,7 @@ iosxe_sdwan,typed,dhcp-relay-profile,interface-vrf,1
 iosxe_sdwan,research,cedge-v4-add-community,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-local-preference,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v6-deny-list,route-map-prefix-list,1
+iosxe_sdwan,research,iosxe-sdwan-aaa-radius-fallback-list,aaa-radius-servers,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-ipv6-service-vpn-limit,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-limit-vrf-ipv6-restart,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-bgp-limit-vrf-warning,bgp-vrf,1
@@ -132,6 +135,7 @@ iosxr,typed,rpl-1-0,route-policy-prefix-set,1
 iosxr,typed,rpl-1-100,route-policy-prefix-set,1
 iosxr,typed,rpl-1-300,route-policy-prefix-set,1
 iosxr,typed,vrf,interface-vrf,1
+iosxr,research,iosxr-aaa-method-list-radius-fallback,aaa-radius-servers,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
@@ -168,6 +172,7 @@ eos,research,eos-v6-add-community,route-map-prefix-list,1
 sonic,typed,macsec-binding,interface-macsec-policy,1
 sonic,typed,vrf,interface-vrf,1
 sonic,typed,dhcp-relay-profile,dhcp-relay-interface,1
+sonic,research,sonic-aaa-auth-order,aaa-radius-servers,1
 sonic,research,sonic-dhcp-relay,dhcp-relay-interface,1
 sonic,research,sonic-static-explicit-default,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,1

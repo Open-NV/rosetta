@@ -3,7 +3,32 @@
     "native_sha256": "ccf360024ef16811ef8bbc27dd0a5d3bd30ed98f8137e42155a74ff4dba9b35f",
     "statements": 2,
     "syntax_sha256": "2053bac1405dfd8a64a23d7d9fec72921c014f5396300112410ddfb72b115c50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "default",
+              "profile": "nxos"
+            },
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "console",
+              "profile": "nxos"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "nxos-access-port": {
     "native_sha256": "964f29f4f575afa260956f2e13a35ec84941441911f1c7d168d6c5979ac4ea92",

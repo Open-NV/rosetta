@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **140** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **140** have primary examples, **64** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -33,8 +33,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Management VRF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L675) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-console-and-vty) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L336) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | C | [documented 135](#source-135) | [Path](../schema/search.md#match-iosxe_sdwan-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L892) | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | C | [documented 103](#source-103) | [Path](../schema/search.md#match-iosxe_sdwan-aaa-method-lists) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L465) | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | C | [documented 189](#source-189) | [Path](../schema/search.md#match-iosxe_sdwan-radius) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L472) | Servers, groups, ports, retransmit, source, VRF and failover |
+| AAA method lists | C | [documented 103](#source-103) | [Path](../schema/search.md#match-iosxe_sdwan-aaa-method-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L465) | Login, exec, commands, accounting, named/default and fallback |
+| RADIUS | C | [documented 189](#source-189) | [Path](../schema/search.md#match-iosxe_sdwan-radius) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L472) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | C | [documented 104](#source-104) | [Path](../schema/search.md#match-iosxe_sdwan-tacacs) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L479) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ssh) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3056) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | C | [documented 127](#source-127) | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L521) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |

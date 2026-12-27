@@ -52,7 +52,6 @@ def test_server_options_preserve_values_and_units():
     "platform,text",
     [
         ("ios", "radius server LAB\n key LAB-SECRET\n"),
-        ("ios", "aaa authentication login default group radius\n"),
         ("iosxe", "tacacs-server key LAB-SECRET\n"),
         ("vyos", "set system login radius server 192.0.2.1 key lab-secret\n"),
         ("sonic", '{"RADIUS_SERVER":{"192.0.2.1":{"passkey":"lab-secret"}}}'),
@@ -118,10 +117,9 @@ def test_research_radius_secret_placeholder_is_not_accepted():
             parse(platform, case["native"])
 
 
-def test_research_method_lists_and_access_policy_remain_outside_server_subset():
+def test_research_command_authorization_and_accounting_remain_outside_subset():
     cases = [
         ("ios", "ios-tacacs-command-authorization-policy"),
-        ("iosxe_sdwan", "iosxe-sdwan-aaa-radius-fallback-list"),
         ("iosxe_sdwan", "iosxe-sdwan-aaa-tacacs-login-and-accounting"),
     ]
     for platform, case_id in cases:
@@ -174,8 +172,7 @@ def test_ignores_unrelated_cli_text_without_losing_aaa_strictness():
         "interface Ethernet1\n description the radius key remains unrelated\n",
     )
     assert config.servers[0].name == "LAB-RAD"
-    with pytest.raises(ConfigError):
-        parse("ios", "aaa new-model\n")
+    assert parse("ios", "aaa new-model\n").enabled
 
 
 def test_rejects_duplicate_endpoints_groups_and_options():

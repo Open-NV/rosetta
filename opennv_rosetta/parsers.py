@@ -332,7 +332,13 @@ class Projection:
             device.setdefault("overlays", {})["nvgre"] = self.nvgre
         if self.access.data:
             device["local-access"] = {"profile": self.platform, **self.access.data}
-        if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
+        if self.aaa and (
+            self.aaa.servers
+            or self.aaa.groups
+            or self.aaa.source_address
+            or self.aaa.enabled
+            or self.aaa.method_lists
+        ):
             device["aaa-servers"] = self.aaa.candidate()
             aaa_servers.render(self.platform, device["aaa-servers"])
         relay = self.relay_parser.data() if self.relay_parser else {}

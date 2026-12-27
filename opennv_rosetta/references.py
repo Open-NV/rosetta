@@ -155,6 +155,18 @@ def check_references(
                     if field in config:
                         ref("bgp-route-map", index, config[field] in route_maps)
 
+    aaa = device.get("aaa-servers", {})
+    configured = {server["protocol"] for server in aaa.get("server", [])}
+    for index, row in enumerate(aaa.get("method-list", []), 1):
+        if row["profile"] in {"ios", "iosxe"}:
+            ref("aaa-new-model", index, aaa.get("enabled") is True)
+        for method in row["method"]:
+            if method in {"group radius", "radius"}:
+                ref("aaa-radius-servers", index, "radius" in configured)
+            if method == "group tacacs+":
+                ref("aaa-tacacs-servers", index, "tacacs-plus" in configured)
+            if method == "ldap":
+                ref("aaa-ldap-servers", index, False)
     for section in ("server", "group"):
         for index, row in enumerate(device.get("aaa-servers", {}).get(section, []), start=1):
             if "vrf" in row:

@@ -597,13 +597,48 @@
     "native_sha256": "74fb1b281e4c6ad817c6eb834e8909570454ea633e17e2cc4c26f4624363318a",
     "statements": 1,
     "syntax_sha256": "094daf25b626c454eb31d215a8ba871363ad15f91e703084c9f3380e303edd05",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "LAB-LOCAL",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-aaa-radius-fallback-list": {
     "native_sha256": "58ea4fc8cf1a8ba9c3985fb9dc62a55bf07324a2cee970f97ccffea025f252b1",
     "statements": 1,
     "syntax_sha256": "700568ee790c2faa62485872f6a43117af7f45bfc2c8deeac9c2aa36edb26507",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group radius",
+                "local"
+              ],
+              "name": "default",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-aaa-tacacs-login-and-accounting": {
     "native_sha256": "978ab55708e3070c5cae0e4b45f4cc08f48c8f362777329eff07419766df30fe",

@@ -51,6 +51,10 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    aaa = device.get("aaa-servers", {})
+    if aaa.get("enabled") or aaa.get("method-list"):
+        # The profile cannot establish console recovery or live AAA policy.
+        issues.add("aaa-access-review-required")
     access = device.get("local-access", {})
     if access.get("account-privilege") or access.get("operator-membership"):
         issues.add("incomplete-account-metadata")

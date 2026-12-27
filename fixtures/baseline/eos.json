@@ -3,7 +3,24 @@
     "native_sha256": "18915b61c6047c2fd06e52cddc8bcffc2df67cebbe22e67a00a81ad64040b4d9",
     "statements": 1,
     "syntax_sha256": "2da3707ef94a0fbc72185bbe0a897db8fda8e90f0958fa396474c203139a7c64",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "default",
+              "profile": "eos"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "eos-access-vlan": {
     "native_sha256": "c62a78fd43d8b8d0e924b6361e6108edfb22839f13beab3fe212f4f655262bb1",

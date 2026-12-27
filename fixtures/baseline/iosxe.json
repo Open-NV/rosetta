@@ -3,13 +3,49 @@
     "native_sha256": "7b7acd955d58c53cab4ebf49ebf0e0e4781bf7f00d14671d8af3cc53b34b072a",
     "statements": 2,
     "syntax_sha256": "73eead5d6365ed5b589b1cecbab7e8eafd8f429c93b30626d451c218eed14655",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authorization-exec",
+              "method": [
+                "group tacacs+"
+              ],
+              "name": "LAB-EXEC",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "iosxe-aaa-local-login-list": {
     "native_sha256": "baf5d7da9bd54c7e78dbb2a6aa0b7f395c9925dfba2e5ee28e14b134cdcc87cb",
     "statements": 2,
     "syntax_sha256": "dbbf78055cf763abb7781be165353de7f77f4bb4e5f7e9f9cc82d4cd34379ad4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "LAB-LOCAL",
+              "profile": "iosxe"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "iosxe-acl-binding": {
     "native_sha256": "86ecd6e683afea5816e27451e39dbbb3e25a3a5f8611dc43573e7d9ab0b5b8d7",

@@ -2,7 +2,7 @@
 
 `opennv_rosetta.aaa_servers` models non-secret RADIUS and TACACS+ server endpoints and named server groups. It preserves protocol, address, optional port and retry settings, server priority, disabled state, group membership order, and supported group VRF context. The data object is immutable and can be serialized with `AAAConfig.data()`.
 
-The subset deliberately excludes AAA login, authorization, accounting, local-user, and access-method policy. It also rejects shared secrets, even if a native example contains a placeholder. Secret material is never represented or emitted by this module. The parser accepts only the documented profiles and fields in its type. Unsupported AAA lines fail closed.
+The [method-list profile](aaa-method-lists.md) covers selected login and EXEC authorization lists. Accounting and line bindings remain outside this model. It also rejects shared secrets, even if a native example contains a placeholder. Secret material is never represented or emitted by this module. The parser accepts only the documented profiles and fields in its type. Unsupported AAA lines fail closed.
 
 ## Supported profile coverage
 
@@ -15,7 +15,7 @@ The subset deliberately excludes AAA login, authorization, accounting, local-use
 | VyOS | Per-server RADIUS/TACACS+ port, timeout, disabled state, and RADIUS source address. |
 | SONiC | `RADIUS_SERVER` and `TACPLUS_SERVER` CONFIG_DB entries with supported per-server port, timeout, retransmit, priority, and VRF fields. |
 
-Only fields that have a direct mapping in the selected profile are accepted. Review NX-OS feature prerequisites such as `feature tacacs+` separately. The renderer never enables a feature implicitly. An overlay cannot change existing AAA servers or group order. Review a full replacement separately. NX-OS and EOS groups must reference previously configured server hosts. The SONiC subset omits `passkey`, global settings, authentication method lists, and source-interface leafrefs. It also avoids inferring that a SONiC server group exists. Upstream CONFIG_DB stores ordered server priority on individual rows.
+Only fields that have a direct mapping in the selected profile are accepted. Review NX-OS feature prerequisites such as `feature tacacs+` separately. The renderer never enables a feature implicitly. An overlay cannot change existing AAA servers or group order. Review a full replacement separately. NX-OS and EOS groups must reference previously configured server hosts. The SONiC subset omits `passkey`, global secret settings and source-interface leafrefs. It also avoids inferring that a SONiC server group exists. Upstream CONFIG_DB stores ordered server priority on individual rows.
 
 ## API
 

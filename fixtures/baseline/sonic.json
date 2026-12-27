@@ -3,7 +3,25 @@
     "native_sha256": "4bc2df4d592136ff7a1d623ef67b769ea4c912224d04e6cf61d1c83408cf26da",
     "statements": 1,
     "syntax_sha256": "32404fb00adf4df06736d3e20524f60da676f045bbbefe0e860a219fab0815f4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "radius",
+                "local"
+              ],
+              "name": "authentication",
+              "profile": "sonic"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "sonic-acl-extended-tcp-destination-port": {
     "native_sha256": "cf44c8f903e791fdc352bc05ad75bf68715e34e1cc857b502551dbcefd7ed8a4",
@@ -1605,7 +1623,24 @@
     "native_sha256": "a31cc0cc165a4ac982deb9627423fe9f6d6d434c29fd959b63430b4b1603c79d",
     "statements": 1,
     "syntax_sha256": "b58e096c6718bbebf439868f2f136fee51e9cd5ea05ce8f106642be92a9dc13f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "local"
+              ],
+              "name": "authentication",
+              "profile": "sonic"
+            }
+          ],
+          "server": []
+        }
+      }
+    }
   },
   "sonic-loopback-addresses": {
     "native_sha256": "3e7e56197ab38c63ccdc93bb4001ce463541c21f230d342c57d6145f92203972",
