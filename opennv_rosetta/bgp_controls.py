@@ -164,7 +164,22 @@ def _validate(config, allowed, local_as, remote_as):
         raise ConfigError("Expected a positive prefix count and threshold")
 
 
+def native_profiles(node):
+    """Collect only the explicit profiles in a validated BGP subtree."""
+    if isinstance(node, dict):
+        for name, value in node.items():
+            if name == "profile":
+                yield value
+            else:
+                yield from native_profiles(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from native_profiles(item)
+
+
 def validate(bgp):
+    if len(set(native_profiles(bgp))) > 1:
+        raise ConfigError("Cannot mix native BGP profiles in one routing instance")
     local_as = bgp.get("config", {}).get("local-as")
     neighbors = {}
     for peer in bgp.get("neighbor", []):

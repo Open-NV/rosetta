@@ -132,3 +132,36 @@ def test_live_peer_policy_bindings_preserve_direction():
     controls = candidate[ROOT]["routing"]["bgp"]["neighbor"][0]["config"]["peer-controls"]
     assert controls["route-map-in"] == "LAB-PEER-IN" and controls["route-map-out"] == "LAB-EOS-OUT"
     assert parse("eos", translate("eos", candidate)) == candidate
+
+
+def test_merge_rejects_relabeling_a_neighbor_or_inserting_a_foreign_peer():
+    from opennv_rosetta import merge
+
+    source = "router bgp 64512\n neighbor 192.0.2.9 remote-as 64513\n neighbor 192.0.2.9 maximum-prefix 100\n"
+    ios = parse("ios", source)
+    for address in ("192.0.2.9", "192.0.2.10"):
+        xe = parse("iosxe", source.replace("192.0.2.9", address).replace("100", "200"))
+        with pytest.raises(ConfigError, match="BGP profiles"):
+            merge(ios, xe)
+    changed = merge(parse("ios", source.replace("100", "200")), ios)
+    assert "maximum-prefix 200" in translate("ios", changed)
+
+
+def test_different_bgp_scopes_keep_their_own_limit_and_action():
+    source = """router bgp 64512
+ neighbor 192.0.2.9 remote-as 64513
+ neighbor 192.0.2.9 maximum-prefix 1000 80
+ address-family ipv4
+  neighbor 192.0.2.9 maximum-prefix 500 75 warning-only
+ exit-address-family
+ address-family ipv6
+  neighbor 192.0.2.9 maximum-prefix 250 70 restart 30
+ exit-address-family
+"""
+    model = parse("iosxe", source)
+    bgp = model[ROOT]["routing"]["bgp"]
+    assert bgp["neighbor"][0]["config"]["peer-controls"]["maximum-prefix"] == 1000
+    v4, v6 = (af["peer"][0]["config"]["peer-controls"] for af in bgp["afi-safi"])
+    assert v4["maximum-prefix"] == 500 and v4["warning-only"]
+    assert v6["maximum-prefix"] == 250 and v6["restart-minutes"] == 30
+    assert parse("iosxe", translate("iosxe", model)) == model

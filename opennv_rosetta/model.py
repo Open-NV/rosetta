@@ -372,6 +372,11 @@ def merge(candidate, running):
                 raise ConfigError("Cannot merge different routing process profiles")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
+        if member == "bgp":
+            from .bgp_controls import native_profiles
+
+            if len(set(native_profiles(old)) | set(native_profiles(new))) > 1:
+                raise ConfigError("Cannot merge different native BGP profiles")
         if member == "bmp" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different monitoring profiles")
         if member in {"pfc-priority", "watchdog-priority"}:
