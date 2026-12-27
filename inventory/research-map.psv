@@ -1535,3 +1535,5 @@ nxos-static-fdb-trunk|Bridging and FDB
 nxos-static-fdb-aggregate|Bridging and FDB
 eos-static-fdb-access|Bridging and FDB
 eos-static-fdb-trunk|Bridging and FDB
+sonic-pac-db-example|802.1X and MAB
+sonic-pac-db-fields|802.1X and MAB

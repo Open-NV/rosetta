@@ -1,0 +1,82 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "date_utc": "2026-12-27",
+  "runner_commit": "f929af439b1e5eeb53c21940e36d9cd36ca5e048",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "evidence": "local-readback",
+  "method": "The guest confirmed 13 CLI inputs and terminal length 0. An in-memory filter retained only the eight expected target lines from show running-config. The parser also checked the end marker and final privileged prompt.",
+  "commands": [
+    {
+      "command": "configure terminal",
+      "confirmation": "enter global configuration"
+    },
+    {
+      "command": "hostname ROSETTA-C8000V",
+      "confirmation": "set hostname"
+    },
+    {
+      "command": "vrf definition LAB-RED",
+      "confirmation": "enter VRF configuration"
+    },
+    {
+      "command": "address-family ipv4",
+      "confirmation": "enter VRF IPv4 address family"
+    },
+    {
+      "command": "exit-address-family",
+      "confirmation": "leave VRF IPv4 address family"
+    },
+    {
+      "command": "exit",
+      "confirmation": "leave VRF configuration"
+    },
+    {
+      "command": "interface Loopback101",
+      "confirmation": "enter loopback interface"
+    },
+    {
+      "command": "description LAB-ROSETTA-LOOPBACK",
+      "confirmation": "set loopback description"
+    },
+    {
+      "command": "ip address 192.0.2.101 255.255.255.255",
+      "confirmation": "set loopback address"
+    },
+    {
+      "command": "no shutdown",
+      "confirmation": "enable loopback interface"
+    },
+    {
+      "command": "exit",
+      "confirmation": "leave loopback interface"
+    },
+    {
+      "command": "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0",
+      "confirmation": "configure VRF static route"
+    },
+    {
+      "command": "end",
+      "confirmation": "return to privileged EXEC"
+    }
+  ],
+  "readback": {
+    "command": "show running-config",
+    "outcome": "matched-projection",
+    "timeout_seconds": 300,
+    "verified_lines": [
+      "hostname ROSETTA-C8000V",
+      "vrf definition LAB-RED",
+      " address-family ipv4",
+      " exit-address-family",
+      "interface Loopback101",
+      " description LAB-ROSETTA-LOOPBACK",
+      " ip address 192.0.2.101 255.255.255.255",
+      "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0"
+    ]
+  },
+  "limitations": "This is a projection of a transient configuration. The target lines exclude the explicit no shutdown command. No operational state, persistence, forwarding or rollback was established."
+}

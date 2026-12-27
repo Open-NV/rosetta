@@ -97,6 +97,7 @@ def build(csv_data, operations=None):
         "lab_objective",
         "operational_examples",
         "host_file_examples",
+        "setup_cli_examples",
     ]
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
@@ -129,6 +130,9 @@ def build(csv_data, operations=None):
                     f"fixtures/host/{platform}/{name}.json"
                     for name in HOST_EXAMPLES.get((platform, row["feature"]), ())
                 ),
+                "fixtures/cli/sonic.json"
+                if (platform, row["feature"]) == ("sonic", "802.1X and MAB")
+                else "",
             )
         )
         bucket = stats[platform]
@@ -162,7 +166,7 @@ def build(csv_data, operations=None):
     lines.extend(
         [
             "",
-            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
             "",
             "Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

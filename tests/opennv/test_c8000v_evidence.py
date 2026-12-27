@@ -89,3 +89,52 @@ def test_trial_4_unexpected_line_is_not_a_verified_readback():
         "verified_lines": [],
     }
     assert not (trial / "running-readback.cfg").exists()
+
+
+def test_full_readback_is_an_eight_line_projection_and_keeps_admin_state_open():
+    import pytest
+
+    from lab.c8000v.replay import INPUT, OUTPUT, verify
+    from lab.c8000v.replay import TRIAL as latest
+    from opennv_rosetta import ConfigError, check_device
+
+    result = json.loads((latest / "result.json").read_text())
+    source = (latest / "input.cfg").read_text()
+    observed = (latest / "running-readback.cfg").read_text()
+    earlier = json.loads((TRIAL / "result.json").read_text())
+    assert result["image_sha512"] == earlier["image_sha512"]
+    assert result["commands"] == earlier["commands"]
+    assert result["runner_commit"] == "f929af439b1e5eeb53c21940e36d9cd36ca5e048"
+    assert result["evidence"] == "local-readback"
+    assert result["readback"] == {
+        "command": "show running-config",
+        "outcome": "matched-projection",
+        "timeout_seconds": 300,
+        "verified_lines": observed.splitlines(),
+    }
+    assert source == (TRIAL / "input.cfg").read_text()
+    assert observed.splitlines() == [
+        s for s in source.splitlines() if s.strip() not in ("exit", "no shutdown")
+    ]
+    assert check_device("iosxe", source, readback=observed).comparison == "different"
+    capture = "\n".join(
+        [
+            INPUT,
+            *(row["command"] for row in result["commands"]),
+            "terminal length 0",
+            OUTPUT,
+            observed,
+        ]
+    ).encode()
+    assert verify(capture) == observed
+    for invalid in [
+        capture + b"private-value\n",
+        capture[:-1],
+        capture.replace(b"terminal length 0", b""),
+        capture.replace(b"192.0.2.101", b"192.0.2.102"),
+        capture.replace(b"Null0\n", b"Null0\n no shutdown\n"),
+        b"x" * 2049,
+    ]:
+        with pytest.raises(ConfigError) as exc:
+            verify(invalid)
+        assert "private-value" not in str(exc.value)

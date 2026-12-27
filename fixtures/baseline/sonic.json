@@ -2402,6 +2402,18 @@
       }
     }
   },
+  "sonic-pac-db-example": {
+    "native_sha256": "c2b690656ae7ef2ef8d561aca96a6bb56e203793eec1011ea90fa9b0c3cb411d",
+    "statements": 2,
+    "syntax_sha256": "e85de0a97777f96e01c1b558cd917404a198bc7ae63a3e0f9c1b2c919c75e2a4",
+    "typed": null
+  },
+  "sonic-pac-db-fields": {
+    "native_sha256": "5d7b3d33b1c68209bc60408161f8464a2864d9e7d5848808320c32e47a84346d",
+    "statements": 2,
+    "syntax_sha256": "b970dbb133a56426c2dc7247d07295d561d5b554db21e14d73eacbf31f6a194b",
+    "typed": null
+  },
   "sonic-policer-bytes-sr-tcm-profile": {
     "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
     "statements": 1,

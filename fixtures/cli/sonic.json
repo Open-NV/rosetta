@@ -1,0 +1,16 @@
+{
+  "platform": "sonic",
+  "profile": "community-pac-cli-subset",
+  "source": "https://github.com/sonic-net/SONiC/pull/1655",
+  "native": "config dot1x system-auth-control enable\nconfig interface authentication port-control Ethernet0 auto\nconfig interface authentication host-mode Ethernet0 multi-auth\nconfig interface authentication order Ethernet0 dot1x\nconfig interface authentication priority Ethernet0 dot1x\nconfig interface dot1x pae Ethernet0 authenticator\nconfig interface authentication host-mode Ethernet1 multi-auth\nconfig interface authentication periodic Ethernet1 enable\nconfig interface authentication reauth-period Ethernet1 120\nconfig interface authentication max-users Ethernet1 6\nconfig interface mab Ethernet1 enable -a pap\n",
+  "verification": [
+    "show authentication interface",
+    "show authentication clients",
+    "show mab interface",
+    "show dot1x"
+  ],
+  "scope": "Synthetic command text for offline parser replay only. No commands were run. PAC is Alpha in SONiC 202411 release notes and requires a compatible image, platform, PAC/auth-manager components, and external authentication service configuration.",
+  "specification": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
+  "feature": "802.1X and MAB",
+  "id": "sonic-pac-authenticator-mab"
+}

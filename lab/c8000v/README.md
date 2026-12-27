@@ -84,3 +84,23 @@ route, final `end` and the privileged prompt. Extra target child commands,
 duplicates and pagination fail the trial. An explicit loopback `no shutdown`
 may be omitted by the guest. The eight-line projection excludes that optional
 command and offers no evidence of link state, traffic, persistence or rollback.
+
+## Fifth trial on 17.18.5
+
+The [full-mode result](../../fixtures/captures/iosxe/c8000v-trial-5/result.json)
+matched 13 input prompts, the pagination command and all eight selected
+lines on 2026-12-27. The parser reached the end marker and privileged
+prompt. The transient guest was removed. The [saved readback](../../fixtures/captures/iosxe/c8000v-trial-5/running-readback.cfg)
+identifies the hostname, IPv4 VRF address family, loopback description and
+address, and the VRF discard route. It contains no explicit administrative
+state. A complete comparison with [the input](../../fixtures/captures/iosxe/c8000v-trial-5/input.cfg)
+must still report `different`. No inference about operational state,
+forwarding, persistence or rollback follows from these matches.
+
+To compare a new sanitized capture with the saved trial, run the following
+from the repository root. Supply only the filtered artifact produced by
+full mode. A different order or extra line requires separate review.
+
+```sh
+python -m lab.c8000v.replay /path/to/c8000v-readback-verified.txt
+```

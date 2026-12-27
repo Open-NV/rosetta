@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [139](../fixtures/typed/nxos.json) | [226](../fixtures/research/nxos.json) | 115 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [182](../fixtures/research/eos.json) | 81 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [191](../fixtures/research/sonic.json) | 125 | 0 | 101 |
+| sonic | [91](../fixtures/typed/sonic.json) | [193](../fixtures/research/sonic.json) | 125 | 0 | 102 |
 | vyos | [85](../fixtures/typed/vyos.json) | [188](../fixtures/research/vyos.json) | 75 | 0 | 133 |
 
 ## ios
@@ -1397,6 +1397,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-bgp-explicit-med-flags | path-selection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
 | sonic-relay6-interface-id-true | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 | sonic-relay6-interface-id-false | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
+| sonic-pac-db-example | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
+| sonic-pac-db-fields | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
 
 ## vyos
 

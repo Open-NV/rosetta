@@ -1335,5 +1335,19 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang",
     "assumption": "SONiC CONFIG_DB VLAN and DHCP_RELAY rows with explicit option control. Check the SVI, generated relay arguments and packet fields separately.",
     "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"DHCP_RELAY\": {\n    \"Vlan120\": {\n      \"dhcpv6_servers\": [\n        \"2001:db8::53\"\n      ],\n      \"interface_id\": \"false\",\n      \"rfc6939_support\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-pac-db-example",
+    "feature": "802-1x-and-mab",
+    "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
+    "assumption": "The worked JSON uses an underscore in multi_auth and the string enable for system control. The field definitions disagree with both values. Confirm representation against the installed build before modeling. Offline inspection only. RADIUS, MAB, PAC support and authorization state need separate verification.",
+    "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"enable\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi_auth\",\n      \"reauth_period\": 900,\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": 4\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-pac-db-fields",
+    "feature": "802-1x-and-mab",
+    "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
+    "assumption": "The field descriptions use a hyphen and a string boolean. The worked JSON differs. Compare the actual table written by the image CLI before selecting a spelling. Offline inspection only. RADIUS, MAB, PAC support and authorization state need separate verification.",
+    "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"true\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi-auth\",\n      \"reauth_period\": 900,\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": 4\n    }\n  }\n}\n"
   }
 ]

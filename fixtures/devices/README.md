@@ -14,3 +14,19 @@ These are synthetic offline inputs. Each profile combines a named device, resolv
 | [VyOS](vyos.set) | Set-form commands for service VRF, syslog, OSPF and prefix filter. Test commit and rollback in a disposable guest. |
 
 [The regression tests](../../tests/opennv/test_device_profiles.py) check independent expected values, stable repeated rendering, a single-interface edit and rejection of an unknown field without exposing the rejected value. The [inventory](../../inventory/coverage.md) links to individual syntax examples and their assumptions. See [lab evidence](../../lab/README.md) for the smaller subsets exercised on actual images.
+
+## Access switch interactions
+
+The [IOS](access/ios.cfg), [autonomous XE](access/iosxe.cfg),
+[NX-OS](access/nxos.cfg) and [EOS](access/eos.cfg) fragments combine
+[DHCP snooping, DAI and guarded client ports](../../docs/l2-protection.md)
+with a [static unicast MAC](../../docs/static-fdb.md) toward the trunk
+and a [DHCPv6 relay](../../docs/dhcpv6.md) on VLAN 120. The synthetic
+MAC belongs upstream. It does not create an IP binding for the client.
+
+The IPv4 DHCP path and the route to the remote IPv6 server are external
+assumptions. Check the EOS relay requirement, VLAN state, device
+capabilities and server reachability separately. Loss of a trust command
+or a changed relay destination must fail the intended-state comparison,
+even when both inputs are individually representable. Removing a VLAN
+or changing the guarded client's VLAN breaks a local dependency.

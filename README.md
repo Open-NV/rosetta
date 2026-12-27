@@ -19,6 +19,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [SONiC port access control](docs/sonic-pac.md) covers offline 802.1X and MAB command replay.
 - [Static MAC forwarding](docs/static-fdb.md) checks VLAN membership and port type for unicast entries.
 - [DHCPv6 relay](docs/dhcpv6.md) follows each platform’s interface, profile, service VPN or table syntax.
 - [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
