@@ -1,0 +1,190 @@
+"""Privacy-preserving, read-only audits of native configuration round trips."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+
+from .model import PLATFORMS, ConfigError
+from .native import Snapshot, inspect
+from .parsers import parse
+from .render import translate
+
+
+@dataclass(frozen=True)
+class StanzaAudit:
+    """Sanitized status and source bounds for one independently checked unit."""
+
+    start: int
+    end: int
+    unit: str
+    status: str
+
+
+@dataclass(frozen=True)
+class AuditResult:
+    """Immutable audit counts and statuses; native text and values are omitted."""
+
+    platform: str
+    input_status: str
+    input_round_tripped: bool
+    accepted: bool
+    statement_count: int
+    stanza_count: int
+    accepted_stanzas: int
+    context_dependent_stanzas: int
+    unsupported_stanzas: int
+    invalid_stanzas: int
+    stanzas: tuple[StanzaAudit, ...]
+
+
+@dataclass(frozen=True)
+class _Unit:
+    start: int
+    end: int
+    unit: str
+    text: str
+
+
+def _round_trips(platform: str, text: str) -> bool:
+    try:
+        candidate = parse(platform, text)
+        translate(platform, candidate)
+    except (ConfigError, ValueError, TypeError, KeyError, IndexError):
+        return False
+    return True
+
+
+def _sonic_units(snapshot: Snapshot) -> tuple[_Unit, ...]:
+    groups: list[tuple[str, list]] = []
+    for statement in snapshot.statements:
+        table = statement.parents[0]
+        if not groups or groups[-1][0] != table:
+            groups.append((table, []))
+        groups[-1][1].append(statement)
+
+    units = []
+    for table, statements in groups:
+        rows = {
+            statement.command: statement.fields for statement in statements if statement.command
+        }
+        text = json.dumps({table: rows}, ensure_ascii=False)
+        units.append(_Unit(statements[0].index, statements[-1].index, "row", text))
+    return tuple(units)
+
+
+def _vyos_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
+    lines = text.splitlines(keepends=True)
+    groups: list[list] = []
+    previous_root = None
+    previous_line = None
+    for statement in snapshot.statements:
+        root = statement.fields[1]
+        if not groups or root != previous_root or statement.index != previous_line + 1:
+            groups.append([])
+        groups[-1].append(statement)
+        previous_root = root
+        previous_line = statement.index
+
+    units = []
+    for statements in groups:
+        start = statements[0].index
+        end = statements[-1].index
+        stanza = "".join(lines[start - 1 : end])
+        units.append(_Unit(start, end, "line", stanza))
+    return tuple(units)
+
+
+def _cli_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
+    lines = text.splitlines(keepends=True)
+    starts = [statement.index for statement in snapshot.statements if not statement.parents]
+    units = []
+    for index, start in enumerate(starts):
+        end = starts[index + 1] - 1 if index + 1 < len(starts) else len(lines)
+        stanza = "".join(lines[start - 1 : end])
+        units.append(_Unit(start, max(start, end), "line", stanza))
+    return tuple(units)
+
+
+def _units(platform: str, snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
+    if platform == "sonic":
+        return _sonic_units(snapshot)
+    if platform == "vyos":
+        return _vyos_units(snapshot, text)
+    return _cli_units(snapshot, text)
+
+
+def audit(platform: str, text: str) -> AuditResult:
+    """Audit whole-input and per-stanza strict round trips without exposing input.
+
+    CLI stanzas are independent top-level blocks. VyOS units are contiguous
+    runs with one first path token. SONiC units are CONFIG_DB tables and use
+    1-based flattened row indices rather than physical JSON line positions.
+    """
+    try:
+        snapshot = inspect(platform, text)
+    except (ConfigError, TypeError, ValueError):
+        return AuditResult(
+            platform=platform if platform in PLATFORMS else "unknown",
+            input_status="invalid",
+            input_round_tripped=False,
+            accepted=False,
+            statement_count=0,
+            stanza_count=0,
+            accepted_stanzas=0,
+            context_dependent_stanzas=0,
+            unsupported_stanzas=0,
+            invalid_stanzas=0,
+            stanzas=(),
+        )
+
+    input_round_tripped = _round_trips(platform, text)
+    units = _units(platform, snapshot, text)
+    statuses = []
+    for unit in units:
+        try:
+            inspect(platform, unit.text)
+        except (ConfigError, TypeError, ValueError):
+            statuses.append("invalid")
+            continue
+        if _round_trips(platform, unit.text):
+            statuses.append("accepted")
+        elif input_round_tripped:
+            statuses.append("context-dependent")
+        else:
+            statuses.append("unsupported")
+
+    stanzas = tuple(
+        StanzaAudit(unit.start, unit.end, unit.unit, status)
+        for unit, status in zip(units, statuses, strict=True)
+    )
+    counts = {
+        status: statuses.count(status)
+        for status in {
+            "accepted",
+            "context-dependent",
+            "unsupported",
+            "invalid",
+        }
+    }
+    accepted = input_round_tripped and all(status == "accepted" for status in statuses)
+    if accepted:
+        input_status = "accepted"
+    elif input_round_tripped and counts["context-dependent"]:
+        input_status = "context-dependent"
+    else:
+        input_status = "unsupported"
+
+    return AuditResult(
+        platform=platform,
+        input_status=input_status,
+        input_round_tripped=input_round_tripped,
+        accepted=accepted,
+        statement_count=len(snapshot.statements),
+        stanza_count=len(stanzas),
+        accepted_stanzas=counts["accepted"],
+        context_dependent_stanzas=counts["context-dependent"],
+        unsupported_stanzas=counts["unsupported"],
+        invalid_stanzas=counts["invalid"],
+        stanzas=stanzas,
+    )

@@ -1,5 +1,913 @@
 [
   {
+    "id": "system-validator-192-0-2-1",
+    "native": "system\n vbond 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "192.0.2.1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "system-validator-validator-lab-example",
+    "native": "system\n vbond validator.lab.example\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "validator": "validator.lab.example"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-biz-internet-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-biz-internet-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-public-internet-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color public-internet restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "public-internet",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-public-internet-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color public-internet\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "public-internet",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-mpls-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color mpls restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "mpls",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-mpls-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color mpls\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "mpls",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-lte-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color lte restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "lte",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-lte-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "lte",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-red-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color red restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "red",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-red-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color red\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "red",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-private1-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color private1 restrict\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "private1",
+                "encapsulation": "ipsec",
+                "restricted": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-private1-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color private1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "private1",
+                "encapsulation": "ipsec"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-dhcp-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service dhcp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "dhcp",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-dhcp-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service dhcp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "dhcp",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-dns-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service dns\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "dns",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-dns-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service dns\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "dns",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-icmp-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service icmp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "icmp",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-icmp-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service icmp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "icmp",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-sshd-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service sshd\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "sshd",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-sshd-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service sshd\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "sshd",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-ntp-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service ntp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "ntp",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-ntp-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service ntp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "ntp",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-netconf-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service netconf\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "netconf",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-netconf-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service netconf\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "netconf",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-stun-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service stun\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "stun",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-stun-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service stun\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "stun",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-bgp-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   allow-service bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "bgp",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-service-bgp-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   no allow-service bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "service": [
+                  {
+                    "name": "bgp",
+                    "enabled": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "transport-loopback-bind",
+    "native": "sdwan\n interface Loopback1\n  tunnel-interface\n   encapsulation ipsec\n   color red\n   bind GigabitEthernet1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "Loopback1",
+              "tunnel": {
+                "encapsulation": "ipsec",
+                "color": "red",
+                "bind": "GigabitEthernet1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "tloc-extension",
+    "native": "sdwan\n interface GigabitEthernet2\n  tloc-extension GigabitEthernet1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet2",
+              "tloc-extension": "GigabitEthernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-connected-True",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise connected\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-connected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-connected-False",
+    "native": "sdwan\n omp\n  address-family ipv4\n   no advertise connected\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-connected": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-static-True",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise static\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-static": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-static-False",
+    "native": "sdwan\n omp\n  address-family ipv4\n   no advertise static\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-static": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-bgp-True",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-bgp": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv4-bgp-False",
+    "native": "sdwan\n omp\n  address-family ipv4\n   no advertise bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv4",
+                "advertise-bgp": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-connected-True",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise connected\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-connected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-connected-False",
+    "native": "sdwan\n omp\n  address-family ipv6\n   no advertise connected\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-connected": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-static-True",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise static\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-static": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-static-False",
+    "native": "sdwan\n omp\n  address-family ipv6\n   no advertise static\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-static": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-bgp-True",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-bgp": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-ipv6-bgp-False",
+    "native": "sdwan\n omp\n  address-family ipv6\n   no advertise bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "family": "ipv6",
+                "advertise-bgp": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-state-True",
+    "native": "sdwan\n omp\n  no shutdown\n  graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "enabled": true,
+            "graceful-restart": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "omp-state-False",
+    "native": "sdwan\n omp\n  shutdown\n  no graceful-restart\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "enabled": false,
+            "graceful-restart": false
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "system\n host-name edge-01\n",
     "expected": {

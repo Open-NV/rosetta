@@ -3,22 +3,22 @@
     "id": "iosxe-sdwan-system-identity",
     "feature": "sdwan-system",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
-    "assumption": "IOS XE Catalyst SD-WAN system identity fragment. System IP and site ID must be unique/authorized in a real overlay. organization and controller onboarding are external prerequisites.",
-    "native": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11 local\n"
+    "assumption": "The cEdge has a unique system IP and shares the site ID with other routers at this site. The organization must match the overlay. The local keyword would select the Validator role and is deliberately absent.",
+    "native": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11\n"
   },
   {
     "id": "iosxe-sdwan-transport-interface",
     "feature": "sdwan-transport",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
     "assumption": "IOS XE cEdge native `sdwan interface` transport block. WAN interface, underlay address and controller reachability must be provisioned.",
     "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n   allow-service icmp\n   allow-service sshd\n"
   },
   {
     "id": "iosxe-sdwan-transport-interface-bind",
     "feature": "sdwan-transport",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
     "assumption": "cEdge tunnel transport interface configuration. Physical WAN interface and transport color must align with underlay and site policy.",
-    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   encapsulation ipsec\n   color mpls\n   restrict\n"
+    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   encapsulation ipsec\n   color mpls restrict\n"
   },
   {
     "id": "iosxe-sdwan-service-vrf",
@@ -142,14 +142,14 @@
   {
     "id": "iosxe-sdwan-transport-tunnel-interface",
     "feature": "sdwan-transport",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
-    "assumption": "IOS XE Catalyst SD-WAN transport interface configuration. Tunnel is bound to a physical transport interface.",
-    "native": "sdwan\n interface GigabitEthernet4\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n   bind GigabitEthernet4\n"
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "The loopback acts as a transport tunnel source bound to a separate physical WAN interface. The system and underlay must already exist.",
+    "native": "sdwan\n interface Loopback4\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n   bind GigabitEthernet4\n"
   },
   {
     "id": "iosxe-sdwan-sdwan-allow-service",
     "feature": "sdwan-transport",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
     "assumption": "Allow-service controls services on an IOS XE SD-WAN transport tunnel. Validate supported service names and security posture.",
     "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n   allow-service dhcp\n   allow-service dns\n   allow-service icmp\n   no allow-service sshd\n"
   },

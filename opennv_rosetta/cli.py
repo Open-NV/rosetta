@@ -7,15 +7,16 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import PLATFORMS, ConfigError, inspect, merge, parse, translate, validate
+from .audit import audit
 from .native import decode_json
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action", required=True)
-    for name in ("parse", "translate", "inspect", "validate", "merge"):
+    for name in ("parse", "translate", "inspect", "audit", "validate", "merge"):
         cmd = commands.add_parser(name)
-        if name in {"parse", "translate", "inspect"}:
+        if name in {"parse", "translate", "inspect", "audit"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
         if name == "merge":
@@ -23,6 +24,12 @@ def main():
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
+        if args.action == "audit":
+            report = audit(args.platform, text)
+            print(json.dumps(asdict(report), indent=2))
+            if not report.accepted:
+                raise SystemExit(1)
+            return
         if args.action == "inspect":
             result = [asdict(s) for s in inspect(args.platform, text).statements]
         elif args.action == "parse":

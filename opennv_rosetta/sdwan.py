@@ -1,0 +1,151 @@
+"""Controller-managed IOS XE candidate fragments. No controller operations."""
+
+import re
+
+from .model import ConfigError, ip
+
+
+def set_once(config, key, value):
+    if key in config:
+        raise ConfigError("Repeated SD-WAN setting")
+    config[key] = value
+
+
+def parse_statement(state, stmt):
+    """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
+    parents, line = stmt.parents, stmt.command
+    if not parents:
+        return line == "sdwan"
+    if parents == ("sdwan",):
+        if line == "omp":
+            state.setdefault("omp", {})
+            return True
+        if m := re.fullmatch(r"interface (\S+)", line):
+            state.setdefault("transport", {}).setdefault(m[1], {"name": m[1]})
+            return True
+        return False
+    if parents[1] == "omp":
+        omp = state["omp"]
+        if len(parents) == 2:
+            if line in ("shutdown", "no shutdown"):
+                set_once(omp, "enabled", line == "no shutdown")
+            elif line in ("graceful-restart", "no graceful-restart"):
+                set_once(omp, "graceful-restart", line == "graceful-restart")
+            elif m := re.fullmatch(r"address-family (ipv4|ipv6)", line):
+                omp.setdefault("omp-family", {}).setdefault(m[1], {"family": m[1]})
+            else:
+                return False
+            return True
+        if len(parents) == 3 and (af := re.fullmatch(r"address-family (ipv4|ipv6)", parents[2])):
+            if m := re.fullmatch(r"(no )?advertise (connected|static|bgp)", line):
+                cfg = omp["omp-family"][af[1]]
+                set_once(cfg, "advertise-" + m[2], not m[1])
+                return True
+        return False
+    if not (interface := re.fullmatch(r"interface (\S+)", parents[1])):
+        return False
+    cfg = state["transport"][interface[1]]
+    if len(parents) == 2:
+        if line == "tunnel-interface":
+            cfg.setdefault("tunnel", {})
+            return True
+        if m := re.fullmatch(r"tloc-extension (\S+)", line):
+            set_once(cfg, "tloc-extension", m[1])
+            return True
+        return False
+    if len(parents) != 3 or parents[2] != "tunnel-interface":
+        return False
+    tunnel = cfg["tunnel"]
+    if m := re.fullmatch(r"color (\S+)( restrict)?", line):
+        set_once(tunnel, "color", m[1])
+        if m[2]:
+            tunnel["restricted"] = True
+    elif m := re.fullmatch(r"encapsulation (ipsec|gre)", line):
+        set_once(tunnel, "encapsulation", m[1])
+    elif m := re.fullmatch(r"bind (\S+)", line):
+        set_once(tunnel, "bind", m[1])
+    elif m := re.fullmatch(r"(no )?allow-service (\S+)", line):
+        tunnel.setdefault("service", []).append({"name": m[2], "enabled": not m[1]})
+    else:
+        return False
+    return True
+
+
+def data(state):
+    wan = {}
+    if "transport" in state:
+        wan["transport"] = list(state["transport"].values())
+    if "omp" in state:
+        omp = state["omp"].copy()
+        if "omp-family" in omp:
+            omp["omp-family"] = list(omp["omp-family"].values())
+        wan["omp"] = omp
+    return wan
+
+
+def validate_wan(wan):
+    if host := wan.get("config", {}).get("validator"):
+        if re.fullmatch(r"[0-9.]+", host):
+            ip(host, family=4)
+        elif len(host) > 253 or any(
+            not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+            for label in host.split(".")
+        ):
+            raise ConfigError("Expected a Validator IPv4 address or DNS name")
+    for iface in wan.get("transport", []):
+        name = iface["name"]
+        if "tloc-extension" in iface:
+            if "tunnel" in iface or iface["tloc-extension"] == name:
+                raise ConfigError("TLOC extension needs a distinct transport")
+        elif "tunnel" not in iface:
+            raise ConfigError("Empty SD-WAN transport")
+        tunnel = iface.get("tunnel", {})
+        if "bind" in tunnel and (
+            not re.fullmatch(r"Loopback[0-9]+", name) or tunnel["bind"] == name
+        ):
+            raise ConfigError("This profile binds a loopback to a distinct physical transport")
+        services = tunnel.get("service", [])
+        if len(services) > 1 and any(x["name"] == "all" and x["enabled"] for x in services):
+            raise ConfigError("Allowing all services overrides individual settings")
+
+
+def toggle(command, enabled):
+    return ("" if enabled else "no ") + command
+
+
+def lines(wan):
+    if not ("transport" in wan or "omp" in wan):
+        return []
+    result = ["sdwan"]
+    for iface in wan.get("transport", []):
+        result.append(" interface " + iface["name"])
+        if dest := iface.get("tloc-extension"):
+            result.append("  tloc-extension " + dest)
+        else:
+            tunnel = iface["tunnel"]
+            result.append("  tunnel-interface")
+            for name in ("encapsulation", "color", "bind"):
+                if name in tunnel:
+                    suffix = " restrict" if name == "color" and tunnel.get("restricted") else ""
+                    result.append(f"   {name} {tunnel[name]}{suffix}")
+            for svc in tunnel.get("service", []):
+                result.append("   " + toggle("allow-service " + svc["name"], svc["enabled"]))
+            result.append("  !")
+        result.append(" !")
+    if "omp" in wan:
+        omp = wan["omp"]
+        result.append(" omp")
+        if "enabled" in omp:
+            result.append("  " + toggle("shutdown", not omp["enabled"]))
+        if "graceful-restart" in omp:
+            result.append("  " + toggle("graceful-restart", omp["graceful-restart"]))
+        for af in omp.get("omp-family", []):
+            result.append("  address-family " + af["family"])
+            for protocol in ("connected", "static", "bgp"):
+                if "advertise-" + protocol in af:
+                    result.append(
+                        "   " + toggle("advertise " + protocol, af["advertise-" + protocol])
+                    )
+            result.append("  !")
+        result.append(" !")
+    return result + ["!"]

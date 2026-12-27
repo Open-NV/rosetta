@@ -15,13 +15,35 @@
     "native_sha256": "eb87976c889fb5305f3f36cf8163adfddee5dc2a73aea576a84570ab15b5f5f7",
     "statements": 5,
     "syntax_sha256": "1221f67852f42e89836ddb7685f66a290e2edd6f9915b9f7f62a6c47caa6a0ce",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "config": {
+            "organization-name": "LAB-OVERLAY",
+            "site-id": 201,
+            "system-ip": "10.255.0.21",
+            "validator": "validator.lab.example"
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-c8200-tloc-extension": {
     "native_sha256": "be296e14eadf4a66be8b32b3ab0a4705456ee5c8dca12b5b967b7ce22e7b9fa0",
     "statements": 3,
     "syntax_sha256": "c765b293d6ce4059bff008beddb60bd11eb00870f631ae80e847f0a1d07368c1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet0/0/3",
+              "tloc-extension": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-controller-aar-policy": {
     "native_sha256": "2497e33b88e549d100e9013de90c73b56f731cfd046a2d39afb725f91846b260",

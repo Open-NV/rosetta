@@ -216,6 +216,80 @@ def vectors(platform):
                 ]
             },
         )
+    if managed:
+
+        def transport(label, body, tunnel, port="GigabitEthernet1"):
+            native = f"sdwan\n interface {port}\n  tunnel-interface\n   " + "\n   ".join(body)
+            return case(
+                "transport-" + label,
+                native,
+                **{"sd-wan": {"transport": [{"name": port, "tunnel": tunnel}]}},
+            )
+
+        for host in ["192.0.2.1", "validator.lab.example"]:
+            yield case(
+                "system-validator-" + host.replace(".", "-"),
+                "system\n vbond " + host,
+                **{"sd-wan": {"config": {"validator": host}}},
+            )
+        for color in ["biz-internet", "public-internet", "mpls", "lte", "red", "private1"]:
+            for restricted in [True, False]:
+                tunnel = {"color": color, "encapsulation": "ipsec"}
+                if restricted:
+                    tunnel["restricted"] = True
+                yield transport(
+                    color + "-" + str(restricted),
+                    ["encapsulation ipsec", "color " + color + (" restrict" if restricted else "")],
+                    tunnel,
+                )
+        for svc in ["dhcp", "dns", "icmp", "sshd", "ntp", "netconf", "stun", "bgp"]:
+            for enabled in [True, False]:
+                yield transport(
+                    "service-" + svc + "-" + str(enabled),
+                    [("" if enabled else "no ") + "allow-service " + svc],
+                    {"service": [{"name": svc, "enabled": enabled}]},
+                )
+        yield transport(
+            "loopback-bind",
+            ["encapsulation ipsec", "color red", "bind GigabitEthernet1"],
+            {"encapsulation": "ipsec", "color": "red", "bind": "GigabitEthernet1"},
+            "Loopback1",
+        )
+        yield case(
+            "tloc-extension",
+            "sdwan\n interface GigabitEthernet2\n  tloc-extension GigabitEthernet1",
+            **{
+                "sd-wan": {
+                    "transport": [
+                        {"name": "GigabitEthernet2", "tloc-extension": "GigabitEthernet1"}
+                    ]
+                }
+            },
+        )
+        for family in ["ipv4", "ipv6"]:
+            for protocol in ["connected", "static", "bgp"]:
+                for value in [True, False]:
+                    native = (
+                        f"sdwan\n omp\n  address-family {family}\n   "
+                        + ("" if value else "no ")
+                        + "advertise "
+                        + protocol
+                    )
+                    af = {"family": family, "advertise-" + protocol: value}
+                    yield case(
+                        f"omp-{family}-{protocol}-{value}",
+                        native,
+                        **{"sd-wan": {"omp": {"omp-family": [af]}}},
+                    )
+        for state in [True, False]:
+            commands = (
+                "no shutdown\n  graceful-restart" if state else "shutdown\n  no graceful-restart"
+            )
+            yield case(
+                f"omp-state-{state}",
+                "sdwan\n omp\n  " + commands,
+                **{"sd-wan": {"omp": {"enabled": state, "graceful-restart": state}}},
+            )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

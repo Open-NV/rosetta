@@ -140,6 +140,9 @@ def validate(candidate):
     for row in bgp.get("neighbor", []):
         if ip(row["address"]) != row["address"]:
             raise ConfigError("Use canonical neighbor addresses")
+    from .sdwan import validate_wan
+
+    validate_wan(device.get("sd-wan", {}))
     wan = device.get("sd-wan", {}).get("config", {})
     if "system-ip" in wan:
         ip(wan["system-ip"], family=4)
@@ -150,6 +153,9 @@ def validate(candidate):
 
 KEYS = {
     "policy": ("name",),
+    "omp-family": ("family",),
+    "service": ("name",),
+    "transport": ("name",),
     "interface": ("name",),
     "network-instance": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),

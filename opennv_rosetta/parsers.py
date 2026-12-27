@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import sonic
+from . import sdwan, sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -41,6 +41,7 @@ class Projection:
     interfaces: dict = field(default_factory=dict)
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
+    overlay: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
     scoped_routes: list = field(default_factory=list)
@@ -121,6 +122,8 @@ class Projection:
             device["system"] = {"config": self.system}
         if self.wan:
             device["sd-wan"] = {"config": self.wan}
+        if self.overlay:
+            device.setdefault("sd-wan", {}).update(sdwan.data(self.overlay))
         for key, parent, items, leaf in [
             ("interface", "interfaces", self.interfaces, "name"),
             ("policy", "macsec", self.policies, "name"),
@@ -153,6 +156,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if os == "iosxe_sdwan" and (s.parents or (line,))[0] == "sdwan":
+            return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
             return True
         base = ("mac security",) if os == "eos" else ()
@@ -293,6 +298,9 @@ class Projection:
             assign(self.vlan(m[1]), "name", line[5:])
             return True
         if os == "iosxe_sdwan" and s.parents == ("system",):
+            if m := re.fullmatch(r"vbond (\S+)", line):
+                assign(self.wan, "validator", m[1])
+                return True
             if m := re.fullmatch(r"(host-name|system-ip|site-id|organization-name) (.+)", line):
                 key, val = m.groups()
                 if key == "host-name":

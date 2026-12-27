@@ -577,13 +577,13 @@ iosxe_sdwan,QoS,Shaping and scheduling,C,,,,,,,
 iosxe_sdwan,QoS,Buffers and WRED,H,,,,,,,
 iosxe_sdwan,QoS,Lossless Ethernet,?,,,,,,,
 iosxe_sdwan,QoS,TCAM and hardware profiles,?,,,,,,,
-iosxe_sdwan,SD-WAN,Mode and onboarding,C,,,system-identity,,,iosxe-sdwan-system-identity,iosxe-sdwan-c8200-system-identity
+iosxe_sdwan,SD-WAN,Mode and onboarding,C,,,system-identity system-validator-192-0-2-1 system-validator-validator-lab-example,iosxe-sdwan-system-identity,,,iosxe-sdwan-c8200-system-identity
 iosxe_sdwan,SD-WAN,Controller connections,C,,,,,,,
-iosxe_sdwan,SD-WAN,Transport VPN,C,,,,,,iosxe-sdwan-interface-tunnel-cli iosxe-sdwan-sdwan-allow-service iosxe-sdwan-transport-interface iosxe-sdwan-transport-interface-bind iosxe-sdwan-transport-tunnel-interface,iosxe-sdwan-c8200-bootstrap-transport
+iosxe_sdwan,SD-WAN,Transport VPN,C,,,transport-biz-internet-False transport-biz-internet-True transport-loopback-bind transport-lte-False transport-lte-True transport-mpls-False transport-mpls-True transport-private1-False transport-private1-True transport-public-internet-False transport-public-internet-True transport-red-False transport-red-True transport-service-bgp-False transport-service-bgp-True transport-service-dhcp-False transport-service-dhcp-True transport-service-dns-False transport-service-dns-True transport-service-icmp-False transport-service-icmp-True transport-service-netconf-False transport-service-netconf-True transport-service-ntp-False transport-service-ntp-True transport-service-sshd-False transport-service-sshd-True transport-service-stun-False transport-service-stun-True,iosxe-sdwan-sdwan-allow-service iosxe-sdwan-transport-interface iosxe-sdwan-transport-interface-bind iosxe-sdwan-transport-tunnel-interface,,iosxe-sdwan-interface-tunnel-cli,iosxe-sdwan-c8200-bootstrap-transport
 iosxe_sdwan,SD-WAN,Management VPN,C,,,,,,,
 iosxe_sdwan,SD-WAN,Service VPNs,C,,,,iosxe-sdwan-service-interface iosxe-sdwan-service-vrf,,,
-iosxe_sdwan,SD-WAN,OMP,C,,,,,,iosxe-sdwan-omp-config iosxe-sdwan-omp-route-advertisement,
-iosxe_sdwan,SD-WAN,TLOC extension,C,,,,,,,iosxe-sdwan-c8200-tloc-extension
+iosxe_sdwan,SD-WAN,OMP,C,,,omp-ipv4-bgp-False omp-ipv4-bgp-True omp-ipv4-connected-False omp-ipv4-connected-True omp-ipv4-static-False omp-ipv4-static-True omp-ipv6-bgp-False omp-ipv6-bgp-True omp-ipv6-connected-False omp-ipv6-connected-True omp-ipv6-static-False omp-ipv6-static-True omp-state-False omp-state-True,iosxe-sdwan-omp-config iosxe-sdwan-omp-route-advertisement,,,
+iosxe_sdwan,SD-WAN,TLOC extension,C,,,tloc-extension,,,,iosxe-sdwan-c8200-tloc-extension
 iosxe_sdwan,SD-WAN,Overlay BFD,C,,,,,,,
 iosxe_sdwan,SD-WAN,Application-aware routing,C,,,,,,,iosxe-sdwan-controller-aar-policy
 iosxe_sdwan,SD-WAN,Central control policy,C,,,,,,,iosxe-sdwan-controller-omp-preference

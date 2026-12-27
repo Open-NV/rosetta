@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import sonic
+from . import sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -20,7 +20,8 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, wan, vrfs, policies):
+def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies):
+    wan = overlay.get("config", {})
     lines = []
     xr = os == "iosxr"
     legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
@@ -32,6 +33,8 @@ def _cli(os, system, interfaces, vlans, routing, wan, vrfs, policies):
             for key in ("system-ip", "site-id", "organization-name"):
                 if key in wan:
                     lines.append(f" {key} {wan[key]}")
+            if "validator" in wan:
+                lines.append(" vbond " + wan["validator"])
             lines.append("!")
     elif "hostname" in system:
         lines.append(f"hostname {system['hostname']}")
@@ -119,6 +122,7 @@ def _cli(os, system, interfaces, vlans, routing, wan, vrfs, policies):
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
+    lines.extend(sdwan.lines(overlay))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
     if xr and routes:
@@ -287,7 +291,7 @@ def translate(platform, candidate):
     elif platform == "vyos":
         result = "".join(line + "\n" for line in instances("vyos", vrfs)) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}).get("config", {}), vrfs, policies)
+        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

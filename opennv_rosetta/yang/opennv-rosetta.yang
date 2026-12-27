@@ -217,9 +217,52 @@ module opennv-rosetta {
       }
     }
     container sd-wan {
-      presence "Controller-managed IOS XE identity, for offline preview only.";
+      presence "Controller-managed IOS XE candidate, for offline preview only.";
+      list transport {
+        key "name";
+        leaf name { type identifier; }
+        leaf tloc-extension { type identifier; }
+        container tunnel {
+          presence "Explicit SD-WAN tunnel-interface.";
+          leaf encapsulation { type enumeration { enum ipsec; enum gre; } }
+          leaf color {
+            type enumeration {
+              enum biz-internet; enum public-internet; enum mpls; enum lte;
+              enum metro-ethernet; enum red; enum blue; enum green; enum gold;
+              enum silver; enum bronze; enum default;
+              enum private1; enum private2; enum private3; enum private4;
+              enum private5; enum private6;
+            }
+          }
+          leaf restricted { type boolean; must "../color"; }
+          leaf bind { type identifier; }
+          list service {
+            key "name";
+            leaf name {
+              type enumeration {
+                enum all; enum dhcp; enum dns; enum icmp; enum bgp;
+                enum sshd; enum netconf; enum ntp; enum stun;
+              }
+            }
+            leaf enabled { type boolean; mandatory true; }
+          }
+        }
+      }
+      container omp {
+        presence "Overlay Management Protocol.";
+        leaf enabled { type boolean; }
+        leaf graceful-restart { type boolean; }
+        list omp-family {
+          key "family";
+          leaf family { type enumeration { enum ipv4; enum ipv6; } }
+          leaf advertise-connected { type boolean; }
+          leaf advertise-static { type boolean; }
+          leaf advertise-bgp { type boolean; }
+        }
+      }
       container config {
         leaf system-ip { type ip-literal; }
+        leaf validator { type string { length "1..253"; } }
         leaf site-id { type uint32; }
         leaf organization-name { type string { length "1..128"; } }
       }

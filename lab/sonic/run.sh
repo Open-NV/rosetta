@@ -232,6 +232,29 @@ start_container() {
   printf 'Started owned container ID: %s\n' "$cid"
 }
 
+start_command_cleanup() {
+  local result=$?
+  trap - EXIT INT TERM HUP QUIT
+  DOCKER_COMMAND_DEADLINE="${PROBE_CLEANUP_DEADLINE:-60}"
+  if [[ -n "$OWNED_CONTAINER_ID" ]]; then
+    cleanup_owned_id "$OWNED_CONTAINER_ID" "$RUN_TOKEN" || {
+      echo 'Start-command cleanup failed; the owned ID remains recorded.' >&2
+      [[ "$result" -ne 0 ]] || result=1
+    }
+  fi
+  exit "$result"
+}
+
+start_standalone() {
+  trap start_command_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  trap 'exit 131' QUIT
+  start_container
+  trap - EXIT INT TERM HUP QUIT
+}
+
 require_running_container() {
   need_cmd docker
   local cid state
@@ -447,7 +470,7 @@ case "$command_name" in
   fetch) fetch ;;
   inspect) inspect_archive ;;
   load) load_image ;;
-  start) start_container ;;
+  start) start_standalone ;;
   db-start) db_start ;;
   apply) shift; apply_fixture "${1:-}" ;;
   probe) probe "$@" ;;
