@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import getpass
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -16,6 +17,8 @@ def main() -> int:
     cache_dir = Path(sys.argv[1]).resolve()
     capture_dir = Path(sys.argv[2]).resolve()
     image_name, container_name = sys.argv[3:5]
+    extra = sys.argv[5:] == ["extra"]
+    phases = ("routing", "services") if extra else ()
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
     iso_path = cache_dir / iso_name
     sig_path = cache_dir / f"{iso_name}.minisig"
@@ -42,6 +45,16 @@ def main() -> int:
     container_id: str | None = None
     start: subprocess.Popen[bytes] | None = None
     try:
+        for phase in phases:
+            candidate = (
+                Path(__file__).resolve().parents[2]
+                / "fixtures/captures/vyos"
+                / phase
+                / "candidate.set"
+            )
+            scratch_file = scratch_dir / f"{phase}.set"
+            shutil.copyfile(candidate, scratch_file)
+            scratch_file.chmod(0o600)
         password = getpass.getpass("VyOS live ISO console password (hidden input): ")
         fd = os.open(password_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as secret_file:
@@ -75,6 +88,7 @@ def main() -> int:
             "--volume",
             f"{scratch_dir}:/scratch:rw",
             image_name,
+            *(["extra"] if extra else []),
         ]
         container_id = subprocess.run(
             create, check=True, capture_output=True, text=True
@@ -91,7 +105,23 @@ def main() -> int:
             subprocess.run(["docker", "stop", "--time", "20", container_id], check=False)
             start.wait(timeout=30)
             return_code = 124
-        if return_code == 0 and raw_path.is_file():
+        if extra:
+            # A later failed commit must not discard an earlier, complete readback.
+            for phase in phases:
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).with_name("sanitize-extra-capture.py")),
+                        str(scratch_dir),
+                        str(capture_dir / phase),
+                        phase,
+                    ],
+                    check=False,
+                )
+                if result.returncode:
+                    return return_code or result.returncode
+            print(f"Verified captures under {capture_dir.name}.")
+        elif return_code == 0 and raw_path.is_file():
             sanitize = Path(__file__).with_name("sanitize-capture.py")
             result = subprocess.run(
                 [sys.executable, str(sanitize), str(scratch_dir), str(capture_dir)], check=False
@@ -123,7 +153,10 @@ def main() -> int:
         if raw_path.is_file():
             raw_path.chmod(0o600)
         else:
-            scratch_dir.rmdir()
+            for phase in phases:
+                (scratch_dir / f"{phase}.set").unlink(missing_ok=True)
+            if not any(scratch_dir.iterdir()):
+                scratch_dir.rmdir()
 
 
 if __name__ == "__main__":

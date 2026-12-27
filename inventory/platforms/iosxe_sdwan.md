@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 203 feature families, **46** have primary examples, **37** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **56** have primary examples, **37** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 1 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| C | 121 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 10 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 58 | Unresolved applicability or lab path. Do not assume support. |
+| C | 136 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
+| H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 49 | Unresolved applicability or lab path. Do not assume support. |
 | - | 13 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -24,27 +24,27 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Hostname | C | — | [Path](../schema/search.md#match-iosxe_sdwan-hostname) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2075) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | C | — | [Path](../schema/search.md#match-iosxe_sdwan-domain-and-resolver) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2114) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L136) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | C | — | [Path](../schema/search.md#match-iosxe_sdwan-banners) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2171) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
-| Clock | C | — | [Path](../schema/search.md#match-iosxe_sdwan-clock) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ntp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2338) | Server, peer, prefer, polling, version, source VRF and authentication |
+| Hostname | C | [documented 134](#source-134) | [Path](../schema/search.md#match-iosxe_sdwan-hostname) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2075) | Short name, FQDN, case, escaped labels, replace and default |
+| Domain and resolver | C | [documented 154](#source-154) | [Path](../schema/search.md#match-iosxe_sdwan-domain-and-resolver) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2114) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L136) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Banners | C | [documented 173](#source-173) | [Path](../schema/search.md#match-iosxe_sdwan-banners) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2171) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Clock | C | [documented 133](#source-133) | [Path](../schema/search.md#match-iosxe_sdwan-clock) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
+| NTP | C | [documented 174](#source-174) | [Path](../schema/search.md#match-iosxe_sdwan-ntp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2338) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | C | — | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | C | — | [Path](../schema/search.md#match-iosxe_sdwan-console-and-vty) | — | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | C | — | [Path](../schema/search.md#match-iosxe_sdwan-local-users-and-rbac) | — | Privilege, groups, command roles, password references and SSH keys |
-| AAA method lists | C | — | [Path](../schema/search.md#match-iosxe_sdwan-aaa-method-lists) | — | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | C | — | [Path](../schema/search.md#match-iosxe_sdwan-radius) | — | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | C | — | [Path](../schema/search.md#match-iosxe_sdwan-tacacs) | — | Legacy hosts, named groups, deadtime and command authorization |
+| Console and VTY | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-console-and-vty) | — | Line ranges, timeout, access-class, transport and terminal settings |
+| Local users and RBAC | C | [documented 135](#source-135) | [Path](../schema/search.md#match-iosxe_sdwan-local-users-and-rbac) | — | Privilege, groups, command roles, password references and SSH keys |
+| AAA method lists | C | [documented 103](#source-103) | [Path](../schema/search.md#match-iosxe_sdwan-aaa-method-lists) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L465) | Login, exec, commands, accounting, named/default and fallback |
+| RADIUS | C | [documented 189](#source-189) | [Path](../schema/search.md#match-iosxe_sdwan-radius) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L472) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | C | [documented 104](#source-104) | [Path](../schema/search.md#match-iosxe_sdwan-tacacs) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L479) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ssh) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L2286) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
-| TLS and trust | C | — | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | C | — | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | — | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | [Path](../schema/search.md#match-iosxe_sdwan-redundancy) | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| TLS and trust | C | [documented 127](#source-127) | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| File services | C | [documented 199](#source-199) | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | — | SCP, SFTP and TFTP source, VRF and permissions |
+| Redundancy | H | [documented 140](#source-140) | [Path](../schema/search.md#match-iosxe_sdwan-redundancy) | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | C | — | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
-| Configuration transactions | C | — | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | — | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | ? | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Configuration transactions | C | [documented 136](#source-136) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | — | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Event automation | C | [documented 130](#source-130) | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | C | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | — | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | C | [documented 203](#source-203) | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -60,65 +60,69 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | C | — | [Path](../schema/search.md#match-iosxe_sdwan-syslog) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2299) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L73) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2145) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | C | [documented 172](#source-172) | [Path](../schema/search.md#match-iosxe_sdwan-syslog) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2299) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L73) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| SNMP | C | [documented 204](#source-204) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2145) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | C | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | C | — | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
+| Active probes | C | [documented 180](#source-180) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Counters and thresholds | P | [documented 138](#source-138) | — | — | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe_sdwan-environmental-alarms) | — | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Ethernet identity | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2425) | Aliases, slot/port/lane, description, subinterface naming and ranges |
+| Ethernet identity | C | [documented 143](#source-143) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2425) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | C | — | [Path](../schema/search.md#match-iosxe_sdwan-administrative-state) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2482) | Shutdown, no shutdown, disable, absence, inherited defaults |
-| Frame size | C | — | [Path](../schema/search.md#match-iosxe_sdwan-frame-size) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2368) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Frame size | C | [documented 145](#source-145) | [Path](../schema/search.md#match-iosxe_sdwan-frame-size) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2368) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Port speed and duplex | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxe_sdwan-optics-and-phy) | — | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-pause) | — | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | — | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | [documented 149](#source-149) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | — | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-poe) | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | C | — | [Path](../schema/search.md#match-iosxe_sdwan-loopback) | — | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | C | — | — | — | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | C | [caveat 92](#source-92) | [Path](../schema/search.md#match-iosxe_sdwan-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L1833) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | C | — | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | — | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | — | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| QinQ and EVC | C | [documented 124](#source-124) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| Port aggregation | C | [documented 142](#source-142) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | — | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | C | [documented 146](#source-146) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | — | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-pagp) | — | Desirable, auto, non-silent and negotiated suspension |
-| Serial and WAN | H | — | [Path](../schema/search.md#match-iosxe_sdwan-serial-and-wan) | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
-| Cellular | H | — | [Path](../schema/search.md#match-iosxe_sdwan-cellular) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L84) | LTE/5G, APN, SIM profile, signal and failover |
-| Wi-Fi | H | — | [Path](../schema/search.md#match-iosxe_sdwan-wi-fi) | — | SSID mapping, radios, channel, encryption references and client isolation |
+| Serial and WAN | H | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-serial-and-wan) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L500) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
+| Cellular | H | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-cellular) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L84) | LTE/5G, APN, SIM profile, signal and failover |
+| Wi-Fi | H | [documented 214](#source-214) | [Path](../schema/search.md#match-iosxe_sdwan-wi-fi) | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L486) | SSID mapping, radios, channel, encryption references and client isolation |
+| ATM PVCs | H | [documented 109](#source-109) | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | H | [documented 131](#source-131) | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | H | [documented 202](#source-202) | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | H | [documented 141](#source-141) | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | C | — | [Path](../schema/search.md#match-iosxe_sdwan-vlan-database) | — | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | C | — | [Path](../schema/search.md#match-iosxe_sdwan-access-vlan) | — | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Access VLAN | C | [documented 147](#source-147) | [Path](../schema/search.md#match-iosxe_sdwan-access-vlan) | — | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trunk-vlans) | — | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
-| SVI and IRB | C | — | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| SVI and IRB | C | [documented 148](#source-148) | [Path](../schema/search.md#match-iosxe_sdwan-svi-and-irb) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L157) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vtp-and-dtp) | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-private-vlan) | — | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | — | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-stp) | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Bridging and FDB | C | [documented 137](#source-137) | [Path](../schema/search.md#match-iosxe_sdwan-bridging-and-fdb) | — | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| STP | C | [documented 169](#source-169) | [Path](../schema/search.md#match-iosxe_sdwan-stp) | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | C | [documented 170](#source-170) | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | — | Version, timers, holdtime, global and per-interface overrides |
+| CDP | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lldp) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2197) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | — | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | C | — | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | — | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| Port security | C | [documented 198](#source-198) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | — | Sticky/static secure MAC, aging, violation actions and recovery |
+| 802.1X and MAB | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | — | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | ? | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -128,62 +132,62 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Global IPv4 routing | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv4-routing) | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv6-unicast-routing) | — | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2520) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| Global IPv6 unicast routing | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-global-ipv6-unicast-routing) | — | Independent activation, route removal, resource template and router advertisements |
+| IPv4 addressing | C | [documented 152](#source-152) | [Path](../schema/search.md#match-iosxe_sdwan-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2520) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2583) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | C | — | [Path](../schema/search.md#match-iosxe_sdwan-neighbor-discovery) | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | C | — | [Path](../schema/search.md#match-iosxe_sdwan-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2625) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | C | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-server) | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | C | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3011) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L115) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcpv6) | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | C | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
+| Neighbor discovery | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-neighbor-discovery) | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| VRF and route leaking | C | [documented 212](#source-212) | [Path](../schema/search.md#match-iosxe_sdwan-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2625) | RD, import/export RTs, address families, shared services, default VRF |
+| DHCP server | C | [documented 157](#source-157) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-server) | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP relay | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3011) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L115) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCPv6 | C | [documented 156](#source-156) | [Path](../schema/search.md#match-iosxe_sdwan-dhcpv6) | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DNS proxy and forwarding | C | [documented 158](#source-158) | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | C | [caveat 98](#source-98) · [documented 102](#source-102) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L1899) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | C | [documented 99](#source-99) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2019) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | C | [documented 99](#source-99) · [documented 153](#source-153) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2019) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [caveat 98](#source-98) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | C | — | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | C | — | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | C | [documented 65](#source-65) | [Path](../schema/search.md#match-iosxe_sdwan-static-routes) | [Vector 9](../../fixtures/typed/iosxe_sdwan.json#L2726) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L101) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-policy-based-routing) | — | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | C | — | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| Static routes | C | [documented 65](#source-65) · [documented 166](#source-166) | [Path](../schema/search.md#match-iosxe_sdwan-static-routes) | [Vector 9](../../fixtures/typed/iosxe_sdwan.json#L2726) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L101) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Policy-based routing | C | [documented 151](#source-151) | [Path](../schema/search.md#match-iosxe_sdwan-policy-based-routing) | — | Source, destination, marks, next-hop groups, tracking and local traffic |
+| ECMP and hashing | C | [documented 161](#source-161) | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | — | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | — | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
-| OSPFv2 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L1305) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| RIP and RIPng | C | [documented 190](#source-190) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive, offset and timers |
+| EIGRP | C | [documented 129](#source-129) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| OSPFv2 | C | [documented 167](#source-167) | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L1305) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | C | — | — | — | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF areas | C | [documented 176](#source-176) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | C | [documented 177](#source-177) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | C | — | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | C | — | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L1666) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | C | — | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | — | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | C | — | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | — | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | C | — | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L1510) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L241) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L262) | Sequence, match groups, set actions, continue, call, permit and deny |
+| Redistribution | C | [documented 121](#source-121) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Inspect 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Prefix sets | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L1666) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Community sets | C | [documented 163](#source-163) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | — | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | C | [documented 181](#source-181) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Route maps | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L1510) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L241) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L262) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | C | — | [Path](../schema/search.md#match-iosxe_sdwan-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | C | — | [Path](../schema/search.md#match-iosxe_sdwan-neighbors) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2873) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Instance and AS | C | [documented 114](#source-114) | [Path](../schema/search.md#match-iosxe_sdwan-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | C | [documented 113](#source-113) | [Path](../schema/search.md#match-iosxe_sdwan-neighbors) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L2873) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L395) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | C | — | [Path](../schema/search.md#match-iosxe_sdwan-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | C | — | [Path](../schema/search.md#match-iosxe_sdwan-address-families) | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
-| Session protection | C | — | — | — | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | C | — | [Path](../schema/search.md#match-iosxe_sdwan-timers-and-restart) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L59) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L206) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | C | — | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | C | — | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2945) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | C | — | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Address families | C | [documented 112](#source-112) | [Path](../schema/search.md#match-iosxe_sdwan-address-families) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L402) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Session protection | C | [documented 115](#source-115) | — | — | TTL security, multihop, password reference, update source and allowed AS |
+| Timers and restart | C | [documented 116](#source-116) | [Path](../schema/search.md#match-iosxe_sdwan-timers-and-restart) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Policy attachment | C | [documented 118](#source-118) | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L59) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L206) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | C | [documented 117](#source-117) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | C | [documented 120](#source-120) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2945) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Path selection | C | [documented 119](#source-119) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | C | — | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
@@ -194,9 +198,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | — | Version, source filters, joins, querier, timers, last member and groups |
+| IGMP and MLD | C | [documented 165](#source-165) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | — | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | C | — | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | C | — | [Path](../schema/search.md#match-iosxe_sdwan-pim) | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| PIM | C | [documented 164](#source-164) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
@@ -207,19 +211,19 @@ Example links open the first case in each group. Vector includes independent exp
 | MPLS forwarding | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-mpls-forwarding) | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rsvp-te) | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-l2vpn) | — | xconnect, pseudowire class, control word, redundancy and VPWS |
+| L2VPN | C | [documented 168](#source-168) | [Path](../schema/search.md#match-iosxe_sdwan-l2vpn) | — | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-l3vpn) | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-mpls) | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-oam) | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | H | [documented 123](#source-123) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-oam) | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | C | — | [Path](../schema/search.md#match-iosxe_sdwan-gre-and-ip-tunnels) | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | C | [documented 150](#source-150) | [Path](../schema/search.md#match-iosxe_sdwan-gre-and-ip-tunnels) | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dmvpn-and-nhrp) | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vxlan) | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-evpn) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
@@ -234,37 +238,37 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-standard-ipv4-acls) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-extended-ipv4-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L3) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L200) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| Extended IPv4 ACLs | C | [documented 105](#source-105) | [Path](../schema/search.md#match-iosxe_sdwan-extended-ipv4-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L3) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | C | [documented 106](#source-106) | [Path](../schema/search.md#match-iosxe_sdwan-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L200) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-mac-acls) | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | C | — | [Path](../schema/search.md#match-iosxe_sdwan-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
-| Control-plane policing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | — | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | C | — | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
-| Threat and content policy | C | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| ACL bindings | C | [documented 200](#source-200) | [Path](../schema/search.md#match-iosxe_sdwan-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| Control-plane policing | C | [documented 188](#source-188) | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | — | Class maps, system policies, ACL match, exception rates and punt paths |
+| Firewall | C | [documented 215](#source-215) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Threat and content policy | C | [documented 210](#source-210) | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | C | [caveat 53](#source-53) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) | — | [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | C | [documented 128](#source-128) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | C | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | C | — | [Path](../schema/search.md#match-iosxe_sdwan-trustsec) | — | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | C | [documented 125](#source-125) | [Path](../schema/search.md#match-iosxe_sdwan-trustsec) | — | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| PPPoE and subscribers | C | — | [Path](../schema/search.md#match-iosxe_sdwan-pppoe-and-subscribers) | — | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
+| PPPoE and subscribers | C | [documented 183](#source-183) | [Path](../schema/search.md#match-iosxe_sdwan-pppoe-and-subscribers) | — | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
 | BNG and service policies | ? | — | — | — | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Classification | C | — | [Path](../schema/search.md#match-iosxe_sdwan-classification) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L129) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
-| Marking and trust | C | — | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
-| Policing | C | — | [Path](../schema/search.md#match-iosxe_sdwan-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | C | — | [Path](../schema/search.md#match-iosxe_sdwan-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe_sdwan-buffers-and-wred) | — | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Classification | C | [documented 126](#source-126) | [Path](../schema/search.md#match-iosxe_sdwan-classification) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L129) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Marking and trust | C | [documented 184](#source-184) | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
+| Policing | C | [documented 186](#source-186) | [Path](../schema/search.md#match-iosxe_sdwan-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
+| Shaping and scheduling | C | [documented 185](#source-185) | [Path](../schema/search.md#match-iosxe_sdwan-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Buffers and WRED | H | [documented 187](#source-187) | [Path](../schema/search.md#match-iosxe_sdwan-buffers-and-wred) | — | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | ? | — | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
@@ -273,21 +277,26 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Mode and onboarding | C | — | [Path](../schema/search.md#match-iosxe_sdwan-mode-and-onboarding) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L397) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L3) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L3) | Controller mode, bootstrap, identity, system IP, site, organization and certificates |
-| Controller connections | C | — | — | — | Manager, Controller, Validator, preferences, affinity and control connection state |
-| Transport VPN | C | — | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L423) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
+| Controller connections | C | [documented 206](#source-206) | — | — | Manager, Controller, Validator, preferences, affinity and control connection state |
+| Transport VPN | C | [documented 196](#source-196) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L423) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
 | Management VPN | C | — | — | — | VPN 512, management VRF, DNS, default route, SSH source and reachability |
-| Service VPNs | C | — | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L24) | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
-| OMP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 14](../../fixtures/typed/iosxe_sdwan.json#L1061) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L38) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
-| TLOC extension | C | — | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L1045) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L21) | Physical and virtual extension, loopback transport, redundancy and path selection |
-| Overlay BFD | C | — | — | — | Color timers, app route probes, loss, jitter, latency and tunnel failure |
-| Application-aware routing | C | — | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L30) | SLA classes, app lists, preferred colors, fallback, loss and restoration |
+| Service VPNs | C | [documented 213](#source-213) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L24) | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
+| OMP | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 14](../../fixtures/typed/iosxe_sdwan.json#L1061) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L38) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
+| TLOC extension | C | [documented 194](#source-194) | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L1045) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L21) | Physical and virtual extension, loopback transport, redundancy and path selection |
+| Overlay BFD | C | [documented 110](#source-110) | — | — | Color timers, app route probes, loss, jitter, latency and tunnel failure |
+| Application-aware routing | C | [documented 111](#source-111) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L30) | SLA classes, app lists, preferred colors, fallback, loss and restoration |
 | Central control policy | C | — | — | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L1422) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L39) | Site/TLOC/prefix/VPN lists, sequence, direction, default action and activation |
-| Central data policy | C | — | — | — | Service chaining, DIA, next-hop, DSCP, cflowd, topology and policy counters |
-| Localized policy | C | — | — | — | Route policy, local ACL, QoS, object references and attachment |
+| Central data policy | C | [documented 178](#source-178) | — | — | Service chaining, DIA, next-hop, DSCP, cflowd, topology and policy counters |
+| Localized policy | C | [documented 179](#source-179) | — | — | Route policy, local ACL, QoS, object references and attachment |
 | Device and feature templates | C | — | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L80) | Variables, defaults, CLI add-on, preview, attach, rollback and drift |
 | Configuration groups | C | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
-| Cloud and security integration | C | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
+| Cloud and security integration | C | [documented 182](#source-182) | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | C | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+| Application optimization | C | [documented 107](#source-107) | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Service insertion | C | [documented 201](#source-201) | — | — | Service chains, service transport pairs, control-plane learning and health checks |
+| Endpoint tracking | C | [documented 209](#source-209) | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Underlay transport limits | C | [documented 195](#source-195) | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
+| Device identity and location | C | [documented 207](#source-207) | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 
@@ -305,8 +314,16 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | C | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Device resource behavior | H | [documented 139](#source-139) | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Failure and upgrade behavior | C | [documented 208](#source-208) | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Services
+
+| Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
+|---|---|---|---|---|---|
+| Voice and SIP | C | [documented 211](#source-211) | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | C | [documented 108](#source-108) | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| TLS inspection | C | [documented 205](#source-205) | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
 
@@ -345,3 +362,681 @@ Use qualified interface address-family configuration, including timers in millis
 **documented** · [cEdge Manager CLI 17.7.1a](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html)
 
 Cisco lists standby commands from 17.7.1a. Check template qualification on the exact version, hardware and service VPN. No local controller test.
+
+### Source 103
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html#GUID-3DB1CC8A-4A98-400B-A906-C42F265C7EA2__GUID-340B6529-63E6-40C3-85BD-5FBAC6F6087E)
+
+Command reference for aaa authentication login. Check release history, device role and Manager preview for this form.
+
+### Source 104
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html#GUID-367E159F-3BD9-4BAD-9513-E4023C68E8B5__GUID-3657D628-1483-41C4-9E28-69CC44CD7CB7)
+
+Command reference for aaa group server tacacs+. Check release history, device role and Manager preview for this form.
+
+### Source 105
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html#GUID-BD76E065-8EAC-4B32-AF25-04BA94DD2B11__GUID-C090F885-C012-450B-873B-0AC79FAE4399)
+
+Command reference for ip access-list. Check release history, device role and Manager preview for this form.
+
+### Source 106
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html#GUID-C4986B59-6F03-486D-8E0F-074DC30A642A__GUID-96092145-D444-4BDD-A5AD-40073E385843)
+
+Command reference for ipv6 access-list. Check release history, device role and Manager preview for this form.
+
+### Source 107
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html#ariaid-title21)
+
+Command reference for sdwan appqoe dreopt enable. Check release history, device role and Manager preview for this form.
+
+### Source 108
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html#ariaid-title7)
+
+Command reference for app-hosting appid. Check release history, device role and Manager preview for this form.
+
+### Source 109
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-atm-native-commands.html#ariaid-title6)
+
+Command reference for pvc. Check release history, device role and Manager preview for this form.
+
+### Source 110
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html#ariaid-title5)
+
+Command reference for bfd color. Check release history, device role and Manager preview for this form.
+
+### Source 111
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html#ariaid-title3)
+
+Command reference for bfd app-route. Check release history, device role and Manager preview for this form.
+
+### Source 112
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-247FDCB0-104A-4C4D-922F-BE55A4A32A24__GUID-180A81D4-EBFE-4C9E-B51B-679986772E60)
+
+Command reference for address-family ipv4 (BGP). Check release history, device role and Manager preview for this form.
+
+### Source 113
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-B7F7BB43-44D1-4AAD-921F-9D8B7B89630A__GUID-88C61850-B621-42D3-B7BB-1EF5BAE6B8F9)
+
+Command reference for neighbor remote-as. Check release history, device role and Manager preview for this form.
+
+### Source 114
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-A8900842-ECF3-42D3-B188-921BE0EC060B__GUID-2E1375AB-CC36-477F-993E-4067A5D1D0EC)
+
+Command reference for router bgp. Check release history, device role and Manager preview for this form.
+
+### Source 115
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-159A8006-F0DF-4B82-BB71-C39D2C134205__GUID-1D7C86C3-1990-4FAE-890E-55563777A917)
+
+Command reference for neighbor password. Check release history, device role and Manager preview for this form.
+
+### Source 116
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-E5BF2BA9-6E3D-42E7-B04C-B7AF01E90B15__GUID-A21B605E-51CE-4118-BC3F-4E1C45B56141)
+
+Command reference for bgp graceful-restart. Check release history, device role and Manager preview for this form.
+
+### Source 117
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B)
+
+Command reference for neighbor maximum-prefix (BGP). Check release history, device role and Manager preview for this form.
+
+### Source 118
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-7AD0FC29-DFC4-4600-A900-5323F74EE679__GUID-48C607EC-5F66-42E7-A0FD-1877818B65A1)
+
+Command reference for neighbor route-map. Check release history, device role and Manager preview for this form.
+
+### Source 119
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-FF18DB0F-EBAE-4D09-8E49-0770ABB61695__GUID-035DA832-ECFA-4395-84E4-5BDDF0D3BF48)
+
+Command reference for bgp deterministic-med. Check release history, device role and Manager preview for this form.
+
+### Source 120
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-0EA82AB6-1D5C-4197-8781-303B966218F5__GUID-794A6DAA-9DEA-42A3-9D50-FF56205E7230)
+
+Command reference for network (BGP and multiprotocol BGP). Check release history, device role and Manager preview for this form.
+
+### Source 121
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#ariaid-title36)
+
+Command reference for redistribute omp (bgp). Check release history, device role and Manager preview for this form.
+
+### Source 122
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cellular-commands.html#ariaid-title3)
+
+Command reference for lte sim. Check release history, device role and Manager preview for this form.
+
+### Source 123
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html#GUID-E62EDFD7-632F-4A79-A90B-033BA7E7A5B3__GUID-C3F14530-8F75-4B8E-9884-F859264A4E2A)
+
+Command reference for ethernet cfm global. Check release history, device role and Manager preview for this form.
+
+### Source 124
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html#GUID-55D456C5-68D3-468F-84F1-BB913E9F0122__GUID-040DB5A8-F109-4078-BF92-77255941C13C)
+
+Command reference for ethernet evc. Check release history, device role and Manager preview for this form.
+
+### Source 125
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cisco-trustsec.html#GUID-C7074D33-756F-460A-92EB-33D8997D8B88__GUID-D11E61C9-7B72-4CC3-A975-55736BCA90EC)
+
+Command reference for cts manual. Check release history, device role and Manager preview for this form.
+
+### Source 126
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-class-map.html#GUID-0B823DE6-954D-40B6-8D18-A5AB1C2683AB__GUID-903DCE5B-5A7A-4FF2-AFAB-A6085016AFA8)
+
+Command reference for class-map. Check release history, device role and Manager preview for this form.
+
+### Source 127
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-0447E1FC-0851-4A3F-A727-8CAEEFB84A62__GUID-F0D2B53E-88E1-44F5-9BFC-BBB88534F4AD)
+
+Command reference for crypto pki trustpoint. Check release history, device role and Manager preview for this form.
+
+### Source 128
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-crypto-commands.html#GUID-72D11419-977D-46B3-8C71-DFA5D9961D48__GUID-580D327F-9140-44A3-BFB8-5F994EF280EB)
+
+Command reference for crypto ikev2 policy. Check release history, device role and Manager preview for this form.
+
+### Source 129
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html#GUID-46BAC539-3BC5-4AF7-835C-A3D88A68DF7B__GUID-55278574-9849-48E1-9826-BDC8B773780A)
+
+Command reference for address-family ipv4 vrf autonomous-system. Check release history, device role and Manager preview for this form.
+
+### Source 130
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-event-commands.html#ariaid-title4)
+
+Command reference for event manager applet. Check release history, device role and Manager preview for this form.
+
+### Source 131
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html#GUID-F6F448D5-CADF-46BF-A115-0D11EEB25887__GUID-BB31C237-7761-4532-B9C5-A5CF91CFB2FE)
+
+Command reference for frame-relay interface-dlci. Check release history, device role and Manager preview for this form.
+
+### Source 132
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html#ariaid-title2)
+
+Command reference for frame-relay lmi-type. Check release history, device role and Manager preview for this form.
+
+### Source 133
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title2)
+
+Command reference for clock. Check release history, device role and Manager preview for this form.
+
+### Source 134
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#GUID-F3349988-EC16-484A-BE81-4C40110E6625__GUID-85E478EE-EAD4-481D-90E1-51E99E83B476)
+
+Command reference for hostname. Check release history, device role and Manager preview for this form.
+
+### Source 135
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#GUID-34B3E43E-0F79-40E8-82B6-A4B5F1AFF1AD__GUID-7FEDA368-893C-4993-A391-77A7DFC46B1A)
+
+Command reference for username. Check release history, device role and Manager preview for this form.
+
+### Source 136
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title3)
+
+Command reference for config-transaction. Check release history, device role and Manager preview for this form.
+
+### Source 137
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#GUID-D9CF178C-CB15-40C9-ADB8-F3054EC2B2F8__GUID-201E2DFF-B504-46C5-BEB3-E909990BC7A1)
+
+Command reference for mac address-table static. Check release history, device role and Manager preview for this form.
+
+### Source 138
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title11)
+
+Command reference for memory free low-watermark processor. Check release history, device role and Manager preview for this form.
+
+### Source 139
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html#ariaid-title12)
+
+Command reference for platform qfp utilization monitor load. Check release history, device role and Manager preview for this form.
+
+### Source 140
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html#ariaid-title3)
+
+Command reference for application redundancy. Check release history, device role and Manager preview for this form.
+
+### Source 141
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ignition-power-management-commands.html#ariaid-title5)
+
+Command reference for ignition off-timer. Check release history, device role and Manager preview for this form.
+
+### Source 142
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title3)
+
+Command reference for channel-group. Check release history, device role and Manager preview for this form.
+
+### Source 143
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-BC7B3D42-ABBE-425E-B7BE-B82A70868155__GUID-7B989142-EE10-4D67-A2FD-9995E0E3EE28)
+
+Command reference for description (interface configuration). Check release history, device role and Manager preview for this form.
+
+### Source 144
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title28)
+
+Command reference for speed. Check release history, device role and Manager preview for this form.
+
+### Source 145
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-D806B011-E8E2-4024-AB3A-4A305A9CBBB4__GUID-46C841D7-0D43-4BF5-8D07-1AA1853A9A02)
+
+Command reference for mtu. Check release history, device role and Manager preview for this form.
+
+### Source 146
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title16)
+
+Command reference for lacp port-priority. Check release history, device role and Manager preview for this form.
+
+### Source 147
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-9825CA29-71D5-4B9E-B747-7CAFF375ABE6__GUID-1CA37238-7275-44F2-9BA8-F274B27F3EF6)
+
+Command reference for switchport access vlan. Check release history, device role and Manager preview for this form.
+
+### Source 148
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title12)
+
+Command reference for interface vlan. Check release history, device role and Manager preview for this form.
+
+### Source 149
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title9)
+
+Command reference for hw-module subslot breakout. Check release history, device role and Manager preview for this form.
+
+### Source 150
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-6A497068-5C16-4902-A673-948EB8E17F1A__GUID-5AE0DD0F-0ED4-4A99-8FD4-392590DCEAB0)
+
+Command reference for tunnel mode. Check release history, device role and Manager preview for this form.
+
+### Source 151
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-0F7F0DDD-B1A0-42A9-B661-52C4392606E0__GUID-40D1EA7E-DB02-4C18-9321-16050C760B42)
+
+Command reference for ip policy route-map. Check release history, device role and Manager preview for this form.
+
+### Source 152
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#GUID-81BCCDD5-5964-494E-B47C-E0F625125B0E__GUID-E30C5E70-E652-4485-A200-9314A478DC14)
+
+Command reference for ip address. Check release history, device role and Manager preview for this form.
+
+### Source 153
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html#ariaid-title40)
+
+Command reference for vrrp address-family. Check release history, device role and Manager preview for this form.
+
+### Source 154
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-6A2D4E93-B995-4FA1-BA10-E7CA3C7EE977__GUID-F36005E6-EC24-4EA1-BEC3-D18FC05348D8)
+
+Command reference for ip name-server. Check release history, device role and Manager preview for this form.
+
+### Source 155
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-60654FF3-337B-4DF9-B1F2-DFECDCF0C33D__GUID-B15705A1-3B75-4568-B15C-3162D3A52AA5)
+
+Command reference for ip helper-address. Check release history, device role and Manager preview for this form.
+
+### Source 156
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-72D11419-977D-46B3-8C71-DFA5D9961D48__GUID-580D327F-9140-44A3-BFB8-5F994EF280EB)
+
+Command reference for ipv6 dhcp relay destination. Check release history, device role and Manager preview for this form.
+
+### Source 157
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E89D0701-3F0B-418E-BAD8-B526CA67C103__GUID-690044EC-027E-4751-9604-A2684D2D48AE)
+
+Command reference for network (DHCP). Check release history, device role and Manager preview for this form.
+
+### Source 158
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-251A00C8-D9EC-4E07-8365-A92E7C5215AE__GUID-A2F4017C-5108-44F7-80BE-EDC6B0CCC19E)
+
+Command reference for ip dns server. Check release history, device role and Manager preview for this form.
+
+### Source 159
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title72)
+
+Command reference for ipv6 nd prefix. Check release history, device role and Manager preview for this form.
+
+### Source 160
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-8369086B-6343-4BE3-8330-6754D14BCB5D__GUID-8812D25E-9069-4085-854A-72FA564A2546)
+
+Command reference for ip icmp rate-limit unreachable. Check release history, device role and Manager preview for this form.
+
+### Source 161
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title14)
+
+Command reference for ip cef load-sharing algorithm. Check release history, device role and Manager preview for this form.
+
+### Source 162
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E006FAC8-417E-4C3F-B732-4D47B0447750__GUID-2AC4FCC6-9952-4639-84BD-995BBAFE96BF)
+
+Command reference for cdp run. Check release history, device role and Manager preview for this form.
+
+### Source 163
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#ariaid-title16)
+
+Command reference for ip community-list. Check release history, device role and Manager preview for this form.
+
+### Source 164
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-13AFEEB5-ABA4-412E-BBDC-AFF06A9A4F79__GUID-683803AC-E2F9-49F5-93FD-FCF0C0F5F5BF)
+
+Command reference for ip pim rp-address. Check release history, device role and Manager preview for this form.
+
+### Source 165
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E09089F4-4E9C-4AE3-AAF7-A4823D98D3FA__GUID-B8145A74-9697-4458-BAC1-CED2817A5A67)
+
+Command reference for ip igmp ssm-map query dns. Check release history, device role and Manager preview for this form.
+
+### Source 166
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-3A354B69-7714-45FC-A25B-5EE6F27FBE11__GUID-C47B4303-8D70-4853-8F5C-0C6F31EC24E4)
+
+Command reference for ipv6 route. Check release history, device role and Manager preview for this form.
+
+### Source 167
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-ospf-commands.html#GUID-23595733-D4D3-437C-B357-7B9400D1E88D__GUID-30A8EC45-A741-4CB0-808D-3BAB9435CF2E)
+
+Command reference for ip ospf area. Check release history, device role and Manager preview for this form.
+
+### Source 168
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-l2vpn-sdwan-commands.html#GUID-D5A80D1A-47C7-478D-BD66-D1DEDE352854__GUID-8E553461-78A9-4DDD-91DE-C9727F9B9E92)
+
+Command reference for l2vpn sdwan instance. Check release history, device role and Manager preview for this form.
+
+### Source 169
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html#GUID-DA8B2839-A076-4B01-BF92-734DE4946BFB__GUID-F163A053-9CCE-4EA5-A971-E04718DB15A8)
+
+Command reference for spanning-tree mode. Check release history, device role and Manager preview for this form.
+
+### Source 170
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html#GUID-E25161C5-E68D-4053-B5F5-AE02CF4A1C49__GUID-65B889F0-680D-416F-B2D6-358AE1886541)
+
+Command reference for spanning-tree bpduguard. Check release history, device role and Manager preview for this form.
+
+### Source 171
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html#GUID-76805E6F-9E89-4457-A9DC-5944C8FE5419__GUID-BE3C93A9-CB51-43B8-8805-7E5D62918CC2)
+
+Command reference for exec-timeout. Check release history, device role and Manager preview for this form.
+
+### Source 172
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html#GUID-340500CB-E8C2-4B71-8499-4F24BE129833__GUID-EA06B730-6E2A-40DB-8182-47891AA37EBC)
+
+Command reference for logging host. Check release history, device role and Manager preview for this form.
+
+### Source 173
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html#GUID-FF0B6890-85B8-4B6A-90DD-1B7140C5D22F__GUID-E873F084-20CB-47E3-8FF6-3840EFCECB3E)
+
+Command reference for banner login. Check release history, device role and Manager preview for this form.
+
+### Source 174
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ntp-commands.html#GUID-255145EB-D656-43F0-B361-D9CBCC794112__GUID-91333A64-9F2A-4B3C-BE87-1E02A0144614)
+
+Command reference for ntp server. Check release history, device role and Manager preview for this form.
+
+### Source 175
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html#GUID-D9E9A3D1-CD18-4E03-9D06-6462E2429D14__GUID-F9F2D2A5-125D-44D8-A8B0-46DA5E7187A9)
+
+Command reference for omp. Check release history, device role and Manager preview for this form.
+
+### Source 176
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html#GUID-B0DED865-17B5-44A1-A3F3-DFABC8762349__GUID-E9408DB7-2C16-4D40-BEA7-C41AB2974A64)
+
+Command reference for area range. Check release history, device role and Manager preview for this form.
+
+### Source 177
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html#GUID-6852EA2E-E840-43B2-A6D3-47A962CE9F13__GUID-BBDD4066-47B1-4FAD-AF56-6B9CEB6CE5A5)
+
+Command reference for timers throttle spf. Check release history, device role and Manager preview for this form.
+
+### Source 178
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title3)
+
+Command reference for action (centralized policy). Check release history, device role and Manager preview for this form.
+
+### Source 179
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title4)
+
+Command reference for action (localized policy). Check release history, device role and Manager preview for this form.
+
+### Source 180
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#GUID-53D709C9-1CD3-4851-9739-5A937E77C7CC__GUID-201763CC-1903-4A08-8988-F4BC5E1B5DB2)
+
+Command reference for ip sla. Check release history, device role and Manager preview for this form.
+
+### Source 181
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#GUID-7E43CD5E-0DF7-4CA8-99A4-A7C8D5B1261E__GUID-AAFC79B2-8D65-4D2C-BC6E-1307CD1635FE)
+
+Command reference for match as-path. Check release history, device role and Manager preview for this form.
+
+### Source 182
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title58)
+
+Command reference for sig. Check release history, device role and Manager preview for this form.
+
+### Source 183
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html#GUID-CC326925-AD9D-4EE9-8A2A-2C4688B96DCF__GUID-5811E969-4BDA-4E15-BEBC-7E5911AED6D2)
+
+Command reference for pppoe-client dial-pool-number. Check release history, device role and Manager preview for this form.
+
+### Source 184
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html#GUID-BF65C688-1D29-4B87-B8EF-8FF5C7F53918__GUID-F4B83E17-C13A-48AE-BCCE-AD3597C25D41)
+
+Command reference for set cos. Check release history, device role and Manager preview for this form.
+
+### Source 185
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html#GUID-4B6BC3C0-77AB-478A-BEDC-948A0581A453__GUID-3A692C31-2074-4F23-8B0E-15421F9CEF70)
+
+Command reference for shape (policy-map class). Check release history, device role and Manager preview for this form.
+
+### Source 186
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html#GUID-E2CBC6C1-DC9A-4323-822C-02CD59627A0D__GUID-8275D73A-B329-4FF5-9702-184EAEA56CA1)
+
+Command reference for police (percent). Check release history, device role and Manager preview for this form.
+
+### Source 187
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html#GUID-D1401EC9-36C4-4B4A-BFFB-577A9BB30E77__GUID-F061D054-8CA8-4037-8904-B083614F4F7F)
+
+Command reference for random-detect. Check release history, device role and Manager preview for this form.
+
+### Source 188
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html#ariaid-title7)
+
+Command reference for control-plane. Check release history, device role and Manager preview for this form.
+
+### Source 189
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-radius-commands.html#GUID-BD427052-8423-4E01-99EA-BB2C0AD3A3D4__GUID-89D38C01-134C-4319-B6E0-0CFA18A112D3)
+
+Command reference for radius-server deadtime. Check release history, device role and Manager preview for this form.
+
+### Source 190
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html#GUID-9CC2FD07-F5AC-40AB-A311-89B47331C1EC__GUID-44DFF9C7-399D-4975-8749-478D8F3285E5)
+
+Command reference for router rip. Check release history, device role and Manager preview for this form.
+
+### Source 191
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html#GUID-9D3225BC-8A84-40E4-A8B4-6D156F79A67C__GUID-0182FC1A-E3FA-41E2-8505-53F7CAF9258D)
+
+Command reference for ipv6 unicast-routing. Check release history, device role and Manager preview for this form.
+
+### Source 192
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html#GUID-A6921976-6D32-407A-AC43-A9B9B7D9D091__GUID-BCAC0278-7EE0-4DA0-ADDF-702AE81E56F3)
+
+Command reference for ipv6 prefix-list. Check release history, device role and Manager preview for this form.
+
+### Source 193
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html#GUID-7E43CD5E-0DF7-4CA8-99A4-A7C8D5B1261E__GUID-AAFC79B2-8D65-4D2C-BC6E-1307CD1635FE)
+
+Command reference for match ip address. Check release history, device role and Manager preview for this form.
+
+### Source 194
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html#ariaid-title20)
+
+Command reference for tloc-extension. Check release history, device role and Manager preview for this form.
+
+### Source 195
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html#ariaid-title15)
+
+Command reference for last-resort-circuit. Check release history, device role and Manager preview for this form.
+
+### Source 196
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html#ariaid-title21)
+
+Command reference for tunnel-interface. Check release history, device role and Manager preview for this form.
+
+### Source 197
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-E89ABE77-BFD2-4CA6-AA6E-0C39BD4A7E9D__GUID-5496A985-B051-49AA-B7AA-E959827C7589)
+
+Command reference for dot1x system-auth-control. Check release history, device role and Manager preview for this form.
+
+### Source 198
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-3DA52081-AA0F-4994-9670-9C6976FBF5AB__GUID-7C32FC9E-F37D-40FF-88C3-D9DE673A8AC1)
+
+Command reference for switchport port-security. Check release history, device role and Manager preview for this form.
+
+### Source 199
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-813D5C5A-C265-4248-A45F-CE4AC5D086BC__GUID-A1B5A33B-5CB3-4CEC-904B-AABA0F07B5EB)
+
+Command reference for ip scp server enable. Check release history, device role and Manager preview for this form.
+
+### Source 200
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-D9FE7E44-7831-4C64-ACB8-840811A0C993__GUID-D32571CD-CAC1-4A20-8596-5D7CD9E9EA8E)
+
+Command reference for ip access-group. Check release history, device role and Manager preview for this form.
+
+### Source 201
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html#ariaid-title2)
+
+Command reference for service-chain. Check release history, device role and Manager preview for this form.
+
+### Source 202
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-shdsl-commands.html#ariaid-title2)
+
+Command reference for controller SHDSL. Check release history, device role and Manager preview for this form.
+
+### Source 203
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-smart-licensing.html#ariaid-title2)
+
+Command reference for license smart transport. Check release history, device role and Manager preview for this form.
+
+### Source 204
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-snmp-commands.html#GUID-66F17B33-BA52-468D-8CF0-7061D071A768__GUID-B503B45B-6AD6-4ADF-8997-17C549245FF6)
+
+Command reference for snmp ifmib ifindex persist. Check release history, device role and Manager preview for this form.
+
+### Source 205
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html#ariaid-title2)
+
+Command reference for sslproxy. Check release history, device role and Manager preview for this form.
+
+### Source 206
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title5)
+
+Command reference for controller-group-list (system). Check release history, device role and Manager preview for this form.
+
+### Source 207
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title15)
+
+Command reference for site-id (system). Check release history, device role and Manager preview for this form.
+
+### Source 208
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22)
+
+Command reference for upgrade-confirm (system). Check release history, device role and Manager preview for this form.
+
+### Source 209
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html#ariaid-title6)
+
+Command reference for endpoint-tracker. Check release history, device role and Manager preview for this form.
+
+### Source 210
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-utd-commands.html#ariaid-title7)
+
+Command reference for threat-inspection profile. Check release history, device role and Manager preview for this form.
+
+### Source 211
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#ariaid-title42)
+
+Command reference for voice service voip. Check release history, device role and Manager preview for this form.
+
+### Source 212
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html#GUID-33E02ED5-476C-4788-9A14-79E2F86FAD34__route-replicate-vrf-address-family)
+
+Command reference for route-replicate (VRF address family). Check release history, device role and Manager preview for this form.
+
+### Source 213
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrf-commands.html#GUID-84644B1D-93FD-475F-A006-DE787B6BF0BC__GUID-86A034D8-75E6-41A3-9FC5-F329BEDFCCA4)
+
+Command reference for vrf definition. Check release history, device role and Manager preview for this form.
+
+### Source 214
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html#ariaid-title9)
+
+Command reference for wlan-profile. Check release history, device role and Manager preview for this form.
+
+### Source 215
+
+**documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0)
+
+Command reference for zone security. Check release history, device role and Manager preview for this form.

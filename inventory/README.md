@@ -1,6 +1,6 @@
 # Rosetta feature and lab inventory
 
-203 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
+215 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
 
 The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
@@ -57,7 +57,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | P | C | P | P | P | P | P | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | V | C | V | V | V | V | V | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | V | ? | V | P | V | P | V | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | V | C | V | P | V | P | V | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | P | C | P | P | P | P | P | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | P | C | P | P | P | P | - | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -97,20 +97,24 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Ethernet pause | H | H | ? | H | H | H | N | H | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | ? | ? | ? | ? | ? | ? | H | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | ? | H | ? | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | ? | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | ? | ? | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | H | ? | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | V | C | T | V | V | V | V | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | T | V | C | T | V | V | V | V | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | T | C | V | V | V | V | V | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | P | ? | P | P | P | ? | V | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | P | C | P | P | P | ? | V | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | T | P | C | T | V | V | V | V | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | P | C | V | V | V | V | V | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | V | P | ? | ? | ? | - | - | - | Desirable, auto, non-silent and negotiated suspension |
 | Serial and WAN | H | H | H | ? | H | ? | - | ? | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | H | H | - | - | - | - | H | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | H | H | - | - | - | - | H | SSID mapping, radios, channel, encryption references and client isolation |
+| ATM PVCs | H | H | H | - | ? | - | - | - | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | H | ? | H | - | ? | - | - | - | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | H | H | H | - | - | - | - | - | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | ? | H | H | - | - | - | - | - | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -124,7 +128,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Private VLAN | X | P | ? | P | ? | P | ? | ? | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | T | P | C | T | ? | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | P | ? | V | ? | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | P | C | V | ? | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | T | C | T | V | P | ? | ? | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
@@ -132,7 +136,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | T | P | ? | T | ? | P | P | ? | Sticky/static secure MAC, aging, violation actions and recovery |
+| Port security | T | P | C | T | ? | P | P | ? | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | P | C | P | ? | P | P | P | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | V | P | ? | P | ? | P | P | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -143,7 +147,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Global IPv4 routing | V | V | ? | ? | ? | V | ? | ? | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
-| Global IPv6 unicast routing | V | V | ? | ? | ? | V | ? | ? | Independent activation, route removal, resource template and router advertisements |
+| Global IPv6 unicast routing | V | V | C | ? | ? | V | ? | ? | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | V | C | V | V | V | V | V | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | V | C | V | V | V | V | V | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
@@ -170,7 +174,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policy-based routing | V | V | C | P | P | P | P | V | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | P | C | P | P | P | P | P | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | V | ? | ? | V | V | ? | V | Versions, default origination, authentication, passive, offset and timers |
+| RIP and RIPng | V | V | C | ? | V | V | ? | V | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | V | V | C | V | P | ? | ? | - | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | T | C | V | V | V | V | V | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | V | C | V | V | V | P | V | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -222,13 +226,13 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | MPLS forwarding | V | P | ? | P | V | P | P | V | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | V | ? | P | V | V | ? | V | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | P | ? | ? | V | P | ? | ? | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | V | P | ? | P | T | P | ? | P | xconnect, pseudowire class, control word, redundancy and VPWS |
+| L2VPN | V | P | C | P | T | P | ? | P | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | X | P | ? | ? | V | P | ? | ? | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | V | ? | P | T | V | P | P | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | P | ? | P | V | V | P | V | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | P | ? | P | V | V | P | V | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | P | ? | P | V | V | ? | P | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | H | H | ? | H | H | H | H | ? | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | H | H | H | H | H | H | H | ? | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 
@@ -303,6 +307,11 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Configuration groups | - | - | C | - | - | - | - | - | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | - | C | - | - | - | - | - | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | - | C | - | - | - | - | - | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+| Application optimization | - | ? | C | - | - | - | - | - | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Service insertion | - | ? | C | - | - | - | - | - | Service chains, service transport pairs, control-plane learning and health checks |
+| Endpoint tracking | - | ? | C | - | - | - | - | - | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Underlay transport limits | - | - | C | - | - | - | - | - | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
+| Device identity and location | - | - | C | - | - | - | - | - | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 
@@ -322,3 +331,11 @@ A one-guest run can prove that a particular build accepted and retained a comman
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Device resource behavior | H | H | H | H | H | H | H | P | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | P | C | P | P | P | P | P | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Services
+
+| Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Voice and SIP | P | P | C | - | - | - | - | - | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | ? | P | C | P | P | P | ? | P | Resource allocation, virtual NICs, start policy and application attachment |
+| TLS inspection | ? | ? | C | - | - | - | - | ? | Trustpoint references, profile selection, exceptions and verification of consent |

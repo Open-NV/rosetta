@@ -390,5 +390,117 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html",
     "assumption": "Catalyst SD-WAN 17.7.1a command history documents standby syntax. Confirm Manager preview, eligible service-side interface, version, timer support and peer state on the selected release. The VRRP chapter has a conflicting exclusivity statement.",
     "native": "interface GigabitEthernet0/0/2\n vrf forwarding 10\n ip address 192.0.2.2 255.255.255.0\n standby version 2\n standby 301 ip 192.0.2.1\n standby 301 timers 3 10\n standby 301 preempt delay minimum 30\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-neighbor-ipv4-basic",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "The address-family command is qualified for Manager CLI templates from IOS XE Catalyst SD-WAN 17.2.1r. Assumes service VPN 10 and a reachable external peer. verify peer policy and interface reachability.",
+    "native": "router bgp 64520\n neighbor 192.0.2.2 remote-as 64521\n address-family ipv4\n  network 198.51.100.0 mask 255.255.255.0\n  neighbor 192.0.2.2 activate\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-service-vrf-address-family",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Cisco qualifies IPv4 BGP address-family configuration in 17.2.1r. VRF 10 is a synthetic service VPN ID. verify the VRF interface, peer reachability and supported AF policy.",
+    "native": "router bgp 64520\n address-family ipv4 unicast vrf 10\n  network 198.51.100.0 mask 255.255.255.0\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-omp-redistribution",
+    "feature": "bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Cisco documents redistribute omp under BGP IPv4 address-family mode in the 17.x qualified guide. Assumes service VPN 10 and a deliberate route policy. verify OMP-to-BGP route scope before use.",
+    "native": "router bgp 64520\n address-family ipv4 unicast vrf 10\n  redistribute omp\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-service-network-and-router-id",
+    "feature": "ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "OSPF router-id and router process commands are qualified for Manager templates from IOS XE Catalyst SD-WAN 17.2.1v. Verify the service-side interface is in the intended VPN and the network statement matches it.",
+    "native": "router ospf 12\n router-id 192.0.2.12\n network 198.51.100.0 0.0.0.255 area 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-area-range",
+    "feature": "ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "Area range configuration is documented in the cEdge OSPF qualified command guide. This aggregation is synthetic. confirm area type and that component prefixes are intentionally summarized.",
+    "native": "router ospf 12\n area 20 range 198.51.100.0 255.255.255.0\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospf-max-metric-startup",
+    "feature": "ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html",
+    "assumption": "The qualified OSPF guide documents max-metric router-lsa on-startup from IOS XE Catalyst SD-WAN 17.2.1v. Verify restart timing against the convergence plan.",
+    "native": "router ospf 12\n max-metric router-lsa on-startup 90\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-vrf-network",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "The guide qualifies EIGRP named-process IPv4 VRF address families from IOS XE Catalyst SD-WAN 17.2.1v. VRF 10 and AS 65020 are lab values. verify MTR support and matching connected addresses.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 10 autonomous-system 65020\n  network 198.51.100.0 0.0.0.255\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-omp-redistribute-metric",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "Cisco documents redistribute omp metric under EIGRP topology base in the 17.2.1v qualified guide. The metric is synthetic and fully specified. verify the metric against the routing design.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 10 autonomous-system 65020\n  topology base\n   redistribute omp metric 1000000 100 255 1 1500\n"
+  },
+  {
+    "id": "iosxe-sdwan-rip-v2-service-network",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
+    "assumption": "The qualified guide lists router rip as introduced in IOS XE Catalyst SD-WAN 17.7.1a. This is legacy IPv4 RIPv2 in service VPN 10. verify support on the target release and routing policy before enabling.",
+    "native": "router rip\n version 2\n address-family ipv4 vrf 10\n  network 198.51.100.0\n"
+  },
+  {
+    "id": "iosxe-sdwan-rip-v2-interface-policy",
+    "feature": "rip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
+    "assumption": "RIP v2 and passive-interface commands are present in the qualified IOS XE Catalyst SD-WAN command guide. router rip is introduced at 17.7.1a. Verify the interface belongs to this RIP process and the service VPN.",
+    "native": "router rip\n version 2\n network 198.51.100.0\n passive-interface GigabitEthernet2\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-named-local-login-list",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Cisco added the local authentication method keyword to qualified SD-WAN AAA login commands in 17.12.1a. Assumes AAA is enabled. no user credentials are included, and the named list must be attached to the line or service that needs it.",
+    "native": "aaa authentication login LAB-LOCAL local\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-radius-fallback-list",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Cisco documents the group radius and local login methods in the qualified AAA guide, with local qualified in 17.12.1a. Assumes AAA and protected RADIUS server credentials are provisioned separately. no server key or account value is present.",
+    "native": "aaa authentication login default group radius local\n"
+  },
+  {
+    "id": "iosxe-sdwan-aaa-tacacs-login-and-accounting",
+    "feature": "aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Cisco qualifies group tacacs+ and local login methods for SD-WAN AAA in 17.12.1a. exec accounting is documented. Assumes AAA and TACACS+ endpoints/secrets are provisioned outside this sample. local fallback requires existing local accounts.",
+    "native": "aaa authentication login default group tacacs+ local\naaa accounting exec default start-stop group tacacs+\n"
+  },
+  {
+    "id": "iosxe-sdwan-wifi-wlan-enterprise-profile",
+    "feature": "wifi",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html",
+    "assumption": "WLAN profile commands are qualified for Cisco vManage templates from IOS XE Catalyst SD-WAN 17.6.1a. Requires a wireless-capable ISR/controller configuration and separately provisioned enterprise RADIUS. the fragment contains no SSID password or account.",
+    "native": "wlan-profile LAB-CORP\n ssid LAB-CORP\n data-security wpa2-enterprise\n qos-type silver\n"
+  },
+  {
+    "id": "iosxe-sdwan-wifi-management-interface",
+    "feature": "wifi",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html",
+    "assumption": "The wireless-lan mgmt command is documented in the qualified guide for wireless-capable Cisco 1000 Series ISRs. The address is a documentation-range lab value. verify platform model, management subnet and regulatory profile.",
+    "native": "wireless-lan mgmt ip address 192.0.2.40 255.255.255.0 default-gateway 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-sdwan-serial-frame-relay-lmi-dlci",
+    "feature": "serial",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html",
+    "assumption": "Cisco qualifies serial Frame Relay LMI and DLCI commands for SD-WAN Manager templates from 17.3.1a. Requires a serial-capable NIM and matching Frame Relay switch/LMI/DLCI. verify hardware and carrier support.",
+    "native": "interface Serial 0/1/0\n encapsulation frame-relay\n frame-relay lmi-type ansi\n frame-relay interface-dlci 301\n"
   }
 ]

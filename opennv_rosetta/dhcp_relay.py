@@ -14,6 +14,7 @@ from ipaddress import ip_address
 
 from .model import ConfigError
 from .native import inspect
+from .sdwan import is_service_vpn
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos", "sonic"}
 HELPER = {"ios", "iosxe", "iosxe_sdwan"}
@@ -189,10 +190,8 @@ def validate(model):
                     raise ConfigError("Invalid SONiC relay-agent mode")
             if profile == "iosxe_sdwan":
                 service_vrf = row.get("interface-vrf")
-                if not service_vrf or not service_vrf.isdecimal() or service_vrf in {"0", "512"}:
-                    raise ConfigError(
-                        "cEdge DHCP helper requires a service VPN other than 0 or 512"
-                    )
+                if not is_service_vpn(service_vrf):
+                    raise ConfigError("cEdge DHCP helper requires service VPN 1–511 or 513–65530")
         elif profile == "vyos":
             allowed = {
                 "profile",

@@ -4,6 +4,16 @@ set -eu
 rosetta_root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cache_dir="$HOME/Library/Caches/opennv-rosetta"
 capture_dir="$rosetta_root/fixtures/captures/vyos"
+case "${1:-basic}" in
+    extra)
+        for phase in routing services; do
+            "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$capture_dir/$phase/candidate.set"
+        done
+        capture_dir="$rosetta_root/.lab-cache/vyos-extra/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
+    basic) ;;
+    *) echo "Usage: run.sh [basic|extra]" >&2; exit 1 ;;
+esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab
 iso_name=vyos-2026.12.24-0014-rolling-generic-amd64.iso
@@ -26,4 +36,4 @@ if [ ! -s "$cache_dir/$iso_name.minisig" ]; then
 fi
 
 docker build --tag "$image_name" "$(dirname -- "$0")"
-python3 "$(dirname -- "$0")/run-container.py" "$cache_dir" "$capture_dir" "$image_name" "$container_name"
+python3 "$(dirname -- "$0")/run-container.py" "$cache_dir" "$capture_dir" "$image_name" "$container_name" "${1:-basic}"

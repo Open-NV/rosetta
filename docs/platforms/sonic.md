@@ -11,7 +11,7 @@ SONiC is an open network operating system built around a Redis-backed CONFIG_DB 
 
 ## Native configuration examples
 
-[`fixtures/research/sonic.json`](../../fixtures/research/sonic.json) contains 30 CONFIG_DB JSON fragments spanning port, VLAN, LAG, L3/loopback/subinterface, IPv4/IPv6 BGP, ACL, VRF, VXLAN/EVPN, mirroring, STP, DHCP relay, NTP, telemetry, QoS, breakout and MACsec. MACsec key fields are explicit placeholders; replace them only in a controlled lab. Each `native` value is a JSON object encoded as a string, as required by the research fixture format.
+[`fixtures/research/sonic.json`](../../fixtures/research/sonic.json) contains CONFIG_DB JSON fragments spanning port, VLAN, LAG, L3/loopback/subinterface, IPv4/IPv6 BGP, ACL, VRF, VXLAN/EVPN, mirroring, STP, DHCP relay, NTP, telemetry, QoS, breakout and MACsec. MACsec key fields are explicit placeholders; replace them only in a controlled lab. Each `native` value is a JSON object encoded as a string, as required by the research fixture format.
 
 ## Sources
 

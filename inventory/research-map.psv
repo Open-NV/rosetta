@@ -444,3 +444,19 @@ vyos-vrrp-tracked-delayed-preempt|FHRP VRRP
 vyos-vrrp-unicast-peers|FHRP VRRP
 iosxe-sdwan-cedge-hsrp-group|FHRP HSRP
 iosxe-sdwan-cedge-hsrp-v2-timers|FHRP HSRP
+iosxe-sdwan-bgp-neighbor-ipv4-basic|Neighbors
+iosxe-sdwan-bgp-service-vrf-address-family|Address families
+iosxe-sdwan-bgp-omp-redistribution|Redistribution
+iosxe-sdwan-ospf-service-network-and-router-id|OSPFv2
+iosxe-sdwan-ospf-area-range|OSPF areas
+iosxe-sdwan-ospf-max-metric-startup|OSPF convergence
+iosxe-sdwan-eigrp-service-vrf-network|EIGRP
+iosxe-sdwan-eigrp-omp-redistribute-metric|Redistribution
+iosxe-sdwan-rip-v2-service-network|RIP and RIPng
+iosxe-sdwan-rip-v2-interface-policy|RIP and RIPng
+iosxe-sdwan-aaa-named-local-login-list|AAA method lists
+iosxe-sdwan-aaa-radius-fallback-list|RADIUS
+iosxe-sdwan-aaa-tacacs-login-and-accounting|TACACS+
+iosxe-sdwan-wifi-wlan-enterprise-profile|Wi-Fi
+iosxe-sdwan-wifi-management-interface|Wi-Fi
+iosxe-sdwan-serial-frame-relay-lmi-dlci|Serial and WAN

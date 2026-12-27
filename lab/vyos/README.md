@@ -24,6 +24,8 @@ The lab uses the fixed container name `opennv-rosetta-lab` and refuses to replac
 
 The serial transcript is suppressed from host terminal output and written under the private scratch directory. The successful flow extracts only the eight expected statements from the operational `show configuration commands | match ...` response. It then removes the raw transcript. Failed runs may leave a private mode-0600 transcript in the cache scratch directory for diagnosis. It is never written under the repository.
 
+The [two-commit campaign](README-extra.md) extends this lab with routing, policy and service commands and preserves a real rejected firewall setting.
+
 ## Evidence
 
 The latest successful capture is in [fixtures/captures/vyos](../../fixtures/captures/vyos/).

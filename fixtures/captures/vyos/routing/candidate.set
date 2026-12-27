@@ -1,0 +1,32 @@
+set system host-name rosetta-vyos-extra
+set system domain-name lab.example
+set system name-server 203.0.113.53
+set service ssh port 2222
+set service ntp server 203.0.113.123
+set interfaces ethernet eth0 description 'OpenNV Rosetta offline routing fixture'
+set interfaces ethernet eth0 address '192.0.2.2/30'
+set interfaces ethernet eth0 address '2001:db8:2::2/64'
+set interfaces loopback lo address '192.0.2.10/32'
+set interfaces loopback lo address '2001:db8:100::1/128'
+set protocols static route 198.51.100.0/24 blackhole
+set protocols static route 198.51.100.128/25 reject
+set protocols static route6 2001:db8:200::/48 blackhole
+set protocols static route6 2001:db8:201::/48 reject
+set policy prefix-list LAB-V4 rule 10 action permit
+set policy prefix-list LAB-V4 rule 10 prefix 203.0.113.0/24
+set policy prefix-list6 LAB-V6 rule 10 action permit
+set policy prefix-list6 LAB-V6 rule 10 prefix 2001:db8:300::/48
+set policy route-map LAB-V4-IN rule 10 action permit
+set policy route-map LAB-V4-IN rule 10 match ip address prefix-list LAB-V4
+set policy route-map LAB-V4-IN rule 10 set local-preference 150
+set policy route-map LAB-V6-IN rule 10 action permit
+set policy route-map LAB-V6-IN rule 10 match ipv6 address prefix-list LAB-V6
+set policy route-map LAB-V6-IN rule 10 set local-preference 150
+set protocols ospf parameters router-id 192.0.2.10
+set protocols ospf area 0 network 192.0.2.0/30
+set protocols bgp system-as 64512
+set protocols bgp parameters router-id 192.0.2.10
+set protocols bgp neighbor 192.0.2.1 remote-as 64513
+set protocols bgp neighbor 2001:db8:2::1 remote-as 64514
+set protocols bgp address-family ipv4-unicast network 203.0.113.0/24
+set protocols bgp address-family ipv6-unicast network 2001:db8:300::/48

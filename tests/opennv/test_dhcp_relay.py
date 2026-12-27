@@ -134,7 +134,7 @@ def test_generic_udp_helper_cannot_be_rendered_as_dhcp_only_relay():
         render("nxos", ios)
 
 
-@pytest.mark.parametrize("vrf", [None, "0", "512"])
+@pytest.mark.parametrize("vrf", [None, "0", "00", "0512", "512", "65531", "65536", "red"])
 def test_managed_xe_requires_service_vpn(vrf):
     native = "interface GigabitEthernet3\n"
     if vrf is not None:
@@ -144,12 +144,13 @@ def test_managed_xe_requires_service_vpn(vrf):
         parse_config("iosxe_sdwan", native)
 
 
-def test_managed_xe_service_vpn_full_candidate_round_trip():
-    native = "interface GigabitEthernet3\n vrf forwarding 10\n ip helper-address 192.0.2.53\n"
+@pytest.mark.parametrize("vpn", ["1", "10", "511", "513", "65530"])
+def test_managed_xe_service_vpn_full_candidate_round_trip(vpn):
+    native = f"interface GigabitEthernet3\n vrf forwarding {vpn}\n ip helper-address 192.0.2.53\n"
     candidate = parse_config("iosxe_sdwan", native)
     row = candidate["opennv-rosetta:device"]["dhcp-relay"]["relay"][0]
     assert row["kind"] == "udp-broadcast-helper"
-    assert row["interface-vrf"] == "10"
+    assert row["interface-vrf"] == vpn
     assert parse_config("iosxe_sdwan", translate("iosxe_sdwan", candidate)) == candidate
 
 

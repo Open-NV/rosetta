@@ -74,3 +74,36 @@ def test_path_model_records_pinned_source_provenance():
     assert model["provenance"]["model"] == "vyos/vyos-1x"
     assert model["provenance"]["revision"] == "879ddc3b32f6bc39e50c897b29afe77f919a80dd"
     assert model["provenance"]["index_row_count"] == 9489
+
+
+def test_choices_extracted_only_for_unambiguous_literal_alternatives(tmp_path):
+    from tools.schema_index import vyos
+
+    (tmp_path / "fixture.xml.in").write_text(
+        "<interfaceDefinition>"
+        '<leafNode name="mode"><properties><constraint><regex>(alpha|beta-3)</regex></constraint></properties></leafNode>'
+        '<leafNode name="pattern"><properties><constraint><regex>(a.*|bb)</regex></constraint></properties></leafNode>'
+        '<leafNode name="mixed"><properties><constraint><regex>(a|b)</regex><validator name="external"/></constraint></properties></leafNode>'
+        "</interfaceDefinition>"
+    )
+    enums = {}
+    assert len(list(vyos(tmp_path.resolve(), enums))) == 3
+    assert enums == {"mode": {"alpha", "beta-3"}, "pattern": None, "mixed": None}
+    payload = json.loads((ROOT / "opennv_rosetta/yang/vyos-paths.json").read_text())
+
+    def choices(node):
+        return int(bool(node.get("choices"))) + sum(
+            choices(child) for child in node.get("children", {}).values()
+        )
+
+    assert choices(payload["trie"]) == 618
+
+
+def test_nd_type_name_matches_the_correct_ip_family():
+    v4 = "set firewall ipv4 name P rule 10 icmp type-name "
+    v6 = "set firewall ipv6 name P rule 10 icmpv6 type-name "
+    assert require_valid(v4 + "router-solicitation").valid
+    assert require_valid(v6 + "nd-router-solicit").valid
+    assert validate(v4 + "nd-router-solicit").errors[0].code == "invalid_value"
+    assert validate(v6 + "router-solicitation").errors[0].code == "invalid_value"
+    assert require_valid(v6.replace("set ", "delete ").strip()).valid

@@ -29,7 +29,7 @@ IOS XE retains IOS-like configuration modes. Platform families expose different 
 
 ## Fixture coverage
 
-The matching `fixtures/research/iosxe.json` file contains 30 original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
+The matching `fixtures/research/iosxe.json` file contains original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
 
 ## Physical MACsec cross-check
 

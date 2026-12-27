@@ -50,13 +50,21 @@ _ICMPV6_TYPES = {
     "destination-unreachable",
     "packet-too-big",
     "time-exceeded",
-    "parameter-problem",
     "echo-request",
     "echo-reply",
-    "router-solicitation",
-    "router-advertisement",
-    "neighbor-solicitation",
-    "neighbor-advertisement",
+    "mld-listener-query",
+    "mld-listener-report",
+    "mld-listener-reduction",
+    "nd-router-solicit",
+    "nd-router-advert",
+    "nd-neighbor-solicit",
+    "nd-neighbor-advert",
+    "nd-redirect",
+    "parameter-problem",
+    "router-renumbering",
+    "ind-neighbor-solicit",
+    "ind-neighbor-advert",
+    "mld2-listener-report",
 }
 _ICMP_TYPES = {
     "echo-reply",
@@ -376,11 +384,11 @@ class FilterNative:
             kind, value = "tcp-flag", tail[2]
         elif tail[0] == "tcp" and tail[1:3] == ["flags", "not"] and len(tail) == 4:
             kind, value = "tcp-flag-not", tail[3]
-        elif tail[:2] == ["icmp", "type-name"] and len(tail) == 3:
+        elif tail[:2] == ["icmp", "type-name"] and len(tail) == 3 and tail[2] in _ICMP_TYPES:
             kind, value = "icmp-type", tail[2]
-        elif tail[:2] == ["icmpv6", "type-name"] and len(tail) == 3:
+        elif tail[:2] == ["icmpv6", "type-name"] and len(tail) == 3 and tail[2] in _ICMPV6_TYPES:
             kind, value = "icmpv6-type", tail[2]
-        elif tail[:2] == ["icmpv6", "type"] and len(tail) == 3:
+        elif tail[:2] == ["icmpv6", "type"] and len(tail) == 3 and tail[2].isdecimal():
             kind, value = "icmpv6-type", tail[2]
         if kind is None:
             return False

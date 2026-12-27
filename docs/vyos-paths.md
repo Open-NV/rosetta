@@ -1,8 +1,8 @@
 # Release-pinned VyOS path checker
 
-`opennv_rosetta.vyos_paths` checks the command paths and basic leaf arity of VyOS `set` and `delete` input. It is standalone and does not execute commands, apply a configuration, render templates, or contact a device.
+`opennv_rosetta.vyos_paths` checks paths, simple literal choices and basic leaf arity of VyOS `set` and `delete` input. It is standalone and does not execute commands, apply a configuration, render templates, or contact a device.
 
-The bundled compact trie was derived from the extracted path facts in `.lab-cache/sources/vyos-paths.tsv` for `vyos/vyos-1x` revision `879ddc3b32f6bc39e50c897b29afe77f919a80dd`. The model records path token names, dynamic key positions, and the `value`, `multi`, or `flag` arity class. It does not bundle vendor source files or documentation text. Repeat a `set` command to add values to a multi-value leaf.
+The bundled compact trie is derived from interface definitions for `vyos/vyos-1x` revision `879ddc3b32f6bc39e50c897b29afe77f919a80dd`. The model records path token names, dynamic key positions, and the `value`, `multi`, or `flag` arity class. It does not bundle vendor source files or documentation text. Repeat a `set` command to add values to a multi-value leaf.
 
 ## Use
 
@@ -29,4 +29,6 @@ Exit status is 0 for all accepted paths, 1 for one or more invalid paths, and 2 
 
 ## Scope
 
-This catches unknown paths and obvious argument-count errors against the pinned command tree. It does not validate value domains, release runtime behavior, cross-command dependencies, operational support, commit-time semantic constraints, or the capabilities of a particular VyOS image. The pin describes one [upstream revision](https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions). Run `python tools/schema_index.py vyos --full` in a development install to reproduce the bundled JSON from that revision. Review the inventory and grammar diffs together when updating the source pin.
+A leaf with a single constraint containing only an alternation of literal tokens has a finite value set. The extractor records these choices on 618 distinct paths and never executes vendor expressions. Other constraints, dynamic validators, dependencies, hardware behavior and commit-time semantics remain unchecked. A value outside a known set produces `invalid_value`. The [captured firewall rejection](../lab/vyos/README-extra.md) covers an ICMPv4 type name supplied for ICMPv6. Unknown paths and argument-count errors remain separate results.
+
+ The pin describes one [upstream revision](https://github.com/vyos/vyos-1x/tree/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions). Run `python tools/schema_index.py vyos --full` in a development install to reproduce the bundled JSON from that revision. Review the inventory and grammar diffs together when updating the source pin.

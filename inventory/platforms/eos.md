@@ -4,15 +4,15 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 203 feature families, **57** have primary examples, **39** have strict offline cases and **11** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **60** have primary examples, **39** have strict offline cases and **11** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 90 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 47 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 48 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 15 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | ? | 18 | Unresolved applicability or lab path. Do not assume support. |
-| - | 33 | Outside this profile's intended role. No equivalent is asserted. |
+| - | 44 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -39,7 +39,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SSH | V | — | [Path](../schema/search.md#match-eos-ssh) | — | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | — | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
@@ -96,6 +96,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Serial and WAN | ? | — | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | — | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | - | — | — | — | SSID mapping, radios, channel, encryption references and client isolation |
+| ATM PVCs | - | — | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | - | — | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | - | — | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | - | — | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -264,9 +268,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Marking and trust | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L199) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-eos-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-eos-buffers-and-wred) | — | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Buffers and WRED | H | — | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Plan 1](../../fixtures/hardware/eos.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -288,6 +292,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | - | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+| Application optimization | - | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Service insertion | - | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
+| Endpoint tracking | - | — | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
+| Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 
@@ -305,8 +314,16 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Services
+
+| Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
+|---|---|---|---|---|---|
+| Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | P | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
 

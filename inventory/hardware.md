@@ -880,6 +880,46 @@ The named profile already has securely provisioned matching keys on both switche
 
 **Verification required**  Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association.
 
+### eos-hw-mlag-peer-a-redundancy
+
+**Redundancy** · Arista EOS 4.37.x fixed or modular platform that supports MLAG; peer A configuration for a lab pair · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+This is one side of a two-switch MLAG domain. The peer must use the same domain ID, peer-link Port-Channel, VLAN, compatible platform/EOS, and reciprocal SVI address; physical links and dual-homed downstream LACP are required.
+
+**Verification required**  show mlag detail reports an active peer and peer-link; show port-channel 10 verifies the peer link. Validate the paired device and downstream dual-homed LACP links on physical hardware.
+
+### eos-hw-mlag-peer-b-redundancy
+
+**Redundancy** · Arista EOS 4.37.x fixed or modular platform that supports MLAG; peer B configuration for a lab pair · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+This is one side of a two-switch MLAG domain. The peer must use the same domain ID, peer-link Port-Channel, VLAN, compatible platform/EOS, and reciprocal SVI address; physical links and dual-homed downstream LACP are required.
+
+**Verification required**  show mlag detail reports an active peer and peer-link; show port-channel 10 verifies the peer link. Validate the paired device and downstream dual-homed LACP links on physical hardware.
+
+### eos-hw-tcam-ifp-alert-threshold
+
+**TCAM and hardware profiles** · EOS Strata ASIC platform with IFP TCAM capacity alerts, EOS 4.37.x · [Reference](https://www.arista.com/en/um-eos/eos-system-event-logging)
+
+The IFP/Slice-5 resource label applies only to supported Strata platforms and actual slice naming differs by ASIC. The 95 percent warning threshold is a lab value; it changes warning logging and does not increase hardware capacity.
+
+**Verification required**  show running-config shows the capacity alert setting; generate no deliberate resource exhaustion. Confirm applicable slice/resource names with show hardware capacity and platform documentation.
+
+### eos-hw-egress-queue-ecn-delay-threshold
+
+**Buffers and WRED** · EOS platform supporting latency-based ECN on an Ethernet transmit queue, EOS 4.37.1F · [Reference](https://www.arista.com/en/um-eos/eos-quality-of-service)
+
+Latency-based ECN uses hardware transmit queue support and chipset-specific queue mapping. The threshold is synthetic and must be selected with a congestion-control design; it is not a generic WRED profile.
+
+**Verification required**  show qos interfaces Ethernet1 and platform queue/ECN counters confirm the queue feature is programmed; validate marking with an ECN-capable traffic peer.
+
+### eos-hw-resource-capacity-efp-alert
+
+**Device resource behavior** · EOS Strata ASIC platform exposing EFP per-slice capacity alerts, EOS 4.37.x · [Reference](https://www.arista.com/en/um-eos/eos-system-event-logging)
+
+The documented EFP/Slice-2 resource name applies only to supported Strata platforms and slice labels vary by ASIC. This 99 percent setting adjusts warning notification only; it does not change forwarding capacity.
+
+**Verification required**  show running-config confirms the alert setting; show hardware capacity identifies the target table and slice on the actual platform.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25
@@ -937,6 +977,62 @@ The scheduler object is only useful when referenced by a queue and supported by 
 This is a non-deployable schema example: both key fields are explicit placeholders and must be replaced with securely provisioned matching CAK/CKN values before use. MACsec must be built/enabled in the image, and the HWSKU/SAI plus port ASIC or gearbox must support MACsec. The upstream HLD documents CONFIG_DB profile and PORT binding. Actual hardware dataplane behavior is vendor-specific.
 
 **Verification required**  show macsec Ethernet0 reports the selected profile and enabled encrypted port state after provisioning valid peer-matched keys. Confirm MKA/secure association state and protected traffic counters on both physical peers. The placeholder fixture itself must not be applied.
+
+### sonic-hw-mclag-peer-a-redundancy
+
+**Redundancy** · Upstream SONiC CONFIG_DB MCLAG peer A, pinned sonic-buildimage YANG model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang)
+
+One node of a two-switch MCLAG pair on an upstream SONiC image with MCLAG/ICCP components enabled. Matching domain ID, peer-link, reciprocal peer addressing, identical MCLAG PortChannel number, ASIC support, and physical member ports must be configured on the other peer. Ethernet port identities are HWSKU-specific.
+
+**Verification required**  show mclag brief and show mclag interfaces report an established domain and PortChannel0002 member after both peers and physical links are configured.
+
+### sonic-hw-mclag-peer-b-redundancy
+
+**Redundancy** · Upstream SONiC CONFIG_DB MCLAG peer B, pinned sonic-buildimage YANG model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang)
+
+One node of a two-switch MCLAG pair on an upstream SONiC image with MCLAG/ICCP components enabled. Matching domain ID, peer-link, reciprocal peer addressing, identical MCLAG PortChannel number, ASIC support, and physical member ports must be configured on the other peer. Ethernet port identities are HWSKU-specific.
+
+**Verification required**  show mclag brief and show mclag interfaces report an established domain and PortChannel0002 member after both peers and physical links are configured.
+
+### sonic-hw-crm-acl-tcam-thresholds
+
+**TCAM and hardware profiles** · Upstream SONiC CONFIG_DB ACL resource monitor on a supported ASIC, pinned sonic-buildimage model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang)
+
+CRM threshold configuration monitors ASIC resource utilization and is not a capacity change. Percentage thresholds must remain below 100, with high greater than low. ASIC resource categories and event behavior are platform-specific.
+
+**Verification required**  show crm resources and CRM threshold events expose ACL table/entry utilization and threshold transitions on an ASIC-backed switch.
+
+### sonic-hw-asic-temperature-poller
+
+**Environmental alarms** · Upstream SONiC ASIC internal thermal sensor poller, pinned sonic-buildimage model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang)
+
+This config controls ASIC thermal sensor polling only; it does not alter alarm thresholds or replace chassis sensor monitoring. ASIC sensor support and the poller service must exist on the platform. The interval is a synthetic 30 seconds.
+
+**Verification required**  show platform temperature or the platform sensor command reports ASIC thermal readings; confirm poller status and cadence on a supported device.
+
+### sonic-hw-chassis-switch-host-power-policy
+
+**Chassis and stacking** · Upstream SONiC chassis CONFIG_DB switch-host module policy, pinned sonic-buildimage model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang)
+
+This is only valid on a SONiC chassis platform exposing the SWITCH-HOST module and BMC integration. Delays are synthetic values and require confirmation against chassis and BMC power sequencing policy.
+
+**Verification required**  Inspect chassis module state and BMC power-event logs; confirm the switch host honors the configured startup delay and graceful shutdown timeout.
+
+### sonic-hw-voq-system-port-asic-namespace
+
+**SONiC ASIC namespaces** · Upstream SONiC VoQ system-port CONFIG_DB row using ASIC namespace fields, pinned sonic-buildimage model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang)
+
+This table is for VoQ-based distributed chassis only. Hostname, ASIC namespace, core/port indices, VOQ count, speed, switch ID, and system-port ID must come from the deployed chassis topology and vendor HWSKU; these synthetic values are schema examples, not portable assignments.
+
+**Verification required**  On a VOQ chassis, compare show system-port and per-ASIC port inventory with the approved topology; verify the system-port ID and queue mapping are unique and match all chassis members.
+
+### sonic-hw-crm-ipv4-route-scale-thresholds
+
+**Device resource behavior** · Upstream SONiC CONFIG_DB IPv4 route resource monitoring on a supported ASIC, pinned sonic-buildimage model at 07b0b1a0c25e · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang)
+
+CRM thresholds report route-resource utilization and do not increase route scale. Percentage values must be under 100 and high greater than low; the IPv4 route resource and alert support depend on the ASIC/SAI implementation.
+
+**Verification required**  show crm resources and CRM threshold events report route use and crossing/clearing of configured thresholds on the target ASIC.
 
 ## [vyos](../fixtures/hardware/vyos.json)
 

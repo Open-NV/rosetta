@@ -106,7 +106,10 @@ def _match(
     # A terminal leaf consumes one following CLI value. A flag consumes none.
     arities = _arities(node)
     if arities:
-        results.append(_node_outcome(node, remaining, operation))
+        if remaining == 1 and "choices" in node and words[offset] not in node["choices"]:
+            results.append("invalid_value")
+        else:
+            results.append(_node_outcome(node, remaining, operation))
     elif operation == "delete" and not children:
         results.append("unknown_path")
     return results
@@ -123,6 +126,8 @@ def _check_statement(words: tuple[str, ...]) -> tuple[bool, str | None]:
     if None in outcomes:
         return True, None
     # Prefer arity-specific diagnostics where a valid path prefix was found.
+    if "invalid_value" in outcomes:
+        return False, "invalid_value"
     if "missing_value" in outcomes:
         return False, "missing_value"
     if "unexpected_value" in outcomes:
@@ -135,7 +140,8 @@ def validate(text: str) -> ValidationResult:
 
     Quoting and command tokenization are delegated to ``native.inspect``.
     Errors contain only a statement number and a code, never the input line or
-    supplied values. This checks syntax shape, not value domains or semantics.
+    supplied values. Only literal alternatives from simple constraints are checked. Dynamic
+    validators, dependencies and most value semantics require a device.
     """
     try:
         snapshot = inspect("vyos", text)

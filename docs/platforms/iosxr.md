@@ -31,4 +31,4 @@ XR configuration is candidate-based. Enter `configure`, make hierarchical edits,
 
 ## Fixture coverage
 
-The matching `fixtures/research/iosxr.json` file contains 30 original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
+The matching `fixtures/research/iosxr.json` file contains original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.

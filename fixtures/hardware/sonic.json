@@ -61,5 +61,68 @@
     "native": "{\"MACSEC_PROFILE\":{\"LAB_MACSEC\":{\"cipher_suite\":\"GCM-AES-128\",\"primary_cak\":\"LAB_PLACEHOLDER_REPLACE_WITH_SECURE_CAK\",\"primary_ckn\":\"LAB_PLACEHOLDER_REPLACE_WITH_SECURE_CKN\",\"policy\":\"security\",\"enable_replay_protect\":\"true\",\"replay_window\":\"64\",\"send_sci\":\"true\",\"priority\":\"128\"}},\"PORT\":{\"Ethernet0\":{\"macsec\":\"LAB_MACSEC\"}}}",
     "scope": "SONiC upstream MACsec CONFIG_DB model on a physical, MACsec-capable single-ASIC or gearbox platform with a vendor MACsec SAI implementation. Profile fields and feature packaging can vary by release.",
     "verification": "show macsec Ethernet0 reports the selected profile and enabled encrypted port state after provisioning valid peer-matched keys. Confirm MKA/secure association state and protected traffic counters on both physical peers. The placeholder fixture itself must not be applied."
+  },
+  {
+    "id": "sonic-hw-mclag-peer-a-redundancy",
+    "feature": "Redundancy",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "One node of a two-switch MCLAG pair on an upstream SONiC image with MCLAG/ICCP components enabled. Matching domain ID, peer-link, reciprocal peer addressing, identical MCLAG PortChannel number, ASIC support, and physical member ports must be configured on the other peer. Ethernet port identities are HWSKU-specific.",
+    "native": "{\"PORTCHANNEL\":{\"PortChannel0001\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"},\"PortChannel0002\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel0001|Ethernet0\":{},\"PortChannel0001|Ethernet4\":{},\"PortChannel0002|Ethernet8\":{},\"PortChannel0002|Ethernet12\":{}},\"MCLAG_DOMAIN\":{\"1\":{\"source_ip\":\"192.0.2.1\",\"peer_ip\":\"192.0.2.2\",\"peer_link\":\"PortChannel0001\",\"keepalive_interval\":\"1\",\"session_timeout\":\"30\"}},\"MCLAG_INTERFACE\":{\"1|PortChannel0002\":{\"if_type\":\"PortChannel\"}}}",
+    "scope": "Upstream SONiC CONFIG_DB MCLAG peer A, pinned sonic-buildimage YANG model at 07b0b1a0c25e",
+    "verification": "show mclag brief and show mclag interfaces report an established domain and PortChannel0002 member after both peers and physical links are configured."
+  },
+  {
+    "id": "sonic-hw-mclag-peer-b-redundancy",
+    "feature": "Redundancy",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "One node of a two-switch MCLAG pair on an upstream SONiC image with MCLAG/ICCP components enabled. Matching domain ID, peer-link, reciprocal peer addressing, identical MCLAG PortChannel number, ASIC support, and physical member ports must be configured on the other peer. Ethernet port identities are HWSKU-specific.",
+    "native": "{\"PORTCHANNEL\":{\"PortChannel0001\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"},\"PortChannel0002\":{\"admin_status\":\"up\",\"lacp_key\":\"auto\",\"min_links\":\"1\",\"mode\":\"trunk\"}},\"PORTCHANNEL_MEMBER\":{\"PortChannel0001|Ethernet0\":{},\"PortChannel0001|Ethernet4\":{},\"PortChannel0002|Ethernet8\":{},\"PortChannel0002|Ethernet12\":{}},\"MCLAG_DOMAIN\":{\"1\":{\"source_ip\":\"192.0.2.2\",\"peer_ip\":\"192.0.2.1\",\"peer_link\":\"PortChannel0001\",\"keepalive_interval\":\"1\",\"session_timeout\":\"30\"}},\"MCLAG_INTERFACE\":{\"1|PortChannel0002\":{\"if_type\":\"PortChannel\"}}}",
+    "scope": "Upstream SONiC CONFIG_DB MCLAG peer B, pinned sonic-buildimage YANG model at 07b0b1a0c25e",
+    "verification": "show mclag brief and show mclag interfaces report an established domain and PortChannel0002 member after both peers and physical links are configured."
+  },
+  {
+    "id": "sonic-hw-crm-acl-tcam-thresholds",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "CRM threshold configuration monitors ASIC resource utilization and is not a capacity change. Percentage thresholds must remain below 100, with high greater than low. ASIC resource categories and event behavior are platform-specific.",
+    "native": "{\"CRM\":{\"Config\":{\"acl_entry_threshold_type\":\"PERCENTAGE\",\"acl_entry_high_threshold\":\"80\",\"acl_entry_low_threshold\":\"70\",\"acl_table_threshold_type\":\"PERCENTAGE\",\"acl_table_high_threshold\":\"80\",\"acl_table_low_threshold\":\"70\"}}}",
+    "scope": "Upstream SONiC CONFIG_DB ACL resource monitor on a supported ASIC, pinned sonic-buildimage model at 07b0b1a0c25e",
+    "verification": "show crm resources and CRM threshold events expose ACL table/entry utilization and threshold transitions on an ASIC-backed switch."
+  },
+  {
+    "id": "sonic-hw-asic-temperature-poller",
+    "feature": "Environmental alarms",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "This config controls ASIC thermal sensor polling only; it does not alter alarm thresholds or replace chassis sensor monitoring. ASIC sensor support and the poller service must exist on the platform. The interval is a synthetic 30 seconds.",
+    "native": "{\"ASIC_SENSORS\":{\"ASIC_SENSORS_POLLER_INTERVAL\":{\"interval\":\"30\"},\"ASIC_SENSORS_POLLER_STATUS\":{\"admin_status\":\"enable\"}}}",
+    "scope": "Upstream SONiC ASIC internal thermal sensor poller, pinned sonic-buildimage model at 07b0b1a0c25e",
+    "verification": "show platform temperature or the platform sensor command reports ASIC thermal readings; confirm poller status and cadence on a supported device."
+  },
+  {
+    "id": "sonic-hw-chassis-switch-host-power-policy",
+    "feature": "Chassis and stacking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang",
+    "assumption": "This is only valid on a SONiC chassis platform exposing the SWITCH-HOST module and BMC integration. Delays are synthetic values and require confirmation against chassis and BMC power sequencing policy.",
+    "native": "{\"CHASSIS_MODULE\":{\"SWITCH-HOST\":{\"admin_status\":\"up\",\"power_on_delay\":\"30\",\"graceful_shutdown_timeout\":\"120\"}}}",
+    "scope": "Upstream SONiC chassis CONFIG_DB switch-host module policy, pinned sonic-buildimage model at 07b0b1a0c25e",
+    "verification": "Inspect chassis module state and BMC power-event logs; confirm the switch host honors the configured startup delay and graceful shutdown timeout."
+  },
+  {
+    "id": "sonic-hw-voq-system-port-asic-namespace",
+    "feature": "SONiC ASIC namespaces",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang",
+    "assumption": "This table is for VoQ-based distributed chassis only. Hostname, ASIC namespace, core/port indices, VOQ count, speed, switch ID, and system-port ID must come from the deployed chassis topology and vendor HWSKU; these synthetic values are schema examples, not portable assignments.",
+    "native": "{\"SYSTEM_PORT\":{\"linecard01|asic0|Ethernet0\":{\"core_index\":\"0\",\"core_port_index\":\"0\",\"num_voq\":\"8\",\"speed\":\"400000\",\"switch_id\":\"1\",\"system_port_id\":\"1001\"}}}",
+    "scope": "Upstream SONiC VoQ system-port CONFIG_DB row using ASIC namespace fields, pinned sonic-buildimage model at 07b0b1a0c25e",
+    "verification": "On a VOQ chassis, compare show system-port and per-ASIC port inventory with the approved topology; verify the system-port ID and queue mapping are unique and match all chassis members."
+  },
+  {
+    "id": "sonic-hw-crm-ipv4-route-scale-thresholds",
+    "feature": "Device resource behavior",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "CRM thresholds report route-resource utilization and do not increase route scale. Percentage values must be under 100 and high greater than low; the IPv4 route resource and alert support depend on the ASIC/SAI implementation.",
+    "native": "{\"CRM\":{\"Config\":{\"ipv4_route_threshold_type\":\"PERCENTAGE\",\"ipv4_route_high_threshold\":\"80\",\"ipv4_route_low_threshold\":\"70\"}}}",
+    "scope": "Upstream SONiC CONFIG_DB IPv4 route resource monitoring on a supported ASIC, pinned sonic-buildimage model at 07b0b1a0c25e",
+    "verification": "show crm resources and CRM threshold events report route use and crossing/clearing of configured thresholds on the target ASIC."
   }
 ]

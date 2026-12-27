@@ -1,4 +1,10 @@
 {
+  "sonic-hw-asic-temperature-poller": {
+    "native_sha256": "133c74daa35b1274469b5289102882be5216c8ebcf64be3c7a25baac2aa20b61",
+    "statements": 2,
+    "syntax_sha256": "86dba7ea5fb576387d6f5121b12311fdf1e8e272fd6a21048c0f46806650a946",
+    "typed": null
+  },
   "sonic-hw-breakout-4x25": {
     "native_sha256": "a2a4241aa37342dfb221f05d7df33f54ea6d4aeaae2e536fe27e30eee6db5b42",
     "statements": 5,
@@ -9,6 +15,24 @@
     "native_sha256": "4166647e37fe86037af4620f2c5c32ff2d9624de029dcce520fa3d6ae5e57501",
     "statements": 1,
     "syntax_sha256": "6ba5c57fe21538bd425e8c1153dba0d06f4f9767b3d24ee576b495a3d153b2ad",
+    "typed": null
+  },
+  "sonic-hw-chassis-switch-host-power-policy": {
+    "native_sha256": "d357cece120ffa2a3f02e99b525316dfe7fda2291b01ba0517969af4408d7cab",
+    "statements": 1,
+    "syntax_sha256": "948eec3806ae1d560e07f4bf2094a28fd862873d257979884da662aeffd5c9a9",
+    "typed": null
+  },
+  "sonic-hw-crm-acl-tcam-thresholds": {
+    "native_sha256": "3bf05da876e798f33d34aea92e4fa56a36c706d1cb8bfd9f883b3694eaeedc1f",
+    "statements": 1,
+    "syntax_sha256": "0f4d7dfd5327e5da768aba4f1d9e59da377d07ab6282b003214c7811aa91b7d8",
+    "typed": null
+  },
+  "sonic-hw-crm-ipv4-route-scale-thresholds": {
+    "native_sha256": "b6b88e3bd6a1ccef195da32acf97fb88c5f7cb20d7f45d45b93142da0d08f905",
+    "statements": 1,
+    "syntax_sha256": "1e13e1a040d8aa937fff8c695dc87ca3c1db707502eceae7e60740ce3b49a688",
     "typed": null
   },
   "sonic-hw-fec-state": {
@@ -35,6 +59,18 @@
     "native_sha256": "cb381f9d0421f6bd25929e4d09ac5a64fb24c828523597c0dac119b201873249",
     "statements": 2,
     "syntax_sha256": "85b5e5867dafad835cef18145a90c440101c71654f60c85e8229462287abe605",
+    "typed": null
+  },
+  "sonic-hw-mclag-peer-a-redundancy": {
+    "native_sha256": "b19b835b35c849c5b27abfdade1766780546c8f07ea69be90a63f9b78f2c99b8",
+    "statements": 8,
+    "syntax_sha256": "c83bf2c4f357e4f07c140502540b988839d3e2e5e6a6eeee2076e6496a6a533c",
+    "typed": null
+  },
+  "sonic-hw-mclag-peer-b-redundancy": {
+    "native_sha256": "0df9a5f7f407c42d1b8f5e6b99698d7721fff92089b936ecce8a26691d4f3b43",
+    "statements": 8,
+    "syntax_sha256": "b498297365f6930e753983c6eb031d2d1c2f5eab211c1c8d54616b8ff310bdb5",
     "typed": null
   },
   "sonic-hw-pfc-watchdog": {
@@ -67,6 +103,12 @@
     "native_sha256": "7e9276fe347d8b204e86d20f6b9834b9da3e425b4e42774fa9804923a22ad662",
     "statements": 1,
     "syntax_sha256": "90c67d7e1feb394b09175300385eb14c9550d08a5210f96ed6a4d16757cef1da",
+    "typed": null
+  },
+  "sonic-hw-voq-system-port-asic-namespace": {
+    "native_sha256": "e3c91db45f497291902fd3d7afb6b770d59b1e29cc8fc5eca56b242d1f1b8a11",
+    "statements": 1,
+    "syntax_sha256": "0bb02153dd2ec43c3964e6076143275ddc98a09d0462f34fd0f7e0bf983f23dd",
     "typed": null
   }
 }

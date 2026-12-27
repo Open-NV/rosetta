@@ -4,16 +4,16 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 203 feature families, **72** have primary examples, **45** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **72** have primary examples, **45** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 8 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 77 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 64 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 20 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 7 | Unresolved applicability or lab path. Do not assume support. |
-| - | 27 | Outside this profile's intended role. No equivalent is asserted. |
+| P | 66 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| H | 23 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 12 | Unresolved applicability or lab path. Do not assume support. |
+| - | 29 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -97,6 +97,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Serial and WAN | H | — | [Path](../schema/search.md#match-iosxe-serial-and-wan) | [Plan 1](../../fixtures/hardware/iosxe.json#L120) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | H | — | [Path](../schema/search.md#match-iosxe-cellular) | [Plan 1](../../fixtures/hardware/iosxe.json#L156) | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | — | [Path](../schema/search.md#match-iosxe-wi-fi) | [Plan 1](../../fixtures/hardware/iosxe.json#L147) | SSID mapping, radios, channel, encryption references and client isolation |
+| ATM PVCs | H | — | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | ? | — | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | H | — | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | H | — | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -289,6 +293,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | - | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+| Application optimization | ? | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Service insertion | ? | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
+| Endpoint tracking | ? | — | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
+| Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 
@@ -308,6 +317,14 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L183) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Services
+
+| Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
+|---|---|---|---|---|---|
+| Voice and SIP | P | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | P | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
 

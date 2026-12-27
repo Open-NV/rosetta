@@ -81,7 +81,7 @@ def checkout(platform):
     return base
 
 
-def vyos(base):
+def vyos(base, enums=None):
     @lru_cache(None)
     def expand(name):
         path = (base / name).resolve()
@@ -104,6 +104,22 @@ def vyos(base):
                     if node.find("properties/multi") is not None
                     else "value"
                 )
+                if enums is not None:
+                    # An alternation of literal tokens is a finite value set.
+                    # Never interpret an upstream expression as executable code.
+                    path = "/".join(current)
+                    constraints = node.findall("properties/constraint")
+                    options = None
+                    if len(constraints) == 1 and len(constraints[0]) == 1:
+                        pattern = constraints[0].findtext("regex", "").strip()
+                        if re.fullmatch(r"\([a-zA-Z0-9_-]+(?:\|[a-zA-Z0-9_-]+)+\)", pattern):
+                            options = set(pattern[1:-1].split("|"))
+                    if path not in enums:
+                        enums[path] = options
+                    elif options is None:
+                        enums[path] = None
+                    elif enums[path] is not None:
+                        enums[path].update(options)
                 yield "/".join(current), kind
             for children in node.findall("children"):
                 yield from walk(children, current)
@@ -158,8 +174,8 @@ def yang(base, platform, diagnostics):
         yield from walk(mod, [])
 
 
-def write_vyos_paths(groups):
-    """Package only the extracted path tokens and value arities for offline checks."""
+def write_vyos_paths(groups, enums):
+    """Package paths, value arities and unambiguous finite choices for offline checks."""
     trie = {}
     for entries in groups.values():
         for path, kind in entries:
@@ -167,6 +183,8 @@ def write_vyos_paths(groups):
             for token in path.split("/"):
                 node = node.setdefault("children", {}).setdefault(token, {})
             node["arity"] = sorted(set(node.get("arity", [])) | {kind})
+            if enums.get(path):
+                node["choices"] = sorted(enums[path])
     repo, revision, _, _ = SOURCES["vyos"]
     payload = {
         "provenance": {
@@ -178,6 +196,7 @@ def write_vyos_paths(groups):
                 "configuration path tokens",
                 "dynamic key positions",
                 "leaf arity category",
+                "literal alternatives from single regex constraints",
             ],
         },
         "trie": trie,
@@ -191,8 +210,9 @@ def index(platform, full=False):
     base = checkout(platform)
     repo, sha, folder, _ = SOURCES[platform]
     diagnostics = Counter()
+    enums = {}
     rows = (
-        vyos(base)
+        vyos(base, enums)
         if platform == "vyos"
         else eos(base)
         if platform == "eos"
@@ -213,7 +233,7 @@ def index(platform, full=False):
     if not groups:
         raise ValueError(f"No config paths found for {platform}")
     if platform == "vyos":
-        write_vyos_paths(groups)
+        write_vyos_paths(groups, enums)
     with (OUT / f"{platform}.csv").open("w", newline="") as fp:
         w = csv.writer(fp, lineterminator="\n")
         w.writerow(("source", "branch", "paths", "sample_path", "path_set_sha256"))

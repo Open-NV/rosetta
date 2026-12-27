@@ -312,7 +312,7 @@
     "feature": "acl-ipv6",
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
     "assumption": "VyOS rolling IPv6 ICMPv6 criteria. Permits router solicitation packets in the named set. Attach it in the intended direction and preserve required neighbor discovery traffic.",
-    "native": "set firewall ipv6 name LAB-V6-ND default-action drop\nset firewall ipv6 name LAB-V6-ND rule 10 protocol icmpv6\nset firewall ipv6 name LAB-V6-ND rule 10 icmpv6 type-name router-solicitation\nset firewall ipv6 name LAB-V6-ND rule 10 action accept\n"
+    "native": "set firewall ipv6 name LAB-V6-ND default-action drop\nset firewall ipv6 name LAB-V6-ND rule 10 protocol icmpv6\nset firewall ipv6 name LAB-V6-ND rule 10 icmpv6 type-name nd-router-solicit\nset firewall ipv6 name LAB-V6-ND rule 10 action accept\n"
   },
   {
     "id": "vyos-system-domain-resolver",

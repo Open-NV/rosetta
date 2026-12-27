@@ -8,7 +8,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [127](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 44 | 0 | 34 |
 | iosxe | [140](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 43 | 0 | 37 |
-| iosxe_sdwan | [145](../fixtures/typed/iosxe_sdwan.json) | [56](../fixtures/research/iosxe_sdwan.json) | 46 | 0 | 27 |
+| iosxe_sdwan | [145](../fixtures/typed/iosxe_sdwan.json) | [72](../fixtures/research/iosxe_sdwan.json) | 48 | 0 | 34 |
 | nxos | [130](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 43 | 0 | 30 |
 | iosxr | [89](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
 | eos | [109](../fixtures/typed/eos.json) | [53](../fixtures/research/eos.json) | 38 | 0 | 41 |
@@ -204,6 +204,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-cedge-vrrp-ipv6 | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-cedge-hsrp-group | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html) |
 | iosxe-sdwan-cedge-hsrp-v2-timers | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html) |
+| iosxe-sdwan-bgp-neighbor-ipv4-basic | bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-service-vrf-address-family | bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-omp-redistribution | bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-ospf-service-network-and-router-id | ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
+| iosxe-sdwan-ospf-area-range | ospf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
+| iosxe-sdwan-ospf-max-metric-startup | ospf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ospf-commands.html) |
+| iosxe-sdwan-eigrp-service-vrf-network | eigrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html) |
+| iosxe-sdwan-eigrp-omp-redistribute-metric | eigrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html) |
+| iosxe-sdwan-rip-v2-service-network | rip | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
+| iosxe-sdwan-rip-v2-interface-policy | rip | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
+| iosxe-sdwan-aaa-named-local-login-list | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-radius-fallback-list | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-aaa-tacacs-login-and-accounting | aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html) |
+| iosxe-sdwan-wifi-wlan-enterprise-profile | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
+| iosxe-sdwan-wifi-management-interface | wifi | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html) |
+| iosxe-sdwan-serial-frame-relay-lmi-dlci | serial | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html) |
 
 ## nxos
 

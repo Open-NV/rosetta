@@ -6,6 +6,16 @@ from .model import ConfigError, ip
 from .policy import clause, qualifiers, validate_rule
 
 
+def is_service_vpn(value):
+    """Match canonical controller-mode service VPN IDs, excluding reserved IDs."""
+    return bool(
+        isinstance(value, str)
+        and re.fullmatch(r"[1-9][0-9]{0,4}", value)
+        and int(value) <= 65530
+        and value != "512"
+    )
+
+
 def set_once(config, key, value):
     if key in config:
         raise ConfigError("Repeated SD-WAN setting")

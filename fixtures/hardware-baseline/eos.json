@@ -35,6 +35,12 @@
     "syntax_sha256": "fe313425b72a2189b60a9cdc01ca38f074a83136485854f56774b5016dfb4fce",
     "typed": null
   },
+  "eos-hw-egress-queue-ecn-delay-threshold": {
+    "native_sha256": "c50e011f6eee2f3edb8c2e2ffa8718232084ea9c61e037900e657470f998cd63",
+    "statements": 3,
+    "syntax_sha256": "8f0ab172586d2105eb4fca28936937212d3494fc6affd7d48e099776896d0638",
+    "typed": null
+  },
   "eos-hw-ethernet-oam-symbol-lfs": {
     "native_sha256": "21d5cb3ead90dfbb023e602bae69f1d97622da09f8e6780ac4acc38c3ae64964",
     "statements": 9,
@@ -53,10 +59,34 @@
     "syntax_sha256": "4a8f7bfd590b72c52fef2a1984c34e128c78b1ccc7678621727f4a5a24fec681",
     "typed": null
   },
+  "eos-hw-mlag-peer-a-redundancy": {
+    "native_sha256": "442c429612ccf1ad4f00c3f1182a378f45b928ec6e7606efe5165360aa33cdb1",
+    "statements": 16,
+    "syntax_sha256": "29aeb32fda664dd8d84928636ee75c1dc2cf6057f45fd13736b69532c58549d6",
+    "typed": null
+  },
+  "eos-hw-mlag-peer-b-redundancy": {
+    "native_sha256": "838ab51cfd236b0614f33c2ed6c5c7d1e426118c3816bd4c185792948dd1a00e",
+    "statements": 16,
+    "syntax_sha256": "a444860a437518541d33464b795ad96cd591ea36315acec2596a4027ea643cfc",
+    "typed": null
+  },
   "eos-hw-qsfp-forced-40g": {
     "native_sha256": "8165a5c94fa5e19f79e627f9382593fa786a351419fd422d5b4ee46e36d545dd",
     "statements": 2,
     "syntax_sha256": "4a56a5a1af06dd89482c4b0ee839d118d3c99f14d2098879bed14236a8f64d3d",
+    "typed": null
+  },
+  "eos-hw-resource-capacity-efp-alert": {
+    "native_sha256": "a0fe365d1db7fdd71928807cda5403bb49410d9ebd5d5284826b5cc1ca31c71e",
+    "statements": 1,
+    "syntax_sha256": "0de0cb3ed02b902a43daa437571833f2dce431a260aa69f9f25d78c6edadb4ae",
+    "typed": null
+  },
+  "eos-hw-tcam-ifp-alert-threshold": {
+    "native_sha256": "8a695e78c7320f4360f115d8a23c5a604b56729703e360d3dcc5f976bcb5001f",
+    "statements": 1,
+    "syntax_sha256": "4a7e79d90b58461c5437336f0cfb27c4d75dca3c4d6d9afa8fd61b7d5863ae99",
     "typed": null
   },
   "eos-macsec-endpoint-a": {

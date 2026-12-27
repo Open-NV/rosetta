@@ -19,7 +19,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
-- [VyOS path checker](docs/vyos-paths.md) checks command paths and argument counts against 9,489 indexed configuration paths.
+- [VyOS path checker](docs/vyos-paths.md) checks 9,489 paths and argument counts, including 618 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.

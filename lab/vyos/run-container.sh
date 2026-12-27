@@ -11,4 +11,7 @@ test -r "$sig"
 minisign -Vm "$iso" -x "$sig" -P 'RWSIhkR/dkM2DSaBRniv/bbbAf8hmDqdbOEmgXkf1RxRoxzodgKcDyGq' >/dev/null
 expected=ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7
 printf '%s  %s\n' "$expected" "$iso" | sha256sum --check -
+if [ "${1:-basic}" = extra ]; then
+    exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
+fi
 exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos.exp "$iso" "$capture"

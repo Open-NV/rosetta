@@ -11,7 +11,7 @@ VyOS is a router operating system with a schema-validated hierarchical configura
 
 ## Native configuration examples
 
-[`fixtures/research/vyos.json`](../../fixtures/research/vyos.json) contains 30 CLI fragments for Ethernet, VLAN/bridge, bond, VRF, static routes, OSPF/OSPFv3, IS-IS, BFD, BGP and policy, VRRP, firewall/NAT, DHCP relay/server, DNS, NTP, SNMP, LLDP, VXLAN, WireGuard and MACsec. Cryptographic fields use explicit placeholders and need lab values before commit. Every fixture has a direct documentation source and an assumption string describing release and dependencies.
+[`fixtures/research/vyos.json`](../../fixtures/research/vyos.json) contains CLI fragments for Ethernet, VLAN/bridge, bond, VRF, static routes, OSPF/OSPFv3, IS-IS, BFD, BGP and policy, VRRP, firewall/NAT, DHCP relay/server, DNS, NTP, SNMP, LLDP, VXLAN, WireGuard and MACsec. Cryptographic fields use explicit placeholders and need lab values before commit. Every fixture has a direct documentation source and an assumption string describing release and dependencies.
 
 ## Sources
 

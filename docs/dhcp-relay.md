@@ -18,7 +18,7 @@ IOS `ip helper-address` forwards UDP broadcasts selected by the router's helper 
 
 - IOS: `interface <name>` with one or more `ip helper-address <IPv4>` lines. Explicit `ip forward-protocol` policy is rejected because it changes the UDP protocol set.
 - Autonomous IOS XE: IOS helper lines, optional `ip helper-address vrf <name> <IPv4>`, `vrf forwarding <name>` interface scope, and global `ip dhcp-relay source-interface <type> <number>` source scope. The type and number are preserved as written, including the documented `loopback 0` form.
-- Managed IOS XE cEdge: helper lines under an interface with a service VPN in `vrf forwarding`. VPN 0, VPN 512, missing service VPN, and explicit helper server-VRF variants are rejected.
+- Managed IOS XE cEdge: helper lines under an interface with a service VPN in `vrf forwarding`. The [Cisco service VPN ranges](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=157) are 1–511 and 513–65530. Missing IDs, ambiguous zero padding, reserved VPNs and explicit helper server-VRF variants are rejected.
 - NX-OS: `feature dhcp`, interface-level `ip dhcp relay address <IPv4> [use-vrf <name>]`, and `ip dhcp relay source-interface <interface>` globally or under an interface.
 - EOS: interface-level `ip helper-address <IPv4> [vrf <name>] [source-address <IPv4> | source-interface <interface>]`.
 - VyOS 1.5: `service dhcp-relay` listener/upstream/server statements, with hop-count and relay-agent packet handling options.

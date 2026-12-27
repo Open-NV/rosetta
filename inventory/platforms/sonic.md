@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 203 feature families, **44** have primary examples, **34** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **50** have primary examples, **34** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -12,8 +12,8 @@ Of 203 feature families, **44** have primary examples, **34** have strict offlin
 | P | 56 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 14 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 38 | Unresolved applicability or lab path. Do not assume support. |
-| - | 37 | Outside this profile's intended role. No equivalent is asserted. |
+| ? | 39 | Unresolved applicability or lab path. Do not assume support. |
+| - | 48 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
 
@@ -40,7 +40,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SSH | V | — | [Path](../schema/search.md#match-sonic-ssh) | — | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/sonic.json#L66) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | — | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | P | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | ? | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [local-readback 49](#source-49) | [Path](../schema/search.md#match-sonic-breakout-and-lanes) | [Vector 1](../../fixtures/typed/sonic.json#L214) · [Strict 1](../../fixtures/research/sonic.json#L192) · [Plan 1](../../fixtures/hardware/sonic.json#L3) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | — | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/sonic.json#L102) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 28](#source-28) · [local-readback 41](#source-41) | [Path](../schema/search.md#match-sonic-loopback) | [Strict 2](../../fixtures/research/sonic.json#L38) | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | [local-readback 27](#source-27) | — | [Strict 1](../../fixtures/research/sonic.json#L31) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -97,6 +97,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Serial and WAN | - | — | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | — | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | - | — | — | — | SSID mapping, radios, channel, encryption references and client isolation |
+| ATM PVCs | - | — | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | - | — | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | - | — | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | - | — | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -267,7 +271,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Shaping and scheduling | P | [local-readback 50](#source-50) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Inspect 1](../../fixtures/research/sonic.json#L199) · [Plan 1](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-sonic-buffers-and-wred) | [Plan 1](../../fixtures/hardware/sonic.json#L21) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-sonic-lossless-ethernet) | [Plan 1](../../fixtures/hardware/sonic.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
-| TCAM and hardware profiles | H | — | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+| TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L84) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN
 
@@ -289,6 +293,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Configuration groups | - | — | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | - | — | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | - | — | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+| Application optimization | - | — | — | — | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
+| Service insertion | - | — | — | — | Service chains, service transport pairs, control-plane learning and health checks |
+| Endpoint tracking | - | — | — | — | Endpoint IP, DNS or API target, SLA parameters, Boolean lists and state changes |
+| Underlay transport limits | - | — | — | — | Per-tunnel controller limits, port hopping, low-bandwidth and last resort circuit behavior |
+| Device identity and location | - | — | — | — | Organization, site, system IP, overlay identity, geography and controller group assignment |
 
 ## Platform
 
@@ -298,7 +307,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IOS XR hierarchy | - | — | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
 | EOS extensions | - | — | — | — | Daemon config, aliases, extensions, management API transport and config sessions |
 | SONiC persistence | V | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
-| SONiC ASIC namespaces | H | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
+| SONiC ASIC namespaces | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L111) | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | - | — | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
 | VyOS VPP | - | — | — | — | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
 
@@ -306,8 +315,16 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Services
+
+| Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
+|---|---|---|---|---|---|
+| Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | ? | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence
 

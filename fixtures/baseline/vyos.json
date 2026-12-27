@@ -120,9 +120,9 @@
     }
   },
   "vyos-acl-ipv6-icmpv6-nd": {
-    "native_sha256": "0266845fe8f1c536ba1c78898fa0eaf905ff284dda4cdb97c4c7ae05acd2159f",
+    "native_sha256": "b71d959b0e31c3e574ff80921a5403a9c3e52e244f9bb49caed623abbe7270c9",
     "statements": 4,
-    "syntax_sha256": "4348ccc00408a90f4681f82b20dc720062cf042e6e65c5ce0ce4f69173872445",
+    "syntax_sha256": "367cc511b38fc8928e2fdc85b31f06ee7c8e455dbd483c15be2e06bfe00ad0a6",
     "typed": {
       "opennv-rosetta:device": {
         "packet-filters": {
@@ -142,7 +142,7 @@
                     },
                     {
                       "kind": "icmpv6-type",
-                      "value": "router-solicitation"
+                      "value": "nd-router-solicit"
                     }
                   ],
                   "sequence": 10

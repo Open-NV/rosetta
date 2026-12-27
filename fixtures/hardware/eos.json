@@ -106,5 +106,50 @@
     "assumption": "The named profile already has securely provisioned matching keys on both switches. Check ASIC, port and transceiver restrictions before changing the profile. Apply each endpoint case to a separate lab switch.",
     "native": "mac security\n profile LAB-SECURE\n  cipher aes256-gcm-xpn\n  mka key-server priority 100\n!\ninterface Ethernet2\n mac security profile LAB-SECURE\n",
     "verification": "Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association."
+  },
+  {
+    "id": "eos-hw-mlag-peer-a-redundancy",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "This is one side of a two-switch MLAG domain. The peer must use the same domain ID, peer-link Port-Channel, VLAN, compatible platform/EOS, and reciprocal SVI address; physical links and dual-homed downstream LACP are required.",
+    "native": "vlan 4094\n trunk group rosetta-peer\ninterface Ethernet1-2\n channel-group 10 mode active\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk group rosetta-peer\ninterface Vlan4094\n ip address 192.0.2.1/30\n no autostate\nno spanning-tree vlan-id 4094\nmlag configuration\n domain-id rosetta-lab\n local-interface Vlan4094\n peer-address 192.0.2.2\n peer-link Port-Channel10",
+    "scope": "Arista EOS 4.37.x fixed or modular platform that supports MLAG; peer A configuration for a lab pair",
+    "verification": "show mlag detail reports an active peer and peer-link; show port-channel 10 verifies the peer link. Validate the paired device and downstream dual-homed LACP links on physical hardware."
+  },
+  {
+    "id": "eos-hw-mlag-peer-b-redundancy",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "This is one side of a two-switch MLAG domain. The peer must use the same domain ID, peer-link Port-Channel, VLAN, compatible platform/EOS, and reciprocal SVI address; physical links and dual-homed downstream LACP are required.",
+    "native": "vlan 4094\n trunk group rosetta-peer\ninterface Ethernet1-2\n channel-group 10 mode active\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk group rosetta-peer\ninterface Vlan4094\n ip address 192.0.2.2/30\n no autostate\nno spanning-tree vlan-id 4094\nmlag configuration\n domain-id rosetta-lab\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel10",
+    "scope": "Arista EOS 4.37.x fixed or modular platform that supports MLAG; peer B configuration for a lab pair",
+    "verification": "show mlag detail reports an active peer and peer-link; show port-channel 10 verifies the peer link. Validate the paired device and downstream dual-homed LACP links on physical hardware."
+  },
+  {
+    "id": "eos-hw-tcam-ifp-alert-threshold",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
+    "assumption": "The IFP/Slice-5 resource label applies only to supported Strata platforms and actual slice naming differs by ASIC. The 95 percent warning threshold is a lab value; it changes warning logging and does not increase hardware capacity.",
+    "native": "hardware capacity alert table IFP feature Slice-5 threshold 95",
+    "scope": "EOS Strata ASIC platform with IFP TCAM capacity alerts, EOS 4.37.x",
+    "verification": "show running-config shows the capacity alert setting; generate no deliberate resource exhaustion. Confirm applicable slice/resource names with show hardware capacity and platform documentation."
+  },
+  {
+    "id": "eos-hw-egress-queue-ecn-delay-threshold",
+    "feature": "Buffers and WRED",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "Latency-based ECN uses hardware transmit queue support and chipset-specific queue mapping. The threshold is synthetic and must be selected with a congestion-control design; it is not a generic WRED profile.",
+    "native": "interface Ethernet1\n tx-queue 3\n  random-detect ecn delay threshold 33 milliseconds",
+    "scope": "EOS platform supporting latency-based ECN on an Ethernet transmit queue, EOS 4.37.1F",
+    "verification": "show qos interfaces Ethernet1 and platform queue/ECN counters confirm the queue feature is programmed; validate marking with an ECN-capable traffic peer."
+  },
+  {
+    "id": "eos-hw-resource-capacity-efp-alert",
+    "feature": "Device resource behavior",
+    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
+    "assumption": "The documented EFP/Slice-2 resource name applies only to supported Strata platforms and slice labels vary by ASIC. This 99 percent setting adjusts warning notification only; it does not change forwarding capacity.",
+    "native": "hardware capacity alert table EFP feature Slice-2 threshold 99",
+    "scope": "EOS Strata ASIC platform exposing EFP per-slice capacity alerts, EOS 4.37.x",
+    "verification": "show running-config confirms the alert setting; show hardware capacity identifies the target table and slice on the actual platform."
   }
 ]

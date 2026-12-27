@@ -136,11 +136,11 @@ def test_vyos_valid_port_range_and_rejects_invalid_actions_and_ranges():
 def test_vyos_ipv6_icmpv6_is_family_checked_and_platform_scoped():
     parser = FilterNative()
     assert parser.vyos("set firewall ipv6 name LAB rule 10 protocol icmpv6")
-    assert parser.vyos("set firewall ipv6 name LAB rule 10 icmpv6 type-name router-solicitation")
+    assert parser.vyos("set firewall ipv6 name LAB rule 10 icmpv6 type-name nd-router-solicit")
     assert parser.vyos("set firewall ipv6 name LAB rule 10 action accept")
     data = parser.data()
     assert data["access-list"][0]["family"] == "ipv6"
-    assert "icmpv6 type-name router-solicitation" in "\n".join(render("vyos", data))
+    assert "icmpv6 type-name nd-router-solicit" in "\n".join(render("vyos", data))
     with pytest.raises(ConfigError, match="native platform mismatch"):
         render("sonic", data, {})
 
