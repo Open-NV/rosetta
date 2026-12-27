@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **139** have primary examples, **46** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **46** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -179,17 +179,17 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-instance-and-as) | [Strict 1](../../fixtures/research/vyos.json#L381) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1570) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Instance and AS | V | [local-readback 216](#source-216) · [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-instance-and-as) | [Strict 1](../../fixtures/research/vyos.json#L381) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | [local-readback 216](#source-216) · [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1570) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-vyos-templates) | [Strict 1](../../fixtures/research/vyos.json#L388) | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | [local-readback 216](#source-216) · [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-address-families) | [Strict 1](../../fixtures/research/vyos.json#L395) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/vyos.json#L1668) · [Inspect 1](../../fixtures/research/vyos.json#L402) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 1](../../fixtures/typed/vyos.json#L1642) · [Strict 1](../../fixtures/research/vyos.json#L409) · [Inspect 1](../../fixtures/research/vyos.json#L458) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-timers-and-restart) | [Vector 1](../../fixtures/typed/vyos.json#L1642) · [Strict 1](../../fixtures/research/vyos.json#L409) · [Inspect 1](../../fixtures/research/vyos.json#L458) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L416) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 3](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | [local-readback 216](#source-216) | — | [Vector 2](../../fixtures/typed/vyos.json#L1749) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Prefix limits | V | [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-prefix-limits) | [Strict 3](../../fixtures/research/vyos.json#L423) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | V | [local-readback 216](#source-216) · [local-readback 380](#source-380) | — | [Vector 2](../../fixtures/typed/vyos.json#L1749) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-vyos-path-selection) | [Inspect 1](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | [local-readback 380](#source-380) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | [Path](../schema/search.md#match-vyos-rpki) | [Inspect 1](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 227](#source-227) | — | [Inspect 1](../../fixtures/research/vyos.json#L1074) | Match components, address families, validation, actions and TCAM distribution |
@@ -459,3 +459,9 @@ Committed a GCM-AES-128 MKA configuration with ephemeral material generated in t
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 MACsec trial 9](../../fixtures/captures/vyos/macsec/trial-9.json)
 
 Three of three measured requests returned over one guest's isolated link. Each endpoint encrypted four more packets. VyOS and the peer decrypted 316 and 258 more octets respectively. No offload, rollover or replay test.
+
+### Source 380
+
+**local-readback** · [2026.12.24-0014-rolling BGP peer controls](../../fixtures/captures/vyos/bgpcontrols/provenance.json)
+
+All 15 commands matched after commit, including timers, two eBGP limits and two iBGP client flags. No adjacencies, advertisements, restart or enforcement observed.

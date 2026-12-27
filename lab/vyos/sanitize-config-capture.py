@@ -34,6 +34,14 @@ PHASES: dict[str, dict[str, Any]] = {
         "end": "ROSETTA_OSPFV3_READBACK_END",
         "count": 5,
     },
+    "bgpcontrols": {
+        "candidate": "bgpcontrols.set",
+        "raw": "bgpcontrols.raw.txt",
+        "fixture": "bgpcontrols/candidate.set",
+        "start": "ROSETTA_BGPCONTROLS_READBACK_START",
+        "end": "ROSETTA_BGPCONTROLS_READBACK_END",
+        "count": 15,
+    },
 }
 
 

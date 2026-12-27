@@ -1,0 +1,9 @@
+[
+  {
+    "id": "vyos-bgpcontrols-dual-stack-peer-controls",
+    "feature": "BGP peer controls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling live ISO. Synthetic AS 64512 and RFC 5737/RFC 3849 addresses only. The eBGP peers have IPv4 and IPv6 AF-specific maximum-prefix caps; two iBGP peers are route-reflector clients in their respective AFs. One eBGP peer also has a descriptive label and explicit keepalive/hold timers. Interfaces, peer reachability, and route origination are not configured here. Commit/readback verification is for CLI acceptance and configuration persistence in the live session; it is not an adjacency test.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp parameters router-id '192.0.2.99'\nset protocols bgp address-family ipv4-unicast network '198.51.100.0/24'\nset protocols bgp address-family ipv6-unicast network '2001:db8:ffff::/48'\nset protocols bgp neighbor '192.0.2.31' remote-as '64513'\nset protocols bgp neighbor '192.0.2.31' description 'lab IPv4 prefix cap'\nset protocols bgp neighbor '192.0.2.31' timers keepalive '30'\nset protocols bgp neighbor '192.0.2.31' timers holdtime '90'\nset protocols bgp neighbor '192.0.2.31' address-family ipv4-unicast maximum-prefix '2500'\nset protocols bgp neighbor '2001:db8:120::31' remote-as '64513'\nset protocols bgp neighbor '2001:db8:120::31' address-family ipv6-unicast maximum-prefix '12000'\nset protocols bgp neighbor '192.0.2.41' remote-as '64512'\nset protocols bgp neighbor '192.0.2.41' address-family ipv4-unicast route-reflector-client\nset protocols bgp neighbor '2001:db8:120::41' remote-as '64512'\nset protocols bgp neighbor '2001:db8:120::41' address-family ipv6-unicast route-reflector-client\n"
+  }
+]

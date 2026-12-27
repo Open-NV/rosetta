@@ -18,6 +18,11 @@ if {$phase eq "policy"} {
     set raw_file "$work/ospfv3.raw.txt"
     set readback_start "ROSETTA_OSPFV3_READBACK_START"
     set readback_end "ROSETTA_OSPFV3_READBACK_END"
+} elseif {$phase eq "bgpcontrols"} {
+    set candidate_file "$work/bgpcontrols.set"
+    set raw_file "$work/bgpcontrols.raw.txt"
+    set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
+    set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
 } else {
     puts stderr "Unsupported VyOS configuration phase."
     exit 2

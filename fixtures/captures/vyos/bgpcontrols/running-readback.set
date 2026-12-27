@@ -1,0 +1,15 @@
+set protocols bgp system-as '64512'
+set protocols bgp parameters router-id '192.0.2.99'
+set protocols bgp address-family ipv4-unicast network 198.51.100.0/24
+set protocols bgp address-family ipv6-unicast network 2001:db8:ffff::/48
+set protocols bgp neighbor 192.0.2.31 remote-as '64513'
+set protocols bgp neighbor 192.0.2.31 description 'lab IPv4 prefix cap'
+set protocols bgp neighbor 192.0.2.31 timers keepalive '30'
+set protocols bgp neighbor 192.0.2.31 timers holdtime '90'
+set protocols bgp neighbor 192.0.2.31 address-family ipv4-unicast maximum-prefix '2500'
+set protocols bgp neighbor 2001:db8:120::31 remote-as '64513'
+set protocols bgp neighbor 2001:db8:120::31 address-family ipv6-unicast maximum-prefix '12000'
+set protocols bgp neighbor 192.0.2.41 remote-as '64512'
+set protocols bgp neighbor 192.0.2.41 address-family ipv4-unicast route-reflector-client
+set protocols bgp neighbor 2001:db8:120::41 remote-as '64512'
+set protocols bgp neighbor 2001:db8:120::41 address-family ipv6-unicast route-reflector-client

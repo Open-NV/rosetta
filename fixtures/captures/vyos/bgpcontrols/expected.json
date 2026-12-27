@@ -1,0 +1,107 @@
+{
+  "opennv-rosetta:device": {
+    "routing": {
+      "bgp": {
+        "afi-safi": [
+          {
+            "name": "ipv4-unicast",
+            "network": [
+              "198.51.100.0/24"
+            ]
+          },
+          {
+            "name": "ipv6-unicast",
+            "network": [
+              "2001:db8:ffff::/48"
+            ]
+          }
+        ],
+        "config": {
+          "local-as": 64512,
+          "router-id": "192.0.2.99"
+        },
+        "neighbor": [
+          {
+            "address": "192.0.2.31",
+            "config": {
+              "description": "lab IPv4 prefix cap",
+              "hold-time": 90,
+              "keepalive": 30,
+              "remote-as": 64513
+            },
+            "neighbor-afi-safi": [
+              {
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "maximum-prefix": 2500,
+                    "profile": "vyos"
+                  }
+                },
+                "name": "ipv4-unicast",
+                "profile": "vyos"
+              }
+            ]
+          },
+          {
+            "address": "2001:db8:120::31",
+            "config": {
+              "remote-as": 64513
+            },
+            "neighbor-afi-safi": [
+              {
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "maximum-prefix": 12000,
+                    "profile": "vyos"
+                  }
+                },
+                "name": "ipv6-unicast",
+                "profile": "vyos"
+              }
+            ]
+          },
+          {
+            "address": "192.0.2.41",
+            "config": {
+              "remote-as": 64512
+            },
+            "neighbor-afi-safi": [
+              {
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "profile": "vyos",
+                    "route-reflector-client": true
+                  }
+                },
+                "name": "ipv4-unicast",
+                "profile": "vyos"
+              }
+            ]
+          },
+          {
+            "address": "2001:db8:120::41",
+            "config": {
+              "remote-as": 64512
+            },
+            "neighbor-afi-safi": [
+              {
+                "config": {
+                  "activate": true,
+                  "peer-controls": {
+                    "profile": "vyos",
+                    "route-reflector-client": true
+                  }
+                },
+                "name": "ipv6-unicast",
+                "profile": "vyos"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

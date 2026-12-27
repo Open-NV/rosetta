@@ -69,3 +69,8 @@ The latest successful capture is in [fixtures/captures/vyos](../../fixtures/capt
 The capture uses VyOS `2026.12.24-0014-rolling`. The ISO SHA-256 is `ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7`. The guest booted from live media. Its `commit` was confirmed by readback, but the configuration was not installed or saved across reboot.
 
 TCG makes this noticeably slower than native virtualization. With the current Docker Desktop ARM host, the observed boot takes several minutes and the isolated NIC emits transmit-queue watchdog messages in the absence of a peer.
+
+## Additional isolated trials
+
+- [BGP peer controls](README-bgp.md) checks 15 commands against a committed dual-stack configuration.
+- [MACsec software traffic](macsec/) verifies the MKA channel and encrypted traffic counters with one namespace peer. This phase has no raw console capture.
