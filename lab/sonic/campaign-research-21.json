@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-research-21",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-bmp-rib-snapshot",
+    "sonic-clock-ntp-pool",
+    "sonic-local-auth-order",
+    "sonic-gnmi-save-disabled",
+    "sonic-fdb-sync-fpm",
+    "sonic-erspan-capture",
+    "sonic-fast-linkup-port",
+    "sonic-static-route-bfd-v4",
+    "sonic-static-route-bfd-v6",
+    "sonic-redistribute-static-bgp",
+    "sonic-mpls-interface-enable",
+    "sonic-static-ecmp4",
+    "sonic-static-ecmp6",
+    "sonic-static-floating",
+    "sonic-static-vrf-leak",
+    "sonic-static-vrf6",
+    "sonic-static-explicit-default",
+    "sonic-static-sink",
+    "sonic-static-svi-bfd",
+    "sonic-static-vrf-ecmp",
+    "sonic-static-tagged-uplink"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

@@ -1107,8 +1107,8 @@ eos,Visibility,sFlow,P,native example,,,,typed coverage / readback / deployment 
 eos,Visibility,SPAN and ERSPAN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Visibility,Packet capture,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Visibility,Active probes,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,Visibility,Counters and thresholds,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,Visibility,Environmental alarms,H,missing,,,,example / typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
+eos,Visibility,Counters and thresholds,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Visibility,Environmental alarms,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 eos,Interfaces,Ethernet identity,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,Administrative state,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,Frame size,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1120,11 +1120,11 @@ eos,Interfaces,Hardware flow offload,?,missing,,,,applicability / example / type
 eos,Interfaces,Breakout and lanes,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 eos,Interfaces,PoE,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 eos,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-eos,Interfaces,Link detection,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Interfaces,Loopback,V,native example,,local-readback,51 88,typed coverage / deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,Routed Ethernet,V,typed fragment,,local-readback,88,deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,802.1Q subinterfaces,V,typed fragment,,,96,readback / deployment qualification,Run isolated image checks on the target release
-eos,Interfaces,QinQ and EVC,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Interfaces,QinQ and EVC,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Interfaces,Port aggregation,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,LACP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 eos,Interfaces,PAgP,-,missing,,,,,Revisit only if the deployment uses this role
@@ -1151,7 +1151,7 @@ eos,Switching,Port security,P,native example,,,,typed coverage / readback / depl
 eos,Switching,802.1X and MAB,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Switching,DHCP snooping,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Switching,ARP inspection and IP source guard,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,Switching,IPv6 first-hop security,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Switching,IPv6 first-hop security,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,IP,Global IPv4 routing,V,typed fragment,,local-readback local-rejection,60 67 88 222 313,review negative evidence / deployment qualification,Run isolated image checks on the target release
 eos,IP,Global IPv6 unicast routing,V,typed fragment,,,61,readback / deployment qualification,Run isolated image checks on the target release
 eos,IP,IPv4 addressing,V,typed fragment,,local-readback local-mismatch,51 88 221 222 313,review negative evidence / deployment qualification,Run isolated image checks on the target release
@@ -1165,12 +1165,12 @@ eos,IP,DNS proxy and forwarding,?,native example,,,,applicability / typed covera
 eos,IP,FHRP HSRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 eos,IP,FHRP VRRP,V,typed fragment,,local-readback local-mismatch,101 221 222 313,review negative evidence / deployment qualification,Run isolated image checks on the target release
 eos,IP,FHRP GLBP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-eos,IP,Anycast gateway,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+eos,IP,Anycast gateway,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,IP,NAT44,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,IP,NAT64 and NPTv6,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 eos,IP,Carrier-grade NAT,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 eos,IP,Reverse path validation,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,IP,ICMP and path discovery,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+eos,IP,ICMP and path discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Routing,Static routes,V,typed fragment,,local-readback,64 88,deployment qualification,Run isolated image checks on the target release
 eos,Routing,Policy-based routing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Routing,ECMP and hashing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1201,7 +1201,7 @@ eos,BGP,Origination,V,typed fragment,,local-readback local-control-plane,88 219,
 eos,BGP,Path selection,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,BGP,Route reflection,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,BGP,RPKI,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-eos,BGP,BGP monitoring,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+eos,BGP,BGP monitoring,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,BGP,FlowSpec,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,BGP,Link state,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Multicast,IGMP and MLD,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1213,7 +1213,7 @@ eos,Transport,MPLS forwarding,P,native example,,,,typed coverage / readback / de
 eos,Transport,LDP,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Transport,RSVP-TE,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Transport,L2VPN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,Transport,VPLS,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Transport,VPLS,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Transport,L3VPN,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Transport,SR-MPLS,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Transport,SRv6,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1293,12 +1293,12 @@ sonic,System,Hostname,V,typed fragment,,,,readback / deployment qualification,Ru
 sonic,System,Domain and resolver,V,typed fragment,,local-readback,82 273 274 275,deployment qualification,Run isolated image checks on the target release
 sonic,System,Banners,P,typed fragment,,local-readback,85,deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Clock,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-sonic,System,NTP,V,typed fragment,,local-readback,44 84,deployment qualification,Run isolated image checks on the target release
+sonic,System,NTP,V,typed fragment,,local-readback,44 84 321,deployment qualification,Run isolated image checks on the target release
 sonic,System,PTP and SyncE,H,missing,,,,example / typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,System,Management VRF,V,native example,,local-readback,230,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,System,Console and VTY,?,native example,,local-readback,267 268 269,applicability / typed coverage / deployment qualification,Resolve platform and release applicability
 sonic,System,Local users and RBAC,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,System,AAA method lists,P,native example,,local-readback,231,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,System,AAA method lists,P,native example,,local-readback,231 321,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,RADIUS,V,native example,,local-readback,232,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,System,TACACS+,V,native example,,local-readback,233,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,System,SSH,V,native example,,local-readback,234 302,typed coverage / deployment qualification,Run isolated image checks on the target release
@@ -1306,7 +1306,7 @@ sonic,System,TLS and trust,P,native example,,local-readback,292,typed coverage /
 sonic,System,File services,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,System,Configuration transactions,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,System,Configuration transactions,V,native example,,local-readback,321,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Zero-touch provisioning,P,native example,,local-readback,270 271 272,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1320,7 +1320,7 @@ sonic,Visibility,SNMP,V,typed fragment,,local-readback,87,deployment qualificati
 sonic,Visibility,NetFlow and IPFIX,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Visibility,sFlow,P,native example,,local-readback,238 239,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,SPAN and ERSPAN,P,native example,,local-readback,40,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Visibility,Packet capture,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Visibility,Packet capture,P,native example,,local-readback,321,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,Active probes,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Visibility,Counters and thresholds,P,native example,,local-readback,240,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,Environmental alarms,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
@@ -1335,7 +1335,7 @@ sonic,Interfaces,Hardware flow offload,?,missing,,,,applicability / example / ty
 sonic,Interfaces,Breakout and lanes,H,typed fragment,,local-readback,49,deployment qualification,"Check SKU, license and physical behavior"
 sonic,Interfaces,PoE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-sonic,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Interfaces,Link detection,P,native example,,local-readback,321,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Interfaces,Loopback,V,typed fragment,,local-readback,28 41,deployment qualification,Run isolated image checks on the target release
 sonic,Interfaces,Routed Ethernet,V,typed fragment,,local-readback,27,deployment qualification,Run isolated image checks on the target release
 sonic,Interfaces,802.1Q subinterfaces,V,typed fragment,,local-readback,33,deployment qualification,Run isolated image checks on the target release
@@ -1352,7 +1352,7 @@ sonic,Switching,Trunk VLANs,V,typed fragment,,,,readback / deployment qualificat
 sonic,Switching,SVI and IRB,V,typed fragment,,local-readback,26 37,deployment qualification,Run isolated image checks on the target release
 sonic,Switching,VTP and DTP,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Switching,Private VLAN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Switching,Bridging and FDB,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,Switching,Bridging and FDB,V,native example,,local-readback,321,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,Switching,STP,P,native example,,local-readback,42,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,STP edge protection,P,native example,,local-readback,243,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,Storm control,P,native example,,local-readback,241 242,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1372,7 +1372,7 @@ sonic,IP,Global IPv6 unicast routing,?,missing,,,,applicability / example / type
 sonic,IP,IPv4 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 sonic,IP,IPv6 addressing,V,typed fragment,,local-readback,36,deployment qualification,Run isolated image checks on the target release
 sonic,IP,Neighbor discovery,V,native example,,local-readback,245,typed coverage / deployment qualification,Run isolated image checks on the target release
-sonic,IP,VRF and route leaking,V,typed fragment,,local-readback,32,deployment qualification,Run isolated image checks on the target release
+sonic,IP,VRF and route leaking,V,typed fragment,,local-readback,32 321,deployment qualification,Run isolated image checks on the target release
 sonic,IP,DHCP server,?,native example,,local-readback,276 277 278 279 280 281,applicability / typed coverage / deployment qualification,Resolve platform and release applicability
 sonic,IP,DHCP relay,V,typed fragment,,local-readback,43,deployment qualification,Run isolated image checks on the target release
 sonic,IP,DHCPv6,V,native example,,local-readback,246,typed coverage / deployment qualification,Run isolated image checks on the target release
@@ -1386,10 +1386,10 @@ sonic,IP,NAT64 and NPTv6,?,missing,,,,applicability / example / typed coverage /
 sonic,IP,Carrier-grade NAT,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,IP,Reverse path validation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,IP,ICMP and path discovery,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-sonic,Routing,Static routes,V,typed fragment,,local-readback,35,deployment qualification,Run isolated image checks on the target release
+sonic,Routing,Static routes,V,typed fragment,,local-readback,35 321,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Policy-based routing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,ECMP and hashing,P,native example,,local-readback,250,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Routing,BFD,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Routing,BFD,P,typed fragment,,local-readback,321,deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,RIP and RIPng,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,EIGRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,OSPFv2,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1398,7 +1398,7 @@ sonic,Routing,OSPF areas,P,missing,,,,example / typed coverage / readback / depl
 sonic,Routing,OSPF convergence,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,IS-IS,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,IGP fast reroute,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Routing,Redistribution,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,Routing,Redistribution,V,native example,,local-readback,321,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Prefix sets,V,typed fragment,,local-readback,68 69 70 71,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Community sets,V,typed fragment,,local-readback,251,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,AS path lists,V,typed fragment,,local-readback,252,deployment qualification,Run isolated image checks on the target release
@@ -1416,7 +1416,7 @@ sonic,BGP,Origination,V,native example,,local-readback,261,typed coverage / depl
 sonic,BGP,Path selection,V,native example,,local-readback,260,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,BGP,Route reflection,V,native example,,local-readback,263,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,BGP,RPKI,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,BGP,BGP monitoring,V,typed fragment,,local-readback,253,deployment qualification,Run isolated image checks on the target release
+sonic,BGP,BGP monitoring,V,typed fragment,,local-readback,253 321,deployment qualification,Run isolated image checks on the target release
 sonic,BGP,FlowSpec,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,BGP,Link state,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Multicast,IGMP and MLD,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1424,7 +1424,7 @@ sonic,Multicast,Snooping,P,missing,,,,example / typed coverage / readback / depl
 sonic,Multicast,PIM,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Multicast,MSDP and anycast RP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Multicast,VPN multicast,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Transport,MPLS forwarding,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Transport,MPLS forwarding,P,native example,,local-readback,321,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Transport,LDP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Transport,RSVP-TE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Transport,L2VPN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
@@ -1533,7 +1533,7 @@ vyos,API,Telemetry,P,native example,,,,typed coverage / readback / deployment qu
 vyos,Visibility,Syslog,V,typed fragment,,local-readback,218,deployment qualification,Run isolated image checks on the target release
 vyos,Visibility,SNMP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 vyos,Visibility,NetFlow and IPFIX,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-vyos,Visibility,sFlow,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+vyos,Visibility,sFlow,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Visibility,SPAN and ERSPAN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Visibility,Packet capture,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Visibility,Active probes,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1595,7 +1595,7 @@ vyos,IP,DNS proxy and forwarding,V,native example,,,,typed coverage / readback /
 vyos,IP,FHRP HSRP,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,IP,FHRP VRRP,V,typed fragment,,local-readback,218,deployment qualification,Run isolated image checks on the target release
 vyos,IP,FHRP GLBP,-,missing,,,,,Revisit only if the deployment uses this role
-vyos,IP,Anycast gateway,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+vyos,IP,Anycast gateway,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,IP,NAT44,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,IP,NAT64 and NPTv6,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,IP,Carrier-grade NAT,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1653,7 +1653,7 @@ vyos,Overlay,GRE and IP tunnels,V,native example,,,,typed coverage / readback / 
 vyos,Overlay,DMVPN and NHRP,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Overlay,VXLAN,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Overlay,EVPN,V,native example,,,227,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-vyos,Overlay,EVPN multihoming,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+vyos,Overlay,EVPN multihoming,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Overlay,DC interconnect,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 vyos,Overlay,LISP and fabric access,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,Overlay,OTV,-,missing,,,,,Revisit only if the deployment uses this role
@@ -1703,9 +1703,9 @@ vyos,Platform,IOS XR hierarchy,-,missing,,,,,Revisit only if the deployment uses
 vyos,Platform,EOS extensions,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,Platform,SONiC persistence,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,Platform,SONiC ASIC namespaces,-,missing,,,,,Revisit only if the deployment uses this role
-vyos,Platform,VyOS configuration tree,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+vyos,Platform,VyOS configuration tree,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Platform,VyOS VPP,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-vyos,Scale,Device resource behavior,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+vyos,Scale,Device resource behavior,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Scale,Failure and upgrade behavior,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Interfaces,ATM PVCs,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,Interfaces,Frame Relay,-,missing,,,,,Revisit only if the deployment uses this role

@@ -251,6 +251,12 @@
       }
     }
   },
+  "vyos-anycast-gateway-pseudo-ethernet": {
+    "native_sha256": "cb9c0e3ec2cb883374ba754195a112eec94844a610a4b10f8851c550f15f7455",
+    "statements": 5,
+    "syntax_sha256": "5502fe0abd1716a3e9c55416d07ee53dfdec95f10e7fcb3ecd3910f145208774",
+    "typed": null
+  },
   "vyos-bfd": {
     "native_sha256": "e0c9afc6bbdfb726059531702d68df5e315210d686f39cde6c885fd9d5ad46f6",
     "statements": 3,
@@ -629,6 +635,12 @@
     "syntax_sha256": "bdd2d02f16e7d81bd3e80f05da62b4f6d947a2a1acc38925891e16007383cbf1",
     "typed": null
   },
+  "vyos-config-tree-retain-commit-history": {
+    "native_sha256": "7aa7e8ae5ae95b6b711dd70cefc97201e867a40642e752c13e3ab8995079dfef",
+    "statements": 1,
+    "syntax_sha256": "82938ea559b15e0c4cd63b174f45f9cd82a095fd07ed20b3ae7c32eb808ca752",
+    "typed": null
+  },
   "vyos-dhcp-relay": {
     "native_sha256": "69f44985b977b046430a4d47065e1e67eedab39c64d3a3d1a54b9d9ad6735fc7",
     "statements": 3,
@@ -692,6 +704,12 @@
     "native_sha256": "8a183dbbb266dc36b054176927a9e9e991a2725571f830ee8330cd089aadc051",
     "statements": 4,
     "syntax_sha256": "b4496a5abff44231ee58d6ba0bddf822c89830a4b7646906ec4d3dbeae4aa92f",
+    "typed": null
+  },
+  "vyos-evpn-multihoming-uplink-tracking": {
+    "native_sha256": "dc73205f04a124f385331c4b9d636f71a11c2184274dc884d2a673fa9ba7fd61",
+    "statements": 1,
+    "syntax_sha256": "aa08cdb81f1ccd2f06af6cb4c46a5540d1b3541af0349ee73fcede7b5b849f51",
     "typed": null
   },
   "vyos-explicit-deny-sequence": {
@@ -1552,10 +1570,28 @@
     "syntax_sha256": "cd688be4a7fb0e5b324fbe64fdd842a9322f911e551ddd03c01d0e46b26662f8",
     "typed": null
   },
+  "vyos-resource-conntrack-capacity": {
+    "native_sha256": "8498c526dd46b314343c35a35dc54fd32e06dacdd97b49193f98ded74f11639a",
+    "statements": 3,
+    "syntax_sha256": "8d86e0c120205e4ecfa089c449bc817079cad879ba746a8a574a8c0db142428a",
+    "typed": null
+  },
   "vyos-rip-network-auth-and-timers": {
     "native_sha256": "80b1d7ea53f4a7a76c7b96e01beb336bb8ede4bc76908e4ef3df5df076731fd9",
     "statements": 5,
     "syntax_sha256": "568bc1fa1a7ce2edc7fd333a0a7a61d96cb239204e5cff805abe2f33ebd9c7e7",
+    "typed": null
+  },
+  "vyos-sflow-dual-stack-export": {
+    "native_sha256": "1d03bae2d32969f2a72af8c4463115807fb7acdae188796d32621d15aa390217",
+    "statements": 6,
+    "syntax_sha256": "3dc24bb9009c40065391309e488378e16aa02dd029e1eb194f533451fa48338a",
+    "typed": null
+  },
+  "vyos-sflow-ingress-egress-drop-monitor": {
+    "native_sha256": "c39c9c3a0dc304b362d98c1fa3901e4365c9707f0037cbcfac7747344e83c0c7",
+    "statements": 6,
+    "syntax_sha256": "61ff35eee1d573cad06606e588fe3a480786a4046ba9feac45e32a134101b439",
     "typed": null
   },
   "vyos-snmp": {

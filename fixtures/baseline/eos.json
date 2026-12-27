@@ -768,6 +768,12 @@
     "syntax_sha256": "fb3231ca0ff03f3d8733773596135d79def59bcbf7b7ad17398b0885c10737cc",
     "typed": null
   },
+  "eos-bmp-enable-no-station": {
+    "native_sha256": "16788117cde6cb5fe1e6fccec968e91773b24455e699e4fabea4fb9680899669",
+    "statements": 2,
+    "syntax_sha256": "25a2e8155df20a30d57403808796f844b9b69fb4e8e5df48a9db21b565d58b12",
+    "typed": null
+  },
   "eos-config-session-description": {
     "native_sha256": "b460870969e0f74e80768bbfa9b68880ff988f69165852d3c064342c6d5ae609",
     "statements": 1,
@@ -927,6 +933,12 @@
     "syntax_sha256": "f8c630c5260220483abf89854608d83947a00c1561d36bf291c115432e2e4697",
     "typed": null
   },
+  "eos-ip-counters-layer3": {
+    "native_sha256": "4a5e5b0c21a7035c5584adb3c4a74bab324813ffe378105d56e02f4ee6933169",
+    "statements": 1,
+    "syntax_sha256": "a16823c875cbe7679801f72ad9e993eb7a5f5c60af6e9098138b34f463c1d221",
+    "typed": null
+  },
   "eos-ip-source-guard": {
     "native_sha256": "c7396cfb33fa6e0e29fc006cbe54cb141f73ab512fd542f98e6d88f070283606",
     "statements": 2,
@@ -1018,6 +1030,12 @@
       }
     }
   },
+  "eos-ipv4-icmp-redirect-control": {
+    "native_sha256": "b43811f399ec9ab5f88d506ef6396673744f778f823a2ca79169cb1ab929e2e2",
+    "statements": 1,
+    "syntax_sha256": "d1955f1af2f62e56d98a3302a0295143f0a1eea43c2aa71e55f7214e57ed667e",
+    "typed": null
+  },
   "eos-ipv6-acl": {
     "native_sha256": "7ed3d5fa7e1acf3a85c63a83778f402e3489fb5dffef3c308e09a79045124aa8",
     "statements": 6,
@@ -1096,6 +1114,12 @@
         }
       }
     }
+  },
+  "eos-ipv6-address-locking-port": {
+    "native_sha256": "0fe82e391fddb5c40c2b1833e9349bc99bd70dc1a97485679b89e3e470959ee4",
+    "statements": 3,
+    "syntax_sha256": "8812abd155a90f5de43debba722a39e4e1222cd8ea0bb05f1905c7ed966213f4",
+    "typed": null
   },
   "eos-ipv6-neighbor-advertisement-timers": {
     "native_sha256": "7db8bdbcae5e52b9f20788f3ed63014b0712badf60a5ea652d490bab18ccf7ca",
@@ -1188,6 +1212,12 @@
     "native_sha256": "6d36121572cc5a242475b5187b6215290092d1d890cbdd9101fd7475ee1683c9",
     "statements": 2,
     "syntax_sha256": "2f4d76b7074a1b12fa7ae07a41247eff1ccf9bfca501b660516cacb8b4e12ce9",
+    "typed": null
+  },
+  "eos-link-tracking-upstream-downstream": {
+    "native_sha256": "397523ab797903c42d50df87b7bae537b672230e54a3e31b23233eb5fabc6834",
+    "statements": 5,
+    "syntax_sha256": "7489dffd65128416d7bc524b70e0e8886f56e7f7bf950aede920deab9442e1a2",
     "typed": null
   },
   "eos-lldp": {
@@ -1522,6 +1552,12 @@
     "syntax_sha256": "0743e9a9d585de9fbec15343ba9afa9b9eb1c9769dc6316a55208a7f935a3a93",
     "typed": null
   },
+  "eos-overheat-shutdown-policy": {
+    "native_sha256": "695cad990629c9ba7f4c49856203e9113b835c95250df75559b0c5bf7a2dcb8c",
+    "statements": 1,
+    "syntax_sha256": "421a341ac9f0e77d62614ef46eff429a8efaf58dfc9d5fbc03949f656feac0ab",
+    "typed": null
+  },
   "eos-pbr-class-and-policy": {
     "native_sha256": "60180cd648aaf4c85ea9c6db909915b658bb66fc6dc862f8616340b1ea121b4e",
     "statements": 9,
@@ -1604,6 +1640,12 @@
     "native_sha256": "a421c0165edc5d8e878c84a4e3d82d69ee6e086ab5cebf1b9e9c4635ddc7a475",
     "statements": 3,
     "syntax_sha256": "0bd2250332fc39d576b1e4ed9663c70f6a2f66f0f50b8f6f35b6397165ac53d5",
+    "typed": null
+  },
+  "eos-qinq-tunnel-port": {
+    "native_sha256": "70bdfcaaab557ee1ebe4d35abcb213a30c662f190097cf05b1fb11a68fa2c23e",
+    "statements": 4,
+    "syntax_sha256": "f1b5d87024cb4ff214556df9407c3c056552972aa96490491ffcfd1fad375152",
     "typed": null
   },
   "eos-qos-classification": {
@@ -2192,6 +2234,18 @@
         }
       }
     }
+  },
+  "eos-varp-anycast-gateway": {
+    "native_sha256": "532a0590791af88b0af2fcfbfb940b2c1baae7416dc81b923abc51d892e946b7",
+    "statements": 6,
+    "syntax_sha256": "927f771e0ef2a71a282098b140bfc3d9a2ca92e2538e638fac6ef84503cf7d0b",
+    "typed": null
+  },
+  "eos-vpls-address-family": {
+    "native_sha256": "2f93f961e53d50935915ef5e2618607319a849ae60af7a5e9b09166de2cbfa4b",
+    "statements": 2,
+    "syntax_sha256": "5d4e70e453c18ae78a4c329744dd5ca051dbc63dc4243723f35ebfc68c2962a8",
+    "typed": null
   },
   "eos-vrf-interface": {
     "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",

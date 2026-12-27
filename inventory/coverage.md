@@ -11,9 +11,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [112](../fixtures/research/iosxe_sdwan.json) | 70 | 0 | 67 |
 | nxos | [134](../fixtures/typed/nxos.json) | [201](../fixtures/research/nxos.json) | 70 | 0 | 127 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [178](../fixtures/research/iosxr.json) | 31 | 26 | 116 |
-| eos | [113](../fixtures/typed/eos.json) | [155](../fixtures/research/eos.json) | 48 | 0 | 122 |
+| eos | [113](../fixtures/typed/eos.json) | [164](../fixtures/research/eos.json) | 48 | 0 | 131 |
 | sonic | [87](../fixtures/typed/sonic.json) | [144](../fixtures/research/sonic.json) | 67 | 0 | 92 |
-| vyos | [80](../fixtures/typed/vyos.json) | [165](../fixtures/research/vyos.json) | 48 | 0 | 121 |
+| vyos | [80](../fixtures/typed/vyos.json) | [171](../fixtures/research/vyos.json) | 48 | 0 | 126 |
 
 ## ios
 
@@ -1045,6 +1045,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-varp-anycast-gateway | anycast-gateway | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-link-tracking-upstream-downstream | link-detection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
+| eos-qinq-tunnel-port | qinq-and-evc | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
+| eos-ipv6-address-locking-port | ipv6-first-hop-security | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ip-address-locking) |
+| eos-ipv4-icmp-redirect-control | icmp-and-path-discovery | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-ip-counters-layer3 | counters-and-thresholds | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters) |
+| eos-overheat-shutdown-policy | environmental-alarms | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-environment-commands) |
+| eos-bmp-enable-no-station | bgp-monitoring | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-vpls-address-family | vpls | Inspect only | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3786) |
 
 ## sonic
 
@@ -1364,3 +1373,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bmp-ipv6-unicast-pre-policy | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bmp-ipv6-unicast-post-policy | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bmp-ipv6-unicast-local-rib | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-sflow-dual-stack-export | sflow | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/sflow.html) |
+| vyos-sflow-ingress-egress-drop-monitor | sflow | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/sflow.html) |
+| vyos-anycast-gateway-pseudo-ethernet | anycast-gateway | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html) |
+| vyos-evpn-multihoming-uplink-tracking | evpn-multihoming | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-config-tree-retain-commit-history | vyos-configuration-tree | Inspect only | [Source](https://docs.vyos.io/en/rolling/cli.html) |
+| vyos-resource-conntrack-capacity | device-resource-behavior | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |

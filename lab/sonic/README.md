@@ -72,3 +72,14 @@ The [access and QoS campaign](campaign-access-36.json) uses the same image, memo
 bash lab/sonic/run.sh campaign lab/sonic/campaign-access-36.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-access-36.json
 ```
+
+## Additional routing and service trial
+
+On 2026-12-27, the [21-case campaign](campaign-research-21.json) returned [21 exact CONFIG_DB comparisons](../../fixtures/captures/sonic/campaigns/sonic-research-21/manifest.json) on the same VS build. The selected settings include IPv4 and IPv6 static routes, BFD flags, VRF next-hop lookups, multipath columns, discard and distance fields, route redistribution, BMP, MPLS and services. No live network endpoints were used. These results measure storage and scalar types only. They cannot validate the routing daemon, an operational BFD session, an authorization decision or ASIC behavior.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-research-21.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-research-21.json
+```
+
+The five independent runs cover 142 cases. In 140 cases, every supplied field matched exactly. The two earlier type differences remain part of the regression suite.

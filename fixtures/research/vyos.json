@@ -1153,5 +1153,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "assumption": "Rolling FRR BMP target for ipv6-unicast local-rib visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
     "native": "set system frr bmp\nset protocols bgp bmp target LAB-5 address 2001:db8::65\nset protocols bgp bmp target LAB-5 port 5000\nset protocols bgp bmp target LAB-5 monitor ipv6-unicast local-rib\n"
+  },
+  {
+    "id": "vyos-sflow-dual-stack-export",
+    "feature": "sflow",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/sflow.html",
+    "assumption": "VyOS rolling documentation. Requires the selected physical interfaces and loopback to exist, plus reachable IPv4 and IPv6 collectors. Confirm collector reachability, sampling overhead, and support on the target dataplane/release.",
+    "native": "set system sflow agent-interface lo\nset system sflow interface eth0\nset system sflow sampling-rate 2048\nset system sflow polling 60\nset system sflow server 192.0.2.50 port 6343\nset system sflow server 2001:db8:50::50 port 6343"
+  },
+  {
+    "id": "vyos-sflow-ingress-egress-drop-monitor",
+    "feature": "sflow",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/sflow.html",
+    "assumption": "VyOS rolling documentation. Requires eth1 and a configured collector. Egress sampling and dropped-packet export increase telemetry volume. Validate interface support and collector capacity before deployment.",
+    "native": "set system sflow agent-interface lo\nset system sflow interface eth1\nset system sflow server 192.0.2.60\nset system sflow sampling-rate 4096\nset system sflow enable-egress\nset system sflow drop-monitor-limit 25"
+  },
+  {
+    "id": "vyos-anycast-gateway-pseudo-ethernet",
+    "feature": "anycast-gateway",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html",
+    "assumption": "VyOS rolling EVPN anycast-gateway mode. Requires br100 to be an existing bridge and a compatible peer using the same gateway MAC/IP. Validate MAC consistency, bridge/VXLAN membership, and kernel FDB behavior on the target release.",
+    "native": "set interfaces bridge br100 member interface eth1\nset interfaces pseudo-ethernet peth100 source-interface br100\nset interfaces pseudo-ethernet peth100 mac 02:00:00:00:01:00\nset interfaces pseudo-ethernet peth100 address 192.0.2.1/24\nset interfaces pseudo-ethernet peth100 anycast-gateway"
+  },
+  {
+    "id": "vyos-evpn-multihoming-uplink-tracking",
+    "feature": "evpn-multihoming",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling documents the EVPN-MH uplink marker used for core/uplink tracking. This is one component only: validate the bridge, EVPN/VXLAN, multihoming peer, and downstream attachment configuration separately for the selected release and topology.",
+    "native": "set interfaces ethernet eth1 evpn uplink"
+  },
+  {
+    "id": "vyos-config-tree-retain-commit-history",
+    "feature": "vyos-configuration-tree",
+    "source": "https://docs.vyos.io/en/rolling/cli.html",
+    "assumption": "VyOS rolling CLI documentation. Sets local configuration revision retention to 30. This does not archive configurations off-device. Verify available disk space and retention policy on the target system.",
+    "native": "set system config-management commit-revisions 30"
+  },
+  {
+    "id": "vyos-resource-conntrack-capacity",
+    "feature": "device-resource-behavior",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
+    "assumption": "VyOS rolling conntrack tuning. Memory consumption depends on workload and kernel implementation. Confirm table/hash sizing with measured connection scale and available RAM before applying. This case does not create traffic or enable a stateful feature.",
+    "native": "set system conntrack table-size 524288\nset system conntrack hash-size 131072\nset system conntrack expect-table-size 4096"
   }
 ]

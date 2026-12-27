@@ -140,7 +140,8 @@ def test_readback_rejects_invalid_shapes_without_raising(expected, actual, issue
 CAMPAIGN = json.loads((ROOT / "lab/sonic/campaign-extra-20.json").read_text())
 SERVICES = json.loads((ROOT / "lab/sonic/campaign-services-37.json").read_text())
 ACCESS = json.loads((ROOT / "lab/sonic/campaign-access-36.json").read_text())
-CAMPAIGNS = [(CAMPAIGN, 20, 2), (SERVICES, 37, 0), (ACCESS, 36, 0)]
+RESEARCH = json.loads((ROOT / "lab/sonic/campaign-research-21.json").read_text())
+CAMPAIGNS = [(CAMPAIGN, 20, 2), (SERVICES, 37, 0), (ACCESS, 36, 0), (RESEARCH, 21, 0)]
 OBSERVED_TYPES = {
     "sonic-system-syslog": {"SYSLOG_SERVER:192.0.2.221:port": "514"},
     "sonic-system-lldp": {

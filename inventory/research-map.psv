@@ -1309,3 +1309,18 @@ iosxr-asr-group-inheritance|IOS XR hierarchy
 iosxr-bg-vlan-attachment|VLAN database
 iosxr-file-source-if|File services
 iosxr-licensing-disconnected|Licensing
+eos-varp-anycast-gateway|Anycast gateway
+eos-link-tracking-upstream-downstream|Link detection
+eos-qinq-tunnel-port|QinQ and EVC
+eos-ipv6-address-locking-port|IPv6 first-hop security
+eos-ipv4-icmp-redirect-control|ICMP and path discovery
+eos-ip-counters-layer3|Counters and thresholds
+eos-overheat-shutdown-policy|Environmental alarms
+eos-bmp-enable-no-station|BGP monitoring
+eos-vpls-address-family|VPLS
+vyos-sflow-dual-stack-export|sFlow
+vyos-sflow-ingress-egress-drop-monitor|sFlow
+vyos-anycast-gateway-pseudo-ethernet|Anycast gateway
+vyos-evpn-multihoming-uplink-tracking|EVPN multihoming
+vyos-config-tree-retain-commit-history|VyOS configuration tree
+vyos-resource-conntrack-capacity|Device resource behavior

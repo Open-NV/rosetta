@@ -1083,5 +1083,68 @@
     "source": "https://www.arista.com/en/um-eos/eos-ipv6",
     "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
     "native": "interface Vlan190\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
+  },
+  {
+    "id": "eos-varp-anycast-gateway",
+    "feature": "anycast-gateway",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "EOS 4.37.1F VARP example for a routed VLAN. Repeat the virtual MAC and virtual IP on each intended peer and verify platform and MLAG design. This synthetic example alone does not establish a redundant pair.",
+    "native": "ip routing\nip virtual-router mac-address 001c.7300.0001\nvlan 120\ninterface Vlan120\n ip address 192.0.2.2/24\n ip virtual-router address 192.0.2.1"
+  },
+  {
+    "id": "eos-link-tracking-upstream-downstream",
+    "feature": "link-detection",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS 4.37.1F link-state tracking example. Ethernet1 is an upstream and Ethernet2 is a downstream. EOS shuts the downstream interface when all upstream links in this group fail. Confirm cabling and intended shutdown behavior before using on hardware.",
+    "native": "link tracking group LAB-UPLINKS\ninterface Ethernet1\n link tracking group LAB-UPLINKS upstream\ninterface Ethernet2\n link tracking group LAB-UPLINKS downstream"
+  },
+  {
+    "id": "eos-qinq-tunnel-port",
+    "feature": "qinq-and-evc",
+    "source": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+    "assumption": "EOS 4.37.1F dot1q tunnel port example. The access VLAN is the outer service VLAN. Use only on a deliberately designed provider edge and verify SKU and VLAN translation expectations.",
+    "native": "vlan 200\ninterface Ethernet30\n switchport mode dot1q-tunnel\n switchport access vlan 200"
+  },
+  {
+    "id": "eos-ipv6-address-locking-port",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://www.arista.com/en/um-eos/eos-ip-address-locking",
+    "assumption": "EOS 4.37.1F IPv6 Address Locking on a client Layer 2 port. It filters IPv6 source addresses and blocks rogue router advertisements and redirects. Verify DHCP LeaseQuery or DHCP ACK monitoring prerequisites, local interface and hardware support before enabling enforcement.",
+    "native": "interface Ethernet27/1\n address locking\n  address-family ipv6"
+  },
+  {
+    "id": "eos-ipv4-icmp-redirect-control",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.37.1F global ICMP redirect setting. This disables redirects sent to hosts. Confirm the routing design does not rely on redirect behavior.",
+    "native": "no ip icmp redirect"
+  },
+  {
+    "id": "eos-ip-counters-layer3",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters",
+    "assumption": "EOS 4.37.1F Layer 3 IPv4/IPv6 ingress counter enablement. Availability and default behavior vary by platform family. This config enables counting only and does not change alarm thresholds.",
+    "native": "hardware counter feature ip in layer3"
+  },
+  {
+    "id": "eos-overheat-shutdown-policy",
+    "feature": "environmental-alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-environment-commands",
+    "assumption": "EOS 4.37.1F explicit default overheat response. Sensor thresholds and sensor availability are hardware-specific and are read from the system. This preserves automatic shutdown rather than overriding thermal protection.",
+    "native": "environment overheat action shutdown"
+  },
+  {
+    "id": "eos-bmp-enable-no-station",
+    "feature": "bgp-monitoring",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.37.1F enables the BGP Monitoring Protocol in the BGP process. No monitoring station is configured here, so this fragment does not define a collector or initiate a BMP connection. Station and export policy configuration require a separately reviewed network design.",
+    "native": "router bgp 64512\n monitoring bgp"
+  },
+  {
+    "id": "eos-vpls-address-family",
+    "feature": "vpls",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3786",
+    "assumption": "EOS user manual BGP VPLS address-family syntax. This only enters the VPLS AF under BGP. It does not configure a VPLS service, peer, pseudowire or MPLS forwarding. Feature availability depends on EOS release, platform and license.",
+    "native": "router bgp 64512\n address-family vpls"
   }
 ]
