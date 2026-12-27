@@ -56,6 +56,8 @@ VECTOR_FEATURE = {
     "transport": "Transport VPN",
     "omp": "OMP",
     "ospf": "OSPFv2",
+    "ospfv3": "OSPFv3",
+    "voice": "Voice and SIP",
     "prefix": "Prefix sets",
     "managedprefix": "Central control policy",
     "routemap": "Route maps",

@@ -1293,5 +1293,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/xe-16-6/fundamentals-xe-16-6-book.pdf#page=59",
     "native": "ip dhcp pool LAB-BOOTSTRAP\n network 192.0.2.0 255.255.255.0\n option 150 ip 192.0.2.75\n",
     "assumption": "IOS XE AutoInstall helper on an isolated provisioning segment. A separate TFTP server and intended client identity are required. No bootstrap contents are supplied."
+  },
+  {
+    "id": "iosxe-smart-license-offline-transport",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/217046-configure-smart-licensing-using-policy-o.pdf#page=15",
+    "assumption": "IOS XE Smart Licensing Using Policy offline transport setting. It disables product-instance communication. Licensing usage reporting and acknowledgement handling remain separate manual processes. No license token or key is included.",
+    "native": "license smart transport off"
+  },
+  {
+    "id": "iosxe-stackwise-virtual-domain",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat-9k-stack-wp-cte-en.html",
+    "assumption": "Catalyst 9000 StackWise Virtual domain configuration. Domain 100 is synthetic. This is only the domain identifier. The supported pair, SVL links, dual-active detection links, platform release, and planned reload must be designed and verified for the exact Catalyst model.",
+    "native": "stackwise-virtual\n domain 100"
+  },
+  {
+    "id": "iosxe-bng-pppoe-profile",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-pppoe-baa-xe.html",
+    "assumption": "IOS XE 17.x PPPoE BBA profile syntax on supported aggregation routers. The synthetic profile and virtual-template are configured, but the profile is not bound to an access interface and PPPoE is not enabled, so this does not initiate subscriber sessions. Exact platform support and subscriber policy dependencies need validation.",
+    "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
   }
 ]

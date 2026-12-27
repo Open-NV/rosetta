@@ -1,0 +1,18 @@
+# OSPFv3 for IPv6
+
+The typed model separates process declarations from interface participation. Process and link rows record the source profile. A process may refer to interfaces in a different fragment. A complete deployment still has to check that all dependencies exist. Rosetta preserves address-family boundaries, costs and numeric area IDs. For example, `0.0.0.45` and decimal `45` denote the same area. Router IDs are IPv4 literals, even on an IPv6 link.
+
+| Profile | Configuration represented | Remaining checks |
+|---|---|---|
+| [IOS](https://www.cisco.com/en/US/docs/ios-xml/ios/ipv6/configuration/15-0sy/ip6-ospf.html) | Classic `ipv6 router ospf` process and `ipv6 ospf` interface area | Image support, IPv6 enablement and adjacency |
+| [Autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) | Classic syntax or the distinct `router ospfv3` and explicit IPv6 interface form | Check release and address family. Do not mix dialects for a process |
+| [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospfv3-ipsec-authentication.html) | Process, router ID and explicit IPv6 interface participation in service VPN examples | Manager preview and attachment, OMP import and export, key provisioning |
+| [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) | Feature gate, process, IPv6 unicast family, stub areas, range, static redistribution reference, interface attachment and cost | Verify external route map and [ESP key-chain references](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x.pdf#page=3734) separately. Inline keys are outside the model |
+| [IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=193) | Process containing areas, member interfaces and optional link cost | Candidate transaction, VRF, state and failover |
+| [EOS](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) | Classic process, named passive interface, stub, range, link area and cost | Verify routed interface state and release-specific defaults |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) | Default process, interface area and cost, area ranges and suppression | Check target image spelling and effective FRR configuration |
+| SONiC | No typed OSPFv3 route daemon or CONFIG_DB mapping | Identify distribution, management interface and supported schema before generating settings |
+
+The rolling VyOS guide includes `interface <name> ipv6 cost`. The pinned [OSPFv3 interface definition](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/ospfv3/protocol-common-config.xml.i#L125) includes [the shared cost leaf](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/ospf/interface-common.xml.i) directly under the interface. This profile uses `set protocols ospfv3 interface eth0 cost 30`. The tests compare both paths to avoid silently accepting an unrecognized token.
+
+Use the [independent native vectors](../fixtures/typed/) and [negative and combined cases](../tests/opennv/test_ospfv3.py) for offline regression. The tests do not establish adjacency, route selection, route redistribution safety, authentication, convergence or persistence. Verify those properties with isolated peers.

@@ -652,6 +652,20 @@ module opennv-rosetta {
           leaf port-index { type uint16; }
           leaf lanes { type string { length "1..128"; pattern '[0-9]+(,[0-9]+)*'; } }
           leaf alias { type string { length "1..128"; } }
+          container ospfv3 {
+            presence "Explicit interface OSPFv3 settings";
+            leaf profile { type cli-profile; mandatory true; }
+            leaf process { type identifier; }
+            leaf area { type uint32; }
+            leaf explicit-ipv6 { type boolean; }
+            container ipsec-esp {
+              presence "Configured OSPFv3 ESP references on NX-OS";
+              leaf spi { type uint32 { range "256..4294967295"; } mandatory true; }
+              leaf encryption-chain { type identifier; mandatory true; }
+              leaf authentication-chain { type identifier; mandatory true; }
+            }
+            leaf cost { type uint16 { range "1..65535"; } }
+          }
           container ospfv2 {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
             leaf process { type identifier; }
@@ -787,6 +801,45 @@ module opennv-rosetta {
           key "address";
           leaf address { type ip-literal; }
           leaf target { type identifier; mandatory true; }
+        }
+      }
+      list ospfv3-process {
+        key "id";
+        leaf id { type identifier; }
+        leaf profile { type cli-profile; mandatory true; }
+        leaf syntax {
+          type enumeration { enum ipv6-router; enum router-ospfv3; enum set; }
+          mandatory true;
+        }
+        leaf router-id { type ip-literal; }
+        leaf ipv6-unicast { type boolean; }
+        leaf static-route-map { type identifier; }
+        list passive-interface {
+          key "name";
+          leaf name { type identifier; }
+          leaf passive { type boolean; mandatory true; }
+        }
+        list area {
+          key id;
+          leaf id { type uint32; }
+          leaf stub { type boolean; }
+          list area-interface {
+            key name;
+            leaf name { type identifier; }
+            leaf cost { type uint16 { range "1..65535"; } }
+          }
+        }
+        list ospfv3-range {
+          key "area prefix";
+          leaf area { type uint32; }
+          leaf prefix { type prefix; }
+          leaf advertise { type boolean; }
+        }
+        list ospfv3-link {
+          key name;
+          leaf name { type identifier; }
+          leaf area { type uint32; }
+          leaf cost { type uint16 { range "1..65535"; } }
         }
       }
       list ospfv2-process {

@@ -1188,5 +1188,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube_fund/configuration/15-mt/cube-fund-15-mt-book.pdf#page=79",
     "native": "dial-peer voice 701 voip\n destination-pattern 7101\n session protocol sipv2\n session target ipv4:192.0.2.71\n",
     "assumption": "IOS 15M&T CUBE-style outbound dial peer. Use only an isolated voice lab. No live provider, registration, inbound trust or codec negotiation is included."
+  },
+  {
+    "id": "ios-bng-pppoe-profile",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/ir-15-mt-book/bba-pppoe-baa.html",
+    "assumption": "Cisco IOS Release 15MT PPPoE BBA profile example. The profile references virtual-template 20 but does not bind the profile to an access interface or enable PPPoE, so it does not by itself initiate subscriber sessions. Platform and release support must be checked.",
+    "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
   }
 ]

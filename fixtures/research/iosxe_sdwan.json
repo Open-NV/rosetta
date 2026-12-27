@@ -782,5 +782,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#voice-class-codec--dial-peer-voice__GUID-AAFC79B2-8D65-4D2C-BC6E-1307CD1635FE",
     "native": "voice class codec 51\n codec preference 1 g711ulaw\n codec preference 2 g729r8\ndial-peer voice 351 voip\n description LAB-CODEC-PEER\n destination-pattern 051T\n voice-class codec 51\n",
     "assumption": "This dial peer references a local codec class with two priorities. Confirm codec availability, media resources and ordering with a simulated call. No registration or provider is involved."
+  },
+  {
+    "id": "iosxe-sdwan-smart-license-offline-transport",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-smart-licensing.pdf#page=2",
+    "assumption": "IOS XE Catalyst SD-WAN 17.5.1a qualified vManage CLI-template command. Transport off disables all communication between the smart agent and Cisco SSM. Offline usage-report workflow is separate. No token or key is included.",
+    "native": "license smart transport off"
+  },
+  {
+    "id": "iosxe-sdwan-controller-omp-send-path-limit",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-paths.html",
+    "assumption": "Cisco Catalyst SD-WAN Controller only, configured through a CLI add-on profile/template on IOS XE Catalyst SD-WAN 17.5.1a or later. This controls OMP path exchange between Controllers and is not an IOS XE cEdge BGP route-reflector command. Cisco recommends the default (up to 128). Changing the value can trigger a full route database update.",
+    "native": "omp\n controller-send-path-limit 128"
   }
 ]

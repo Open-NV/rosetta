@@ -328,6 +328,114 @@
     }
   },
   {
+    "id": "ospfv3-router-0",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "profile": "vyos",
+              "syntax": "set",
+              "router-id": "192.0.2.31"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-router-1",
+    "native": "set protocols ospfv3 parameters router-id 203.0.113.74\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "profile": "vyos",
+              "syntax": "set",
+              "router-id": "203.0.113.74"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-0",
+    "native": "set protocols ospfv3 interface eth0 area 0\nset protocols ospfv3 interface eth0 cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "profile": "vyos",
+              "syntax": "set",
+              "ospfv3-link": [
+                {
+                  "name": "eth0",
+                  "area": 0,
+                  "cost": 125
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-1",
+    "native": "set protocols ospfv3 interface eth0 area 0.0.0.9\nset protocols ospfv3 interface eth0 cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "profile": "vyos",
+              "syntax": "set",
+              "ospfv3-link": [
+                {
+                  "name": "eth0",
+                  "area": 9,
+                  "cost": 125
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-2",
+    "native": "set protocols ospfv3 interface eth0 area 0.0.1.0\nset protocols ospfv3 interface eth0 cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "profile": "vyos",
+              "syntax": "set",
+              "ospfv3-link": [
+                {
+                  "name": "eth0",
+                  "area": 256,
+                  "cost": 125
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "set protocols ospf parameters router-id 192.0.2.1\n",
     "expected": {

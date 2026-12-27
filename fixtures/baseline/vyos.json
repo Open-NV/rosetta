@@ -1049,7 +1049,25 @@
     "native_sha256": "491b20297ff573754ddb133c832333f6946143a6fb56072b66a76e25f11a4e29",
     "statements": 1,
     "syntax_sha256": "4e9fc5a5846d8115dcc1aa681045114a85b8cd6e77e595a5a4eb84d891d08bf1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-range": [
+                {
+                  "area": 1,
+                  "prefix": "2001:db8:120::/48"
+                }
+              ],
+              "profile": "vyos",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-qinq-vif-s": {
     "native_sha256": "037a248dc4673d448d14cae596f39545641db7b995ec0244d28dfc4161bde565",
@@ -1280,7 +1298,26 @@
     "native_sha256": "e1681321de7d3c4371226358346311118e590b20ee41c34384c7cd1e2d39274e",
     "statements": 2,
     "syntax_sha256": "a9a4da1e104f9051bc1da15a71ee5e03f77cebb0cf3f949e116d976cc40d2d9d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "name": "eth6"
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.10",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-access-port-native-vlan": {
     "native_sha256": "1d6bd34b126ec880c8c819cc5833b5a09f6076df2fbe8822d89c0e5204091da1",

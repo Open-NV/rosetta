@@ -1324,3 +1324,11 @@ vyos-anycast-gateway-pseudo-ethernet|Anycast gateway
 vyos-evpn-multihoming-uplink-tracking|EVPN multihoming
 vyos-config-tree-retain-commit-history|VyOS configuration tree
 vyos-resource-conntrack-capacity|Device resource behavior
+ios-bng-pppoe-profile|BNG and service policies
+iosxe-smart-license-offline-transport|Licensing
+iosxe-stackwise-virtual-domain|Multichassis aggregation
+iosxe-bng-pppoe-profile|BNG and service policies
+iosxe-sdwan-smart-license-offline-transport|Licensing
+iosxe-sdwan-controller-omp-send-path-limit|OMP
+nxos-smart-license-offline-transport|Licensing
+nxos-app-hosting-declaration|Application hosting

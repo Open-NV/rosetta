@@ -1148,6 +1148,12 @@
       }
     }
   },
+  "iosxe-sdwan-controller-omp-send-path-limit": {
+    "native_sha256": "1151e5d50cea2e2529ed161418bb415b15a9dbba0434059f4444320a7a0ae8a3",
+    "statements": 2,
+    "syntax_sha256": "f1dfcce6d827fb664b05b61a2aa6dfc123c008e83ea4437986b38a1d8c595468",
+    "typed": null
+  },
   "iosxe-sdwan-cts-manual": {
     "native_sha256": "700a95d4d25221faba528eaac65291a2d8e5bfb12d9b0c96543488e8dbb89676",
     "statements": 2,
@@ -1395,7 +1401,30 @@
     "native_sha256": "cd66fddebfe48590a4d368b23e4486cff55bb43f01287e928c0c8bc44cccaae0",
     "statements": 4,
     "syntax_sha256": "f71d4ad9ea58da4254b2ac11e0846d159576d4e38326293b4978256e65d1a704",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:25::1/64"
+                ],
+                "name": "GigabitEthernet3",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "process": "25",
+                  "profile": "iosxe_sdwan"
+                },
+                "vrf": "25"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-peer-group-limit": {
     "native_sha256": "093b37c05fd8e7d04d54fec2e57958160adb79d3b6afabdffab19408a49b4ac3",
@@ -1913,6 +1942,12 @@
         }
       }
     }
+  },
+  "iosxe-sdwan-smart-license-offline-transport": {
+    "native_sha256": "e7591d3f541dcb18882797096d728e6f9033c87ea8898507a0b12cc60ecffdb7",
+    "statements": 1,
+    "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
+    "typed": null
   },
   "iosxe-sdwan-ssm-map-dns": {
     "native_sha256": "66951449f16ca2f22b2cc1cea4b88ed36e37d2c79a17ccebe69d81a00e3df9b5",

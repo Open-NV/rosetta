@@ -17,6 +17,7 @@ from . import (
     management,
     neighbor_discovery,
     ospf,
+    ospfv3,
     sdwan,
     sonic,
     sonic_qos,
@@ -64,6 +65,7 @@ class Projection:
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
     overlay: dict = field(default_factory=dict)
+    v3_processes: dict = field(default_factory=dict)
     ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
@@ -310,6 +312,8 @@ class Projection:
             device.setdefault("routing", {})["bmp"] = monitor
         if self.xr_gateways:
             device.setdefault("routing", {})["xr-gateway"] = list(self.xr_gateways.values())
+        if self.v3_processes:
+            device.setdefault("routing", {})["ospfv3-process"] = list(self.v3_processes.values())
         if self.ospf_processes:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
@@ -399,6 +403,8 @@ class Projection:
             return True
         if len(s.parents) < 2:
             self.open_family = None
+        if (s.parents or (line,))[0].startswith(("router ospfv3 ", "ipv6 router ospf ")):
+            return ospfv3.cli(os, self.v3_processes, s)
         if (s.parents or (line,))[0].startswith("router ospf "):
             return ospf.cli(os, self.ospf_processes, s)
         if (
@@ -446,10 +452,11 @@ class Projection:
                 self.vrf_route(m[1], m[2], m[3], 6)
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+)", line)):
                 append(self.system, "nxos-feature", m[1])
-            elif m := re.fullmatch(r"interface (\S+)", line):
-                if m[1].lower() == "range":
+            elif m := re.fullmatch(r"interface (.+)", line):
+                name = ospfv3.interface_name(os, m[1])
+                if not re.fullmatch(r"\S+", name) or name.lower() == "range":
                     return False
-                self.interface(m[1])
+                self.interface(name)
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
             elif not xr and line.startswith("ntp server "):
@@ -481,12 +488,13 @@ class Projection:
                     append(cfg, "address-family", line.split()[1])
                     return True
             return False
-        if (
-            len(s.parents) == 1
-            and parent.startswith("interface ")
-            and parent[10:] in self.interfaces
-        ):
-            cfg = self.interfaces[parent[10:]]
+        if len(s.parents) == 1 and parent.startswith("interface "):
+            interface_name = ospfv3.interface_name(os, parent[10:])
+            if interface_name not in self.interfaces:
+                return False
+            cfg = self.interfaces[interface_name]
+            if ospfv3.interface(os, cfg, line):
+                return True
             if os in management.CDP and line in {"cdp enable", "no cdp enable"}:
                 assign(cfg, "cdp-enabled", line == "cdp enable")
             elif os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
@@ -696,6 +704,8 @@ class Projection:
         if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
             return True
         match s.fields:
+            case ("set", "protocols", "ospfv3", *parts):
+                return ospfv3.vyos(self.v3_processes, parts)
             case ("set", "protocols", "ospf", *parts):
                 return ospf.vyos(self.ospf_processes, parts)
             case ("set", "vrf", "name", name, "table", table):

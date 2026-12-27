@@ -1663,7 +1663,30 @@
     "native_sha256": "4aa3fa31e24b929d5cc97725883d492dd2e8ae2bdf9f0de44d06478f659b191f",
     "statements": 4,
     "syntax_sha256": "b10dfdea7e01c8e75ed76647f7a759fa3189daca53b05e9bfe604a6d8c4b20bf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "TenGigE0/0/0/10"
+                    }
+                  ],
+                  "id": 0
+                }
+              ],
+              "id": "LAB-V6",
+              "profile": "iosxr",
+              "router-id": "192.0.2.101",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-pbr-interface-route-policy": {
     "native_sha256": "293bfe1e1f884245fe6a92fee462eb30008e4ac5222745d010b360307c8f30b6",

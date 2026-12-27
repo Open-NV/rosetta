@@ -659,6 +659,134 @@
     }
   },
   {
+    "id": "static-paired-0",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"0.0.0.0/0\": {\n      \"advertise\": \"false\",\n      \"bfd\": \"true\",\n      \"distance\": \"100,100\",\n      \"ifname\": \"Ethernet4,Ethernet8\",\n      \"nexthop\": \"192.0.2.5,192.0.2.9\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "next-hop": "192.0.2.5",
+              "outgoing-interface": "Ethernet4",
+              "sonic-options": {
+                "distance": 100,
+                "bfd": true,
+                "advertise": false
+              }
+            },
+            {
+              "prefix": "0.0.0.0/0",
+              "next-hop": "192.0.2.9",
+              "outgoing-interface": "Ethernet8",
+              "sonic-options": {
+                "distance": 100,
+                "bfd": true,
+                "advertise": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-paired-1",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:10::/48\": {\n      \"advertise\": \"false\",\n      \"bfd\": \"true\",\n      \"distance\": \"100,100\",\n      \"ifname\": \"Ethernet4,Ethernet8\",\n      \"nexthop\": \"2001:db8:1::2,2001:db8:2::2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:10::/48",
+              "next-hop": "2001:db8:1::2",
+              "outgoing-interface": "Ethernet4",
+              "sonic-options": {
+                "distance": 100,
+                "bfd": true,
+                "advertise": false
+              }
+            },
+            {
+              "prefix": "2001:db8:10::/48",
+              "next-hop": "2001:db8:2::2",
+              "outgoing-interface": "Ethernet8",
+              "sonic-options": {
+                "distance": 100,
+                "bfd": true,
+                "advertise": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-paired-2",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"advertise\": \"false\",\n      \"bfd\": \"true\",\n      \"distance\": \"10,20\",\n      \"ifname\": \"Ethernet4,Ethernet8\",\n      \"nexthop\": \"192.0.2.5,192.0.2.9\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "192.0.2.5",
+              "outgoing-interface": "Ethernet4",
+              "sonic-options": {
+                "distance": 10,
+                "bfd": true,
+                "advertise": false
+              }
+            },
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "192.0.2.9",
+              "outgoing-interface": "Ethernet8",
+              "sonic-options": {
+                "distance": 20,
+                "bfd": true,
+                "advertise": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-paired-3",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"::/0\": {\n      \"advertise\": \"false\",\n      \"bfd\": \"true\",\n      \"distance\": \"10,20\",\n      \"ifname\": \"Ethernet4,Ethernet8\",\n      \"nexthop\": \"2001:db8:1::2,2001:db8:2::2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "::/0",
+              "next-hop": "2001:db8:1::2",
+              "outgoing-interface": "Ethernet4",
+              "sonic-options": {
+                "distance": 10,
+                "bfd": true,
+                "advertise": false
+              }
+            },
+            {
+              "prefix": "::/0",
+              "next-hop": "2001:db8:2::2",
+              "outgoing-interface": "Ethernet8",
+              "sonic-options": {
+                "distance": 20,
+                "bfd": true,
+                "advertise": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "routemap-10",
     "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB|10\": {\n      \"route_operation\": \"deny\"\n    }\n  }\n}\n",
     "expected": {

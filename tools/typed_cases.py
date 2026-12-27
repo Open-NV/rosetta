@@ -529,6 +529,113 @@ def vectors(platform):
                 "sdwan\n omp\n  " + commands,
                 **{"sd-wan": {"omp": {"enabled": state, "graceful-restart": state}}},
             )
+    if ios:
+        for i, pattern in enumerate(("0071", "71..", "72T")):
+            tag = 751 + i
+            target = f"192.0.2.{71 + i}"
+            session = " session protocol sipv2"
+            if not managed:
+                session += "\n session"
+            yield case(
+                f"voice-peer-{tag}",
+                f"dial-peer voice {tag} voip\n destination-pattern {pattern}\n{session} target ipv4:{target}",
+                voice={
+                    "profile": platform,
+                    "dial-peer": [
+                        {
+                            "tag": tag,
+                            "config": {
+                                "destination-pattern": pattern,
+                                "session-protocol": "sipv2",
+                                "target-ipv4": target,
+                            },
+                        }
+                    ],
+                },
+            )
+    if platform == "sonic":
+        for i, prefix in enumerate(("0.0.0.0/0", "2001:db8:10::/48", "203.0.113.0/24", "::/0")):
+            hops = (
+                ("2001:db8:1::2", "2001:db8:2::2") if ":" in prefix else ("192.0.2.5", "192.0.2.9")
+            )
+            costs = (10, 20) if i > 1 else (100, 100)
+            yield case(
+                f"static-paired-{i}",
+                {
+                    "STATIC_ROUTE": {
+                        prefix: {
+                            "nexthop": ",".join(hops),
+                            "ifname": "Ethernet4,Ethernet8",
+                            "distance": f"{costs[0]},{costs[1]}",
+                            "bfd": "true",
+                            "advertise": "false",
+                        }
+                    }
+                },
+                routing={
+                    "static-route": [
+                        {
+                            "prefix": prefix,
+                            "next-hop": hop,
+                            "outgoing-interface": f"Ethernet{4 * (idx + 1)}",
+                            "sonic-options": {
+                                "distance": costs[idx],
+                                "bfd": True,
+                                "advertise": False,
+                            },
+                        }
+                        for idx, hop in enumerate(hops)
+                    ]
+                },
+            )
+    if platform != "sonic":
+        legacy = platform in {"ios", "iosxe", "eos"}
+        proc = (
+            "default" if platform == "vyos" else "LAB6" if platform in ("nxos", "iosxr") else "31"
+        )
+        syntax = "set" if platform == "vyos" else "ipv6-router" if legacy else "router-ospfv3"
+        header = ("ipv6 router ospf " if legacy else "router ospfv3 ") + proc
+        proto = {"id": proc, "profile": platform, "syntax": syntax}
+        for i, address in enumerate(("192.0.2.31", "203.0.113.74")):
+            native = (
+                f"set protocols ospfv3 parameters router-id {address}"
+                if platform == "vyos"
+                else f"{header}\n router-id {address}"
+            )
+            yield case(
+                f"ospfv3-router-{i}",
+                native,
+                routing={"ospfv3-process": [{**proto, "router-id": address}]},
+            )
+        for i, (zone, wire) in enumerate(((0, "0"), (9, "0.0.0.9"), (256, "0.0.1.0"))):
+            label = f"ospfv3-area-{i}"
+            if xr:
+                row = {
+                    **proto,
+                    "area": [{"id": zone, "area-interface": [{"name": port, "cost": 125}]}],
+                }
+                yield case(
+                    label,
+                    f"{header}\n area {wire}\n  interface {port}\n   cost 125",
+                    routing={"ospfv3-process": [row]},
+                )
+            elif platform == "vyos":
+                row = {**proto, "ospfv3-link": [{"name": port, "area": zone, "cost": 125}]}
+                base = f"set protocols ospfv3 interface {port}"
+                yield case(
+                    label, f"{base} area {wire}\n{base} cost 125", routing={"ospfv3-process": [row]}
+                )
+            else:
+                cfg = {"profile": platform, "area": zone, "process": proc}
+                if managed:
+                    cfg["explicit-ipv6"] = True
+                    clause = f"ospfv3 {proc} ipv6 area {wire}"
+                elif platform == "nxos":
+                    clause = f"ipv6 router ospfv3 {proc} area {wire}"
+                else:
+                    clause = f"ipv6 ospf {proc} area {wire}"
+                yield iface(label, clause, "", {}, ospfv3=cfg)
+
     if platform != "sonic":
         process = (
             "default" if platform == "vyos" else "LAB" if platform in {"nxos", "iosxr"} else "25"

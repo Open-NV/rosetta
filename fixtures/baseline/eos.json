@@ -1125,7 +1125,26 @@
     "native_sha256": "7db8bdbcae5e52b9f20788f3ed63014b0712badf60a5ea652d490bab18ccf7ca",
     "statements": 3,
     "syntax_sha256": "2f10bb8a276ebbe98d31bae7714a99bb945fa400c79813d3bfe4898952b55fb7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "Vlan100",
+                "neighbor-discovery": {
+                  "max-interval-s": 30
+                }
+              },
+              "name": "Vlan100"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ipv6-svi": {
     "native_sha256": "ccc9bdcfab9cf5e10e9f6d4780a3d99e82a868f738121d6bb23658e6916869bd",
@@ -1420,7 +1439,26 @@
     "native_sha256": "a58c6eff0d4d462ab70ed3d7aef56a8c5b608d073c8d8822a5878bd3a1131749",
     "statements": 3,
     "syntax_sha256": "a32fc9d695e7651a5fade5f7428d70b2b60aaaa5fb639063bec4e1e721290251",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "Vlan100",
+                "neighbor-discovery": {
+                  "max-interval-s": 60
+                }
+              },
+              "name": "Vlan100"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-netconf-management-enable": {
     "native_sha256": "c76be8c2d17ed30c8289b3cd8256ac8e9be5988dc95fe230b563868334beacba",
@@ -1532,25 +1570,113 @@
     "native_sha256": "a56b8400deb15f0d89ec27b4db9733925e107cdce19799d506adc1d79a305471",
     "statements": 3,
     "syntax_sha256": "4526b7b6ac43b77c1361ec64cee901501c11029608f89f62fe9edfea8c84d81a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "10",
+              "ospfv3-range": [
+                {
+                  "area": 10,
+                  "prefix": "2001:db8:100::/48"
+                }
+              ],
+              "profile": "eos",
+              "router-id": "192.0.2.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ospfv3-interface": {
     "native_sha256": "c5d2ca6e5585f5baf25de65cb331dc3d3995d5c091704b941264a82ed85d382a",
     "statements": 5,
     "syntax_sha256": "19c79333d4916af138659c2ca1b508350c1aa5e151342645904492f5abdef838",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:100::1/64"
+                ],
+                "name": "Vlan100",
+                "ospfv3": {
+                  "area": 0,
+                  "process": "10",
+                  "profile": "eos"
+                }
+              },
+              "name": "Vlan100"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "10",
+              "profile": "eos",
+              "router-id": "192.0.2.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ospfv3-passive-interface": {
     "native_sha256": "ff0f18274b865d62e6259910a6217313d0234bd01f3c73f5f6dcbb1e55c3f451",
     "statements": 3,
     "syntax_sha256": "6b9ffacb4e739d36f130c0b6800939983716cd96dfb1eede43ad1b70685aaf64",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "10",
+              "passive-interface": [
+                {
+                  "name": "Vlan100",
+                  "passive": true
+                }
+              ],
+              "profile": "eos",
+              "router-id": "192.0.2.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ospfv3-stub-area": {
     "native_sha256": "3f2752a95df2cba5f6e41eb7c7c460de5c3b2ad6582a0641bacc65882069103c",
     "statements": 3,
     "syntax_sha256": "0743e9a9d585de9fbec15343ba9afa9b9eb1c9769dc6316a55208a7f935a3a93",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "area": [
+                {
+                  "id": 45,
+                  "stub": true
+                }
+              ],
+              "id": "10",
+              "profile": "eos",
+              "router-id": "192.0.2.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-overheat-shutdown-policy": {
     "native_sha256": "695cad990629c9ba7f4c49856203e9113b835c95250df75559b0c5bf7a2dcb8c",

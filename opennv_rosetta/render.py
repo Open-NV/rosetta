@@ -16,6 +16,7 @@ from . import (
     management,
     neighbor_discovery,
     ospf,
+    ospfv3,
     policy,
     route_map,
     sdwan,
@@ -177,6 +178,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        if "ospfv3" in cfg:
+            lines.extend(ospfv3.interface_lines(os, cfg["ospfv3"]))
         lines.extend(fhrp.interface_lines(os, cfg))
         lines.extend(neighbor_discovery.render(os, cfg.get("neighbor-discovery")))
         if "enabled" in cfg:
@@ -185,6 +188,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     lines.extend(sdwan.lines(overlay))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(ospf.settings(os, routing.get("ospfv2-process", [])))
+    lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
     if xr and routes:
@@ -282,6 +286,7 @@ def _vyos(system, interfaces, vlans, routing):
         if cfg.get("enabled") is True:
             raise ConfigError("Explicit VyOS enable requires a delete operation")
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
+    lines.extend(ospfv3.settings("vyos", routing.get("ospfv3-process", [])))
     for route in routing.get("static-route", []):
         kind = "route6" if ":" in route["prefix"] else "route"
         hop = route["next-hop"]

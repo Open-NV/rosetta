@@ -1405,5 +1405,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html",
     "native": "feature glbp\ninterface Vlan223\n glbp 23\n  priority 120\n  preempt delay minimum 30\n  load-balancing round-robin\n  ip 192.0.2.253\n",
     "assumption": "Nexus 7000 NX-OS 8.x. An existing routed SVI and a second gateway on the same segment are required. Check virtual forwarder selection, host ARP responses and failover before qualification."
+  },
+  {
+    "id": "nxos-smart-license-offline-transport",
+    "feature": "licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-configuring-slp.html",
+    "assumption": "Nexus 9000/3000 NX-OS Smart Licensing Using Policy offline topology. Transport off disables communication. Any required usage report and acknowledgement exchange must be handled separately according to the selected licensing topology. No key or token is included.",
+    "native": "license smart transport off"
+  },
+  {
+    "id": "nxos-app-hosting-declaration",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 application-hosting framework example using a fictional app identifier. It enables the feature and declares an app ID only. It does not install, activate, or start an application or configure connectivity. Hardware support is limited to documented Nexus families and line cards. Verify exact SKU and release before use.",
+    "native": "feature app-hosting\napp-hosting appid synthetic-observer"
   }
 ]

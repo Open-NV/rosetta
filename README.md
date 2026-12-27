@@ -17,6 +17,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles.
 - [IPv6 neighbor discovery](docs/neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
 - [Routing policy](docs/routing-policy.md) describes prefix lists, route maps, XR prefix sets and managed policy objects.
 - [Voice and SIP](docs/voice.md) covers dial peers, ranked codec classes and profile-specific SIP targets.

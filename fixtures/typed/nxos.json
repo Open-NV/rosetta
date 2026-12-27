@@ -685,6 +685,111 @@
     }
   },
   {
+    "id": "ospfv3-router-0",
+    "native": "router ospfv3 LAB6\n router-id 192.0.2.31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "nxos",
+              "syntax": "router-ospfv3",
+              "router-id": "192.0.2.31"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-router-1",
+    "native": "router ospfv3 LAB6\n router-id 203.0.113.74\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "nxos",
+              "syntax": "router-ospfv3",
+              "router-id": "203.0.113.74"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-0",
+    "native": "interface Ethernet1/1\n ipv6 router ospfv3 LAB6 area 0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ospfv3": {
+                  "profile": "nxos",
+                  "area": 0,
+                  "process": "LAB6"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-1",
+    "native": "interface Ethernet1/1\n ipv6 router ospfv3 LAB6 area 0.0.0.9\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ospfv3": {
+                  "profile": "nxos",
+                  "area": 9,
+                  "process": "LAB6"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-2",
+    "native": "interface Ethernet1/1\n ipv6 router ospfv3 LAB6 area 0.0.1.0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ospfv3": {
+                  "profile": "nxos",
+                  "area": 256,
+                  "process": "LAB6"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "router ospf LAB\n router-id 192.0.2.1\n",
     "expected": {

@@ -572,6 +572,174 @@
     }
   },
   {
+    "id": "voice-peer-751",
+    "native": "dial-peer voice 751 voip\n destination-pattern 0071\n session protocol sipv2\n session target ipv4:192.0.2.71\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "profile": "iosxe",
+          "dial-peer": [
+            {
+              "tag": 751,
+              "config": {
+                "destination-pattern": "0071",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.71"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "voice-peer-752",
+    "native": "dial-peer voice 752 voip\n destination-pattern 71..\n session protocol sipv2\n session target ipv4:192.0.2.72\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "profile": "iosxe",
+          "dial-peer": [
+            {
+              "tag": 752,
+              "config": {
+                "destination-pattern": "71..",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.72"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "voice-peer-753",
+    "native": "dial-peer voice 753 voip\n destination-pattern 72T\n session protocol sipv2\n session target ipv4:192.0.2.73\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "profile": "iosxe",
+          "dial-peer": [
+            {
+              "tag": 753,
+              "config": {
+                "destination-pattern": "72T",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.73"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-router-0",
+    "native": "ipv6 router ospf 31\n router-id 192.0.2.31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "31",
+              "profile": "iosxe",
+              "syntax": "ipv6-router",
+              "router-id": "192.0.2.31"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-router-1",
+    "native": "ipv6 router ospf 31\n router-id 203.0.113.74\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "31",
+              "profile": "iosxe",
+              "syntax": "ipv6-router",
+              "router-id": "203.0.113.74"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-0",
+    "native": "interface GigabitEthernet1\n ipv6 ospf 31 area 0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ospfv3": {
+                  "profile": "iosxe",
+                  "area": 0,
+                  "process": "31"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-1",
+    "native": "interface GigabitEthernet1\n ipv6 ospf 31 area 0.0.0.9\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ospfv3": {
+                  "profile": "iosxe",
+                  "area": 9,
+                  "process": "31"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-2",
+    "native": "interface GigabitEthernet1\n ipv6 ospf 31 area 0.0.1.0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "ospfv3": {
+                  "profile": "iosxe",
+                  "area": 256,
+                  "process": "31"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "router ospf 25\n router-id 192.0.2.1\n",
     "expected": {

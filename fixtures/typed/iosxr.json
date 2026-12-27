@@ -667,6 +667,126 @@
     }
   },
   {
+    "id": "ospfv3-router-0",
+    "native": "router ospfv3 LAB6\n router-id 192.0.2.31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "iosxr",
+              "syntax": "router-ospfv3",
+              "router-id": "192.0.2.31"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-router-1",
+    "native": "router ospfv3 LAB6\n router-id 203.0.113.74\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "iosxr",
+              "syntax": "router-ospfv3",
+              "router-id": "203.0.113.74"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-0",
+    "native": "router ospfv3 LAB6\n area 0\n  interface GigabitEthernet0/0/0/0\n   cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "iosxr",
+              "syntax": "router-ospfv3",
+              "area": [
+                {
+                  "id": 0,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "cost": 125
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-1",
+    "native": "router ospfv3 LAB6\n area 0.0.0.9\n  interface GigabitEthernet0/0/0/0\n   cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "iosxr",
+              "syntax": "router-ospfv3",
+              "area": [
+                {
+                  "id": 9,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "cost": 125
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospfv3-area-2",
+    "native": "router ospfv3 LAB6\n area 0.0.1.0\n  interface GigabitEthernet0/0/0/0\n   cost 125\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB6",
+              "profile": "iosxr",
+              "syntax": "router-ospfv3",
+              "area": [
+                {
+                  "id": 256,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "cost": 125
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "router ospf LAB\n router-id 192.0.2.1\n",
     "expected": {

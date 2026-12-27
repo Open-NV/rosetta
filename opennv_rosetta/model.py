@@ -87,6 +87,7 @@ def validate(candidate):
         dhcp_relay,
         fhrp,
         neighbor_discovery,
+        ospfv3,
         sonic_qos,
         sonic_routes,
         voice,
@@ -146,6 +147,8 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        if "ospfv3" in cfg:
+            ospfv3.validate_attachment(cfg["ospfv3"])
         neighbor_discovery.validate(cfg)
         fhrp.validate_interface(cfg)
         vyos_macsec.validate_interface(cfg)
@@ -164,7 +167,13 @@ def validate(candidate):
         for addr in cfg.get("address", []):
             if ip(addr, "interface") != addr:
                 raise ConfigError("Use canonical interface addresses")
-        if (cfg.get("routed") is True or "address" in cfg or "vrf" in cfg or "ospfv2" in cfg) and (
+        if (
+            cfg.get("routed") is True
+            or "address" in cfg
+            or "vrf" in cfg
+            or "ospfv2" in cfg
+            or "ospfv3" in cfg
+        ) and (
             cfg.get("routed") is False
             or {"mode", "access-vlan", "native-vlan", "trunk-allowed", "edge-port"}.intersection(
                 cfg
@@ -197,6 +206,20 @@ def validate(candidate):
             raise ConfigError("Use canonical VRF route keys")
     sonic_routes.validate(routing)
     xr_gateway.validate(routing.get("xr-gateway", []))
+    v3_processes = {row["id"]: row for row in routing.get("ospfv3-process", [])}
+    for process in v3_processes.values():
+        ospfv3.validate(process)
+    for row in device.get("interfaces", {}).get("interface", []):
+        link = row["config"].get("ospfv3", {})
+        process = v3_processes.get(link.get("process"))
+        if process and (
+            process["profile"] != link["profile"]
+            or (
+                process["profile"] == "iosxe"
+                and (process["syntax"] == "router-ospfv3") != bool(link.get("explicit-ipv6"))
+            )
+        ):
+            raise ConfigError("OSPFv3 process and interface dialects do not agree")
     for process in routing.get("ospfv2-process", []):
         if "router-id" in process:
             ip(process["router-id"], family=4)
@@ -269,6 +292,9 @@ KEYS = {
     "rule": ("sequence",),
     "prefix-set": ("name",),
     "prefix-entry": ("position",),
+    "ospfv3-process": ("id",),
+    "ospfv3-range": ("area", "prefix"),
+    "ospfv3-link": ("name",),
     "ospfv2-process": ("id",),
     "passive-interface": ("name",),
     "network-match": ("prefix",),
@@ -308,6 +334,12 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member == "ospfv3" and old.get("profile") != new.get("profile"):
+            raise ConfigError("Cannot merge different OSPFv3 interface profiles")
+        if member == "ospfv3-process":
+            modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
+            if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):
+                raise ConfigError("Cannot merge different OSPFv3 process profiles")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
         if member == "bmp" and old.get("profile") != new.get("profile"):

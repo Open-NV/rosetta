@@ -442,6 +442,12 @@
       }
     }
   },
+  "nxos-app-hosting-declaration": {
+    "native_sha256": "2a01f67ed94f27f8b0ad474a6daa5f9c71f2587463555045ca38a45f218b4d61",
+    "statements": 2,
+    "syntax_sha256": "672f2a3a8f342452d03aad463093722261e30c992093a8fe375a58481e083bf8",
+    "typed": null
+  },
   "nxos-bfd-interface-profile": {
     "native_sha256": "4d7fd7a2e499f1b9888c9a1fdf712d13407b74933986c5bb245a28b749bb3cd2",
     "statements": 3,
@@ -1299,7 +1305,25 @@
     "native_sha256": "5e4e41d42c55985baddad75d3cce71e7b656f6d001373fe39677274b710caa9d",
     "statements": 4,
     "syntax_sha256": "2a8e396b925277d238180c0eace9ec193bae45ec3118d5bb8f2ee35f8a8e072d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:16::1/64"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/16",
+                "routed": true
+              },
+              "name": "Ethernet1/16"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-gnmi-openconfig": {
     "native_sha256": "b27aad38b9af1e7a5f859ccae49286d4beaddbc1258776d209b8302d7c3c413a",
@@ -2034,37 +2058,163 @@
     "native_sha256": "3484dc1cbe4847221666a814d85f122ed078bb9738ba207ca14dccb064ae2093",
     "statements": 2,
     "syntax_sha256": "412dc37c1678dc266cc697b0c81d9d9c9f812813737717cff7104c10d86408f9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/30",
+                "ospfv3": {
+                  "cost": 20,
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv3-ipsec-keychain-reference": {
     "native_sha256": "e40ad994653789a9bfb1655487ccaa9d59194f66972cd6d2572b717fd6757655",
     "statements": 2,
     "syntax_sha256": "0069e496eed8a45707024575fff10366ff8140b8360fcc6a95106873f989bda4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/1",
+                "ospfv3": {
+                  "ipsec-esp": {
+                    "authentication-chain": "ROSETTA-AUTH",
+                    "encryption-chain": "ROSETTA-ESP",
+                    "spi": 256
+                  },
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet2/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv3-ipv6-interface": {
     "native_sha256": "99032c0c7f1635ae037394138be4728a317c07b5f7ba56e8fb0f299329b90018",
     "statements": 5,
     "syntax_sha256": "1c1a8f72be358ab54ee46b0c31b33c5ad554e142842ac9c05d3b06277a4b0012",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/22",
+                "ospfv3": {
+                  "area": 0,
+                  "process": "LAB",
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/22"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB",
+              "profile": "nxos",
+              "router-id": "192.0.2.101",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-ospfv3-redistribute-static": {
     "native_sha256": "3c03335161ffd9847969bd712a70d0873c847a8b5af9fdf0ce0420081032f1f6",
     "statements": 3,
     "syntax_sha256": "43160f8b4c140fee503abf9d43f86c703b6e39af87d013d9d8097b002c9de6c2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "static-route-map": "LAB-REDIST",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv3-router-area-range": {
     "native_sha256": "f1900c5f08f17752c4bdcb38678feb88dbc873f7a54ff68cc24d638fca139d13",
     "statements": 3,
     "syntax_sha256": "987f47934644ed5e8755ddee8e5e64627c103417148ba83a8bb5796eb50ddb1e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "LAB",
+              "ipv6-unicast": true,
+              "ospfv3-range": [
+                {
+                  "advertise": true,
+                  "area": 10,
+                  "prefix": "2001:db8:10::/48"
+                }
+              ],
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv3-stub-area": {
     "native_sha256": "6aa47fabfccb97d3909b502583f94edcce1414af62d5c7e1c431b26b4dd3bf67",
     "statements": 3,
     "syntax_sha256": "28500f748dd080f0335d8d8646921484e939cee6e65430a31687d628267a4189",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "area": [
+                {
+                  "id": 10,
+                  "stub": true
+                }
+              ],
+              "id": "LAB",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-otv-basic-overlay": {
     "native_sha256": "a3359ebd640b9fded72c01fba8cbf65dd06de5c6d95eaa37bf530f8d05f2e807",
@@ -2306,6 +2456,12 @@
     "native_sha256": "0c96fa5646e5c5764e3d83b8abc651f008e272cf8d590181247ef84d446f400e",
     "statements": 5,
     "syntax_sha256": "60ad6d7a0667c738e1b09dc1a81af6ed7654fdc1047a79f05cacd31600192182",
+    "typed": null
+  },
+  "nxos-smart-license-offline-transport": {
+    "native_sha256": "e7591d3f541dcb18882797096d728e6f9033c87ea8898507a0b12cc60ecffdb7",
+    "statements": 1,
+    "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
     "typed": null
   },
   "nxos-snmp-community": {

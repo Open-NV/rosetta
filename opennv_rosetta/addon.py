@@ -19,6 +19,7 @@ ROOT_MODES = (
     r"interface \S+",
     r"vrf definition \S+",
     r"router bgp [0-9]+",
+    r"router ospfv3 [0-9]+",
     r"route-map \S+ (permit|deny) [0-9]+",
     r"sdwan",
     r"bfd color \S+",
