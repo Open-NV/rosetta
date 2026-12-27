@@ -726,5 +726,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12",
     "assumption": "The 17.x segmentation guide lists 65535. The 26.x routing guide ends at 65530. Preserve this running syntax for reference and reject it in the strict add-on profile.",
     "native": "vrf definition 65535\n address-family ipv4\n exit-address-family\nexit\n"
+  },
+  {
+    "id": "iosxe-sdwan-cdp-global",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E006FAC8-417E-4C3F-B732-4D47B0447750__GUID-2AC4FCC6-9952-4639-84BD-995BBAFE96BF",
+    "assumption": "Managed XE global discovery suppression. Verify Manager ownership and port behavior independently.",
+    "native": "no cdp run\n"
+  },
+  {
+    "id": "iosxe-sdwan-cdp-port",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-A5074801-1A56-4413-B084-531DA070DBF7__GUID-E011F830-408E-4F98-B7FA-9408C38164C1",
+    "assumption": "Per-port opt-out. Independent of global state. Check template precedence and resulting discovery traffic.",
+    "native": "interface GigabitEthernet2\n no cdp enable\n"
   }
 ]

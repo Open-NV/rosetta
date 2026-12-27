@@ -617,6 +617,87 @@
     "syntax_sha256": "309e9985191d90b031c6f2efaf445608df52eac93986eb55907d3980e54ae91d",
     "typed": null
   },
+  "nxos-cdp-suppression": {
+    "native_sha256": "6eb2c9da64cbfb0059c133b5da644ffa3ffe4b56e898a755d0a4f190d73cf28e",
+    "statements": 3,
+    "syntax_sha256": "01bed7b4f5ba4756bf3c6f6a94c5489534bf8de926669c89975b586eb9ab6095",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "nxos-cdp-v1-edge": {
+    "native_sha256": "97b08f1330f9504448cceb2d4667e16458c3ae386f4c5f3dc0dd39160bbc4dc6",
+    "statements": 6,
+    "syntax_sha256": "d43ce0a68269c53baeaccc6820d93ed2c675fcc7ec813711d11b4ac053fd9e64",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 120,
+            "cdp-timer": 30,
+            "cdp-version": 1
+          }
+        }
+      }
+    }
+  },
+  "nxos-cdp-v2-edge": {
+    "native_sha256": "314bce92114ceff2111257255e135d25a6d372c8b3965951b37b6bdccbecc0c0",
+    "statements": 6,
+    "syntax_sha256": "2920198bdd601d8177ff7cbe69742bf02c16b6827484b94a6a58e95b488f96d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 180,
+            "cdp-timer": 60,
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
   "nxos-console-line-timeout": {
     "native_sha256": "137b4eb24fa9f5488a8cdf39b32c570d7d58db0d960b3e054015271e4bb6793f",
     "statements": 4,
@@ -1127,6 +1208,29 @@
     "syntax_sha256": "4b53992f82cea5c70d2edbf7deeab14adee85e39c49e37917a5cbf3628265324",
     "typed": null
   },
+  "nxos-loopback-host-route": {
+    "native_sha256": "82d10826b1eb4ab1ce98c201b7d4e0534dc166c41ccd3a3af12c9d8455b0feea",
+    "statements": 3,
+    "syntax_sha256": "711295aee64baf76c63a6e624f803807ef36e1df0cef1c0dd5711496c116a9bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/32"
+                ],
+                "description": "LAB-ID",
+                "name": "Loopback105"
+              },
+              "name": "Loopback105"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-mac-acl": {
     "native_sha256": "3dde3cb5ca69665e30d4075630c01107967939ddf3b522b80590381b308dcea5",
     "statements": 2,
@@ -1261,6 +1365,20 @@
     "statements": 3,
     "syntax_sha256": "551e330244893d8b03a972bec22e95524e3009e7e254c1c96eff83846d608667",
     "typed": null
+  },
+  "nxos-mst-mode": {
+    "native_sha256": "1f22f7b41131820b8bbc545ddbc67f92255c328edca702b52538b6920a5cd9f4",
+    "statements": 1,
+    "syntax_sha256": "6044baf875f377b8a57f32b5a08e45a0b0bb976ca8f4cafcedb29822f8f06a06",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "spanning-tree-mode": "mst"
+          }
+        }
+      }
+    }
   },
   "nxos-mvpn-enable": {
     "native_sha256": "e96b4c362d40cda021d09a332d8fae469af7230abf3ff6fbe5b08b20fd2b58cb",
@@ -1533,6 +1651,38 @@
     "statements": 1,
     "syntax_sha256": "dda4363bd7ed373c2b7994cbe99c9311fd0dbb808f54486f579111142e970edc",
     "typed": null
+  },
+  "nxos-rapid-pvst-priority": {
+    "native_sha256": "0b4e073d3c10f99af920c66d78234c4485c53737e33bef087747d80a93d7e9a8",
+    "statements": 2,
+    "syntax_sha256": "93523feb4fe97261f1044ec33534f16ead6823cb1342407e3f413471b7614ee2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "spanning-tree-mode": "rapid-pvst",
+            "vlan-priority": [
+              {
+                "priority": 8192,
+                "vlan-id": 115
+              },
+              {
+                "priority": 8192,
+                "vlan-id": 116
+              },
+              {
+                "priority": 8192,
+                "vlan-id": 117
+              },
+              {
+                "priority": 8192,
+                "vlan-id": 121
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rbac-bgp-reader": {
     "native_sha256": "55bc45a95e95ed74a3ce8a3a7d0e791731cdb23eb5ef8728cad8b0ee02b35858",

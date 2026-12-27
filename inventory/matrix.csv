@@ -46,7 +46,7 @@ ios,Interfaces,Breakout and lanes,?,,,,,,,
 ios,Interfaces,PoE,H,,,,,,,ios-3750x-poe-budget-cap
 ios,Interfaces,Chassis and stacking,H,,,,,,,ios-3750x-stack-priority
 ios,Interfaces,Link detection,P,,,,,,,ios-3750x-udld-aggressive
-ios,Interfaces,Loopback,V,,,,,,,
+ios,Interfaces,Loopback,V,,,,ios-loopback-host-route,,,
 ios,Interfaces,Routed Ethernet,T,IOSvL2 (vendor-pass),10,,ios-routed-port,,,
 ios,Interfaces,802.1Q subinterfaces,T,IOSv (vendor-pass) / IOS 15.2S VLAN routing (documented),7 89,dot1q-1 dot1q-120 dot1q-4094 dot1q-native,,,,
 ios,Interfaces,QinQ and EVC,P,,,,,,,
@@ -63,10 +63,10 @@ ios,Switching,SVI and IRB,T,IOSvL2 (vendor-pass),10,,ios-svi ios-vlan-svi,,,
 ios,Switching,VTP and DTP,V,,,,,,ios-vtp-transparent,
 ios,Switching,Private VLAN,X,IOSvL2 (excluded),11,,,,ios-pvlan,ios-lab-hardware-private-vlan-host
 ios,Switching,Bridging and FDB,P,,,,,,,
-ios,Switching,STP,T,IOSv (excluded) / IOSvL2 (vendor-pass),9 10,,,,ios-stp-root,
+ios,Switching,STP,T,IOSv (excluded) / IOSvL2 (vendor-pass),9 10,,ios-stp-root,,,
 ios,Switching,STP edge protection,V,,,edge,,,ios-stp-edge-guard,
 ios,Switching,Storm control,P,,,,,,ios-storm-control,
-ios,Switching,CDP,T,IOSv (vendor-pass),7,,,,,
+ios,Switching,CDP,T,IOSv (vendor-pass),7,,ios-cdp-suppression ios-cdp-v1-edge ios-cdp-v2-edge,,,
 ios,Switching,LLDP,V,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,ios-system-lldp-interface,,,
 ios,Switching,Multichassis aggregation,?,,,,,,,
 ios,Switching,Fabric extenders,-,,,,,,,
@@ -161,7 +161,7 @@ ios,Security,ACL bindings,P,,,aclbind-ipv4-in aclbind-ipv4-out aclbind-ipv6-in a
 ios,Security,Control-plane policing,P,,,,,,ios-copp,
 ios,Security,Firewall,P,IOSv (caveat),6,,,,,
 ios,Security,Threat and content policy,X,IOSv (excluded),8,,,,,ios-nbar-discovery
-ios,Security,MACsec policy,P,,,,,,,
+ios,Security,MACsec policy,P,,,,ios-linksec-explicit-exclusion,,,
 ios,Security,MACsec forwarding,H,,,,,,,ios-macsec-linksec-must-secure ios-macsec-linksec-should-secure
 ios,Security,IPsec and IKE,V,IOSv (documented),3,,,,ios-ipsec-profile,
 ios,Security,Remote access,P,,,,,,,
@@ -261,7 +261,7 @@ iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10
 iosxe,Interfaces,PoE,H,,,,,,,iosxe-c9300-poe-cap
 iosxe,Interfaces,Chassis and stacking,H,,,,,,,iosxe-c9300-stackwise-priority
 iosxe,Interfaces,Link detection,P,,,,,,iosxe-udld-link-detection,
-iosxe,Interfaces,Loopback,V,Catalyst 8000V 17.18.5 (local-incomplete),229,,,,,
+iosxe,Interfaces,Loopback,V,Catalyst 8000V 17.18.5 (local-incomplete),229,,iosxe-loopback-host-route,,,
 iosxe,Interfaces,Routed Ethernet,V,,,,,,,
 iosxe,Interfaces,802.1Q subinterfaces,T,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat) / IOS XE 17.x VLAN routing (documented),12 13 90,dot1q-1 dot1q-120 dot1q-4094 dot1q-native,,,,
 iosxe,Interfaces,QinQ and EVC,P,IOS XE 17.x QinQ (documented),91,qinq-specific,,,,
@@ -281,7 +281,7 @@ iosxe,Switching,Bridging and FDB,P,,,,,,,
 iosxe,Switching,STP,P,,,,,,iosxe-spanning-tree-mst,
 iosxe,Switching,STP edge protection,P,,,edge,,,,
 iosxe,Switching,Storm control,P,,,,,,iosxe-storm-control,
-iosxe,Switching,CDP,T,CML Catalyst 8000V (vendor-pass),12,,,,,
+iosxe,Switching,CDP,T,CML Catalyst 8000V (vendor-pass),12,,iosxe-cdp-suppression iosxe-cdp-v1-edge iosxe-cdp-v2-edge,,,
 iosxe,Switching,LLDP,V,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-system-lldp-interface,,,
 iosxe,Switching,Multichassis aggregation,P,,,,,,,
 iosxe,Switching,Fabric extenders,?,,,,,,,
@@ -496,7 +496,7 @@ iosxe_sdwan,Switching,Bridging and FDB,C,cEdge qualified CLI guide (documented),
 iosxe_sdwan,Switching,STP,C,cEdge qualified CLI guide (documented),169,,,,,iosxe-sdwan-sw-rapid-pvst
 iosxe_sdwan,Switching,STP edge protection,C,cEdge qualified CLI guide (documented),170,,,,,iosxe-sdwan-sw-edge
 iosxe_sdwan,Switching,Storm control,?,,,,,,,
-iosxe_sdwan,Switching,CDP,C,cEdge qualified CLI guide (documented),162,,,,,iosxe-sdwan-discovery-cdp
+iosxe_sdwan,Switching,CDP,C,cEdge qualified CLI guide (documented),162,,iosxe-sdwan-cdp-global iosxe-sdwan-cdp-port,,,iosxe-sdwan-discovery-cdp
 iosxe_sdwan,Switching,LLDP,C,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-sdwan-system-lldp,,,
 iosxe_sdwan,Switching,Multichassis aggregation,?,,,,,,,
 iosxe_sdwan,Switching,Fabric extenders,-,,,,,,,
@@ -691,7 +691,7 @@ nxos,Interfaces,Breakout and lanes,H,,,,,,,nxos-n9k-breakout-4x10
 nxos,Interfaces,PoE,?,,,,,,,
 nxos,Interfaces,Chassis and stacking,H,,,,,,,nxos-n7k-linecard-power
 nxos,Interfaces,Link detection,P,,,,,,nxos-udld-aggressive-interface,
-nxos,Interfaces,Loopback,T,CML 9500v (vendor-pass),14,,,,,
+nxos,Interfaces,Loopback,T,CML 9500v (vendor-pass),14,,nxos-loopback-host-route,,,
 nxos,Interfaces,Routed Ethernet,T,CML 9500v (vendor-pass),14,,nxos-routed-port,,,
 nxos,Interfaces,802.1Q subinterfaces,V,9300v Lite 10.7(x) (documented) / NX-OS 10.4(x) layer 3 interfaces (documented),17 93,dot1q-1 dot1q-120 dot1q-4094,,,,
 nxos,Interfaces,QinQ and EVC,P,,,,,,nxos-qinq-dot1q-tunnel nxos-qinq-vlan-mapping,
@@ -708,10 +708,10 @@ nxos,Switching,SVI and IRB,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (docum
 nxos,Switching,VTP and DTP,?,,,,,,nxos-vtp-transparent-domain,
 nxos,Switching,Private VLAN,P,,,,,,nxos-pvlan-isolated-and-promiscuous,
 nxos,Switching,Bridging and FDB,V,,,,,,nxos-static-mac-entry,
-nxos,Switching,STP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,,,,
+nxos,Switching,STP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,nxos-mst-mode nxos-rapid-pvst-priority,,,
 nxos,Switching,STP edge protection,V,,,edge,,,,
 nxos,Switching,Storm control,P,,,,,,nxos-storm-control-broadcast,
-nxos,Switching,CDP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,,,,
+nxos,Switching,CDP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,nxos-cdp-suppression nxos-cdp-v1-edge nxos-cdp-v2-edge,,,
 nxos,Switching,LLDP,V,9300v Lite 10.7(x) (documented),16,,nxos-system-lldp,,,
 nxos,Switching,Multichassis aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,,,nxos-vpc-domain,nxos-n9k-vpc-domain-priority
 nxos,Switching,Fabric extenders,H,,,,,,,nxos-n9k-hardware-fex-uplink

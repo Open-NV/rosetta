@@ -1174,5 +1174,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
     "assumption": "NX-OS VLAN mapping to a dot1q tunnel. Customer VLAN range and provider tag are illustrative and depend on interface capability.",
     "native": "interface ethernet 1/35\n switchport\n switchport mode trunk\n switchport vlan mapping 120 dot1q-tunnel 200"
+  },
+  {
+    "id": "nxos-cdp-suppression",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html",
+    "assumption": "The global setting suppresses discovery even with an explicit per-port setting. Confirm actual command retention and later re-enable behavior on the release.",
+    "native": "no cdp enable\ninterface Ethernet1/1\n cdp enable\n"
+  },
+  {
+    "id": "nxos-cdp-v1-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp enable\ncdp advertise v1\ncdp timer 30\ncdp holdtime 120\ninterface Ethernet1/1\n no cdp enable\n"
+  },
+  {
+    "id": "nxos-cdp-v2-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp enable\ncdp advertise v2\ncdp timer 60\ncdp holdtime 180\ninterface Ethernet1/1\n no cdp enable\n"
+  },
+  {
+    "id": "nxos-loopback-host-route",
+    "feature": "loopback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_layer_3_interfaces_9x.html",
+    "assumption": "Numbered IPv4 loopback with a host prefix. The routing protocol and source-interface selection are separate settings.",
+    "native": "interface Loopback105\n description LAB-ID\n ip address 192.0.2.105/32\n"
+  },
+  {
+    "id": "nxos-rapid-pvst-priority",
+    "feature": "stp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-105x.pdf#page=140",
+    "assumption": "Explicit per-VLAN priorities in steps of 4096. Compare bridge IDs on active VLANs with a switching peer. Validate reserved VLAN ranges on the target.",
+    "native": "spanning-tree mode rapid-pvst\nspanning-tree vlan 115-117,121 priority 8192\n"
+  },
+  {
+    "id": "nxos-mst-mode",
+    "feature": "stp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-105x/m-configuring-mst.html",
+    "assumption": "Mode selection only. Region digest, instance mappings and convergence require topology validation.",
+    "native": "spanning-tree mode mst\n"
   }
 ]

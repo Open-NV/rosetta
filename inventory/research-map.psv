@@ -997,3 +997,20 @@ nxos-ipv4-static-blackhole|Static routes
 nxos-ipv6-static-route|Static routes
 nxos-ospfv3-redistribute-static|Redistribution
 nxos-qinq-vlan-mapping|QinQ and EVC
+ios-cdp-suppression|CDP
+ios-cdp-v1-edge|CDP
+ios-cdp-v2-edge|CDP
+ios-loopback-host-route|Loopback
+ios-linksec-explicit-exclusion|MACsec policy
+iosxe-cdp-suppression|CDP
+iosxe-cdp-v1-edge|CDP
+iosxe-cdp-v2-edge|CDP
+iosxe-loopback-host-route|Loopback
+nxos-cdp-suppression|CDP
+nxos-cdp-v1-edge|CDP
+nxos-cdp-v2-edge|CDP
+nxos-loopback-host-route|Loopback
+nxos-rapid-pvst-priority|STP
+nxos-mst-mode|STP
+iosxe-sdwan-cdp-global|CDP
+iosxe-sdwan-cdp-port|CDP

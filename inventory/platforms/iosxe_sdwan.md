@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **136** have primary examples, **52** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **136** have primary examples, **53** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP | C | [documented 169](#source-169) | [Path](../schema/search.md#match-iosxe_sdwan-stp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | C | [documented 170](#source-170) | [Path](../schema/search.md#match-iosxe_sdwan-stp-edge-protection) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-storm-control) | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Version, timers, holdtime, global and per-interface overrides |
+| CDP | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-cdp) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L731) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lldp) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L2796) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |

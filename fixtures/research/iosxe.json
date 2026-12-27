@@ -950,5 +950,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-limit-legcfg-xe.html",
     "assumption": "PPPoE access concentrator BBA group skeleton. Subscriber AAA, virtual templates, and platform support are prerequisites.",
     "native": "bba-group pppoe LAB-PPPOE\n virtual-template 120\n sessions per-vlan limit 100"
+  },
+  {
+    "id": "iosxe-cdp-suppression",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75",
+    "assumption": "The global setting suppresses discovery even with an explicit per-port setting. Confirm actual command retention and later re-enable behavior on the release.",
+    "native": "no cdp run\ninterface GigabitEthernet1\n cdp enable\n"
+  },
+  {
+    "id": "iosxe-cdp-v1-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp run\nno cdp advertise-v2\ncdp timer 30\ncdp holdtime 120\ninterface GigabitEthernet1\n no cdp enable\n"
+  },
+  {
+    "id": "iosxe-cdp-v2-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 60\ncdp holdtime 180\ninterface GigabitEthernet1\n no cdp enable\n"
+  },
+  {
+    "id": "iosxe-loopback-host-route",
+    "feature": "loopback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/isr4400/software/configuration/xe-17/isr4400-sw-config-xe-17/basic_router_configuration.pdf#page=5",
+    "assumption": "Numbered IPv4 loopback with a host prefix. The routing protocol and source-interface selection are separate settings.",
+    "native": "interface Loopback105\n description LAB-ID\n ip address 192.0.2.105 255.255.255.255\n"
   }
 ]

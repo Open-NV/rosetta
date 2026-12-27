@@ -590,6 +590,87 @@
       }
     }
   },
+  "iosxe-cdp-suppression": {
+    "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
+    "statements": 3,
+    "syntax_sha256": "674f420b251caff0e2253e024208b809c04acd3048d1c520015abdc5c46dfabc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-v1-edge": {
+    "native_sha256": "ae153f640d3bd052d79aed9d43a4a9429d928a70f1ce4ea8d435394222ba44d7",
+    "statements": 6,
+    "syntax_sha256": "7d323802c7040bd08e6fa1ee3a3d3a8d803a32b45198c97a5270ee3c4be14d18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 120,
+            "cdp-timer": 30,
+            "cdp-version": 1
+          }
+        }
+      }
+    }
+  },
+  "iosxe-cdp-v2-edge": {
+    "native_sha256": "66dde951f50a07f1b2e6b59d6d8756dc38bec13d4aab9af684f4def2b7786885",
+    "statements": 6,
+    "syntax_sha256": "f442f51d159df1e850c336c835259443b9903679886ef4da52bc1aa659b08eb3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 180,
+            "cdp-timer": 60,
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
   "iosxe-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
@@ -1134,6 +1215,29 @@
     "statements": 2,
     "syntax_sha256": "b72a3a31293d9beee16870580e08dd783514f48e17f050a91030e121c76e9c09",
     "typed": null
+  },
+  "iosxe-loopback-host-route": {
+    "native_sha256": "c2520b8b5e8cf4b6064270805fe69bba979e892ed8928178074ba226d0ca814a",
+    "statements": 3,
+    "syntax_sha256": "9fef728743bdb4e31ffc726087d4d44b44ce339128172f8547178fd06d88a3f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/32"
+                ],
+                "description": "LAB-ID",
+                "name": "Loopback105"
+              },
+              "name": "Loopback105"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-mab-fallback": {
     "native_sha256": "3e7864eac89e7b77ec268e0731e3b741a1060da5396760d61cb4bc9e42384bf8",

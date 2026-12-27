@@ -6,10 +6,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [131](../fixtures/typed/ios.json) | [124](../fixtures/research/ios.json) | 59 | 0 | 92 |
-| iosxe | [144](../fixtures/typed/iosxe.json) | [136](../fixtures/research/iosxe.json) | 47 | 0 | 107 |
-| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [104](../fixtures/research/iosxe_sdwan.json) | 63 | 0 | 62 |
-| nxos | [134](../fixtures/typed/nxos.json) | [168](../fixtures/research/nxos.json) | 50 | 0 | 106 |
+| ios | [131](../fixtures/typed/ios.json) | [129](../fixtures/research/ios.json) | 65 | 0 | 95 |
+| iosxe | [144](../fixtures/typed/iosxe.json) | [140](../fixtures/research/iosxe.json) | 51 | 0 | 109 |
+| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [106](../fixtures/research/iosxe_sdwan.json) | 65 | 0 | 63 |
+| nxos | [134](../fixtures/typed/nxos.json) | [174](../fixtures/research/nxos.json) | 56 | 0 | 109 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [112](../fixtures/research/iosxr.json) | 18 | 26 | 55 |
 | eos | [113](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 42 | 0 | 77 |
 | sonic | [87](../fixtures/typed/sonic.json) | [123](../fixtures/research/sonic.json) | 42 | 0 | 83 |
@@ -82,7 +82,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-trunk-allow-list | trunk-vlans | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
 | ios-vtp-transparent | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
 | ios-pvlan | private-vlan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0110110.html) |
-| ios-stp-root | stp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
+| ios-stp-root | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
 | ios-stp-edge-guard | stp-edge-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
 | ios-storm-control | storm-control | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf) |
 | ios-port-security | port-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960xr_cg/b_sec_1522e_2960xr_cg_chapter_010001.pdf#page=20) |
@@ -143,6 +143,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vrrp | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_01010.html) |
 | ios-bgp-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168) |
 | ios-mpls-l3vpn | l3vpn | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
+| ios-cdp-suppression | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html) |
+| ios-cdp-v1-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html) |
+| ios-cdp-v2-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html) |
+| ios-loopback-host-route | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-cfg-vir-if.pdf#page=7) |
+| ios-linksec-explicit-exclusion | macsec-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html) |
 
 ## iosxe
 
@@ -284,6 +289,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-acl-binding | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
 | iosxe-remote-access-ssh-vty | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html) |
 | iosxe-pppoe-bba | pppoe-and-subscribers | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-limit-legcfg-xe.html) |
+| iosxe-cdp-suppression | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) |
+| iosxe-cdp-v1-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) |
+| iosxe-cdp-v2-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) |
+| iosxe-loopback-host-route | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/isr4400/software/configuration/xe-17/isr4400-sw-config-xe-17/basic_router_configuration.pdf#page=5) |
 
 ## iosxe_sdwan
 
@@ -393,6 +402,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-ospfv3-lan | ospfv3 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospfv3-ipsec-authentication.html) |
 | iosxe-sdwan-flow-visibility-dual | netflow-and-ipfix | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html#ariaid-title19) |
 | iosxe-sdwan-service-vrf-high | service-vpns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) |
+| iosxe-sdwan-cdp-global | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E006FAC8-417E-4C3F-B732-4D47B0447750__GUID-2AC4FCC6-9952-4639-84BD-995BBAFE96BF) |
+| iosxe-sdwan-cdp-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-A5074801-1A56-4413-B084-531DA070DBF7__GUID-E011F830-408E-4F98-B7FA-9408C38164C1) |
 
 ## nxos
 
@@ -566,6 +577,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-ipv6-static-route | static-routes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html) |
 | nxos-ospfv3-redistribute-static | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
 | nxos-qinq-vlan-mapping | qinq-and-evc | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html) |
+| nxos-cdp-suppression | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html) |
+| nxos-cdp-v1-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html) |
+| nxos-cdp-v2-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/system-management/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-103x/m-configuring-cdp.html) |
+| nxos-loopback-host-route | loopback | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_layer_3_interfaces_9x.html) |
+| nxos-rapid-pvst-priority | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-105x.pdf#page=140) |
+| nxos-mst-mode | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-105x/m-configuring-mst.html) |
 
 ## iosxr
 

@@ -342,6 +342,20 @@ module opennv-rosetta {
           type boolean;
           description "Explicit global IPv6 unicast routing selection. Omission leaves the state unspecified.";
         }
+        leaf cdp-enabled { type boolean; }
+        leaf cdp-version { type uint8 { range "1..2"; } }
+        leaf cdp-timer { type uint8 { range "5..254"; } units "seconds"; }
+        leaf cdp-holdtime { type uint8 { range "10..255"; } units "seconds"; }
+        leaf spanning-tree-mode { type enumeration { enum rapid-pvst; enum mst; } }
+        list vlan-priority {
+          key "vlan-id";
+          leaf vlan-id { type uint16 { range "1..4094"; } }
+          leaf priority {
+            type uint16 { range "0..61440"; }
+            mandatory true;
+            must ". mod 4096 = 0";
+          }
+        }
         leaf lldp-enabled { type boolean; }
         leaf lldp-timer { type uint16 { range "5..254"; } }
         leaf lldp-holdtime { type uint16 { range "10..255"; } }
@@ -501,6 +515,7 @@ module opennv-rosetta {
             leaf native { type boolean; }
             leaf xr-legacy { type boolean; description "Preserve explicit dot1q vlan spelling on XR."; }
           }
+          leaf cdp-enabled { type boolean; }
           leaf lldp-transmit { type boolean; }
           leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }

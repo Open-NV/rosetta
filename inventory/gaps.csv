@@ -46,7 +46,7 @@ ios,Interfaces,Breakout and lanes,?,missing,,,,applicability / example / typed c
 ios,Interfaces,PoE,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-ios,Interfaces,Loopback,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+ios,Interfaces,Loopback,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Interfaces,Routed Ethernet,T,typed fragment,,,10,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Interfaces,802.1Q subinterfaces,T,typed fragment,,,7 89,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Interfaces,QinQ and EVC,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -63,10 +63,10 @@ ios,Switching,SVI and IRB,T,typed fragment,,,10,readback / deployment qualificat
 ios,Switching,VTP and DTP,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 ios,Switching,Private VLAN,X,native example,,,11,typed coverage / readback / deployment qualification,Use a different supported image or physical target
 ios,Switching,Bridging and FDB,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-ios,Switching,STP,T,native example,,,9 10,typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+ios,Switching,STP,T,typed fragment,,,9 10,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Switching,STP edge protection,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Switching,Storm control,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-ios,Switching,CDP,T,missing,,,7,example / typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+ios,Switching,CDP,T,typed fragment,,,7,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Switching,LLDP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Switching,Multichassis aggregation,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Switching,Fabric extenders,-,missing,,,,,Revisit only if the deployment uses this role
@@ -161,7 +161,7 @@ ios,Security,ACL bindings,P,typed fragment,,,,readback / deployment qualificatio
 ios,Security,Control-plane policing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Security,Firewall,P,missing,,,6,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Security,Threat and content policy,X,native example,,,8,typed coverage / readback / deployment qualification,Use a different supported image or physical target
-ios,Security,MACsec policy,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Security,MACsec policy,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Security,MACsec forwarding,H,typed fragment,ios-macsec-linksec-must-secure ios-macsec-linksec-should-secure,,,readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Security,IPsec and IKE,V,native example,,,3,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 ios,Security,Remote access,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -261,7 +261,7 @@ iosxe,Interfaces,Breakout and lanes,H,native example,,,,typed coverage / readbac
 iosxe,Interfaces,PoE,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxe,Interfaces,Loopback,V,missing,,local-incomplete,229,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxe,Interfaces,Loopback,V,typed fragment,,local-incomplete,229,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,Interfaces,Routed Ethernet,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxe,Interfaces,802.1Q subinterfaces,T,typed fragment,,,12 13 90,readback / deployment qualification,Repeat the specific vendor test on the target release
 iosxe,Interfaces,QinQ and EVC,P,typed fragment,,,91,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -281,7 +281,7 @@ iosxe,Switching,Bridging and FDB,P,missing,,,,example / typed coverage / readbac
 iosxe,Switching,STP,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Switching,STP edge protection,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Switching,Storm control,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxe,Switching,CDP,T,missing,,,12,example / typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+iosxe,Switching,CDP,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release
 iosxe,Switching,LLDP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,Switching,Multichassis aggregation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Switching,Fabric extenders,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
@@ -496,7 +496,7 @@ iosxe_sdwan,Switching,Bridging and FDB,C,native example,,,137,typed coverage / r
 iosxe_sdwan,Switching,STP,C,native example,,,169,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Switching,STP edge protection,C,native example,,,170,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Switching,Storm control,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-iosxe_sdwan,Switching,CDP,C,native example,,,162,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
+iosxe_sdwan,Switching,CDP,C,typed fragment,iosxe-sdwan-discovery-cdp,,162,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Switching,LLDP,C,typed fragment,,,,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Switching,Multichassis aggregation,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxe_sdwan,Switching,Fabric extenders,-,missing,,,,,Revisit only if the deployment uses this role
@@ -691,7 +691,7 @@ nxos,Interfaces,Breakout and lanes,H,native example,,,,typed coverage / readback
 nxos,Interfaces,PoE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 nxos,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-nxos,Interfaces,Loopback,T,missing,,,14,example / typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+nxos,Interfaces,Loopback,T,typed fragment,,,14,readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Interfaces,Routed Ethernet,T,typed fragment,,,14,readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Interfaces,802.1Q subinterfaces,V,typed fragment,,,17 93,readback / deployment qualification,Run isolated image checks on the target release
 nxos,Interfaces,QinQ and EVC,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -708,10 +708,10 @@ nxos,Switching,SVI and IRB,T,typed fragment,,,14 17,readback / deployment qualif
 nxos,Switching,VTP and DTP,?,native example,,,,applicability / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,Switching,Private VLAN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Switching,Bridging and FDB,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-nxos,Switching,STP,T,missing,,,14 16,example / typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+nxos,Switching,STP,T,typed fragment,,,14 16,readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Switching,STP edge protection,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 nxos,Switching,Storm control,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-nxos,Switching,CDP,T,missing,,,14 17,example / typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
+nxos,Switching,CDP,T,typed fragment,,,14 17,readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Switching,LLDP,V,typed fragment,,,16,readback / deployment qualification,Run isolated image checks on the target release
 nxos,Switching,Multichassis aggregation,T,native example,,,14 16,typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Switching,Fabric extenders,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"

@@ -464,7 +464,9 @@ class Projection:
             and parent[10:] in self.interfaces
         ):
             cfg = self.interfaces[parent[10:]]
-            if os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
+            if os in management.CDP and line in {"cdp enable", "no cdp enable"}:
+                assign(cfg, "cdp-enabled", line == "cdp enable")
+            elif os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
                 lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
             ):
                 assign(cfg, "lldp-" + lldp[2], not lldp[1])

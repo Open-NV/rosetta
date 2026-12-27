@@ -265,6 +265,7 @@ KEYS = {
     "nvo": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
+    "vlan-priority": ("vlan-id",),
     "member": ("vlan-id", "interface"),
     "static-peer": ("name",),
     "neighbor": ("address",),

@@ -107,6 +107,10 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if "dot1q" in cfg:
             lines.append(encapsulation.render(os, cfg))
         lines.extend(acl.attachments(os, cfg))
+        if "cdp-enabled" in cfg:
+            if os not in management.CDP:
+                raise ConfigError("No interface CDP mapping on this profile")
+            lines.append(" cdp enable" if cfg["cdp-enabled"] else " no cdp enable")
         for action in ("transmit", "receive"):
             if "lldp-" + action in cfg:
                 keyword = "" if cfg["lldp-" + action] else "no "

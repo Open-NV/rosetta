@@ -189,7 +189,15 @@
     "native_sha256": "ec8a6f88b46bb9b2b8886fdf655854c821b8f37c717fab2fde36a01f1a746b47",
     "statements": 1,
     "syntax_sha256": "1fc462a3a53a5e407545662077fbbab7330645d692bd2092a5b6c11930b1db00",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "cdp-enabled": true
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-dns-forward": {
     "native_sha256": "f42c449a24a5a8a8d49e4a9c01367d80ccc3f866429764c3f1b2766cff60f18c",

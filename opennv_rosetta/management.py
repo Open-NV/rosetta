@@ -5,8 +5,11 @@ import shlex
 
 from .model import ConfigError, ip, text_value
 from .policy import decimal, store
+from .switching import expand
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
+CDP = IOS | {"nxos"}
+CAMPUS = {"ios", "iosxe", "nxos"}
 NAMES = {"iosxr": "domain name", "eos": "ip domain-name", "nxos": "ip domain-name"}
 SSH = {
     "ios": "ip ssh version 2",
@@ -41,6 +44,8 @@ def append_unique(cfg, field, value):
 
 
 def validate(cfg):
+    if cfg.get("spanning-tree-mode") == "mst" and cfg.get("vlan-priority"):
+        raise ConfigError("MST instances and per-VLAN priorities must be reviewed separately")
     if "ntp-source-interface" in cfg and "ntp-source-interfaces" in cfg:
         raise ConfigError("Ambiguous NTP source formats")
     for row in cfg.get("scoped-resolver", []):
@@ -72,7 +77,26 @@ def log_target(cfg, host, **attrs):
 
 
 def cli(platform, cfg, line):
-    if platform == "eos" and (
+    global_cdp = "cdp enable" if platform == "nxos" else "cdp run"
+    if platform in CDP and line in (global_cdp, "no " + global_cdp):
+        store(cfg, "cdp-enabled", not line.startswith("no "))
+    elif platform in CAMPUS and (m := re.fullmatch(r"cdp (timer|holdtime) ([0-9]+)", line)):
+        store(cfg, "cdp-" + m[1], decimal(m[2], 255))
+    elif platform in {"ios", "iosxe"} and line in ("cdp advertise-v2", "no cdp advertise-v2"):
+        store(cfg, "cdp-version", 1 if line.startswith("no ") else 2)
+    elif platform == "nxos" and (m := re.fullmatch(r"cdp advertise v([12])", line)):
+        store(cfg, "cdp-version", int(m[1]))
+    elif platform in CAMPUS and (m := re.fullmatch(r"spanning-tree mode (rapid-pvst|mst)", line)):
+        store(cfg, "spanning-tree-mode", m[1])
+    elif platform in CAMPUS and (
+        m := re.fullmatch(r"spanning-tree vlan ([0-9,-]+) priority (0|[1-9][0-9]{0,4})", line)
+    ):
+        priorities = cfg.setdefault("vlan-priority", [])
+        ids = expand(m[1])
+        if not ids.isdisjoint(row["vlan-id"] for row in priorities):
+            raise ConfigError("Repeated spanning-tree VLAN priority")
+        priorities.extend({"vlan-id": vlan, "priority": int(m[2])} for vlan in sorted(ids))
+    elif platform == "eos" and (
         m := re.fullmatch(r"ip name-server vrf (\S+) (\S+) priority ([0-9]+)", line)
     ):
         append_unique(
@@ -191,6 +215,34 @@ def vyos(cfg, fields):
 def lines(platform, cfg):
     out = []
     vy = platform == "vyos"
+    if "cdp-enabled" in cfg:
+        if platform not in CDP:
+            raise ConfigError("No CDP mapping on this profile")
+        command = "cdp enable" if platform == "nxos" else "cdp run"
+        out.append(("" if cfg["cdp-enabled"] else "no ") + command)
+    if platform not in CAMPUS and any(
+        field in cfg
+        for field in (
+            "cdp-version",
+            "cdp-timer",
+            "cdp-holdtime",
+            "spanning-tree-mode",
+            "vlan-priority",
+        )
+    ):
+        raise ConfigError("No CDP advertisement or spanning-tree mapping for this profile")
+    if version := cfg.get("cdp-version"):
+        if platform == "nxos":
+            out.append(f"cdp advertise v{version}")
+        else:
+            out.append(("" if version == 2 else "no ") + "cdp advertise-v2")
+    for key in ("timer", "holdtime"):
+        if "cdp-" + key in cfg:
+            out.append(f"cdp {key} {cfg['cdp-' + key]}")
+    if mode := cfg.get("spanning-tree-mode"):
+        out.append("spanning-tree mode " + mode)
+    for item in cfg.get("vlan-priority", []):
+        out.append(f"spanning-tree vlan {item['vlan-id']} priority {item['priority']}")
     if vy:
         out.extend("set system domain-search " + d for d in cfg.get("domain-search", []))
     for row in cfg.get("scoped-resolver", []):

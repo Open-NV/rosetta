@@ -866,5 +866,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
     "assumption": "IOS 15 Multi-VRF/L3VPN-style VRF candidate with synthetic route distinguisher and targets. Provider-side MPLS/BGP transport and route exchange are intentionally not configured.",
     "native": "ip vrf LAB-CUST\n rd 64512:120\n route-target export 64512:120\n route-target import 64512:120\ninterface GigabitEthernet0/0\n ip vrf forwarding LAB-CUST\n ip address 192.0.2.1 255.255.255.0"
+  },
+  {
+    "id": "ios-cdp-suppression",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html",
+    "assumption": "The global setting suppresses discovery even with an explicit per-port setting. Confirm actual command retention and later re-enable behavior on the release.",
+    "native": "no cdp run\ninterface GigabitEthernet0/1\n cdp enable\n"
+  },
+  {
+    "id": "ios-cdp-v1-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp run\nno cdp advertise-v2\ncdp timer 30\ncdp holdtime 120\ninterface GigabitEthernet0/1\n no cdp enable\n"
+  },
+  {
+    "id": "ios-cdp-v2-edge",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_1525e_cdp_cg.html",
+    "assumption": "Assume discovery enabled on trusted links and explicitly disabled at this edge. Check the advertised version, intervals, remaining neighbor lifetime and edge suppression with a peer.",
+    "native": "cdp run\ncdp advertise-v2\ncdp timer 60\ncdp holdtime 180\ninterface GigabitEthernet0/1\n no cdp enable\n"
+  },
+  {
+    "id": "ios-loopback-host-route",
+    "feature": "loopback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-cfg-vir-if.pdf#page=7",
+    "assumption": "Numbered IPv4 loopback with a host prefix. The routing protocol and source-interface selection are separate settings.",
+    "native": "interface Loopback105\n description LAB-ID\n ip address 192.0.2.105 255.255.255.255\n"
+  },
+  {
+    "id": "ios-linksec-explicit-exclusion",
+    "feature": "macsec-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html",
+    "assumption": "Negative policy case. Explicit unprotected operation is intentionally distinguished from an omitted policy and is unsuitable for a link requiring confidentiality.",
+    "native": "interface GigabitEthernet1/0/9\n authentication linksec policy must-not-secure\n"
   }
 ]

@@ -702,6 +702,87 @@
     "syntax_sha256": "bf675040d89dd242aa4ec437a1186aaab866a24281baa0438df4ed373305500e",
     "typed": null
   },
+  "ios-cdp-suppression": {
+    "native_sha256": "ffb915a12e1d1c832ea6eaab25a7dcfcb26708903311514cb00c5daee8577866",
+    "statements": 3,
+    "syntax_sha256": "657a3b32e8d58f716dbe5f19a8d7bc6d96678d2f3cffe74c1136ad1bf5fa2d8d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": true,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  "ios-cdp-v1-edge": {
+    "native_sha256": "a3c31ffb370c356f05511ae8994c53cc1f33498a471ac81d01d88f1eee092b8f",
+    "statements": 6,
+    "syntax_sha256": "016f3191c10277a92703b375d6343a4857ce902b6d923a2524dadfb0dc5572ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 120,
+            "cdp-timer": 30,
+            "cdp-version": 1
+          }
+        }
+      }
+    }
+  },
+  "ios-cdp-v2-edge": {
+    "native_sha256": "f89216f8972c245e24c121844792dad77bb5552b3478f9e9de1033496a8aa8c8",
+    "statements": 6,
+    "syntax_sha256": "49d40d4800ab7c9503ed6ff562ed71a77f23531edf3749c1c41277e7ef388729",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "cdp-enabled": false,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "cdp-enabled": true,
+            "cdp-holdtime": 180,
+            "cdp-timer": 60,
+            "cdp-version": 2
+          }
+        }
+      }
+    }
+  },
   "ios-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
@@ -1169,6 +1250,49 @@
     "statements": 3,
     "syntax_sha256": "74abf2a6d76d03f3d6f1571b3bfe5b522c50c0e437df61eb394bf907ce1397e4",
     "typed": null
+  },
+  "ios-linksec-explicit-exclusion": {
+    "native_sha256": "b3b0faec6ab3bb8edd4ffbb0e135c78a39fbe24b9eddb3b281cab829dea93e15",
+    "statements": 2,
+    "syntax_sha256": "fbc618264e2fb1d1be794172bd76ddaa64cf565db9d858a884be2878024972f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "linksec-policy": "must-not-secure",
+                "name": "GigabitEthernet1/0/9"
+              },
+              "name": "GigabitEthernet1/0/9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-loopback-host-route": {
+    "native_sha256": "c2520b8b5e8cf4b6064270805fe69bba979e892ed8928178074ba226d0ca814a",
+    "statements": 3,
+    "syntax_sha256": "9fef728743bdb4e31ffc726087d4d44b44ce339128172f8547178fd06d88a3f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.105/32"
+                ],
+                "description": "LAB-ID",
+                "name": "Loopback105"
+              },
+              "name": "Loopback105"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-mab-access-port": {
     "native_sha256": "481c739a6fc3ee6ddc987efda33f9b391a199a9fce68f9753d36b094ac4e63b1",
@@ -1686,7 +1810,21 @@
     "native_sha256": "ef0e94ffcae05caab6755ebdd6d41bb553e5906b6c6697033b042435597b1953",
     "statements": 2,
     "syntax_sha256": "4177542d664bf64769545df78b8c52ee73d60426c46a6ccd5398e37e261115eb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "spanning-tree-mode": "rapid-pvst",
+            "vlan-priority": [
+              {
+                "priority": 8192,
+                "vlan-id": 120
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-svi": {
     "native_sha256": "99097e9bad8aeb247db58fc4f26d4bb6b2536cf52887c6aa32d98350b8d3ea25",

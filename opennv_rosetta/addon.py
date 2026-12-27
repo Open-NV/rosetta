@@ -44,7 +44,7 @@ def _opening(parents, line):
     if not parents:
         if any(re.fullmatch(pattern, line) for pattern in ROOT_MODES):
             return "exit"
-        if not line.startswith(GLOBAL_LEAVES):
+        if line not in {"cdp run", "no cdp run"} and not line.startswith(GLOBAL_LEAVES):
             raise ConfigError("Unsupported top-level CLI add-on command")
     elif len(parents) == 1:
         if parents[0].startswith(("router bgp ", "vrf definition ")) and line.startswith(
