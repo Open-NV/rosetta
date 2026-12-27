@@ -79,6 +79,37 @@ def image_evidence(rows):
     return indexed
 
 
+def hardware_cases(platform):
+    return json.loads((BASE / f"fixtures/hardware/{platform}.json").read_text())
+
+
+def hardware_plan():
+    plan = [
+        "# Hardware and controller qualification cases",
+        "",
+        "These synthetic examples come from documentation. None has passed physical or controller testing. The [matrix](matrix.csv) links each case to a feature. An offline syntax fingerprint preserves the initial interpretation. It cannot certify vendor acceptance.",
+        "",
+        "Each platform links to its native snippets. Review the exact release, mode, dependencies and safety impact before use. Some examples are EXEC settings, incomplete stanzas or centralized policy. Never apply the file as a batch. Changes to ports, stack roles, TCAM, clocking, power and controller policies may interrupt service.",
+        "",
+    ]
+    for platform in PLATFORMS:
+        plan.extend([f"## [{platform}](../fixtures/hardware/{platform}.json)", ""])
+        for case in hardware_cases(platform):
+            plan.extend(
+                [
+                    f"### {case['id']}",
+                    "",
+                    f"**{case['feature']}** · {case['scope']} · [Reference]({case['source']})",
+                    "",
+                    case["assumption"],
+                    "",
+                    f"**Verification required**  {case['verification']}",
+                    "",
+                ]
+            )
+    return "\n".join(plan)
+
+
 def matrix(rows):
     """One row per platform/family. Link only explicit primary coverage."""
     with (BASE / "inventory/research-map.psv").open() as stream:
@@ -101,10 +132,11 @@ def matrix(rows):
             "typed_research",
             "candidate_only_research",
             "inspect_only_research",
+            "hardware_or_controller_cases",
         )
     )
     for platform in PLATFORMS:
-        indexed = defaultdict(lambda: [[], [], [], []])
+        indexed = defaultdict(lambda: [[], [], [], [], []])
         for case in json.loads((BASE / f"fixtures/typed/{platform}.json").read_text()):
             indexed[typed_feature(case)][0].append(case["id"])
         for case_id, case in json.loads(
@@ -112,9 +144,11 @@ def matrix(rows):
         ).items():
             column = 1 if case["typed"] is not None else 2 if "xr_session" in case else 3
             indexed[mapping.pop(case_id)][column].append(case_id)
+        for case in hardware_cases(platform):
+            indexed[case["feature"]][4].append(case["id"])
         for row in rows:
             feature = row["feature"]
-            ids = indexed.pop(feature, [[], [], [], []])
+            ids = indexed.pop(feature, [[], [], [], [], []])
             observed = observations[platform, feature]
             writer.writerow(
                 (

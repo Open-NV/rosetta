@@ -1,0 +1,56 @@
+[
+  {
+    "id": "iosxe-sdwan-c8200-system-identity",
+    "feature": "Mode and onboarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Values are synthetic. System IP must be unique, site ID must match the intended site, and organization-name must exactly match the certificate organization. The Validator DNS name must resolve to a reachable approved service.",
+    "native": "system\n system-ip 10.255.0.21\n site-id 201\n organization-name LAB-OVERLAY\n vbond validator.lab.example\n",
+    "scope": "Cisco Catalyst C8200L-1N-4T physical cEdge, IOS XE Catalyst SD-WAN 17.15.x. Identity is centrally managed with Cisco SD-WAN Manager 20.x",
+    "verification": "On the controller, the device appears with the intended system IP and site ID after authentication. On the cEdge, show sdwan control local-properties matches the synthetic identity. Certificate and controller acceptance require the real managed overlay."
+  },
+  {
+    "id": "iosxe-sdwan-c8200-bootstrap-transport",
+    "feature": "Transport VPN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html",
+    "assumption": "This is the cEdge IOS XE transport portion of a minimum bootstrap. Device certificate trust, authorized chassis/serial identity, WAN reachability, and Manager claim/template attachment are required externally. No credentials or certificate contents are included.",
+    "native": "system\n system-ip 10.255.0.22\n site-id 202\n organization-name LAB-OVERLAY\n vbond validator.lab.example\n!\ninterface GigabitEthernet0/0/0\n ip address dhcp\n no shutdown\n!\nsdwan\n interface GigabitEthernet0/0/0\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n",
+    "scope": "Cisco Catalyst C8200L-1N-4T physical cEdge WAN port, IOS XE Catalyst SD-WAN 17.15.x. Bootstrap and claim handled by Cisco SD-WAN Manager 20.x",
+    "verification": "On the controller, the claimed device completes its bootstrap/template workflow. On the cEdge, show sdwan control connections reports an authenticated control connection. Show sdwan running-config confirms transport configuration. Physical DHCP and link negotiation require the C8200L port and reachable WAN."
+  },
+  {
+    "id": "iosxe-sdwan-c8200-tloc-extension",
+    "feature": "TLOC extension",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/tloc-extension.html",
+    "assumption": "TLOC extension is a physical, same-site cEdge peer design. The selected interface names must exist on the C8200L SKU/module. The paired router, link, address plan, and transport reachability are external prerequisites.",
+    "native": "sdwan\n interface GigabitEthernet0/0/3\n  tloc-extension GigabitEthernet0/0/2\n",
+    "scope": "Cisco Catalyst C8200L-1N-4T physical cEdge with two connected Ethernet ports, IOS XE Catalyst SD-WAN 17.15.x",
+    "verification": "On the cEdge, show sdwan running-config confirms the extension and show sdwan omp tlocs reports the extended TLOC. On hardware, both C8200L ports and the same-site peer link must be present and operational."
+  },
+  {
+    "id": "iosxe-sdwan-controller-aar-policy",
+    "feature": "Application-aware routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html",
+    "assumption": "This policy payload is authored and activated on Cisco SD-WAN Controller/Manager for IOS XE cEdge sites. The policy applies to service-to-WAN traffic and requires overlay BFD tunnel measurements.",
+    "native": "policy\n sla-class LAB-SLA latency 100 loss 2\n !\n app-route-policy LAB-AAR\n  vpn-list LAB-VPN\n   sequence 10\n    match\n     protocol 6\n    !\n    action sla-class LAB-SLA strict\n   !\n  !\n !\n lists\n  vpn-list LAB-VPN vpn 10\n  site-list LAB-SITES site-id 201\n!\napply-policy\n site-list LAB-SITES app-route-policy LAB-AAR\n",
+    "scope": "Controller-managed application-aware routing for Cisco Catalyst C8200L-1N-4T cEdge, IOS XE Catalyst SD-WAN 17.15.x and Cisco SD-WAN Control Components 20.x",
+    "verification": "On the controller, LAB-AAR is valid, activated, and attached to site 201. On the cEdge, show sdwan policy app-route-policy-filter and BFD tunnel SLA state show policy receipt and path measurements. Path selection needs a live overlay with service-side traffic."
+  },
+  {
+    "id": "iosxe-sdwan-controller-omp-preference",
+    "feature": "Central control policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/centralized-policy.html",
+    "assumption": "Centralized OMP control policy is configured on the Cisco SD-WAN Controller and is not downloaded as local cEdge policy configuration. Site, prefix, and preference values are synthetic. Policy direction changes which controller route table is affected.",
+    "native": "policy\n lists\n  site-list LAB-SITES site-id 201\n  prefix-list LAB-PREFIXES ip-prefix 203.0.113.0/24\n !\n control-policy LAB-PREFER\n  sequence 10\n   match route\n    prefix-list LAB-PREFIXES\n   !\n   action accept\n    set preference 200\n   !\n  !\n  default-action accept\n !\n!\napply-policy\n site-list LAB-SITES control-policy LAB-PREFER out\n",
+    "scope": "Controller-managed OMP route policy for Cisco Catalyst C8200L-1N-4T cEdge sites, IOS XE Catalyst SD-WAN 17.15.x and Cisco SD-WAN Control Components 20.x",
+    "verification": "On the controller, LAB-PREFER is valid and attached outbound to site 201. On the cEdge, show sdwan omp routes for 203.0.113.0/24 displays the resulting preference after OMP updates arrive. Route state requires connected controllers and peers."
+  },
+  {
+    "id": "iosxe-sdwan-c8200-physical-negotiation",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "IOS XE cEdge interface support is constrained by the physical platform, installed module, and transceiver. This sample retains autonegotiation. It does not imply every C8200L port or optic supports every rate.",
+    "native": "interface GigabitEthernet0/0/2\n negotiation auto\n no shutdown\n",
+    "scope": "Cisco Catalyst C8200L-1N-4T onboard physical Ethernet/SFP port, IOS XE Catalyst SD-WAN 17.15.x",
+    "verification": "On hardware, show interfaces GigabitEthernet0/0/2 reports operational speed, duplex, transceiver, and link state on the physical router. On the controller, the interface's transport or service role is present in the managed device configuration."
+  }
+]

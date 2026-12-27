@@ -1,0 +1,65 @@
+[
+  {
+    "id": "vyos-ethernet-rate-and-duplex",
+    "feature": "Port speed and duplex",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The NIC, PHY, and connected peer must all support the selected rate and full duplex. The path and arity are validated against the pinned VyOS model. Hardware value ranges still require driver confirmation.",
+    "native": "set interfaces ethernet eth0 speed 10000\nset interfaces ethernet eth0 duplex full",
+    "scope": "VyOS rolling 1.5.x on a physical Ethernet NIC whose driver advertises 10G full-duplex support",
+    "verification": "On hardware, show interfaces ethernet eth0 and ethtool eth0 report 10G/full and an operational link with a matching peer."
+  },
+  {
+    "id": "vyos-ethernet-ring-buffers",
+    "feature": "Buffers and WRED",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "RX and TX ring values depend on NIC and driver limits. The model validates path arity, not supported ring sizes. Choose values from ethtool -g for the exact device.",
+    "native": "set interfaces ethernet eth0 ring-buffer rx 2048\nset interfaces ethernet eth0 ring-buffer tx 2048",
+    "scope": "VyOS rolling 1.5.x on a physical NIC with configurable RX and TX descriptor rings",
+    "verification": "On hardware, ethtool -g eth0 reports current RX/TX ring sizes matching the configured values, subject to driver-supported maxima."
+  },
+  {
+    "id": "vyos-ethernet-pause-frames-disabled",
+    "feature": "Ethernet pause",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The interface-level flag disables IEEE 802.3x flow control. Both link ends and congestion behavior must be considered. The config model validates the flag path only.",
+    "native": "set interfaces ethernet eth0 disable-flow-control",
+    "scope": "VyOS rolling 1.5.x on a physical Ethernet NIC and link partner with controllable pause-frame behavior",
+    "verification": "On hardware, ethtool -a eth0 or driver-specific PHY state confirms pause RX/TX is disabled after configuration."
+  },
+  {
+    "id": "vyos-ethernet-packet-offloads",
+    "feature": "NIC offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "TSO, GSO, and GRO support depends on NIC and driver. LRO is omitted because VyOS documents forwarding and bridge risks when receive aggregation alters packet headers.",
+    "native": "set interfaces ethernet eth0 offload tso\nset interfaces ethernet eth0 offload gso\nset interfaces ethernet eth0 offload gro",
+    "scope": "VyOS rolling 1.5.x kernel dataplane on a physical NIC driver supporting the selected offload flags",
+    "verification": "In the NIC driver, ethtool -k eth0 reports the selected TSO, GSO, and GRO features enabled. Driver capability and packet forwarding behavior require the real NIC."
+  },
+  {
+    "id": "vyos-ethernet-switchdev-mode",
+    "feature": "NIC offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Switchdev mode is only supported by compatible physical NICs and switchdev-capable drivers. It changes the forwarding path. This is not a generic NIC offload toggle.",
+    "native": "set interfaces ethernet eth1 switchdev",
+    "scope": "VyOS rolling 1.5.x kernel dataplane on a switchdev-compatible physical NIC and driver",
+    "verification": "On hardware, the driver and devlink report switchdev mode and representor ports for the selected physical device."
+  },
+  {
+    "id": "vyos-hardware-flowtable-offload",
+    "feature": "Hardware flow offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "This is Linux kernel flowtable hardware offload, not VPP. Every interface in the flowtable must support hardware offload and have hw-tc-offload enabled. Only supported connection actions can remain in hardware.",
+    "native": "set interfaces ethernet eth0 offload hw-tc-offload\nset firewall flowtable LAB-HW interface eth0\nset firewall flowtable LAB-HW offload hardware",
+    "scope": "VyOS rolling 1.5.x kernel dataplane with a NIC/driver supporting hardware TC flow offload",
+    "verification": "On hardware, driver and flowtable counters show eligible established connections offloaded. Unsupported match/action combinations may fall back to CPU forwarding."
+  },
+  {
+    "id": "vyos-vpp-dpdk-queue-resources",
+    "feature": "VyOS VPP",
+    "source": "https://docs.vyos.io/en/rolling/vpp/configuration/dataplane/interface.html",
+    "assumption": "The interface must be an Ethernet device supported by VyOS VPP/DPDK. Queue count must fit enabled worker cores and NIC capabilities. Hugepages and CPU isolation are configured and rebooted in a separate prior step. They cannot be introduced in the same commit as VPP configuration. No unsupported-NIC bypass is used.",
+    "native": "set vpp settings interface eth2 num-rx-queues 2\nset vpp settings interface eth2 num-tx-queues 2\nset vpp settings interface eth2 num-rx-desc 1024\nset vpp settings interface eth2 num-tx-desc 1024",
+    "scope": "VyOS rolling 1.5.x VPP dataplane on a validated DPDK NIC, for example Intel E810 PCI ID 8086:1592",
+    "verification": "On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host."
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "iosxe-sdwan-c8200-bootstrap-transport": {
+    "native_sha256": "8fbba284e13cf1f85cee9f48de559f17ca12ada9c62dd0ada30dac3ee5d3fe3c",
+    "statements": 13,
+    "syntax_sha256": "f3e4422cecbf37de584bba6a122e44439104af91fbd544280fbbc8e7fa9acdcf",
+    "typed": null
+  },
+  "iosxe-sdwan-c8200-physical-negotiation": {
+    "native_sha256": "a2f2d51bead983b2b92bf966b788f48667f93e38d4134cb9cbc3a098ffc3ba3b",
+    "statements": 3,
+    "syntax_sha256": "56997adecab6915b614e12e88adc6544db8a8aea469c260ccabaa37a3fc9c680",
+    "typed": null
+  },
+  "iosxe-sdwan-c8200-system-identity": {
+    "native_sha256": "eb87976c889fb5305f3f36cf8163adfddee5dc2a73aea576a84570ab15b5f5f7",
+    "statements": 5,
+    "syntax_sha256": "1221f67852f42e89836ddb7685f66a290e2edd6f9915b9f7f62a6c47caa6a0ce",
+    "typed": null
+  },
+  "iosxe-sdwan-c8200-tloc-extension": {
+    "native_sha256": "be296e14eadf4a66be8b32b3ab0a4705456ee5c8dca12b5b967b7ce22e7b9fa0",
+    "statements": 3,
+    "syntax_sha256": "c765b293d6ce4059bff008beddb60bd11eb00870f631ae80e847f0a1d07368c1",
+    "typed": null
+  },
+  "iosxe-sdwan-controller-aar-policy": {
+    "native_sha256": "2497e33b88e549d100e9013de90c73b56f731cfd046a2d39afb725f91846b260",
+    "statements": 13,
+    "syntax_sha256": "925879c02667e509d316b00240c5a996e82e100bf688f216da4b26420619a546",
+    "typed": null
+  },
+  "iosxe-sdwan-controller-omp-preference": {
+    "native_sha256": "4ae628a05ebecb0492d565dc7aa15e074da1c817b3d533504a048109f5695fae",
+    "statements": 13,
+    "syntax_sha256": "04b1964c13509cefb400d1c608f6299dcd42d725ee6ca101e3dd0016fae00502",
+    "typed": null
+  }
+}

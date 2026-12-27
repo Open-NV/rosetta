@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eos-7050-ptp-boundary-clock",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-setting-the-ptp-mode",
+    "assumption": "PTP profiles and timestamping are model-specific. A boundary clock requires compatible hardware ports and a reachable upstream timing peer.",
+    "native": "ptp mode boundary\ninterface Ethernet1\n ptp enable",
+    "scope": "Arista DCS-7050X3 PTP-capable ports, EOS 4.37.1F",
+    "verification": "show ptp reports boundary mode and selected port state. Clock lock requires a physical PTP source."
+  },
+  {
+    "id": "eos-7050-pfc-priority",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "PFC requires compatible ASIC queue mapping and peer negotiation. The selected no-drop priority is a lab value and must align at both ends.",
+    "native": "interface Ethernet1\n priority-flow-control on\n priority-flow-control priority 3 no-drop",
+    "scope": "Arista DCS-7050X3 lossless Ethernet port, EOS 4.37.1F",
+    "verification": "show interfaces priority-flow-control reports priority 3 enabled and operational counters on a connected PFC-capable peer."
+  },
+  {
+    "id": "eos-7280-tcam-copy",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2847",
+    "assumption": "The command creates a new TCAM profile from the default on supporting ASICs. Activation is a separate operation.",
+    "native": "hardware tcam\n profile LAB-COPIED-DEFAULT copy default",
+    "scope": "Arista DCS-7280SE or DCS-7500E, EOS 4.37.1F",
+    "verification": "show hardware tcam profile reports the named profile as configured. It remains inactive until a platform-specific system profile is selected."
+  },
+  {
+    "id": "eos-720xp-poe-power-limit",
+    "feature": "PoE",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=1386",
+    "assumption": "PoE is present only on selected Arista access switch models. The nominal cap is bounded by IEEE negotiation and available chassis power.",
+    "native": "interface Ethernet5\n poe limit 10 watts",
+    "scope": "Arista DCS-720XP PoE-capable access port, EOS 4.37.1F",
+    "verification": "show power over ethernet interface Ethernet5 reports configured limit, PD class, and actual draw with a powered device connected."
+  },
+  {
+    "id": "eos-7050-layer1-breakout",
+    "feature": "Breakout and lanes",
+    "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.15.0F-Manual.pdf#page=437",
+    "assumption": "Available profiles depend on SKU and port group. A profile change can rename interfaces and disrupt dependent configuration.",
+    "native": "hardware port-group 1 select Et15/1-4",
+    "scope": "Legacy Arista port group with selectable Ethernet lanes, EOS 4.15.0F",
+    "verification": "show hardware port-group reports the selected port group mode and corresponding active ports after the forwarding agent restarts."
+  },
+  {
+    "id": "eos-7280-fec-capability",
+    "feature": "Optics and PHY",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=1247",
+    "assumption": "Open FEC is only applicable to supported 400GBASE-ZR coherent optics. Both ends need a compatible mode and the interface must support the option.",
+    "native": "interface Ethernet4/1\n error-correction encoding open",
+    "scope": "Arista DCS-7280CR3-36S 400GBASE-ZR coherent port, EOS 4.37.1F",
+    "verification": "show interfaces Ethernet4/1 hardware reports O-FEC capability and active encoding with a compatible coherent optic installed."
+  }
+]

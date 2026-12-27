@@ -1,0 +1,38 @@
+{
+  "nxos-n9k-breakout-4x10": {
+    "native_sha256": "299a469fc4ac9c4893ce291160e8d6384937bf617efae8ff73a52631b644abd8",
+    "statements": 1,
+    "syntax_sha256": "683c4d9950957f7abb09e6472bcbfd295b63a219f944f49a569dce4dd00ab13e",
+    "typed": null
+  },
+  "nxos-n9k-pfc-on": {
+    "native_sha256": "130e2ab6df5c1692edb5303ba96c5b5c49f3486f5560c40001a1feb4a7f1eb38",
+    "statements": 2,
+    "syntax_sha256": "1d52cd919ea8314268bc65614223ff2831defac7fa55929a2dcb1a15f1d4a6b1",
+    "typed": null
+  },
+  "nxos-n9k-port-fec-assertion": {
+    "native_sha256": "a3d23974ee3479efb70ad5184c756bdcd874d4fa863c8808147216711e2afd39",
+    "statements": 2,
+    "syntax_sha256": "4b9ad6b1250a28beca594eeee4f9879ae04d10592f80ef91b5c83a06fb62d9df",
+    "typed": null
+  },
+  "nxos-n9k-tcam-egress-racl": {
+    "native_sha256": "cf1140eea9e0cbad1a004538b440e4789dad8ec07fa993911c4d39be02a4eb28",
+    "statements": 1,
+    "syntax_sha256": "c2513204643c61b640e2c7a7a56b687f0c7ccb3e41448459f6815df65f8dfac8",
+    "typed": null
+  },
+  "nxos-n9k-vpc-domain-priority": {
+    "native_sha256": "dfd13996acfabfff6e0c39038ad4b9603893590644e518d130b2a7e642227ca2",
+    "statements": 2,
+    "syntax_sha256": "64904270ec8bd390555cd936f8157fcfe2cc408305c3641df2e1b8640134ebf6",
+    "typed": null
+  },
+  "nxos-n9k-wred-queue-policy": {
+    "native_sha256": "f2e30b6cd679e91491f65edd7ccb74bcb2a85f6f169d6def52265990d18780e6",
+    "statements": 3,
+    "syntax_sha256": "bae54968faf498a5f74d5040bbc570486cafd9caf79c4a176fc0474357c4d349",
+    "typed": null
+  }
+}

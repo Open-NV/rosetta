@@ -39,6 +39,9 @@ Interfaces|Administrative state|Shutdown, no shutdown, disable, absence, inherit
 Interfaces|Frame size|System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead|P|P|C|P|P|P|P|V
 Interfaces|Port speed and duplex|Autonegotiation, advertise sets, forced mode and partner mismatch|H|H|H|H|H|H|H|H
 Interfaces|Optics and PHY|Media type, DOM, laser controls, FEC, polarity and signal loss|H|H|H|H|H|H|H|H
+Interfaces|Ethernet pause|Transmit and receive control, advertisement, peer response and pause counters|H|H|?|H|H|H|H|H
+Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capability and packet captures|?|?|?|?|?|?|?|H
+Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|?|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|?|?|?|H|?|-
 Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|?|H|H|H|H|-

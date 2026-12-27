@@ -1,0 +1,38 @@
+{
+  "iosxe-c9300-breakout-4x10": {
+    "native_sha256": "f66edd4d0c58017364059469606d41da4a5eb3d5b3c0f0c5b2632fb28ce22651",
+    "statements": 1,
+    "syntax_sha256": "1ca84a823dca18dc6ddaf5288d305e81f800da3b54e547d60ad1209d8c7cbfba",
+    "typed": null
+  },
+  "iosxe-c9300-egress-queue-view": {
+    "native_sha256": "41c9bb3d916511cfc5bd5383c087b13a4f089c1203248121174c3a9dc1f2c83d",
+    "statements": 3,
+    "syntax_sha256": "4e0995c29b1cdbc8cbf290dd6af927927906224af88f3b60e6e7370ace8ec5bb",
+    "typed": null
+  },
+  "iosxe-c9300-poe-cap": {
+    "native_sha256": "e68f610d98a1c01f449d799d5eb6a0358d166c10633d940009473bbe2dc095c4",
+    "statements": 2,
+    "syntax_sha256": "1b086cb8b1f6874bea1c577721dee01837a635bfc4bf4c3cdb2828c4bd56ff89",
+    "typed": null
+  },
+  "iosxe-c9300-port-autoneg": {
+    "native_sha256": "72719694ee6c28e5a59d6623fbd2e70fca0b9f78b820fc0c4301971c29d5c3be",
+    "statements": 2,
+    "syntax_sha256": "650f0d780100b60d68843602d0cddb2f7cb9ef0e21f00595d23c060f7ead2968",
+    "typed": null
+  },
+  "iosxe-c9300-ptp-boundary": {
+    "native_sha256": "a2b9fbc66d6f39ddcfeacc6cb1b75592b3a81f998d14d53ff046d7b9904164d1",
+    "statements": 3,
+    "syntax_sha256": "3f0e7ab6128e473026b86b633ac43e9d92a6daa1e9cb1df0e9d77006b6522429",
+    "typed": null
+  },
+  "iosxe-c9300-stackwise-priority": {
+    "native_sha256": "3f2932eb6857d3043477173d1c61c35e49c10119c7c7c138c779565727863663",
+    "statements": 1,
+    "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
+    "typed": null
+  }
+}

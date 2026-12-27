@@ -1,0 +1,38 @@
+{
+  "eos-7050-layer1-breakout": {
+    "native_sha256": "8a76740d127ab119698906cff8bc5476a0489742ca17a418507199e9305c050b",
+    "statements": 1,
+    "syntax_sha256": "1d6a25f8c58ae07bdce57428ba2fb0044dc47b3c8e73cca9d9c0321fe650cf0c",
+    "typed": null
+  },
+  "eos-7050-pfc-priority": {
+    "native_sha256": "c07fda46d0a565084206934e8ea05f94ad3326851b22b4a7f8d6e17ee2daf5e1",
+    "statements": 3,
+    "syntax_sha256": "2c07d62319c23c27a9d226686690fee5a54e2cfc999bafc03a727bfd9f2429ca",
+    "typed": null
+  },
+  "eos-7050-ptp-boundary-clock": {
+    "native_sha256": "1123201431276268b13f40d3d9c0199c5e0dcca550d6444f99a6289284569eda",
+    "statements": 3,
+    "syntax_sha256": "c6a81a145c147c145891a15c8504e9640549580e58f3905855dae77bd5f81efb",
+    "typed": null
+  },
+  "eos-720xp-poe-power-limit": {
+    "native_sha256": "c354f35b726c6e94c1c42f0d11d6520b7bce833f5239dbf8ad77b61498cd7e10",
+    "statements": 2,
+    "syntax_sha256": "3e7e1308c20c25518ed9d9959668d6cf4546434f92c126a027c2a10318a0e50e",
+    "typed": null
+  },
+  "eos-7280-fec-capability": {
+    "native_sha256": "9941d9c45eb3f1ae6bc41e0248dc6ba4e7630c6208a280b0598a63fa09531e78",
+    "statements": 2,
+    "syntax_sha256": "d326e4ad54016b94fd61027ea8b4541c1ed0c7f75f27499f66d42ea2fd1db0b8",
+    "typed": null
+  },
+  "eos-7280-tcam-copy": {
+    "native_sha256": "5035041eaba5572650234546477682ce0ec2c2e10e3f05afc19ab89a938999e9",
+    "statements": 2,
+    "syntax_sha256": "fe313425b72a2189b60a9cdc01ca38f074a83136485854f56774b5016dfb4fce",
+    "typed": null
+  }
+}

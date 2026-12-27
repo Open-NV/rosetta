@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ios-3750x-stack-priority",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "Synthetic member numbering. The command is specific to Catalyst 3750-X stacks and affects a future master election, not the active master immediately.",
+    "native": "switch 2 priority 14",
+    "scope": "Cisco Catalyst 3750-X StackWise Plus, IOS 15.2(4)E",
+    "verification": "show switch reports member 2 with priority 14. Physical stack membership and election behavior require a stack."
+  },
+  {
+    "id": "ios-3750x-sdm-access-profile",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsdm.html",
+    "assumption": "SDM profiles and available resources vary by exact model and license. Changing a profile requires a reload to take effect.",
+    "native": "sdm prefer access",
+    "scope": "Cisco Catalyst 3750-X, IOS 15.0(2)SE",
+    "verification": "show sdm prefer reports access as the configured profile. Forwarding resource allocation must be checked on the hardware after reload."
+  },
+  {
+    "id": "ios-3750x-poe-budget-cap",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/12-2_53_se/command/reference/3750xcr/cli1.html",
+    "assumption": "The synthetic 7 W cap is only meaningful on a PoE-capable port. Actual allocation is negotiated with the powered device and constrained by chassis budget.",
+    "native": "interface GigabitEthernet1/0/2\n power inline auto max 7000",
+    "scope": "Cisco Catalyst 3750-X PoE+ access port, IOS 12.2(53)SE2",
+    "verification": "show power inline GigabitEthernet1/0/2 reports the configured limit and negotiated draw when a compatible powered device is attached."
+  },
+  {
+    "id": "ios-3750x-port-speed-duplex",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html",
+    "assumption": "Gigabit copper capabilities differ from SFP and other port types. This forced setting is a synthetic compatibility case, not a recommended general default.",
+    "native": "interface GigabitEthernet1/0/1\n speed 1000\n duplex full",
+    "scope": "Cisco Catalyst 3750-X 10/100/1000BASE-T port, IOS 15.0(2)SE",
+    "verification": "show interfaces GigabitEthernet1/0/1 reports 1000 Mb/s full duplex with a compatible peer."
+  },
+  {
+    "id": "ios-3750x-egress-queue-shape",
+    "feature": "Shaping and scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/command/reference/CR_3750X/cli3.html",
+    "assumption": "SRR weights are platform-specific hardware scheduler values. This fixture selects a modest synthetic ratio and must be validated against the queue map.",
+    "native": "interface GigabitEthernet1/0/3\n srr-queue bandwidth shape 10 0 0 0",
+    "scope": "Cisco Catalyst 3750-X egress queues, IOS 15.2(2)E",
+    "verification": "show mls qos interface GigabitEthernet1/0/3 queueing confirms queue weights and shaped scheduling on hardware."
+  },
+  {
+    "id": "ios-3750x-udld-aggressive",
+    "feature": "Link detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_3750x_3560x_cg/b_1524e_consolidated_3750x_3560x_cg_chapter_0100111.html",
+    "assumption": "Aggressive UDLD is suitable only when both ends support UDLD and the port role is understood. This synthetic case tests configuration/readback only.",
+    "native": "interface GigabitEthernet1/0/4\n udld port aggressive",
+    "scope": "Cisco Catalyst 3750-X fiber uplink, IOS 15.2(4)E",
+    "verification": "show udld GigabitEthernet1/0/4 reports the port enabled and its neighbor state when a compatible fiber peer is present."
+  }
+]

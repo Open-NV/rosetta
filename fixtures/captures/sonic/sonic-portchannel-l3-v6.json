@@ -1,0 +1,45 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-portchannel-l3-v6",
+  "status": "passed",
+  "input_sha256": "f38c6cb625353be166399384b2e065c29ba0e476b00140edeaa372da2e14e864",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "07b0b1a0c25ee58a97959932c46ac11afcce4982",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "method": [
+      "fresh CONFIG_DB flush for this case",
+      "set CONFIG_DB_INITIALIZED=1 for the source read connector",
+      "sonic-cfggen -j fixture --write-to-db",
+      "sonic-cfggen -d --print-data",
+      "strict equality for every supplied fixture field"
+    ]
+  },
+  "expected_config": {
+    "PORTCHANNEL_INTERFACE": {
+      "PortChannel10|2001:db8:10::1/64": {}
+    }
+  },
+  "sanitized_readback_config": {
+    "PORTCHANNEL_INTERFACE": {
+      "PortChannel10|2001:db8:10::1/64": {}
+    }
+  },
+  "issues": []
+}

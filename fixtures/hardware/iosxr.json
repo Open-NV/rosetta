@@ -1,0 +1,56 @@
+[
+  {
+    "id": "iosxr-ncs5500-ptp-clock",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx.pdf#page=183",
+    "assumption": "A telecom boundary clock requires a compatible timing profile and physical timestamp support on the selected ports.",
+    "native": "ptp\n clock profile g.8275.1 clock-type T-BC\n domain 24",
+    "scope": "Cisco NCS 5500 with PTP-capable line card, IOS XR 24.x",
+    "verification": "show ptp clock reports the configured domain and locked state after a compatible timing source is connected."
+  },
+  {
+    "id": "iosxr-ncs5500-breakout-4x25",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/b-ncs5500-interfaces-cli-reference.pdf#page=84",
+    "assumption": "Port-range and mode must match the exact NCS 5500 optics and line-card lane map. Applying a breakout changes physical interface inventory.",
+    "native": "hw-module port-range 0 1 location 0/RP0/CPU0 mode 4x25",
+    "scope": "Cisco NCS 5500 100G-capable line card, IOS XR 25.x",
+    "verification": "show interfaces brief lists four 25G child ports after the line card applies the preconfiguration."
+  },
+  {
+    "id": "iosxr-ncs6000-standard-fec",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-7-2/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-72x.pdf#page=164",
+    "assumption": "FEC availability is constrained by line card, port speed, and optic. Standard FEC is only a candidate where the hardware supports it.",
+    "native": "interface HundredGigE0/0/0/0\n fec standard",
+    "scope": "Cisco NCS 6000 100G interface, IOS XR 7.2.x",
+    "verification": "show controllers HundredGigE0/0/0/0 phy reports the active FEC mode and error counters on the real PHY."
+  },
+  {
+    "id": "iosxr-cisco8000-pfc",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular_qos/modular-qos-config-cisco8000/wrapper-qos-pfc/configurable-ecn-threshold-and-marking-probability-values.html",
+    "assumption": "Assumes an applicable hardware PFC profile has already been selected. Requires compatible queue mapping, peer and line card.",
+    "native": "interface HundredGigE0/0/0/0\n priority-flow-control mode on",
+    "scope": "Cisco 8000 physical Ethernet interface, IOS XR 24.x",
+    "verification": "show controllers priority-flow-control interface HundredGigE0/0/0/0 reports enabled priorities and hardware counters."
+  },
+  {
+    "id": "iosxr-c8000-carrier-delay",
+    "feature": "Link detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/ethernet-interfaces-overview/carrier-delay-on-physical-interfaces.html",
+    "assumption": "Carrier-delay changes link-state propagation timing, not physical failure detection itself. Values must be validated against the routing convergence target.",
+    "native": "interface HundredGigE0/0/0/0\n carrier-delay up 200 down 200",
+    "scope": "Cisco 8000 physical Ethernet interface, IOS XR 24.x",
+    "verification": "show interfaces HundredGigE0/0/0/0 reports configured carrier-delay values. Link transition timing requires physical link testing."
+  },
+  {
+    "id": "iosxr-ncs5500-gige-speed",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/configuring-ethernet-interfaces.html",
+    "assumption": "The documented 1G copper/fiber port speed behavior is limited to supported Gigabit Ethernet hardware. Speed and autonegotiation must match the peer.",
+    "native": "interface GigabitEthernet0/0/0/31\n speed 1000",
+    "scope": "Cisco NCS 5500 supported Gigabit Ethernet line-card port, IOS XR 25.1.x",
+    "verification": "show controller GigabitEthernet0/0/0/31 and show interface GigabitEthernet0/0/0/31 report configured and operational speed on the PHY."
+  }
+]

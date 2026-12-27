@@ -10,6 +10,7 @@ The eight target profiles have different evidence and implementation coverage.
 ## Coverage
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
 - [VyOS path checker](docs/vyos-paths.md) checks command paths and argument counts against 9,489 indexed configuration paths.

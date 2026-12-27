@@ -1,0 +1,56 @@
+[
+  {
+    "id": "iosxe-c9300-ptp-boundary",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_precision_time_protocol__ptp_.html",
+    "assumption": "PTP support depends on Catalyst 9300 SKU, port type, and timestamping capability. The example is a capability-gated test case.",
+    "native": "ptp mode boundary pdelay-req\ninterface TenGigabitEthernet1/0/1\n ptp enable",
+    "scope": "Cisco Catalyst 9300 boundary-clock-capable SKU and port, IOS XE 17.15",
+    "verification": "show ptp clock reports boundary mode and show ptp port interface TenGigabitEthernet1/0/1 reports a hardware timestamping port after a PTP peer is connected."
+  },
+  {
+    "id": "iosxe-c9300-poe-cap",
+    "feature": "PoE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/int_hw/b_1713_int_and_hw_9300_cg.pdf#page=126",
+    "assumption": "Only PoE-capable Catalyst 9300 models and ports accept this setting. Actual draw and available budget depend on the attached PD and power supplies.",
+    "native": "interface GigabitEthernet1/0/1\n power inline auto max 15000",
+    "scope": "Cisco Catalyst 9300 PoE+ access port, IOS XE 17.13",
+    "verification": "show power inline GigabitEthernet1/0/1 reports the limit and negotiated allocation with a compatible powered device."
+  },
+  {
+    "id": "iosxe-c9300-port-autoneg",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/interface_and_hardware_commands.pdf#page=74",
+    "assumption": "Autonegotiation support and behavior vary by media and port. This example uses a copper-capable port and retains automatic negotiation.",
+    "native": "interface GigabitEthernet1/0/3\n port-settings autoneg enable",
+    "scope": "Cisco Catalyst 9300 copper-capable access port, IOS XE 17.15",
+    "verification": "show interfaces GigabitEthernet1/0/3 reports negotiated speed and duplex with a compatible peer."
+  },
+  {
+    "id": "iosxe-c9300-breakout-4x10",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24",
+    "assumption": "This module has two dual-mode 40G ports. Confirm the module, switch number and supported port group before testing the four-way 10G breakout.",
+    "native": "hw-module breakout module 1 port 1-2 switch 1",
+    "scope": "Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14",
+    "verification": "Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change."
+  },
+  {
+    "id": "iosxe-c9300-stackwise-priority",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/stck_mgr_ha/b_1715_stck_mgr_ha_9300_cg/managing_switch_stacks.html",
+    "assumption": "The EXEC priority setting changes a future election preference and does not immediately replace the current active member.",
+    "native": "switch 2 priority 14",
+    "scope": "Cisco Catalyst 9300 StackWise-1T stack, IOS XE 17.15",
+    "verification": "Output identifies each physical member, role, and priority. Stack membership requires multiple compatible switches and stack cables."
+  },
+  {
+    "id": "iosxe-c9300-egress-queue-view",
+    "feature": "Buffers and WRED",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/qos/b_1715_qos_9300_cg.pdf#page=124",
+    "assumption": "Queue-limit units and thresholds are ASIC and policy dependent. The sample policy is synthetic and unattached.",
+    "native": "policy-map LAB-QUEUE\n class class-default\n  queue-limit dscp 3 percent 100",
+    "scope": "Cisco Catalyst 9300 wired access port QoS, IOS XE 17.15",
+    "verification": "show policy-map LAB-QUEUE reports queue-limit programming. Platform queue counters confirm hardware realization when attached in a lab."
+  }
+]

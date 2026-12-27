@@ -1,10 +1,10 @@
 # Rosetta feature and lab inventory
 
-198 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. Local captures and offline translation results have separate evidence.
+201 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. Local captures and offline translation results have separate evidence.
 
 The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
-[Per-feature test cases](matrix.csv) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)
+[Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)
 
 | Code | Interpretation |
 |---|---|
@@ -93,6 +93,9 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Frame size | P | P | C | P | P | P | P | V | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | H | H | H | H | H | H | H | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | H | H | H | H | H | H | H | Media type, DOM, laser controls, FEC, polarity and signal loss |
+| Ethernet pause | H | H | ? | H | H | H | H | H | Transmit and receive control, advertisement, peer response and pause counters |
+| NIC offload | ? | ? | ? | ? | ? | ? | ? | H | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
+| Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | H | ? | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | ? | ? | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | H | ? | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |

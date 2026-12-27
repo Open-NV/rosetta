@@ -1,0 +1,38 @@
+{
+  "iosxr-c8000-carrier-delay": {
+    "native_sha256": "ba4569080a90d4a46db6ad69c0ec092dda5247630ee6574f27463169632dd6ec",
+    "statements": 2,
+    "syntax_sha256": "0e5f69a8394dfdb8ef05d0efd2d840418c2396b8c5d2e5b703dc51c54c784fde",
+    "typed": null
+  },
+  "iosxr-cisco8000-pfc": {
+    "native_sha256": "4c09dd6c7d5e5ba55b4bdd29696f51786db97f295065d4acfb445be2239d5fb8",
+    "statements": 2,
+    "syntax_sha256": "7b0478b2fd8ffcca7650830e3d18859f6d3af7a1a7157465143bbf634747b6d2",
+    "typed": null
+  },
+  "iosxr-ncs5500-breakout-4x25": {
+    "native_sha256": "5917467508535cd9c0e23f3bece47b14b4d09adc2101dcd3834cf1c147e2a5d3",
+    "statements": 1,
+    "syntax_sha256": "c44251bd112d396e1042dfb51e7cea2223de5c478f564d609731ed3dfdd32388",
+    "typed": null
+  },
+  "iosxr-ncs5500-gige-speed": {
+    "native_sha256": "6e446660725e64c5bd14cc4399e5c9998517ad6a502684ea7cfd157bdaebee48",
+    "statements": 2,
+    "syntax_sha256": "584143fca4d2dfef667380ed367fa1a3dc5fd03c306e86a4e58778f9167bbd85",
+    "typed": null
+  },
+  "iosxr-ncs5500-ptp-clock": {
+    "native_sha256": "86c250c2e47a96d34047e4207790ad12ea1f137c5e68526d531611f69af45875",
+    "statements": 3,
+    "syntax_sha256": "d9c315c98717a88356131691efdb812df11ef6f44439cf9de5e51d856f6b35db",
+    "typed": null
+  },
+  "iosxr-ncs6000-standard-fec": {
+    "native_sha256": "7c74e6560feb0d0e6c38a87abb262113d81c672b8dd4cfb287edfe4ab948adc8",
+    "statements": 2,
+    "syntax_sha256": "0000e5999aa8ae94f4a8d1e1f01698b91247ac710ae677113c48245da5a50a89",
+    "typed": null
+  }
+}

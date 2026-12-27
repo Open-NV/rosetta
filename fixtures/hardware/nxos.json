@@ -1,0 +1,56 @@
+[
+  {
+    "id": "nxos-n9k-pfc-on",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/configure-priority-flow-control_2.html",
+    "assumption": "PFC requires compatible ASIC, QoS policy, and a lossless peer. Enabling it without matching peer behavior can create congestion propagation.",
+    "native": "interface Ethernet1/1\n priority-flow-control mode on",
+    "scope": "Cisco Nexus 9300-FX3 class, NX-OS 10.7(x)",
+    "verification": "show interface priority-flow-control reports PFC operational on Ethernet1/1 with the expected priority state on hardware."
+  },
+  {
+    "id": "nxos-n9k-breakout-4x10",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_overview_9x.html",
+    "assumption": "The parent port and optic must support the selected lane map. Exact breakout forms vary among Nexus 9000 models and line cards.",
+    "native": "interface breakout module 1 port 1 map 10g-4x",
+    "scope": "Cisco Nexus 9300 40G QSFP parent port, NX-OS 10.7(x)",
+    "verification": "show interface brief lists four child interfaces after the platform completes the port reconfiguration."
+  },
+  {
+    "id": "nxos-n9k-tcam-egress-racl",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x.pdf#page=72",
+    "assumption": "Egress RACL region sizes depend on the ASIC and competing allocations. Changes can require a reload.",
+    "native": "hardware access-list tcam region e-racl 256",
+    "scope": "Cisco Nexus 9300 supported fixed-system profile, NX-OS 10.7(x)",
+    "verification": "Inspect the configured and active e-racl sizes before and after a lab reload. Confirm egress filter installation and counters."
+  },
+  {
+    "id": "nxos-n9k-wred-queue-policy",
+    "feature": "Buffers and WRED",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "WRED support and threshold units depend on ASIC and policy type. This synthetic policy is intentionally unattached until verified on the target platform.",
+    "native": "policy-map type queuing LAB-WRED\n class type queuing c-out-q1\n  random-detect minimum-threshold 100 kbytes maximum-threshold 200 kbytes drop-probability 100",
+    "scope": "Cisco Nexus 9300 egress queuing ASIC, NX-OS 10.7(x)",
+    "verification": "show policy-map type queuing LAB-WRED displays programmed WRED thresholds and hardware queue association."
+  },
+  {
+    "id": "nxos-n9k-vpc-domain-priority",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_vpcs_9x.html",
+    "assumption": "vPC is a two-device virtual chassis-like pair, not a stack. Peer-link and keepalive topology must exist before production use.",
+    "native": "vpc domain 10\n role priority 4096",
+    "scope": "Cisco Nexus 9300 vPC pair, NX-OS 10.7(x)",
+    "verification": "Confirm the configured role priority and election outcome with show vpc role and a compatible peer."
+  },
+  {
+    "id": "nxos-n9k-port-fec-assertion",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_overview_9x.html",
+    "assumption": "RS-FEC IEEE is appropriate only for supported 25G optics and PHY combinations. Peer FEC must match for the link to operate.",
+    "native": "interface Ethernet1/1\n fec rs-ieee",
+    "scope": "Cisco Nexus 9300 25G-capable SFP28 port, NX-OS 10.7(x)",
+    "verification": "show interface fec reports administrative and operational FEC state for Ethernet1/1 with a compatible optic and peer."
+  }
+]

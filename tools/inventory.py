@@ -78,12 +78,13 @@ def read_features():
 
 def generate():
     if __package__:
-        from .evidence import matrix
+        from .evidence import hardware_plan, matrix
     else:
-        from evidence import matrix
+        from evidence import hardware_plan, matrix
 
     rows = read_features()
     yield INV / "matrix.csv", matrix(rows)
+    yield INV / "hardware.md", hardware_plan()
     output = [
         "# Rosetta feature and lab inventory",
         "",
@@ -91,7 +92,7 @@ def generate():
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
-        "[Per-feature test cases](matrix.csv) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
+        "[Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
         "",
         "| Code | Interpretation |",
         "|---|---|",

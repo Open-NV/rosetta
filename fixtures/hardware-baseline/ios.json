@@ -1,0 +1,38 @@
+{
+  "ios-3750x-egress-queue-shape": {
+    "native_sha256": "93f5ddf02193e48e91b10997f2a451af594de97283a2fdb234a7dcb59e419fac",
+    "statements": 2,
+    "syntax_sha256": "e2feeb8851bb8fce4e04909ec7fd76e3e08c84e70b7a7026ec54a33726262eec",
+    "typed": null
+  },
+  "ios-3750x-poe-budget-cap": {
+    "native_sha256": "1b929fa4653c6dcf5f6eb1e604e860ac0f9d6bfe272b56797d3773812cecde3b",
+    "statements": 2,
+    "syntax_sha256": "e54f8ee041da9ec1a52313291b81135e2a99da9993da2aace00968817a846486",
+    "typed": null
+  },
+  "ios-3750x-port-speed-duplex": {
+    "native_sha256": "0cb96df1147f5d4a5281b19e247274c06ec34e78743f22ef3b34f347cdbf4299",
+    "statements": 3,
+    "syntax_sha256": "c779efa2fec090fcc98ce480a61dd220e84e2889db987055222c0fd5bcd68816",
+    "typed": null
+  },
+  "ios-3750x-sdm-access-profile": {
+    "native_sha256": "acdabf9c61dbb7597e2bc250772ea30a88089e1ddd8abe7804df22d9e6cdfab9",
+    "statements": 1,
+    "syntax_sha256": "2a0cb0b676439a7cff1f2caf5fc0d0148dcbe1565204b02952f15e8d6ca46062",
+    "typed": null
+  },
+  "ios-3750x-stack-priority": {
+    "native_sha256": "3f2932eb6857d3043477173d1c61c35e49c10119c7c7c138c779565727863663",
+    "statements": 1,
+    "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
+    "typed": null
+  },
+  "ios-3750x-udld-aggressive": {
+    "native_sha256": "568b927b1bbe449beff268dd9c74cb37eb4d3f7e04bdf46373d615dd899d0a39",
+    "statements": 2,
+    "syntax_sha256": "aa96cfe9340ae0b73b2010112b2e1e5f3418a9499a6d6b69c6ef67f159ee554a",
+    "typed": null
+  }
+}

@@ -39,11 +39,12 @@ def fingerprint(platform, text):
 
 
 if __name__ == "__main__":
-    folder = BASE / "baseline"
-    folder.mkdir(exist_ok=True)
-    for platform in PLATFORMS:
-        cases = json.loads((BASE / "research" / f"{platform}.json").read_text())
-        records = {c["id"]: fingerprint(platform, c["native"]) for c in cases}
-        (folder / f"{platform}.json").write_text(
-            json.dumps(records, indent=2, sort_keys=True) + "\n"
-        )
+    for collection, target in (("research", "baseline"), ("hardware", "hardware-baseline")):
+        folder = BASE / target
+        folder.mkdir(exist_ok=True)
+        for platform in PLATFORMS:
+            cases = json.loads((BASE / collection / f"{platform}.json").read_text())
+            records = {c["id"]: fingerprint(platform, c["native"]) for c in cases}
+            (folder / f"{platform}.json").write_text(
+                json.dumps(records, indent=2, sort_keys=True) + "\n"
+            )

@@ -81,3 +81,53 @@ def test_sensitive_material_and_images_are_not_in_new_fixtures():
 def test_sdwan_has_no_vedge_vpn_blocks():
     for row in RESEARCH["iosxe_sdwan"]:
         assert not re.search(r"(?m)^vpn \d+", row["native"])
+
+
+HARDWARE = {p: json.loads((FIXTURES / "hardware" / f"{p}.json").read_text()) for p in PLATFORMS}
+LAB_BASELINE = {
+    p: json.loads((FIXTURES / "hardware-baseline" / f"{p}.json").read_text()) for p in PLATFORMS
+}
+
+
+@pytest.mark.parametrize(
+    ("platform", "case"),
+    [pytest.param(p, row, id=row["id"]) for p in PLATFORMS for row in HARDWARE[p]],
+)
+def test_hardware_or_controller_case(platform, case):
+    assert set(case) == {"id", "feature", "source", "assumption", "native", "scope", "verification"}
+    assert re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", case["id"])
+    assert case["feature"] in {row["feature"] for row in read_features()}
+    source = urlsplit(case["source"])
+    assert source.scheme == "https" and source.hostname in {
+        "www.cisco.com",
+        "www.arista.com",
+        "docs.vyos.io",
+        "github.com",
+        "community.cisco.com",
+    }
+    assert not source.username and not source.password
+    for field in ("assumption", "scope", "verification"):
+        assert len(case[field].strip()) > 25
+    text = case["native"]
+    assert not re.search(r"(?im)^\s*(show|sudo|reload|write memory|copy run|commit)\b", text)
+    snap = inspect(platform, text)
+    assert snap.statements and snap.native() == text
+    if platform == "vyos":
+        from opennv_rosetta.vyos_paths import require_valid
+
+        assert require_valid(text).valid
+    if platform == "iosxe_sdwan" and "-controller-" in case["id"]:
+        assert any(s.command == "apply-policy" and not s.parents for s in snap.statements)
+        assert LAB_BASELINE[platform][case["id"]]["typed"] is None
+    assert fingerprint(platform, text) == LAB_BASELINE[platform][case["id"]]
+
+
+def test_unique_hardware_objectives():
+    seen = {row["id"] for cases in RESEARCH.values() for row in cases}
+    for platform, cases in HARDWARE.items():
+        assert len(cases) == len(LAB_BASELINE[platform]) >= 6
+        assert set(LAB_BASELINE[platform]) == {row["id"] for row in cases}
+        assert len(cases) == len({row["native"].strip() for row in cases})
+        for row in cases:
+            assert row["id"] not in seen
+            seen.add(row["id"])

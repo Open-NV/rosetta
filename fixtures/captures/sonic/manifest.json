@@ -1,0 +1,149 @@
+{
+  "schema": "opennv-rosetta-sonic-capture-manifest/v1",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "passed": 28,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-port-basic",
+      "status": "passed",
+      "input_sha256": "f2dbf6ff04571379130e0330be3c2578b2f288049077d28f16056750ce810626"
+    },
+    {
+      "case_id": "sonic-vlan-members",
+      "status": "passed",
+      "input_sha256": "1eaf71d3a7f3b610d4b72c227646a6e8ef3f7e5392186ea79afe59a6e46d4840"
+    },
+    {
+      "case_id": "sonic-portchannel-lacp",
+      "status": "passed",
+      "input_sha256": "0eb8207798d84a8c3ad253c65753a2464ddfee27441cababc0cfe77ccdeb40b4"
+    },
+    {
+      "case_id": "sonic-vlan-interface-ipv4",
+      "status": "passed",
+      "input_sha256": "d073128b69a2a790f9ea8dc763ad94cb7a3016970058b942a9c58147542b1c3e"
+    },
+    {
+      "case_id": "sonic-routed-interface-ipv4",
+      "status": "passed",
+      "input_sha256": "034b6e2058714486f878d5edabc82dbd3d4fee37f0a51d267fec3c93ef6d633b"
+    },
+    {
+      "case_id": "sonic-loopback-addresses",
+      "status": "passed",
+      "input_sha256": "3e7e56197ab38c63ccdc93bb4001ce463541c21f230d342c57d6145f92203972"
+    },
+    {
+      "case_id": "sonic-portchannel-address",
+      "status": "passed",
+      "input_sha256": "1b3ceb775fc7d950af37d3bfa30b89ae3af81f0c201a54c42f00e4578a37c55b"
+    },
+    {
+      "case_id": "sonic-bgp-neighbor",
+      "status": "passed",
+      "input_sha256": "2c04cb75a5d2c32f00ad5843730bc1388a86eb6027d701cddc6807aef2fa331d"
+    },
+    {
+      "case_id": "sonic-acl-table-rule",
+      "status": "passed",
+      "input_sha256": "356b1a073ee1757118c8cc096d211ce8351b1c241424a8c38c43e4ea1b36dbd9"
+    },
+    {
+      "case_id": "sonic-vrf",
+      "status": "passed",
+      "input_sha256": "945397d5555d27a624d03114bc247c006277dd421468f48886f3ceb89c1a2d07"
+    },
+    {
+      "case_id": "sonic-vlan-subinterface",
+      "status": "passed",
+      "input_sha256": "cd4ca897ba0b589ca3e8234645146d8cfdf9f61b68e03913517a7e6ce327fcd5"
+    },
+    {
+      "case_id": "sonic-vxlan-tunnel",
+      "status": "passed",
+      "input_sha256": "28f8bcf3b62d61f29130b3ceadeb2bf77926ffe9bc37b4bdb40eb1e50c795376"
+    },
+    {
+      "case_id": "sonic-static-route",
+      "status": "passed",
+      "input_sha256": "6a80fe2261d333bd07f591eb07664fbbdbcd11be3ce2e7aabae5d33f32500159"
+    },
+    {
+      "case_id": "sonic-interface-ipv6",
+      "status": "passed",
+      "input_sha256": "113871c6e26c89d6f3f029bcc213fb30a13f3f56132ccf7dd203758cf0b5ea0b"
+    },
+    {
+      "case_id": "sonic-vlan-ipv6",
+      "status": "passed",
+      "input_sha256": "45e34ae0ee5599939dd867f4099fc3203ef62ae6bf70354d9ad44f6a5e4fe14e"
+    },
+    {
+      "case_id": "sonic-portchannel-l3-v6",
+      "status": "passed",
+      "input_sha256": "f38c6cb625353be166399384b2e065c29ba0e476b00140edeaa372da2e14e864"
+    },
+    {
+      "case_id": "sonic-acl-ipv6",
+      "status": "passed",
+      "input_sha256": "192fcd72780621f1862e4cb550848491004ef0d9719889150b81e5fcdbfc0c90"
+    },
+    {
+      "case_id": "sonic-mirror-session",
+      "status": "passed",
+      "input_sha256": "755d98e3749efceef56b0790e144f9286ae8c8f8bdeef469ac70eedad63c3cf1"
+    },
+    {
+      "case_id": "sonic-loopback-v6",
+      "status": "passed",
+      "input_sha256": "0367937df381ba76e4788f1bf068c932dfe9220ed6940567c66674e78dbfb2dc"
+    },
+    {
+      "case_id": "sonic-stp-global",
+      "status": "passed",
+      "input_sha256": "0e864f1d4b7858d6b15e4e9dbbf289573aee3c9d3686e44c720a98672d9f0f86"
+    },
+    {
+      "case_id": "sonic-dhcp-relay",
+      "status": "passed",
+      "input_sha256": "6c42a5ce5afe552bf5d3e5b1cf9749057f7fafc6d48dbcd437ff925510df2aba"
+    },
+    {
+      "case_id": "sonic-ntp",
+      "status": "passed",
+      "input_sha256": "439f9173d10bc401caa9935a79729739ef7c5519655061545f2056fa08199314"
+    },
+    {
+      "case_id": "sonic-telemetry",
+      "status": "passed",
+      "input_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d"
+    },
+    {
+      "case_id": "sonic-bgp-peer-group",
+      "status": "passed",
+      "input_sha256": "dd2465ac65512723852423e646161898406d57c2bdacce903203b9943f67adad"
+    },
+    {
+      "case_id": "sonic-bgp-ipv6-neighbor",
+      "status": "passed",
+      "input_sha256": "4c2147fa6e8cd7746b83ee7c0c726462b1bfe573eb824f265deb0404ac14fd89"
+    },
+    {
+      "case_id": "sonic-vxlan-evpn-vlan",
+      "status": "passed",
+      "input_sha256": "3f196cd2f62fdc2f0ae4210aad777c36d428bf4d15d5b2d35ffb3562368f301c"
+    },
+    {
+      "case_id": "sonic-port-breakout-doc-shape",
+      "status": "passed",
+      "input_sha256": "a1b10d556c16ba20a0783ca3bdf7a32ea4fff7bbd828300724629cc4457951ea"
+    },
+    {
+      "case_id": "sonic-qos-queue-map",
+      "status": "passed",
+      "input_sha256": "76cf1abdf6ea4e6cbd8b1c63f98331cb7ddeb3a963a9d6bf09a23904fb0115b5"
+    }
+  ],
+  "note": "Captures contain only synthetic fixture rows and supplied fields projected from actual CONFIG_DB readback; raw logs and unrelated default DB data are excluded."
+}

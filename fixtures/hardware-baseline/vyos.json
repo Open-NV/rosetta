@@ -1,0 +1,44 @@
+{
+  "vyos-ethernet-packet-offloads": {
+    "native_sha256": "9bb4f7162093300491a5b75075f6b66cef95c8d416cafdff93bbd7f60f7195be",
+    "statements": 3,
+    "syntax_sha256": "3c15ce8e8cd34bd3d49560599a4184c63bf92e8b293b89cb6e5d26ccfe221d41",
+    "typed": null
+  },
+  "vyos-ethernet-pause-frames-disabled": {
+    "native_sha256": "e391fc3219c4231ac180987e056ca51eb7fd06a808985e55a74939be2cfde0b0",
+    "statements": 1,
+    "syntax_sha256": "a2199464dac95cf5f76ea7088d0b0bbfa1922c07863a97454b324210fd8efbdc",
+    "typed": null
+  },
+  "vyos-ethernet-rate-and-duplex": {
+    "native_sha256": "74d727cdfca6636d79ca25ba5b814d0cfe1a1a6e30e53ea88026dbf3b1d60146",
+    "statements": 2,
+    "syntax_sha256": "4c5310a85fe09b24e11e040ce562dd3bfff501bbee20b8d62596e0f5e7ffb13a",
+    "typed": null
+  },
+  "vyos-ethernet-ring-buffers": {
+    "native_sha256": "15655e5ffebe71c029358a9635c168bfa8e16fdb5a55f7ec36722a6980af0419",
+    "statements": 2,
+    "syntax_sha256": "0350173e8ec86d0d006f07f1986d08d33494dd0d4abe9ac5601c005e3a21c654",
+    "typed": null
+  },
+  "vyos-ethernet-switchdev-mode": {
+    "native_sha256": "5bbc3cef0942d71148d2963b7f325a9b8722bca964737e7f5e21b265dd6a3f52",
+    "statements": 1,
+    "syntax_sha256": "02e8ce4e15baaea2bb00d492ccada1b3714b8e148c4af1ef0087aa7ca25d9279",
+    "typed": null
+  },
+  "vyos-hardware-flowtable-offload": {
+    "native_sha256": "21bde106811156c0c9cb269eceecd573bcf4c46b3627d535fbf66088e26f2eed",
+    "statements": 3,
+    "syntax_sha256": "cf0a9f49ef00bbaa32011099bbaab516ba5027a3202cfa1c1ba2e4c8a7ef0f49",
+    "typed": null
+  },
+  "vyos-vpp-dpdk-queue-resources": {
+    "native_sha256": "d84433db76b5ad0196730ba7ac104cd63aa0646230effd3fff831c7ce15e9ba6",
+    "statements": 4,
+    "syntax_sha256": "576ba17434a90df50fd0c7438ce89cf3a33494b272e057ebd28a86024cf4d339",
+    "typed": null
+  }
+}

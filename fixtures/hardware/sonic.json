@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sonic-hw-breakout-4x25",
+    "feature": "Breakout and lanes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-breakout_cfg.yang",
+    "assumption": "Breakout maps are supplied by platform/HWSKU and differ by ASIC and release. The port and its dependent VLAN/route configuration must be treated as fixture-local.",
+    "native": "{\"BREAKOUT_CFG\":{\"Ethernet0\":{\"brkout_mode\":\"4x25G[10G]\"}},\"PORT\":{\"Ethernet0\":{\"alias\":\"Eth1/1\",\"lanes\":\"0\",\"speed\":\"25000\"},\"Ethernet1\":{\"alias\":\"Eth1/2\",\"lanes\":\"1\",\"speed\":\"25000\"},\"Ethernet2\":{\"alias\":\"Eth1/3\",\"lanes\":\"2\",\"speed\":\"25000\"},\"Ethernet3\":{\"alias\":\"Eth1/4\",\"lanes\":\"3\",\"speed\":\"25000\"}}}",
+    "scope": "SONiC-compatible Broadcom fixed-system 100G HWSKU, SONiC static models at 07b0b1a with DPB support",
+    "verification": "show interfaces status lists the expected four child interfaces and each is represented in the selected HWSKU port map."
+  },
+  {
+    "id": "sonic-hw-pfc-watchdog",
+    "feature": "Lossless Ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-pfcwd.yang",
+    "assumption": "Watchdog action and timers are release-specific and PFC configuration, buffer profiles, and ASIC support must agree. Values are synthetic lab settings.",
+    "native": "{\"PFC_WD\":{\"Ethernet4\":{\"action\":\"drop\",\"detection_time\":\"300\",\"restoration_time\":\"300\"}}}",
+    "scope": "SONiC-compatible Broadcom fixed-system PFC-capable 100G port, SONiC static models at 07b0b1a",
+    "verification": "pfcwd show config reports the selected port, action, and timers. Hardware counter behavior requires PFC-capable ASIC traffic."
+  },
+  {
+    "id": "sonic-hw-buffer-profile",
+    "feature": "Buffers and WRED",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-buffer-pool.yang",
+    "assumption": "A partial CONFIG_DB fragment for a platform-specific ingress pool. Capacity and threshold values require HWSKU validation.",
+    "native": "{\"BUFFER_POOL\":{\"lab_ingress_pool\":{\"type\":\"ingress\",\"mode\":\"dynamic\",\"size\":\"1048576\"}}}",
+    "scope": "SONiC-compatible Broadcom single-ASIC switch with platform buffer manager, SONiC static models at 07b0b1a",
+    "verification": "show runningconfiguration and buffer-manager state expose the pool and derived profiles. ASIC allocation must be confirmed on the target platform."
+  },
+  {
+    "id": "sonic-hw-port-speed",
+    "feature": "Port speed and duplex",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "A speed is accepted only when supported by the HWSKU, lanes, optic, and current port mode. No duplex knob is implied for modern Ethernet PHYs.",
+    "native": "{\"PORT\":{\"Ethernet4\":{\"speed\":\"100000\"}}}",
+    "scope": "SONiC-compatible Broadcom 100G-capable front-panel port, SONiC static models at 07b0b1a",
+    "verification": "show interfaces status reports 100000 Mb/s and operational state when compatible optics and peer are present."
+  },
+  {
+    "id": "sonic-hw-fec-state",
+    "feature": "Optics and PHY",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "The selected ASIC, transceiver and peer must support Reed-Solomon FEC at this speed.",
+    "native": "{\"PORT\":{\"Ethernet4\":{\"fec\":\"rs\"}}}",
+    "scope": "SONiC-compatible Broadcom 25G/100G-capable front-panel port supporting RS-FEC, SONiC static models at 07b0b1a",
+    "verification": "show interfaces fec status reports RS as the configured mode and operational mode when the peer and transceiver support it."
+  },
+  {
+    "id": "sonic-hw-scheduler-profile",
+    "feature": "Shaping and scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "The scheduler object is only useful when referenced by a queue and supported by the platform QoS model. This fragment defines a synthetic DWRR scheduler only.",
+    "native": "{\"SCHEDULER\":{\"lab_drr\":{\"type\":\"DWRR\",\"weight\":\"10\"}}}",
+    "scope": "SONiC-compatible Broadcom single-ASIC switch with queue scheduler support, SONiC static models at 07b0b1a",
+    "verification": "show runningconfiguration and the platform queue state confirm scheduler profile association and service behavior after it is referenced by a queue."
+  }
+]
