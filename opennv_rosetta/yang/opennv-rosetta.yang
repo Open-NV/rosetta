@@ -160,6 +160,29 @@ module opennv-rosetta {
     leaf last { type uint16; }
   }
   container device {
+    container l2-protection {
+      presence "Explicit typed Layer 2 protection configuration.";
+      description "Conservative Layer 2 DHCP snooping, DAI and IPv4 source-guard configuration.";
+      leaf profile { type cli-profile; mandatory true; }
+      container config {
+        leaf dhcp-snooping { type boolean; }
+        leaf dhcp-option82 { type boolean; }
+      }
+      leaf-list dhcp-vlan { type uint16 { range "1..4094"; } }
+      leaf-list dai-vlan { type uint16 { range "1..4094"; } }
+      list interface {
+        key name;
+        leaf name { type identifier; }
+        container config {
+          leaf dhcp-trust { type boolean; }
+          leaf dhcp-rate { type uint16 { range "1..2048"; } }
+          leaf dai-trust { type boolean; }
+          leaf dai-rate { type uint16 { range "1..2048"; } }
+          leaf dai-burst { type uint8 { range "1..15"; } }
+          leaf ip-source-guard { type boolean; }
+        }
+      }
+    }
     container local-access {
       presence "Offline authorization metadata. Credentials are excluded.";
       leaf profile { type cli-profile; mandatory true; }

@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **150** have primary examples, **69** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **150** have primary examples, **71** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -125,8 +125,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 10](#source-10) | — | [Inspect 1](../../fixtures/research/ios.json#L465) | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | — | [Inspect 2](../../fixtures/research/ios.json#L150) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Inspect 1](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | V | — | — | [Strict 3](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L766) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP

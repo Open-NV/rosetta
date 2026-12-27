@@ -1390,7 +1390,22 @@
     "native_sha256": "fccdd8fd20649f7bcabff5cf6eaa0ae25b7da5a9ef6d7c7e1fec83a9989b86cd",
     "statements": 3,
     "syntax_sha256": "8fc25320b3b08230c694bfeeab960e89d043fe718ed3345f1f8241b6cb48a443",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            120
+          ],
+          "dhcp-vlan": [
+            120
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-dhcp-pool": {
     "native_sha256": "345335c558cfcff7505a779c7ebe5f26019fa75be69f35c2985b64e87d7da470",
@@ -1440,7 +1455,19 @@
     "native_sha256": "d374952f42ffcc0ac6d190606592779d283e1dc27fd847d64e0c884f00dccafc",
     "statements": 2,
     "syntax_sha256": "a9bd7307c50efe41bbe35a742b09c83313c8b90f193af83e1c83fc200e9ce614",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-dhcpv6-information-pool": {
     "native_sha256": "38920b788fc5762fdce228031f772994f3a20d751048630367150e950a5109a3",
@@ -2025,6 +2052,186 @@
                 "49.0001.1920.0002.0001.00"
               ],
               "profile": "ios"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-l2-dai-boundary": {
+    "native_sha256": "fab17ca67525df8a4d9ae6b21a524659f0481c3abee44fd1ea8b527d54b1dded",
+    "statements": 14,
+    "syntax_sha256": "c86c1e9559590f2cf027ee247bc3400f12b05796de2682542dd1f8b85e8a2d4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            120
+          ],
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dai-trust": true,
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet0/24"
+            },
+            {
+              "config": {
+                "dai-burst": 5,
+                "dai-rate": 20
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-l2-guard-client": {
+    "native_sha256": "760dd8a7546eb86f58722ce00f5eef5446a3db95e1a4c4ac90444080f9205a2f",
+    "statements": 8,
+    "syntax_sha256": "d52c712dffc6d98d2a350e22b25371ced755a234c7ebe827f2d81454792d503f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-l2-vlan-scope": {
+    "native_sha256": "15f03239a8885946ae7c0390c0692fe2cc06fda2c6266b77414ab5efb1613f9b",
+    "statements": 12,
+    "syntax_sha256": "e0685f58054bd658f8cf584a725b819e3ae65ec17256525f3998e597af220164",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet0/24"
+            },
+            {
+              "config": {
+                "dhcp-rate": 25
+              },
+              "name": "GigabitEthernet0/3"
+            }
+          ],
+          "profile": "ios"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
             }
           ]
         }

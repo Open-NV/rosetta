@@ -1136,7 +1136,17 @@
     "native_sha256": "821bc6e8e4a8254b1677bd872ffcf95fedece83c7807006d28fd738774b43a99",
     "statements": 2,
     "syntax_sha256": "4bf184b2aa959de6381b176e3142cf46fb4e772d06fce8d6e6210e3816c50fe1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-dhcpv4-synthetic-scope": {
     "native_sha256": "69b209a8524168c95d29311701608492e5ea2f005dde68488b935beb631d0bf9",
@@ -1665,6 +1675,166 @@
     "statements": 3,
     "syntax_sha256": "97e5a83510dde07c56c5a41db3b37d880d535b76f7a0009b66bf6acf9b8b9720",
     "typed": null
+  },
+  "eos-l2-dai-boundary": {
+    "native_sha256": "c47e3db9455a2f262dd5f598b600f97807d82a9d6b7fe449f96d6dafec19758a",
+    "statements": 14,
+    "syntax_sha256": "c5b70a1fcdb404ecbd5208ac22ef0c3f2700ae7d87b4e5dd491dfb936b840721",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet24",
+                "routed": false
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            120
+          ],
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dai-trust": true
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "dai-burst": 5,
+                "dai-rate": 20
+              },
+              "name": "Ethernet3"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-l2-guard-client": {
+    "native_sha256": "bed8b5b60bab35e970b48cb4a2fe548fa25a7943e5cb4852d94238a91e20d83f",
+    "statements": 9,
+    "syntax_sha256": "c0974a5f76ee3b32c93f04cc7d7e1c0242178ebbf7ce06bc69d82d00be06358c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "Ethernet3"
+            }
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-l2-vlan-scope": {
+    "native_sha256": "e730537e5f20fc17d8529369986718f89752f029b578e78a8c2c90986f4d2820",
+    "statements": 8,
+    "syntax_sha256": "25278638a42b888f3cd66f8c498f5233772e345c6d6af41b896ecba3687de2c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "Ethernet3",
+                "routed": false
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-option82": true,
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ldp-pseudowire": {
     "native_sha256": "f1a3cba4775b79337ff8e15adaff27bb09f82da753aa6dbeb20cae103c859036",

@@ -58,7 +58,7 @@
   {
     "id": "iosxe-sdwan-ops-manager-device-inventory-get",
     "feature": "Vendor APIs",
-    "source": "https://developer.cisco.com/docs/sdwan/basic-management-examples/",
+    "source": "https://developer.cisco.com/docs/sdwan/getting-started/",
     "assumption": "Manager 26.2 inventory query after session setup. The example omits host, session headers and cookies. Check authorization and inventory response fields on the installed release.",
     "native": "GET /dataservice/device"
   },

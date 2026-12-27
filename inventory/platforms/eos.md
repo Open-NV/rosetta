@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **61** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **63** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -123,8 +123,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L157) | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L752) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L759) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L766) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | P | — | — | [Strict 2](../../fixtures/research/eos.json#L759) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | — | — | [Strict 2](../../fixtures/research/eos.json#L1235) · [Inspect 1](../../fixtures/research/eos.json#L766) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1109) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP

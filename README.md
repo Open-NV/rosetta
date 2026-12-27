@@ -19,6 +19,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
 - [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.

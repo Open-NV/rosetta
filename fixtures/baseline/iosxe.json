@@ -2092,6 +2092,186 @@
       }
     }
   },
+  "iosxe-l2-dai-boundary": {
+    "native_sha256": "1cb45505ca86fe2ebb8b41eee230b136223b03a7eb3e4d26c2ea86ba5df2d3d0",
+    "statements": 14,
+    "syntax_sha256": "e4342e2a20cf2c88d37a059f368decb9f5bb1772c684be902f10f63c9a5f7be9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dai-vlan": [
+            120
+          ],
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dai-trust": true,
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "dai-burst": 5,
+                "dai-rate": 20
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-l2-guard-client": {
+    "native_sha256": "9421f7b6f5496c1044d1e7c8f9b68b7c49112180f9ab83072ac8b1c2ba4aa896",
+    "statements": 8,
+    "syntax_sha256": "8d984216f5fe8c498a50a62906c753fb756e0aec0d11523600a8a2798606d155",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "ip-source-guard": true
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-l2-vlan-scope": {
+    "native_sha256": "ffcb052e14f9ecea3ad58a9ec1441e299ce768aeaf6782413b8ebb73be816ed6",
+    "statements": 12,
+    "syntax_sha256": "c113058e1151f5f7b4106b42dbfe7354e8e952074d6cd3c7c79e8b9e64bea237",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/24",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "access-vlan": 120,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/3",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        },
+        "l2-protection": {
+          "config": {
+            "dhcp-snooping": true
+          },
+          "dhcp-vlan": [
+            120
+          ],
+          "interface": [
+            {
+              "config": {
+                "dhcp-trust": true
+              },
+              "name": "GigabitEthernet1/0/24"
+            },
+            {
+              "config": {
+                "dhcp-rate": 25
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-l2vpn-vpws": {
     "native_sha256": "e7734c8f4e74b5e443444441ce071f98ba6575ef9a71d324ae23588bc2e64d6c",
     "statements": 5,

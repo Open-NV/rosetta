@@ -64,8 +64,8 @@ def test_inventory_groups_same_url_without_fragment_and_has_id_location(tmp_path
     assert all(ref.line > 0 for ref in rows[0].references)
 
 
-def test_inventory_reads_only_research_and_hardware_json(tmp_path):
-    for directory in ("research", "hardware"):
+def test_inventory_reads_research_hardware_and_operations_json(tmp_path):
+    for directory in ("research", "hardware", "operations"):
         folder = tmp_path / "fixtures" / directory
         folder.mkdir(parents=True)
         (folder / "ios.json").write_text(
@@ -77,7 +77,7 @@ def test_inventory_reads_only_research_and_hardware_json(tmp_path):
     )
     rows = audit_sources.inventory(tmp_path)
     assert len(rows) == 1
-    assert len(rows[0].references) == 2
+    assert len(rows[0].references) == 3
 
 
 def test_check_url_accepts_nonempty_200_and_bounds_read():
@@ -249,3 +249,22 @@ def test_macos_missing_python_bundle_uses_system_ca_when_present(monkeypatch):
     monkeypatch.setenv("SSL_CERT_FILE", "/explicit/issuer.pem")
     audit_sources._opener()
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize(
+    "title",
+    ["Client Challenge", "Just a moment...", "Access Denied", "Attention Required! | Cloudflare"],
+)
+def test_successful_status_with_challenge_title_is_unresolved(title):
+    url = "https://developer.cisco.com/docs/sdwan/basic-management-examples/"
+    body = f"<html><TITLE class='test'>\n{title}  </TITLE></html>".encode()
+    status, count = audit_sources.check_url(url, opener=FakeOpener(FakeResponse(body, url=url)))
+    assert (status, count) == ("unresolved-access-page", len(body))
+
+
+def test_reference_to_a_challenge_in_documentation_is_not_a_challenge_title():
+    body = b"<title>IP security</title><p>Client Challenge</p>"
+    status, count = audit_sources.check_url(
+        "https://www.arista.com/en/um-eos/", opener=FakeOpener(FakeResponse(body))
+    )
+    assert (status, count) == ("reachable-nonempty-200", len(body))

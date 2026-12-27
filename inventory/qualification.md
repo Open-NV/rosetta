@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 180 | 29 | 30 | 80 | 70 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 99 | 75 | 0 | 0 | 0 | 0 |
+| [ios](platforms/ios.md) | 180 | 29 | 30 | 78 | 72 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 97 | 77 | 0 | 0 | 0 | 0 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 62 | 70 | 70 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 90 | 67 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 88 | 69 | 0 | 0 | 0 | 0 |
 | [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 100 | 49 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 171 | 18 | 23 | 86 | 62 | 29 | 6 | 0 | 9 |
+| [eos](platforms/eos.md) | 171 | 18 | 23 | 84 | 64 | 29 | 6 | 0 | 9 |
 | [sonic](platforms/sonic.md) | 166 | 38 | 56 | 46 | 64 | 90 | 0 | 0 | 5 |
 | [vyos](platforms/vyos.md) | 163 | 20 | 24 | 87 | 52 | 32 | 0 | 2 | 2 |
-| Total | 1417 | 206 | 250 | 658 | 509 | 151 | 6 | 2 | 16 |
+| Total | 1417 | 206 | 250 | 650 | 517 | 151 | 6 | 2 | 16 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

@@ -73,6 +73,14 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     system = device.get("system", {}).get("config", {})
+    if "l2-protection" in device:
+        from . import l2_protection
+
+        l2_protection.validate(
+            l2_protection.from_candidate(device["l2-protection"]),
+            interface_rows=device.get("interfaces", {}).get("interface", []),
+            nxos_features=system.get("nxos-feature", []),
+        )
     if "hostname" in system and not re.fullmatch(
         r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,61}[A-Za-z0-9])?", system["hostname"]
     ):
@@ -440,6 +448,8 @@ def merge(candidate, running):
             raise ConfigError("Review NVGRE mapping changes separately")
         if member == "ip-tunnel" and old != new:
             raise ConfigError("Review replacement of tunnel endpoints separately")
+        if member == "l2-protection" and old != new:
+            raise ConfigError("Replace Layer 2 protection as a reviewed unit")
         if member == "local-access" and old != new:
             raise ConfigError("Review replacement of local access metadata separately")
         if member == "path-selection" and old != new:

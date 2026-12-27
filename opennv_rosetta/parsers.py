@@ -21,6 +21,7 @@ from . import (
     fhrp,
     filter_native,
     isis,
+    l2_protection,
     local_access,
     management,
     nat44,
@@ -112,9 +113,11 @@ class Projection:
     translations: nat44.Parser = field(default_factory=nat44.Parser)
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
+    l2_protection: l2_protection.Projection = field(init=False)
 
     def __post_init__(self):
         self.isis_config = isis.Projection(self.platform)
+        self.l2_protection = l2_protection.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
         )
@@ -327,6 +330,8 @@ class Projection:
 
     def data(self):
         device = {}
+        if protection := self.l2_protection.data():
+            device["l2-protection"] = protection
         if bfd_data := self.bfd_config.data():
             device.setdefault("routing", {})["bfd"] = bfd_data
         if self.translations.data:
@@ -469,6 +474,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.l2_protection.cli(s):
+            return True
         if self.access.cli(os, s):
             return True
         if self.bfd_config.cli(os, s):

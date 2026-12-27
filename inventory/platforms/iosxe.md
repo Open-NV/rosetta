@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **74** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **76** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -124,8 +124,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Inspect 1](../../fixtures/research/iosxe.json#L577) | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Inspect 4](../../fixtures/research/iosxe.json#L108) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Inspect 1](../../fixtures/research/iosxe.json#L598) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 1](../../fixtures/research/iosxe.json#L1501) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 2](../../fixtures/research/iosxe.json#L1508) · [Inspect 1](../../fixtures/research/iosxe.json#L598) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L605) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP

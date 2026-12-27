@@ -6,6 +6,7 @@ import argparse
 import http.client
 import json
 import os
+import re
 import socket
 import ssl
 import sys
@@ -22,6 +23,7 @@ FIXTURE_DIRS = ("fixtures/research", "fixtures/hardware", "fixtures/operations")
 ALLOWED_HOSTS = frozenset(
     {
         "community.cisco.com",
+        "developer.cisco.com",
         "docs.vyos.io",
         "github.com",
         "www.arista.com",
@@ -209,6 +211,14 @@ def check_url(
         return f"unresolved-http-{status_code}", len(body)
     if not body:
         return "zero-byte-200", 0
+    # A storefront or browser challenge can return HTTP 200 with a nonempty body.
+    # Inspect only the bounded prefix. Do not save page content or follow scripts.
+    if re.search(
+        rb"<title(?:\s[^>]*)?>\s*(?:client challenge|just a moment\.{0,3}|access denied|attention required! \| cloudflare)\s*</title>",
+        body[:max_bytes],
+        re.IGNORECASE,
+    ):
+        return "unresolved-access-page", min(len(body), max_bytes)
     return "reachable-nonempty-200", min(len(body), max_bytes)
 
 

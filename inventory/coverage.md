@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [187](../fixtures/research/ios.json) | 103 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [214](../fixtures/research/iosxe.json) | 102 | 0 | 142 |
+| ios | [139](../fixtures/typed/ios.json) | [190](../fixtures/research/ios.json) | 108 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [217](../fixtures/research/iosxe.json) | 105 | 0 | 142 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [131](../fixtures/research/iosxe_sdwan.json) | 93 | 0 | 72 |
-| nxos | [139](../fixtures/typed/nxos.json) | [218](../fixtures/research/nxos.json) | 106 | 0 | 134 |
+| nxos | [139](../fixtures/typed/nxos.json) | [221](../fixtures/research/nxos.json) | 110 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [199](../fixtures/research/iosxr.json) | 54 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [175](../fixtures/research/eos.json) | 73 | 0 | 136 |
+| eos | [118](../fixtures/typed/eos.json) | [178](../fixtures/research/eos.json) | 77 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [189](../fixtures/research/sonic.json) | 122 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [186](../fixtures/research/vyos.json) | 72 | 0 | 132 |
 
@@ -86,8 +86,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-stp-edge-guard | stp-edge-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
 | ios-storm-control | storm-control | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf) |
 | ios-port-security | port-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960xr_cg/b_sec_1522e_2960xr_cg_chapter_010001.pdf#page=20) |
-| ios-dhcp-snooping | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.html) |
-| ios-dai | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
+| ios-dhcp-snooping | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.html) |
+| ios-dai | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html) |
 | ios-etherchannel-lacp | lacp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html) |
 | ios-port-aggregation | port-aggregation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html) |
 | ios-svi | svi-and-irb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf#page=159) |
@@ -206,6 +206,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nat44-host-only | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
 | ios-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
 | ios-bgp-missing-med-worst | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
+| ios-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swdhcp82.html) |
+| ios-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swdhcp82.html) |
+| ios-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/command/reference/cr_2960.pdf#page=200) |
 
 ## iosxe
 
@@ -425,6 +428,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp1.html) |
 | iosxe-bgp-add-paths-all | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
 | iosxe-bgp-add-paths-three | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/ip/b_1717_ip_9500_cg/configuring_dhcp.html) |
+| iosxe-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/command_reference/b_1717_9500_cr/security_commands.html) |
+| iosxe-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
 
 ## iosxe_sdwan
 
@@ -654,7 +660,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-ipv4-standard-acl | standard-ipv4-acls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-mac-acl | mac-acls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-mac-acls.html) |
 | nxos-copp-class | control-plane-policing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-copp.html) |
-| nxos-dhcp-snooping-alternate | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-snooping-alternate | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dai-ipsg | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
 | nxos-ra-guard | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipv6-first-hop-security.html) |
 | nxos-pacl-bind | acl-bindings | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
@@ -784,6 +790,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dhcp-shared-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dhcp-same-local-vrf | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-bgp-ibgp-and-ebgp-max | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html) |
+| nxos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
 
 ## iosxr
 
@@ -1101,7 +1110,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-stp-edge-bpdu-guard | stp-edge-protection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-spanning-tree-protocol) |
 | eos-storm-control-broadcast | storm-control | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-transfer) |
 | eos-dot1x-authenticator-baseline | 802-1x-and-mab | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-control-plane-security) |
-| eos-dhcp-snooping-option82 | dhcp-snooping | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-dhcp-snooping-option82 | dhcp-snooping | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-ip-source-guard | arp-inspection-and-ip-source-guard | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-ipv6-neighbor-advertisement-timers | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-dhcpv4-synthetic-scope | dhcp-server | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
@@ -1168,6 +1177,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-max-routes-warning-only | prefix-limits | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-neighbor-weights | path-selection | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 
 ## sonic
 

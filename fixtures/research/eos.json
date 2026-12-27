@@ -1223,5 +1223,26 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "native": "router bgp 64523\n   neighbor 192.0.2.2 remote-as 64524\n   neighbor 192.0.2.2 weight 4000\n   neighbor 192.0.2.3 remote-as 64525\n   neighbor 192.0.2.3 weight 1\n",
     "assumption": "Two distinct peer-local weights under the default process. Input routes, propagation and outcomes require separate observation."
+  },
+  {
+    "id": "eos-l2-vlan-scope",
+    "feature": "dhcp-snooping",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "VLAN 120 is isolated for testing. Verify support on the switch image before enabling inspection. Confirm the external relay and Option 82 path.",
+    "native": "ip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 120\nvlan 120\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 120\n!\n"
+  },
+  {
+    "id": "eos-l2-guard-client",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "The access port depends on an active DHCP snooping binding. Static addresses and aggregated links are excluded. Confirm the external relay and Option 82 path.",
+    "native": "ip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 120\nvlan 120\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source\n!\n"
+  },
+  {
+    "id": "eos-l2-dai-boundary",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Assume a controlled uplink with trusted ARP sources. Confirm the client binding and actual ARP handling before enforcement. Confirm the external relay and Option 82 path.",
+    "native": "ip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 120\nvlan 120\n!\nip arp inspection vlan 120\ninterface Ethernet24\n switchport\n switchport mode trunk\n ip arp inspection trust\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 120\n ip arp inspection limit rate 20 burst interval 5\n!\n"
   }
 ]

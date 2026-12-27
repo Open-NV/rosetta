@@ -1498,3 +1498,15 @@ iosxr-bgp-add-paths-both|Path selection
 eos-bgp-neighbor-weights|Path selection
 sonic-bgp-explicit-med-flags|Path selection
 vyos-bgp-dual-stack-multipath|Path selection
+ios-l2-vlan-scope|DHCP snooping
+ios-l2-guard-client|ARP inspection and IP source guard
+ios-l2-dai-boundary|ARP inspection and IP source guard
+iosxe-l2-vlan-scope|DHCP snooping
+iosxe-l2-guard-client|ARP inspection and IP source guard
+iosxe-l2-dai-boundary|ARP inspection and IP source guard
+nxos-l2-vlan-scope|DHCP snooping
+nxos-l2-guard-client|ARP inspection and IP source guard
+nxos-l2-dai-boundary|ARP inspection and IP source guard
+eos-l2-vlan-scope|DHCP snooping
+eos-l2-guard-client|ARP inspection and IP source guard
+eos-l2-dai-boundary|ARP inspection and IP source guard

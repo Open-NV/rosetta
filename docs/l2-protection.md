@@ -1,0 +1,48 @@
+# Layer 2 DHCP protection subset
+
+This module models a deliberately small persistent CLI subset for autonomous Cisco IOS, IOS XE, NX-OS, and Arista EOS. It covers DHCP snooping enablement and VLAN scope, supported interface trust/rate settings, DAI VLAN scope and interface trust/rate settings, and IPv4 IP source guard.
+
+The candidate is profile-bound. Translation to another profile fails. VLAN lists accept comma-separated VLAN IDs and ranges, expand to sorted IDs in the typed model, and reject overlaps, malformed ranges, VLAN 0, and values above 4094.
+
+## Modeled dependencies
+
+- DHCP VLAN selection requires global DHCP snooping.
+- DAI VLANs must be a subset of DHCP snooping VLANs. This subset does not model ARP ACL fallback for static-addressed hosts, so DAI without DHCP binding coverage is rejected.
+- IP source guard requires at least one modeled snooped VLAN and an explicitly modeled Layer 2 interface. It does not model static bindings, port-channel corner cases, TCAM capacity, or platform-specific binding persistence.
+- EOS DHCP snooping VLAN selection requires the modeled Option 82 setting. EOS also requires an operational DHCP relay path for a snooped VLAN. This model checks only the Option 82 configuration dependency, so a candidate is not a claim that the VLAN can learn bindings.
+- NX-OS requires the explicit `feature dhcp` system feature whenever DHCP snooping, DAI, or snooping-backed source guard is present. NX-OS source guard uses `ip verify source dhcp-snooping-vlan`.
+- An accepted rate needs separate SKU and operational checks.
+
+The parser rejects interface source guard when the interface is absent from the typed interface inventory or is routed. Native DAI/IPSG examples without modeled snooping prerequisites are rejected rather than treated as complete configurations.
+
+## Interface boundaries
+
+Explicit standalone Ethernet switchports are required for every port setting.
+The supported guard path requires an untrusted access port with an explicit
+VLAN in the snooped set. A trusted uplink and a guarded client use separate
+ports. Inherited switchport defaults and port-channel members are excluded.
+DAI port options require a nonempty inspection VLAN set. The model permits
+DHCP interface trust on IOS, autonomous XE and NX-OS. DHCP rates are limited
+to IOS and autonomous XE. DAI rates are supported on those two and EOS.
+Rate values of 1–2048 and bursts of 1–15 are conservative model limits.
+Changing a complete protection policy by partial merge is refused.
+
+Each mixed example in the research corpus is a configuration fragment.
+Check the physical trunk, actual server and relay path, Option 82 handling,
+binding acquisition, reload recovery and static endpoints before deploying.
+A complete intended scope can still isolate clients if those assumptions fail.
+
+## Vendor references
+
+- [Nexus 9000 DAI configuration](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) covers VLAN enablement and trusted interfaces.
+- [Catalyst 2960 binding filters](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swdhcp82.html) and the [Catalyst 9500 security command reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/command_reference/b_1717_9500_cr/security_commands.html) document source guard variants.
+
+
+- Cisco IOS XE Catalyst 9500 17.17 DHCP snooping, VLANs, interface trust, and binding database: [Configuring DHCP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/ip/b_1717_ip_9500_cg/configuring_dhcp.html).
+- Cisco IOS XE Catalyst 9500 17.17 DAI, including snooping binding dependency and interface trust/rate controls: [Configuring Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html).
+- Cisco Nexus 9000 NX-OS 10.7 DHCP snooping and trusted interfaces: [Configuring DHCP](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html).
+- Cisco Nexus 9000 NX-OS 10.7 source guard syntax and prerequisites: [Configuring IPSG](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html).
+- Arista EOS 4.37 IPv4 DHCP snooping, DAI, and IPSG: [IPv4](https://www.arista.com/en/um-eos/eos-ipv4).
+- Cisco IOS 15.2(2)E Catalyst 2960-XR DHCP trust, snooping limits, and VLAN range example: [Configuring DHCP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.pdf#page=15).
+
+These references establish CLI forms and documented dependencies only. The offline parser and tests make no device acceptance, data-plane, security efficacy, or hardware-support claims. IOS XR, managed IOS XE SD-WAN, SONiC, and VyOS are excluded because this subset has no sufficiently grounded matching representation in the existing fixture/profile model.

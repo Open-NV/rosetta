@@ -1524,5 +1524,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
     "native": "router bgp 64523\n address-family ipv4 unicast\n  maximum-paths 8\n  maximum-paths ibgp 2\n",
     "assumption": "The unqualified external and explicitly qualified internal path limits are distinct. Requires feature bgp and a supported forwarding profile."
+  },
+  {
+    "id": "nxos-l2-vlan-scope",
+    "feature": "dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "VLAN 120 is isolated for testing. Verify support on the switch image before enabling inspection. Check the upstream DHCP trust boundary and lease acquisition.",
+    "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120\nvlan 120\n!\ninterface Ethernet1/24\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n!\ninterface Ethernet1/3\n switchport\n switchport mode access\n switchport access vlan 120\n!\n"
+  },
+  {
+    "id": "nxos-l2-guard-client",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html",
+    "assumption": "The access port depends on an active DHCP snooping binding. Static addresses and aggregated links are excluded. Check the upstream DHCP trust boundary and lease acquisition.",
+    "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120\nvlan 120\n!\ninterface Ethernet1/3\n switchport\n switchport mode access\n switchport access vlan 120\n ip verify source dhcp-snooping-vlan\n!\n"
+  },
+  {
+    "id": "nxos-l2-dai-boundary",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html",
+    "assumption": "Assume a controlled uplink with trusted ARP sources. Confirm the client binding and actual ARP handling before enforcement. Check the upstream DHCP trust boundary and lease acquisition.",
+    "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120\nvlan 120\n!\nip arp inspection vlan 120\ninterface Ethernet1/24\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n ip arp inspection trust\n!\ninterface Ethernet1/3\n switchport\n switchport mode access\n switchport access vlan 120\n!\n"
   }
 ]

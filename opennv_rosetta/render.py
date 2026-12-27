@@ -20,6 +20,7 @@ from . import (
     fhrp,
     filter_native,
     isis,
+    l2_protection,
     local_access,
     management,
     nat44,
@@ -61,7 +62,7 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules, lists):
+def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules, lists, protection):
     wan = overlay.get("config", {})
     lines = []
     xr = os == "iosxr"
@@ -95,6 +96,10 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    globals_, protected_ports = l2_protection.render(
+        protection, nxos_features=system.get("nxos-feature", []), interface_rows=interfaces
+    )
+    lines.extend(globals_)
     lines.extend(management.lines(os, system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
@@ -180,6 +185,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
         if "trunk-allowed" in cfg:
             lines.extend(trunk_commands(cfg["trunk-allowed"]))
+        lines.extend(protected_ports.get(row["name"], ()))
         if "edge-port" in cfg:
             if os == "eos" or not cfg["edge-port"]:
                 raise ConfigError("Unsupported spanning tree edge setting")
@@ -605,6 +611,9 @@ def translate(platform, candidate):
         raise ConfigError("QoS maps require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
+    protection = device.get("l2-protection")
+    if protection and protection["profile"] != platform:
+        raise ConfigError("Layer 2 protection requires its source profile")
     policies = device.get("macsec", {}).get("policy", [])
     if policies and platform in {"vyos", "sonic"}:
         raise ConfigError("Target requires separate MACsec key provisioning")
@@ -656,7 +665,9 @@ def translate(platform, candidate):
             + (filter_native.render("vyos", filters) if filters else [])
         ) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists)
+        result = _cli(
+            platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists, protection
+        )
     if translation:
         if platform == "sonic":
             result = (
