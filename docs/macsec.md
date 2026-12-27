@@ -34,7 +34,7 @@ The [offline cases](../fixtures/typed/vyos.json) use a named Ethernet source. Th
 
 These fragments are intentionally incomplete. Provision all key material separately through a private lab mechanism. Check peer identity, effective encryption, replay counters, rekey behavior and recovery using two isolated endpoints. A successful readback by itself cannot establish protected forwarding.
 
-The [isolated VyOS software probe](../lab/vyos/macsec/) pairs one VyOS endpoint with a Linux peer in a separate network namespace. Its nonsecret candidate is covered by offline regression tests. The probe checks MKA and protected traffic using in-guest keys. Physical validation remains separate.
+The [isolated VyOS software probe](../lab/vyos/macsec/) pairs one VyOS endpoint with a Linux peer in a separate network namespace. Its nonsecret candidate is covered by offline regression tests. The [successful trial](../fixtures/captures/vyos/macsec/trial-9.json) recorded three replies, four additional encrypted packets at each endpoint and increases of 316 and 258 decrypted octets. Keys remained in the guest. Both endpoints shared a kernel. Physical validation remains separate.
 
 ## Nexus 9000 attachment rules
 

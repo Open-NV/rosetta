@@ -38,3 +38,22 @@ Recover only the allowlisted `trial.json` in the private `.lab-cache/vyos-macsec
 The revised check gives the secured path up to six one-packet readiness attempts. A failed readiness check reports which endpoint counters failed to advance, or that both sets advanced without an ICMP reply. Counters are sampled again after readiness. Only the three subsequent requests count toward the lossless traffic check.
 
 [Trial eight](../../../fixtures/captures/vyos/macsec/trial-8.json) passed the readiness ping and stopped during the measured exchange. The runner supplied `-w 7.0` to the measurement command. The [iputils option parser](https://github.com/iputils/iputils/blob/master/ping/ping.c) uses an integer deadline. This is a plausible runner error. No raw guest output was retained to determine the exact cause. The revised command supplies `-w 7` and records separate codes for packet loss, command failure and a missing summary.
+
+## Verified software traffic
+
+[Trial nine](../../../fixtures/captures/vyos/macsec/trial-9.json) passed on
+the signed 2026.12.24-0014 rolling ISO with the corrected integer deadline.
+All three measured IPv4 requests received a reply. Counters were read
+immediately before and after that exchange.
+
+| Endpoint | Additional encrypted TX packets | Additional decrypted RX octets |
+|---|---:|---:|
+| VyOS macsec0 | 4 | 316 |
+| Linux namespace peer | 4 | 258 |
+
+The counters cover the whole secure link, so they may include traffic beyond
+the three echo requests and replies. The test did not isolate each frame.
+The guest discarded its temporary credentials and configuration at shutdown.
+This run establishes a software path between endpoints sharing one kernel.
+Physical offload, cross-vendor interoperability, line rate, restart behavior,
+key changes and replay protection remain open.

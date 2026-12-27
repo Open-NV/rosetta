@@ -207,3 +207,25 @@ def test_eighth_trial_has_no_verified_counter_sample():
     assert record["reason"] == "ping"
     assert record["last_step"] == "started" and record["status"] == "fail"
     assert "counters" not in record
+
+
+def test_trial_nine_has_bidirectional_software_counter_evidence():
+    import json
+
+    from lab.vyos.macsec.report import COLUMNS, ISO, ISO_SHA
+
+    record = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-9.json").read_text())
+    assert record["status"] == "pass" and record["last_step"] == "started"
+    assert record["iso"] == ISO and record["iso_sha256"] == ISO_SHA
+    assert record["minisign_verified"] is True
+    assert (
+        record["probe_sha256"] == "4331134695f566cd6f271407a34c41d6bf5483290ea9186b5338663befe328b7"
+    )
+    assert record["counters"] == dict(zip(COLUMNS, (3, 3, 4, 316, 4, 258), strict=True))
+    line = "ROSETTA_MACSEC_PROBE status=PASS " + " ".join(
+        f"{key}={record['counters'][key]}" for key in COLUMNS
+    )
+    decoded = decode_progress(
+        START.replace(SHA, record["probe_sha256"]) + line, record["probe_sha256"], 0
+    )
+    assert decoded == {k: v for k, v in record.items() if k != "capture_time_utc"}

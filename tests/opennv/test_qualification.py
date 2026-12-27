@@ -59,3 +59,16 @@ def test_host_examples_are_indexed_separately_from_device_cli_or_config_db():
             assert path.parent == BASE / "fixtures" / "host" / row["platform"]
             files.append(path)
     assert sorted(files) == sorted((BASE / "fixtures/host").glob("*/*.json"))
+
+
+def test_software_macsec_does_not_imply_native_readback_or_rollout():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = {r["feature"]: r for r in csv.DictReader(stream) if r["platform"] == "vyos"}
+    for label, kind in [
+        ("MACsec forwarding", "local-software-forwarding"),
+        ("MACsec policy", "local-commit"),
+    ]:
+        record = rows[label]
+        assert kind in record["local_observations"].split()
+        assert "readback" in record["open_checks"]
+        assert "deployment qualification" in record["open_checks"]

@@ -6,21 +6,21 @@
 
 Each count is a platform and feature pair. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.
 
-| Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Negative history |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 180 | 29 | 30 | 88 | 62 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 107 | 67 | 0 | 0 | 0 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 75 | 64 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 97 | 60 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 107 | 42 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 171 | 18 | 23 | 95 | 53 | 27 | 6 | 9 |
-| [sonic](platforms/sonic.md) | 166 | 38 | 56 | 50 | 60 | 89 | 0 | 5 |
-| [vyos](platforms/vyos.md) | 163 | 20 | 24 | 94 | 45 | 26 | 0 | 1 |
-| Total | 1417 | 206 | 251 | 713 | 453 | 142 | 6 | 15 |
+| Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [ios](platforms/ios.md) | 180 | 29 | 30 | 88 | 62 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 107 | 67 | 0 | 0 | 0 | 0 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 75 | 64 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 97 | 60 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 107 | 42 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 171 | 18 | 23 | 95 | 53 | 27 | 6 | 0 | 9 |
+| [sonic](platforms/sonic.md) | 166 | 38 | 56 | 50 | 60 | 89 | 0 | 0 | 5 |
+| [vyos](platforms/vyos.md) | 163 | 20 | 24 | 94 | 45 | 26 | 0 | 1 | 1 |
+| Total | 1417 | 206 | 251 | 713 | 453 | 142 | 6 | 1 | 15 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
-Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
+Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
 
 ## Before using a target configuration
 
