@@ -62,3 +62,10 @@ tunnel. Preserving a profile definition alone provides no attachment.
 The isolated image returned [four additional exact database matches](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json).
 These cover a TCP/UDP pair, a pool binding, administrative disable with timeouts,
 and a twice NAT pair. None exercised conntrack, dynamic allocations or forwarding.
+
+## VyOS software forwarding
+
+A [live ISO trial](../lab/vyos/nat44/) verified the committed settings and
+three TCP request/reply exchanges over isolated links. The server checked
+the translated source on one flow, the unchanged address on an adjacent
+control flow and the translated inbound destination and port on the third.

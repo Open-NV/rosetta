@@ -15,3 +15,13 @@ Each connection must complete a fixed TCP request and reply. The server checks b
 All eleven candidate statements must match in the committed configuration. The guest sends only a bitmap of single-quote locations for each exact token match. [The host decoder](report.py) reproduces the matched commands in candidate order with normalized whitespace. Any unexpected setting under the two synthetic NAT rules, a missing statement or a duplicate match fails the check.
 
 Results are private until reviewed under `.lab-cache/vyos-nat44/`. Failure outcomes can retain the confirmed readback or preceding flows. The [tests](../../../tests/opennv/test_vyos_nat_probe.py) exercise both successful and partial simulated consoles. Software tests in this topology do not cover hardware acceleration, concurrent session capacity, exhaustion, failover, policy ordering with other rules or persistence across reboot.
+
+## Observed software forwarding
+
+[Trial 1](../../../fixtures/captures/vyos/nat44/trial-1.json) matched all
+[11 committed statements](../../../fixtures/captures/vyos/nat44/running-readback.set)
+on the signed 2026.12.24-0014 live ISO. All three clients received a TCP reply.
+The outside server saw 198.51.100.1 for the selected source and 192.0.2.3 for
+the unmatched client. Port 8443 on the outside reached 192.0.2.2 port 2443
+with the original external source. The test used separate namespaces on one
+kernel. It did not exercise hardware offload, exhaustion, HA or a reboot.

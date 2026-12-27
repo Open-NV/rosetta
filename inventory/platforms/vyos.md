@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **139** have primary examples, **50** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **50** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -134,7 +134,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | ? | — | — | [Inspect 1](../../fixtures/research/vyos.json#L948) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | ? | — | — | [Inspect 1](../../fixtures/research/vyos.json#L955) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 216](#source-216) | — | [Vector 3](../../fixtures/typed/vyos.json#L1299) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | [local-readback 22](#source-22) · [local-readback 216](#source-216) · [local-readback 386](#source-386) | — | [Vector 3](../../fixtures/typed/vyos.json#L1299) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 22](#source-22) · [local-readback 216](#source-216) · [local-readback 325](#source-325) | — | [Vector 2](../../fixtures/typed/vyos.json#L1362) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-vyos-neighbor-discovery) | [Inspect 1](../../fixtures/research/vyos.json#L927) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [documented 228](#source-228) | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1404) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
@@ -146,7 +146,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | [local-readback 218](#source-218) | [Path](../schema/search.md#match-vyos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/vyos.json#L945) · [Strict 3](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-vyos-anycast-gateway) | [Inspect 1](../../fixtures/research/vyos.json#L1172) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | V | — | [Path](../schema/search.md#match-vyos-nat44) | [Strict 5](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | V | [local-readback 386](#source-386) · [local-software-forwarding 387](#source-387) | [Path](../schema/search.md#match-vyos-nat44) | [Strict 5](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | V | — | [Path](../schema/search.md#match-vyos-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/vyos.json#L794) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | P | — | [Path](../schema/search.md#match-vyos-carrier-grade-nat) | [Inspect 1](../../fixtures/research/vyos.json#L941) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L787) | Strict/loose, default exception, VRF and asymmetric path tests |
@@ -465,3 +465,15 @@ Three of three measured requests returned over one guest's isolated link. Each e
 **local-readback** · [2026.12.24-0014-rolling BGP peer controls](../../fixtures/captures/vyos/bgpcontrols/provenance.json)
 
 All 15 commands matched after commit, including timers, two eBGP limits and two iBGP client flags. No adjacencies, advertisements, restart or enforcement observed.
+
+### Source 386
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 NAT trial 1](../../fixtures/captures/vyos/nat44/running-readback.set)
+
+Eleven committed statements matched in the two-rule case. Quote locations were retained in candidate order. No startup persistence check.
+
+### Source 387
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 NAT trial 1](../../fixtures/captures/vyos/nat44/trial-1.json)
+
+TCP requests and replies passed for an explicitly masqueraded client, a second client routed without translation and inbound port 8443 translated to 2443. One guest and two isolated LANs. No hardware or scale claim.

@@ -165,3 +165,32 @@ print("ROSETTA_EXIT")
     assert "private" not in progress
     result, _ = report.decode(progress, SHA, proc.returncode)
     assert result["status"] == ("fail" if fail else "pass")
+
+
+def test_verified_vyos_live_nat_capture_matches_the_public_probe():
+    import hashlib
+    from datetime import datetime
+
+    from opennv_rosetta import check_device
+
+    saved = json.loads((FIXTURE / "trial-1.json").read_text())
+    digest = hashlib.sha256(Path(probe.__file__).read_bytes()).hexdigest()
+    assert saved["probe_sha256"] == digest
+    assert datetime.fromisoformat(saved.pop("capture_time_utc")).tzinfo is not None
+    native = (FIXTURE / "running-readback.set").read_text()
+    verified = check_device("vyos", probe.CANDIDATE, readback=native)
+    assert verified.passed_offline_checks and verified.comparison == "equivalent-model"
+    assert parse("vyos", native) == json.loads((FIXTURE / "expected.json").read_text())
+    bitmap = probe.encode_readback(native.splitlines())
+    progress = (
+        STEPS.replace(SHA, digest)
+        + f"readback {bitmap}\nflow snat\nflow control\nflow dnat\npass\n"
+    )
+    expected, decoded = report.decode(progress, digest, 0)
+    assert native == decoded and saved == expected
+    assert saved["matched_statements"] == 11
+    assert [row["tcp_reply_verified"] for row in saved["flows"]] == [True, True, True]
+    assert saved["flows"][0]["verified_source_at_server"] == "198.51.100.1"
+    assert saved["flows"][1]["verified_source_at_server"] == "192.0.2.3"
+    assert saved["flows"][2]["requested"] == ["198.51.100.1", 8443]
+    assert saved["flows"][2]["server_endpoint"] == ["192.0.2.2", 2443]

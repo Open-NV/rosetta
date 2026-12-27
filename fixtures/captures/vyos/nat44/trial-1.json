@@ -1,0 +1,55 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "6733252f8a66acbbc040c95d8fa4fb0accb6c7ddfa3e3f047fe8341272672b14",
+  "topology": "two internal QEMU hubs, one VyOS live ISO, two namespace peers",
+  "last_step": "dnat",
+  "flows": [
+    {
+      "case": "snat",
+      "client_address": "192.0.2.2",
+      "requested": [
+        "198.51.100.2",
+        33001
+      ],
+      "server_endpoint": [
+        "198.51.100.2",
+        33001
+      ],
+      "verified_source_at_server": "198.51.100.1",
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "control",
+      "client_address": "192.0.2.3",
+      "requested": [
+        "198.51.100.2",
+        33002
+      ],
+      "server_endpoint": [
+        "198.51.100.2",
+        33002
+      ],
+      "verified_source_at_server": "192.0.2.3",
+      "tcp_reply_verified": true
+    },
+    {
+      "case": "dnat",
+      "client_address": "198.51.100.2",
+      "requested": [
+        "198.51.100.1",
+        8443
+      ],
+      "server_endpoint": [
+        "192.0.2.2",
+        2443
+      ],
+      "verified_source_at_server": "198.51.100.2",
+      "tcp_reply_verified": true
+    }
+  ],
+  "matched_statements": 11,
+  "status": "pass",
+  "capture_time_utc": "2026-12-27T22:14:41.722256+00:00"
+}
