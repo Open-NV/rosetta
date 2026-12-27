@@ -20,9 +20,18 @@ def test_diagnostic_examples_fail_strict_configuration_parse(platform, case):
     assert case["source"].startswith("https://") and len(case["assumption"]) > 45
     assert re.fullmatch(platform.replace("_", "-") + r"-[a-z0-9-]+", case["id"])
     command = case["native"]
-    assert re.fullmatch(
-        r"(?:show|ethanalyzer|monitor traffic|tcpdump|traceroute|ping) [A-Za-z0-9. /:_-]+", command
-    )
+    if command.startswith("GET "):
+        assert platform == "iosxe_sdwan" and case["feature"] == "Vendor APIs"
+        assert case["source"].startswith("https://developer.cisco.com/docs/sdwan/")
+        assert command in {
+            "GET /dataservice/device",
+            "GET /dataservice/device/interface?deviceId=192.0.2.10",
+        }
+    else:
+        assert re.fullmatch(
+            r"(?:show|ethanalyzer|monitor traffic|tcpdump|traceroute|ping) [A-Za-z0-9. /:_-]+",
+            command,
+        )
     with pytest.raises(ConfigError):
         parse(platform, command + "\n")
 

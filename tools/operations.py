@@ -19,9 +19,9 @@ def index():
 
 def guide(operations):
     lines = [
-        "# Operational CLI examples",
+        "# Operational commands and Manager queries",
         "",
-        "These commands inspect running state, send probes or initiate a capture. Rosetta treats them as data. The regression suite verifies that none is accepted as persistent configuration. No command in this collection is executed by CI or a lab runner.",
+        "These examples inspect running state, query controller inventory, send probes or initiate a capture. Rosetta treats them as data. The regression suite verifies that none is accepted as persistent configuration. CI and lab runners do not execute these examples. Manager GET examples contain only a path and a synthetic identifier where required.",
         "",
         "Review the linked platform, release and prerequisites for each example. Limit live captures to approved isolated interfaces and sanitize all results. Even read-only output can expose addresses, license data or packet contents.",
         "",
@@ -35,7 +35,7 @@ def guide(operations):
                     "",
                     f"## [{platform}](../fixtures/operations/{platform}.json)",
                     "",
-                    "| Feature | Command | Scope and source |",
+                    "| Feature | Command or request | Scope and source |",
                     "|---|---|---|",
                 ]
             )

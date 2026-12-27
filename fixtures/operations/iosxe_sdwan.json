@@ -33,5 +33,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=1066",
     "assumption": "Cisco IOS XE Catalyst SD-WAN Qualified Command Reference. Use on cEdge releases supporting the `show monitor capture` command. Inspect capture state/details only. It neither creates nor starts the capture. Captured packet metadata may be sensitive.",
     "native": "show monitor capture"
+  },
+  {
+    "id": "iosxe-sdwan-ops-optics-dom-read",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=1141",
+    "assumption": "The qualified show interfaces reference lists the transceiver option. Check its output on a physical port with a compatible optical module. Confirm the interface name and DOM support on the selected cEdge.",
+    "native": "show interfaces GigabitEthernet0/0/0 transceiver"
+  },
+  {
+    "id": "iosxe-sdwan-ops-c8500-environment-status",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/hardware-installation-guide/b_C8500_HIG/m_Prep_Site.html",
+    "assumption": "Read-only operational check documented for Catalyst 8500 Edge hardware. Sensor and alarm coverage is SKU-specific. Do not infer equivalent coverage on virtual cEdge or other chassis.",
+    "native": "show environment all"
+  },
+  {
+    "id": "iosxe-sdwan-ops-c8500-facility-alarm-status",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/hardware-installation-guide/b_C8500_HIG/m_Prep_Site.html",
+    "assumption": "Read-only operational check documented for Catalyst 8500 Edge hardware. Verify the command and alarm inventory on the exact physical platform and software release. No alarm remediation or acknowledgement is requested.",
+    "native": "show facility-alarm status"
+  },
+  {
+    "id": "iosxe-sdwan-ops-manager-device-inventory-get",
+    "feature": "Vendor APIs",
+    "source": "https://developer.cisco.com/docs/sdwan/basic-management-examples/",
+    "assumption": "Manager 26.2 inventory query after session setup. The example omits host, session headers and cookies. Check authorization and inventory response fields on the installed release.",
+    "native": "GET /dataservice/device"
+  },
+  {
+    "id": "iosxe-sdwan-ops-manager-interface-state-get",
+    "feature": "Vendor APIs",
+    "source": "https://developer.cisco.com/docs/sdwan/get-device-interface/",
+    "assumption": "Manager 26.1 interface status query using a synthetic device ID. This reads operational state. Streaming telemetry, gNMI, and subscription setup still require separate tests.",
+    "native": "GET /dataservice/device/interface?deviceId=192.0.2.10"
   }
 ]
