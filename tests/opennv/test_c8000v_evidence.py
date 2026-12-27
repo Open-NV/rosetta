@@ -7,6 +7,7 @@ from opennv_rosetta import ROOT, parse, translate
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 TRIAL = ROOT_DIR / "fixtures/captures/iosxe/c8000v-trial-2"
+TRIAL_3 = ROOT_DIR / "fixtures/captures/iosxe/c8000v-trial-3"
 
 
 def test_confirmed_commands_remain_an_input_fixture():
@@ -37,4 +38,31 @@ def test_confirmed_commands_remain_an_input_fixture():
     assert loopback["name"] == "Loopback101"
     assert loopback["config"]["enabled"] is True
     assert "vrf" not in loopback["config"]
+    assert parse("iosxe", translate("iosxe", candidate)) == candidate
+
+
+def test_trial_3_records_hostname_readback_miss_without_raw_serial_output():
+    result = json.loads((TRIAL_3 / "result.json").read_text())
+    source = (TRIAL_3 / "input.cfg").read_text()
+    assert result["release"] == "17.18.5"
+    assert result["image_sha512"] in (ROOT_DIR / "lab/c8000v/run-container.sh").read_text()
+    assert result["runner_commit"] == "bd8dde88cd4f1461e950c9c396672ad21d85dfcc"
+    assert len(result["commands"]) == 13
+    assert [entry["command"] for entry in result["commands"]] == [
+        "configure terminal",
+        *(line.strip() for line in source.splitlines()),
+        "end",
+    ]
+    assert result["evidence"] == "incomplete"
+    assert result["readback"] == {
+        "command": "show running-config | include ^hostname",
+        "outcome": "required_line_missing",
+        "timeout_seconds": 300,
+        "serial_response_received": True,
+        "verified_lines": [],
+    }
+    assert result["failure"] == "IOS XE omitted a required running-config line: hostname"
+    assert "raw serial output" in result["method"]
+    assert "No running-config line" in result["limitations"]
+    candidate = parse("iosxe", source)
     assert parse("iosxe", translate("iosxe", candidate)) == candidate

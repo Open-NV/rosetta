@@ -54,8 +54,12 @@ for mode in ["config","config","config-vrf","config-vrf-af","config-vrf","config
 for n in range(4):
     command = prompt(state)
     assert command.startswith("show running-config | ")
+    assert "^" not in command
     if "hostname" in command:
-        if scenario == "noise":
+        assert command == "show running-config | include hostname"
+        if scenario == "missing_hostname":
+            pass
+        elif scenario == "noise":
             print("NOTICE: REDACTME")
             print("noise hostname ROSETTA-C8000V")
         else:
@@ -90,6 +94,7 @@ print(state, end="", flush=True)
         ("wrong_context", 1),
         ("noise", 1),
         ("repeated", 1),
+        ("missing_hostname", 1),
     ],
 )
 def test_fresh_console_responses(tmp_path, scenario, code):
@@ -111,6 +116,9 @@ def test_fresh_console_responses(tmp_path, scenario, code):
     assert result.returncode == code, result.stderr
     assert "REDACTME" not in result.stdout + result.stderr
     assert capture.exists() == (code == 0)
+    if scenario == "missing_hostname":
+        assert "response_lines=0 matched_lines=0 required_lines=1" in result.stderr
+        assert "hostname ROSETTA-C8000V" not in result.stderr
     if code == 0:
         evidence = capture.read_text()
         assert all(

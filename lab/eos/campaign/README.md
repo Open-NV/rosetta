@@ -20,4 +20,4 @@ Run the offline checks from the repository root.
 .venv/bin/python -m pytest -q tests/opennv/test_eos_campaign.py tests/opennv/test_eos_live_replay.py
 ```
 
-[Four fresh runs](../../../fixtures/captures/eos/campaign/) tested nine cases each. The last two matched eight of nine. Both ACL definitions read back in trial 4. The two IPv4 attachment spellings were rejected on this guest. IPv6 attachment was skipped. The current runner separates the definition and binding into distinct cases to track those results independently on the next run. No live result is claimed for that revised grouping.
+[Four fresh runs](../../../fixtures/captures/eos/campaign/) tested nine cases each. The last two matched eight of nine. Both ACL definitions read back in trial 4. The two IPv4 attachment spellings were rejected on this guest. IPv6 attachment was skipped. In [trial 5](../../../fixtures/captures/eos/campaign/trial-5.json) the ACL definitions matched. Both independent SVI attachments and the standard community-list spelling were rejected. The AS-path route-map reference matched without an exact list definition match. Nine of 13 cases passed.
