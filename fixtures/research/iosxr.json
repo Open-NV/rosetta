@@ -390,5 +390,397 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-vrrp.html",
     "assumption": "Cisco ASR 9000 IOS XR 7.9.x VRRP for IPv6. IPv6 VRRP uses the address-family ipv6 form and requires a virtual link-local address. Validate scale against the router family and active BFD/BVI configuration. Commit applies the candidate. The fragment starts in configuration mode and includes a single plain commit.",
     "native": "router vrrp\n interface GigabitEthernet 0/0/0/2\n  address-family ipv6 vrrp 50\n   address linklocal autoconfig\n   priority 110\n   preempt delay 15\n   timer 4\n   track interface GigabitEthernet 0/0/0/3 20\ncommit\n"
+  },
+  {
+    "id": "iosxr-mpls-ldp-router-id",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html",
+    "assumption": "IOS XR 7.x/25.x family documentation. Synthetic addresses. Requires supported forwarding hardware, an IGP/core with reachability and matching peer configuration. Verify exact line-card and release support.",
+    "native": "mpls ldp\n router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-ldp-link-interface",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html",
+    "assumption": "IOS XR 7.x/25.x family documentation. Synthetic addresses. Requires supported forwarding hardware, an IGP/core with reachability and matching peer configuration. Verify exact line-card and release support.",
+    "native": "mpls ldp\n interface TenGigE0/0/0/1\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-ldp-targeted-hello-accept",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html",
+    "assumption": "IOS XR 25.x LDP documentation. Passive targeted-hello acceptance. Use only where the planned TE/pseudowire peer topology requires it. Verify peer policy and control-plane exposure. No peer credentials are configured.",
+    "native": "mpls ldp\n router-id 192.0.2.1\n discovery targeted-hello accept\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-ldp-vrf-router-id",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html",
+    "assumption": "IOS XR 25.x. LDP router ID for a named non-default VRF. Requires the VRF and an LDP-capable platform/release. Verify that the VPN design needs LDP in this context.",
+    "native": "mpls ldp\n vrf LAB-TRANSPORT\n  router-id 192.0.2.11\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-ldp-interface-transport-address",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html",
+    "assumption": "IOS XR 7.x/25.x family documentation. Synthetic addresses. Requires supported forwarding hardware, an IGP/core with reachability and matching peer configuration. Verify exact line-card and release support.",
+    "native": "mpls ldp\n interface TenGigE0/0/0/2\n  address-family ipv4\n   discovery transport-address 192.0.2.1\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-te-router-id",
+    "feature": "mpls-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "IOS XR ASR 9000 26.x TE guide syntax. Configures the TE router ID under OSPF. Requires the corresponding IGP area and platform TE support. Confirm the selected release and interface capabilities.",
+    "native": "router ospf LAB-IGP\n mpls traffic-eng router-id 192.0.2.1\n area 0\n  interface Loopback0\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-te-interface",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "IOS XR ASR 9000 26.x. Enables TE on a synthetic core link. Requires TE topology advertisements, RSVP configuration and platform support. Bandwidth and admission policy must match the real link.",
+    "native": "mpls traffic-eng\n interface TenGigE0/0/0/1\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-rsvp-interface-bandwidth",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "IOS XR ASR 9000 26.x RSVP/TE interface syntax. 100 Mbps is a lab value. Requires RSVP enabled on the interface and an engineered bandwidth plan. Verify platform-specific syntax and reservable bandwidth.",
+    "native": "rsvp\n interface TenGigE0/0/0/1\n  bandwidth 100\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-te-numbered-tunnel-dynamic",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "IOS XR ASR 9000 26.x. Dynamic numbered TE tunnel toward documentation address 192.0.2.2. Requires an RSVP-TE-capable core, TE-enabled IGP and reachable endpoint. Verify tunnel ID and path constraints.",
+    "native": "interface tunnel-te 101\n ipv4 unnumbered Loopback0\n destination 192.0.2.2\n path-option 1 dynamic\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-te-named-tunnel-explicit",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/command/reference/b-mpls-cr-8k/b-mpls-te-commands.html",
+    "assumption": "IOS XR 8000 named tunnel command reference. Illustrative explicit path name. Requires an existing explicit path and TE topology. Validate tunnel-name support on target image.",
+    "native": "mpls traffic-eng\n named-tunnels\n  tunnel-te LAB-TO-PE2\n   destination 192.0.2.2\n   path-option LAB-PATH\n    preference 10\n    computation explicit LAB-EXPLICIT\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mpls-te-link-bandwidth",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+    "assumption": "IOS XR ASR 9000 26.x. Synthetic RSVP bandwidth reservation on a core link. Requires RSVP protocol and suitable interface hardware. Verify that the reservation does not exceed engineered reservable bandwidth.",
+    "native": "rsvp\n interface TenGigE0/0/0/2\n  bandwidth 1000\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l2vpn-pseudowire-xconnect",
+    "feature": "l2vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html",
+    "assumption": "IOS XR NCS 5500 26.x VPWS form. Both attachment circuit and remote peer are placeholders. Requires MPLS transport and matching peer PW ID/encapsulation. Validate attachment circuit type support.",
+    "native": "l2vpn\n xconnect group LAB-VPWS\n  p2p CIRCUIT-101\n   interface TenGigE0/0/0/3.101\n   neighbor 192.0.2.2 pw-id 101\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l2vpn-xconnect-backup-pseudowire",
+    "feature": "l2vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/configure-point-to-point-layer-2-services.html",
+    "assumption": "IOS XR NCS 5500 26.x. Backup PW syntax is release/platform specific. Requires primary and backup peers with coordinated PW identifiers and redundancy design. Verify switchover behavior before use.",
+    "native": "l2vpn\n xconnect group LAB-REDUNDANT\n  p2p CIRCUIT-102\n   interface TenGigE0/0/0/3.102\n   neighbor 192.0.2.2 pw-id 102\n    backup neighbor 192.0.2.3 pw-id 102\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l2vpn-bridge-domain-access-vfi",
+    "feature": "vpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "IOS XR NCS 5500 26.x multipoint L2 service. VFI and pseudowire peer values are synthetic. Requires MPLS core and consistent VFI/PW setup across all PEs. Verify split-horizon and MTU.",
+    "native": "l2vpn\n bridge group LAB-BRIDGE\n  bridge-domain BD-220\n   interface TenGigE0/0/0/3.220\n   vfi VFI-220\n    neighbor 192.0.2.2 pw-id 220\n     pw-class LAB-PW\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l2vpn-vfi-split-horizon",
+    "feature": "vpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l2vpn-cg-ncs5500-26xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "IOS XR NCS 5500 26.x. Multipoint VFI pseudowire with split-horizon group. Requires matching VFI peer configuration and a pseudowire class defined elsewhere. Verify transport MTU and service topology.",
+    "native": "l2vpn\n bridge group LAB-VPLS\n  bridge-domain BD-221\n   vfi VFI-221\n    neighbor 192.0.2.2 pw-id 221\n     split-horizon group\n    !\n    neighbor 192.0.2.3 pw-id 221\n     split-horizon group\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vrf-rd-route-targets",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html",
+    "assumption": "IOS XR 8000 L3VPN guide family. A tenant VRF with documentation RTs. Requires BGP VPNv4/vpnv6 AF, an IGP/MPLS or SR transport supported by the chosen release, and matching remote import/export policy.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   import route-target\n    64512:101\n   !\n   export route-target\n    64512:101\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vrf-interface-and-ce-bgp",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html",
+    "assumption": "IOS XR 8000 L3VPN/BGP pattern. Binds a synthetic customer-facing interface to a VRF and configures an eBGP CE. Requires the VRF and routed interface. Verify address family, peer AS and route policy.",
+    "native": "interface TenGigE0/0/0/4.101\n vrf LAB-CUSTOMER-A\n ipv4 address 198.51.100.1 255.255.255.252\n!\nrouter bgp 64512\n vrf LAB-CUSTOMER-A\n  neighbor 198.51.100.2\n   remote-as 64513\n   address-family ipv4 unicast\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-vrf-ipv6-route-target",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html",
+    "assumption": "IOS XR 8000 L3VPN. IPv6 unicast VRF route-target scope. Requires vpnv6 BGP AF and matching remote RT policy. Verify release-specific IPv6 VPN transport support.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 192.0.2.1:106\n  address-family ipv6 unicast\n   import route-target\n    64512:106\n   !\n   export route-target\n    64512:106\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-l3vpn-bgp-vpnv4-neighbor-af",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR 8000 25.x BGP. Activates vpnv4 unicast toward a synthetic route reflector. Requires RR policy and address-family support on both ends. Verify peer group and next-hop reachability.",
+    "native": "router bgp 64512\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv4 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-mpls-isis-enable",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "IOS XR 8000 25.x. Enables SR-MPLS for an IS-IS IPv4 AF. Requires supported MPLS feature and consistent IGP/SRGB design on every participating router. This fragment does not configure the full underlay.",
+    "native": "router isis LAB-CORE\n address-family ipv4 unicast\n  metric-style wide\n  router-id loopback 0\n  segment-routing mpls\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-mpls-isis-prefix-sid",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "IOS XR 8000 25.x. Assigns a synthetic prefix SID index on Loopback0 under IS-IS. Requires global SRGB and matching IGP prefix advertisement. Verify index uniqueness and target release behavior.",
+    "native": "router isis LAB-CORE\n interface Loopback0\n  address-family ipv4 unicast\n   prefix-sid index 101\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-mpls-isis-adjacency-sid",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/25xx/configuration/guide/b-segment-routing-cg-cisco8000-25xx/configuring-segment-routing-for-is-is-protocol.html",
+    "assumption": "IOS XR 8000 25.x IS-IS adjacency SID family. Sample manual Adj-SID value. Requires SR-MPLS enabled and a live adjacency. Verify SID range, protection mode and interface-specific command support.",
+    "native": "router isis LAB-CORE\n interface TenGigE0/0/0/1\n  address-family ipv4 unicast\n   adjacency-sid index 16001\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-policy-explicit-segment-list",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127",
+    "assumption": "IOS XR 8000 7.9.x SR-TE explicit segment-list structure. Addresses are documentation ranges. Requires SR-MPLS prefix SIDs and an eligible path to endpoint. Verify label indexes and platform SID-depth limits.",
+    "native": "segment-routing\n traffic-eng\n  segment-list LAB-PATH-PE2\n   index 10 address ipv4 192.0.2.2\n   index 20 address ipv4 192.0.2.3\n  !\n  policy LAB-POLICY-101\n   color 101 end-point ipv4 192.0.2.3\n   candidate-paths\n    preference 100\n     explicit segment-list LAB-PATH-PE2\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-policy-dynamic-pcep",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127",
+    "assumption": "IOS XR 8000 SR-TE. Requests dynamic PCE-computed path for synthetic endpoint. Requires PCC/PCE connectivity, policy authorization and compatible PCE release. Verify delegation and constraints before deployment.",
+    "native": "segment-routing\n traffic-eng\n  policy LAB-PCEP-102\n   color 102 end-point ipv4 192.0.2.4\n   candidate-paths\n    preference 100\n     dynamic\n      pcep\n     !\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-policy-binding-sid",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/79x/b-segment-routing-cg-cisco8000-79x.pdf#page=127",
+    "assumption": "IOS XR 8000 7.9.x. Static MPLS binding SID for synthetic policy. Requires a valid SR policy and unused SID in the configured label space. Validate label ownership and collision controls.",
+    "native": "segment-routing\n traffic-eng\n  policy LAB-POLICY-103\n   binding-sid mpls 16003\n   color 103 end-point ipv4 192.0.2.5\n   candidate-paths\n    preference 100\n     dynamic\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-sr-mapping-server-prefix-sid",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/segment-routing/70x/b-segment-routing-cg-70x-ncs540.pdf#page=175",
+    "assumption": "IOS XR 7.0.x NCS 540 mapping-server syntax. Requires SRMS supported on the selected platform and IGP reachability. Verify address-family mapping and SID range against the SRGB.",
+    "native": "segment-routing\n mapping-server\n  prefix-sid-map\n   address-family ipv4\n    192.0.2.0/24 16000 range 32\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-srv6-global-locator",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html",
+    "assumption": "IOS XR 8000 26.x SRv6 global locator syntax. Documentation prefix only. Requires compatible NPU/release and IPv6 underlay, with unique locator allocation and SID behavior plan. Verify platform feature matrix.",
+    "native": "segment-routing srv6\n locators\n  locator LAB-LOC1\n   prefix 2001:db8:100::/64\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-srv6-isis-locator-advertisement",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html",
+    "assumption": "IOS XR 8000 26.x. Advertises a global locator in IS-IS IPv6 AF. Requires matching configured locator and IPv6 IS-IS core. SR-MPLS and SRv6 cannot be enabled together in the same IS-IS AF.",
+    "native": "router isis LAB-CORE6\n address-family ipv6 unicast\n  segment-routing srv6\n   locator LAB-LOC1\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-srv6-te-explicit-policy",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html",
+    "assumption": "IOS XR 8000 26.x SRv6-TE. Explicit endpoint and locator behavior are synthetic. Requires SRv6 locator and IPv6 underlay, plus platform support for requested behavior. Verify path validity and SID encoding.",
+    "native": "segment-routing\n traffic-eng\n  policy LAB-SRV6-POLICY\n   srv6 locator LAB-LOC1 binding-sid dynamic behavior ub6-insert-reduced\n   color 50 end-point ipv6 2001:db8:200::2\n   candidate-paths\n    preference 100\n     explicit segment-list LAB-SRV6-PATH\n    !\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-srv6-l3vpn-vrf-allocation",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/segment-routing/26xx/configuration/guide/b-segment-routing-cg-cisco8000-26xx/configuring-segment-routing-over-ipv6-srv6-full-length-sids.html",
+    "assumption": "IOS XR 8000 SRv6 VPN example family. Per-VRF locator allocation. Requires configured global BGP SRv6 locator, VPNv4/6 service, and supported platform release. Verify per-VRF label mode restrictions.",
+    "native": "router bgp 64512\n segment-routing srv6\n  locator LAB-LOC1\n !\n vrf LAB-CUSTOMER-A\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   segment-routing srv6\n    alloc mode per-vrf\n   !\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-bridge-domain-evi",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x EVPN. Bridge-domain with synthetic EVI and attachment circuit. Requires matching BGP EVPN control plane, RTs and supported AC. Confirm target line card and release.",
+    "native": "l2vpn\n bridge group LAB-EVPN\n  bridge-domain BD-300\n   interface TenGigE0/0/0/5.300\n   evi 300\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-evi-route-targets",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x. Explicit EVI RT import/export. Requires an EVI and BGP EVPN AF with matching remote RT policy. Verify 2-byte versus 4-byte ASN encoding and release behavior.",
+    "native": "evpn\n evi 300\n  bgp\n   route-target import 64512:300\n   route-target export 64512:300\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-bgp-control-plane",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x. Activates L2VPN EVPN AF to synthetic RR. Requires BGP neighbor underlay reachability and agreed ASN/RT policies. Verify update-source and RR role.",
+    "native": "router bgp 64512\n neighbor 192.0.2.10\n  remote-as 64512\n  update-source Loopback0\n  address-family l2vpn evpn\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-advertise-mac",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 EVPN EVI syntax. Enables MAC advertisement for synthetic EVI. Requires EVI mapped to a bridge domain and EVPN AF. Verify flooding and MAC learning policy.",
+    "native": "evpn\n evi 301\n  advertise-mac\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-multihoming-single-active",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x EVPN multihoming single-active mode. Synthetic ESI. Requires identical ESI and compatible service configuration on redundant PEs. Verify DF election, LACP and release support.",
+    "native": "evpn\n interface Bundle-Ether10\n  ethernet-segment\n   identifier type 0 02.00.00.00.00.00.00.00.10\n   load-balancing-mode single-active\n   bgp route-target 64512.0010\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-multihoming-bundle-lacp",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x example family. Synthetic Bundle-Ether member and LACP. Requires matching member configuration and same ESI on peer PE. Validate line-card and port-active requirements.",
+    "native": "interface Bundle-Ether10\n lacp non-revertive\n bundle maximum-active links 1 hot-standby\n!\ninterface TenGigE0/0/0/6\n bundle id 10 mode active\n bundle port-priority 10000\n!\n"
+  },
+  {
+    "id": "iosxr-evpn-vxlan-vni-bridge-association",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "IOS XR ASR 9000 26.x EVPN VXLAN DCI syntax. VNI is within 24-bit range. Requires NVE/EVPN overlay and matching VNI/EVI mapping on peers. Verify hardware support and underlay MTU.",
+    "native": "l2vpn\n bridge group LAB-OVERLAY\n  bridge-domain BD-400\n   evi 400\n   member vni 10400\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-pim-rp-address-and-interface",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x PIM IPv4. Documentation-space RP address and synthetic interface. Requires multicast-routing enabled and reachable RP. Validate PIM sparse-mode policy and platform profile.",
+    "native": "router pim\n address-family ipv4\n  rp-address 192.0.2.20\n  interface TenGigE0/0/0/1\n   hello-interval 45\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-pim-rp-bsr-candidate",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x candidate RP/BSR syntax with synthetic numbered ACL 4 reference. Requires matching ACL and election design, plus multicast routing enabled. Verify candidate role and scope before use.",
+    "native": "ipv4 access-list 4\n 10 permit ipv4 any 239.10.0.0 0.0.255.255\n!\nrouter pim\n address-family ipv4\n  bsr candidate-rp 192.0.2.20 group-list 4 priority 100 interval 60\n !\n!\n"
+  },
+  {
+    "id": "iosxr-pim-interface-dr-priority",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x PIM interface parameters. Requires interface reachability and PIM enabled. Compare DR priorities on the shared segment and verify multicast state after rollout.",
+    "native": "router pim\n address-family ipv4\n  interface TenGigE0/0/0/1\n   dr-priority 40\n   hello-interval 30\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-multicast-routing-ssm-range",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x IPv4 SSM range uses ACL reference. Synthetic ACL only allows an example group block. Requires multicast-routing enabled and IGMPv3 receivers where source-specific joins are used.",
+    "native": "ipv4 access-list LAB-SSM\n 10 permit ipv4 any 232.10.0.0 0.0.0.255\n!\nmulticast-routing\n address-family ipv4\n  ssm range LAB-SSM\n  interface all enable\n !\n!\n"
+  },
+  {
+    "id": "iosxr-igmp-static-group-membership",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x static IGMP group membership example. Requires L3 multicast and a routed interface. Static membership can sustain traffic and should match an approved receiver design.",
+    "native": "router igmp\n interface TenGigE0/0/0/2\n  static-group 239.10.1.1\n !\n!\n"
+  },
+  {
+    "id": "iosxr-igmp-group-cap",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x IGMP group limit. This is a synthetic scale guard. Verify receiver scale requirements, platform defaults and software release semantics.",
+    "native": "router igmp\n maximum groups-per-interface 4000\n interface TenGigE0/0/0/2\n  maximum groups-per-interface 3000\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mld-interface-group-cap",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x family. IPv6 listener resource bound. Confirm MLD command support and exact defaults for the target image/platform. No listener group is statically added.",
+    "native": "router mld\n maximum groups-per-interface 2000\n interface TenGigE0/0/0/3\n  maximum groups-per-interface 1500\n !\n!\n"
+  },
+  {
+    "id": "iosxr-msdp-peer-default-peer",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x MSDP default-peer using documentation address. Requires PIM-SM/RP domain and a reachable remote MSDP peer. Verify RPF, ACLs and SA filtering policy.",
+    "native": "router msdp\n default-peer 192.0.2.30\n!\n"
+  },
+  {
+    "id": "iosxr-msdp-peer-originator-id",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x. Explicit synthetic MSDP originator interface. Requires a local RP address and an MSDP peer. Verify interface address selection and interdomain RPF policy.",
+    "native": "router msdp\n originator-id Loopback0\n peer 192.0.2.30\n!\n"
+  },
+  {
+    "id": "iosxr-vpn-multicast-pim-vrf",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x PIM within a named VPN VRF. Route-policy reference is external by design. Requires VRF multicast support, PIM-enabled interfaces and an existing policy. Validate MDT/platform support.",
+    "native": "router pim\n vrf LAB-CUSTOMER-A\n  address-family ipv4\n   hello-interval 30\n   rp-address 192.0.2.20\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-vpn-multicast-mdt-default",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x mVPN MDT multicast address. Synthetic range. Requires customer VRF and multicast core setup. Verify MDT signaling profile, source interface and platform/release support.",
+    "native": "multicast-routing\n vrf LAB-CUSTOMER-A\n  address-family ipv4\n   mdt source Loopback0\n   interface all enable\n   mdt default ipv4 232.10.0.1\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-vpn-multicast-mdt-data",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/multicast/25xx/configuration/guide/b-mcast-cg-25xx-ncs540/implementing-multicast.html",
+    "assumption": "IOS XR NCS 540 25.x data MDT syntax with synthetic multicast range. Requires default MDT and VPN multicast topology. Verify source/receiver distribution, range ownership and platform support.",
+    "native": "multicast-routing\n vrf LAB-CUSTOMER-A\n  address-family ipv4\n   mdt source Loopback0\n   interface all enable\n   mdt data 232.200.10.0/24 immediate-switch\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-vpnv6-address-family",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR 8000 BGP 25.x. Activates VPNv6 AF toward synthetic RR. Requires IPv6 VPN service and RR support. Verify route-policy and next-hop handling.",
+    "native": "router bgp 64512\n neighbor 2001:db8:ffff::10\n  remote-as 64512\n  update-source Loopback0\n  address-family vpnv6 unicast\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-add-paths-ebgp",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR 8000 BGP AF policy example. Add-paths send 4 is a synthetic scale setting. Confirm negotiated capability, peer support, memory impact and route-policy behavior.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  additional-paths send\n  additional-paths selection route-policy LAB-ADD-PATHS\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-graceful-restart-neighbor",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR 8000 BGP graceful-restart neighbor setting. Requires compatible peer behavior and forwarding-state retention. Validate negotiated helper/restart timers and platform support.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.1\n bgp graceful-restart\n address-family ipv4 unicast\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-route-reflector-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR 8000 BGP route-reflector client under IPv4 unicast. Requires an intentional iBGP RR topology and consistent cluster design. Verify no unintended route reflection.",
+    "native": "router bgp 64512\n neighbor 192.0.2.11\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-qos-egress-shape-policy-map",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/qos/25xx/configuration/b-qos-cg-8k-25xx.pdf#page=200",
+    "assumption": "IOS XR 8000 QoS policy-map hierarchy. Synthetic 100 Mbps egress shaper. Requires supported NPU/port policy attachment and class-map definitions. Verify units and policy resource limits.",
+    "native": "policy-map LAB-SHAPE-40P\n class class-default\n  shape average percent 40\n !\n!\ninterface TenGigE0/0/0/7\n service-policy output LAB-SHAPE-40P\n!\n"
+  },
+  {
+    "id": "iosxr-netflow-exporter-sampler",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/netflow/configuration/guide/b-netflow-cg-asr9k-25xx/configuring-netflow.html",
+    "assumption": "IOS XR 8000 flow export syntax may differ by hardware and release. Synthetic exporter endpoint only. Verify template, sampler, VRF reachability and supported flow-monitor attachment before use.",
+    "native": "flow exporter-map LAB-EXPORTER\n destination 192.0.2.50\n source Loopback0\n transport udp 2055\n version v9\n  template data timeout 600\n  options interface-table timeout 300\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-flowspec-af",
+    "feature": "flowspec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-flowspec/c-bgp-flowspec.html",
+    "assumption": "IOS XR 8000 FlowSpec guide. Enables IPv4 FlowSpec AF locally and toward a synthetic peer. Requires policy mapping/class-map and a deliberate client/server role. Verify interface interactions, route-policy and release/platform support before use.",
+    "native": "router bgp 64512\n address-family ipv4 flowspec\n !\n neighbor 192.0.2.20\n  remote-as 64513\n  address-family ipv4 flowspec\n  !\n !\n!\n"
   }
 ]

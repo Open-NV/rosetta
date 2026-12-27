@@ -348,5 +348,264 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-snmp.yang",
     "assumption": "SONiC CONFIG_DB JSON. Metadata only with no SNMP community or user. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
     "native": "{\n  \"SNMP\": {\n    \"LOCATION\": {\"Location\": \"LAB-ROOM-07\"},\n    \"CONTACT\": {\"Contact\": \"lab-operations@example.invalid\"}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mgmt-vrf-state",
+    "feature": "management-vrf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mgmt_vrf.yang",
+    "assumption": "Community SONiC at 07b0b1a. Global management VRF activation only. Verify management interface membership, route isolation and fallback console access separately.",
+    "native": "{\n  \"MGMT_VRF_CONFIG\": {\n    \"vrf_global\": {\n      \"mgmtVrfEnabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-aaa-auth-order",
+    "feature": "aaa-method-lists",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang",
+    "assumption": "Community SONiC at 07b0b1a. Authentication order only. Use an isolated console and an existing break-glass account before checking server failure behavior.",
+    "native": "{\n  \"AAA\": {\n    \"authentication\": {\n      \"login\": \"radius,local\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-radius-timeout",
+    "feature": "radius",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-radius.yang",
+    "assumption": "Community SONiC at 07b0b1a. No shared secret is included. Verify source routing and authentication with a temporary credential in a separate lab.",
+    "native": "{\n  \"RADIUS_SERVER\": {\n    \"192.0.2.77\": {\n      \"auth_port\": \"1812\",\n      \"timeout\": \"8\",\n      \"retransmit\": \"2\",\n      \"priority\": \"10\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-tacacs-order",
+    "feature": "tacacs",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-tacacs.yang",
+    "assumption": "Community SONiC at 07b0b1a. Two documentation addresses exercise distinct priorities. Server secrets are intentionally absent. Check peer selection and fallback.",
+    "native": "{\n  \"TACPLUS_SERVER\": {\n    \"192.0.2.79\": {\n      \"tcp_port\": \"49\",\n      \"priority\": \"1\",\n      \"timeout\": \"4\"\n    },\n    \"192.0.2.80\": {\n      \"tcp_port\": \"49\",\n      \"priority\": \"2\",\n      \"timeout\": \"5\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ssh-policy",
+    "feature": "ssh",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang",
+    "assumption": "Community SONiC at 07b0b1a. Login timeout, retry limit and concurrent session policy only. Verify daemon configuration and safe console access separately.",
+    "native": "{\n  \"SSH_SERVER\": {\n    \"POLICIES\": {\n      \"authentication_retries\": \"4\",\n      \"login_timeout\": \"30\",\n      \"max_sessions\": \"8\",\n      \"permit_root_login\": \"no\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-gnmi-vrf",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Community SONiC at 07b0b1a. The management VRF and TLS certificate provisioning are external. Verify listener routing, client authentication and supported paths.",
+    "native": "{\n  \"GNMI\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"user_auth\": \"cert\",\n      \"port\": \"57400\",\n      \"vrf\": \"mgmt\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-gnmi-save",
+    "feature": "sonic-persistence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Community SONiC at 07b0b1a. The gNMI save-on-set control is independent of a direct Redis edit. Check startup configuration again after a successful Set and a restart.",
+    "native": "{\n  \"GNMI\": {\n    \"gnmi\": {\n      \"save_on_set\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-rest-client-auth",
+    "feature": "vendor-apis",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-restapi.yang",
+    "assumption": "Community SONiC at 07b0b1a. The SONiC REST service requires certificate material outside this fixture. Do not infer RESTCONF protocol support from this table.",
+    "native": "{\n  \"RESTAPI\": {\n    \"config\": {\n      \"client_auth\": \"true\",\n      \"allow_insecure\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-sflow-dual-collectors",
+    "feature": "sflow",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-sflow.yang",
+    "assumption": "Community SONiC at 07b0b1a. IPv4 and IPv6 collector reachability, agent interface selection and sampling support depend on the test build.",
+    "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"30\",\n      \"sample_direction\": \"rx\"\n    }\n  },\n  \"SFLOW_COLLECTOR\": {\n    \"lab4\": {\n      \"collector_ip\": \"192.0.2.32\",\n      \"collector_port\": \"6343\"\n    },\n    \"lab6\": {\n      \"collector_ip\": \"2001:db8::32\",\n      \"collector_port\": \"6343\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-sflow-port",
+    "feature": "sflow",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-sflow.yang",
+    "assumption": "Community SONiC at 07b0b1a. This sets a sample rate on one real or emulated port. Compare sampled traffic in each direction against the external collector.",
+    "native": "{\n  \"SFLOW_SESSION\": {\n    \"Ethernet8\": {\n      \"sample_rate\": \"4096\",\n      \"admin_state\": \"up\",\n      \"sample_direction\": \"both\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-crm-route-limits",
+    "feature": "counters-and-thresholds",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
+    "assumption": "Community SONiC at 07b0b1a. A high/low pair exercises hysteresis on IPv4 route resources. Actual capacity and alarm thresholds require a matching ASIC profile.",
+    "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"ipv4_route_threshold_type\": \"percentage\",\n      \"ipv4_route_high_threshold\": \"85\",\n      \"ipv4_route_low_threshold\": \"70\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-storm-broadcast",
+    "feature": "storm-control",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-storm-control.yang",
+    "assumption": "Community SONiC at 07b0b1a. Broadcast traffic policing needs a supported port and ASIC. Check actual packet drops below and above the configured rate.",
+    "native": "{\n  \"PORT_STORM_CONTROL\": {\n    \"Ethernet8|broadcast\": {\n      \"kbps\": \"2048\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-storm-unknown",
+    "feature": "storm-control",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-storm-control.yang",
+    "assumption": "Community SONiC at 07b0b1a. Explicit unknown-unicast and unknown-multicast categories. Confirm independent counters and platform granularity.",
+    "native": "{\n  \"PORT_STORM_CONTROL\": {\n    \"Ethernet8|unknown-unicast\": {\n      \"kbps\": \"8192\"\n    },\n    \"Ethernet8|unknown-multicast\": {\n      \"kbps\": \"4096\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-host-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang",
+    "assumption": "Community SONiC at 07b0b1a. STP must be supported in the build. This fragment assumes a host-facing port and a compatible global mode.",
+    "native": "{\n  \"STP_PORT\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"portfast\": \"true\",\n      \"bpdu_guard\": \"true\",\n      \"bpdu_guard_do_disable\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mclag-domain-and-member",
+    "feature": "multichassis-aggregation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang",
+    "assumption": "Community SONiC at 07b0b1a. The peer switch and both aggregates are prerequisites. Compare peer-link health and dual-active prevention on both systems.",
+    "native": "{\n  \"MCLAG_DOMAIN\": {\n    \"17\": {\n      \"source_ip\": \"192.0.2.1\",\n      \"peer_ip\": \"192.0.2.2\",\n      \"peer_link\": \"PortChannel100\",\n      \"keepalive_interval\": \"2\",\n      \"session_timeout\": \"20\"\n    }\n  },\n  \"MCLAG_INTERFACE\": {\n    \"17|PortChannel20\": {\n      \"if_type\": \"PortChannel\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nd-ra-options",
+    "feature": "neighbor-discovery",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang",
+    "assumption": "Community SONiC at 07b0b1a. Assume a routed IPv6 SVI. Router advertisements and host processing remain separate tests.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"nd_ra_interval\": \"60\",\n      \"nd_other_config_flag\": \"true\"\n    },\n    \"Vlan214|2001:db8:214::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-relay6-servers",
+    "feature": "dhcpv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang",
+    "assumption": "Community SONiC at 07b0b1a. A dual-server leaf list and interface identifiers require correct VLAN reachability and a DHCPv6 client on a test port.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"DHCP_RELAY\": {\n    \"Vlan214\": {\n      \"dhcpv6_servers\": [\n        \"2001:db8:1::53\",\n        \"2001:db8:2::53\"\n      ],\n      \"interface_id\": \"true\",\n      \"rfc6939_support\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-sag-gateway",
+    "feature": "anycast-gateway",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang",
+    "assumption": "Community SONiC at 07b0b1a. Only the common locally administered gateway MAC is supplied. Configure SVI addresses and check duplicate suppression on both VTEPs separately.",
+    "native": "{\n  \"SAG\": {\n    \"GLOBAL\": {\n      \"gateway_mac\": \"02:00:00:00:21:40\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat-static-destination",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
+    "assumption": "Community SONiC at 07b0b1a. The public and private addresses are documentation ranges. Validate zone assignment, reverse translation and ACL ordering.",
+    "native": "{\n  \"STATIC_NAT\": {\n    \"203.0.113.50\": {\n      \"local_ip\": \"192.0.2.50\",\n      \"nat_type\": \"dnat\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat-lifetime",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
+    "assumption": "Community SONiC at 07b0b1a. This sets timeout controls only. Compare idle TCP and UDP flow expiry in an isolated dataplane.",
+    "native": "{\n  \"NAT_GLOBAL\": {\n    \"Values\": {\n      \"admin_mode\": \"enabled\",\n      \"nat_timeout\": \"600\",\n      \"nat_tcp_timeout\": \"7200\",\n      \"nat_udp_timeout\": \"180\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fg-ecmp",
+    "feature": "ecmp-and-hashing",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang",
+    "assumption": "Community SONiC at 07b0b1a. Member banks and explicit prefix selection assume resolved next hops. Inspect programming and flow redistribution under member loss.",
+    "native": "{\n  \"FG_NHG\": {\n    \"LAB-GROUP\": {\n      \"bucket_size\": \"128\",\n      \"match_mode\": \"prefix-based\"\n    }\n  },\n  \"FG_NHG_PREFIX\": {\n    \"198.51.100.0/24\": {\n      \"FG_NHG\": \"LAB-GROUP\"\n    }\n  },\n  \"FG_NHG_MEMBER\": {\n    \"192.0.2.1\": {\n      \"FG_NHG\": \"LAB-GROUP\",\n      \"bank\": \"0\"\n    },\n    \"192.0.2.2\": {\n      \"FG_NHG\": \"LAB-GROUP\",\n      \"bank\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-policy-community",
+    "feature": "community-sets",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
+    "assumption": "Community SONiC at 07b0b1a. A standard list with two ordered values. Verify match-any behavior independently from policy attachment.",
+    "native": "{\n  \"COMMUNITY_SET\": {\n    \"LAB-COMM\": {\n      \"set_type\": \"STANDARD\",\n      \"action\": \"permit\",\n      \"match_action\": \"ANY\",\n      \"community_member\": [\n        \"64512:10\",\n        \"64512:20\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-policy-aspath",
+    "feature": "as-path-lists",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang",
+    "assumption": "Community SONiC at 07b0b1a. A single exact AS expression checks list encoding. Confirm regular-expression semantics in the selected FRR build.",
+    "native": "{\n  \"AS_PATH_SET\": {\n    \"LAB-TRANSIT\": {\n      \"action\": \"permit\",\n      \"as_path_set_member\": [\n        \"^64513$\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bmp-table-switch",
+    "feature": "bgp-monitoring",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang",
+    "assumption": "Community SONiC at 07b0b1a. Table selection for the monitoring process only. No live collector, detail level or delivery is implied.",
+    "native": "{\n  \"BMP\": {\n    \"table\": {\n      \"bgp_neighbor_table\": \"true\",\n      \"bgp_rib_in_table\": \"true\",\n      \"bgp_rib_out_table\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-evpn-mh-delay",
+    "feature": "evpn-multihoming",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang",
+    "assumption": "Community SONiC at 07b0b1a. Global EVPN multihoming timers require an Ethernet segment, participating peers and compatible hardware.",
+    "native": "{\n  \"EVPN_MH_GLOBAL\": {\n    \"default\": {\n      \"startup_delay\": \"240\",\n      \"mac_holdtime\": \"900\",\n      \"neigh_holdtime\": \"900\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-srv6-locator",
+    "feature": "srv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-srv6.yang",
+    "assumption": "Community SONiC at 07b0b1a. A locator with 32-bit block and 16-bit node ID. Verify the platform locator mode, local SID behavior and MTU separately.",
+    "native": "{\n  \"SRV6_MY_LOCATORS\": {\n    \"LABLOC\": {\n      \"prefix\": \"2001:db8:11::\",\n      \"block_len\": \"32\",\n      \"node_len\": \"16\",\n      \"func_len\": \"16\",\n      \"arg_len\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nvgre-vsid",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nvgre-tunnel.yang",
+    "assumption": "Community SONiC at 07b0b1a. These are NVGRE table rows. The underlay, tunnel peer, VLAN members and encapsulation checks are outside this example.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"NVGRE_TUNNEL\": {\n    \"LAB1\": {\n      \"src_ip\": \"192.0.2.40\"\n    }\n  },\n  \"NVGRE_TUNNEL_MAP\": {\n    \"LAB1|LAB214\": {\n      \"vlan_id\": \"214\",\n      \"vsid\": \"50214\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-restart-timers",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a. BGP timer values only. Check route retention, EOIU processing and actual restart handling separately.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"bgp\": {\n      \"bgp_timer\": \"90\",\n      \"bgp_eoiu\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-l3-association",
+    "feature": "l3vpn",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vxlan.yang",
+    "assumption": "Community SONiC at 07b0b1a. An L3 VNI links to a tenant VRF via its SVI. Verify NVO, underlay reachability and EVPN imports with another VTEP.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan214\": {\n      \"vlanid\": \"214\"\n    }\n  },\n  \"VRF\": {\n    \"VrfTenant\": {\n      \"vni\": \"50214\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan214\": {\n      \"vrf_name\": \"VrfTenant\"\n    }\n  },\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.22\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|map_50214_Vlan214\": {\n      \"vlan\": \"Vlan214\",\n      \"vni\": \"50214\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-instance-id",
+    "feature": "instance-and-as",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd mode in the default VRF. Verify the running daemon router ID, AS and template source.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-med-selection",
+    "feature": "path-selection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Community SONiC at 07b0b1a. Check the decision reason with otherwise comparable paths in a separate BGP topology.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\",\n      \"always_compare_med\": \"true\",\n      \"deterministic_med\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-path-originate",
+    "feature": "origination",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
+    "assumption": "Community SONiC at 07b0b1a. The prefix must be eligible for advertisement in the selected address family. No peer or forwarding assertion.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_GLOBALS_AF_NETWORK\": {\n    \"default|ipv4_unicast|198.51.100.0/24\": {\n      \"backdoor\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-timed-neighbor",
+    "feature": "timers-and-restart",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
+    "assumption": "Community SONiC at 07b0b1a. An IPv4 peer with explicit session controls. Verify the negotiated hold time, TTL and route exchange using a reachable multihop peer.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.18\": {\n      \"asn\": \"64513\",\n      \"name\": \"LAB-REMOTE\",\n      \"keepalive\": \"15\",\n      \"holdtime\": \"45\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-rr",
+    "feature": "route-reflection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd neighbor AF context. Confirm that referenced maps exist and that the daemon applied this family to the intended session.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.11|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-limits",
+    "feature": "prefix-limits",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd neighbor AF context. Confirm that referenced maps exist and that the daemon applied this family to the intended session.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.11|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"max_prefix_limit\": \"250\",\n      \"max_prefix_warning_threshold\": \"75\",\n      \"max_prefix_warning_only\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-outbound",
+    "feature": "policy-attachment",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd neighbor AF context. Confirm that referenced maps exist and that the daemon applied this family to the intended session.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.11\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|192.0.2.11|ipv4_unicast\": {\n      \"admin_status\": \"up\",\n      \"route_map_out\": \"LAB-EXPORT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-family-v6",
+    "feature": "address-families",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
+    "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd neighbor AF context. Confirm that referenced maps exist and that the daemon applied this family to the intended session.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::20\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::20|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"nhself\": \"true\",\n      \"send_community\": \"both\"\n    }\n  }\n}\n"
   }
 ]

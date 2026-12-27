@@ -541,3 +541,138 @@ eos-qos-police|Policing
 eos-qos-port-shaping|Shaping and scheduling
 eos-qos-queue-shaping|Buffers and WRED
 eos-qos-pfc|Lossless Ethernet
+nxos-bgp-instance-as|Instance and AS
+nxos-bgp-template|Templates
+nxos-bgp-address-family|Address families
+nxos-bgp-session-protection|Session protection
+nxos-bgp-timers-restart|Timers and restart
+nxos-bgp-policy-attachment|Policy attachment
+nxos-bgp-prefix-limits|Prefix limits
+nxos-bgp-origination|Origination
+nxos-bgp-path-selection|Path selection
+nxos-bgp-route-reflection|Route reflection
+nxos-igmp-vlan|IGMP and MLD
+nxos-igmp-snooping-vlan|Snooping
+nxos-pim-sparse-rp|PIM
+nxos-msdp-peer|MSDP and anycast RP
+nxos-mvpn-enable|VPN multicast
+nxos-mpls-forwarding|MPLS forwarding
+nxos-ldp-router-id|LDP
+nxos-l3vpn-vrf|L3VPN
+nxos-sr-mpls-feature|SR-MPLS
+nxos-vxlan-nve|VXLAN
+nxos-evpn-bgp-af|EVPN
+nxos-evpn-esi-multihoming|EVPN multihoming
+nxos-evpn-multisite-bgw|DC interconnect
+nxos-netconf-agent|NETCONF
+nxos-restconf-agent|RESTCONF
+nxos-gnmi-openconfig|gNMI and OpenConfig
+nxos-nxapi-https|Vendor APIs
+nxos-telemetry-subscription-alternate|Telemetry
+nxos-ipv4-standard-acl|Standard IPv4 ACLs
+nxos-mac-acl|MAC ACLs
+nxos-copp-class|Control-plane policing
+nxos-dhcp-snooping-alternate|DHCP snooping
+nxos-dai-ipsg|ARP inspection and IP source guard
+nxos-ra-guard|IPv6 first-hop security
+nxos-pacl-bind|ACL bindings
+nxos-port-security|Port security
+nxos-qos-classification|Classification
+nxos-qos-marking|Marking and trust
+nxos-qos-policing|Policing
+nxos-qos-shaping-scheduling|Shaping and scheduling
+nxos-qos-lossless|Lossless Ethernet
+nxos-qos-wred|Buffers and WRED
+iosxr-mpls-ldp-router-id|LDP
+iosxr-mpls-ldp-link-interface|LDP
+iosxr-mpls-ldp-targeted-hello-accept|LDP
+iosxr-mpls-ldp-vrf-router-id|LDP
+iosxr-mpls-ldp-interface-transport-address|LDP
+iosxr-mpls-te-router-id|MPLS forwarding
+iosxr-mpls-te-interface|RSVP-TE
+iosxr-mpls-rsvp-interface-bandwidth|RSVP-TE
+iosxr-mpls-te-numbered-tunnel-dynamic|RSVP-TE
+iosxr-mpls-te-named-tunnel-explicit|RSVP-TE
+iosxr-mpls-te-link-bandwidth|RSVP-TE
+iosxr-l2vpn-pseudowire-xconnect|L2VPN
+iosxr-l2vpn-xconnect-backup-pseudowire|L2VPN
+iosxr-l2vpn-bridge-domain-access-vfi|VPLS
+iosxr-l2vpn-vfi-split-horizon|VPLS
+iosxr-l3vpn-vrf-rd-route-targets|L3VPN
+iosxr-l3vpn-vrf-interface-and-ce-bgp|L3VPN
+iosxr-l3vpn-vrf-ipv6-route-target|L3VPN
+iosxr-l3vpn-bgp-vpnv4-neighbor-af|L3VPN
+iosxr-sr-mpls-isis-enable|SR-MPLS
+iosxr-sr-mpls-isis-prefix-sid|SR-MPLS
+iosxr-sr-mpls-isis-adjacency-sid|SR-MPLS
+iosxr-sr-policy-explicit-segment-list|SR policy and PCEP
+iosxr-sr-policy-dynamic-pcep|SR policy and PCEP
+iosxr-sr-policy-binding-sid|SR policy and PCEP
+iosxr-sr-mapping-server-prefix-sid|SR-MPLS
+iosxr-srv6-global-locator|SRv6
+iosxr-srv6-isis-locator-advertisement|SRv6
+iosxr-srv6-te-explicit-policy|SR policy and PCEP
+iosxr-srv6-l3vpn-vrf-allocation|SRv6
+iosxr-evpn-bridge-domain-evi|EVPN
+iosxr-evpn-evi-route-targets|EVPN
+iosxr-evpn-bgp-control-plane|EVPN
+iosxr-evpn-advertise-mac|EVPN
+iosxr-evpn-multihoming-single-active|EVPN multihoming
+iosxr-evpn-multihoming-bundle-lacp|EVPN multihoming
+iosxr-evpn-vxlan-vni-bridge-association|EVPN
+iosxr-pim-rp-address-and-interface|PIM
+iosxr-pim-rp-bsr-candidate|PIM
+iosxr-pim-interface-dr-priority|PIM
+iosxr-multicast-routing-ssm-range|IGMP and MLD
+iosxr-igmp-static-group-membership|IGMP and MLD
+iosxr-igmp-group-cap|IGMP and MLD
+iosxr-mld-interface-group-cap|IGMP and MLD
+iosxr-msdp-peer-default-peer|MSDP and anycast RP
+iosxr-msdp-peer-originator-id|MSDP and anycast RP
+iosxr-vpn-multicast-pim-vrf|VPN multicast
+iosxr-vpn-multicast-mdt-default|VPN multicast
+iosxr-vpn-multicast-mdt-data|VPN multicast
+iosxr-bgp-vpnv6-address-family|Address families
+iosxr-bgp-add-paths-ebgp|Path selection
+iosxr-bgp-graceful-restart-neighbor|Timers and restart
+iosxr-bgp-route-reflector-client|Route reflection
+iosxr-qos-egress-shape-policy-map|Shaping and scheduling
+iosxr-netflow-exporter-sampler|NetFlow and IPFIX
+iosxr-bgp-flowspec-af|FlowSpec
+sonic-mgmt-vrf-state|Management VRF
+sonic-aaa-auth-order|AAA method lists
+sonic-radius-timeout|RADIUS
+sonic-tacacs-order|TACACS+
+sonic-ssh-policy|SSH
+sonic-gnmi-vrf|gNMI and OpenConfig
+sonic-gnmi-save|SONiC persistence
+sonic-rest-client-auth|Vendor APIs
+sonic-sflow-dual-collectors|sFlow
+sonic-sflow-port|sFlow
+sonic-crm-route-limits|Counters and thresholds
+sonic-storm-broadcast|Storm control
+sonic-storm-unknown|Storm control
+sonic-stp-host-guard|STP edge protection
+sonic-mclag-domain-and-member|Multichassis aggregation
+sonic-nd-ra-options|Neighbor discovery
+sonic-relay6-servers|DHCPv6
+sonic-sag-gateway|Anycast gateway
+sonic-nat-static-destination|NAT44
+sonic-nat-lifetime|NAT44
+sonic-fg-ecmp|ECMP and hashing
+sonic-policy-community|Community sets
+sonic-policy-aspath|AS path lists
+sonic-bmp-table-switch|BGP monitoring
+sonic-evpn-mh-delay|EVPN multihoming
+sonic-srv6-locator|SRv6
+sonic-nvgre-vsid|GRE and IP tunnels
+sonic-warm-restart-timers|Failure and upgrade behavior
+sonic-vxlan-l3-association|L3VPN
+sonic-bgp-instance-id|Instance and AS
+sonic-bgp-med-selection|Path selection
+sonic-bgp-path-originate|Origination
+sonic-bgp-timed-neighbor|Timers and restart
+sonic-bgp-family-rr|Route reflection
+sonic-bgp-family-limits|Prefix limits
+sonic-bgp-family-outbound|Policy attachment
+sonic-bgp-family-v6|Address families

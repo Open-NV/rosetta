@@ -436,10 +436,106 @@
       }
     }
   },
+  "nxos-bgp-address-family": {
+    "native_sha256": "6e58fe34de44d53417eb174cda736f6b90565d66510f5fbe2aa7b8a1d79631f1",
+    "statements": 4,
+    "syntax_sha256": "92198f9deef4e2462627dbfd773c812dec35a5f8ac8d60586a31df2589ce69e3",
+    "typed": null
+  },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
     "statements": 7,
     "syntax_sha256": "e5c0cf76821e5f58bca16fe613ba7b5ca7852087691892550d3dd5c8bbda0518",
+    "typed": null
+  },
+  "nxos-bgp-instance-as": {
+    "native_sha256": "7acd31348256b570c2b0d41133ae7e9213bbdeeb20a658d29d75333ec910879d",
+    "statements": 3,
+    "syntax_sha256": "5405d527493b966cef37938b34abfe56701cfec41a05149dc80dd1af44dda2ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-origination": {
+    "native_sha256": "73f24fd444eac9bc88a5b5fb7e1915c719f9d64e816e2d31498eaba05c4cdbcb",
+    "statements": 3,
+    "syntax_sha256": "8579859907f3ad8f4523b489ac478637be02e62d8dfb1154583fba369b641782",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/24"
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-bgp-path-selection": {
+    "native_sha256": "f3620360ba642e1b4737a79d62995784302445576127a53301f41e109cf721cf",
+    "statements": 3,
+    "syntax_sha256": "30cf8212c3161ac33b99b15d90e4ea7b50ed51652189af98d77429a78fb7ae4b",
+    "typed": null
+  },
+  "nxos-bgp-policy-attachment": {
+    "native_sha256": "25527a4994358f27f5bed68d147c096a802b1b347129c36d404d6eeb0ed87b29",
+    "statements": 5,
+    "syntax_sha256": "93d87b4fade7346747631f57e557b7c8fa61bacc774f0df9b64cfbfc39627b0d",
+    "typed": null
+  },
+  "nxos-bgp-prefix-limits": {
+    "native_sha256": "c84a553d24925322d93cc4fe2349d37790f35b8826f92147b302b3e5a25a01c5",
+    "statements": 5,
+    "syntax_sha256": "6d74d1fa19a8062867c3cddeedefeca1690e8c2afa4ed72c14b5c7867eb965df",
+    "typed": null
+  },
+  "nxos-bgp-route-reflection": {
+    "native_sha256": "21b75bad5b8515841af4ca52028d1c21471f38942996b564da8a50d83bcf31c3",
+    "statements": 5,
+    "syntax_sha256": "b798cdbdd4d8b5d13612912f25e8715c77612b243646a5dba1525fea3fc70abf",
+    "typed": null
+  },
+  "nxos-bgp-session-protection": {
+    "native_sha256": "5628ef0596970633908e3cf38f3b8a389210c4860c90c57c0ec790855d5254f7",
+    "statements": 4,
+    "syntax_sha256": "672b42b3900729872edc8216de1eb7eb032ec2b1cdacb27a6b0af7c302e18d0f",
+    "typed": null
+  },
+  "nxos-bgp-template": {
+    "native_sha256": "400a361945cf30231246a5bac39179970915299b9611dba4f665a0c2a2b317ea",
+    "statements": 6,
+    "syntax_sha256": "5bc9d99301126f4a86ada6adbcb437b8126b59150bdf2054680a758b68d6d3a7",
+    "typed": null
+  },
+  "nxos-bgp-timers-restart": {
+    "native_sha256": "13bcc3cebc15923750f76e7b8a541265911a9c4131270a237977cf59e28753d7",
+    "statements": 3,
+    "syntax_sha256": "adde8192fd0a82782e1e24d1881449c6711d0bf0f5f408a7eb5c7dee6f6f2309",
     "typed": null
   },
   "nxos-bgp-vrf-neighbor": {
@@ -452,6 +548,18 @@
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
     "syntax_sha256": "2f108bdd4cde8e925389e5f33fb09968ea9aa18f8f61d5ca05ad36fa34fb5bba",
+    "typed": null
+  },
+  "nxos-copp-class": {
+    "native_sha256": "67be1ac1e09ace16aea034cf8b5467e3b45b0b54a63f527f97bdca438438fbe5",
+    "statements": 4,
+    "syntax_sha256": "f530f036e645c16b6261dc89e11ca258198bef411ccb2a9a1acc1d353976b578",
+    "typed": null
+  },
+  "nxos-dai-ipsg": {
+    "native_sha256": "db9c3beed2e193d05f2de379dc8c820522cd2efc53fec04877f0ef2389f0eff4",
+    "statements": 3,
+    "syntax_sha256": "daf82ddff832d69b181d81ebf6fdd435d6832f95bd74b57219e0cc40f74f38a1",
     "typed": null
   },
   "nxos-dhcp-relay": {
@@ -499,6 +607,12 @@
     "syntax_sha256": "b5b6fc3ab5040ba98ade6dec45953e50e026b96988740710a3d6c6da3763099d",
     "typed": null
   },
+  "nxos-dhcp-snooping-alternate": {
+    "native_sha256": "ca98b850c991a8d568051fca842053bb0a116c340db1d0d247d74a786509d09e",
+    "statements": 3,
+    "syntax_sha256": "337099de620467a1715513d73cb9418507eaad8b3c82c8d62c147f6015df1fec",
+    "typed": null
+  },
   "nxos-dot1x-authenticator": {
     "native_sha256": "37db0e8bd00288c01eb8250f7cf96ce83c29e8dbc0a223631530eecc3f0dc842",
     "statements": 4,
@@ -509,6 +623,24 @@
     "native_sha256": "264d407f51f70951bcbe3dd037ee3753f4b92dd9767201031fc626003f3ed851",
     "statements": 2,
     "syntax_sha256": "7e491ffb6e9586ab545aa6ffa4d494cb9464113eb527bf9475125b8fc6682a80",
+    "typed": null
+  },
+  "nxos-evpn-bgp-af": {
+    "native_sha256": "9f30a3ef61edb73c99baef2b41c82fc857c986fc3d156bb241bb74bacbe80c27",
+    "statements": 3,
+    "syntax_sha256": "cd299bd5b2f1a0fefa4920da965e602f1d95b6ce5abc1eaba2ed71490c0a1ffc",
+    "typed": null
+  },
+  "nxos-evpn-esi-multihoming": {
+    "native_sha256": "7a282c73e21fd1ff47abe5b8763598fc0bb7b62c343e40655e469251d6e12c76",
+    "statements": 5,
+    "syntax_sha256": "57f1552bd15f49ca494c622cfd08e89e57e2dbd981499161f14f9c3d75f1149b",
+    "typed": null
+  },
+  "nxos-evpn-multisite-bgw": {
+    "native_sha256": "f78f014a29e0007ae5d3da50438a27607d31ccf926ba08ce0a5d12ee7af71f7c",
+    "statements": 4,
+    "syntax_sha256": "c13081870cce82583e2ed91e9c970476984f2793399f2b53accebfa6765188e0",
     "typed": null
   },
   "nxos-explicit-deny-sequence": {
@@ -537,6 +669,12 @@
         }
       }
     }
+  },
+  "nxos-gnmi-openconfig": {
+    "native_sha256": "b27aad38b9af1e7a5f859ccae49286d4beaddbc1258776d209b8302d7c3c413a",
+    "statements": 2,
+    "syntax_sha256": "34a851eea6bc8d95beadd769428b9f055d2694fe51de7dece02b20837c480b7e",
+    "typed": null
   },
   "nxos-hsrp-uplink-track": {
     "native_sha256": "ebd7162c6e928a8d6c5289a9859046008f1df78b4c340c3142d2019270b6cfa9",
@@ -676,6 +814,30 @@
       }
     }
   },
+  "nxos-igmp-snooping-vlan": {
+    "native_sha256": "8f47b81fd144708a8e7a1eb172072407ce53e46a5ee39934e8593b7480424069",
+    "statements": 2,
+    "syntax_sha256": "320c9885de77df9f26e883a907dc13116eb3d6889ca05712b3a0ba124bd385c9",
+    "typed": null
+  },
+  "nxos-igmp-vlan": {
+    "native_sha256": "276f9c42893c16dee57fdcfa3680833b90f9d4fbef82bef7a8a79f627396dee3",
+    "statements": 3,
+    "syntax_sha256": "f878f46fda27c7a112764e6082634aa290bea78f3343f0465eed2a274a8cb619",
+    "typed": null
+  },
+  "nxos-ipv4-standard-acl": {
+    "native_sha256": "a8762229ac890eb59343f722a91af706455e6a1ff8ee253d18fdd8c7b94b305a",
+    "statements": 2,
+    "syntax_sha256": "a412423199566adac0e551ea9d483d314b10ccaa07cf0d6a84be00444be4af60",
+    "typed": null
+  },
+  "nxos-l3vpn-vrf": {
+    "native_sha256": "ef345527e96b24ef2f843afa249cea7bf1d4bd8ad829a3c7a097cbed5d8bb140",
+    "statements": 5,
+    "syntax_sha256": "ff6946bcedb397c757d6b6f7dc957aeb15291e334e40e62174554351f39b2b50",
+    "typed": null
+  },
   "nxos-lacp-port-channel": {
     "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
     "statements": 7,
@@ -714,6 +876,18 @@
         }
       }
     }
+  },
+  "nxos-ldp-router-id": {
+    "native_sha256": "4f3ba5d21a4a9e1f879fbf230af5b96568d14d1aab9b10fc50c76b26b8fe16fc",
+    "statements": 3,
+    "syntax_sha256": "4b53992f82cea5c70d2edbf7deeab14adee85e39c49e37917a5cbf3628265324",
+    "typed": null
+  },
+  "nxos-mac-acl": {
+    "native_sha256": "3dde3cb5ca69665e30d4075630c01107967939ddf3b522b80590381b308dcea5",
+    "statements": 2,
+    "syntax_sha256": "58ce726b884e8d7be3a40e71842011147c0c7e8d8d57ac03aba0b96e9bc65968",
+    "typed": null
   },
   "nxos-macsec-enable": {
     "native_sha256": "003b8768b0b20b1e67dd20fbdb3cba7686ab92b0cae826fa4aab57dc01e02240",
@@ -826,6 +1000,30 @@
       }
     }
   },
+  "nxos-mpls-forwarding": {
+    "native_sha256": "57a72fdb5a6ebe42c43ff98d5ff4ca6f61d507df515b4ad50d8b86d2d46b8654",
+    "statements": 1,
+    "syntax_sha256": "85726e36b33d9d20c747a965714815cd2baa46fa0dc149749ac386a176b6af67",
+    "typed": null
+  },
+  "nxos-msdp-peer": {
+    "native_sha256": "90ef603e2c4db2746ca41cb7a4d2239a7bf9ad36d3afab9ed10ca10857d393e8",
+    "statements": 3,
+    "syntax_sha256": "551e330244893d8b03a972bec22e95524e3009e7e254c1c96eff83846d608667",
+    "typed": null
+  },
+  "nxos-mvpn-enable": {
+    "native_sha256": "e96b4c362d40cda021d09a332d8fae469af7230abf3ff6fbe5b08b20fd2b58cb",
+    "statements": 4,
+    "syntax_sha256": "45a5a3b16c56706fc42166269b419afddf2cdca6d89aa3c869be1fa60d7ecf64",
+    "typed": null
+  },
+  "nxos-netconf-agent": {
+    "native_sha256": "7c3d0b8bbe3207f5445fe1c118aa43f97e7f1b674917de1b77794a5b4ea2f515",
+    "statements": 1,
+    "syntax_sha256": "4e8c984f8d0ae0c3620e797c1e954a01d24799d9e7083d6c469a00b0470e8ae3",
+    "typed": null
+  },
   "nxos-ntp-server": {
     "native_sha256": "1576ccc4af42b86a0767adc91b3357bb9a9400beb5bae16e4ac953c29490c9b4",
     "statements": 1,
@@ -849,6 +1047,12 @@
         }
       }
     }
+  },
+  "nxos-nxapi-https": {
+    "native_sha256": "709d6917f6a9b22a899a399102ec10ac8c07b25fcb085b0e41f0b3119e57c009",
+    "statements": 2,
+    "syntax_sha256": "6755a0c7f0f8a59b22921c412e4c1189e73029d72edb64895c96f09a948cf24b",
+    "typed": null
   },
   "nxos-ospf-feature": {
     "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
@@ -888,6 +1092,72 @@
       }
     }
   },
+  "nxos-pacl-bind": {
+    "native_sha256": "20d8e65b8c511c4a143b20372cd1bb917bced9e1951fe0b1b7544668bac42e70",
+    "statements": 5,
+    "syntax_sha256": "bc2f759c0a1061ed4d4c41afd49ce3ed3a5f8477d63c9d9db7ab37508e8a5f44",
+    "typed": null
+  },
+  "nxos-pim-sparse-rp": {
+    "native_sha256": "5e5d6666784b060f4efc3eaa8c8cf448b147caece368bff41919793d1bf7ca99",
+    "statements": 4,
+    "syntax_sha256": "322cb1a1c2863089fe2a605bfe00c91279ea69d6d599ed7e68e5b05213e94bee",
+    "typed": null
+  },
+  "nxos-port-security": {
+    "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",
+    "statements": 6,
+    "syntax_sha256": "260d180062cfb68ab04b20c7a1aed56ca845cd883f9f2c30ee100c0dd6151c48",
+    "typed": null
+  },
+  "nxos-qos-classification": {
+    "native_sha256": "df852ef134c10523540b84e5d15ead86551b04cf2df1e67b1431e15d00df585e",
+    "statements": 2,
+    "syntax_sha256": "b940f566d253a598754e76ad0a1f734f46fe89dc4fb7ccec52d234b989777ac3",
+    "typed": null
+  },
+  "nxos-qos-lossless": {
+    "native_sha256": "30d690e7437aadcced376749a9a900a5c47f04e734ff2dcee5fe780f4c4305fc",
+    "statements": 6,
+    "syntax_sha256": "d4077abee26fc46663bf9d4099769651bdc9eadf0ee4710bcad7962d176e1b7b",
+    "typed": null
+  },
+  "nxos-qos-marking": {
+    "native_sha256": "b78c45c3438f9c4d9c2a597ea71982dc0c4740b36c916ca7cb9724cf1db22b69",
+    "statements": 3,
+    "syntax_sha256": "69b27fd08aa7d60d457c01b4e024f9ed57d1c7294b7a6c5fb809a561cc3cdd36",
+    "typed": null
+  },
+  "nxos-qos-policing": {
+    "native_sha256": "be9fbd1a29456bbd666561415dd1a0195bffa56daebd576f50e845d774150339",
+    "statements": 3,
+    "syntax_sha256": "b2bc7015fd429f4815a29df93530d6108149a2e2c1104d4a38a3f435a780ee4e",
+    "typed": null
+  },
+  "nxos-qos-shaping-scheduling": {
+    "native_sha256": "821281f8831fbc2b98e781b097432bc781f0ffd739825ee1437f011fc435b5fb",
+    "statements": 4,
+    "syntax_sha256": "15f843065985ae8384131d99d44bdd6687a0cf14818d31058f9085491d6a120c",
+    "typed": null
+  },
+  "nxos-qos-wred": {
+    "native_sha256": "e9bbce20df8f7e9b72a81b307a7338749a23bc977ac536871e48cc3d84732c5a",
+    "statements": 3,
+    "syntax_sha256": "4320265bb6b19a4fb553b449954e708c55ecc7e364ffc74183bdfca91923313d",
+    "typed": null
+  },
+  "nxos-ra-guard": {
+    "native_sha256": "0ac9d5c77adcabef1b889915cca467bf06d24ab5e3a4dd37759fa7289a9e6ab2",
+    "statements": 4,
+    "syntax_sha256": "514ea5db461fea770d957df7ac8fd9464aef87d24910696137900da4019c8352",
+    "typed": null
+  },
+  "nxos-restconf-agent": {
+    "native_sha256": "eea327d95a1a7238fe61f3c2e94d5b6141286aabff11f2910d07f31eec9396bf",
+    "statements": 2,
+    "syntax_sha256": "ca7b16f3807218041e4322601dcc5c05759ba3184aa7241526d82b3abfe0f113",
+    "typed": null
+  },
   "nxos-routed-port": {
     "native_sha256": "ccc375d5e8e016b3aae50986926a68b8d611fceaf7321cef882e0733368f51b7",
     "statements": 4,
@@ -922,6 +1192,12 @@
     "native_sha256": "c0145c6b775c0a3315b88f00ebf0312ae174e0f0f3f92766d62fea49b6895381",
     "statements": 1,
     "syntax_sha256": "e1874b6faf2e3fa8797f42b59e7b095e1816138ce940ca1f5aa0c21dd1e31da9",
+    "typed": null
+  },
+  "nxos-sr-mpls-feature": {
+    "native_sha256": "3a8f1a895549e1f68e8c76493262600c901e8a604676f4bfcc62a8becf175f18",
+    "statements": 1,
+    "syntax_sha256": "c087ca36af1452240c1546009eca5bfa93807fc29bc7c668c662b52f59936c1e",
     "typed": null
   },
   "nxos-syslog-server": {
@@ -1075,6 +1351,12 @@
     "native_sha256": "689e761c3c39aba21e386a3d82eca1dbc3194037eeb57649ff8ea1311aa38f07",
     "statements": 4,
     "syntax_sha256": "f7198391f967c0e10961f1586d774339dff0807252015d645bf78c956601c1c2",
+    "typed": null
+  },
+  "nxos-telemetry-subscription-alternate": {
+    "native_sha256": "cd12216fc7e15afca5a1107d4e8b8ae31f1d63090726b91cb915c028a1f6515e",
+    "statements": 2,
+    "syntax_sha256": "a55392072dbf55278377574de760d8691ae13ca7ae07ec996788112a2bb66c26",
     "typed": null
   },
   "nxos-trunk-port": {
@@ -1610,5 +1892,11 @@
         }
       }
     }
+  },
+  "nxos-vxlan-nve": {
+    "native_sha256": "f09dde88224d543571470e86a717783f01dddc1bbd77181674ac7510cd726239",
+    "statements": 6,
+    "syntax_sha256": "931d037076bb6ed76ea93e6ff8402e78ba905dcaf7cc3ab080505b21aa3dbb17",
+    "typed": null
   }
 }

@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **58** have primary examples, **27** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **79** have primary examples, **27** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -63,7 +63,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Syslog | V | — | [Path](../schema/search.md#match-iosxr-syslog) | [Candidate 2](../../fixtures/research/iosxr.json#L129) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | — | [Path](../schema/search.md#match-iosxr-snmp) | [Vector 2](../../fixtures/typed/iosxr.json#L1169) · [Candidate 1](../../fixtures/research/iosxr.json#L346) · [Inspect 1](../../fixtures/research/iosxr.json#L136) | v2c/v3, views, groups, contexts, trap targets, informs and source |
-| NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxr-netflow-and-ipfix) | — | Records, exporters, caches, sampling, templates and direction |
+| NetFlow and IPFIX | P | — | [Path](../schema/search.md#match-iosxr-netflow-and-ipfix) | [Inspect 1](../../fixtures/research/iosxr.json#L773) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Path](../schema/search.md#match-iosxr-sflow) | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxr-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
@@ -182,42 +182,42 @@ Example links open the first case in each group. Vector includes independent exp
 | Instance and AS | V | — | [Path](../schema/search.md#match-iosxr-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | — | [Path](../schema/search.md#match-iosxr-neighbors) | [Vector 3](../../fixtures/typed/iosxr.json#L1737) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxr-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | — | — | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L738) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxr.json#L1835) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-iosxr-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxr.json#L1809) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | — | [Path](../schema/search.md#match-iosxr-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxr.json#L1809) · [Inspect 1](../../fixtures/research/iosxr.json#L752) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L31) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | [Path](../schema/search.md#match-iosxr-prefix-limits) | [Inspect 1](../../fixtures/research/iosxr.json#L178) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 2](../../fixtures/typed/iosxr.json#L1916) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | — | — | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | [Path](../schema/search.md#match-iosxr-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| Path selection | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Route reflection | V | — | [Path](../schema/search.md#match-iosxr-route-reflection) | [Inspect 1](../../fixtures/research/iosxr.json#L759) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | [Path](../schema/search.md#match-iosxr-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-iosxr-bgp-monitoring) | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | — | [Path](../schema/search.md#match-iosxr-flowspec) | — | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | — | [Path](../schema/search.md#match-iosxr-flowspec) | [Inspect 1](../../fixtures/research/iosxr.json#L780) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | V | — | [Path](../schema/search.md#match-iosxr-igmp-and-mld) | — | Version, source filters, joins, querier, timers, last member and groups |
+| IGMP and MLD | V | — | [Path](../schema/search.md#match-iosxr-igmp-and-mld) | [Inspect 4](../../fixtures/research/iosxr.json#L675) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | — | [Path](../schema/search.md#match-iosxr-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | V | — | [Path](../schema/search.md#match-iosxr-pim) | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | V | — | [Path](../schema/search.md#match-iosxr-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
-| VPN multicast | P | — | [Path](../schema/search.md#match-iosxr-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
+| PIM | V | — | [Path](../schema/search.md#match-iosxr-pim) | [Inspect 3](../../fixtures/research/iosxr.json#L654) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| MSDP and anycast RP | V | — | [Path](../schema/search.md#match-iosxr-msdp-and-anycast-rp) | [Inspect 2](../../fixtures/research/iosxr.json#L703) | Peers, mesh groups, SA filtering, RP fallback and source address |
+| VPN multicast | P | — | [Path](../schema/search.md#match-iosxr-vpn-multicast) | [Inspect 3](../../fixtures/research/iosxr.json#L717) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | V | — | [Path](../schema/search.md#match-iosxr-mpls-forwarding) | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
-| RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | T | [vendor-pass 21](#source-21) | [Path](../schema/search.md#match-iosxr-l2vpn) | — | xconnect, pseudowire class, control word, redundancy and VPWS |
-| VPLS | V | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
-| L3VPN | T | [vendor-pass 21](#source-21) | — | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
-| SR-MPLS | V | — | [Path](../schema/search.md#match-iosxr-sr-mpls) | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | V | — | [Path](../schema/search.md#match-iosxr-srv6) | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
-| SR policy and PCEP | V | — | [Path](../schema/search.md#match-iosxr-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
+| MPLS forwarding | V | — | [Path](../schema/search.md#match-iosxr-mpls-forwarding) | [Inspect 1](../../fixtures/research/iosxr.json#L430) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | [Inspect 5](../../fixtures/research/iosxr.json#L395) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | [Inspect 5](../../fixtures/research/iosxr.json#L437) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| L2VPN | T | [vendor-pass 21](#source-21) | [Path](../schema/search.md#match-iosxr-l2vpn) | [Inspect 2](../../fixtures/research/iosxr.json#L472) | xconnect, pseudowire class, control word, redundancy and VPWS |
+| VPLS | V | — | — | [Inspect 2](../../fixtures/research/iosxr.json#L486) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| L3VPN | T | [vendor-pass 21](#source-21) | — | [Inspect 4](../../fixtures/research/iosxr.json#L500) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| SR-MPLS | V | — | [Path](../schema/search.md#match-iosxr-sr-mpls) | [Inspect 4](../../fixtures/research/iosxr.json#L528) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SRv6 | V | — | [Path](../schema/search.md#match-iosxr-srv6) | [Inspect 3](../../fixtures/research/iosxr.json#L577) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SR policy and PCEP | V | — | [Path](../schema/search.md#match-iosxr-sr-policy-and-pcep) | [Inspect 4](../../fixtures/research/iosxr.json#L549) | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | — | [Path](../schema/search.md#match-iosxr-ethernet-oam) | [Plan 1](../../fixtures/hardware/iosxr.json#L84) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
@@ -227,8 +227,8 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxr-gre-and-ip-tunnels) | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | - | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxr-vxlan) | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | V | — | [Path](../schema/search.md#match-iosxr-evpn) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
-| EVPN multihoming | V | — | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
+| EVPN | V | — | [Path](../schema/search.md#match-iosxr-evpn) | [Inspect 5](../../fixtures/research/iosxr.json#L605) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN multihoming | V | — | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | [Inspect 2](../../fixtures/research/iosxr.json#L633) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | P | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | ? | — | [Path](../schema/search.md#match-iosxr-lisp-and-fabric-access) | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
@@ -268,7 +268,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Classification | P | — | [Path](../schema/search.md#match-iosxr-classification) | [Inspect 1](../../fixtures/research/iosxr.json#L199) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | P | — | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-iosxr-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Inspect 1](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Plan 1](../../fixtures/hardware/iosxr.json#L102) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 1](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 1](../../fixtures/hardware/iosxr.json#L111) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |

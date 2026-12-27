@@ -397,5 +397,299 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) VRRPv3 for IPv6. VRRPv3 must be globally enabled and the SVI must already have IPv6 L3 configuration. Group range is 1–255. Confirm target hardware supports this address-family and match group and VIP on peers.",
     "native": "feature vrrpv3\ninterface Vlan132\n ipv6 address 2001:db8:132::2/64\n vrrpv3 32 address-family ipv6\n  priority 120\n  preempt delay minimum 30\n  timers advertise 1000\n  address 2001:db8:132::1 primary\n"
+  },
+  {
+    "id": "nxos-bgp-instance-as",
+    "feature": "instance-and-as",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 BGP CLI fragment. AS and router ID are synthetic. Feature activation alone does not establish a session.",
+    "native": "feature bgp\nrouter bgp 64512\n  router-id 192.0.2.1"
+  },
+  {
+    "id": "nxos-bgp-template",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Peer-template syntax is documented for NX-OS 10.7. The peer address is documentation-only and the template does not create a reachable session.",
+    "native": "router bgp 64512\n  template peer LAB-PEER\n    remote-as 64513\n    update-source loopback0\n  neighbor 192.0.2.2\n    inherit peer LAB-PEER"
+  },
+  {
+    "id": "nxos-bgp-address-family",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "IPv6 unicast neighbor activation is platform/release dependent. Address and AS are documentation-only.",
+    "native": "router bgp 64512\n  neighbor 2001:db8:100::2\n    remote-as 64513\n    address-family ipv6 unicast"
+  },
+  {
+    "id": "nxos-bgp-session-protection",
+    "feature": "session-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "TTL security is applied to a synthetic directly connected peer. Reachability and hop count must be validated on the intended topology.",
+    "native": "router bgp 64512\n  neighbor 192.0.2.2\n    remote-as 64513\n    ttl-security hops 2"
+  },
+  {
+    "id": "nxos-bgp-timers-restart",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "BGP timer values are illustrative and may be unsuitable for a production peer. Graceful-restart behavior requires compatible peer settings.",
+    "native": "router bgp 64512\n  timers bgp 30 90\n  graceful-restart"
+  },
+  {
+    "id": "nxos-bgp-policy-attachment",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The route map is an illustrative outbound policy attachment. Route-map definition and peer exchange are intentionally outside this fragment.",
+    "native": "router bgp 64512\n  neighbor 192.0.2.2\n    remote-as 64513\n    address-family ipv4 unicast\n      route-map LAB-OUT out"
+  },
+  {
+    "id": "nxos-bgp-prefix-limits",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Maximum-prefix is a guardrail example for an isolated peer. Do not apply without sizing to expected routes and checking release syntax.",
+    "native": "router bgp 64512\n  neighbor 192.0.2.2\n    remote-as 64513\n    address-family ipv4 unicast\n      maximum-prefix 500 warning-only"
+  },
+  {
+    "id": "nxos-bgp-origination",
+    "feature": "origination",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The network statement advertises only when the exact prefix exists in the local routing table. RFC5737 prefix is synthetic.",
+    "native": "router bgp 64512\n  address-family ipv4 unicast\n    network 198.51.100.0/24"
+  },
+  {
+    "id": "nxos-bgp-path-selection",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Maximum-paths is a candidate multipath setting. Hardware, peer attributes, and release-specific ECMP limits determine whether paths install.",
+    "native": "router bgp 64512\n  address-family ipv4 unicast\n    maximum-paths 4"
+  },
+  {
+    "id": "nxos-bgp-route-reflection",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "The client designation is scoped to a synthetic iBGP peer. Validate cluster and topology design before use.",
+    "native": "router bgp 64512\n  neighbor 192.0.2.11\n    remote-as 64512\n    address-family ipv4 unicast\n      route-reflector-client"
+  },
+  {
+    "id": "nxos-igmp-vlan",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-igmp-snooping.html",
+    "assumption": "NX-OS 10.7 VLAN example. IGMP version choice must match receiver and querier behavior. No multicast traffic is generated.",
+    "native": "feature pim\ninterface Vlan120\n  ip igmp version 3"
+  },
+  {
+    "id": "nxos-igmp-snooping-vlan",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-igmp-snooping.html",
+    "assumption": "IGMP snooping is normally enabled by default on supported Nexus platforms. VLAN-specific setting is a candidate and platform behavior should be inspected.",
+    "native": "vlan configuration 120\n  ip igmp snooping"
+  },
+  {
+    "id": "nxos-pim-sparse-rp",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-pim-and-pim6.html",
+    "assumption": "PIM sparse-mode and static RP example for an isolated NX-OS 10.7 fabric. RP reachability, group scope, license and ASIC support are prerequisites.",
+    "native": "feature pim\nip pim rp-address 192.0.2.10\ninterface Ethernet1/1\n  ip pim sparse-mode"
+  },
+  {
+    "id": "nxos-msdp-peer",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-msdp.html",
+    "assumption": "MSDP peer is a documentation-only address. Use only between planned PIM domains. The Cisco guide notes PIM/MSDP and license prerequisites.",
+    "native": "feature msdp\nip msdp peer 192.0.2.20 connect-source loopback0\nip msdp originator-id loopback0"
+  },
+  {
+    "id": "nxos-mvpn-enable",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-pim-and-pim6.html",
+    "assumption": "Feature activation fragment only. MVPN requires compatible MPLS L3VPN, BGP, PIM and platform/release prerequisites. No provider service is established here.",
+    "native": "feature bgp\nfeature pim\nfeature mvpn\nfeature mpls l3vpn"
+  },
+  {
+    "id": "nxos-mpls-forwarding",
+    "feature": "mpls-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/m-configuring-static-mpls.html",
+    "assumption": "MPLS feature-set install/activation and forwarding support depend on image, platform and license. This fragment does not label or forward live traffic.",
+    "native": "feature-set mpls"
+  },
+  {
+    "id": "nxos-ldp-router-id",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/m-configuring-ldp.html",
+    "assumption": "NX-OS MPLS LDP configuration candidate. Feature-set, hardware support, loopback reachability and license prerequisites apply.",
+    "native": "feature mpls ldp\nmpls ldp configuration\n  router-id 192.0.2.1 force"
+  },
+  {
+    "id": "nxos-l3vpn-vrf",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/mpls-layer-3-vpn-configuration-and-operation/prerequisites-for-mpls-layer-3-vpns.html",
+    "assumption": "VRF route-distinguisher and route-target example is synthetic. L3VPN requires a complete supported MPLS/BGP design and no routes are exchanged by this fragment.",
+    "native": "feature mpls l3vpn\nvrf context LAB-VPN\n  rd 64512:120\n  address-family ipv4 unicast\n    route-target both 64512:120"
+  },
+  {
+    "id": "nxos-sr-mpls-feature",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/layer-3-evpn-and-vpn-interworking/configure-the-features-to-enable-layer-3-evpn-and-layer-3-vpn.html",
+    "assumption": "Feature activation only. Segment-routing MPLS requires an installed MPLS feature-set and supported Nexus hardware/release. No transport policy is defined.",
+    "native": "feature mpls segment-routing"
+  },
+  {
+    "id": "nxos-vxlan-nve",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html",
+    "assumption": "NVE candidate from the NX-OS VXLAN guide. Loopback, VLAN/VNI mapping, BGP EVPN, underlay reachability and ASIC support are intentionally not provisioned.",
+    "native": "feature nv overlay\nfeature vn-segment-vlan-based\ninterface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n  member vni 50120 ingress-replication protocol bgp"
+  },
+  {
+    "id": "nxos-evpn-bgp-af",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vxlan_93x.html",
+    "assumption": "BGP EVPN address-family skeleton for an isolated fabric. Neighbor, route targets, VNIs and underlay are omitted. Syntax/support varies by platform release.",
+    "native": "feature bgp\nrouter bgp 64512\n  address-family l2vpn evpn"
+  },
+  {
+    "id": "nxos-evpn-esi-multihoming",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_vpc_multihoming.html",
+    "assumption": "EVPN Ethernet Segment Identifier example from the Nexus 9000 guide. Both peers require coordinated ESI, LACP and supported ASIC/release. This does not bind a physical member.",
+    "native": "evpn multihoming\n  system-mac 0011.2233.4455\ninterface port-channel 10\n  ethernet-segment\n    esi system-mac 1"
+  },
+  {
+    "id": "nxos-evpn-multisite-bgw",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_multisite_93x.html",
+    "assumption": "Multi-site border-gateway fragment. Cisco requires a valid /32 loopback border-gateway interface and a complete DCI/fabric design. No real site or transport is configured.",
+    "native": "interface loopback10\n  ip address 192.0.2.10/32\ninterface nve1\n  multisite border-gateway interface loopback10"
+  },
+  {
+    "id": "nxos-netconf-agent",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-netconf-agent.pdf",
+    "assumption": "Enables the NX-OS NETCONF agent on supported Nexus 9000 releases. Access control, authentication and management VRF must be configured separately. No credentials included.",
+    "native": "feature netconf"
+  },
+  {
+    "id": "nxos-restconf-agent",
+    "feature": "restconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-2.html",
+    "assumption": "RESTCONF feature activation candidate. Cisco documents NX-API dependency. Management-plane filtering and authentication are required before exposing a service.",
+    "native": "feature nxapi\nfeature restconf"
+  },
+  {
+    "id": "nxos-gnmi-openconfig",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html",
+    "assumption": "NX-OS 10.7 gNMI is configured under gRPC. OpenConfig model support is release/platform dependent. Agent activation has management-plane exposure implications.",
+    "native": "feature grpc\nfeature openconfig"
+  },
+  {
+    "id": "nxos-nxapi-https",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-nx-api-rest.html",
+    "assumption": "NX-API HTTPS candidate from the programmability guide. Restrict management reachability and use authenticated clients. No password, certificate, or ACL is supplied.",
+    "native": "feature nxapi\nnxapi https port 443"
+  },
+  {
+    "id": "nxos-telemetry-subscription-alternate",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html",
+    "assumption": "Telemetry transport depends on the gRPC/gNMI agent and release. This only enables the agent. It creates no subscription or destination.",
+    "native": "feature grpc\nfeature telemetry"
+  },
+  {
+    "id": "nxos-ipv4-standard-acl",
+    "feature": "standard-ipv4-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html",
+    "assumption": "Synthetic RFC5737 source prefix. Standalone ACL is not attached to an interface or control plane.",
+    "native": "ip access-list LAB-STANDARD\n  10 permit 198.51.100.0/24"
+  },
+  {
+    "id": "nxos-mac-acl",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-mac-acls.html",
+    "assumption": "NX-OS MAC ACL example is intentionally unbound. MAC ACL support and matching syntax vary by Nexus platform/release.",
+    "native": "mac access-list LAB-MAC\n  10 permit any any"
+  },
+  {
+    "id": "nxos-copp-class",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-copp.html",
+    "assumption": "Candidate CoPP class definition only. No policy is applied. Cisco CoPP changes can affect control-plane reachability and require platform-specific review.",
+    "native": "ip access-list LAB-COPP-ACL\n  10 permit udp 198.51.100.0/24 any eq 3784\nclass-map type control-plane match-any LAB-COPP-CLASS\n  match access-group name LAB-COPP-ACL"
+  },
+  {
+    "id": "nxos-dhcp-snooping-alternate",
+    "feature": "dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Synthetic lab VLAN only. Snooping trust boundaries and binding behavior must be designed before enabling on a live access network.",
+    "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120"
+  },
+  {
+    "id": "nxos-dai-ipsg",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html",
+    "assumption": "DAI/IP source guard can drop traffic without valid snooping bindings. Candidate applies only to an isolated synthetic VLAN/port and needs binding validation.",
+    "native": "ip arp inspection vlan 120\ninterface Ethernet1/10\n  ip verify source dhcp-snooping-vlan"
+  },
+  {
+    "id": "nxos-ra-guard",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipv6-first-hop-security.html",
+    "assumption": "NX-OS 10.7 RA Guard policy and interface attachment example. Use host/router roles according to the connected device. Misclassification can suppress valid router advertisements.",
+    "native": "ipv6 nd raguard policy LAB-RA\n  device-role host\ninterface Ethernet1/10\n  ipv6 nd raguard attach-policy LAB-RA"
+  },
+  {
+    "id": "nxos-pacl-bind",
+    "feature": "acl-bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html",
+    "assumption": "Port ACL binding is limited to a synthetic Ethernet port and RFC5737 source. Validate direction, platform support and existing policy before applying.",
+    "native": "ip access-list LAB-PORT\n  10 permit ip 198.51.100.0/24 any\ninterface Ethernet1/10\n  switchport\n  ip port access-group LAB-PORT in"
+  },
+  {
+    "id": "nxos-port-security",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-port-security.html",
+    "assumption": "Candidate limits a synthetic access port to two learned addresses and restricts violations. Feature and command support vary. No live port should be changed without review.",
+    "native": "feature port-security\ninterface Ethernet1/10\n  switchport\n  switchport port-security\n  switchport port-security maximum 2\n  switchport port-security violation restrict"
+  },
+  {
+    "id": "nxos-qos-classification",
+    "feature": "classification",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html",
+    "assumption": "Candidate QoS classification policy object only. No interface attachment. Match and hardware support depend on platform and release.",
+    "native": "class-map type qos match-any LAB-VOICE\n  match dscp ef"
+  },
+  {
+    "id": "nxos-qos-marking",
+    "feature": "marking-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-marking/marking-configurations.html",
+    "assumption": "Candidate marking policy object only and not attached. DSCP marking changes packet treatment and should be validated with the end-to-end QoS design.",
+    "native": "policy-map type qos LAB-MARK\n  class type qos LAB-VOICE\n    set qos-group 5"
+  },
+  {
+    "id": "nxos-qos-policing",
+    "feature": "policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-policing/policing-configurations.html",
+    "assumption": "Illustrative policer object only. It is not attached to an interface. Rate units and ASIC support vary by Nexus platform/release.",
+    "native": "policy-map type qos LAB-POLICE\n  class type qos class-default\n    police cir 10 mbs bc 200 ms conform transmit violate drop"
+  },
+  {
+    "id": "nxos-qos-shaping-scheduling",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html",
+    "assumption": "Candidate egress queue policy from the NX-OS 10.7 example. Intentionally not attached. Queue class names and supported bandwidth/shaping ranges depend on ASIC and queue mode.",
+    "native": "policy-map type queuing LAB-EGRESS\n  class type queuing c-out-8q-q3\n    bandwidth percent 20\n    shape min 100 mbps max 500 mbps"
+  },
+  {
+    "id": "nxos-qos-lossless",
+    "feature": "lossless-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html",
+    "assumption": "Candidate network-QoS object is not attached to system QoS. PFC can cause head-of-line effects and requires a matching end-to-end lossless design and supported ASIC.",
+    "native": "class-map type network-qos match-any LAB-LOSSLESS\n  match qos-group 2\npolicy-map type network-qos LAB-NQ\n  class type network-qos LAB-LOSSLESS\n    pause\n    pfc-cos 2"
+  },
+  {
+    "id": "nxos-qos-wred",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "Candidate WRED policy from the NX-OS 10.7 guide and intentionally not attached. Thresholds and support are ASIC/queue specific. Cisco documents minimum/maximum threshold limitations on N9300 platforms.",
+    "native": "policy-map type queuing LAB-WRED\n  class type queuing c-out-q1\n    random-detect minimum-threshold 10 bytes maximum-threshold 1000 bytes"
   }
 ]

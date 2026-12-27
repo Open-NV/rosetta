@@ -54,3 +54,14 @@ Never use real credentials or MACsec key material in a fixture.
 ## Recorded second run
 
 The [second campaign](../../fixtures/captures/sonic/campaigns/sonic-extra-20/manifest.json) used the identical archive and image ID. Eighteen cases had exact readbacks. The syslog port and four LLDP settings were returned as JSON strings. We retain the two failures and five original mismatches. Both the runner and exporter return a nonzero exit code when differences are present. Run the export after reviewing the campaign status and verifying container removal. Use a fresh output location within the campaigns directory on a repeat run. Never overwrite a prior result.
+
+## Additional CONFIG_DB cases
+
+The [services campaign](campaign-services-37.json) pins 37 new synthetic cases to the same image and limits. It covers routing, monitoring, management, policy, overlays and port settings. Each input is checked against pinned field names and kept separate from the earlier readbacks. Examples with external dependencies such as authentication servers contain no credentials. The lab starts only Redis and the configuration tooling. It cannot authenticate clients or establish that a service applied a row.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-services-37.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-services-37.json
+```
+
+Review mismatches even when the campaign exits nonzero. The exporter requires a new destination, filters the observations to the synthetic inputs and never overwrites the previous campaigns.

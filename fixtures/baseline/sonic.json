@@ -1,4 +1,10 @@
 {
+  "sonic-aaa-auth-order": {
+    "native_sha256": "4bc2df4d592136ff7a1d623ef67b769ea4c912224d04e6cf61d1c83408cf26da",
+    "statements": 1,
+    "syntax_sha256": "32404fb00adf4df06736d3e20524f60da676f045bbbefe0e860a219fab0815f4",
+    "typed": null
+  },
   "sonic-acl-extended-tcp-destination-port": {
     "native_sha256": "cf44c8f903e791fdc352bc05ad75bf68715e34e1cc857b502551dbcefd7ed8a4",
     "statements": 2,
@@ -335,10 +341,57 @@
       }
     }
   },
+  "sonic-bgp-family-limits": {
+    "native_sha256": "3f98afab11af5e9d85c8d22b1df20d3088a10f69ad407e760c31deabae066d89",
+    "statements": 3,
+    "syntax_sha256": "ad3af08bae75adf3b4fe3c35cf32336b3f977d2c7be92c2689ea29dde1bdd0ab",
+    "typed": null
+  },
+  "sonic-bgp-family-outbound": {
+    "native_sha256": "bfdf9ccef9f3f7a57db55e0a9547b8c9d47983254e01de524e70673621ac233a",
+    "statements": 3,
+    "syntax_sha256": "c967d998f140087acea0fd2dbb1c2a12177c56960c783627bc29bbf49813637c",
+    "typed": null
+  },
+  "sonic-bgp-family-rr": {
+    "native_sha256": "cf20282b50b125a5068054d5b3afdecdc811df290f7b4b3a23fc0d358e3223bd",
+    "statements": 3,
+    "syntax_sha256": "73256c0c3d63e036e23463cd61f916bde2cf608d30a574aed7a8b86be7ba8d0e",
+    "typed": null
+  },
+  "sonic-bgp-family-v6": {
+    "native_sha256": "41005edef8187d5260b3e09f1f15ddac943d95331959e30625f92cd1b7a7fe20",
+    "statements": 3,
+    "syntax_sha256": "6fe0179d952e13c693620a69180b3a5c6c1ac07a3a658c7c36ba7dc057a746f6",
+    "typed": null
+  },
+  "sonic-bgp-instance-id": {
+    "native_sha256": "b73939c57943f1ca25da20681fea96c027c39a275ddcb12cdc387ea63519576f",
+    "statements": 1,
+    "syntax_sha256": "1bebaf14b6df15b15c8faea8dcbca1ad0679676ac75744c2c23ebc2d6227a83d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        }
+      }
+    }
+  },
   "sonic-bgp-ipv6-neighbor": {
     "native_sha256": "4c2147fa6e8cd7746b83ee7c0c726462b1bfe573eb824f265deb0404ac14fd89",
     "statements": 1,
     "syntax_sha256": "187d02fa9bc3e3f3905c3460c1291cb8c7be10809f9337dfaa0658eeef600cd1",
+    "typed": null
+  },
+  "sonic-bgp-med-selection": {
+    "native_sha256": "ec86e199d2b4db8adf9e4afda1c109f7a579cd0a66a892c0f0ed1effa61b8bb3",
+    "statements": 1,
+    "syntax_sha256": "a61b76c780567e15267cfbb1d2856bb458e08d1d79c7b4197781df67c141b9af",
     "typed": null
   },
   "sonic-bgp-neighbor": {
@@ -347,10 +400,57 @@
     "syntax_sha256": "6cc6c16e7d10a453a6f1ebc4f97c159ed0ba2e06fb984febeb1591bee3362991",
     "typed": null
   },
+  "sonic-bgp-path-originate": {
+    "native_sha256": "9782e43881bc401daff8687316fdb7288e71bf6a96a1cec9ca620638b818b852",
+    "statements": 2,
+    "syntax_sha256": "a984c80c41d221a88c52426effbcfffe350457304fda9fd64cc729e586b17983",
+    "typed": null
+  },
   "sonic-bgp-peer-group": {
     "native_sha256": "dd2465ac65512723852423e646161898406d57c2bdacce903203b9943f67adad",
     "statements": 2,
     "syntax_sha256": "27843c5645329baa937c32d7980d792c85b767328d4489bff504073346d7cc5d",
+    "typed": null
+  },
+  "sonic-bgp-timed-neighbor": {
+    "native_sha256": "6a5f345d95b8bc92ac3e17c38a57280f48046eb13262e8cf832f06939e6170db",
+    "statements": 2,
+    "syntax_sha256": "7e860e865697dbea5515b138b710504008452cba7d37be44fb9a077c39a52af7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.18",
+                "config": {
+                  "description": "LAB-REMOTE",
+                  "ebgp-multihop": 2,
+                  "hold-time": 45,
+                  "keepalive": 15,
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-bmp-table-switch": {
+    "native_sha256": "343c2d891b7980991a935c5365a3807c6c8f1dbd83130d8ae2820c900848cd99",
+    "statements": 1,
+    "syntax_sha256": "d6f2426c757c7f7346b5eeacd3d844e0aeac6c869af2c2da1a385d1c076144d0",
+    "typed": null
+  },
+  "sonic-crm-route-limits": {
+    "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
+    "statements": 1,
+    "syntax_sha256": "2a0294ab0e71992c2e9d8ff8d1d5991a07e49ebd584eb63f51e26ab150434ec0",
     "typed": null
   },
   "sonic-dhcp-relay": {
@@ -374,6 +474,30 @@
         }
       }
     }
+  },
+  "sonic-evpn-mh-delay": {
+    "native_sha256": "c233053c1d2dd647e4d85e35e120deaf9a030eb5cf27957ee86eb66b598fe6d2",
+    "statements": 1,
+    "syntax_sha256": "d1c654e1a80556480d2e7fc794a6dcd007d20aa1de638f6be014b01598c6916d",
+    "typed": null
+  },
+  "sonic-fg-ecmp": {
+    "native_sha256": "29e59e1e3da0ab017846cb12003af6e5df9e21f936dec2ded3acf90d32fc89b7",
+    "statements": 4,
+    "syntax_sha256": "232ee5c11b1699c027dcd223289103d7c497d82039f60e358475d62b94c6e44e",
+    "typed": null
+  },
+  "sonic-gnmi-save": {
+    "native_sha256": "cd692a038bc4376c150dda6a9b0aaaaeae7e36e539e1ae32dc23f0a3c386dacf",
+    "statements": 1,
+    "syntax_sha256": "043e241fea1b47ced74c272f813dccf28268b36f216ddd87536aabf828244024",
+    "typed": null
+  },
+  "sonic-gnmi-vrf": {
+    "native_sha256": "d91db677400669f29cde1930a4c3f4f89101aeec19ac6923a4140ff4f68e3bb1",
+    "statements": 1,
+    "syntax_sha256": "78394cf0b41003d88bd15d7e4348abd90c322052550c4cad65eccf9867a399d8",
+    "typed": null
   },
   "sonic-interface-ipv6": {
     "native_sha256": "113871c6e26c89d6f3f029bcc213fb30a13f3f56132ccf7dd203758cf0b5ea0b",
@@ -454,10 +578,40 @@
     "syntax_sha256": "1fff19c429fd29be3e5559e4840eb79bfa2f459eb7f1726b263dba292e0b6d51",
     "typed": null
   },
+  "sonic-mclag-domain-and-member": {
+    "native_sha256": "736233dc57652a61be6540b80eeb6a3908754b29a7e85ce5b6d1a4402bafd238",
+    "statements": 2,
+    "syntax_sha256": "64b860a3401f4dcc2c6a9415dee5ab157e88ed31374037677dea965b6ca1831c",
+    "typed": null
+  },
+  "sonic-mgmt-vrf-state": {
+    "native_sha256": "4d5de604a808d14048d4818daff4c311fb716c21b76f78e03af7c6695f881166",
+    "statements": 1,
+    "syntax_sha256": "4090e30df1582d5b4589ffc8d451f6c74cf868f1161f9bc188c486ba7a13bb0f",
+    "typed": null
+  },
   "sonic-mirror-session": {
     "native_sha256": "755d98e3749efceef56b0790e144f9286ae8c8f8bdeef469ac70eedad63c3cf1",
     "statements": 1,
     "syntax_sha256": "c885367544f8957f598dcd2c7443d4cbfe88cc2c37e5e84a606883ca50e9c421",
+    "typed": null
+  },
+  "sonic-nat-lifetime": {
+    "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
+    "statements": 1,
+    "syntax_sha256": "de7d31bb94551bd872ac69fc29479ac85c512bac7c65621bced032a4e1c75b58",
+    "typed": null
+  },
+  "sonic-nat-static-destination": {
+    "native_sha256": "c033862b5a4ff97c7eb7f10a886e77353e416c64b976c127eb2065e1cc99500e",
+    "statements": 1,
+    "syntax_sha256": "e29ffd12147e61801c7a815b5ca86f4116c4df88168c08889fa30e442c806ebf",
+    "typed": null
+  },
+  "sonic-nd-ra-options": {
+    "native_sha256": "3f0f36ac515d61f6bf1ab656f164a0c02952e1e071e28efdac4897f462e58e37",
+    "statements": 3,
+    "syntax_sha256": "1e3953714b6d0cfbf265e17b081f2086c0527c6b1acdb40121bf30a626fa1988",
     "typed": null
   },
   "sonic-ntp": {
@@ -484,6 +638,24 @@
         }
       }
     }
+  },
+  "sonic-nvgre-vsid": {
+    "native_sha256": "06c37f609bb4c65b5ac051cfd3d8ba7931aa8869474da7c4e0575419f5dfae71",
+    "statements": 3,
+    "syntax_sha256": "b9b73237c7dd80faebaaf0c59258af24aaaccef086e70ab6ee8d17c8f1a51663",
+    "typed": null
+  },
+  "sonic-policy-aspath": {
+    "native_sha256": "3d767cc7c8a0a90d28c6dcafa977eed4cd5bab42400c42cb45ffd383a844a8f0",
+    "statements": 1,
+    "syntax_sha256": "0fdb024fbad3ef0b8580ef4872aa369812981544cec677f3fe37c96eb7141c8e",
+    "typed": null
+  },
+  "sonic-policy-community": {
+    "native_sha256": "e7248d82a1bcfa3201339cead72c2f3604ef31f576b2a38ecdd43958dd11ed25",
+    "statements": 1,
+    "syntax_sha256": "6776137409c14728e5b818adf027d2c34ccd760dfb19fac07014ebe8847aec16",
+    "typed": null
   },
   "sonic-port-basic": {
     "native_sha256": "f2dbf6ff04571379130e0330be3c2578b2f288049077d28f16056750ce810626",
@@ -738,6 +910,24 @@
     "syntax_sha256": "122092de235e25d82a0c63d4df08979baefa6e3bd01ed9a0aa6b8bfd6ddbcb37",
     "typed": null
   },
+  "sonic-radius-timeout": {
+    "native_sha256": "ed46e2d86aa68b81093e62f9cc58e3b9d6a798c6eae7a49c3202d3de1d30640b",
+    "statements": 1,
+    "syntax_sha256": "3e04edfc99bea4cf3aec25aff02707d258132a536069dfccb482efb6885c843a",
+    "typed": null
+  },
+  "sonic-relay6-servers": {
+    "native_sha256": "ac2ebe5827efb03236a586a19cfcc5773c879387a2ea3ac81c7719f34e09c731",
+    "statements": 2,
+    "syntax_sha256": "817d62ae66ea08b718a363659a8b2e128084bf6a4235759460165da852c410e2",
+    "typed": null
+  },
+  "sonic-rest-client-auth": {
+    "native_sha256": "31b18e0bdebf5eb2602b099ef0ec338c074d3eada4d5ed82bf86fac61680d089",
+    "statements": 1,
+    "syntax_sha256": "d47a4f24eec6b52506e22b2df426fdec583e5c5f1a29c4f9141782ba27a53a9e",
+    "typed": null
+  },
   "sonic-route-map-deny-statement": {
     "native_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c",
     "statements": 1,
@@ -817,6 +1007,36 @@
       }
     }
   },
+  "sonic-sag-gateway": {
+    "native_sha256": "2f364ed1b5c3e333d41d1d1fe200bd414544b36b4a61ae82fb4bdf3c0430a1d6",
+    "statements": 1,
+    "syntax_sha256": "8591c77bdd18c662ccc3821844b0d93cf3d77bd5d5d52788dbd0a82afee661db",
+    "typed": null
+  },
+  "sonic-sflow-dual-collectors": {
+    "native_sha256": "a206af19e8e8130ada384d08da489480d09b87b8b9136cbd41dd9023a2ccd91a",
+    "statements": 3,
+    "syntax_sha256": "b984d96f349b21511fbb71fa521dfc1f2117cdbf29b51e9a0e31a6ab0ea640e0",
+    "typed": null
+  },
+  "sonic-sflow-port": {
+    "native_sha256": "50e01c76cb120ae1aedabb4bc9a9fc033fa8eea1a507d472956dadb9bc41ba9f",
+    "statements": 1,
+    "syntax_sha256": "ac7cd87971c094e6021c35afb289bff7d6c420d9645c5fbc2011acf1d691534a",
+    "typed": null
+  },
+  "sonic-srv6-locator": {
+    "native_sha256": "55496a41855d0ff92db0618eeac7254cb2558f9e9bfc0b458709f8cd7ddd761c",
+    "statements": 1,
+    "syntax_sha256": "8dbb179053e82b726f685c66c935ef64713dc929793175a3c138b3c7d3a989a7",
+    "typed": null
+  },
+  "sonic-ssh-policy": {
+    "native_sha256": "c70ec991e3e485388872dec5414b336c01457a5a92435a79462f7297dd8cc627",
+    "statements": 1,
+    "syntax_sha256": "3832a8d8b172afbb7e0e1d19267eedbd58505b73059ed03cd1f57a0bc7019307",
+    "typed": null
+  },
   "sonic-static-route": {
     "native_sha256": "6a80fe2261d333bd07f591eb07664fbbdbcd11be3ce2e7aabae5d33f32500159",
     "statements": 1,
@@ -835,10 +1055,28 @@
       }
     }
   },
+  "sonic-storm-broadcast": {
+    "native_sha256": "f13ba11339d73591443b79b2a45df848d62f20f37b5016bcb2602da3fd422538",
+    "statements": 1,
+    "syntax_sha256": "1b2264b736c132d91cb90d2390b5c02ff82a1b0a76d1f9014a9bf394b5d449e9",
+    "typed": null
+  },
+  "sonic-storm-unknown": {
+    "native_sha256": "1acc0daab225d7d3b21b250812f78230c8387cad9b8f81b11235bb6a26ec122b",
+    "statements": 2,
+    "syntax_sha256": "9b6662b088474c09f1f9e457bf55a5876628369ef4120790a30e5ee37076ea3c",
+    "typed": null
+  },
   "sonic-stp-global": {
     "native_sha256": "0e864f1d4b7858d6b15e4e9dbbf289573aee3c9d3686e44c720a98672d9f0f86",
     "statements": 2,
     "syntax_sha256": "b457cf96e7117f5f1293489e0401c762206fada1ad66de2e8c7155be757a9a6a",
+    "typed": null
+  },
+  "sonic-stp-host-guard": {
+    "native_sha256": "528a42ededd7a99bac666b76b97cdeb2bbd1afa84f97908e389fe9e648404eda",
+    "statements": 1,
+    "syntax_sha256": "c576aff71281373622d3cfa44479f4829836b76e72aaac34a1a4a19b76698959",
     "typed": null
   },
   "sonic-system-banner": {
@@ -963,6 +1201,12 @@
         }
       }
     }
+  },
+  "sonic-tacacs-order": {
+    "native_sha256": "7e589647ce5678f37fe3d2992929be85bbabd6357ed109e850b39acd6a781969",
+    "statements": 2,
+    "syntax_sha256": "bcc4571e4f9ca8b50b542a8eb7e5a3311977fdc62cdc9f768eef7f9965405c22",
+    "typed": null
   },
   "sonic-telemetry": {
     "native_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d",
@@ -1105,10 +1349,81 @@
     "syntax_sha256": "be1c04d0a0882b861a65bb93ccd31a6106747ac84bb9357c964c46362d4c6330",
     "typed": null
   },
+  "sonic-vxlan-l3-association": {
+    "native_sha256": "4370e8e4883e4cc29c8498763ceb0962e57358104c88f29ea5154baf543f7392",
+    "statements": 6,
+    "syntax_sha256": "28569acad1cbebf2854d5e83551723c4aa809f7649eed669888d9cc9bed8c7c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan214",
+                "vrf": "VrfTenant"
+              },
+              "name": "Vlan214"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "VrfTenant",
+                "vni": 50214
+              },
+              "name": "VrfTenant"
+            }
+          ]
+        },
+        "overlays": {
+          "vxlan": {
+            "nvo": [
+              {
+                "name": "nvo1",
+                "source-vtep": "vtep1"
+              }
+            ],
+            "tunnel": [
+              {
+                "name": "vtep1",
+                "source-ip": "192.0.2.22"
+              }
+            ],
+            "vlan-vni": [
+              {
+                "map-name": "map_50214_Vlan214",
+                "tunnel": "vtep1",
+                "vlan": 214,
+                "vni": 50214
+              }
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-vxlan-tunnel": {
     "native_sha256": "28f8bcf3b62d61f29130b3ceadeb2bf77926ffe9bc37b4bdb40eb1e50c795376",
     "statements": 2,
     "syntax_sha256": "dcca90e4f41d895405b55d4834496f151d620c9b1175034959fbdd76420e6187",
+    "typed": null
+  },
+  "sonic-warm-restart-timers": {
+    "native_sha256": "c191de91fe0da02bc5647cf06f6459c51c908ba5a133be26ecb87d62a7aa0bc3",
+    "statements": 1,
+    "syntax_sha256": "feeb33f30e677d5d5d5b5bd795ac266042dc4bd4860e45a57eb638bfd3e798eb",
     "typed": null
   }
 }
