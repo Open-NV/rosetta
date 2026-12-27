@@ -676,3 +676,144 @@ sonic-bgp-family-rr|Route reflection
 sonic-bgp-family-limits|Prefix limits
 sonic-bgp-family-outbound|Policy attachment
 sonic-bgp-family-v6|Address families
+ios-vlan-db|VLAN database
+ios-trunk-allow-list|Trunk VLANs
+ios-vtp-transparent|VTP and DTP
+ios-pvlan|Private VLAN
+ios-stp-root|STP
+ios-stp-edge-guard|STP edge protection
+ios-storm-control|Storm control
+ios-port-security|Port security
+ios-dhcp-snooping|DHCP snooping
+ios-dai|ARP inspection and IP source guard
+ios-etherchannel-lacp|LACP
+ios-port-aggregation|Port aggregation
+ios-svi|SVI and IRB
+ios-routed-port|Routed Ethernet
+ios-pbr|Policy-based routing
+ios-rip-v2|RIP and RIPng
+ios-eigrp-stub|EIGRP
+ios-ospf-network|OSPF areas
+ios-ospf-nssa|OSPF convergence
+ios-ospfv3|OSPFv3
+ios-ospf-passive|OSPF areas
+ios-eigrp-variance|ECMP and hashing
+ios-isis|IS-IS
+ios-route-redistribution|Redistribution
+ios-bfd|BFD
+ios-bgp-as|Instance and AS
+ios-bgp-neighbor|Neighbors
+ios-bgp-peer-group|Templates
+ios-bgp-address-family|Address families
+ios-bgp-ttl-security|Session protection
+ios-bgp-timers|Timers and restart
+ios-bgp-policy|Policy attachment
+ios-bgp-max-prefix|Prefix limits
+ios-bgp-origination|Origination
+ios-bgp-reflector|Route reflection
+ios-igmp-version|IGMP and MLD
+ios-igmp-snooping|Snooping
+ios-pim-rp|PIM
+ios-ssm|IGMP and MLD
+ios-msdp|MSDP and anycast RP
+ios-gre|GRE and IP tunnels
+ios-mpls-forwarding|MPLS forwarding
+ios-ldp-router-id|LDP
+ios-nat44|NAT44
+ios-serial-ppp|Serial and WAN
+ios-gre-keepalive|GRE and IP tunnels
+ios-mac-acl|MAC ACLs
+ios-acl-bind|ACL bindings
+ios-copp|Control-plane policing
+ios-ipsec-profile|IPsec and IKE
+ios-ipv6-fhs|IPv6 first-hop security
+ios-rpf|Reverse path validation
+ios-qos-class|Classification
+ios-qos-mark|Marking and trust
+ios-qos-police|Policing
+ios-qos-shape|Shaping and scheduling
+ios-syslog|Syslog
+ios-snmp-view|SNMP
+ios-netflow-export|NetFlow and IPFIX
+ios-ip-sla-track|Active probes
+ios-vrf-lite|VRF and route leaking
+ios-hsrp|FHRP HSRP
+ios-vrrp|FHRP VRRP
+ios-bgp-path-selection|Path selection
+ios-mpls-l3vpn|L3VPN
+iosxe-firewall-zone-pair|Firewall
+iosxe-firewall-zone-self|Firewall
+iosxe-ipsec-ikev2-profile|IPsec and IKE
+iosxe-tls-trustpoint|TLS and trust
+iosxe-event-applet-syslog|Event automation
+iosxe-active-probe-icmp|Active probes
+iosxe-counters-threshold-track|Counters and thresholds
+iosxe-packet-capture-epc|Packet capture
+iosxe-span-local|SPAN and ERSPAN
+iosxe-erspan-source|SPAN and ERSPAN
+iosxe-netflow-ipfix|NetFlow and IPFIX
+iosxe-telemetry-periodic|Telemetry
+iosxe-gnmi-openconfig|gNMI and OpenConfig
+iosxe-vendor-api-restconf-acl|Vendor APIs
+iosxe-ip-sla-jitter|Active probes
+iosxe-vtp-transparent|VTP and DTP
+iosxe-dtp-disabled-access|VTP and DTP
+iosxe-private-vlan-isolated|Private VLAN
+iosxe-private-vlan-promiscuous|Private VLAN
+iosxe-storm-control|Storm control
+iosxe-spanning-tree-mst|STP
+iosxe-pagp-channel|PAgP
+iosxe-port-security-sticky|Port security
+iosxe-dot1x-radius|802.1X and MAB
+iosxe-dhcp-snooping-alternate|DHCP snooping
+iosxe-arp-inspection-source-guard|ARP inspection and IP source guard
+iosxe-ipv6-first-hop-security|IPv6 first-hop security
+iosxe-mac-acl|MAC ACLs
+iosxe-copp-class-police|Control-plane policing
+iosxe-dhcp-server-pool|DHCP server
+iosxe-dhcp-relay-alternate|DHCP server
+iosxe-dhcpv6-stateful|DHCPv6
+iosxe-dns-forwarding|DNS proxy and forwarding
+iosxe-udld-link-detection|Link detection
+iosxe-rpf-check|Reverse path validation
+iosxe-icmp-rate-limit|ICMP and path discovery
+iosxe-nat64-prefix|NAT64 and NPTv6
+iosxe-pbr-track|Policy-based routing
+iosxe-ecmp-max-paths|ECMP and hashing
+iosxe-bfd-ospf|BFD
+iosxe-ripng|RIP and RIPng
+iosxe-eigrp-named|EIGRP
+iosxe-ospfv3|OSPFv3
+iosxe-isis|IS-IS
+iosxe-igp-frr|IGP fast reroute
+iosxe-route-redistribution|Redistribution
+iosxe-bgp-prefix-limit|Prefix limits
+iosxe-bgp-route-reflector|Route reflection
+iosxe-rpki-cache|RPKI
+iosxe-bgp-flowspec|FlowSpec
+iosxe-igmp-snooping|Snooping
+iosxe-igmp-version|IGMP and MLD
+iosxe-pim-rp|PIM
+iosxe-msdp-peer|MSDP and anycast RP
+iosxe-multicast-vrf|VPN multicast
+iosxe-mpls-forwarding|MPLS forwarding
+iosxe-ldp-router-id|LDP
+iosxe-rsvp-te-tunnel|RSVP-TE
+iosxe-l2vpn-vpws|L2VPN
+iosxe-vpls|VPLS
+iosxe-l3vpn-vrf|L3VPN
+iosxe-sr-mpls-ospf|SR-MPLS
+iosxe-sr-te-ospf|SR policy and PCEP
+iosxe-srv6-locator|SRv6
+iosxe-gre-tunnel|GRE and IP tunnels
+iosxe-dmvpn-nhrp|DMVPN and NHRP
+iosxe-vxlan-nve|VXLAN
+iosxe-evpn-mpls|EVPN
+iosxe-otv-overlay|OTV
+iosxe-qos-classification|Classification
+iosxe-qos-marking|Marking and trust
+iosxe-qos-policing|Policing
+iosxe-qos-shaping|Shaping and scheduling
+iosxe-acl-binding|ACL bindings
+iosxe-remote-access-ssh-vty|Remote access
+iosxe-pppoe-bba|PPPoE and subscribers

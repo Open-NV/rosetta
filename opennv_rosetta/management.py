@@ -127,10 +127,13 @@ def cli(platform, cfg, line):
     ):
         extra = {"transport": m[2], "port": decimal(m[3], 65535)} if m[2] else {}
         log_target(cfg, m[1], **extra)
-    elif platform in IOS and (m := re.fullmatch(r"logging trap (\S+)", line)):
-        if m[1] not in SEVERITIES:
+    elif platform in IOS | {"eos"} and (m := re.fullmatch(r"logging trap (\S+)", line)):
+        value = m[1]
+        if re.fullmatch("[0-7]", value):
+            value = SEVERITIES[int(value)]
+        if value not in SEVERITIES:
             return False
-        store(cfg, "log-trap-level", m[1])
+        store(cfg, "log-trap-level", value)
     elif platform in IOS and (m := re.fullmatch(r"logging source-interface (\S+)", line)):
         store(cfg, "log-source-interface", m[1])
     elif platform in IOS and (m := re.fullmatch(r"logging buffered ([0-9]+) (\S+)", line)):

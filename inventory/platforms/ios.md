@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **77** have primary examples, **44** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **114** have primary examples, **47** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -62,13 +62,13 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | [documented 2](#source-2) | — | [Vector 3](../../fixtures/typed/ios.json#L1481) · [Strict 2](../../fixtures/research/ios.json#L129) · [Inspect 1](../../fixtures/research/ios.json#L199) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | [documented 2](#source-2) | — | [Vector 2](../../fixtures/typed/ios.json#L1327) · [Strict 2](../../fixtures/research/ios.json#L136) | v2c/v3, views, groups, contexts, trap targets, informs and source |
-| NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Inspect 3](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
+| Syslog | V | [documented 2](#source-2) | — | [Vector 3](../../fixtures/typed/ios.json#L1481) · [Strict 3](../../fixtures/research/ios.json#L129) · [Inspect 1](../../fixtures/research/ios.json#L199) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| SNMP | V | [documented 2](#source-2) | — | [Vector 2](../../fixtures/typed/ios.json#L1327) · [Strict 2](../../fixtures/research/ios.json#L136) · [Inspect 1](../../fixtures/research/ios.json#L815) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Inspect 4](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | [documented 3](#source-3) | — | [Inspect 1](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | [documented 3](#source-3) | — | [Inspect 2](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -89,13 +89,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L3) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L48) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | — | — | Numbered, host routes, secondary addresses, VRF, source use |
-| Routed Ethernet | T | [vendor-pass 10](#source-10) | — | — | No switchport, unnumbered, v4/v6, VRF, secondary address |
+| Routed Ethernet | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L507) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 7](#source-7) · [documented 89](#source-89) | — | [Vector 4](../../fixtures/typed/ios.json#L911) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | T | [vendor-pass 10](#source-10) | — | [Vector 1](../../fixtures/typed/ios.json#L2370) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L2326) · [Inspect 1](../../fixtures/research/ios.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | T | [vendor-pass 10](#source-10) | — | [Vector 1](../../fixtures/typed/ios.json#L2370) · [Strict 1](../../fixtures/research/ios.json#L493) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L2326) · [Inspect 2](../../fixtures/research/ios.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | V | — | — | — | Desirable, auto, non-silent and negotiated suspension |
-| Serial and WAN | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L102) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
+| Serial and WAN | H | — | — | [Inspect 1](../../fixtures/research/ios.json#L724) · [Plan 1](../../fixtures/hardware/ios.json#L102) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | — | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L165) | SSID mapping, radios, channel, encryption references and client isolation |
 | ATM PVCs | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L228) | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
@@ -107,27 +107,27 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2022) | Single, list, range, name, suspension and reserved IDs |
+| VLAN database | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2022) · [Strict 1](../../fixtures/research/ios.json#L416) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | V | [excluded 9](#source-9) | — | [Vector 3](../../fixtures/typed/ios.json#L2041) · [Strict 1](../../fixtures/research/ios.json#L52) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [excluded 9](#source-9) | — | [Vector 9](../../fixtures/typed/ios.json#L2139) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
-| SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
-| VTP and DTP | V | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | X | [excluded 11](#source-11) | — | [Plan 1](../../fixtures/hardware/ios.json#L84) | Isolated, community, promiscuous, associations and trunk mapping |
+| Trunk VLANs | V | [excluded 9](#source-9) | — | [Vector 9](../../fixtures/typed/ios.json#L2139) · [Inspect 1](../../fixtures/research/ios.json#L423) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| SVI and IRB | T | [vendor-pass 10](#source-10) | — | [Strict 2](../../fixtures/research/ios.json#L45) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| VTP and DTP | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L430) | Version, domain, pruning, server/client/transparent and negotiation |
+| Private VLAN | X | [excluded 11](#source-11) | — | [Inspect 1](../../fixtures/research/ios.json#L437) · [Plan 1](../../fixtures/hardware/ios.json#L84) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | — | — | — | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2392) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | — | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| STP | T | [excluded 9](#source-9) · [vendor-pass 10](#source-10) | — | [Inspect 1](../../fixtures/research/ios.json#L444) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2392) · [Inspect 1](../../fixtures/research/ios.json#L451) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Storm control | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 7](#source-7) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L1379) · [Strict 1](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | T | [vendor-pass 10](#source-10) | — | — | Sticky/static secure MAC, aging, violation actions and recovery |
+| Port security | T | [vendor-pass 10](#source-10) | — | [Inspect 1](../../fixtures/research/ios.json#L465) | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | — | [Inspect 2](../../fixtures/research/ios.json#L150) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
-| DHCP snooping | T | [vendor-pass 10](#source-10) | — | — | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | V | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
-| IPv6 first-hop security | P | — | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+| DHCP snooping | T | [vendor-pass 10](#source-10) | — | [Inspect 1](../../fixtures/research/ios.json#L472) | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L479) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| IPv6 first-hop security | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L766) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP
 
@@ -138,19 +138,19 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L1772) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [documented 3](#source-3) | — | [Vector 2](../../fixtures/typed/ios.json#L1835) · [Strict 1](../../fixtures/research/ios.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | [documented 4](#source-4) | — | [Vector 5](../../fixtures/typed/ios.json#L1877) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [documented 4](#source-4) | — | [Vector 5](../../fixtures/typed/ios.json#L1877) · [Strict 1](../../fixtures/research/ios.json#L836) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 7](#source-7) | — | [Inspect 2](../../fixtures/research/ios.json#L66) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2787) · [Strict 1](../../fixtures/research/ios.json#L115) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | — | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
-| FHRP HSRP | T | [vendor-pass 7](#source-7) | — | [Vector 4](../../fixtures/typed/ios.json#L999) · [Strict 2](../../fixtures/research/ios.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L1203) · [Strict 2](../../fixtures/research/ios.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP HSRP | T | [vendor-pass 7](#source-7) | — | [Vector 4](../../fixtures/typed/ios.json#L999) · [Strict 3](../../fixtures/research/ios.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
+| FHRP VRRP | P | [caveat 6](#source-6) | — | [Vector 2](../../fixtures/typed/ios.json#L1203) · [Strict 3](../../fixtures/research/ios.json#L395) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | [caveat 6](#source-6) | — | [Vector 3](../../fixtures/typed/ios.json#L1119) · [Strict 1](../../fixtures/research/ios.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | T | [vendor-pass 7](#source-7) | — | — | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | T | [vendor-pass 7](#source-7) | — | [Inspect 1](../../fixtures/research/ios.json#L717) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | V | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L773) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -158,18 +158,18 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | — | — | [Vector 9](../../fixtures/typed/ios.json#L1971) · [Strict 1](../../fixtures/research/ios.json#L3) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | V | — | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | — | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | [documented 4](#source-4) | — | — | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | V | [documented 4](#source-4) | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| Policy-based routing | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L514) | Source, destination, marks, next-hop groups, tracking and local traffic |
+| ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L563) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| BFD | X | [excluded 8](#source-8) | — | [Inspect 1](../../fixtures/research/ios.json#L584) · [Plan 1](../../fixtures/hardware/ios.json#L93) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| RIP and RIPng | V | [documented 4](#source-4) | — | [Inspect 1](../../fixtures/research/ios.json#L521) | Versions, default origination, authentication, passive, offset and timers |
+| EIGRP | V | [documented 4](#source-4) | — | [Inspect 1](../../fixtures/research/ios.json#L528) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 7](#source-7) | — | [Vector 7](../../fixtures/typed/ios.json#L397) · [Strict 1](../../fixtures/research/ios.json#L38) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | V | — | — | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| OSPFv3 | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L549) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPF areas | V | — | — | [Strict 2](../../fixtures/research/ios.json#L535) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) · [Inspect 1](../../fixtures/research/ios.json#L542) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | [Inspect 1](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | — | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/ios.json#L692) · [Strict 7](../../fixtures/research/ios.json#L73) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | — | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | — | — | Regex, AS sets, dotted notation, private AS and ordering |
@@ -180,17 +180,17 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | — | — | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [documented 4](#source-4) | — | [Vector 3](../../fixtures/typed/ios.json#L2507) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | — | — | — | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | — | — | [Strict 1](../../fixtures/research/ios.json#L31) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
-| Session protection | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2605) | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2579) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2732) · [Inspect 1](../../fixtures/research/ios.json#L87) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | — | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2686) · [Inspect 1](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | — | — | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | — | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| Instance and AS | V | — | — | [Strict 1](../../fixtures/research/ios.json#L591) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | [documented 4](#source-4) | — | [Vector 3](../../fixtures/typed/ios.json#L2507) · [Strict 1](../../fixtures/research/ios.json#L598) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Templates | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L605) | Peer groups, session/policy templates, inheritance order and overrides |
+| Address families | V | — | — | [Strict 2](../../fixtures/research/ios.json#L31) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Session protection | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2605) · [Inspect 1](../../fixtures/research/ios.json#L619) | TTL security, multihop, password reference, update source and allowed AS |
+| Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2579) · [Inspect 1](../../fixtures/research/ios.json#L626) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/ios.json#L2732) · [Inspect 2](../../fixtures/research/ios.json#L87) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L640) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2686) · [Strict 1](../../fixtures/research/ios.json#L647) · [Inspect 1](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Path selection | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L857) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Route reflection | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |
@@ -200,22 +200,22 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | V | [documented 4](#source-4) | — | — | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | V | [documented 4](#source-4) | — | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | V | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
+| IGMP and MLD | V | [documented 4](#source-4) | — | [Inspect 2](../../fixtures/research/ios.json#L661) | Version, source filters, joins, querier, timers, last member and groups |
+| Snooping | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L668) | VLAN overrides, static router ports, fast leave, querier and flooding |
+| PIM | V | [documented 4](#source-4) | — | [Inspect 1](../../fixtures/research/ios.json#L675) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| MSDP and anycast RP | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L689) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | V | [documented 5](#source-5) | — | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | — | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | V | [documented 5](#source-5) | — | [Inspect 1](../../fixtures/research/ios.json#L703) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L710) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | [documented 5](#source-5) | — | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | V | [documented 5](#source-5) | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L210) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
-| L3VPN | V | [documented 5](#source-5) | — | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| L3VPN | V | [documented 5](#source-5) | — | [Inspect 1](../../fixtures/research/ios.json#L864) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | ? | — | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | ? | — | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
@@ -225,7 +225,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | [documented 5](#source-5) | — | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| GRE and IP tunnels | V | [documented 5](#source-5) | — | [Inspect 2](../../fixtures/research/ios.json#L696) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | — | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | — | — | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
@@ -242,14 +242,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Standard IPv4 ACLs | V | — | — | [Strict 3](../../fixtures/research/ios.json#L10) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/ios.json#L3) · [Strict 4](../../fixtures/research/ios.json#L17) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | — | — | [Vector 4](../../fixtures/typed/ios.json#L200) · [Strict 3](../../fixtures/research/ios.json#L108) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
-| MAC ACLs | P | — | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
-| Control-plane policing | P | — | — | — | Class maps, system policies, ACL match, exception rates and punt paths |
+| MAC ACLs | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L738) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L148) · [Strict 1](../../fixtures/research/ios.json#L745) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L752) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | P | [caveat 6](#source-6) | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L219) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | — | — | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | V | [documented 3](#source-3) | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | V | [documented 3](#source-3) | — | [Inspect 1](../../fixtures/research/ios.json#L759) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
@@ -266,10 +266,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Classification | P | [caveat 6](#source-6) | — | — | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
-| Marking and trust | P | — | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
-| Policing | P | — | — | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L39) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Classification | P | [caveat 6](#source-6) | — | [Inspect 1](../../fixtures/research/ios.json#L780) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Marking and trust | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L787) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
+| Policing | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L794) | Single/two rate, burst, units, color actions, counters and service hierarchy |
+| Shaping and scheduling | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L801) · [Plan 1](../../fixtures/hardware/ios.json#L39) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L192) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L12) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |

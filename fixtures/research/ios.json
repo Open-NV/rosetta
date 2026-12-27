@@ -411,5 +411,460 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/Configuring-GLBP.html",
     "assumption": "Classic Cisco IOS 15M&T GLBP on a platform capable of supporting multiple virtual MAC addresses per physical interface. Track object 10 is an upstream routing-health example. Configure matching group, VIP, and compatible weighting thresholds on peer gateways. This is not HSRP or VRRP syntax.",
     "native": "track 10 interface GigabitEthernet0/1 ip routing\ninterface GigabitEthernet0/0\n ip address 192.0.2.2 255.255.255.0\n glbp 10 timers 5 18\n glbp 10 load-balancing host-dependent\n glbp 10 priority 120\n glbp 10 preempt delay minimum 30\n glbp 10 weighting 110 lower 90 upper 105\n glbp 10 weighting track 10 decrement 20\n glbp 10 ip 192.0.2.1\n"
+  },
+  {
+    "id": "ios-vlan-db",
+    "feature": "vlan-database",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "Catalyst 2960-X IOS 15.2(2)E candidate. VLAN 120 is synthetic. VTP mode and existing VLAN ownership must be checked before use.",
+    "native": "vlan 120\n name LAB-CLIENTS"
+  },
+  {
+    "id": "ios-trunk-allow-list",
+    "feature": "trunk-vlans",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "Catalyst IOS 15.2(2)E trunk fragment. Ethernet1/0/24 is a placeholder. Allowed VLAN changes affect forwarding and require a matching peer.",
+    "native": "interface GigabitEthernet1/0/24\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n switchport nonegotiate"
+  },
+  {
+    "id": "ios-vtp-transparent",
+    "feature": "vtp-and-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "VTP transparent mode candidate for a Catalyst IOS switch. Verify the current VTP domain, version, and operating mode first.",
+    "native": "vtp mode transparent\nvtp version 2"
+  },
+  {
+    "id": "ios-pvlan",
+    "feature": "private-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0110110.html",
+    "assumption": "Private VLAN host/association syntax applies only to supported Catalyst platforms and needs a separately built primary/community VLAN pair.",
+    "native": "vlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan community\ninterface GigabitEthernet1/0/10\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121"
+  },
+  {
+    "id": "ios-stp-root",
+    "feature": "stp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14",
+    "assumption": "Catalyst IOS 15.x rapid-PVST candidate. Root priority affects the selected spanning-tree root for VLAN 120. Coordinate the topology first.",
+    "native": "spanning-tree mode rapid-pvst\nspanning-tree vlan 120 priority 8192"
+  },
+  {
+    "id": "ios-stp-edge-guard",
+    "feature": "stp-edge-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14",
+    "assumption": "PortFast and BPDU Guard are for an end-station access port only. A received BPDU can err-disable the port.",
+    "native": "interface GigabitEthernet1/0/10\n switchport mode access\n spanning-tree portfast\n spanning-tree bpduguard enable"
+  },
+  {
+    "id": "ios-storm-control",
+    "feature": "storm-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf",
+    "assumption": "Threshold behavior is platform-specific. The interface and rate are synthetic and should be assessed against the expected broadcast/multicast baseline.",
+    "native": "interface GigabitEthernet1/0/10\n storm-control broadcast level 1.00 0.50\n storm-control action trap"
+  },
+  {
+    "id": "ios-port-security",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960xr_cg/b_sec_1522e_2960xr_cg_chapter_010001.pdf#page=20",
+    "assumption": "Catalyst access-port candidate with restrict behavior. A lower MAC limit can affect endpoints behind docks, phones or virtualization hosts.",
+    "native": "interface GigabitEthernet1/0/10\n switchport mode access\n switchport port-security\n switchport port-security maximum 2\n switchport port-security violation restrict"
+  },
+  {
+    "id": "ios-dhcp-snooping",
+    "feature": "dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101001.html",
+    "assumption": "Catalyst IOS 15.2(E) candidate for an isolated VLAN. Snooping trust boundaries and DHCP server paths must be identified before enabling.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 120"
+  },
+  {
+    "id": "ios-dai",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/b_1522e_consolidated_3750x_3560X_cg_chapter_011001.pdf#page=8",
+    "assumption": "DAI depends on valid DHCP snooping bindings unless an ARP ACL is configured. Enable only after verifying legitimate clients and trusted uplinks.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120"
+  },
+  {
+    "id": "ios-etherchannel-lacp",
+    "feature": "lacp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html",
+    "assumption": "Catalyst IOS 15.2(E) LACP candidate. Port-channel members must have consistent settings and be verified on both ends before activation.",
+    "native": "interface range GigabitEthernet1/0/21 - 22\n channel-group 10 mode active\ninterface Port-channel10\n switchport mode trunk\n switchport trunk allowed vlan 120,130"
+  },
+  {
+    "id": "ios-port-aggregation",
+    "feature": "port-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html",
+    "assumption": "Port-channel example uses synthetic member ports. LACP state, member compatibility, and peer configuration require operational validation.",
+    "native": "interface Port-channel10\n description LAB-AGGREGATE\n switchport mode trunk\n switchport trunk allowed vlan 120,130\ninterface GigabitEthernet1/0/21\n channel-group 10 mode active\ninterface GigabitEthernet1/0/22\n channel-group 10 mode active"
+  },
+  {
+    "id": "ios-svi",
+    "feature": "svi-and-irb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf#page=159",
+    "assumption": "Catalyst multilayer switch SVI example using RFC5737 documentation addressing. VLAN must exist and have an active L2 port for line protocol.",
+    "native": "vlan 120\n name LAB-CLIENTS\ninterface Vlan120\n ip address 192.0.2.1 255.255.255.0"
+  },
+  {
+    "id": "ios-routed-port",
+    "feature": "routed-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf#page=144",
+    "assumption": "Catalyst routed-port example. `no switchport` changes port role. Use only on a planned synthetic Layer 3 link.",
+    "native": "interface GigabitEthernet1/0/24\n no switchport\n ip address 192.0.2.1 255.255.255.252"
+  },
+  {
+    "id": "ios-pbr",
+    "feature": "policy-based-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-s/iri-15-s-book/iri-pbr.pdf#page=3",
+    "assumption": "IOS 15 PBR candidate for a test ingress interface. A missing/unreachable next hop or unintended traffic match can change packet forwarding.",
+    "native": "ip access-list extended LAB-PBR\n permit ip 198.51.100.0 0.0.0.255 any\nroute-map LAB-PBR permit 10\n match ip address LAB-PBR\n set ip next-hop 192.0.2.2\ninterface GigabitEthernet0/0\n ip policy route-map LAB-PBR"
+  },
+  {
+    "id": "ios-rip-v2",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/configuration/15-s/irr-15-s-book/irr-cfg-info-prot.pdf#page=20",
+    "assumption": "Classic IOS RIPv2 example in a synthetic network. It is limited to a lab and disables classful auto-summary.",
+    "native": "router rip\n version 2\n no auto-summary\n network 192.0.2.0"
+  },
+  {
+    "id": "ios-eigrp-stub",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "IOS 15 EIGRP stub example. Autonomous system and subnet are synthetic. EIGRP neighbors and route advertisement require a matching peer.",
+    "native": "router eigrp 100\n network 192.0.2.0 0.0.0.255\n eigrp stub connected summary"
+  },
+  {
+    "id": "ios-ospf-network",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
+    "assumption": "IOS 15 OSPFv2 area membership example. The RFC5737 subnet is synthetic and must correspond to an interface before adjacency forms.",
+    "native": "router ospf 10\n router-id 192.0.2.1\n network 192.0.2.0 0.0.0.255 area 0"
+  },
+  {
+    "id": "ios-ospf-nssa",
+    "feature": "ospf-convergence",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-e/iro-15-e-book/iro-ospfv2-nssa-cfg.html",
+    "assumption": "NSSA area configuration candidate from IOS 15E. Area type must match every router in the area. Do not enable on an existing domain without coordination.",
+    "native": "router ospf 10\n area 10 nssa"
+  },
+  {
+    "id": "ios-ospfv3",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/configuration/15-0sy/ip6-ospf.html",
+    "assumption": "IOS 15SY OSPFv3 process and interface activation. IPv6 documentation prefix and router ID are synthetic. Peer area and interface settings must match.",
+    "native": "ipv6 unicast-routing\ninterface GigabitEthernet0/0\n ipv6 address 2001:db8:120::1/64\n ipv6 ospf 10 area 0\nrouter ospfv3 10\n router-id 192.0.2.1"
+  },
+  {
+    "id": "ios-ospf-passive",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
+    "assumption": "OSPF passive-interface example for a synthetic user-facing subnet. Passive interfaces advertise the connected network but do not form adjacencies.",
+    "native": "router ospf 10\n passive-interface default\n no passive-interface GigabitEthernet0/0"
+  },
+  {
+    "id": "ios-eigrp-variance",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "EIGRP variance enables feasible unequal-cost load sharing. Feasibility and forwarding support must be validated with the actual topology.",
+    "native": "router eigrp 100\n variance 2\n maximum-paths 4"
+  },
+  {
+    "id": "ios-isis",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_isis/configuration/15-mt/irs-15-mt-book.pdf",
+    "assumption": "IOS 15 IS-IS process example with synthetic NET. IS-IS support and interface activation vary by platform and image.",
+    "native": "router isis LAB\n net 49.0001.1920.0002.0001.00\n is-type level-2-only\ninterface GigabitEthernet0/0\n ip router isis LAB"
+  },
+  {
+    "id": "ios-route-redistribution",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
+    "assumption": "Candidate OSPF redistribution guarded by a named route map. The referenced map must be explicitly defined before use to avoid broad redistribution.",
+    "native": "route-map LAB-REDIST permit 10\n match ip address prefix-list LAB-STATIC\n set metric 20\nip prefix-list LAB-STATIC permit 198.51.100.0/24\nrouter ospf 10\n redistribute static subnets route-map LAB-REDIST"
+  },
+  {
+    "id": "ios-bfd",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Classic IOS BFD baseline interval syntax is documented in the IOS protocol-independent command reference. Platform support, enabled routing-protocol clients, neighbor state, and safe timers must be checked on the target.",
+    "native": "interface GigabitEthernet0/0\n bfd interval 300 min_rx 300 multiplier 3"
+  },
+  {
+    "id": "ios-bgp-as",
+    "feature": "instance-and-as",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "IOS 15 BGP process with a documentation router ID. It has no peer and originates no prefixes.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.1"
+  },
+  {
+    "id": "ios-bgp-neighbor",
+    "feature": "neighbors",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Synthetic eBGP peer in RFC5737 space. No session can form without a reachable peer configured with the matching remote AS.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513"
+  },
+  {
+    "id": "ios-bgp-peer-group",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Classic IOS peer-group syntax (not IOS XR or NX-OS templates). Peer-group members inherit common settings. The sample peer remains documentation-only.",
+    "native": "router bgp 64512\n neighbor LAB-PEERS peer-group\n neighbor LAB-PEERS remote-as 64513\n neighbor LAB-PEERS description synthetic lab peers\n neighbor 192.0.2.2 peer-group LAB-PEERS"
+  },
+  {
+    "id": "ios-bgp-address-family",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "IOS 15 IPv6 unicast BGP address-family candidate. IPv6 peer and remote AS are synthetic and require a reachable matching speaker.",
+    "native": "router bgp 64512\n neighbor 2001:db8:100::2 remote-as 64513\n address-family ipv6\n  neighbor 2001:db8:100::2 activate\n exit-address-family"
+  },
+  {
+    "id": "ios-bgp-ttl-security",
+    "feature": "session-protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "GTSM candidate for a directly connected synthetic peer. Set the hop count for the actual topology on both ends.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl-security hops 1"
+  },
+  {
+    "id": "ios-bgp-timers",
+    "feature": "timers-and-restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Per-neighbor timer and graceful-restart candidate. Peer negotiation and convergence behavior depend on matching remote settings.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 timers 30 90\n bgp graceful-restart"
+  },
+  {
+    "id": "ios-bgp-policy",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Outbound route-map attachment with an explicit prefix match. Verify the route-map and intended advertisement set before enabling a real peer.",
+    "native": "ip prefix-list LAB-OUT permit 198.51.100.0/24\nroute-map LAB-OUT permit 10\n match ip address prefix-list LAB-OUT\nrouter bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 route-map LAB-OUT out"
+  },
+  {
+    "id": "ios-bgp-max-prefix",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Maximum-prefix is a candidate guardrail for a synthetic peer. Select a limit based on expected route scale and platform behavior.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 maximum-prefix 100"
+  },
+  {
+    "id": "ios-bgp-origination",
+    "feature": "origination",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "BGP network statement advertises only when the exact prefix is present in the local RIB. RFC5737 prefix is synthetic.",
+    "native": "router bgp 64512\n network 198.51.100.0 mask 255.255.255.0"
+  },
+  {
+    "id": "ios-bgp-reflector",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Classic IOS iBGP route-reflector client example. Client, cluster and topology design must be consistent across the intended route-reflector cluster.",
+    "native": "router bgp 64512\n neighbor 192.0.2.11 remote-as 64512\n neighbor 192.0.2.11 route-reflector-client"
+  },
+  {
+    "id": "ios-igmp-version",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15_2_6_e/configuration_guide/b_1526e_consolidated_2960xr_cg/m_1522e_mc_config_basic_ip_multicast_routing_cg.html",
+    "assumption": "Catalyst IOS 15 multicast receiver-interface fragment. IGMP version must match the querier and host population.",
+    "native": "interface Vlan120\n ip igmp version 3"
+  },
+  {
+    "id": "ios-igmp-snooping",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15_2_6_e/configuration_guide/b_1526e_consolidated_2960xr_cg/m_1522e_mc_config_basic_ip_multicast_routing_cg.html",
+    "assumption": "IGMP snooping is enabled by default on many Catalyst platforms. This VLAN-specific command is an illustrative candidate and should be checked on target IOS.",
+    "native": "ip igmp snooping vlan 120"
+  },
+  {
+    "id": "ios-pim-rp",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15_2_6_e/configuration_guide/b_1526e_consolidated_2960xr_cg/m_1522e_mc_config_basic_ip_multicast_routing_cg.html",
+    "assumption": "Catalyst IOS PIM sparse-mode candidate for an isolated network. Multicast routing license/image and RP reachability are prerequisites.",
+    "native": "ip multicast-routing\nip pim rp-address 192.0.2.10\ninterface Vlan120\n ip pim sparse-mode"
+  },
+  {
+    "id": "ios-ssm",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipmulti_pim/configuration/15-s/imc-pim-15-s-book/imc_cfg_ssm.html",
+    "assumption": "IOS 15 SSM range and receiver-facing interface example. SSM receivers must use IGMPv3 and the sender/source must be reachable.",
+    "native": "ip pim ssm default\ninterface Vlan120\n ip pim sparse-mode\n ip igmp version 3"
+  },
+  {
+    "id": "ios-msdp",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipmulti_pim/configuration/15-s/imc-pim-15-s-book/imc_msdp_im_pim_sm.html",
+    "assumption": "MSDP peer is synthetic. Configure only as part of a planned multi-domain PIM design. The peer requires matching reachable RP configuration.",
+    "native": "ip msdp peer 192.0.2.20 connect-source Loopback0\nip msdp originator-id Loopback0"
+  },
+  {
+    "id": "ios-gre",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-impl-tun.html",
+    "assumption": "IOS 15 GRE tunnel with documentation endpoints. Tunnel source/destination must be reachable and MTU/routing reviewed before deployment.",
+    "native": "interface Tunnel10\n ip address 192.0.2.1 255.255.255.252\n tunnel source Loopback0\n tunnel destination 198.51.100.2\n tunnel mode gre ip"
+  },
+  {
+    "id": "ios-mpls-forwarding",
+    "feature": "mpls-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_ldp/configuration/15-s/mp-ldp-15-s-book/mp-ldp-overview.html",
+    "assumption": "IOS 15 MPLS forwarding is global and interface-specific. Use only on a supported lab/provider platform with a defined IGP and label domain.",
+    "native": "mpls ip\ninterface GigabitEthernet0/0\n mpls ip"
+  },
+  {
+    "id": "ios-ldp-router-id",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_ldp/configuration/15-s/mp-ldp-15-s-book/mp-ldp-overview.html",
+    "assumption": "LDP router ID candidate from IOS 15S. MPLS forwarding and LDP peer discovery require supported hardware and an actual label-switched topology.",
+    "native": "mpls ip\nmpls label protocol ldp\nmpls ldp router-id Loopback0 force"
+  },
+  {
+    "id": "ios-nat44",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.html",
+    "assumption": "Classic IOS NAT overload fragment using RFC5737 documentation prefixes. Interface roles are examples and must match a synthetic inside/outside topology.",
+    "native": "access-list 10 permit 198.51.100.0 0.0.0.255\ninterface GigabitEthernet0/0\n ip nat inside\ninterface GigabitEthernet0/1\n ip nat outside\nip nat inside source list 10 interface GigabitEthernet0/1 overload"
+  },
+  {
+    "id": "ios-serial-ppp",
+    "feature": "serial-and-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-cfg-ser-if.html",
+    "assumption": "Serial PPP fragment for legacy IOS hardware only. Interface naming, controller configuration, and encapsulation support depend on the installed serial card.",
+    "native": "interface Serial0/0/0\n encapsulation ppp"
+  },
+  {
+    "id": "ios-gre-keepalive",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-impl-tun.html",
+    "assumption": "GRE keepalive tuning example on a synthetic tunnel. Both endpoints need compatible tunnel configuration and stable underlay reachability.",
+    "native": "interface Tunnel10\n keepalive 10 3"
+  },
+  {
+    "id": "ios-mac-acl",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swacl.html",
+    "assumption": "Catalyst MAC ACL candidate, unbound. Exact parser and platform support vary. The example contains no real hardware addresses.",
+    "native": "mac access-list extended LAB-MAC\n permit any any"
+  },
+  {
+    "id": "ios-acl-bind",
+    "feature": "acl-bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swacl.html",
+    "assumption": "Synthetic access-port ACL binding. Validate direction, platform support and existing filters before attachment.",
+    "native": "ip access-list extended LAB-EDGE\n permit ip 198.51.100.0 0.0.0.255 any\ninterface GigabitEthernet1/0/10\n ip access-group LAB-EDGE in"
+  },
+  {
+    "id": "ios-copp",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-cpp.html",
+    "assumption": "Candidate CoPP policy definition only. It is not attached to the control-plane. Rates and supported classes are platform-specific. Review before application.",
+    "native": "class-map match-all LAB-CONTROL\n match access-group 101\npolicy-map LAB-COPP\n class LAB-CONTROL\n  police 10000 conform-action transmit exceed-action drop\naccess-list 101 permit udp 198.51.100.0 0.0.0.255 any eq 3784"
+  },
+  {
+    "id": "ios-ipsec-profile",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_vpnips/configuration/15-1mt/sec-cfg-vpn-ipsec.html",
+    "assumption": "IKEv2/IPsec proposal and profile details are intentionally omitted because they require local key/certificate material. This safe fragment defines a transform set only.",
+    "native": "crypto ipsec transform-set LAB-TRANSFORM esp-aes esp-sha-hmac\n mode tunnel"
+  },
+  {
+    "id": "ios-ipv6-fhs",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0101111.html",
+    "assumption": "Catalyst IPv6 RA Guard support is release/platform dependent. Apply a host-facing guard only after role and router-facing ports are identified.",
+    "native": "ipv6 nd raguard policy LAB-HOST\n device-role host\ninterface GigabitEthernet1/0/10\n ipv6 nd raguard attach-policy LAB-HOST"
+  },
+  {
+    "id": "ios-rpf",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book.pdf",
+    "assumption": "Unicast RPF strict-mode candidate on a synthetic ingress interface. Asymmetric routing can cause legitimate packets to be discarded.",
+    "native": "interface GigabitEthernet0/0\n ip verify unicast source reachable-via rx"
+  },
+  {
+    "id": "ios-qos-class",
+    "feature": "classification",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html",
+    "assumption": "IOS MQC class definition only. No service policy is attached. ACL and platform support should be verified on the target image.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef"
+  },
+  {
+    "id": "ios-qos-mark",
+    "feature": "marking-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html",
+    "assumption": "Candidate DSCP marking policy object only. Marking changes packet treatment and should be coordinated with downstream QoS design.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-MARK\n class LAB-VOICE\n  set dscp ef"
+  },
+  {
+    "id": "ios-qos-police",
+    "feature": "policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-trfc-plc.html",
+    "assumption": "IOS 15M&T MQC policer candidate only. Not attached. Rate units and hardware support vary across routers and switches.",
+    "native": "class-map LAB-BULK\n match access-group 102\npolicy-map LAB-POLICE\n class LAB-BULK\n  police 800000 1500 4000 conform-action transmit exceed-action drop\naccess-list 102 permit ip 198.51.100.0 0.0.0.255 any"
+  },
+  {
+    "id": "ios-qos-shape",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book.pdf#page=56",
+    "assumption": "Candidate IOS traffic-shaping policy object only. Intentionally not attached to an interface. Shape rates must fit the actual interface and platform.",
+    "native": "class-map match-any LAB-BULK\n match dscp af11\npolicy-map LAB-SHAPE\n class LAB-BULK\n  shape average 1000000"
+  },
+  {
+    "id": "ios-syslog",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html",
+    "assumption": "Remote syslog destination is an RFC5737 placeholder. Transport reachability, source interface and local retention need separate review.",
+    "native": "logging host 192.0.2.50\nlogging trap informational"
+  },
+  {
+    "id": "ios-snmp-view",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html",
+    "assumption": "SNMPv3 user and keys are deliberately omitted. This fragment defines only a read-only view. Secure user/authentication configuration must be supplied locally.",
+    "native": "snmp-server view LAB-RO system included"
+  },
+  {
+    "id": "ios-netflow-export",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/15-mt/fnf-15-mt-book.html",
+    "assumption": "Flexible NetFlow exporter/monitor candidate with documentation address. Platform support and collector reachability must be validated.",
+    "native": "flow record LAB-RECORD\n match ipv4 source address\n match ipv4 destination address\n collect counter packets\n collect counter bytes\nflow exporter LAB-EXPORT\n destination 192.0.2.50\n transport udp 2055\nflow monitor LAB-MONITOR\n record LAB-RECORD\n exporter LAB-EXPORT"
+  },
+  {
+    "id": "ios-ip-sla-track",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/dial/configuration/guide/15_0s/dia_15_0s_book/dia_rel_stc_rtg_bckup.pdf#page=13",
+    "assumption": "IP SLA echo and object tracking candidate against a documentation-only target. It performs probes only when configured and scheduled. No default route is added.",
+    "native": "ip sla 10\n icmp-echo 192.0.2.10 source-interface Loopback0\n frequency 30\nip sla schedule 10 life forever start-time now\ntrack 10 ip sla 10 reachability"
+  },
+  {
+    "id": "ios-vrf-lite",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "Classic IOS Multi-VRF CE with a local routing table and one addressed customer interface. No route exchange or leaking is implied.",
+    "native": "ip vrf LAB-EDGE\n rd 64512:15\ninterface GigabitEthernet0/1\n ip vrf forwarding LAB-EDGE\n ip address 192.0.2.5 255.255.255.252"
+  },
+  {
+    "id": "ios-hsrp",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_01010.html",
+    "assumption": "HSRP virtual address and group are synthetic. Peer matching, Layer 2 adjacency, priority and preemption policies must be coordinated.",
+    "native": "interface Vlan120\n standby 12 ip 192.0.2.254\n standby 12 priority 110\n standby 12 preempt"
+  },
+  {
+    "id": "ios-vrrp",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_01010.html",
+    "assumption": "IOS 15 VRRP group and virtual address are synthetic. Advertisement and priority settings must match the intended peer design.",
+    "native": "interface Vlan120\n vrrp 12 ip 192.0.2.254\n vrrp 12 priority 110\n vrrp 12 preempt"
+  },
+  {
+    "id": "ios-bgp-path-selection",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book.pdf#page=168",
+    "assumption": "Classic IOS 15 BGP path-selection policy candidate. Local preference is set only on synthetic routes. Validate policy scope and route-map attachment before use.",
+    "native": "route-map LAB-PREFER permit 10\n match ip address prefix-list LAB-PFX\n set local-preference 150\nip prefix-list LAB-PFX permit 198.51.100.0/24\nrouter bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 route-map LAB-PREFER in"
+  },
+  {
+    "id": "ios-mpls-l3vpn",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "IOS 15 Multi-VRF/L3VPN-style VRF candidate with synthetic route distinguisher and targets. Provider-side MPLS/BGP transport and route exchange are intentionally not configured.",
+    "native": "ip vrf LAB-CUST\n rd 64512:120\n route-target export 64512:120\n route-target import 64512:120\ninterface GigabitEthernet0/0\n ip vrf forwarding LAB-CUST\n ip address 192.0.2.1 255.255.255.0"
   }
 ]

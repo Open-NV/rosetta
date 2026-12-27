@@ -418,5 +418,537 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-glbp-0.html",
     "assumption": "Autonomous IOS XE 17.x GLBP on hardware able to provide multiple virtual MAC addresses. Track object 12 reduces GLBP weighting by 20 when the monitored uplink loses IP routing. Configure compatible thresholds and the same group/VIP on peer gateways.",
     "native": "track 12 interface GigabitEthernet0/0/5 ip routing\ninterface GigabitEthernet0/0/4\n ip address 192.0.2.22 255.255.255.0\n glbp 22 timers 5 18\n glbp 22 weighting 110 lower 90 upper 105\n glbp 22 weighting track 12 decrement 20\n glbp 22 forwarder preempt delay minimum 30\n glbp 22 ip 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-firewall-zone-pair",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "IOS XE 17 router zone-based firewall. Zone interfaces need a deliberate full policy. Only this direction is shown. Confirm platform feature support and attach interfaces in a separately reviewed change.",
+    "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\n match protocol https\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT"
+  },
+  {
+    "id": "iosxe-firewall-zone-self",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Router self-zone policy example for an isolated management lab. Review all required control-plane protocols before applying. Unmatched traffic is dropped by the explicit class default.",
+    "native": "zone security MGMT\nclass-map type inspect match-any LAB-SSH\n match protocol ssh\npolicy-map type inspect LAB-SELF-IN\n class type inspect LAB-SSH\n  pass\n class class-default\n  drop\nzone-pair security LAB-MGMT-SELF source MGMT destination self\n service-policy type inspect LAB-SELF-IN"
+  },
+  {
+    "id": "iosxe-ipsec-ikev2-profile",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-key-exch-ipsec-0.html",
+    "assumption": "IOS XE 17 route-based IKEv2 profile outline for router platforms. Peer address, authentication keyring, crypto proposal/policy, and interface tunnel binding are intentionally omitted. Validate as a complete design.",
+    "native": "crypto ikev2 proposal LAB-IKEV2\n encryption aes-cbc-256\n integrity sha256\n group 14\ncrypto ikev2 policy LAB-IKEV2-POLICY\n proposal LAB-IKEV2\ncrypto ikev2 profile LAB-IKEV2-PROFILE\n match identity remote address 198.51.100.2 255.255.255.255\n authentication local pre-share\n authentication remote pre-share\n lifetime 3600"
+  },
+  {
+    "id": "iosxe-tls-trustpoint",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-key-exch-ipsec-0.html",
+    "assumption": "Trustpoint skeleton for IOS XE 17. Certificate enrollment and private key material are excluded. Use a platform-supported enrollment flow and verify trust-chain before enabling services.",
+    "native": "crypto pki trustpoint LAB-CA\n enrollment url http://pki.example.invalid/scep\n revocation-check none\n subject-name CN=router-lab.example.invalid"
+  },
+  {
+    "id": "iosxe-event-applet-syslog",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/xe-17/eem-xe-17-book.html",
+    "assumption": "EEM applet uses only a local syslog action and makes no configuration changes. Event detector syntax and applet support vary by IOS XE train.",
+    "native": "event manager applet LAB-LINK-ALERT\n event syslog pattern \"LINEPROTO-5-UPDOWN\"\n action 1.0 syslog msg \"LAB link state event observed\""
+  },
+  {
+    "id": "iosxe-active-probe-icmp",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "IOS XE router IP SLA ICMP probe to a documentation-only TEST-NET target. Scheduling is active but sends probes only when applied on a live device.",
+    "native": "ip sla 101\n icmp-echo 192.0.2.10 source-interface Loopback0\n timeout 1000\n threshold 500\n frequency 10\nip sla schedule 101 life forever start-time now"
+  },
+  {
+    "id": "iosxe-counters-threshold-track",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "Track object reacts to an IP SLA reachability state. Requires the referenced probe and is router-oriented.",
+    "native": "track 101 ip sla 101 reachability"
+  },
+  {
+    "id": "iosxe-packet-capture-epc",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book.html",
+    "assumption": "Embedded Packet Capture configuration for IOS XE. Capture point is intentionally not started and no captured payload is included. Interface and platform support vary.",
+    "native": "monitor capture LAB-CAP interface GigabitEthernet0/0/0 both\nmonitor capture LAB-CAP match ipv4 protocol icmp any any\nmonitor capture LAB-CAP buffer circular size 10"
+  },
+  {
+    "id": "iosxe-span-local",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html",
+    "assumption": "Catalyst 9000 local SPAN example. Verify source and destination port capabilities on the exact switch SKU. Destination port is reserved for monitoring.",
+    "native": "monitor session 10 source interface GigabitEthernet1/0/1 both\nmonitor session 10 destination interface GigabitEthernet1/0/24"
+  },
+  {
+    "id": "iosxe-erspan-source",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html",
+    "assumption": "Catalyst ERSPAN source session with synthetic destination. Requires route reachability and a supported ERSPAN type. No session is activated outside configuration.",
+    "native": "monitor session 11 type erspan-source\n source interface GigabitEthernet1/0/2 both\n destination\n  erspan-id 11\n  ip address 192.0.2.50\n  origin ip address 192.0.2.51"
+  },
+  {
+    "id": "iosxe-netflow-ipfix",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-17/fnf-xe-17-book.html",
+    "assumption": "Flexible NetFlow exporter/record/monitor syntax. Hardware export support and available fields vary by platform. Collector address is a TEST-NET value.",
+    "native": "flow record LAB-IPV4\n match ipv4 source address\n match ipv4 destination address\n match transport source-port\n match transport destination-port\n collect counter bytes long\n collect counter packets long\nflow exporter LAB-COLLECTOR\n destination 192.0.2.60\n transport udp 2055\nflow monitor LAB-MONITOR\n record LAB-IPV4\n exporter LAB-COLLECTOR\n cache timeout active 60"
+  },
+  {
+    "id": "iosxe-telemetry-periodic",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html",
+    "assumption": "IOS XE 17.15 model-driven telemetry periodic subscription. Receiver is synthetic. Confirm YANG path and gRPC receiver support on the exact platform/release.",
+    "native": "telemetry ietf subscription 101\n encoding encode-kvgpb\n filter xpath /interfaces/interface\n source-address 192.0.2.1\n stream yang-push\n update-policy periodic 10000\n receiver ip address 192.0.2.70 57500 protocol grpc-tcp"
+  },
+  {
+    "id": "iosxe-gnmi-openconfig",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.pdf#page=266",
+    "assumption": "IOS XE gNMI is available on selected Catalyst, ASR, and NCS devices starting in earlier trains. Verify exact support and transport security. This fragment enables the gNMI server for a closed lab only. Use gnxi secure-server with an enrolled trustpoint before exposing it.",
+    "native": "gnxi server"
+  },
+  {
+    "id": "iosxe-vendor-api-restconf-acl",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html",
+    "assumption": "RESTCONF/NETCONF enablement on IOS XE. Restrict management-plane access separately. No credentials or ACL policy are included.",
+    "native": "restconf\nnetconf-yang\nip http secure-server"
+  },
+  {
+    "id": "iosxe-ip-sla-jitter",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html",
+    "assumption": "UDP jitter IP SLA operation for router software. Probe destination is TEST-NET and the schedule generates active traffic if deployed.",
+    "native": "ip sla 102\n udp-jitter 192.0.2.20 5000 source-ip 192.0.2.1 num-packets 10\n frequency 30\nip sla schedule 102 life forever start-time now"
+  },
+  {
+    "id": "iosxe-vtp-transparent",
+    "feature": "vtp-and-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html",
+    "assumption": "Catalyst switch VTP transparent configuration. VTP behavior is version and platform dependent. No domain propagation is configured.",
+    "native": "vtp domain LAB-NET\nvtp mode transparent\nvtp version 3"
+  },
+  {
+    "id": "iosxe-dtp-disabled-access",
+    "feature": "vtp-and-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg.html",
+    "assumption": "Catalyst access-port DTP suppression. Ensure the far end is intentionally a static access port.",
+    "native": "interface GigabitEthernet1/0/10\n switchport mode access\n switchport nonegotiate"
+  },
+  {
+    "id": "iosxe-private-vlan-isolated",
+    "feature": "private-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-private-vlan.html",
+    "assumption": "Catalyst 9000 family-specific PVLAN example. Validate exact SKU support, VTP mode, and VLAN state. PVLAN is incompatible with some features such as MACsec on the same VLAN.",
+    "native": "vtp mode transparent\nvlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan isolated\ninterface GigabitEthernet1/0/12\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121"
+  },
+  {
+    "id": "iosxe-private-vlan-promiscuous",
+    "feature": "private-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-private-vlan.html",
+    "assumption": "Catalyst PVLAN promiscuous gateway-side port. Requires the matching primary/secondary VLAN definitions and supported switch model.",
+    "native": "interface GigabitEthernet1/0/48\n switchport mode private-vlan promiscuous\n switchport private-vlan mapping 120 121"
+  },
+  {
+    "id": "iosxe-storm-control",
+    "feature": "storm-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/flowcontrol-stormcontrol/flow-control-and-storm-control-configuration-guide/m-storm-control.html",
+    "assumption": "Catalyst 9000 storm control. Current guide highlights select platform/release availability. Verify the command and measurement mode supported by the exact SKU.",
+    "native": "interface GigabitEthernet1/0/15\n storm-control broadcast level 1.00\n storm-control multicast level 2.00\n storm-control action trap"
+  },
+  {
+    "id": "iosxe-spanning-tree-mst",
+    "feature": "stp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg/configuring_spanning_tree_protocol.html",
+    "assumption": "Catalyst MST example, with synthetic region/revision and a small VLAN map. Region parameters must match every switch intended to share the MST region.",
+    "native": "spanning-tree mode mst\nspanning-tree mst configuration\n name LAB-MST\n revision 7\n instance 1 vlan 10,20\n exit"
+  },
+  {
+    "id": "iosxe-pagp-channel",
+    "feature": "pagp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg.html",
+    "assumption": "Catalyst EtherChannel PAgP example. Both links must be compatible and connected to the same peer. Exact PAgP support varies by platform.",
+    "native": "interface range GigabitEthernet1/0/21-22\n channel-group 12 mode desirable\n no shutdown\ninterface Port-channel12\n switchport mode trunk"
+  },
+  {
+    "id": "iosxe-port-security-sticky",
+    "feature": "port-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/port_security.html",
+    "assumption": "Catalyst access-port port security with sticky learning and non-disruptive restrict action. Confirm client count and access policy before deployment.",
+    "native": "interface GigabitEthernet1/0/16\n switchport mode access\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict"
+  },
+  {
+    "id": "iosxe-dot1x-radius",
+    "feature": "802-1x-and-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ieee_802_1x_port_based_authentication.html",
+    "assumption": "Catalyst wired 802.1X example depends on a configured AAA/RADIUS server and supplicant. No shared secrets are present. Interface authorization mode and fallback policy need site review.",
+    "native": "aaa new-model\naaa authentication dot1x default group radius\naaa authorization network default group radius\ndot1x system-auth-control\ninterface GigabitEthernet1/0/17\n authentication port-control auto\n dot1x pae authenticator"
+  },
+  {
+    "id": "iosxe-dhcp-snooping-alternate",
+    "feature": "dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html",
+    "assumption": "Catalyst DHCP snooping VLAN and trusted uplink example. Mark only verified DHCP-server-facing paths trusted. Database persistence omitted.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 10,20\ninterface GigabitEthernet1/0/48\n ip dhcp snooping trust"
+  },
+  {
+    "id": "iosxe-arp-inspection-source-guard",
+    "feature": "arp-inspection-and-ip-source-guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst DAI and source guard depend on DHCP snooping bindings or static bindings. Apply only after trusted uplinks and VLANs are identified.",
+    "native": "ip arp inspection vlan 10,20\ninterface GigabitEthernet1/0/18\n ip verify source"
+  },
+  {
+    "id": "iosxe-ipv6-first-hop-security",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ipv6_first_hop_security.html",
+    "assumption": "Catalyst IPv6 RA guard policy applied to an access interface. Exact feature names and hardware support vary by Catalyst family.",
+    "native": "ipv6 nd raguard policy LAB-HOSTS\n device-role host\ninterface GigabitEthernet1/0/19\n ipv6 nd raguard attach-policy LAB-HOSTS"
+  },
+  {
+    "id": "iosxe-mac-acl",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html",
+    "assumption": "Catalyst MAC access list filters synthetic EtherType traffic. Confirm ACL support/direction on the selected interface and release.",
+    "native": "mac access-list extended LAB-L2\n permit host 0011.2233.4455 any\n deny any any\ninterface GigabitEthernet1/0/20\n mac access-group LAB-L2 in"
+  },
+  {
+    "id": "iosxe-copp-class-police",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-ctrl-pln-plc-0.html",
+    "assumption": "IOS XE router CoPP example for a deliberately narrow class. Tune against platform control-plane baselines. Avoid copying rate values into production without measurement.",
+    "native": "access-list 151 permit udp any any eq 161\nclass-map match-all LAB-SNMP\n match access-group 151\npolicy-map LAB-COPP\n class LAB-SNMP\n  police 100000 conform-action transmit exceed-action drop\ncontrol-plane\n service-policy input LAB-COPP"
+  },
+  {
+    "id": "iosxe-dhcp-server-pool",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
+    "assumption": "IOS XE router DHCP server pool for documentation-only TEST-NET range. Excluded addresses are outside the scope. Ensure no overlapping DHCP service on the subnet.",
+    "native": "ip dhcp excluded-address 192.0.2.1 192.0.2.20\nip dhcp pool LAB-CLIENTS\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n dns-server 192.0.2.53\n lease 0 8"
+  },
+  {
+    "id": "iosxe-dhcp-relay-alternate",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
+    "assumption": "IOS XE DHCP relay on a routed interface. Helper target is synthetic. Validate relay reachability and any VRF/source-interface requirements.",
+    "native": "interface GigabitEthernet0/0/1\n ip helper-address 192.0.2.40"
+  },
+  {
+    "id": "iosxe-dhcpv6-stateful",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "IOS XE router DHCPv6 stateful pool. Verify platform support and RA managed-flag behavior on the client-facing interface.",
+    "native": "ipv6 dhcp pool LAB-V6\n address prefix 2001:db8:120::/64 lifetime 3600 1800\n dns-server 2001:db8::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0/1\n ipv6 dhcp server LAB-V6"
+  },
+  {
+    "id": "iosxe-dns-forwarding",
+    "feature": "dns-proxy-and-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "IOS XE DNS server/proxy behavior varies by image and platform. This local host mapping is only a synthetic resolver record, not a recursive forwarding policy.",
+    "native": "ip domain lookup\nip name-server 192.0.2.53\nip host app.lab.example.invalid 192.0.2.80"
+  },
+  {
+    "id": "iosxe-udld-link-detection",
+    "feature": "link-detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg.html",
+    "assumption": "Catalyst UDLD aggressive mode is intended for fiber links and can err-disable ports. Use only on a matched peer configured compatibly.",
+    "native": "udld message time 7\ninterface GigabitEthernet1/0/23\n udld port aggressive"
+  },
+  {
+    "id": "iosxe-rpf-check",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "Router unicast reverse-path forwarding strict mode example. Verify routing symmetry and interface support to avoid dropping valid asymmetric traffic.",
+    "native": "interface GigabitEthernet0/0/0\n ip verify unicast source reachable-via rx"
+  },
+  {
+    "id": "iosxe-icmp-rate-limit",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "IOS XE ICMP error rate-limit example with conservative synthetic values. Command availability may vary.",
+    "native": "ip icmp rate-limit unreachable 1000"
+  },
+  {
+    "id": "iosxe-nat64-prefix",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "IOS XE NAT64 stateless prefix skeleton for a router platform. Confirm license/feature support and complete translation mappings before use.",
+    "native": "nat64 prefix stateful 2001:db8:64::/96\nnat64 v4 pool LAB-V4 198.51.100.20 198.51.100.30 prefix-length 24"
+  },
+  {
+    "id": "iosxe-pbr-track",
+    "feature": "policy-based-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-pbr-mult-track-0.html",
+    "assumption": "PBR with an IP SLA track dependency. Test fallback route behavior and platform hardware forwarding limits.",
+    "native": "ip access-list extended LAB-PBR-MATCH\n permit ip 192.0.2.0 0.0.0.255 any\nroute-map LAB-PBR permit 10\n match ip address LAB-PBR-MATCH\n set ip next-hop verify-availability 192.0.2.2 1 track 101\ninterface GigabitEthernet0/0/0\n ip policy route-map LAB-PBR"
+  },
+  {
+    "id": "iosxe-ecmp-max-paths",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "OSPF ECMP path count example for router software. Forwarding hash fields and hardware path scale are platform-specific.",
+    "native": "router ospf 120\n maximum-paths 8"
+  },
+  {
+    "id": "iosxe-bfd-ospf",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "BFD enabled for an OSPF process. Interface-level BFD and hardware support must be verified on the exact router.",
+    "native": "router ospf 120\n bfd all-interfaces"
+  },
+  {
+    "id": "iosxe-ripng",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "RIPng configuration for an IPv6 lab. Use only where legacy routing compatibility is specifically required.",
+    "native": "ipv6 router rip LAB-RIPNG\ninterface GigabitEthernet0/0/1\n ipv6 rip LAB-RIPNG enable"
+  },
+  {
+    "id": "iosxe-eigrp-named",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "Named EIGRP IPv4 example. Verify process support, AS consistency and neighbor network before deployment.",
+    "native": "router eigrp LAB-EIGRP\n address-family ipv4 unicast autonomous-system 100\n  network 192.0.2.0 0.0.0.255\n  eigrp router-id 192.0.2.1\n exit-address-family"
+  },
+  {
+    "id": "iosxe-ospfv3",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "OSPFv3 IPv6 address-family example. Interface and VRF support varies by router platform.",
+    "native": "ipv6 router ospf 120\n router-id 192.0.2.12\ninterface GigabitEthernet0/0/1\n ipv6 ospf 120 area 0"
+  },
+  {
+    "id": "iosxe-isis",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "IS-IS single-area router example. Confirm image license, NET uniqueness, and interface support.",
+    "native": "router isis LAB-CORE\n net 49.0001.0000.0000.0012.00\n metric-style wide\ninterface GigabitEthernet0/0/0\n ip router isis LAB-CORE\n isis circuit-type level-2-only"
+  },
+  {
+    "id": "iosxe-igp-frr",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "OSPF loop-free alternate configuration for supported IOS XE routers. Confirm topology has qualifying alternate paths and release supports the selected LFA mode.",
+    "native": "router ospf 120\n fast-reroute per-prefix enable area 0 prefix-priority high"
+  },
+  {
+    "id": "iosxe-route-redistribution",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "OSPF-to-BGP redistribution with route-map guard. Referenced route-map is intentionally a restrictive synthetic example.",
+    "native": "ip prefix-list LAB-REDIST seq 10 permit 192.0.2.0/24\nroute-map LAB-REDIST permit 10\n match ip address prefix-list LAB-REDIST\nrouter bgp 64512\n address-family ipv4 unicast\n  redistribute ospf 120 route-map LAB-REDIST"
+  },
+  {
+    "id": "iosxe-bgp-prefix-limit",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "BGP neighbor prefix guard on IOS XE router. Choose threshold and restart behavior based on peer contract and platform.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.2 remote-as 64513\n  neighbor 192.0.2.2 maximum-prefix 100 80 warning-only"
+  },
+  {
+    "id": "iosxe-bgp-route-reflector",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Internal BGP route reflector client relationship. Requires matching local AS and established iBGP peers.",
+    "native": "router bgp 64512\n neighbor 192.0.2.11 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.11 activate\n  neighbor 192.0.2.11 route-reflector-client"
+  },
+  {
+    "id": "iosxe-rpki-cache",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "RPKI validator cache client skeleton. Requires reachable trusted validator and suitable IOS XE platform/release. No trust-anchor or policy action is implied.",
+    "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323"
+  },
+  {
+    "id": "iosxe-bgp-flowspec",
+    "feature": "flowspec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "BGP FlowSpec capability varies by IOS XE release/platform and peer. This only activates the address family. Do not import external rules without policy review.",
+    "native": "router bgp 64512\n address-family ipv4 flowspec\n  neighbor 192.0.2.2 activate"
+  },
+  {
+    "id": "iosxe-igmp-snooping",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html",
+    "assumption": "Catalyst IGMP snooping VLAN configuration. Querier election and multicast-router ports depend on topology and switch capability.",
+    "native": "ip igmp snooping vlan 120\nip igmp snooping vlan 120 querier 192.0.2.1"
+  },
+  {
+    "id": "iosxe-igmp-version",
+    "feature": "igmp-and-mld",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html",
+    "assumption": "IGMPv3 interface configuration for IOS XE multicast routers. Verify receiver and upstream compatibility.",
+    "native": "interface Vlan120\n ip igmp version 3\n ip igmp query-interval 60"
+  },
+  {
+    "id": "iosxe-pim-rp",
+    "feature": "pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_basic_cfg-0.html",
+    "assumption": "PIM sparse-mode static RP configuration for IPv4 multicast router. Requires multicast routing and PIM-enabled routed interfaces.",
+    "native": "ip multicast-routing\nip pim rp-address 192.0.2.100\ninterface GigabitEthernet0/0/0\n ip pim sparse-mode\ninterface GigabitEthernet0/0/1\n ip pim sparse-mode"
+  },
+  {
+    "id": "iosxe-msdp-peer",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_msdp_im_pim_sim.html",
+    "assumption": "MSDP peering example for separate PIM-SM domains. Peer reachability and matching RP design are prerequisites.",
+    "native": "ip msdp peer 192.0.2.102 connect-source Loopback0\nip msdp originator-id Loopback0"
+  },
+  {
+    "id": "iosxe-multicast-vrf",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast.html",
+    "assumption": "MVPN support is platform/release specific. This fragment enables multicast routing in a named VRF only. Complete provider/customer control plane separately.",
+    "native": "ip multicast-routing vrf LAB-RED\nip pim vrf LAB-RED rp-address 192.0.2.100"
+  },
+  {
+    "id": "iosxe-mpls-forwarding",
+    "feature": "mpls-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-mpls-cisco-rtrs.html",
+    "assumption": "IOS XE router MPLS forwarding on a core interface. Requires CEF, supported interface, and an IGP/label protocol design.",
+    "native": "ip cef\nmpls ip\ninterface GigabitEthernet0/0/0\n mpls ip"
+  },
+  {
+    "id": "iosxe-ldp-router-id",
+    "feature": "ldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-ldp-overview.html",
+    "assumption": "LDP router ID uses a stable loopback address. Ensure loopback is reachable in the IGP and MPLS is enabled on core links.",
+    "native": "mpls label protocol ldp\nmpls ldp router-id Loopback0 force"
+  },
+  {
+    "id": "iosxe-rsvp-te-tunnel",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-te-enhance-xe.html",
+    "assumption": "RSVP-TE tunnel skeleton. Requires MPLS TE enabled in a supported IGP and along all links. Path and bandwidth need topology-specific engineering.",
+    "native": "interface Tunnel120\n ip unnumbered Loopback0\n tunnel destination 192.0.2.12\n tunnel mode mpls traffic-eng\n tunnel mpls traffic-eng autoroute announce\n tunnel mpls traffic-eng path-option 10 dynamic\ninterface GigabitEthernet0/0/0\n mpls traffic-eng tunnels\n ip rsvp bandwidth 100000"
+  },
+  {
+    "id": "iosxe-l2vpn-vpws",
+    "feature": "l2vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-any-transport-xe.html",
+    "assumption": "MPLS Any Transport over MPLS pseudowire example. Requires supported router hardware, MPLS core, and matching peer/VC configuration.",
+    "native": "pseudowire-class LAB-PW\n encapsulation mpls\ninterface GigabitEthernet0/0/1.120\n encapsulation dot1Q 120\n xconnect 192.0.2.2 120 encapsulation mpls"
+  },
+  {
+    "id": "iosxe-vpls",
+    "feature": "vpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-mp-vpls.html",
+    "assumption": "VPLS bridge-domain example for supported IOS XE service-provider routers. Check platform/release and full pseudowire mesh requirements.",
+    "native": "l2 vfi LAB-VPLS manual\n vpn id 64512:120\n neighbor 192.0.2.2 encapsulation mpls\nbridge-domain 120\n member vfi LAB-VPLS\n member GigabitEthernet0/0/1 service-instance 120"
+  },
+  {
+    "id": "iosxe-l3vpn-vrf",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-virtual-private-networks.html",
+    "assumption": "MPLS L3VPN VRF and MP-BGP address-family skeleton. Requires PE/P core design, route targets, label distribution and platform support.",
+    "native": "vrf definition LAB-CUSTOMER\n rd 64512:120\n address-family ipv4\n  route-target export 64512:120\n  route-target import 64512:120\n exit-address-family\nrouter bgp 64512\n address-family vpnv4\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended"
+  },
+  {
+    "id": "iosxe-sr-mpls-ospf",
+    "feature": "sr-mpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_intro-seg-routing.html",
+    "assumption": "OSPF Segment Routing MPLS example. Support depends on IOS XE release and router platform. SID range must be planned network-wide.",
+    "native": "segment-routing mpls\nsegment-routing global-block 16000 23999\nrouter ospf 120\n segment-routing mpls\ninterface Loopback0\n ip ospf 120 area 0\n ip address 192.0.2.1 255.255.255.255"
+  },
+  {
+    "id": "iosxe-sr-te-ospf",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_sr-te-ospf.html",
+    "assumption": "SR-TE tunnel path-option example. IOS XE guide specifies support constraints including point-to-point interfaces. Controller/PCEP integration omitted.",
+    "native": "interface Tunnel121\n ip unnumbered Loopback0\n tunnel mode mpls traffic-eng\n tunnel destination 192.0.2.12\n tunnel mpls traffic-eng path-option 10 dynamic segment-routing"
+  },
+  {
+    "id": "iosxe-srv6-locator",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html",
+    "assumption": "SRv6 support is highly platform/release dependent. Locator syntax shown as documentation candidate. Validate command tree and data-plane support before use.",
+    "native": "segment-routing srv6\n locator LAB-LOCATOR\n  prefix 2001:db8:120::/48"
+  },
+  {
+    "id": "iosxe-gre-tunnel",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-nhrp-0.html",
+    "assumption": "IPv4 GRE tunnel with synthetic endpoints. Underlay reachability, MTU/MSS and ACL behavior require review.",
+    "native": "interface Tunnel120\n description LAB-GRE\n ip address 192.0.2.1 255.255.255.252\n tunnel source Loopback0\n tunnel destination 198.51.100.2\n tunnel mode gre ip"
+  },
+  {
+    "id": "iosxe-dmvpn-nhrp",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-nhrp-0.html",
+    "assumption": "DMVPN hub-side mGRE/NHRP skeleton for supported router images. IKE/IPsec, routing, and spoke definitions are separate prerequisites.",
+    "native": "interface Tunnel200\n ip address 192.0.2.1 255.255.255.0\n no ip redirects\n ip nhrp authentication LAB-NHRP\n ip nhrp map multicast dynamic\n ip nhrp network-id 200\n tunnel source GigabitEthernet0/0/0\n tunnel mode gre multipoint"
+  },
+  {
+    "id": "iosxe-vxlan-nve",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/evpn-vxlan-layer-2.html",
+    "assumption": "IOS XE VXLAN/EVPN support is limited to documented router families/releases. VNI and NVE source loopback are synthetic. Verify hardware and control-plane requirements.",
+    "native": "interface nve1\n no ip address\n host-reachability protocol bgp\n source-interface Loopback0\n member vni 10120 ingress-replication\nrouter bgp 64512\n address-family l2vpn evpn\n  neighbor 192.0.2.2 activate"
+  },
+  {
+    "id": "iosxe-evpn-mpls",
+    "feature": "evpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html",
+    "assumption": "EVPN over MPLS configuration support is router-family and release specific. Fragment shows address-family activation only. Complete RD/RT and service configuration separately.",
+    "native": "router bgp 64512\n address-family l2vpn evpn\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 send-community extended"
+  },
+  {
+    "id": "iosxe-otv-overlay",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "OTV support is restricted to selected Catalyst/router families and releases. Verify feature lifecycle and hardware. Overlay adjacency and reachability are omitted.",
+    "native": "otv site-identifier 120\ninterface Overlay120\n otv join-interface GigabitEthernet0/0/0\n otv control-group 239.1.1.120\n otv data-group 232.1.1.0/24\n otv extend-vlan 120"
+  },
+  {
+    "id": "iosxe-qos-classification",
+    "feature": "classification",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html",
+    "assumption": "Modular QoS class-map classification example for IOS XE. Supported match fields depend on platform and forwarding hardware.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\n match cos 5"
+  },
+  {
+    "id": "iosxe-qos-marking",
+    "feature": "marking-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html",
+    "assumption": "QoS policy marks a classified voice class. DSCP treatment and trust boundary are site policy decisions.",
+    "native": "policy-map LAB-MARK\n class LAB-VOICE\n  set dscp ef\ninterface GigabitEthernet0/0/0\n service-policy input LAB-MARK"
+  },
+  {
+    "id": "iosxe-qos-policing",
+    "feature": "policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html",
+    "assumption": "Ingress policer example with synthetic CIR. Hardware granularity and action support vary.",
+    "native": "policy-map LAB-POLICE\n class LAB-VOICE\n  police 1000000 125000 conform-action transmit exceed-action drop violate-action drop\ninterface GigabitEthernet0/0/1\n service-policy input LAB-POLICE"
+  },
+  {
+    "id": "iosxe-qos-shaping",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html",
+    "assumption": "Egress shaping example for router interface. Queueing syntax varies by platform. Verify supported policy hierarchy and rates.",
+    "native": "policy-map LAB-SHAPE\n class class-default\n  shape average 10000000\ninterface GigabitEthernet0/0/1\n service-policy output LAB-SHAPE"
+  },
+  {
+    "id": "iosxe-acl-binding",
+    "feature": "acl-bindings",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
+    "assumption": "Named IPv4 ACL attached inbound to a routed IOS XE interface. This synthetic policy permits a documentation subnet and denies other IPv4 traffic. Review impact.",
+    "native": "ip access-list extended LAB-EDGE-IN\n permit tcp 192.0.2.0 0.0.0.255 any eq 443\n deny ip any any log\ninterface GigabitEthernet0/0/0\n ip access-group LAB-EDGE-IN in"
+  },
+  {
+    "id": "iosxe-remote-access-ssh-vty",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html",
+    "assumption": "VTY access-list binding limits remote management source addresses to TEST-NET lab subnet. No user or secret is created.",
+    "native": "ip access-list standard LAB-MGMT-SOURCES\n permit 192.0.2.0 0.0.0.255\nline vty 0 4\n transport input ssh\n access-class LAB-MGMT-SOURCES in"
+  },
+  {
+    "id": "iosxe-pppoe-bba",
+    "feature": "pppoe-and-subscribers",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-limit-legcfg-xe.html",
+    "assumption": "PPPoE access concentrator BBA group skeleton. Subscriber AAA, virtual templates, and platform support are prerequisites.",
+    "native": "bba-group pppoe LAB-PPPOE\n virtual-template 120\n sessions per-vlan limit 100"
   }
 ]
