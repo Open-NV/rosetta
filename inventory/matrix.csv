@@ -453,7 +453,7 @@ iosxe_sdwan,System,Licensing,C,cEdge qualified CLI guide (documented),203,,,,,io
 iosxe_sdwan,API,NETCONF,C,,,,,,iosxe-sdwan-netconf-method-list,
 iosxe_sdwan,API,RESTCONF,C,,,,,,,
 iosxe_sdwan,API,gNMI and OpenConfig,C,,,,,,,
-iosxe_sdwan,API,Vendor APIs,C,,,,,,,
+iosxe_sdwan,API,Vendor APIs,C,Catalyst SD-WAN Manager API 26.1 (documented),303,,,,,
 iosxe_sdwan,API,Telemetry,C,,,,,,,
 iosxe_sdwan,Visibility,Syslog,C,cEdge qualified CLI guide (documented),172,log-errors log-informational log-notifications,iosxe-sdwan-system-logging iosxe-sdwan-system-syslog,,,
 iosxe_sdwan,Visibility,SNMP,C,cEdge qualified CLI guide (documented),204,snmp-contact snmp-location,iosxe-sdwan-system-snmp-metadata,,,
@@ -620,7 +620,7 @@ iosxe_sdwan,SD-WAN,Central control policy,C,,,managedprefix-data-ipv6-prefix-lis
 iosxe_sdwan,SD-WAN,Central data policy,C,cEdge qualified CLI guide (documented),178,,,,,iosxe-sdwan-policy-tag-count
 iosxe_sdwan,SD-WAN,Localized policy,C,cEdge qualified CLI guide (documented),179,,,,,iosxe-sdwan-policy-local-filter
 iosxe_sdwan,SD-WAN,Device and feature templates,C,,,,iosxe-sdwan-cli-addon-description iosxe-sdwan-cli-template-acl iosxe-sdwan-manager-mode-cli-template iosxe-sdwan-syslog-manager-template,,,
-iosxe_sdwan,SD-WAN,Configuration groups,C,,,,iosxe-sdwan-addon-interface iosxe-sdwan-addon-multi-mode,,,
+iosxe_sdwan,SD-WAN,Configuration groups,C,Catalyst SD-WAN Manager API 26.1 (documented),303,,iosxe-sdwan-addon-interface iosxe-sdwan-addon-multi-mode,,,
 iosxe_sdwan,SD-WAN,Cloud and security integration,C,cEdge qualified CLI guide (documented),182,,,,iosxe-sdwan-sig-action,
 iosxe_sdwan,SD-WAN,Redundancy and topology,C,,,,,,,iosxe-sdwan-tunnel-standby
 iosxe_sdwan,Platform,NX-OS feature activation,-,,,,,,,

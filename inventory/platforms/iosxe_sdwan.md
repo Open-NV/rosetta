@@ -53,7 +53,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NETCONF | C | — | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L745) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | C | — | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
-| Vendor APIs | C | — | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Vendor APIs | C | [documented 303](#source-303) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | — | — | — | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
@@ -289,7 +289,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Central data policy | C | [documented 178](#source-178) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L561) | Service chaining, DIA, next-hop, DSCP, cflowd, topology and policy counters |
 | Localized policy | C | [documented 179](#source-179) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L552) | Route policy, local ACL, QoS, object references and attachment |
 | Device and feature templates | C | — | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L80) | Variables, defaults, CLI add-on, preview, attach, rollback and drift |
-| Configuration groups | C | — | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L689) | Feature profiles, variable precedence, associated devices and deploy validation |
+| Configuration groups | C | [documented 303](#source-303) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L689) | Feature profiles, variable precedence, associated devices and deploy validation |
 | Cloud and security integration | C | [documented 182](#source-182) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L584) | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
 | Redundancy and topology | C | — | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L210) | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
 | Application optimization | C | [documented 107](#source-107) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L282) | AppQoE service nodes, TCP optimization, data redundancy elimination and clustering |
@@ -1040,3 +1040,9 @@ Command reference for wlan-profile. Check release history, device role and Manag
 **documented** · [cEdge qualified CLI guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html#GUID-4D174448-FE96-4F77-885D-4173E5244C64__GUID-4EA90724-2FCF-4ADE-B471-B762A87154F0)
 
 Command reference for zone security. Check release history, device role and Manager preview for this form.
+
+### Source 303
+
+**documented** · [Catalyst SD-WAN Manager API 26.1](https://developer.cisco.com/docs/sdwan/get-config-group-device-configuration-preview/)
+
+Configuration group preview response fields. Synthetic envelope regression tests are offline. No controller or cEdge was attached.

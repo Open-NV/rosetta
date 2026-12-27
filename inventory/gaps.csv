@@ -453,7 +453,7 @@ iosxe_sdwan,System,Licensing,C,native example,,,203,typed coverage / readback / 
 iosxe_sdwan,API,NETCONF,C,native example,,,,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,API,RESTCONF,C,missing,,,,example / typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,API,gNMI and OpenConfig,C,missing,,,,example / typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
-iosxe_sdwan,API,Vendor APIs,C,missing,,,,example / typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
+iosxe_sdwan,API,Vendor APIs,C,missing,,,303,example / typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,API,Telemetry,C,missing,,,,example / typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Visibility,Syslog,C,typed fragment,,,172,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Visibility,SNMP,C,typed fragment,,,204,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
@@ -620,7 +620,7 @@ iosxe_sdwan,SD-WAN,Central control policy,C,typed fragment,,,,readback / deploym
 iosxe_sdwan,SD-WAN,Central data policy,C,native example,,,178,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,SD-WAN,Localized policy,C,native example,,,179,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,SD-WAN,Device and feature templates,C,typed fragment,,,,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
-iosxe_sdwan,SD-WAN,Configuration groups,C,typed fragment,,,,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
+iosxe_sdwan,SD-WAN,Configuration groups,C,typed fragment,,,303,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,SD-WAN,Cloud and security integration,C,native example,,,182,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,SD-WAN,Redundancy and topology,C,typed fragment,iosxe-sdwan-tunnel-standby,,,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Platform,NX-OS feature activation,-,missing,,,,,Revisit only if the deployment uses this role

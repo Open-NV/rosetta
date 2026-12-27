@@ -8,13 +8,14 @@ from pathlib import Path
 
 from . import PLATFORMS, ConfigError, inspect, merge, parse, translate, validate
 from .audit import audit
+from .manager import audit_preview
 from .native import decode_json
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action", required=True)
-    for name in ("parse", "translate", "inspect", "audit", "validate", "merge"):
+    for name in ("parse", "translate", "inspect", "audit", "audit-preview", "validate", "merge"):
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit"}:
             cmd.add_argument("platform", choices=PLATFORMS)
@@ -24,8 +25,12 @@ def main():
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
-        if args.action == "audit":
-            report = audit(args.platform, text)
+        if args.action in {"audit", "audit-preview"}:
+            report = (
+                audit_preview(text)
+                if args.action == "audit-preview"
+                else audit(args.platform, text)
+            )
             print(json.dumps(asdict(report), indent=2))
             if not report.accepted:
                 raise SystemExit(1)

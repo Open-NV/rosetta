@@ -70,6 +70,7 @@ The `rosetta` CLI accepts UTF-8 files. Both inspection and parsing may expose pr
 
 ```sh
 rosetta audit eos examples/leaf.cfg
+rosetta audit-preview fixtures/manager/service-vpn.json
 rosetta inspect eos examples/leaf.cfg
 rosetta parse eos examples/leaf.cfg > candidate.json
 rosetta validate candidate.json
@@ -79,6 +80,7 @@ rosetta merge candidate.json examples/running.json
 
 ### What the API guarantees
 
+- [Manager previews](fixtures/manager/) compare saved cEdge responses offline and flag unsupported features and controller errors.
 - [Audit](docs/audit.md) checks a whole input and its independent sections. The report contains positions and statuses without raw configuration. Use this first to locate gaps.
 - `inspect(platform, text)` returns ordered CLI contexts, VyOS tokens or SONiC CONFIG_DB rows. The snapshot keeps the exact input, including formatting. Inspection cannot certify device syntax.
 - `parse(platform, text)` accepts a bounded native subset and returns RFC 7951-style JSON for the [OpenNV YANG module](opennv_rosetta/yang/opennv-rosetta.yang). Unknown commands and ambiguous values raise `ConfigError`. Input should be a configuration fragment without prompts, interactive commands or operational output.

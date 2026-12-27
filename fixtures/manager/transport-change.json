@@ -1,0 +1,4 @@
+{
+  "existingConfig": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n   allow-service icmp\n   allow-service sshd\n",
+  "newConfig": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color mpls\n   allow-service icmp\n   allow-service sshd\n"
+}
