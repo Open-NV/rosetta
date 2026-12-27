@@ -609,6 +609,75 @@ def vectors(platform):
             ),
             system={"config": {"hostname": name}},
         )
+    for ordinal, servers in enumerate([["192.0.2.53"], ["192.0.2.53", "192.0.2.54"]]):
+        head = "domain name-server" if xr else "ip name-server"
+        cli = "\n".join(head + " " + s for s in servers)
+        vy = "\n".join("set system name-server " + s for s in servers)
+        yield case(
+            f"resolver-{ordinal}",
+            choose(cli, vy, {"DNS_NAMESERVER": {s: {} for s in servers}}),
+            system={"config": {"name-server": servers}},
+        )
+    for key, value in (("contact", "lab-operations@example.invalid"), ("location", "Lab Hall 7")):
+        native = choose(
+            f"snmp-server {key} {value}",
+            f"set service snmp {key} '{value}'",
+            {"SNMP": {key.upper(): {key.title(): value}}},
+        )
+        yield case("snmp-" + key, native, system={"config": {"snmp-" + key: value}})
+    if platform in ("ios", "iosxe", "iosxr", "iosxe_sdwan", "eos", "nxos"):
+        for kind in ("login", "motd"):
+            value = "For lab use only."
+            if platform == "eos":
+                native = f"banner {kind}\n{value}\nEOF"
+            elif managed:
+                native = f"banner {kind} {value}"
+            else:
+                native = f"banner {kind} #{value}#"
+            yield case("banner-" + kind, native, system={"config": {kind + "-banner": value}})
+        if platform != "nxos":
+            yield case(
+                "discovery-global",
+                "lldp" if xr else "lldp run",
+                system={"config": {"lldp-enabled": True}},
+            )
+        if ios or platform == "eos":
+            for direction in ("transmit", "receive"):
+                for flag in (False, True):
+                    yield iface(
+                        f"discovery-{direction}-{int(flag)}",
+                        ("" if flag else "no ") + "lldp " + direction,
+                        "",
+                        {},
+                        **{"lldp-" + direction: flag},
+                    )
+        if ios or xr:
+            yield case(
+                "ssh-version",
+                "ssh server v2" if xr else "ip ssh version 2",
+                system={"config": {"ssh-version": 2}},
+            )
+    if ios:
+        for level in ("notifications", "informational", "errors"):
+            yield case(
+                "log-" + level,
+                "logging trap " + level,
+                system={"config": {"log-trap-level": level}},
+            )
+    if platform == "vyos":
+        yield case(
+            "discovery-interface",
+            "set service lldp interface eth1",
+            system={"config": {"lldp-interface": ["eth1"]}},
+        )
+        yield case("ssh-port", "set service ssh port 2222", system={"config": {"ssh-port": 2222}})
+    if platform == "sonic":
+        for state in (True, False):
+            yield case(
+                "discovery-" + str(int(state)),
+                {"LLDP": {"GLOBAL": {"enabled": state}}},
+                system={"config": {"lldp-enabled": state}},
+            )
     for addr in ("192.0.2.123", "2001:db8::123"):
         yield case(
             "ntp-" + str(6 if ":" in addr else 4),

@@ -1,0 +1,369 @@
+"""Management-plane configuration fragments. No service operations."""
+
+import re
+import shlex
+
+from .model import ConfigError, ip, text_value
+from .policy import decimal, store
+
+IOS = {"ios", "iosxe", "iosxe_sdwan"}
+NAMES = {"iosxr": "domain name", "eos": "ip domain-name", "nxos": "ip domain-name"}
+SSH = {
+    "ios": "ip ssh version 2",
+    "iosxe": "ip ssh version 2",
+    "iosxe_sdwan": "ip ssh version 2",
+    "iosxr": "ssh server v2",
+}
+TOGGLES = {
+    "netconf-yang": "netconf",
+    "restconf": "restconf",
+    "ip http secure-server": "https-server",
+}
+SEVERITIES = (
+    "emergencies",
+    "alerts",
+    "critical",
+    "errors",
+    "warnings",
+    "notifications",
+    "informational",
+    "debugging",
+)
+
+
+def append_unique(cfg, field, value):
+    rows = cfg.setdefault(field, [])
+    if value in rows:
+        raise ConfigError("Duplicate management setting")
+    rows.append(value)
+
+
+def validate(cfg):
+    if "ntp-source-interface" in cfg and "ntp-source-interfaces" in cfg:
+        raise ConfigError("Ambiguous NTP source formats")
+    for row in cfg.get("scoped-resolver", []):
+        if ip(row["address"]) != row["address"]:
+            raise ConfigError("Noncanonical scoped resolver")
+    for domain in ([cfg["domain-name"]] if "domain-name" in cfg else []) + cfg.get(
+        "domain-search", []
+    ):
+        if len(domain) > 253 or any(
+            not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+            for label in domain.split(".")
+        ):
+            raise ConfigError("Invalid domain name")
+    for host in cfg.get("name-server", []):
+        if ip(host) != host:
+            raise ConfigError("Noncanonical DNS resolver")
+    for key in ("snmp-contact", "snmp-location", "login-banner", "motd-banner", "pre-login-banner"):
+        if key in cfg:
+            text_value(cfg[key])
+    for row in cfg.get("log-server", []):
+        if ip(row["address"]) != row["address"]:
+            raise ConfigError("Noncanonical log target")
+        if ("transport" in row) != ("port" in row):
+            raise ConfigError("Syslog port and transport must be supplied together")
+
+
+def log_target(cfg, host, **attrs):
+    append_unique(cfg, "log-server", {"address": ip(host), **attrs})
+
+
+def cli(platform, cfg, line):
+    if platform == "eos" and (
+        m := re.fullmatch(r"ip name-server vrf (\S+) (\S+) priority ([0-9]+)", line)
+    ):
+        append_unique(
+            cfg,
+            "scoped-resolver",
+            {"vrf": m[1], "address": ip(m[2]), "priority": decimal(m[3], 255)},
+        )
+    elif platform == "eos" and (m := re.fullmatch(r"logging buffered (\S+) ([0-9]+)", line)):
+        if m[1] not in SEVERITIES:
+            return False
+        store(cfg, "log-buffer", {"severity": m[1], "size": decimal(m[2], 4294967295)})
+    elif platform == "eos" and (m := re.fullmatch(r"logging level all (\S+)", line)):
+        if m[1] not in SEVERITIES:
+            return False
+        store(cfg, "log-all-level", m[1])
+    elif m := re.fullmatch(r"(ip domain[- ]name|domain name) (\S+)", line):
+        if m[1] != NAMES.get(platform, "ip domain name") and not (
+            platform in IOS and m[1] == "ip domain-name"
+        ):
+            return False
+        store(cfg, "domain-name", m[2])
+    elif m := re.fullmatch(r"(ip|domain) name-server (.+)", line):
+        if (platform == "iosxr") != (m[1] == "domain"):
+            return False
+        for server in m[2].split():
+            append_unique(cfg, "name-server", ip(server))
+    elif m := re.fullmatch(r"snmp-server (contact|location) (.+)", line):
+        store(cfg, "snmp-" + m[1], text_value(m[2]))
+    elif line == SSH.get(platform):
+        store(cfg, "ssh-version", 2)
+    elif line in TOGGLES and platform == "iosxe":
+        store(cfg, TOGGLES[line], True)
+    elif line == ("lldp" if platform == "iosxr" else "lldp run") and platform != "nxos":
+        store(cfg, "lldp-enabled", True)
+    elif platform == "nxos" and (m := re.fullmatch(r"lldp (timer|holdtime) ([0-9]+)", line)):
+        store(cfg, "lldp-" + m[1], decimal(m[2], 65535))
+    elif m := re.fullmatch(r"clock timezone (\S+)(?: (-?[0-9]+)(?: ([0-9]+))?)?", line):
+        if (m[2] is None) != (platform == "eos"):
+            return False
+        zone = {"name": m[1]}
+        if m[2] is not None:
+            if len(m[2]) > 3 or m[2] == "-0":
+                return False
+            zone["hours"] = int(m[2])
+        if m[3] is not None:
+            zone["minutes"] = decimal(m[3], 59)
+        store(cfg, "time-zone", zone)
+    elif platform in IOS and (
+        m := re.fullmatch(r"logging host (\S+)(?: transport (tcp|udp) port ([0-9]+))?", line)
+    ):
+        extra = {"transport": m[2], "port": decimal(m[3], 65535)} if m[2] else {}
+        log_target(cfg, m[1], **extra)
+    elif platform in IOS and (m := re.fullmatch(r"logging trap (\S+)", line)):
+        if m[1] not in SEVERITIES:
+            return False
+        store(cfg, "log-trap-level", m[1])
+    elif platform in IOS and (m := re.fullmatch(r"logging source-interface (\S+)", line)):
+        store(cfg, "log-source-interface", m[1])
+    elif platform in IOS and (m := re.fullmatch(r"logging buffered ([0-9]+) (\S+)", line)):
+        if m[2] not in SEVERITIES:
+            return False
+        store(cfg, "log-buffer", {"size": decimal(m[1], 4294967295), "severity": m[2]})
+    elif platform == "iosxr" and (m := re.fullmatch(r"logging (?:host )?(\S+) vrf (\S+)", line)):
+        log_target(cfg, m[1], vrf=m[2])
+    elif platform == "nxos" and (
+        m := re.fullmatch(r"logging server (\S+) ([0-7]) use-vrf (\S+)", line)
+    ):
+        log_target(cfg, m[1], severity=int(m[2]), vrf=m[3])
+    elif platform == "nxos" and line == "logging origin-id hostname":
+        store(cfg, "log-origin-hostname", True)
+    elif platform == "iosxe_sdwan" and (m := re.fullmatch(r"banner (motd|login) (.+)", line)):
+        store(cfg, m[1] + "-banner", text_value(m[2]))
+    elif platform in {"ios", "iosxe", "iosxr", "nxos"} and (
+        m := re.fullmatch(r"banner (motd|login) (\^C|[#@%])(.+)\2", line)
+    ):
+        if m[2] in m[3]:
+            return False
+        store(cfg, m[1] + "-banner", text_value(m[3]))
+    else:
+        return False
+    return True
+
+
+def vyos(cfg, fields):
+    match fields:
+        case ("set", "system", "domain-search", value):
+            append_unique(cfg, "domain-search", value)
+        case ("set", "system", "domain-name", value):
+            store(cfg, "domain-name", value)
+        case ("set", "system", "name-server", value):
+            append_unique(cfg, "name-server", ip(value))
+        case ("set", "system", "time-zone", value):
+            store(cfg, "time-zone", {"name": value})
+        case ("set", "service", "snmp", ("contact" | "location") as key, value):
+            store(cfg, "snmp-" + key, text_value(value))
+        case ("set", "service", "ssh", "port", value):
+            store(cfg, "ssh-port", decimal(value, 65535))
+        case ("set", "service", "lldp", "interface", value):
+            append_unique(cfg, "lldp-interface", value)
+        case ("set", "system", "login", "banner", "pre-login", value):
+            store(cfg, "pre-login-banner", text_value(value))
+        case ("set", "system", "syslog", "remote", host, "facility", "all", "level", level):
+            if level not in {"emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"}:
+                return False
+            log_target(cfg, host, **{"all-facilities-level": level})
+        case _:
+            return False
+    return True
+
+
+def lines(platform, cfg):
+    out = []
+    vy = platform == "vyos"
+    if vy:
+        out.extend("set system domain-search " + d for d in cfg.get("domain-search", []))
+    for row in cfg.get("scoped-resolver", []):
+        if platform != "eos":
+            raise ConfigError("No scoped resolver mapping")
+        out.append(f"ip name-server vrf {row['vrf']} {row['address']} priority {row['priority']}")
+    if name := cfg.get("domain-name"):
+        out.append(
+            ("set system domain-name" if vy else NAMES.get(platform, "ip domain name")) + " " + name
+        )
+    for addr in cfg.get("name-server", []):
+        start = "set system" if vy else "domain" if platform == "iosxr" else "ip"
+        out.append(f"{start} name-server {addr}")
+    for key in ("contact", "location"):
+        if value := cfg.get("snmp-" + key):
+            out.append(
+                f"set service snmp {key} {shlex.quote(value)}"
+                if vy
+                else f"snmp-server {key} {value}"
+            )
+    if zone := cfg.get("time-zone"):
+        body = " ".join(str(zone[k]) for k in ("name", "hours", "minutes") if k in zone)
+        out.append(("set system time-zone " if vy else "clock timezone ") + body)
+    if "ssh-version" in cfg:
+        if platform not in SSH:
+            raise ConfigError("No SSH version mapping")
+        out.append(SSH[platform])
+    if "ssh-port" in cfg and vy:
+        out.append(f"set service ssh port {cfg['ssh-port']}")
+    for command, key in TOGGLES.items():
+        if cfg.get(key):
+            if platform != "iosxe":
+                raise ConfigError("Management service requires autonomous IOS XE")
+            out.append(command)
+    if cfg.get("lldp-enabled"):
+        out.append("lldp" if platform == "iosxr" else "lldp run")
+    for key in ("timer", "holdtime"):
+        if "lldp-" + key in cfg:
+            out.append(f"lldp {key} {cfg['lldp-' + key]}")
+    if vy:
+        out.extend("set service lldp interface " + name for name in cfg.get("lldp-interface", []))
+        if value := cfg.get("pre-login-banner"):
+            out.append("set system login banner pre-login " + shlex.quote(value))
+    for kind in ("motd", "login"):
+        if value := cfg.get(kind + "-banner"):
+            if platform == "iosxe_sdwan":
+                out.append(f"banner {kind} {value}")
+            elif platform == "eos":
+                if value == "EOF":
+                    raise ConfigError("EOS terminator in banner")
+                out.extend([f"banner {kind}", value, "EOF"])
+            elif platform in {"ios", "iosxe", "iosxr", "nxos"}:
+                marker = next((x for x in ("#", "@", "%") if x not in value), None)
+                if not marker:
+                    raise ConfigError("No safe banner delimiter")
+                out.append(f"banner {kind} {marker}{value}{marker}")
+            else:
+                raise ConfigError("No equivalent banner stage")
+    for row in cfg.get("log-server", []):
+        host = row["address"]
+        if platform in IOS:
+            suffix = (
+                f" transport {row['transport']} port {row['port']}" if "transport" in row else ""
+            )
+            out.append(f"logging host {host}{suffix}")
+        elif platform == "iosxr" and "vrf" in row:
+            out.append(f"logging {host} vrf {row['vrf']}")
+        elif platform == "nxos" and {"vrf", "severity"} <= row.keys():
+            out.append(f"logging server {host} {row['severity']} use-vrf {row['vrf']}")
+        elif vy and "all-facilities-level" in row:
+            out.append(
+                f"set system syslog remote {host} facility all level {row['all-facilities-level']}"
+            )
+        else:
+            raise ConfigError("No equivalent log target")
+    if buf := cfg.get("log-buffer"):
+        if platform == "eos":
+            out.append(f"logging buffered {buf['severity']} {buf['size']}")
+        else:
+            out.append(f"logging buffered {buf['size']} {buf['severity']}")
+    if level := cfg.get("log-all-level"):
+        out.append("logging level all " + level)
+    if level := cfg.get("log-trap-level"):
+        out.append("logging trap " + level)
+    if name := cfg.get("log-source-interface"):
+        out.append("logging source-interface " + name)
+    if cfg.get("log-origin-hostname"):
+        out.append("logging origin-id hostname")
+    return out
+
+
+def sonic(cfg, table, key, fields):
+    if table == "DNS_NAMESERVER" and not fields:
+        append_unique(cfg, "name-server", ip(key))
+    elif table == "DNS_OPTIONS" and key == "GLOBAL" and set(fields) == {"search"}:
+        store(cfg, "domain-search", fields["search"])
+    elif (
+        table == "BANNER_MESSAGE"
+        and key == "global"
+        and fields
+        and not fields.keys() - {"motd", "login", "state"}
+    ):
+        for field, val in fields.items():
+            store(cfg, "banner-state" if field == "state" else field + "-banner", val)
+    elif table == "SNMP" and key in {"LOCATION", "CONTACT"} and set(fields) == {key.title()}:
+        store(cfg, "snmp-" + key.lower(), fields[key.title()])
+    elif table == "SYSLOG_SERVER" and not fields.keys() - {"port", "protocol", "vrf", "severity"}:
+        rename = {"protocol": "transport", "severity": "sonic-severity"}
+        log_target(cfg, key, **{rename.get(k, k): v for k, v in fields.items()})
+    elif (
+        table == "LLDP"
+        and key == "GLOBAL"
+        and fields
+        and not fields.keys() - {"enabled", "hello_time", "multiplier"}
+    ):
+        for k, v in fields.items():
+            store(cfg, "lldp-" + ("timer" if k == "hello_time" else k), v)
+    elif table == "LLDP_PORT" and set(fields) == {"enabled"}:
+        append_unique(cfg, "lldp-port", {"name": key, "enabled": fields["enabled"]})
+    elif (
+        table == "NTP"
+        and key == "global"
+        and fields
+        and not fields.keys() - {"admin_state", "src_intf"}
+    ):
+        if "admin_state" in fields:
+            store(cfg, "ntp-admin-state", fields["admin_state"])
+        if "src_intf" in fields:
+            store(
+                cfg,
+                "ntp-source-interfaces"
+                if isinstance(fields["src_intf"], list)
+                else "ntp-source-interface",
+                fields["src_intf"],
+            )
+    else:
+        return False
+    return True
+
+
+def sonic_db(cfg, db):
+    if servers := cfg.get("name-server"):
+        db["DNS_NAMESERVER"] = {s: {} for s in servers}
+    if domains := cfg.get("domain-search"):
+        db["DNS_OPTIONS"] = {"GLOBAL": {"search": domains}}
+    for kind in ("contact", "location"):
+        if value := cfg.get("snmp-" + kind):
+            db.setdefault("SNMP", {})[kind.upper()] = {kind.title(): value}
+    for key, native in (
+        ("motd-banner", "motd"),
+        ("login-banner", "login"),
+        ("banner-state", "state"),
+    ):
+        if key in cfg:
+            db.setdefault("BANNER_MESSAGE", {}).setdefault("global", {})[native] = cfg[key]
+    for key, native in (
+        ("lldp-enabled", "enabled"),
+        ("lldp-timer", "hello_time"),
+        ("lldp-multiplier", "multiplier"),
+    ):
+        if key in cfg:
+            db.setdefault("LLDP", {}).setdefault("GLOBAL", {})[native] = cfg[key]
+    for row in cfg.get("lldp-port", []):
+        db.setdefault("LLDP_PORT", {})[row["name"]] = {"enabled": row["enabled"]}
+    for target in cfg.get("log-server", []):
+        fields = {
+            native: target[key]
+            for key, native in (
+                ("port", "port"),
+                ("transport", "protocol"),
+                ("vrf", "vrf"),
+                ("sonic-severity", "severity"),
+            )
+            if key in target
+        }
+        db.setdefault("SYSLOG_SERVER", {})[target["address"]] = fields
+    for key, native in (
+        ("ntp-admin-state", "admin_state"),
+        ("ntp-source-interfaces", "src_intf"),
+        ("ntp-source-interface", "src_intf"),
+    ):
+        if key in cfg:
+            db.setdefault("NTP", {}).setdefault("global", {})[native] = cfg[key]

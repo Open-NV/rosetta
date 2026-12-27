@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import acl, filter_native, ospf, policy, route_map, sdwan, sonic
+from . import acl, filter_native, management, ospf, policy, route_map, sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -42,6 +42,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    lines.extend(management.lines(os, system))
     lines.extend(acl.render(os, lists))
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
@@ -58,9 +59,11 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 if os != "nxos" or len(cfg) != 1:
                     raise ConfigError("Unsupported NTP VRF combination")
                 suffix = " use-vrf " + cfg["vrf"]
+            if os == "iosxe_sdwan" and cfg.get("prefer"):
+                suffix += " prefer"
             if "version" in cfg:
                 suffix += f" version {cfg['version']}"
-            if cfg.get("prefer"):
+            if cfg.get("prefer") and os != "iosxe_sdwan":
                 suffix += " prefer"
             lines.append((" server " if xr else "ntp server ") + server + suffix)
         if xr:
@@ -78,6 +81,10 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
         lines.extend(acl.attachments(os, cfg))
+        for action in ("transmit", "receive"):
+            if "lldp-" + action in cfg:
+                keyword = "" if cfg["lldp-" + action] else "no "
+                lines.append(f" {keyword}lldp {action}")
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "macsec" in cfg:
@@ -180,6 +187,7 @@ def _vyos(system, interfaces, vlans, routing):
     lines = []
     if "hostname" in system:
         lines.append(f"set system host-name {system['hostname']}")
+    lines.extend(management.lines("vyos", system))
     attributes = _ntp_options(system)
     for server in system.get("ntp-server", []):
         suffix = " prefer" if attributes.get(server, {}).get("prefer") else ""
@@ -239,8 +247,9 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters):
                 fields["admin_state"] = cfg["admin-state"]
             if "version" in cfg:
                 fields["version"] = str(cfg["version"])
-    if "ntp-source-interface" in system:
-        result["NTP"] = {"global": {"src_intf": system["ntp-source-interface"]}}
+            if "iburst" in cfg:
+                fields["iburst"] = cfg["iburst"]
+    management.sonic_db(system, result)
     for row in interfaces:
         sonic.write_interface(result, row)
     for row in vlans:

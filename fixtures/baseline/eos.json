@@ -734,7 +734,27 @@
     "native_sha256": "a067eeb2434e089d3c73546faafbc28a0caa87ce472a7b70489ecf8ae15d72d7",
     "statements": 4,
     "syntax_sha256": "a0449b8893ba17cafcda0fe733dc9984746162d4622964208161b22cdd4c3150",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
   },
   "eos-logging": {
     "native_sha256": "ae13f7945554184ee790b9586cf6c141b3c9ccac3e008b991c1fcd7e1751fda0",
@@ -1008,6 +1028,132 @@
               "vlan-id": 120
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-system-banner": {
+    "native_sha256": "ef75291b1643895b83d417b05263e8bc1926974b0c3488229749f881e7b90177",
+    "statements": 1,
+    "syntax_sha256": "413e94cd751ce20a21a99f4d902b9ead90b500a3b5852017a70b61d4fad0fb6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "login-banner": "Lab device. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "eos-system-clock-ntp": {
+    "native_sha256": "0cec45196cd0626c8100c95b4257a913aaf2652a6b39c4fcceea50a50eb39e5a",
+    "statements": 3,
+    "syntax_sha256": "b5996ea7654d2548feee32808f048885a850d2ae8dbb79a7e939850fe3bd1e63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.211",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.211",
+              "192.0.2.212"
+            ],
+            "time-zone": {
+              "name": "UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-system-domain-resolver": {
+    "native_sha256": "8310457ffd5ad8fefdf2119d5dcc78c3005331afac74e8773e7a3bebf0c9eb31",
+    "statements": 2,
+    "syntax_sha256": "9a8975c6b0f56a8733c2d1285b34f0af4b25cb7705546d3d469f29215e07ba8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "scoped-resolver": [
+              {
+                "address": "192.0.2.101",
+                "priority": 1,
+                "vrf": "default"
+              },
+              {
+                "address": "192.0.2.102",
+                "priority": 2,
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-system-lldp-interface": {
+    "native_sha256": "99fd5cd2142ebf900905cb76395ecbcc3c40ee04a2b39de8d49b95427231322b",
+    "statements": 4,
+    "syntax_sha256": "f7bcc070b757ffe569d16c92f09446468fb7635933ff9a7588a2c7de60a883a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "eos-system-snmp-metadata": {
+    "native_sha256": "dcee2e7917663ceacc695743e8d89873aa80e48eedc5e3cbe01cbafdb0145b3e",
+    "statements": 2,
+    "syntax_sha256": "056181059943f46825f07b3b8a2a3abb8cf35195424df6c36209f57d9697403c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid",
+            "snmp-location": "LAB-ROOM-06"
+          }
+        }
+      }
+    }
+  },
+  "eos-system-syslog": {
+    "native_sha256": "65a8a066451238b45585d18bcf3012e95f1284f66ead228633f6a159928fd7b5",
+    "statements": 2,
+    "syntax_sha256": "b300b7c03816f7f148304f14c50f2d708ec0299eb59f638d731f2e0b4f19b5a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-all-level": "informational",
+            "log-buffer": {
+              "severity": "informational",
+              "size": 8192
+            }
+          }
         }
       }
     }

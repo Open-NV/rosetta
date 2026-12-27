@@ -658,7 +658,24 @@
     "native_sha256": "4b3c2ad28bcb10b2e10f7e749005e9bae61d6db398ad183bbeda89df975f9802",
     "statements": 2,
     "syntax_sha256": "08190cef0bdd0d545659bce6b9ce90f16fa8076e8e394921d31ffefdc814e157",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "log-server": [
+                {
+                  "address": "192.0.2.200",
+                  "vrf": "default"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-loopback-interface": {
     "native_sha256": "641657f0297e0e08a6b14b082ace5a249b485828a289e46336a5f82a50364950",
@@ -946,6 +963,149 @@
     "statements": 5,
     "syntax_sha256": "e4e2dd445ff5a595cd4cf92c39f27e8fb81d7cb9f4f715f573326499eddbd56c",
     "typed": null
+  },
+  "iosxr-system-banner": {
+    "native_sha256": "f909a1082b70094bf9fa512e19df4439d0b3a51f3b9525baf484b0b676503be2",
+    "statements": 1,
+    "syntax_sha256": "c8153757fd8f970a34f4783c6535e803b52a5db1a3779612ab242cb17d483ca0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "Lab device. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-clock-ntp": {
+    "native_sha256": "2d211fa28117fcb4735aed0d938c3bd3f92ab6df889c8db42a0017d648335718",
+    "statements": 5,
+    "syntax_sha256": "8f767bd3014296cd97e0014b8a837ac724d8a6512b3d11eed4d3d40b72d0f296",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "ntp-options": [
+                {
+                  "address": "192.0.2.191",
+                  "config": {
+                    "prefer": true
+                  }
+                }
+              ],
+              "ntp-server": [
+                "192.0.2.191",
+                "192.0.2.192"
+              ],
+              "time-zone": {
+                "hours": 0,
+                "name": "UTC"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-domain-resolver": {
+    "native_sha256": "ee7a6274ab3910d93e2ecb1817db0a8d4ed8873582ec9d14680d3ce6e25cebb7",
+    "statements": 3,
+    "syntax_sha256": "b2bef522db1c5f9812ef548f61baad74a75ddf42d0c0ca7c20aa9ea07f1580f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "lab.example",
+            "name-server": [
+              "192.0.2.91",
+              "192.0.2.92"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-lldp": {
+    "native_sha256": "69a62b65a943a80791435fe4cc4fcb9ae246524d912ba9de78aed18598de53af",
+    "statements": 2,
+    "syntax_sha256": "22c756fa8c28a0f9fbd18c2762185c0a8931b937108161976eebc4f791761689",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "lldp-enabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-snmp-metadata": {
+    "native_sha256": "c1c62e44c262218bfa6e0aa781a4bed0c795d1a08ad89f74b0266c3ee406da09",
+    "statements": 3,
+    "syntax_sha256": "358f640c4dbb33ef77c0ce6e266454182188c8ae2a0855ab8c975715db127341",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "snmp-contact": "lab-operations@example.invalid",
+              "snmp-location": "LAB-ROOM-05"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-ssh-v2": {
+    "native_sha256": "afeaa6bb7f7e74d0a55d12e3ff0d4049a648e05593a5dcc45e86a88cc3ffd68a",
+    "statements": 2,
+    "syntax_sha256": "77519219b42e37260cf68cb6b4b6f89329e0acd6fd5725fef2bc21dfcd9ae459",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "ssh-version": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-system-syslog": {
+    "native_sha256": "064ff549b0f51bd8280dfbd7eab9a0cdef762da2f7e22a8bdd92ece0ead42572",
+    "statements": 2,
+    "syntax_sha256": "64da405626322db9b9e0b94d1f68493aa0ebb435e832d1783e8599403b050ad4",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "system": {
+            "config": {
+              "log-server": [
+                {
+                  "address": "192.0.2.203",
+                  "vrf": "default"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-telemetry-destination": {
     "native_sha256": "0d97cdfac068abf7e81adc3de3840ea925d65c88b03ed8c792658527ffed393b",

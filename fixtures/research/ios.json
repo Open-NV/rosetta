@@ -327,5 +327,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
     "assumption": "Cisco IOS IPv6 ACL with explicit sequence numbers and source-prefix deny. The final permit makes the remaining policy explicit. Verify required ICMPv6 neighbor-discovery handling on the target release.",
     "native": "ipv6 access-list LAB-ACL-V6-SOURCES\n deny ipv6 2001:db8:bad::/48 any log sequence 10\n permit ipv6 2001:db8:120::/64 any sequence 20\n permit ipv6 any any sequence 30\n"
+  },
+  {
+    "id": "ios-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E Catalyst 3750-X/3560-X. Resolver applies to this device itself. Use only lab resolver addresses and verify the target feature set.",
+    "native": "ip domain name lab.example\nip name-server 192.0.2.53 192.0.2.54\n"
+  },
+  {
+    "id": "ios-system-banner-motd",
+    "feature": "banners",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E. Delimiter is not present in the message. Banner content is a synthetic access notice.",
+    "native": "banner motd ^CLab system. Authorized access only.^C\n"
+  },
+  {
+    "id": "ios-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E. Timezone is UTC and both NTP peers are synthetic lab addresses. Verify reachability and platform NTP support.",
+    "native": "clock timezone UTC 0 0\nntp server 192.0.2.121 prefer\nntp server 192.0.2.122\n"
+  },
+  {
+    "id": "ios-system-ssh-v2",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sec_sshell_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E. Enforces SSHv2. Requires SSH host keys and separately configured authorized authentication. No credentials are included.",
+    "native": "ip ssh version 2\n"
+  },
+  {
+    "id": "ios-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E. Metadata only, does not enable a community or user. Replace location/contact values for the lab.",
+    "native": "snmp-server location LAB-ROOM-01\nsnmp-server contact lab-operations@example.invalid\n"
+  },
+  {
+    "id": "ios-system-lldp-interface",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_int_lldp_cg.html",
+    "assumption": "Cisco Catalyst IOS 15.2(3)E. Enables LLDP globally and transmit/receive on one lab port. Confirm the selected switch model supports LLDP.",
+    "native": "lldp run\ninterface GigabitEthernet1/0/1\n lldp transmit\n lldp receive\n"
+  },
+  {
+    "id": "ios-system-syslog-buffer",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html",
+    "assumption": "Cisco IOS 15.2(3)E. Local buffer and informational threshold are synthetic. Verify platform buffer limits and source-interface reachability before adding a remote host.",
+    "native": "logging buffered 8192 informational\nlogging trap notifications\nlogging source-interface Loopback0\n"
   }
 ]

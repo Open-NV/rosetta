@@ -86,10 +86,12 @@ def validate(candidate):
     from .bgp import validate_bgp
     from .filter_native import validate_filters
     from .instances import validate_rd
+    from .management import validate as validate_management
     from .policy import validate_policy
     from .route_map import validate_maps
     from .switching import allowed_vlans
 
+    validate_management(system)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
     validate_lists(device.get("access-lists", {}).get("cli-acl", []))
@@ -178,6 +180,9 @@ def validate(candidate):
 
 
 KEYS = {
+    "lldp-port": ("name",),
+    "scoped-resolver": ("vrf", "address"),
+    "log-server": ("address",),
     "access-list": ("name",),
     "match": ("kind",),
     "cli-acl": ("family", "name"),

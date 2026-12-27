@@ -1069,6 +1069,115 @@
     }
   },
   {
+    "id": "resolver-0",
+    "native": "domain name-server 192.0.2.53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "resolver-1",
+    "native": "domain name-server 192.0.2.53\ndomain name-server 192.0.2.54\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53",
+              "192.0.2.54"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-contact",
+    "native": "snmp-server contact lab-operations@example.invalid\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-location",
+    "native": "snmp-server location Lab Hall 7\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-location": "Lab Hall 7"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "banner-login",
+    "native": "banner login #For lab use only.#\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "login-banner": "For lab use only."
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "banner-motd",
+    "native": "banner motd #For lab use only.#\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "For lab use only."
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "discovery-global",
+    "native": "lldp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ssh-version",
+    "native": "ssh server v2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "ntp-4",
     "native": "ntp\n server 192.0.2.123\n",
     "expected": {

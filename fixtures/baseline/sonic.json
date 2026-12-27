@@ -825,6 +825,129 @@
     "syntax_sha256": "b457cf96e7117f5f1293489e0401c762206fada1ad66de2e8c7155be757a9a6a",
     "typed": null
   },
+  "sonic-system-banner": {
+    "native_sha256": "b982aa799700a1c9654384212b83cfc784a4e77df7971b446d05bcfb6e8014ae",
+    "statements": 1,
+    "syntax_sha256": "9322092c4863febd5403581313529bba4f67b5dff1a67810ff868e72afff0d8c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "banner-state": "enabled",
+            "motd-banner": "Lab device. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-clock-ntp": {
+    "native_sha256": "fa02a7829eb44c86c37a08c141b7583a456a0c45740cfd527a2274be42a0617f",
+    "statements": 2,
+    "syntax_sha256": "41cb095e77aa58e9cda9a30f0a0e463e155924725664f0217862a6b4a6883748",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-admin-state": "enabled",
+            "ntp-options": [
+              {
+                "address": "192.0.2.231",
+                "config": {
+                  "admin-state": "enabled",
+                  "iburst": "on"
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.231"
+            ],
+            "ntp-source-interfaces": [
+              "eth0"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-domain-resolver": {
+    "native_sha256": "058ed1f61fac611a6596c811d906a4f21a2472937a9749a590829c2473227abc",
+    "statements": 3,
+    "syntax_sha256": "5d5f3807b89aca50436d50d12fd5fd295e42403acd011b6a7ae4b68041a8f5a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "lab.example"
+            ],
+            "name-server": [
+              "192.0.2.111",
+              "192.0.2.112"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-lldp": {
+    "native_sha256": "a43f74660231d80735aa867255fe5aae1ac1362763ae40bd3436ce77fad4b98e",
+    "statements": 2,
+    "syntax_sha256": "5e8a94601e047f09a5538a677704514877d6f498b7c1eb9fe7e392be891814ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true,
+            "lldp-multiplier": 4,
+            "lldp-port": [
+              {
+                "enabled": true,
+                "name": "Ethernet0"
+              }
+            ],
+            "lldp-timer": 30
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-snmp-metadata": {
+    "native_sha256": "4394a4a485e7c747c9e0ad28f1f74ca78343a4c4f96d72c644fe619a95ff8598",
+    "statements": 2,
+    "syntax_sha256": "c842b086893f1a596c7a307cf233cf7e73257bcde056cc78c81e3aae2f1f20be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid",
+            "snmp-location": "LAB-ROOM-07"
+          }
+        }
+      }
+    }
+  },
+  "sonic-system-syslog": {
+    "native_sha256": "755adc8f68d7d5a7688b2f251895bc6e3aaa10eb1e3531903e35a70929d3a0be",
+    "statements": 1,
+    "syntax_sha256": "5886b85b672e5e76e2d3271c02b7031f713307c30999fd2d9c50c599cf592dd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.221",
+                "port": 514,
+                "sonic-severity": "notice",
+                "transport": "udp",
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-telemetry": {
     "native_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d",
     "statements": 1,

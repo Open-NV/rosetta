@@ -313,5 +313,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html",
     "assumption": "Cisco IOS XE 17.18.x IPv6 ACL with explicit source-prefix deny and permit entries. Confirm ICMPv6 neighbor-discovery behavior for the target interface and release.",
     "native": "ipv6 access-list LAB-ACL-V6-SOURCES\n deny ipv6 2001:db8:bad::/48 any log sequence 10\n permit ipv6 2001:db8:120::/64 any sequence 20\n permit ipv6 any any sequence 30\n"
+  },
+  {
+    "id": "iosxe-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html",
+    "assumption": "Autonomous IOS XE 17.18.x Catalyst 9300. Configures a default suffix and two local resolvers. Verify target management VRF behavior.",
+    "native": "ip domain name lab.example\nip name-server 192.0.2.61 192.0.2.62\n"
+  },
+  {
+    "id": "iosxe-system-banner-motd",
+    "feature": "banners",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html",
+    "assumption": "Autonomous IOS XE 17.18.x Catalyst 9300. Synthetic MOTD text. Delimiter is not included in the message.",
+    "native": "banner motd ^CLab device. Authorized access only.^C\n"
+  },
+  {
+    "id": "iosxe-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html",
+    "assumption": "Autonomous IOS XE 17.18.x Catalyst 9300. UTC and lab NTP servers. Verify routing and platform support before deployment.",
+    "native": "clock timezone UTC 0 0\nntp server 192.0.2.161 prefer\nntp server 192.0.2.162\n"
+  },
+  {
+    "id": "iosxe-system-ssh-v2",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous IOS XE 17.18.x. Sets SSH version 2 only. Host keys, AAA policy, and management-plane ACL are separate prerequisites.",
+    "native": "ip ssh version 2\n"
+  },
+  {
+    "id": "iosxe-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/nmgmt/b_1718_nmgmt_9300_cg.pdf",
+    "assumption": "Autonomous IOS XE 17.18.x. Location/contact metadata only. This does not enable an SNMP community or user.",
+    "native": "snmp-server location LAB-ROOM-02\nsnmp-server contact lab-operations@example.invalid\n"
+  },
+  {
+    "id": "iosxe-system-lldp-interface",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html",
+    "assumption": "Autonomous IOS XE 17.18.x Catalyst 9300. Enables global LLDP and receive/transmit on a lab access port. Confirm platform and port support.",
+    "native": "lldp run\ninterface GigabitEthernet1/0/1\n lldp transmit\n lldp receive\n"
+  },
+  {
+    "id": "iosxe-system-syslog-buffer",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/configuring_system_message_logs.html",
+    "assumption": "Autonomous IOS XE 17.18.x. Configures a bounded local buffer and informational trap threshold. Verify buffer sizing and management path.",
+    "native": "logging buffered 8192 informational\nlogging trap notifications\nlogging source-interface Loopback0\n"
+  },
+  {
+    "id": "iosxe-api-netconf",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html",
+    "assumption": "IOS XE 17.18.x enables NETCONF-YANG. Management access uses SSH and requires controlled AAA and management-plane reachability. Confirm supported platform, image, and existing NETCONF mode.",
+    "native": "netconf-yang\n"
+  },
+  {
+    "id": "iosxe-api-restconf",
+    "feature": "restconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/restconf_protocol.html",
+    "assumption": "IOS XE 17.18.x RESTCONF uses HTTPS and model-based access. Enable only with existing authenticated AAA and a restricted management plane. Confirm the HTTP secure server prerequisites for this release.",
+    "native": "ip http secure-server\nrestconf\n"
   }
 ]

@@ -889,7 +889,16 @@
     "native_sha256": "3512ee8e2138cc5eefc8a75c44e04afad04b62093056464bdfca2869445e448e",
     "statements": 2,
     "syntax_sha256": "456cffc399973163cb1c9770cf6e4e0b747581b791e39ff0c407019db1c4b626",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "netops@example.invalid",
+            "snmp-location": "LAB-RACK-A"
+          }
+        }
+      }
+    }
   },
   "ios-static-route": {
     "native_sha256": "9bb4936ad13fb152263db1ac1d27baae25aa59226f4f6c2ea214092e4c9a24df",
@@ -912,7 +921,157 @@
     "native_sha256": "080088465caba51d46be9d56f222cd676bfae94ab3b1ea7d7ab335b572696bbb",
     "statements": 3,
     "syntax_sha256": "55cc9b700a1bec8f4449fb4bda7b0a29862306b7c917f166ba890f3512fdf821",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.200"
+              }
+            ],
+            "log-source-interface": "Loopback0",
+            "log-trap-level": "informational"
+          }
+        }
+      }
+    }
+  },
+  "ios-system-banner-motd": {
+    "native_sha256": "595e164cdd3cf7f75bdc2dd325cc6020628d487fe260b505b5e4e65abefef4e4",
+    "statements": 1,
+    "syntax_sha256": "f3c10fe9c156552fecf2b9c1159e7dbd797208107203af37c1fd2865d35791ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "Lab system. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "ios-system-clock-ntp": {
+    "native_sha256": "c7170bb8ed89ace56e1c98a5711cde2653a69ab7170b4e6905f3df0d5a57fb89",
+    "statements": 3,
+    "syntax_sha256": "13e5de8bdca5d8829ac0238aaee8e08f0f7c36bc9fcf6ad1e5aa9e6cd63e70d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.121",
+                "config": {
+                  "prefer": true
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.121",
+              "192.0.2.122"
+            ],
+            "time-zone": {
+              "hours": 0,
+              "minutes": 0,
+              "name": "UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ios-system-domain-resolver": {
+    "native_sha256": "14dfb8f0b9688895a1ec6c97d787a4c20b42d5ad888845555206331f17380e61",
+    "statements": 2,
+    "syntax_sha256": "6466382145b97abea2d178c1f148bb435ca37e4af8aeec141fcaedf169b7dc56",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "lab.example",
+            "name-server": [
+              "192.0.2.53",
+              "192.0.2.54"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-system-lldp-interface": {
+    "native_sha256": "89eb6eb8e820ee1a8cdedf16582565f4ec43e57f32fd8cda9d3ba8db04bd0f9b",
+    "statements": 4,
+    "syntax_sha256": "8ae7bbc8c723d11d7d1f745c8063da2e612906327cf6751550c3619928c27c79",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  "ios-system-snmp-metadata": {
+    "native_sha256": "818385a9645e06f5355bbdf38a548e212f09ae5276572ae99ca1e06cf42108ab",
+    "statements": 2,
+    "syntax_sha256": "7242102dda9e9370ae58b94172e81646ad94214cfe12cc19b1a2371b96cb6809",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid",
+            "snmp-location": "LAB-ROOM-01"
+          }
+        }
+      }
+    }
+  },
+  "ios-system-ssh-v2": {
+    "native_sha256": "db3df065104d9d8f8afbfc87d9c7d0a309d28864be79720fc2a64e6b2a6cf931",
+    "statements": 1,
+    "syntax_sha256": "62910e68ea7cab65bbaa861c136fa7bef3ad9b62cce719f478b85074302f16cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
+  "ios-system-syslog-buffer": {
+    "native_sha256": "0681b5e3483770324949f3a8cf7105e6b15d5f6ec19994dd06702980d8c072a7",
+    "statements": 3,
+    "syntax_sha256": "d1d89086c68323fd1b2f78141f96e007e4435d0be72fc622e6934bdb9cbfcf73",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-buffer": {
+              "severity": "informational",
+              "size": 8192
+            },
+            "log-source-interface": "Loopback0",
+            "log-trap-level": "notifications"
+          }
+        }
+      }
+    }
   },
   "ios-v4-ge-le-range": {
     "native_sha256": "1eb8bd390c38e0d4e6b12537b36f0976f3cebaf21fe30b4dbc5da5031b740836",

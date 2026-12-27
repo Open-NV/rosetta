@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [92](../fixtures/typed/ios.json) | [47](../fixtures/research/ios.json) | 28 | 0 | 24 |
-| iosxe | [104](../fixtures/typed/iosxe.json) | [45](../fixtures/research/iosxe.json) | 25 | 0 | 25 |
-| iosxe_sdwan | [118](../fixtures/typed/iosxe_sdwan.json) | [45](../fixtures/research/iosxe_sdwan.json) | 32 | 0 | 18 |
-| nxos | [112](../fixtures/typed/nxos.json) | [45](../fixtures/research/nxos.json) | 29 | 0 | 22 |
-| iosxr | [76](../fixtures/typed/iosxr.json) | [45](../fixtures/research/iosxr.json) | 16 | 14 | 24 |
-| eos | [86](../fixtures/typed/eos.json) | [45](../fixtures/research/eos.json) | 28 | 0 | 36 |
-| sonic | [76](../fixtures/typed/sonic.json) | [44](../fixtures/research/sonic.json) | 30 | 0 | 34 |
-| vyos | [53](../fixtures/typed/vyos.json) | [45](../fixtures/research/vyos.json) | 20 | 0 | 34 |
+| ios | [107](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 37 | 0 | 31 |
+| iosxe | [119](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 35 | 0 | 34 |
+| iosxe_sdwan | [133](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
+| nxos | [118](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
+| iosxr | [84](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 20 | 31 |
+| eos | [97](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 35 | 0 | 40 |
+| sonic | [82](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 36 | 0 | 40 |
+| vyos | [59](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 29 | 0 | 38 |
 
 ## ios
 
@@ -37,8 +37,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960x_cg.pdf#page=191) |
 | ios-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_sec_1525ex_dhcp_cg.html) |
 | ios-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swadmin.html) |
-| ios-syslog-host | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_011100.html) |
-| ios-snmp-location-contact | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_0100011.pdf#page=25) |
+| ios-syslog-host | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_011100.html) |
+| ios-snmp-location-contact | services-snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_0100011.pdf#page=25) |
 | ios-aaa-radius-server | security-aaa | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960x_cg/b_sec_1522e_2960x_cg_chapter_010000.pdf#page=8) |
 | ios-dot1x-authenticator | security-dot1x | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960x_cg/b_sec_1522e_2960x_cg_chapter_010000.pdf#page=88) |
 | ios-mab-access-port | security-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_01011.pdf#page=71) |
@@ -66,6 +66,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-acl-extended-icmp-echo | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
 | ios-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
 | ios-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
+| ios-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html) |
+| ios-system-banner-motd | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html) |
+| ios-system-clock-ntp | clock | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_swadmn_cg.html) |
+| ios-system-ssh-v2 | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sec_sshell_cg.html) |
+| ios-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html) |
+| ios-system-lldp-interface | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_int_lldp_cg.html) |
+| ios-system-syslog-buffer | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html) |
 
 ## iosxe
 
@@ -93,7 +100,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dhcp-snooping | security-dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html) |
 | iosxe-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/snmp-configuration.html) |
-| iosxe-syslog-source | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
+| iosxe-syslog-source | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-ipv6-svi | routing-ipv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
 | iosxe-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) |
 | iosxe-vrf-static-route | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25) |
@@ -116,6 +123,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-acl-extended-icmp-echo | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
 | iosxe-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html) |
 | iosxe-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html) |
+| iosxe-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html) |
+| iosxe-system-banner-motd | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html) |
+| iosxe-system-clock-ntp | clock | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/administering_the_device.html) |
+| iosxe-system-ssh-v2 | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/nmgmt/b_1718_nmgmt_9300_cg.pdf) |
+| iosxe-system-lldp-interface | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) |
+| iosxe-system-syslog-buffer | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/configuring_system_message_logs.html) |
+| iosxe-api-netconf | netconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html) |
+| iosxe-api-restconf | restconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/restconf_protocol.html) |
 
 ## iosxe_sdwan
 
@@ -131,7 +147,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-prefix-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-omp-bgp-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-omp-route-advertisement | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
-| iosxe-sdwan-system-logging | sdwan-system-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
+| iosxe-sdwan-system-logging | sdwan-system-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-cli-template-acl | sdwan-cli-template | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-cli-addon-description | sdwan-cli-template | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-add-on-feature-templates.html) |
 | iosxe-sdwan-service-ospf | sdwan-routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospf.html) |
@@ -140,7 +156,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-dhcp-relay | sdwan-service-interface | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
 | iosxe-sdwan-service-nat | sdwan-service-nat | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) |
 | iosxe-sdwan-service-qos | sdwan-service-qos | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/ios-xe-17/qos-book-xe/forwarding-qos.html) |
-| iosxe-sdwan-system-dns | sdwan-system-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
+| iosxe-sdwan-system-dns | sdwan-system-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-transport-tunnel-interface | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 | iosxe-sdwan-sdwan-allow-service | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
 | iosxe-sdwan-vrf-interface-svi | sdwan-service-interface | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
@@ -149,7 +165,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-route-policy-prefix-filter | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-manager-mode-cli-template | sdwan-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/configure-devices1.html) |
 | iosxe-sdwan-interface-tunnel-cli | sdwan-transport | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
-| iosxe-sdwan-syslog-manager-template | sdwan-management | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
+| iosxe-sdwan-syslog-manager-template | sdwan-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-service-bgp-outbound-policy | sdwan-routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | cedge-v4-exact-list | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 | cedge-v4-length-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
@@ -166,6 +182,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | cedge-acl-extended-icmp | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
 | cedge-acl-ipv6-sequence-port | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
 | cedge-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| iosxe-sdwan-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-system-banner | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html) |
+| iosxe-sdwan-system-clock | clock | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ntp-commands.html) |
+| iosxe-sdwan-system-ssh | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
+| iosxe-sdwan-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
+| iosxe-sdwan-system-lldp | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
+| iosxe-sdwan-system-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html) |
 
 ## nxos
 
@@ -188,7 +211,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-snmp-community | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html) |
 | nxos-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html) |
 | nxos-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-ntp-10x.html) |
-| nxos-syslog-server | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x.html) |
+| nxos-syslog-server | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x.html) |
 | nxos-telemetry-destination | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-telemetry-sensor | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
 | nxos-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html) |
@@ -216,6 +239,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-acl-icmp-subnet | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 | nxos-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html) |
+| nxos-system-banner | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-basic-device-management.html) |
+| nxos-system-clock-ntp | clock | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ntp-10x.html) |
+| nxos-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-snmp-10x.html) |
+| nxos-system-lldp | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
+| nxos-system-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-system-message-logging-10x.html) |
 
 ## iosxr
 
@@ -239,7 +268,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-macsec-psk-interface | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
 | iosxr-macsec-fallback-chain | security-macsec | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58) |
 | iosxr-ntp-server | services-time | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ntp.html) |
-| iosxr-logging-host | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-monitoring/26xx/configuration/guide/b-system-monitoring-cg-ncs5500-26xx/implementing-system-logging.html) |
+| iosxr-logging-host | services-logging | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-monitoring/26xx/configuration/guide/b-system-monitoring-cg-ncs5500-26xx/implementing-system-logging.html) |
 | iosxr-snmp-server-community | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/26xx/configuration/guide/b-system-management-cg-ncs5500-26xx/configuring-snmp.html) |
 | iosxr-bfd-interface | routing-bfd | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/70x/b-routing-cg-cisco8000-70x.pdf#page=195) |
 | iosxr-isis-process | routing-isis | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/710x/configuration/guide/b-routing-cg-ncs5500-710x/implementing-isis.html) |
@@ -266,6 +295,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-acl-extended-icmp-dscp | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
 | iosxr-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
 | iosxr-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/ipaddress/711x/b-ip-addresses-cg-711x-ncs560.pdf) |
+| iosxr-system-banner | banners | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m-terminal-services-commands.html) |
+| iosxr-system-clock-ntp | clock | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-management/configuration/guide/b-system-management-cg-asr9000-711x/configuring-ntp.html) |
+| iosxr-system-ssh-v2 | ssh | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-shell.html) |
+| iosxr-system-snmp-metadata | snmp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-management/711x/b-system-management-cg-711x-ncs560/implementing-snmp.html) |
+| iosxr-system-lldp | lldp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-711x/configuring-ethernet-interfaces.html) |
+| iosxr-system-syslog | syslog | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-logging.html) |
 
 ## eos
 
@@ -295,7 +331,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ipv6-acl | ipv6-acl | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-port-security | port-security | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-spanning-tree | spanning-tree | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vlans) |
-| eos-lldp | lldp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
+| eos-lldp | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-ntp | ntp | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-logging | syslog | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-sflow | sflow | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
@@ -316,6 +352,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-acl-extended-icmp-dscp | acl-extended | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-acl-ipv6-prefix-icmpv6 | acl-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-acl-ipv6-destination-tcp | acl-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-system-domain-resolver | domain-and-resolver | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-the-switch-name) |
+| eos-system-clock-ntp | clock | Typed | [Source](https://www.arista.com/en/um-eos/eos-system-clock-and-time-protocols) |
+| eos-system-syslog | syslog | Typed | [Source](https://www.arista.com/en/um-eos/eos-system-event-logging) |
+| eos-system-banner | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
+| eos-system-lldp-interface | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
+| eos-system-snmp-metadata | snmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
 
 ## sonic
 
@@ -365,6 +407,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-acl-extended-udp-range-drop | acl-extended | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/ACL-High-Level-Design.md) |
 | sonic-acl-ipv6-source-drop | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md) |
 | sonic-acl-ipv6-icmpv6-allow | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md) |
+| sonic-system-domain-resolver | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
+| sonic-system-syslog | syslog | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-syslog.yang) |
+| sonic-system-clock-ntp | clock | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-system-banner | banners | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-banner.yang) |
+| sonic-system-lldp | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
+| sonic-system-snmp-metadata | snmp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-snmp.yang) |
 
 ## vyos
 
@@ -395,8 +443,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-dns-forwarding | dns-forwarding | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
 | vyos-ntp | ntp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
 | vyos-snmp | snmp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/snmp.html) |
-| vyos-lldp | lldp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
-| vyos-syslog | syslog | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/syslog.html) |
+| vyos-lldp | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
+| vyos-syslog | syslog | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/syslog.html) |
 | vyos-policy-route | policy-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route.html) |
 | vyos-bridge-vlan-tagged | bridge-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-macsec-mka-replay-window | macsec-mka-replay-window | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
@@ -415,3 +463,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-acl-extended-tcp-syn-match | acl-extended | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-acl-ipv6-source-prefix-drop | acl-ipv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
 | vyos-acl-ipv6-icmpv6-nd | acl-ipv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-system-domain-resolver | domain-and-resolver | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/system/name-server.html) |
+| vyos-system-clock-ntp | clock | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/ntp.html) |
+| vyos-system-syslog | syslog | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/system/syslog.html) |
+| vyos-system-banner | banners | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/system/login.html) |
+| vyos-system-lldp | lldp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/lldp.html) |
+| vyos-system-ssh | ssh | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/ssh.html) |
+| vyos-system-snmp-metadata | snmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/snmp.html) |

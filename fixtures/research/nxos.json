@@ -313,5 +313,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) IPv6 ACL with source-prefix deny and permit. Verify line-card and TCAM support on the exact model.",
     "native": "ipv6 access-list LAB-ACL-V6-SOURCE\n 10 deny ipv6 2001:db8:bad::/48 any log\n 20 permit ipv6 2001:db8:120::/64 any\n 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "nxos-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_dns.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). System resolver settings use synthetic addresses. Verify exact VRF behavior and management reachability.",
+    "native": "ip domain-name lab.example\nip name-server 192.0.2.81 192.0.2.82\n"
+  },
+  {
+    "id": "nxos-system-banner",
+    "feature": "banners",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-basic-device-management.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Delimiter brackets a synthetic MOTD and is not part of message text.",
+    "native": "banner motd #Lab device. Authorized access only.#\n"
+  },
+  {
+    "id": "nxos-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ntp-10x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). NTP server is synthetic and scoped to management VRF. Confirm management VRF is configured and reachable.",
+    "native": "clock timezone UTC 0 0\nntp server 192.0.2.181 use-vrf management\n"
+  },
+  {
+    "id": "nxos-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-snmp-10x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Metadata only, with no SNMP community or user.",
+    "native": "snmp-server location LAB-ROOM-04\nsnmp-server contact lab-operations@example.invalid\n"
+  },
+  {
+    "id": "nxos-system-lldp",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Enables LLDP feature globally. Configure interface-level controls only where required by the hardware and policy.",
+    "native": "feature lldp\nlldp timer 20\nlldp holdtime 80\n"
+  },
+  {
+    "id": "nxos-system-syslog",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-system-message-logging-10x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Informational remote logging to a synthetic host over the management VRF. Verify VRF and reachable server.",
+    "native": "logging server 192.0.2.202 6 use-vrf management\nlogging origin-id hostname\n"
   }
 ]

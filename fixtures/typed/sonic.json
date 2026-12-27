@@ -930,6 +930,89 @@
     }
   },
   {
+    "id": "resolver-0",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "resolver-1",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {},\n    \"192.0.2.54\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53",
+              "192.0.2.54"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-contact",
+    "native": "{\n  \"SNMP\": {\n    \"CONTACT\": {\n      \"Contact\": \"lab-operations@example.invalid\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-location",
+    "native": "{\n  \"SNMP\": {\n    \"LOCATION\": {\n      \"Location\": \"Lab Hall 7\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-location": "Lab Hall 7"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "discovery-1",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": true\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "discovery-0",
+    "native": "{\n  \"LLDP\": {\n    \"GLOBAL\": {\n      \"enabled\": false\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-enabled": false
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "ntp-4",
     "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {}\n  }\n}\n",
     "expected": {

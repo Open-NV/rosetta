@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import acl, filter_native, ospf, sdwan, sonic
+from . import acl, filter_native, management, ospf, sdwan, sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -104,6 +104,16 @@ class Projection:
             append(self.system, "ntp-options", {"address": addr, "config": options})
 
     def ntp_cli(self, line):
+        if self.platform == "iosxe_sdwan" and (
+            m := re.fullmatch(r"server (\S+)( prefer)?(?: version ([1-4]))?", line)
+        ):
+            attrs = {}
+            if m[2]:
+                attrs["prefer"] = True
+            if m[3]:
+                attrs["version"] = number(m[3])
+            self.ntp(m[1], **attrs)
+            return True
         if self.platform == "nxos" and (m := re.fullmatch(r"server (\S+) use-vrf (\S+)", line)):
             self.ntp(m[1], vrf=m[2])
             return True
@@ -178,6 +188,17 @@ class Projection:
             return self.maps.iosxr(s)
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
             self.open_family = None
+            return True
+        if (
+            not s.parents
+            and os == "eos"
+            and line in {"banner login", "banner motd"}
+            and s.fields
+            and len(s.fields) == 1
+        ):
+            assign(self.system, line.split()[1] + "-banner", s.fields[0])
+            return True
+        if not s.parents and management.cli(os, self.system, line):
             return True
         if self.access_lists.cli(os, s):
             self.open_family = None
@@ -259,7 +280,11 @@ class Projection:
             and parent[10:] in self.interfaces
         ):
             cfg = self.interfaces[parent[10:]]
-            if binding := acl.attachment(os, line):
+            if os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
+                lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
+            ):
+                assign(cfg, "lldp-" + lldp[2], not lldp[1])
+            elif binding := acl.attachment(os, line):
                 append(cfg, "access-group", binding)
             elif attachment := ospf.attachment(os, line):
                 assign(cfg, "ospfv2", attachment)
@@ -405,6 +430,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if management.vyos(self.system, s.fields):
+            return True
         if self.filters.vyos(s.fields):
             return True
         if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
@@ -482,6 +509,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if management.sonic(self.system, table, key, fields):
+            return True
         if table in {"ACL_TABLE", "ACL_RULE"}:
             return self.filters.sonic(table, key, fields)
         if table == "ROUTE_MAP":
@@ -490,17 +519,22 @@ class Projection:
             return self.routing_policy.sonic(key, fields)
         if table == "DEVICE_METADATA" and key == "localhost" and set(fields) == {"hostname"}:
             assign(self.system, "hostname", fields["hostname"])
-        elif table == "NTP_SERVER" and set(fields) <= {"server_address", "admin_state", "version"}:
+        elif table == "NTP_SERVER" and set(fields) <= {
+            "server_address",
+            "admin_state",
+            "version",
+            "iburst",
+        }:
             if fields.get("server_address", key) != key:
                 raise ConfigError("Mismatched NTP server key")
             options = {}
+            if "iburst" in fields:
+                options["iburst"] = fields["iburst"]
             if "admin_state" in fields:
                 options["admin-state"] = fields["admin_state"]
             if "version" in fields:
                 options["version"] = number(fields["version"])
             self.ntp(key, **options)
-        elif table == "NTP" and key == "global" and set(fields) == {"src_intf"}:
-            assign(self.system, "ntp-source-interface", fields["src_intf"])
         elif table in {"PORT", "PORTCHANNEL"}:
             cfg = self.interface(key)
             for k, v in sonic.port_config(table, key, fields).items():

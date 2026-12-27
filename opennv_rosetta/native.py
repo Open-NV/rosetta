@@ -75,8 +75,19 @@ def inspect(platform, text):
     statements = []
     stack = []
     banner = None
+    eos_body = None
     for i, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
+        if eos_body is not None:
+            if raw == "EOF":
+                original = statements[-1]
+                statements[-1] = Statement(
+                    original.index, original.parents, original.command, tuple(eos_body)
+                )
+                eos_body = None
+            else:
+                eos_body.append(raw)
+            continue
         if banner is not None:
             if banner in raw:
                 banner = None
@@ -110,9 +121,11 @@ def inspect(platform, text):
             raise ConfigError(f"Excessive CLI nesting at line {i}")
         statements.append(Statement(i, tuple(s for _, s in stack), line))
         match = re.fullmatch(r"banner\s+\S+\s+(\^.|.)(.*)", line)
-        if match and match[1] not in match[2]:
+        if platform == "eos" and line in ("banner motd", "banner login"):
+            eos_body = []
+        elif platform != "iosxe_sdwan" and match and match[1] not in match[2]:
             banner = match[1]
         stack.append((indent, line))
-    if banner is not None:
+    if banner is not None or eos_body is not None:
         raise ConfigError("Unterminated banner")
     return Snapshot(platform, text, tuple(statements))

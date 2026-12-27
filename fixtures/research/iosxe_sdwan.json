@@ -313,5 +313,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
     "assumption": "Controller-managed cEdge IPv6 ACL with explicit sequence and prefix filtering. Verify 17.4.1a-or-later template qualification and ICMPv6 handling.",
     "native": "ipv6 access-list LAB-CE-V6-SOURCE\n sequence 10 deny ipv6 2001:db8:bad::/48 any log\n sequence 20 permit ipv6 2001:db8:120::/64 any\n sequence 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Controller-managed Cisco IOS XE Catalyst SD-WAN cEdge. Native XE CLI qualified for SD-WAN templates in 17.x. DNS server must be reachable from the relevant transport or service VPN.",
+    "native": "ip domain name lab.example\nip name-server 192.0.2.71 192.0.2.72\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-banner",
+    "feature": "banners",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. Cisco qualifies `banner login` for CLI templates from 17.3.1a. Uses a synthetic one-line notice.",
+    "native": "banner login Lab device. Authorized access only.\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-clock",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ntp-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. Native NTP command is qualified for templates from 17.2.1v. Verify server reachability and the correct VPN context.",
+    "native": "clock timezone UTC 0 0\nntp server 192.0.2.171 prefer version 4\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-ssh",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. SSHv2 command is native XE CLI. Host-key and AAA prerequisites remain platform-managed and are not supplied here.",
+    "native": "ip ssh version 2\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. Metadata only, without SNMP credentials or community strings. Configure through the intended feature template and restrict management access.",
+    "native": "snmp-server location LAB-ROOM-03\nsnmp-server contact lab-operations@example.invalid\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-lldp",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. Native IOS XE LLDP config in a CLI add-on. Confirm interface and release support and intended discovery exposure.",
+    "native": "lldp run\ninterface GigabitEthernet0/0/1\n lldp transmit\n lldp receive\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-syslog",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge. Native XE logging command qualified for template use. Destination is a documentation-only lab address. Verify VPN routing and template ownership.",
+    "native": "logging host 192.0.2.201\nlogging trap informational\nlogging source-interface Loopback0\n"
   }
 ]

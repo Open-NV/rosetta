@@ -313,5 +313,54 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
     "assumption": "VyOS rolling IPv6 ICMPv6 criteria. Permits router solicitation packets in the named set. Attach it in the intended direction and preserve required neighbor discovery traffic.",
     "native": "set firewall ipv6 name LAB-V6-ND default-action drop\nset firewall ipv6 name LAB-V6-ND rule 10 protocol icmpv6\nset firewall ipv6 name LAB-V6-ND rule 10 icmpv6 type-name router-solicitation\nset firewall ipv6 name LAB-V6-ND rule 10 action accept\n"
+  },
+  {
+    "id": "vyos-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://docs.vyos.io/en/1.5/configuration/system/name-server.html",
+    "assumption": "VyOS 1.5.x. Configures system resolver and search suffix with synthetic values. This is host resolver config, not DNS forwarding.",
+    "native": "set system domain-search lab.example\nset system name-server 192.0.2.121\nset system name-server 192.0.2.122\n"
+  },
+  {
+    "id": "vyos-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://docs.vyos.io/en/1.5/configuration/service/ntp.html",
+    "assumption": "VyOS 1.5.x. UTC timezone and synthetic NTP peers. Confirm service reachability and platform path support.",
+    "native": "set system time-zone UTC\nset service ntp server 192.0.2.241\nset service ntp server 192.0.2.242\n"
+  },
+  {
+    "id": "vyos-system-syslog",
+    "feature": "syslog",
+    "source": "https://docs.vyos.io/en/1.5/configuration/system/syslog.html",
+    "assumption": "VyOS 1.5.x. Forwards informational messages to a documentation-only address. Verify routing and remote receiver policy.",
+    "native": "set system syslog remote 192.0.2.243 facility all level info\n"
+  },
+  {
+    "id": "vyos-system-banner",
+    "feature": "banners",
+    "source": "https://docs.vyos.io/en/1.5/configuration/system/login.html",
+    "assumption": "VyOS 1.5.x login banner uses a synthetic access notice.",
+    "native": "set system login banner pre-login \"Lab device. Authorized access only.\"\n"
+  },
+  {
+    "id": "vyos-system-lldp",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/service/lldp.html",
+    "assumption": "VyOS 1.5.x. Enables LLDP on one named lab interface. Verify that the interface exists and discovery exposure is intended.",
+    "native": "set service lldp interface eth1\n"
+  },
+  {
+    "id": "vyos-system-ssh",
+    "feature": "ssh",
+    "source": "https://docs.vyos.io/en/1.5/configuration/service/ssh.html",
+    "assumption": "VyOS 1.5.x. Listens on the standard SSH port. Authentication is provided by separately managed user keys or AAA. No account or credential is configured here.",
+    "native": "set service ssh port 22\n"
+  },
+  {
+    "id": "vyos-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/service/snmp.html",
+    "assumption": "VyOS 1.5.x. Metadata-only system contact and location. No SNMP community or credentials are configured.",
+    "native": "set service snmp contact \"lab-operations@example.invalid\"\nset service snmp location \"LAB-ROOM-08\"\n"
   }
 ]

@@ -229,6 +229,68 @@ module opennv-rosetta {
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
         }
+        leaf banner-state { type enumeration { enum enabled; enum disabled; } }
+        leaf-list domain-search { type string { length "1..253"; } ordered-by user; }
+        list scoped-resolver {
+          key "vrf address";
+          leaf vrf { type identifier; }
+          leaf address { type ip-literal; }
+          leaf priority { type uint8 { range "1..255"; } mandatory true; }
+        }
+        leaf lldp-multiplier { type uint8 { range "1..10"; } }
+        list lldp-port {
+          key "name";
+          leaf name { type identifier; }
+          leaf enabled { type boolean; mandatory true; }
+        }
+        leaf log-all-level { type identifier; }
+        leaf ntp-admin-state { type enumeration { enum enabled; enum disabled; } }
+        leaf-list ntp-source-interfaces { type identifier; ordered-by user; }
+        leaf domain-name { type string { length "1..253"; } }
+        leaf-list name-server { type ip-literal; ordered-by user; }
+        leaf snmp-contact { type string { length "1..240"; } }
+        leaf snmp-location { type string { length "1..240"; } }
+        leaf ssh-version { type uint8 { range "2"; } }
+        leaf ssh-port { type uint16 { range "1..65535"; } }
+        leaf netconf { type boolean; }
+        leaf restconf { type boolean; }
+        leaf https-server { type boolean; }
+        leaf lldp-enabled { type boolean; }
+        leaf lldp-timer { type uint16 { range "5..254"; } }
+        leaf lldp-holdtime { type uint16 { range "10..255"; } }
+        leaf-list lldp-interface { type identifier; ordered-by user; }
+        leaf login-banner { type string { length "1..2048"; } }
+        leaf motd-banner { type string { length "1..2048"; } }
+        leaf pre-login-banner { type string { length "1..2048"; } }
+        container time-zone {
+          presence "Named time zone or explicit UTC offset.";
+          leaf name { type identifier; mandatory true; }
+          leaf hours { type int8 { range "-12..14"; } }
+          leaf minutes { type uint8 { range "0..59"; } must "../hours"; }
+        }
+        list log-server {
+          key "address";
+          leaf address { type ip-literal; }
+          leaf transport { type enumeration { enum tcp; enum udp; } }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf vrf { type identifier; }
+          leaf severity { type uint8 { range "0..7"; } }
+          leaf sonic-severity {
+            type enumeration {
+              enum none; enum debug; enum info; enum notice;
+              enum warn; enum error; enum crit; enum alert; enum emerg;
+            }
+          }
+          leaf all-facilities-level { type identifier; }
+        }
+        leaf log-trap-level { type identifier; }
+        leaf log-source-interface { type identifier; }
+        leaf log-origin-hostname { type boolean; }
+        container log-buffer {
+          presence "Configured buffer size and severity.";
+          leaf size { type uint32 { range "1..4294967295"; } mandatory true; }
+          leaf severity { type identifier; mandatory true; }
+        }
         leaf hostname { type identifier; }
         leaf-list ntp-server { type ip-literal; ordered-by user; }
         list ntp-options {
@@ -238,7 +300,8 @@ module opennv-rosetta {
             leaf prefer { type boolean; }
             leaf vrf { type identifier; }
             leaf version { type uint8 { range "1..4"; } }
-            leaf admin-state { type enumeration { enum up; enum down; } }
+            leaf iburst { type enumeration { enum on; enum off; } }
+            leaf admin-state { type enumeration { enum up; enum down; enum enabled; enum disabled; } }
           }
         }
         leaf ntp-source-interface { type identifier; }
@@ -271,6 +334,8 @@ module opennv-rosetta {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
           leaf enabled { type boolean; }
+          leaf lldp-transmit { type boolean; }
+          leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }
           leaf vrf { type identifier; }
           leaf speed-mbps { type uint32 { range "1..1600000"; } }

@@ -306,5 +306,47 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md",
     "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. ICMPv6 type matching and protocol representation vary across SONiC/SAI releases. Confirm qualifier fields are supported in this table. FORWARD and numeric protocol fields follow the pinned SWSS ACL orchestrator.",
     "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_V6_ND\": {\n      \"policy_desc\": \"synthetic ipv6 acls lab rule\",\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_V6_ND|RULE_20\": {\n      \"priority\": \"200\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"IP_TYPE\": \"IPV6ANY\",\n      \"IP_PROTOCOL\": \"58\",\n      \"ICMPV6_TYPE\": \"128\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "SONiC CONFIG_DB JSON representation. Table and field names are present in the pinned SONiC YANG index. This configures resolver addresses, not a DNS forwarding service. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.111\": {},\n    \"192.0.2.112\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\"search\": [\"lab.example\"]}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-syslog",
+    "feature": "syslog",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-syslog.yang",
+    "assumption": "SONiC CONFIG_DB JSON. SYSLOG_SERVER is the documented table for remote logging. Synthetic destination uses UDP/514 in the default VRF. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"SYSLOG_SERVER\": {\n    \"192.0.2.221\": {\"port\": 514, \"protocol\": \"udp\", \"vrf\": \"default\", \"severity\": \"notice\"}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "SONiC CONFIG_DB JSON. NTP_SERVER and NTP are documented tables. Server is a synthetic lab address, without authentication fields. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.231\": {\"admin_state\": \"enabled\", \"iburst\": \"on\"}\n  },\n  \"NTP\": {\"global\": {\"admin_state\": \"enabled\", \"src_intf\": [\"eth0\"]}}\n}\n"
+  },
+  {
+    "id": "sonic-system-banner",
+    "feature": "banners",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-banner.yang",
+    "assumption": "SONiC CONFIG_DB JSON. BANNER_MESSAGE table supports MOTD text and enabled state. Synthetic non-identifying access notice. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"BANNER_MESSAGE\": {\n    \"global\": {\"motd\": \"Lab device. Authorized access only.\", \"state\": \"enabled\"}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-system-lldp",
+    "feature": "lldp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang",
+    "assumption": "SONiC CONFIG_DB JSON. LLDP and LLDP_PORT are documented tables. Enable global discovery and one synthetic port. Validate interface existence on the target. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"LLDP\": {\"GLOBAL\": {\"enabled\": true, \"hello_time\": 30, \"multiplier\": 4}},\n  \"LLDP_PORT\": {\"Ethernet0\": {\"enabled\": true}}\n}\n"
+  },
+  {
+    "id": "sonic-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-snmp.yang",
+    "assumption": "SONiC CONFIG_DB JSON. Metadata only with no SNMP community or user. Validate table and field paths against the pinned SONiC YANG index. Values and feature implementation vary by SONiC distribution.",
+    "native": "{\n  \"SNMP\": {\n    \"LOCATION\": {\"Location\": \"LAB-ROOM-07\"},\n    \"CONTACT\": {\"Contact\": \"lab-operations@example.invalid\"}\n  }\n}\n"
   }
 ]

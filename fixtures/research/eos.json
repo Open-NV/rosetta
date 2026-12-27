@@ -313,5 +313,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
     "assumption": "EOS 4.37 ACL syntax. EOS IPv6 extended match uses TCP and a destination host prefix. Verify IPv6 ACL support and resource availability on the exact switch family.",
     "native": "ipv6 access-list LAB-V6-HTTPS\n   10 permit tcp 2001:db8:10::/64 host 2001:db8:20::80\n   20 permit ipv6 any any\ninterface Ethernet12\n   ipv6 access-group LAB-V6-HTTPS in\n"
+  },
+  {
+    "id": "eos-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-the-switch-name",
+    "assumption": "Arista EOS 4.x. Local resolver and suffix values are synthetic. Verify DNS reachability in the intended VRF.",
+    "native": "ip name-server vrf default 192.0.2.101 priority 1\nip name-server vrf default 192.0.2.102 priority 2\n"
+  },
+  {
+    "id": "eos-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://www.arista.com/en/um-eos/eos-system-clock-and-time-protocols",
+    "assumption": "Arista EOS 4.x. UTC timezone and synthetic NTP peers. Confirm the chosen VRF and source interface are valid before use.",
+    "native": "clock timezone UTC\nntp server 192.0.2.211 prefer\nntp server 192.0.2.212\n"
+  },
+  {
+    "id": "eos-system-syslog",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-system-event-logging",
+    "assumption": "Arista EOS 4.x. Local buffered logging with synthetic severity. Remote syslog destination is documentation-only. Verify management-plane reachability if added.",
+    "native": "logging buffered informational 8192\nlogging level all informational\n"
+  },
+  {
+    "id": "eos-system-banner",
+    "feature": "banners",
+    "source": "https://www.arista.com/en/um-eos/eos-managing-display-attributes",
+    "assumption": "Arista EOS 4.x. Synthetic login banner content.",
+    "native": "banner login\nLab device. Authorized access only.\nEOF\n"
+  },
+  {
+    "id": "eos-system-lldp-interface",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol",
+    "assumption": "Arista EOS 4.35.x. LLDP is enabled globally and on one lab interface for transmit/receive. Verify platform interface support.",
+    "native": "lldp run\ninterface Ethernet2\n   lldp transmit\n   lldp receive\n"
+  },
+  {
+    "id": "eos-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "Arista EOS 4.x. Sets metadata only and does not create SNMP credentials or communities.",
+    "native": "snmp-server location LAB-ROOM-06\nsnmp-server contact lab-operations@example.invalid\n"
   }
 ]

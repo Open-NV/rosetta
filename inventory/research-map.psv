@@ -360,3 +360,58 @@ nxos-acl-udp-range|Extended IPv4 ACLs
 nxos-acl-icmp-subnet|Extended IPv4 ACLs
 nxos-acl-ipv6-tcp-service|IPv6 ACLs
 nxos-acl-ipv6-prefix-deny|IPv6 ACLs
+eos-system-domain-resolver|Domain and resolver
+eos-system-clock-ntp|Clock
+eos-system-syslog|Syslog
+eos-system-banner|Banners
+eos-system-lldp-interface|LLDP
+eos-system-snmp-metadata|SNMP
+ios-system-domain-resolver|Domain and resolver
+ios-system-banner-motd|Banners
+ios-system-clock-ntp|Clock
+ios-system-ssh-v2|SSH
+ios-system-snmp-metadata|SNMP
+ios-system-lldp-interface|LLDP
+ios-system-syslog-buffer|Syslog
+iosxe-system-domain-resolver|Domain and resolver
+iosxe-system-banner-motd|Banners
+iosxe-system-clock-ntp|Clock
+iosxe-system-ssh-v2|SSH
+iosxe-system-snmp-metadata|SNMP
+iosxe-system-lldp-interface|LLDP
+iosxe-system-syslog-buffer|Syslog
+iosxe-api-netconf|NETCONF
+iosxe-api-restconf|RESTCONF
+iosxe-sdwan-system-domain-resolver|Domain and resolver
+iosxe-sdwan-system-banner|Banners
+iosxe-sdwan-system-clock|Clock
+iosxe-sdwan-system-ssh|SSH
+iosxe-sdwan-system-snmp-metadata|SNMP
+iosxe-sdwan-system-lldp|LLDP
+iosxe-sdwan-system-syslog|Syslog
+iosxr-system-domain-resolver|Domain and resolver
+iosxr-system-banner|Banners
+iosxr-system-clock-ntp|Clock
+iosxr-system-ssh-v2|SSH
+iosxr-system-snmp-metadata|SNMP
+iosxr-system-lldp|LLDP
+iosxr-system-syslog|Syslog
+nxos-system-domain-resolver|Domain and resolver
+nxos-system-banner|Banners
+nxos-system-clock-ntp|Clock
+nxos-system-snmp-metadata|SNMP
+nxos-system-lldp|LLDP
+nxos-system-syslog|Syslog
+sonic-system-domain-resolver|Domain and resolver
+sonic-system-syslog|Syslog
+sonic-system-clock-ntp|Clock
+sonic-system-banner|Banners
+sonic-system-lldp|LLDP
+sonic-system-snmp-metadata|SNMP
+vyos-system-domain-resolver|Domain and resolver
+vyos-system-clock-ntp|Clock
+vyos-system-syslog|Syslog
+vyos-system-banner|Banners
+vyos-system-lldp|LLDP
+vyos-system-ssh|SSH
+vyos-system-snmp-metadata|SNMP

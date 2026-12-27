@@ -757,7 +757,136 @@
     "native_sha256": "2248cc97b3a811f990a223ac9ed5a306fdf28e530f6f35bf344089d4d0031330",
     "statements": 1,
     "syntax_sha256": "cd0725206fd5405b4eff3290a45b80b8ced408682eba80b9afdf64553c942ad4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.200",
+                "severity": 6,
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-banner": {
+    "native_sha256": "9c7603abb892f61c92030fd869347d1ea6825cfbfd8457e15de23c3461e1f654",
+    "statements": 1,
+    "syntax_sha256": "b50bcbf4551cb5d9b026902c762b48b4c9ee222b71777071e7332c4ae6b9c8f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "motd-banner": "Lab device. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-clock-ntp": {
+    "native_sha256": "3285e3198636a44142a7b06abace48242b7d62b4e6a00b919a7a9870a83a0b41",
+    "statements": 2,
+    "syntax_sha256": "ec34c51497927405e47d535e145a0271b906900eb5684fd665d91ae339b17fc1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.181",
+                "config": {
+                  "vrf": "management"
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.181"
+            ],
+            "time-zone": {
+              "hours": 0,
+              "minutes": 0,
+              "name": "UTC"
+            }
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-domain-resolver": {
+    "native_sha256": "d6c1dcd5fb7a3da4c1a827b55b98dc8b075d041fec4944d71388d216304030b6",
+    "statements": 2,
+    "syntax_sha256": "23ec15cff67246f6b40683e4439feb1ba1691f2a0c7c2a06153acdd710269776",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "lab.example",
+            "name-server": [
+              "192.0.2.81",
+              "192.0.2.82"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-lldp": {
+    "native_sha256": "982f9646693b0e518862662889c48a2e6cb3822acf21dad5d3ebbd13da9684f7",
+    "statements": 3,
+    "syntax_sha256": "7c63fa14547f3c5904b8de6463b864e0d8102e450e610f7bfe696a659030d896",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-holdtime": 80,
+            "lldp-timer": 20,
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-snmp-metadata": {
+    "native_sha256": "c71f10d5a0be6e72cc070e1ed2cfe55e083d0b047d0f58dec5d5454c0971714f",
+    "statements": 2,
+    "syntax_sha256": "9ce2b3b27812fef8ec2742a0f14994d298265eaec9543af03bd59fa127a50e1e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid",
+            "snmp-location": "LAB-ROOM-04"
+          }
+        }
+      }
+    }
+  },
+  "nxos-system-syslog": {
+    "native_sha256": "d57d10551507eb1d43dd7739a93fc5cc5fb30ffc68af542c8f4cca8219f54418",
+    "statements": 2,
+    "syntax_sha256": "81a4bb86bf9fc385e7f5e371f247c7b5cdfd3eb3c26fab303baa2cd621985097",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-origin-hostname": true,
+            "log-server": [
+              {
+                "address": "192.0.2.202",
+                "severity": 6,
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-telemetry-destination": {
     "native_sha256": "7847b7dc4f2da4ca6ff8ddad4d6d0c7736c3c0f21aaa531bf3b541ac17f49912",

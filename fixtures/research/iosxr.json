@@ -313,5 +313,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
     "assumption": "Cisco IOS XR 7.11.x IPv6 ACL with sequence-ordered deny and permit entries. Implicit deny remains after the configured ACEs. Commit separately after checking required ICMPv6 control traffic.",
     "native": "ipv6 access-list LAB-ACL-V6-SOURCE\n 10 remark block synthetic lab source range\n 20 deny ipv6 2001:db8:bad::/48 any log\n 30 permit ipv6 2001:db8:120::/64 any\n"
+  },
+  {
+    "id": "iosxr-system-domain-resolver",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/ipaddress/711x/b-ip-addresses-cg-711x-ncs560.pdf",
+    "assumption": "IOS XR 7.11.x NCS 560 syntax. Configures resolver and default domain. Ensure DNS is reachable in the intended VRF. Snippet is candidate configuration.",
+    "native": "domain name lab.example\ndomain name-server 192.0.2.91\ndomain name-server 192.0.2.92\n"
+  },
+  {
+    "id": "iosxr-system-banner",
+    "feature": "banners",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m-terminal-services-commands.html",
+    "assumption": "IOS XR 7.11.x. Synthetic MOTD text uses a delimiter that is not part of the message. Candidate config requires separate commit.",
+    "native": "banner motd ^CLab device. Authorized access only.^C\n"
+  },
+  {
+    "id": "iosxr-system-clock-ntp",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-management/configuration/guide/b-system-management-cg-asr9000-711x/configuring-ntp.html",
+    "assumption": "IOS XR 7.11.x ASR 9000. UTC timezone and synthetic NTP peers. Confirm supported platform and reachability. Commit separately.",
+    "native": "clock timezone UTC 0\nntp\n server 192.0.2.191 prefer\n server 192.0.2.192\ncommit\n"
+  },
+  {
+    "id": "iosxr-system-ssh-v2",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-shell.html",
+    "assumption": "IOS XR 7.11.x ASR 9000. Restricts SSH server to version 2. Access still requires authorized AAA, host keys, and management-plane controls.",
+    "native": "ssh server v2\ncommit\n"
+  },
+  {
+    "id": "iosxr-system-snmp-metadata",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-management/711x/b-system-management-cg-711x-ncs560/implementing-snmp.html",
+    "assumption": "IOS XR 7.11.x. Contact/location metadata only, no credentials or community. Candidate config needs a separate commit.",
+    "native": "snmp-server contact lab-operations@example.invalid\nsnmp-server location LAB-ROOM-05\ncommit\n"
+  },
+  {
+    "id": "iosxr-system-lldp",
+    "feature": "lldp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-711x/configuring-ethernet-interfaces.html",
+    "assumption": "IOS XR 7.11.x ASR 9000. Global LLDP enables transmit and receive on supported interfaces. Verify line-card support. Commit is explicit.",
+    "native": "lldp\ncommit\n"
+  },
+  {
+    "id": "iosxr-system-syslog",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-logging.html",
+    "assumption": "IOS XR 7.11.x. Use a synthetic remote destination in the default VRF. Configure source/interface and transport reachability separately. Commit is explicit.",
+    "native": "logging host 192.0.2.203 vrf default\ncommit\n"
   }
 ]

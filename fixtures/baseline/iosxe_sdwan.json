@@ -1011,13 +1011,100 @@
     "native_sha256": "b9f6a4432c07fc27f51bb94e7c59fc5824dbe5b738b8ceae2326a1be0f496145",
     "statements": 2,
     "syntax_sha256": "2c82a0ef99ad96fd3b33c3bd15dba44fcb589b6f24e09fd63598543cf4e66097",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.200",
+                "port": 514,
+                "transport": "udp"
+              }
+            ],
+            "log-trap-level": "warnings"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-banner": {
+    "native_sha256": "ab1ab02b019edb434580a4a6f483e2c7bcee42a62b8198a18abb2eca9a9051d5",
+    "statements": 1,
+    "syntax_sha256": "9a7cfa7c16751ed59f83b30564558235e72311b22f9aaf82917e9e528a3d3fef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "login-banner": "Lab device. Authorized access only."
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-clock": {
+    "native_sha256": "8d2f1cd1f303421d1332d3158be8f2bd3fac9856cf32853ceaaec69001652fd3",
+    "statements": 2,
+    "syntax_sha256": "c25a4dfae521e1f1a510e4885f121e0f2e3c7a582989d6bec527258707168437",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "192.0.2.171",
+                "config": {
+                  "prefer": true,
+                  "version": 4
+                }
+              }
+            ],
+            "ntp-server": [
+              "192.0.2.171"
+            ],
+            "time-zone": {
+              "hours": 0,
+              "minutes": 0,
+              "name": "UTC"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-system-dns": {
     "native_sha256": "ed6f7e95f0fe331913036a37a25ea5d84ba99c663db031338bd0052e8ca1785a",
     "statements": 1,
     "syntax_sha256": "cec774aaf5a6fce2ae17466cb4aa34f60a9c0e6b248a328610cd026aa43ee312",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-domain-resolver": {
+    "native_sha256": "62b020eb5146cb3593f1a42f1c73bec709e5b00da5b44d08505afc4d7f73b916",
+    "statements": 2,
+    "syntax_sha256": "f47ec9be04d7eb647d0040328d32189a2060af66be8a2c38e87a3b6dbfadf552",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-name": "lab.example",
+            "name-server": [
+              "192.0.2.71",
+              "192.0.2.72"
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-system-identity": {
     "native_sha256": "12236e6a78eb3428dcf2bac975b07c74867296ef5bc0de1bacb0ab72a37c418e",
@@ -1041,11 +1128,100 @@
       }
     }
   },
+  "iosxe-sdwan-system-lldp": {
+    "native_sha256": "f39573efd86cd68cdbef3de3c20efc4afbb2e1859f9c0a1d0a8a87a590e5b0e8",
+    "statements": 4,
+    "syntax_sha256": "ee5d82f784981fa46feac041b6b0e8757083d5e9045c78a570070a991b8ce50e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "lldp-receive": true,
+                "lldp-transmit": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "lldp-enabled": true
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-system-logging": {
     "native_sha256": "080088465caba51d46be9d56f222cd676bfae94ab3b1ea7d7ab335b572696bbb",
     "statements": 3,
     "syntax_sha256": "55cc9b700a1bec8f4449fb4bda7b0a29862306b7c917f166ba890f3512fdf821",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.200"
+              }
+            ],
+            "log-source-interface": "Loopback0",
+            "log-trap-level": "informational"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-snmp-metadata": {
+    "native_sha256": "cac3663abdd0c21d2cb184b97daec1bd634e9a16f13c282c0647d98db952fd70",
+    "statements": 2,
+    "syntax_sha256": "b6ebc5dfe867954e5cb516dce11ef0c75de108181d24753c2c6da2e53be28542",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid",
+            "snmp-location": "LAB-ROOM-03"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-ssh": {
+    "native_sha256": "db3df065104d9d8f8afbfc87d9c7d0a309d28864be79720fc2a64e6b2a6cf931",
+    "statements": 1,
+    "syntax_sha256": "62910e68ea7cab65bbaa861c136fa7bef3ad9b62cce719f478b85074302f16cc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-system-syslog": {
+    "native_sha256": "d1c28079f2678aa42d01a92185148ad5b0d8e164c7855459f97ddc7fd0961448",
+    "statements": 3,
+    "syntax_sha256": "f1ea74b029b9b33c7f40b581f77de20aa7de634c5e02373ef0b062d2c2adcce1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "log-server": [
+              {
+                "address": "192.0.2.201"
+              }
+            ],
+            "log-source-interface": "Loopback0",
+            "log-trap-level": "informational"
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-transport-interface": {
     "native_sha256": "d7987b3468a7810632d54137fb191551931497876be27150a4cd366753e0771d",

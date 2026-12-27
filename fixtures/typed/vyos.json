@@ -631,6 +631,91 @@
     }
   },
   {
+    "id": "resolver-0",
+    "native": "set system name-server 192.0.2.53\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "resolver-1",
+    "native": "set system name-server 192.0.2.53\nset system name-server 192.0.2.54\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53",
+              "192.0.2.54"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-contact",
+    "native": "set service snmp contact 'lab-operations@example.invalid'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-contact": "lab-operations@example.invalid"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "snmp-location",
+    "native": "set service snmp location 'Lab Hall 7'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "snmp-location": "Lab Hall 7"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "discovery-interface",
+    "native": "set service lldp interface eth1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "lldp-interface": [
+              "eth1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ssh-port",
+    "native": "set service ssh port 2222\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-port": 2222
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "ntp-4",
     "native": "set service ntp server '192.0.2.123'\n",
     "expected": {
