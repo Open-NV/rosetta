@@ -15,13 +15,13 @@ if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
 case "${1:-basic}" in
-    macsec)
+    macsec|nat44)
         probe=/scratch/probe.py
         # Supply only the probe to the guest. Pad the raw read-only disk to a block boundary.
         n=$(stat -c %s "$probe")
         sum=$(sha256sum "$probe" | cut -d ' ' -f 1)
         dd if="$probe" of=/tmp/probe.disk bs=512 conv=sync status=none
-        exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/macsec/run.exp "$iso" /scratch /tmp/probe.disk "$n" "$sum" ;;
+        exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/macsec/run.exp "$iso" /scratch /tmp/probe.disk "$n" "$sum" "$1" ;;
     policy|ospfv3|bgpcontrols)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
     basic) ;;

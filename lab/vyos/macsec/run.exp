@@ -2,20 +2,28 @@
 # Never log the terminal. Keep only closed-set milestones and counters.
 log_user 0
 set timeout 720
-lassign $argv iso work disk size sha
+lassign $argv iso work disk size sha phase
+if {$phase ni {{} macsec nat44}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
 set out [open "$work/progress" {WRONLY CREAT EXCL} 0600]
 fconfigure $out -buffering line
 puts $out "start $sha"
-spawn -noecho qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
     -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
     -drive "if=none,id=probe,file=$disk,format=raw,readonly=on" \
     -device virtio-blk-pci,drive=probe,serial=rosetta-probe \
-    -display none -serial stdio -monitor none -no-reboot \
-    -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0,mac=52:54:00:12:34:56 \
-    -netdev hubport,id=net1,hubid=0 -device virtio-net-pci,netdev=net1,mac=52:54:00:12:34:57
+    -display none -serial stdio -monitor none -no-reboot]
+# The MACsec endpoints share one link. Each NAT endpoint has a separate
+# guest-only hub. No user networking, bridge, tap or host uplink.
+set count [expr {$phase eq "nat44" ? 4 : 2}]
+for {set index 0} {$index < $count} {incr index} {
+    set hub [expr {$phase eq "nat44" ? $index % 2 : 0}]
+    set mac "52:54:00:12:34:[expr {56 + $index}]"
+    lappend qemu -netdev "hubport,id=net$index,hubid=$hub" -device "virtio-net-pci,netdev=net$index,mac=$mac"
+}
+spawn -noecho {*}$qemu
 expect {
     -re {login: *$} { send -- "vyos\r" }
     timeout { exit 124 }
@@ -80,6 +88,29 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
+if {$phase eq "nat44"} {
+    expect {
+        -re {(^|\n)ROSETTA_NAT_READBACK ([0-9,]{1,60})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_NAT_FLOW (snat|dnat|control)\r*\n} {
+            puts $out "flow $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)ROSETTA_NAT_RESULT pass\r*\n} {
+            puts $out "pass"
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_NAT_RESULT fail (preflight|isolation|configure|commit|show|readback|topology|cleanup|internal|(snat|control|dnat)_(listen|client|server|address))\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
 expect {
     -re {(^|\n)(ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 tx_encrypted_delta=[1-9][0-9]{0,9} rx_decrypted_delta=[1-9][0-9]{0,9} peer_tx_encrypted_delta=[1-9][0-9]{0,9} peer_rx_decrypted_delta=[1-9][0-9]{0,9})\r*\n} {
         puts $out $expect_out(2,string)

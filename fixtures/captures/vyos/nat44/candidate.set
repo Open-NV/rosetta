@@ -1,0 +1,11 @@
+set interfaces ethernet eth0 address 192.0.2.1/24
+set interfaces ethernet eth1 address 198.51.100.1/24
+set nat source rule 110 outbound-interface name eth1
+set nat source rule 110 source address 192.0.2.2
+set nat source rule 110 translation address masquerade
+set nat destination rule 210 inbound-interface name eth1
+set nat destination rule 210 destination address 198.51.100.1
+set nat destination rule 210 protocol tcp
+set nat destination rule 210 destination port 8443
+set nat destination rule 210 translation address 192.0.2.2
+set nat destination rule 210 translation port 2443

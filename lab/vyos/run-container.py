@@ -18,9 +18,11 @@ def main() -> int:
     capture_dir = Path(sys.argv[2]).resolve()
     image_name, container_name = sys.argv[3:5]
     phase = sys.argv[5] if len(sys.argv) == 6 else "basic"
-    if phase not in {"basic", "extra", "policy", "ospfv3", "bgpcontrols", "macsec"} or len(sys.argv) not in {5, 6}:
+    if phase not in {"basic", "extra", "policy", "ospfv3", "bgpcontrols", "macsec", "nat44"} or len(
+        sys.argv
+    ) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
-    macsec = phase == "macsec"
+    guest_probe = phase if phase in {"macsec", "nat44"} else None
     extra = phase == "extra"
     config_phase = phase if phase in {"policy", "ospfv3", "bgpcontrols"} else None
     phases = ("routing", "services") if extra else ()
@@ -61,8 +63,8 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if macsec:
-            probe = Path(__file__).parent / "macsec" / "probe.py"
+        if guest_probe:
+            probe = Path(__file__).parent / guest_probe / "probe.py"
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
             candidate = (
@@ -140,14 +142,14 @@ def main() -> int:
                 if result.returncode:
                     return return_code or result.returncode
             print(f"Verified captures under {capture_dir.name}.")
-        elif macsec:
+        elif guest_probe:
             if not (scratch_dir / "progress").is_file():
-                print("Guest stopped before the MACsec probe started.", file=sys.stderr)
+                print("Guest stopped before the guest probe started.", file=sys.stderr)
                 return return_code or 2
             result = subprocess.run(
                 [
                     sys.executable,
-                    str(Path(__file__).parent / "macsec" / "report.py"),
+                    str(Path(__file__).parent / guest_probe / "report.py"),
                     str(scratch_dir),
                     str(capture_dir),
                     str(return_code),
@@ -190,7 +192,7 @@ def main() -> int:
         for signum in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
             signal.signal(signum, signal.SIG_IGN)
         password_path.unlink(missing_ok=True)
-        if macsec:
+        if guest_probe:
             (scratch_dir / "probe.py").unlink(missing_ok=True)
         if container_id:
             subprocess.run(

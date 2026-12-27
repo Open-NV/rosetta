@@ -1,0 +1,48 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "address": [
+              "192.0.2.1/24"
+            ],
+            "name": "eth0"
+          },
+          "name": "eth0"
+        },
+        {
+          "config": {
+            "address": [
+              "198.51.100.1/24"
+            ],
+            "name": "eth1"
+          },
+          "name": "eth1"
+        }
+      ]
+    },
+    "nat44": {
+      "profile": "vyos",
+      "translation-rule": [
+        {
+          "direction": "source",
+          "number": 110,
+          "outbound-interface": "eth1",
+          "source-address": "192.0.2.2",
+          "translation-address": "masquerade"
+        },
+        {
+          "destination-address": "198.51.100.1",
+          "destination-port": 8443,
+          "direction": "destination",
+          "inbound-interface": "eth1",
+          "number": 210,
+          "protocol": "tcp",
+          "translation-address": "192.0.2.2",
+          "translation-port": 2443
+        }
+      ]
+    }
+  }
+}
