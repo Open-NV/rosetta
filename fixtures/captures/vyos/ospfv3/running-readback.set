@@ -1,0 +1,5 @@
+set interfaces ethernet eth0 address '2001:db8:19::2/64'
+set interfaces loopback lo address '2001:db8:19::19/128'
+set protocols ospfv3 parameters router-id '192.0.2.19'
+set protocols ospfv3 interface eth0 area '0'
+set protocols ospfv3 interface eth0 cost '30'

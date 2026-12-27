@@ -1052,25 +1052,138 @@
     "native_sha256": "395cf171b4547bd4c86ed0bc25e56d3ddf4861d48224ade0d3c02c3122a3c7bf",
     "statements": 2,
     "syntax_sha256": "b5552d1fbb30d7b246fb046c04dad716abbe20947885af15e905f1c93930c96e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/21",
+                "nxos-eigrp": [
+                  {
+                    "family": "ipv4",
+                    "participate": true,
+                    "process": "LAB"
+                  }
+                ]
+              },
+              "name": "Ethernet1/21"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-eigrp-ipv6-link": {
+    "native_sha256": "891ca44a396acea4e37be84936f74655e1d1d1ae095f0bda4f4b1cabdd4bbda3",
+    "statements": 3,
+    "syntax_sha256": "19cce00dcbb612eb8b614ca1fda37a02e7f8222d7cd955d007ed88442922e9e0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/25",
+                "nxos-eigrp": [
+                  {
+                    "family": "ipv6",
+                    "participate": true,
+                    "passive": true,
+                    "process": "CAMPUS6"
+                  }
+                ]
+              },
+              "name": "Ethernet1/25"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-eigrp-maximum-paths": {
     "native_sha256": "20d96665f37c6a2a8c3b92c22c9b0b8baab654e7921b51dc566704bdddb2fd90",
     "statements": 3,
     "syntax_sha256": "8755bbac9eae85811b0a04097abcab6fde38aa54c2cc53f40261f188016d9f76",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "maximum-paths": 4
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "LAB",
+              "profile": "nxos",
+              "syntax": "nxos"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-eigrp-passive-interface": {
-    "native_sha256": "eded894420f3ee0faf05a4092d4a73604688b6a56c154a15c26892a5cb7ac478",
-    "statements": 2,
-    "syntax_sha256": "1a4e592d307a31fe0e6cedf7a84ac84e60b547132863e222cff87446dd52b612",
-    "typed": null
+    "native_sha256": "05b62dcbed1f9f6c2a5a9472fb15f5053d393936e5f2b2cb02f6ffc97e5b0ab3",
+    "statements": 3,
+    "syntax_sha256": "95fdef1c4d06cb5a95552c40bcd4ada093a0d0231111eb28f30fcb1ab12a4906",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/26",
+                "nxos-eigrp": [
+                  {
+                    "family": "ipv4",
+                    "participate": true,
+                    "passive": true,
+                    "process": "LAB"
+                  }
+                ]
+              },
+              "name": "Ethernet1/26"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-eigrp-process-id": {
     "native_sha256": "fedd80505bca6e27ca20d30676f9035b9cea773242bc864cd0c3ff70d8b4e26b",
     "statements": 4,
     "syntax_sha256": "dc4e33d67281febd2a32fefa0e36d5bb397744e0185a0ea552eb5a9ca5af6deb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "autonomous-system": 64512,
+                "router-id": "192.0.2.101"
+              },
+              "id": "LAB",
+              "profile": "nxos",
+              "syntax": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "eigrp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-erspan-source-session": {
     "native_sha256": "20a79b944aa9f6555b48674bb5dae5069c572549d3c9830f5ff9b3be2a1c7ebe",
@@ -2396,7 +2509,29 @@
     "native_sha256": "ff6957780241b600411a991da11df14d686675a9b45de1845e837b3dbe557f67",
     "statements": 3,
     "syntax_sha256": "53e628cf4e10a45e98f7104c69ac6df97882ea91a290d97f70e426558e729b45",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "redistribute-static-map": "LAB-REDIST"
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "LAB",
+              "profile": "nxos",
+              "syntax": "nxos"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-routed-port": {
     "native_sha256": "ccc375d5e8e016b3aae50986926a68b8d611fceaf7321cef882e0733368f51b7",

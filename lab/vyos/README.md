@@ -52,7 +52,9 @@ Run the fresh IPv6-only candidate from the repository root with:
 
 This mode reuses the pinned, signature-verified rolling live ISO and the isolated one-vCPU, 2 GiB QEMU guest inside a one-CPU, 3 GiB container with Docker networking disabled and an internal QEMU hub only. It configures documentation-only IPv6 addresses on `eth0` and `lo`, OSPFv3 router ID `192.0.2.19`, area `0`, and interface cost `30` on `eth0`. There is no peer, IPv4 interface address, route redistribution, or area summarization. The candidate is preflighted against the pinned VyOS paths and typed model before a guest starts. Sanitization accepts only a complete, exact five-line running-config readback from the pinned release and removes the raw transcript after success. The guest configuration is not installed or saved across reboot.
 
-The candidate, source, and expected typed model are in [fixtures/captures/vyos/ospfv3](../../fixtures/captures/vyos/ospfv3/). The official rolling guide's interface-cost prose names `ipv6 cost`, while its OSPFv3 configuration example uses `cost`; this candidate follows the pinned path model and uses the example's `cost` leaf. The live CLI still needs to confirm that spelling on the target image.
+The candidate, source, expected typed model, and sanitized live evidence are in [fixtures/captures/vyos/ospfv3](../../fixtures/captures/vyos/ospfv3/). The official rolling guide's interface-cost prose names `ipv6 cost`, while its OSPFv3 configuration example uses `cost`; this candidate follows the pinned path model and uses the example's `cost` leaf. A live run confirmed all five statements after commit. VyOS quotes scalar values in its running-config output; typed parsing confirms that readback matches the candidate.
+
+The fresh run used the signature-verified `2026.12.24-0014-rolling` ISO. Sanitization confirmed the commit and exact five-statement readback. The configuration was not installed or saved across reboot. The offline frozen evidence checks are in `tests/opennv/test_vyos_ospfv3_campaign.py`.
 
 ## Evidence
 

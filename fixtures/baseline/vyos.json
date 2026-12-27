@@ -611,6 +611,12 @@
       }
     }
   },
+  "vyos-bng-pppoe-session-policy-timers": {
+    "native_sha256": "18c2a0085100177687d0916ab0509f54c2668be6d144de2a43ca16e275d3ba7a",
+    "statements": 3,
+    "syntax_sha256": "3ad66832d1500132d793643ec66e84de16038d7cec339e010b3889853348de91",
+    "typed": null
+  },
   "vyos-bond-lacp": {
     "native_sha256": "ad5bc6d77aaa58d4866558ea3d0430e4e9302ec299a52054b7ff87a1561b56c1",
     "statements": 5,
@@ -639,6 +645,12 @@
     "native_sha256": "7aa7e8ae5ae95b6b711dd70cefc97201e867a40642e752c13e3ab8995079dfef",
     "statements": 1,
     "syntax_sha256": "82938ea559b15e0c4cd63b174f45f9cd82a095fd07ed20b3ae7c32eb808ca752",
+    "typed": null
+  },
+  "vyos-container-log-policy-placeholder": {
+    "native_sha256": "f410a788109a8934d47fbcaa41d7dec44456a659a224e8fddaddb019a71e2321",
+    "statements": 1,
+    "syntax_sha256": "663ff2b86c1e17facb1ca56dc5e8869aa6a89f0cfc6783fb700365ca546e7b0c",
     "typed": null
   },
   "vyos-dhcp-relay": {
@@ -761,6 +773,12 @@
     "native_sha256": "853afc9cdcb6258440f442de53d8d9e127d90765cb233401d94480e7e3070b09",
     "statements": 8,
     "syntax_sha256": "cedcdc288573e628f1618184c8f240107741de235e1d25c9bcea641d4eff7542",
+    "typed": null
+  },
+  "vyos-ipv6-ra-zero-router-lifetime": {
+    "native_sha256": "1212fed85c030cffc1eb1d3ffce08feeb4b227c9e1a0eac8ea9e5255f73bb9d2",
+    "statements": 1,
+    "syntax_sha256": "0d7b610132152ec9f158cd2cefff407b98dbff4ea808083a20872efd676f5d76",
     "typed": null
   },
   "vyos-isis": {
@@ -1857,10 +1875,22 @@
       }
     }
   },
+  "vyos-tacacs-disabled-server-endpoint": {
+    "native_sha256": "4263383b5032ab6a77a3c4608a28da17783181bda467d8a635abd340d28254bc",
+    "statements": 2,
+    "syntax_sha256": "8676e13ab7e246558ec540ed4b4ea485326780d2035bd68a53372c2a21dac310",
+    "typed": null
+  },
   "vyos-tftp-readonly-root": {
     "native_sha256": "14a330b6278ae1a88eac452ab376be7b9cea253ce0d7c90bbf8d2df03658303c",
     "statements": 2,
     "syntax_sha256": "203bc7e6d8bc19e2121e86bce2174dd51631ecce3c6636b1eded7b047b93cf9f",
+    "typed": null
+  },
+  "vyos-tls-syslog-name-validation": {
+    "native_sha256": "95fb29d1f53d135262d5bc6db820dc97f9bb9f72f0995193e749ddafac2ceefd",
+    "statements": 4,
+    "syntax_sha256": "e8bf6f967cb17f6a55b1bcdb0d5d3741ddb0cabd5ad80fbcc087ecc78619510f",
     "typed": null
   },
   "vyos-v4-local-preference": {

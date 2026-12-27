@@ -43,6 +43,34 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping eigrp-settings {
+    leaf router-id { type ip-literal; }
+    leaf autonomous-system { type uint16 { range "1..65535"; } }
+    leaf variance { type uint8 { range "1..128"; } }
+    leaf maximum-paths { type uint8 { range "1..32"; } }
+    leaf auto-summary { type boolean; }
+    leaf passive-default { type boolean; }
+    list eigrp-passive {
+      key "name";
+      leaf name { type identifier; }
+      leaf passive { type boolean; mandatory true; }
+    }
+    list eigrp-network {
+      key "address wildcard";
+      leaf address { type ip-literal; }
+      leaf wildcard {
+        type union { type enumeration { enum implicit; } type ip-literal; }
+        description "Implicit preserves an omitted mask without assuming a prefix length.";
+      }
+    }
+    container stub {
+      presence "EIGRP stub mode, with explicit or default advertised types";
+      leaf-list advertise {
+        type enumeration { enum connected; enum static; enum summary; enum redistributed; enum receive-only; }
+        ordered-by user;
+      }
+    }
+  }
   grouping static-path {
     leaf outgoing-interface { type identifier; }
     container sonic-options {
@@ -137,6 +165,19 @@ module opennv-rosetta {
       }
     }
     container packet-filters {
+      list sonic-table-type {
+        key "name";
+        leaf name { type identifier; }
+        leaf-list matches {
+          type enumeration { enum SRC_IP; enum DST_IP; enum SRC_IPV6; enum DST_IPV6; }
+          ordered-by user;
+        }
+        leaf-list actions { type enumeration { enum PACKET_ACTION; } ordered-by user; }
+        leaf-list bind-points {
+          type enumeration { enum PORT; enum PORTCHANNEL; }
+          ordered-by user;
+        }
+      }
       list access-list {
         key "name";
         leaf name { type identifier; }
@@ -149,6 +190,7 @@ module opennv-rosetta {
         leaf style { type enumeration { enum standard; enum extended; enum ipv6; } mandatory true; }
         leaf stage { type enumeration { enum INGRESS; enum EGRESS; } }
         leaf-list ports { type identifier; ordered-by user; }
+        leaf sonic-type { type identifier; }
         leaf description { type string { length "1..255"; } }
         leaf default-action { type enumeration { enum accept; enum drop; } }
         list rule {
@@ -357,7 +399,7 @@ module opennv-rosetta {
       container config {
         leaf-list nxos-feature {
           type enumeration {
-            enum bgp; enum ospf; enum ospfv3; enum isis; enum lacp;
+            enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum vpc; enum interface-vlan; enum dhcp; enum macsec;
             enum hsrp; enum vrrpv3; enum glbp;
             enum telemetry; enum nxapi; enum lldp; enum bfd;
@@ -666,6 +708,13 @@ module opennv-rosetta {
             }
             leaf cost { type uint16 { range "1..65535"; } }
           }
+          list nxos-eigrp {
+            key "family";
+            leaf family { type cli-family; }
+            leaf process { type identifier; mandatory true; }
+            leaf participate { type boolean; }
+            leaf passive { type boolean; }
+          }
           container ospfv2 {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
             leaf process { type identifier; }
@@ -960,6 +1009,58 @@ module opennv-rosetta {
           leaf name { type identifier; }
           leaf area { type uint32; }
           leaf cost { type uint16 { range "1..65535"; } }
+        }
+      }
+      list eigrp-process {
+        key "id";
+        description "Preserve distinct EIGRP process and address-family configuration modes.";
+        leaf id { type identifier; }
+        leaf profile { type cli-profile; mandatory true; }
+        leaf syntax {
+          type enumeration { enum classic; enum named; enum nxos; enum iosxr; }
+          mandatory true;
+        }
+        container config { uses eigrp-settings; }
+        list eigrp-family {
+          key "family vrf";
+          leaf family { type cli-family; }
+          leaf vrf { type identifier; }
+          leaf unicast { type boolean; mandatory true; }
+          leaf unicast-after-vrf { type boolean; }
+          container config {
+            uses eigrp-settings;
+            leaf redistribute-static-map { type identifier; }
+          }
+          list eigrp-interface {
+            key "name";
+            leaf name { type identifier; }
+            container config {
+              leaf bandwidth-percent { type uint16 { range "1..9999"; } units percent; }
+              leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+              leaf hold-time { type uint16 { range "1..65535"; } units seconds; }
+              leaf split-horizon { type boolean; }
+              leaf passive { type boolean; }
+            }
+          }
+          container base-topology {
+            presence "Explicit named topology base";
+            leaf redistribute-static { type boolean; }
+            leaf maximum-paths { type uint8 { range "1..32"; } }
+            leaf variance { type uint8 { range "1..128"; } }
+            container eigrp-table-map {
+              presence "Named table map, optionally filtering installed routes";
+              leaf name { type identifier; mandatory true; }
+              leaf filter { type boolean; mandatory true; }
+            }
+            container redistribute-omp {
+              presence "Managed IOS XE OMP redistribution with optional composite metric";
+              leaf bandwidth { type uint32 { range "1..4294967295"; } }
+              leaf delay { type uint32; }
+              leaf reliability { type uint8; }
+              leaf load { type uint8 { range "1..255"; } }
+              leaf mtu { type uint16 { range "1..65535"; } }
+            }
+          }
         }
       }
       list ospfv2-process {

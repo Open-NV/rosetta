@@ -798,6 +798,12 @@
     "syntax_sha256": "2b51bc83d24d55e0d178bf4e969e3bfd82b284419577d2ab4a121cd90532110c",
     "typed": null
   },
+  "eos-dci-multidomain-vrf": {
+    "native_sha256": "57abe56919f702be585a40bad460e8ba27e2e1d2654afc86caea0a707f8b19f4",
+    "statements": 16,
+    "syntax_sha256": "ddb176c1dc6bf55d7ba0f57fdca6b0748456891c6283e5bb1af5ff4eec9f812f",
+    "typed": null
+  },
   "eos-dhcp-server-global-domain": {
     "native_sha256": "0c288a8c7fdd11cf2e7abf7fc7885b7b3f241a75e62c1e8963221c4dd3123dc3",
     "statements": 3,
@@ -891,6 +897,12 @@
       }
     }
   },
+  "eos-file-systems-crash-nfs": {
+    "native_sha256": "61bc5819251dfb2e0c1a9bedeaa023227f9352d8ed6d2769ef7f5cc5ec0e64f5",
+    "statements": 2,
+    "syntax_sha256": "6d6429864edbe27cc7b7b6ded10817e29e1793f3965bf90caf6fd0b7bcc9cf6d",
+    "typed": null
+  },
   "eos-flow-spec-counter-poll": {
     "native_sha256": "6fddc10e51669e1469369aa62008e707c295e2e9b2e15eeedd17002d5c3d0c28",
     "statements": 3,
@@ -913,6 +925,12 @@
     "native_sha256": "f22ec7d5a029d331b072f20d6c08aa0780e4dc60c816ab5fc4f93fd37ab3c36a",
     "statements": 5,
     "syntax_sha256": "f133eb4302953d00cffab1ef507a80a3fecb33a038967ede7fa2beaf08f9dde4",
+    "typed": null
+  },
+  "eos-guest-kvm-definition": {
+    "native_sha256": "519edda85b3f157cf2f842f005e35c0d46498b2fdc0e46893c59f576f3b76df0",
+    "statements": 3,
+    "syntax_sha256": "c99d8c6c51c1eff94c9d27ee46a385f7b985bd34e3b1b00981a2479df64565ad",
     "typed": null
   },
   "eos-https-client-certificate-request": {
@@ -943,6 +961,18 @@
     "native_sha256": "c7396cfb33fa6e0e29fc006cbe54cb141f73ab512fd542f98e6d88f070283606",
     "statements": 2,
     "syntax_sha256": "563f9b91d290f52e4dd6c2f37007750d509299e7ac8930d859b8d2d1bb68ae38",
+    "typed": null
+  },
+  "eos-ipfix-hardware-tracker": {
+    "native_sha256": "baeaefb1cf99b164f1e8bde1b5492b42b27849fb14061da89c3ecb1cbd6fb67c",
+    "statements": 14,
+    "syntax_sha256": "a50947885636f91ed29ed17fa4f17f8b68a371d687f849b6a5577ac9956f2a3a",
+    "typed": null
+  },
+  "eos-ipfix-sampled-tracker": {
+    "native_sha256": "ce8403e9023db97a8bb1b983a603efcad6394d2360cfeed430846cb754bb6b27",
+    "statements": 13,
+    "syntax_sha256": "27a1259716d79dd33cc9ee96e360adb2ae1e2f714fa7712abf87b4bf793a6933",
     "typed": null
   },
   "eos-ipsec-key-length-check": {
@@ -1341,6 +1371,12 @@
     "native_sha256": "8631321025fb6a9cf6884f9116bddcbcc445c233540b4de90026efe3cd90e8f0",
     "statements": 3,
     "syntax_sha256": "8106344c635625673808dd114ba8f7eb772fe3febd9cc3e04a493a57dfdec8a8",
+    "typed": null
+  },
+  "eos-mvpn-rsvp-p2mp": {
+    "native_sha256": "cabb5a4671149bc557a34a571d8d8cff2ac680f8788b38437a333722e167d72b",
+    "statements": 23,
+    "syntax_sha256": "80ef698ee28bab43cd2dd71f4e3c0975d46ec1dc9c5a2459ea554502720b64ac",
     "typed": null
   },
   "eos-nd-advertisement-window": {

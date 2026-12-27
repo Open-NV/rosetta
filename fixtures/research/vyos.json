@@ -1202,5 +1202,40 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
     "assumption": "Nonsecret portion of the VyOS side of the isolated MKA traffic test. The guest must provision ephemeral credentials, a peer and an isolated link. A configuration round trip cannot establish protected forwarding.",
     "native": "set interfaces macsec macsec0 source-interface eth0\nset interfaces macsec macsec0 address 192.0.2.1/30\nset interfaces macsec macsec0 security cipher gcm-aes-128\nset interfaces macsec macsec0 security encrypt\nset interfaces macsec macsec0 security mka priority 10\n"
+  },
+  {
+    "id": "vyos-tacacs-disabled-server-endpoint",
+    "feature": "tacacs",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Rolling VyOS TACACS+ endpoint syntax. The server is explicitly disabled and no shared key or authentication mode is configured, so this documents a safe non-secret server stanza only. Remove disable and provision a secret out of band before any authentication trial. Verify server reachability and fallback policy on the target release.",
+    "native": "set system login tacacs server 192.0.2.44 port 49\nset system login tacacs server 192.0.2.44 disable\n"
+  },
+  {
+    "id": "vyos-tls-syslog-name-validation",
+    "feature": "tls-and-trust",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/syslog.html",
+    "assumption": "Rolling VyOS TLS syslog reference example using a documentation-only remote address and symbolic CA/peer names. The CA object must already be provisioned under PKI and match the peer certificate. This fragment intentionally contains no certificate, private key, or fingerprint. Validate service reachability and CA-name resolution before deployment.",
+    "native": "set system syslog remote 192.0.2.45 protocol tcp\nset system syslog remote 192.0.2.45 tls ca-certificate LAB-CA\nset system syslog remote 192.0.2.45 tls auth-mode name\nset system syslog remote 192.0.2.45 tls permitted-peer syslog.lab.example\n"
+  },
+  {
+    "id": "vyos-ipv6-ra-zero-router-lifetime",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/router-advert.html",
+    "assumption": "Rolling VyOS router-advertisement interface setting. A default lifetime of zero tells hosts not to use this router as their default router. It does not implement RA Guard, source validation, or authenticated advertisements. Verify interface role and intended host behavior before applying.",
+    "native": "set service router-advert interface eth1 default-lifetime 0\n"
+  },
+  {
+    "id": "vyos-bng-pppoe-session-policy-timers",
+    "feature": "bng-and-service-policies",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/pppoe-server.html",
+    "assumption": "Rolling VyOS PPPoE-server subscriber policy fragment. It sets bounded session negotiation/keepalive parameters only and does not define a listen interface, pool, authentication method, username, or secret, so it is not a complete or active BNG service. The PPPoE docs warn that selected service commits can restart the daemon and terminate live sessions. Verify production change impact.",
+    "native": "set service pppoe-server ppp-options lcp-echo-timeout 120\nset service pppoe-server ppp-options min-mtu 1400\nset service pppoe-server limits connection-limit 20/min\n"
+  },
+  {
+    "id": "vyos-container-log-policy-placeholder",
+    "feature": "application-hosting",
+    "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
+    "assumption": "Rolling VyOS container log-driver setting for a symbolic, unconfigured container name. No image, command, registry credential, network, or start operation is present. This is only a native config leaf example, not an application deployment. Verify container runtime and release support before adding a real workload.",
+    "native": "set container name lab-placeholder log-driver none\n"
   }
 ]

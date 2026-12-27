@@ -42,6 +42,29 @@ def test_ospfv3_fixture_matches_pinned_paths_and_typed_model():
     assert require_valid(rendered).valid
 
 
+def test_ospfv3_frozen_live_readback_and_provenance():
+    candidate = (FIXTURE / "candidate.set").read_text(encoding="utf-8")
+    readback = (FIXTURE / "running-readback.set").read_text(encoding="utf-8")
+    provenance = json.loads((FIXTURE / "provenance.json").read_text(encoding="utf-8"))
+    digest = (FIXTURE / "vyos-iso.sha256").read_text(encoding="utf-8").split()[0]
+    verification = (FIXTURE / "vyos-iso-verification.txt").read_text(encoding="utf-8")
+
+    assert provenance["phase"] == "ospfv3"
+    assert provenance["guest_version"] == "VyOS 2026.12.24-0014-rolling"
+    assert provenance["minisign_verified"] is True
+    assert provenance["commit_readback_confirmed"] is True
+    assert provenance["readback_statement_count"] == 5
+    assert provenance["iso_sha256"] == digest
+    assert "verification succeeded" in verification
+    assert len(require_valid(candidate).commands) == 5
+    assert len(require_valid(readback).commands) == 5
+
+    expected = parse("vyos", candidate)
+    observed = parse("vyos", readback)
+    assert observed == expected
+    assert parse("vyos", translate("vyos", observed)) == observed
+
+
 def _raw_capture(readback: list[str]) -> str:
     return "\n".join(
         [

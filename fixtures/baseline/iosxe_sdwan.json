@@ -1176,13 +1176,298 @@
     "native_sha256": "9b83d01222c3164475ec3474552f26564639bf1440cd27c101cec112c6d9d948",
     "statements": 4,
     "syntax_sha256": "71f062e5775635e354136adadbb7b04d492680d7e33bc754dc3e69a2739a4360",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "base-topology": {
+                    "redistribute-omp": {
+                      "bandwidth": 1000000,
+                      "delay": 100,
+                      "load": 1,
+                      "mtu": 1500,
+                      "reliability": 255
+                    }
+                  },
+                  "config": {
+                    "autonomous-system": 65020
+                  },
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "10"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-dual-stack-tables": {
+    "native_sha256": "ab55b69289f5e0cc6ee27593c456d62e82b77319a3a4015569a2474a25bfa06d",
+    "statements": 13,
+    "syntax_sha256": "40f3289e9c3b4d2b46c1c34bbcbc61a8a77074a1044c43c9e362ed5b4c07c16c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "base-topology": {
+                    "eigrp-table-map": {
+                      "filter": true,
+                      "name": "EDGE4"
+                    },
+                    "redistribute-omp": {}
+                  },
+                  "config": {
+                    "autonomous-system": 64512
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "7"
+                },
+                {
+                  "base-topology": {
+                    "eigrp-table-map": {
+                      "filter": false,
+                      "name": "EDGE6"
+                    },
+                    "redistribute-omp": {}
+                  },
+                  "config": {
+                    "autonomous-system": 64513
+                  },
+                  "family": "ipv6",
+                  "unicast": true,
+                  "vrf": "7"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-interface": {
+    "native_sha256": "f5c85b0d5e204c806dfd87706d55996bcf38f0dea8e3ecd599b9b248c0cc6d53",
+    "statements": 7,
+    "syntax_sha256": "503dae50cd6ea73ba1f7ab146032afc457d97d798c53eddf765be6e1201e7e1f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65020
+                  },
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "hello-interval": 10,
+                        "hold-time": 50
+                      },
+                      "name": "GigabitEthernet2"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "10"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-omp-unicast": {
+    "native_sha256": "01cfba4b252bedd5a9e098a7e154008e26870d63b843ace3e8ff0853087dbc52",
+    "statements": 6,
+    "syntax_sha256": "d7245b35b35b92e3ff23600b6b95fd308d20530952fe9647226fb246ec5371fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "base-topology": {
+                    "redistribute-omp": {
+                      "bandwidth": 100000,
+                      "delay": 200,
+                      "load": 1,
+                      "mtu": 1492,
+                      "reliability": 255
+                    }
+                  },
+                  "config": {
+                    "autonomous-system": 65050
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "50"
+                }
+              ],
+              "id": "WANEDGE",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-qualified-unicast": {
+    "native_sha256": "d141abe01de6d5312179af3bf1eadd10104739ce5b51b50c0a8e88edc7cca6ac",
+    "statements": 4,
+    "syntax_sha256": "abd8beac1c3ec1d7c58a9dde65ed831036fa27ed57b4becf03ada6c793b86b98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65040,
+                    "eigrp-network": [
+                      {
+                        "address": "203.0.113.0",
+                        "wildcard": "implicit"
+                      }
+                    ]
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "unicast-after-vrf": true,
+                  "vrf": "40"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-split-horizon": {
+    "native_sha256": "440d95c9008f425447073de31c51d253654db4d6015091a8047872d080378d9d",
+    "statements": 6,
+    "syntax_sha256": "02d4fe7edabce88b7f540bae28c155dc861f279ae98609f447a09f7221f175b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65030
+                  },
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "split-horizon": false
+                      },
+                      "name": "GigabitEthernet3"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "20"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-eigrp-service-static": {
+    "native_sha256": "ad6a163ee803b44e37e96579a06d4a3d84fbcd2a4e762cff950c06c6a5f87c52",
+    "statements": 6,
+    "syntax_sha256": "db47f24764bf0f841db519eaef7064513c4c609a2b15f600cbd3eaefa1f6611d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "base-topology": {
+                    "redistribute-static": true
+                  },
+                  "config": {
+                    "autonomous-system": 65040
+                  },
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "30"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-eigrp-service-vrf-network": {
     "native_sha256": "e7ee4840073526a6d227e6739b7bc4839cc29cd1b38105db7626975906d45ddc",
     "statements": 3,
     "syntax_sha256": "580f407954d6eed11d48858cc81990ef4dc35579714b0e668f9579960a474740",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65020,
+                    "eigrp-network": [
+                      {
+                        "address": "198.51.100.0",
+                        "wildcard": "0.0.0.255"
+                      }
+                    ]
+                  },
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "10"
+                }
+              ],
+              "id": "BRANCH",
+              "profile": "iosxe_sdwan",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-evc-name": {
     "native_sha256": "42792f3a0f54e1db0de27d7796920f7faa8c8d1e8b9572a88e23227b49726ef2",

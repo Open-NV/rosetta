@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **147** have primary examples, **36** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **147** have primary examples, **37** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-iosxr-ecmp-and-hashing) | [Strict 1](../../fixtures/research/iosxr.json#L1018) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxr-bfd) | [Inspect 1](../../fixtures/research/iosxr.json#L143) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | [Path](../schema/search.md#match-iosxr-rip-and-ripng) | [Inspect 1](../../fixtures/research/iosxr.json#L1025) | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | P | — | [Path](../schema/search.md#match-iosxr-eigrp) | [Inspect 2](../../fixtures/research/iosxr.json#L1249) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | P | — | [Path](../schema/search.md#match-iosxr-eigrp) | [Strict 4](../../fixtures/research/iosxr.json#L1249) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | — | [Path](../schema/search.md#match-iosxr-ospfv2) | [Vector 5](../../fixtures/typed/iosxr.json#L790) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxr-ospfv3) | [Vector 5](../../fixtures/typed/iosxr.json#L670) · [Strict 1](../../fixtures/research/iosxr.json#L1032) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-iosxr-ospf-areas) | [Candidate 1](../../fixtures/research/iosxr.json#L38) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |

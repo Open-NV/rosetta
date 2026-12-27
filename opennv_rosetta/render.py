@@ -10,6 +10,7 @@ from . import (
     acl,
     bmp,
     dhcp_relay,
+    eigrp,
     encapsulation,
     fhrp,
     filter_native,
@@ -122,6 +123,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             if "lldp-" + action in cfg:
                 keyword = "" if cfg["lldp-" + action] else "no "
                 lines.append(f" {keyword}lldp {action}")
+        lines.extend(eigrp.interface_lines(cfg))
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "linksec-policy" in cfg:
@@ -188,6 +190,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         lines.append("!")
     lines.extend(sdwan.lines(overlay))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
+    lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
     lines.extend(ospf.settings(os, routing.get("ospfv2-process", [])))
     lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
@@ -504,6 +507,10 @@ def translate(platform, candidate):
             raise ConfigError("Target discard behavior requires an explicit mapping")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
+    if any(proc["profile"] != platform for proc in args[3].get("eigrp-process", [])):
+        raise ConfigError("EIGRP requires its source platform")
+    if platform != "nxos" and any("nxos-eigrp" in entry["config"] for entry in args[1]):
+        raise ConfigError("NX-OS EIGRP interface binding requires NX-OS")
     if "sonic-frr" in args[3] and platform != "sonic":
         raise ConfigError("FRR management rows require the SONiC renderer")
     if "sonic-qos" in device and platform != "sonic":

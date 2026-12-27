@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **139** have primary examples, **57** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **58** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -160,14 +160,14 @@ Example links open the first case in each group. Vector includes independent exp
 | ECMP and hashing | C | [documented 161](#source-161) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L453) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L237) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | C | [documented 190](#source-190) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | C | [documented 129](#source-129) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | C | [documented 129](#source-129) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Strict 7](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | C | [documented 167](#source-167) | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L2075) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L710) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | C | [documented 176](#source-176) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | C | [documented 177](#source-177) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | C | [documented 121](#source-121) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L171) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L444) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | C | [documented 121](#source-121) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L171) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2436) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | C | [documented 163](#source-163) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L556) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | C | [documented 181](#source-181) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Regex, AS sets, dotted notation, private AS and ordering |

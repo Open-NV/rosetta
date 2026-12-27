@@ -29,3 +29,7 @@ Validate positive and negative traffic against the complete applied ruleset. Inc
 ## EOS lab caveat
 
 On [cEOSarm-lab 4.35.8M](../fixtures/captures/eos/campaign/), both prefix-based permit rules appeared under the intended ACLs. The guest rejected the inbound IPv4 binding on Vlan110 with both tested spellings. IPv6 attachment and traffic behavior remain unverified. A typed EOS attachment represents configuration intent. Verify it on the target platform and release before relying on it.
+
+### SONiC custom port bindings
+
+The [fixed CONFIG_DB examples](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) include a custom ACL type and PortChannel binding. The modeled subset requires one IPv4 or IPv6 prefix family, the packet action capability, and explicit port or port-channel bind points. Type resolution is independent of JSON member order. An unsupported match, unresolved type, mixed family or incompatible port fails closed. The local YANG extract does not list these upstream tables. Independently check the ASIC, LAG, stage, available actions and actual packet disposition.

@@ -1300,5 +1300,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-monitoring/25xx/b-system-monitoring-cg-25xx-ncs560.pdf#page=68",
     "assumption": "Cisco IOS XR NCS 560 Releases 25.1.x through 25.4.x EEM Tcl policy registration. The Tcl policy file must be present in the policy directory and the named user must exist with required AAA event-manager authorization. Registration alone does not validate or execute the script.",
     "native": "event manager policy lab-event.tcl username LAB-EEM type user\n"
+  },
+  {
+    "id": "iosxr-eigrp-vrf-passive",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html",
+    "assumption": "ASR 9000 26.x with VRF and interface provisioned. Verify no active EIGRP peer forms over the passive link.",
+    "native": "router eigrp 65200\n vrf BLUE\n  address-family ipv4\n   autonomous-system 65201\n   interface GigabitEthernet 0/2/0/0\n    passive-interface\n"
+  },
+  {
+    "id": "iosxr-eigrp-link-timers",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html",
+    "assumption": "Verify hello interval and hold time in seconds in this ASR 9000 release, then measure actual neighbor timeout.",
+    "native": "router eigrp 65200\n address-family ipv4\n  interface GigabitEthernet 0/6/0/0\n   hello-interval 8\n   hold-time 30\n"
   }
 ]

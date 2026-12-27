@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **173** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **173** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,10 +41,10 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxe-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxe.json#L444) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxe-file-services) | [Inspect 1](../../fixtures/research/iosxe.json#L1060) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | [Path](../schema/search.md#match-iosxe-redundancy) | [Plan 1](../../fixtures/hardware/iosxe.json#L75) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Inspect 1](../../fixtures/research/iosxe.json#L1067) | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Inspect 2](../../fixtures/research/iosxe.json#L1067) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1291) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Inspect 3](../../fixtures/research/iosxe.json#L1291) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-iosxe-licensing) | [Inspect 1](../../fixtures/research/iosxe.json#L1298) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L689) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Inspect 1](../../fixtures/research/iosxe.json#L696) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Inspect 1](../../fixtures/research/iosxe.json#L703) | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | V | — | [Path](../schema/search.md#match-iosxe-eigrp) | [Inspect 1](../../fixtures/research/iosxe.json#L710) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | V | — | [Path](../schema/search.md#match-iosxe-eigrp) | [Strict 4](../../fixtures/research/iosxe.json#L710) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-ospfv2) | [Vector 7](../../fixtures/typed/iosxe.json#L743) · [Strict 1](../../fixtures/research/iosxe.json#L17) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxe-ospfv3) | [Vector 5](../../fixtures/typed/iosxe.json#L638) · [Strict 1](../../fixtures/research/iosxe.json#L717) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-iosxe-ospf-areas) | [Strict 1](../../fixtures/research/iosxe.json#L1109) · [Inspect 2](../../fixtures/research/iosxe.json#L1095) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |

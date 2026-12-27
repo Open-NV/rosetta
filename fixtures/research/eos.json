@@ -1146,5 +1146,47 @@
     "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3786",
     "assumption": "EOS user manual BGP VPLS address-family syntax. This only enters the VPLS AF under BGP. It does not configure a VPLS service, peer, pseudowire or MPLS forwarding. Feature availability depends on EOS release, platform and license.",
     "native": "router bgp 64512\n address-family vpls"
+  },
+  {
+    "id": "eos-ipfix-sampled-tracker",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.arista.com/en/um-eos/eos-sampled-flow-tracking",
+    "assumption": "EOS 4.37.1F sampled flow tracking. The collector uses TEST-NET-1 (192.0.2.200) and is documentation-only. Verify platform support, routing to a real collector, and that sFlow is disabled because EOS documents that sampled tracking activates only after sFlow is disabled. This fragment does not verify exported records.",
+    "native": "interface Loopback0\n   ip address 192.0.2.1/32\n!\nip routing\nflow tracking sampled\n   sample 1024\n   tracker LAB-SAMPLED\n      exporter LAB-EXPORT\n         collector 192.0.2.200 port 4739\n         local interface Loopback0\n         template interval 60000\n         no shutdown\n!\ninterface Ethernet1\n   flow tracker sampled LAB-SAMPLED\n"
+  },
+  {
+    "id": "eos-ipfix-hardware-tracker",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.arista.com/en/um-eos/eos-sampled-flow-tracking",
+    "assumption": "EOS 4.37.1F hardware flow tracking example, only for a model, ASIC, and port supported by the current Arista feature matrix. TEST-NET-1 collector and loopback are synthetic. Confirm hardware resource/profile limits and that sFlow is disabled before relying on sampled tracking behavior. Configuration alone does not prove IPFIX export.",
+    "native": "interface Loopback0\n   ip address 192.0.2.1/32\n!\nip routing\nflow tracking hardware\n   tracker LAB-HARDWARE\n      record export on inactive timeout 60000\n      record export on interval 30000\n      exporter LAB-EXPORT\n         local interface Loopback0\n         template interval 5000\n         collector 192.0.2.200 port 4739\n   no shutdown\n!\ninterface Ethernet48\n   flow tracker hardware LAB-HARDWARE\n"
+  },
+  {
+    "id": "eos-mvpn-rsvp-p2mp",
+    "feature": "vpn-multicast",
+    "source": "https://www.arista.com/en/um-eos/eos-configuring-rsvp-te-p2mp-tunnels",
+    "assumption": "EOS 4.37.0F documented MVPN over RSVP-TE P2MP. The peer address is TEST-NET-1 and must be replaced only in a controlled multi-PE lab. This fragment does not provide underlay reachability, full RSVP/MPLS signaling, receiver joins, or end-to-end MVPN validation. Platform and multi-agent routing-model support must be confirmed for the target release.",
+    "native": "mpls rsvp\n   p2mp\n!\nrouter traffic-engineering\n   rsvp\n      tree LAB-MVPN-TREE dynamic\n      tunnel profile LAB-MVPN-P2MP p2mp\n         tree LAB-MVPN-TREE\n!\nrouter bgp 64512\n   neighbor 192.0.2.2 remote-as 64512\n   neighbor 192.0.2.2 update-source Loopback0\n   neighbor 192.0.2.2 send-community extended\n   address-family mvpn-ipv4\n      neighbor 192.0.2.2 activate\n      neighbor default encapsulation mpls protocol rsvp p2mp\n   !\n   address-family vpn-ipv4\n      neighbor 192.0.2.2 activate\n   !\n   vrf LAB-MVPN\n      rd 64512:100\n      route-target import vpn-ipv4 64512:100\n      route-target export vpn-ipv4 64512:100\n      network 198.51.100.0/24\n      mvpn-ipv4\n         rsvp p2mp tunnel profile LAB-MVPN-P2MP\n"
+  },
+  {
+    "id": "eos-dci-multidomain-vrf",
+    "feature": "dc-interconnect",
+    "source": "https://www.arista.com/en/um-eos/eos-configuring-evpn",
+    "assumption": "EOS 4.37.1F Layer 3 EVPN DCI gateway with multi-domain VRF. This provides a more specific DCI case than a basic VXLAN VTEP. It is a fragment: peer-groups and overlay reachability must already exist, and support depends on release, forwarding platform, and routing model. TEST-NET-1 values are synthetic. No neighbor is established by this example alone.",
+    "native": "router bgp 64512\n   address-family evpn\n      neighbor LAB_LOCAL_LEAFS activate\n      neighbor LAB_REMOTE_GW domain remote\n      domain identifier 64512:1\n      domain identifier 64513:1 remote\n   !\n   vrf LAB-DCI\n      rd 192.0.2.1:10\n      rd evpn domain remote 192.0.2.2:1010\n      route-target import evpn domain all 64512:1000\n      route-target export evpn domain all 64512:1000\n      address-family ipv4\n         route-target import evpn 64512:1000\n         route-target export evpn 64512:1000\n         route-target import evpn domain remote 64513:1000\n         route-target export evpn domain remote 64513:1000\n"
+  },
+  {
+    "id": "eos-file-systems-crash-nfs",
+    "feature": "file-services",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37.1F file-system configuration-mode example. `nfs crash:` is the documented syntax fragment. A usable NFS service/export and target-specific path semantics are external prerequisites not represented here. Verify the exact target release and platform before using this file-system mapping.",
+    "native": "management file-systems\n   nfs crash:\n"
+  },
+  {
+    "id": "eos-guest-kvm-definition",
+    "feature": "application-hosting",
+    "source": "https://www.arista.com/en/um-eos/eos-command-line-interface-cli",
+    "assumption": "EOS 4.37.1F guest KVM configuration only. The disk image path is a fictional local placeholder and must exist on a supported target before this definition could be used. No `enable` statement is included, so this fragment does not start a guest. KVM availability and resource limits vary by platform.",
+    "native": "virtual-machine LAB-MONITOR\n   disk-image flash:lab-monitor.qcow2 image-format qcow2\n   memory-size 536870912\n"
   }
 ]

@@ -171,10 +171,67 @@ def _match(kind: str, value: object, family: str) -> dict | None:
     return {"kind": kind, "value": parsed} if parsed is not None else None
 
 
+_CUSTOM_MATCHES = {
+    "ipv4": {"source-prefix": "SRC_IP", "destination-prefix": "DST_IP"},
+    "ipv6": {"source-prefix": "SRC_IPV6", "destination-prefix": "DST_IPV6"},
+}
+
+
+def _type_family(row):
+    if not isinstance(row, Mapping) or set(row) != {"name", "matches", "actions", "bind-points"}:
+        raise ConfigError("Malformed SONiC ACL type")
+    if not _safe_name(row["name"]) or row["name"].upper() in {
+        "L3",
+        "L3V6",
+        "L2",
+        "CTRLPLANE",
+        "MIRROR",
+        "MIRRORV6",
+    }:
+        raise ConfigError("Invalid or reserved SONiC ACL type")
+    for key in ("matches", "actions", "bind-points"):
+        values = row[key]
+        if (
+            not isinstance(values, list)
+            or not values
+            or not all(isinstance(v, str) for v in values)
+            or len(values) != len(set(values))
+        ):
+            raise ConfigError("Invalid SONiC ACL type attributes")
+    if row["actions"] != ["PACKET_ACTION"] or set(row["bind-points"]) - {"PORT", "PORTCHANNEL"}:
+        raise ConfigError("Unsupported SONiC ACL type capabilities")
+    for family, matches in _CUSTOM_MATCHES.items():
+        if set(row["matches"]) <= set(matches.values()):
+            return family
+    raise ConfigError("Mixed or unsupported custom ACL type matches")
+
+
+def _validate_type_binding(acl, types):
+    name = acl.get("sonic-type")
+    if not isinstance(name, str) or name not in types or acl["native-platform"] != "sonic":
+        raise ConfigError("Unresolved SONiC ACL type")
+    row = types[name]
+    if _type_family(row) != acl["family"] or not acl.get("ports"):
+        raise ConfigError("SONiC ACL type family or binding mismatch")
+    for port in acl["ports"]:
+        kind = None
+        if isinstance(port, str) and re.fullmatch(r"Ethernet[0-9]+", port):
+            kind = "PORT"
+        if isinstance(port, str) and re.fullmatch(r"PortChannel[1-9][0-9]{0,3}", port):
+            kind = "PORTCHANNEL"
+        if kind not in row["bind-points"]:
+            raise ConfigError("Port incompatible with SONiC ACL type")
+    mapping = _CUSTOM_MATCHES[acl["family"]]
+    for rule in acl["rule"]:
+        if any(mapping.get(m["kind"]) not in row["matches"] for m in rule["match"]):
+            raise ConfigError("Rule exceeds declared SONiC type matches")
+
+
 class FilterNative:
     """Collect one platform's native ACL rows or VyOS set commands."""
 
     def __init__(self):
+        self._types: dict[str, dict] = {}
         self._tables: dict[str, dict] = {}
         self._pending_rules: dict[str, dict] = {}
         self._vyos: dict[str, dict] = {}
@@ -187,6 +244,18 @@ class FilterNative:
             or not isinstance(fields, Mapping)
         ):
             return False
+        if table == "ACL_TABLE_TYPE":
+            if set(fields) != {"MATCHES", "ACTIONS", "BIND_POINTS"} or key in self._types:
+                return False
+            row = {
+                "name": key,
+                "matches": fields["MATCHES"],
+                "actions": fields["ACTIONS"],
+                "bind-points": fields["BIND_POINTS"],
+            }
+            _type_family(row)
+            self._types[key] = row
+            return True
         if table == "ACL_TABLE":
             if not _safe_name(key) or set(fields) - _SONIC_TABLE_FIELDS:
                 return False
@@ -194,6 +263,8 @@ class FilterNative:
             if not isinstance(kind, str):
                 return False
             family = {"L3": "ipv4", "L3V6": "ipv6"}.get(kind)
+            if kind in self._types:
+                family = _type_family(self._types[kind])
             stage = fields.get("stage")
             ports = fields.get("ports", [])
             if family is None or not isinstance(stage, str) or stage not in {"INGRESS", "EGRESS"}:
@@ -213,6 +284,8 @@ class FilterNative:
                 "ports": list(ports),
                 "rule": [],
             }
+            if kind in self._types:
+                current["sonic-type"] = kind
             if "policy_desc" in fields:
                 if not isinstance(fields["policy_desc"], str) or not fields["policy_desc"]:
                     return False
@@ -427,8 +500,13 @@ class FilterNative:
             raise ConfigError("SONiC ACL rule references a missing table")
         if self._vyos and self._tables:
             raise ConfigError("Mixed native ACL platforms")
+        if self._types and not self._tables:
+            raise ConfigError("SONiC ACL type requires an associated table")
         if self._tables:
-            return validate_filters({"access-list": list(self._tables.values())})
+            filters = {"access-list": list(self._tables.values())}
+            if self._types:
+                filters["sonic-table-type"] = list(self._types.values())
+            return validate_filters(filters)
         if self._vyos:
             return validate_filters({"access-list": list(self._vyos.values())})
         return {}
@@ -436,8 +514,20 @@ class FilterNative:
 
 def validate_filters(filters: object) -> dict:
     """Validate the explicit packet-filter sub-tree and return a safe copy."""
-    if not isinstance(filters, Mapping) or set(filters) != {"access-list"}:
+    if not isinstance(filters, Mapping) or set(filters) not in (
+        {"access-list"},
+        {"access-list", "sonic-table-type"},
+    ):
         raise ConfigError("Invalid packet-filter data")
+    types = {}
+    custom = filters.get("sonic-table-type", [])
+    if not isinstance(custom, list):
+        raise ConfigError("Invalid custom ACL types")
+    for definition in custom:
+        _type_family(definition)
+        if definition["name"] in types:
+            raise ConfigError("Duplicate SONiC ACL type")
+        types[definition["name"]] = definition
     rows = filters["access-list"]
     if not isinstance(rows, list):
         raise ConfigError("Invalid packet-filter data")
@@ -455,6 +545,7 @@ def validate_filters(filters: object) -> dict:
             "ports",
             "description",
             "default-action",
+            "sonic-type",
             "rule",
         }
         if set(acl) - allowed:
@@ -567,7 +658,20 @@ def validate_filters(filters: object) -> dict:
                     raise ConfigError("SONiC ICMP types must be numeric")
             validated_rules.append(dict(rule) | {"match": validated_matches})
         copied.append(dict(acl) | {"rule": validated_rules})
-    return {"access-list": copied}
+    referenced = set()
+    for acl in copied:
+        if "sonic-type" in acl:
+            _validate_type_binding(acl, types)
+            referenced.add(acl["sonic-type"])
+    if types.keys() != referenced:
+        raise ConfigError("SONiC ACL type must be used")
+    result = {"access-list": copied}
+    if types:
+        result["sonic-table-type"] = [
+            {"name": r["name"], **{k: list(r[k]) for k in ("matches", "actions", "bind-points")}}
+            for r in custom
+        ]
+    return result
 
 
 def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
@@ -580,11 +684,22 @@ def render(platform: str, filters: object, db: dict | None = None) -> list[str]:
     if platform == "sonic":
         if db is None or not isinstance(db, dict):
             raise ConfigError("SONiC rendering requires a mutable database mapping")
+        for definition in validated.get("sonic-table-type", []):
+            entries = db.setdefault("ACL_TABLE_TYPE", {})
+            name = definition["name"]
+            fields = {
+                "MATCHES": definition["matches"],
+                "ACTIONS": definition["actions"],
+                "BIND_POINTS": definition["bind-points"],
+            }
+            if name in entries and entries[name] != fields:
+                raise ConfigError("Conflicting SONiC ACL type")
+            entries[name] = fields
         table_rows = db.setdefault("ACL_TABLE", {})
         rule_rows = db.setdefault("ACL_RULE", {})
         for acl in validated["access-list"]:
             table = {
-                "type": "L3" if acl["family"] == "ipv4" else "L3V6",
+                "type": acl.get("sonic-type", "L3" if acl["family"] == "ipv4" else "L3V6"),
                 "stage": acl["stage"],
                 "ports": list(acl["ports"]),
             }

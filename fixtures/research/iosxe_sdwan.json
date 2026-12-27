@@ -796,5 +796,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-paths.html",
     "assumption": "Cisco Catalyst SD-WAN Controller only, configured through a CLI add-on profile/template on IOS XE Catalyst SD-WAN 17.5.1a or later. This controls OMP path exchange between Controllers and is not an IOS XE cEdge BGP route-reflector command. Cisco recommends the default (up to 128). Changing the value can trigger a full route database update.",
     "native": "omp\n controller-send-path-limit 128"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-interface",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "Assume a provisioned service VPN and cEdge CLI template. Verify hello and hold timers on the correct VPN interface and confirm Manager preview.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 10 autonomous-system 65020\n  af-interface GigabitEthernet2\n   hello-interval 10\n   hold-time 50\n  exit-af-interface\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-split-horizon",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "The qualified CLI permits split horizon control under af-interface. Disabling it requires a separate loop prevention review.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 20 autonomous-system 65030\n  af-interface GigabitEthernet3\n   no split-horizon\n  exit-af-interface\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-static",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "Static redistribution in base topology requires separate filtering and metric review. No routes were redistributed in a live network.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 30 autonomous-system 65040\n  topology base\n   redistribute static\n  exit-af-topology\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-qualified-unicast",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "The command signature places unicast after the VPN. Check accepted token order and rendering for the exact Manager and cEdge releases.",
+    "native": "router eigrp BRANCH\n address-family ipv4 vrf 40 unicast autonomous-system 65040\n  network 203.0.113.0\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-omp-unicast",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-eigrp-commands.html",
+    "assumption": "The qualified OMP example places unicast before the VRF. Keep all five metric components, especially bandwidth and delay units.",
+    "native": "router eigrp WANEDGE\n address-family ipv4 unicast vrf 50 autonomous-system 65050\n  topology base\n   redistribute omp metric 100000 200 255 1 1492\n  exit-af-topology\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-eigrp-service-dual-stack-tables",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=99",
+    "assumption": "The 26.x routing guide shows both families, table-map with and without filter, and OMP redistribution without an explicit metric. Validate route maps, service VPN and Manager support before interpreting the defaults.",
+    "native": "router eigrp BRANCH\n address-family ipv4 unicast vrf 7 autonomous-system 64512\n  topology base\n   table-map EDGE4 filter\n   redistribute omp\n  exit-af-topology\n exit-address-family\n address-family ipv6 unicast vrf 7 autonomous-system 64513\n  topology base\n   table-map EDGE6\n   redistribute omp\n  exit-af-topology\n exit-address-family\n"
   }
 ]

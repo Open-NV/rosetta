@@ -22,3 +22,5 @@ Recover only the allowlisted `trial.json` in the private `.lab-cache/vyos-macsec
 - [Pinned configuration validation and service activation](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/interfaces_macsec.py)
 - [Pinned VyOS supplicant template](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/data/templates/macsec/wpa_supplicant.conf.j2)
 - [Linux MACsec management](https://man7.org/linux/man-pages/man8/ip-macsec.8.html)
+
+[The first attempt](../../../fixtures/captures/vyos/macsec/trial-1.json) reached the shell but did not confirm the script digest. The shell command passed two unquoted spaces to `echo` and produced a malformed checksum record. This error was reproduced offline. The runner now quotes the record and [tests](../../../tests/opennv/test_vyos_macsec_report.py) verify its separator. The failed attempt provides no MKA or packet evidence.

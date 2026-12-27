@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **105** have primary examples, **50** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **107** have primary examples, **51** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -242,7 +242,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) | — | [Strict 3](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | — | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | — | — | — | Routed, bridged, management, control plane, ingress/egress and detach order |
+| ACL bindings | P | — | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-readback 290](#source-290) · [local-readback 301](#source-301) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Inspect 2](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -267,7 +267,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Classification | P | [local-readback 282](#source-282) · [local-readback 283](#source-283) · [local-readback 284](#source-284) · [local-readback 285](#source-285) · [local-readback 288](#source-288) · [local-readback 293](#source-293) · [local-readback 294](#source-294) | — | [Strict 6](../../fixtures/research/sonic.json#L717) · [Inspect 1](../../fixtures/research/sonic.json#L801) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | P | [local-readback 286](#source-286) · [local-readback 287](#source-287) | — | [Strict 2](../../fixtures/research/sonic.json#L745) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
-| Policing | P | — | [Path](../schema/search.md#match-sonic-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
+| Policing | P | — | [Path](../schema/search.md#match-sonic-policing) | [Inspect 1](../../fixtures/research/sonic.json#L1200) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [local-readback 50](#source-50) · [local-readback 289](#source-289) · [local-readback 295](#source-295) · [local-readback 298](#source-298) · [local-readback 299](#source-299) · [local-readback 300](#source-300) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Strict 1](../../fixtures/research/sonic.json#L199) · [Inspect 5](../../fixtures/research/sonic.json#L766) · [Plan 2](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-sonic-buffers-and-wred) | [Plan 1](../../fixtures/hardware/sonic.json#L21) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-sonic-lossless-ethernet) | [Plan 3](../../fixtures/hardware/sonic.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |

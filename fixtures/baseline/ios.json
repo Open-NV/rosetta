@@ -1004,17 +1004,123 @@
     "syntax_sha256": "b9ce483323becfdac87c21103cad14fc0aa6defb8765f7ce6c644ba23b2092b4",
     "typed": null
   },
+  "ios-eigrp-passive-default": {
+    "native_sha256": "6db82085ea8d687a308a1845225ff6a9542402f9dbfc1e36b69beabbb234dfea",
+    "statements": 4,
+    "syntax_sha256": "e2326b9725b9d6f6a9616e64dd7a132a4df5244d3fe759df56e46fa5333c8b46",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                ],
+                "eigrp-passive": [
+                  {
+                    "name": "GigabitEthernet0/0",
+                    "passive": false
+                  }
+                ],
+                "passive-default": true
+              },
+              "id": "64620",
+              "profile": "ios",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-eigrp-stub": {
     "native_sha256": "8cfef990f503c1b8d09a22af82f81589b69d6fa679fdbeba69834eb66f19ffab",
     "statements": 3,
     "syntax_sha256": "8698b2ea3dbf55d54900d27a1949adecb27820f0d64f6b3eb3ebe552b0e3bc04",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "eigrp-network": [
+                  {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                ],
+                "stub": {
+                  "advertise": [
+                    "connected",
+                    "summary"
+                  ]
+                }
+              },
+              "id": "100",
+              "profile": "ios",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-eigrp-stub-receive": {
+    "native_sha256": "bb65a22c6f908fc312cb5a73b70e7217772a5beaeb4c6345a2f1b6c12921dfde",
+    "statements": 3,
+    "syntax_sha256": "5d344eef9e4cff5f1c361c1f96070f732bf3501d6586a7ab897bcff5db3ba3fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "eigrp-network": [
+                  {
+                    "address": "198.51.100.7",
+                    "wildcard": "0.0.0.0"
+                  }
+                ],
+                "stub": {
+                  "advertise": [
+                    "receive-only"
+                  ]
+                }
+              },
+              "id": "64620",
+              "profile": "ios",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-eigrp-variance": {
     "native_sha256": "7a08938f7b93dbb6cc4e73e64780e155c3017ee0c346706299e61b6ca2177bd1",
     "statements": 3,
     "syntax_sha256": "776fa7f9ead524713dc554e35e621b60809959a8952854faa5d52df01991590f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "maximum-paths": 4,
+                "variance": 2
+              },
+              "id": "100",
+              "profile": "ios",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-epc-buffer-and-point": {
     "native_sha256": "e1006fde0f524e7ec9ee7059aefede000320e7f87159ecd25edd7c7078ab9d64",

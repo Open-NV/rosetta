@@ -1004,8 +1004,8 @@
     "id": "nxos-eigrp-passive-interface",
     "feature": "eigrp",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
-    "assumption": "NX-OS EIGRP passive interface example. Confirm EIGRP instance support and that the interface should not form an adjacency.",
-    "native": "router eigrp LAB\n passive-interface ethernet 1/26"
+    "assumption": "Nexus 9000 NX-OS 10.7(x) documents the passive setting in interface mode. The LAB process and routed interface are prerequisites. Check peer suppression separately.",
+    "native": "interface ethernet 1/26\n ip router eigrp LAB\n ip passive-interface eigrp LAB"
   },
   {
     "id": "nxos-bfd-short-interface",
@@ -1419,5 +1419,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html",
     "assumption": "Nexus 9000 NX-OS 10.7 application-hosting framework example using a fictional app identifier. It enables the feature and declares an app ID only. It does not install, activate, or start an application or configure connectivity. Hardware support is limited to documented Nexus families and line cards. Verify exact SKU and release before use.",
     "native": "feature app-hosting\napp-hosting appid synthetic-observer"
+  },
+  {
+    "id": "nxos-eigrp-ipv6-link",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "Nexus 9000 profile with EIGRP feature and IPv6 enabled separately. Verify instance tag, interface membership and peer address family.",
+    "native": "interface Ethernet1/25\n ipv6 router eigrp CAMPUS6\n ipv6 passive-interface eigrp CAMPUS6\n"
   }
 ]

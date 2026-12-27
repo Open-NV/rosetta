@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **153** have primary examples, **54** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **153** have primary examples, **56** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -160,17 +160,17 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2592) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Inspect 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Inspect 4](../../fixtures/research/nxos.json#L899) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/nxos.json#L1102) · [Inspect 3](../../fixtures/research/nxos.json#L899) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Inspect 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | — | — | [Inspect 4](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Inspect 3](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 2](../../fixtures/research/nxos.json#L941) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L948) · [Inspect 2](../../fixtures/research/nxos.json#L962) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Strict 1](../../fixtures/research/nxos.json#L1165) · [Inspect 3](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Strict 2](../../fixtures/research/nxos.json#L1088) · [Inspect 2](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1003) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1221) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1235) | Regex, AS sets, dotted notation, private AS and ordering |

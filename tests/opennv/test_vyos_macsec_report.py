@@ -109,3 +109,33 @@ print("vyos@vyos:~$ ")
         *START.splitlines(),
         *([] if tail == "verified" else [tail]),
     ]
+
+
+def test_guest_checksum_command_preserves_the_required_separator(tmp_path):
+    """The shell collapses unquoted spaces and would reject a correct probe."""
+    import hashlib
+    import shlex
+
+    line = next(line for line in RUNNER.read_text().splitlines() if "sha256sum -c -" in line)
+    producer = line.split(" && echo ", 1)[1].split(" | sha256sum -c -", 1)[0]
+    digest = hashlib.sha256(b"probe").hexdigest()
+    args = shlex.split(producer.replace(r"\"", '"').replace("$sha", digest))
+    assert " ".join(args) == digest + "  /run/rosetta.py"
+    if shutil.which("sha256sum"):
+        (tmp_path / "probe.py").write_bytes(b"probe")
+        subprocess.run(
+            ["sha256sum", "-c", "-"],
+            cwd=tmp_path,
+            input=(" ".join(args).replace("/run/rosetta.py", "probe.py") + "\n").encode(),
+            check=True,
+            capture_output=True,
+            timeout=3,
+        )
+
+
+def test_incomplete_first_attempt_has_no_counter_claim():
+    import json
+
+    first = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-1.json").read_text())
+    assert first["last_step"] == "shell" and first["reason"] == "incomplete"
+    assert first["status"] == "fail" and "counters" not in first

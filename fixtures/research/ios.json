@@ -1195,5 +1195,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/ir-15-mt-book/bba-pppoe-baa.html",
     "assumption": "Cisco IOS Release 15MT PPPoE BBA profile example. The profile references virtual-template 20 but does not bind the profile to an access interface or enable PPPoE, so it does not by itself initiate subscriber sessions. Platform and release support must be checked.",
     "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
+  },
+  {
+    "id": "ios-eigrp-passive-default",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "Classic IOS process with one exception to the passive default. Verify routing and adjacency on the exact interface.",
+    "native": "router eigrp 64620\n network 192.0.2.0 0.0.0.255\n passive-interface default\n no passive-interface GigabitEthernet0/0\n"
+  },
+  {
+    "id": "ios-eigrp-stub-receive",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
+    "assumption": "Receive-only stub on a single-homed branch. Verify the neighbor sees a stub without local route advertisements.",
+    "native": "router eigrp 64620\n network 198.51.100.7 0.0.0.0\n eigrp stub receive-only\n"
   }
 ]

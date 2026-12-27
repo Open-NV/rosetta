@@ -912,13 +912,141 @@
     "native_sha256": "5e379a0a57636554fb9fb7d7ca6e681addd88d3ad66b22cb27948d3ea18fa341",
     "statements": 5,
     "syntax_sha256": "bc48be876c9070a407359c9ccd76b5c38c8cedce234f98c2834b41e8513e633c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "router-id": "192.0.2.10"
+                  },
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "bandwidth-percent": 50
+                      },
+                      "name": "GigabitEthernet0/0/0/0"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "default"
+                }
+              ],
+              "id": "65010",
+              "profile": "iosxr",
+              "syntax": "iosxr"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-eigrp-link-timers": {
+    "native_sha256": "43ce37ab0b3dd8c06b924f181d03af5ecf67c47c802ac8c92c6b98f6f69cdd58",
+    "statements": 5,
+    "syntax_sha256": "6a25f230feb6c5c56c46bebaa459c7fa2ba2baaa98fd97b0f676ba96290a8a21",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "hello-interval": 8,
+                        "hold-time": 30
+                      },
+                      "name": "GigabitEthernet0/6/0/0"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "default"
+                }
+              ],
+              "id": "65200",
+              "profile": "iosxr",
+              "syntax": "iosxr"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-eigrp-vrf-passive": {
+    "native_sha256": "4acc5da5ecc81da816474e902d0bb2b0fb0171c0b668393f258897cd3bf77662",
+    "statements": 6,
+    "syntax_sha256": "fb571a0d18dbcb2ef4d40bb787e9c75e1142a071034b077fbdcf7be0af962e6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65201
+                  },
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "passive": true
+                      },
+                      "name": "GigabitEthernet0/2/0/0"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "BLUE"
+                }
+              ],
+              "id": "65200",
+              "profile": "iosxr",
+              "syntax": "iosxr"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-eigrp-vrf-v4": {
     "native_sha256": "d8f0a5013d889972162f773b7f96d494d47223293cec530df1aa47e1de404c0e",
     "statements": 6,
     "syntax_sha256": "e0da5ceee982a74325b00fd5d5f7268160b282f76472e492a33f41ce60bdc9e6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 65011,
+                    "router-id": "192.0.2.11"
+                  },
+                  "eigrp-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/1"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": false,
+                  "vrf": "LAB-RED"
+                }
+              ],
+              "id": "65010",
+              "profile": "iosxr",
+              "syntax": "iosxr"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-erspan-gre-tunnel": {
     "native_sha256": "755b4767387ee5aa1fcff395ace98e85ac11aedcfd2ae64bd955635fa6dd2d58",

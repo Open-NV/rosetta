@@ -85,6 +85,7 @@ def validate(candidate):
     from . import (
         bmp,
         dhcp_relay,
+        eigrp,
         fhrp,
         neighbor_discovery,
         ospfv3,
@@ -191,6 +192,9 @@ def validate(candidate):
         if "trunk-allowed" in cfg and allowed_vlans(cfg["trunk-allowed"]) != cfg["trunk-allowed"]:
             raise ConfigError("Use canonical trunk intervals")
     routing = device.get("routing", {})
+    eigrp.validate(
+        routing.get("eigrp-process", []), device.get("interfaces", {}).get("interface", [])
+    )
     for row in routing.get("static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
         if ip(prefix, "network") != prefix:
@@ -280,6 +284,7 @@ KEYS = {
     "scoped-resolver": ("vrf", "address"),
     "log-server": ("address",),
     "access-list": ("name",),
+    "sonic-table-type": ("name",),
     "match": ("kind",),
     "cli-acl": ("family", "name"),
     "access-group": ("family", "direction"),
@@ -297,6 +302,12 @@ KEYS = {
     "ospfv3-process": ("id",),
     "ospfv3-range": ("area", "prefix"),
     "ospfv3-link": ("name",),
+    "eigrp-process": ("id",),
+    "eigrp-family": ("family", "vrf"),
+    "eigrp-network": ("address", "wildcard"),
+    "eigrp-interface": ("name",),
+    "eigrp-passive": ("name",),
+    "nxos-eigrp": ("family",),
     "ospfv2-process": ("id",),
     "passive-interface": ("name",),
     "network-match": ("prefix",),
@@ -345,19 +356,21 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
+            return new
         if member == "ospfv3" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different OSPFv3 interface profiles")
-        if member == "ospfv3-process":
+        if member in {"ospfv3-process", "eigrp-process"}:
             modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
             if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):
-                raise ConfigError("Cannot merge different OSPFv3 process profiles")
+                raise ConfigError("Cannot merge different routing process profiles")
         if member == "voice" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different voice profiles")
         if member == "bmp" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different monitoring profiles")
         if member in {"pfc-priority", "watchdog-priority"}:
             return new
-        if member == "access-list":
+        if member in {"access-list", "sonic-table-type"}:
             existing = {row["name"]: row for row in old}
             if any(row["name"] in existing and row != existing[row["name"]] for row in new):
                 raise ConfigError("Review replacement of native packet filters separately")

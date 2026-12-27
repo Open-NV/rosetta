@@ -747,6 +747,12 @@
     "syntax_sha256": "9f7757d911bceb7ebfd9c78b85d76747c5f30f2a116735969acd86d2d58f7e7e",
     "typed": null
   },
+  "iosxe-c8000v-bundle-boot-variable": {
+    "native_sha256": "199b73e2a601e61a358902dc6b373b41ff249d5a22d5ddf3899f7b5588786724",
+    "statements": 1,
+    "syntax_sha256": "20c2eff7ee60f0957b44e3240be9c112d01ce6b28c9993a2bb455fd945c18459",
+    "typed": null
+  },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
     "statements": 3,
@@ -982,11 +988,153 @@
     "syntax_sha256": "b77b7873ccf60929bceb27e0bd38d132715a39d535b0be8cd78b1093cc389dbe",
     "typed": null
   },
+  "iosxe-eigrp-classic-passive": {
+    "native_sha256": "160538c18e7ce3feb72ec2acc40363a1d70bcdaf87921516c730ba8d4da760a8",
+    "statements": 4,
+    "syntax_sha256": "454d64435aaca955617c82c0fa199279f7367f7b550e28eab3c90805469982a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "config": {
+                "eigrp-network": [
+                  {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                ],
+                "eigrp-passive": [
+                  {
+                    "name": "GigabitEthernet0/1",
+                    "passive": false
+                  }
+                ],
+                "passive-default": true
+              },
+              "id": "64512",
+              "profile": "iosxe",
+              "syntax": "classic"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-eigrp-named": {
     "native_sha256": "ff3c69a2d050d0c7ab2868ecd5a05c9f08bf01b456f8917aca2555a8713fecf0",
     "statements": 5,
     "syntax_sha256": "51dd2c6badce63cd746ac2558b885fcaf176857aa4c10fa989338fca6d660009",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 100,
+                    "eigrp-network": [
+                      {
+                        "address": "192.0.2.0",
+                        "wildcard": "0.0.0.255"
+                      }
+                    ],
+                    "router-id": "192.0.2.1"
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "LAB-EIGRP",
+              "profile": "iosxe",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-eigrp-named-interface": {
+    "native_sha256": "db4b4d8c04cb64cbe4289e32d797f13ca98d756602306bd0984fd5e5f45fb843",
+    "statements": 10,
+    "syntax_sha256": "1fa6e255abf9698a78173467cc2a8ec58452a4f32f5aa7e401fffe7a9ba419dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "config": {
+                    "autonomous-system": 64512,
+                    "eigrp-network": [
+                      {
+                        "address": "192.0.2.0",
+                        "wildcard": "0.0.0.255"
+                      }
+                    ]
+                  },
+                  "eigrp-interface": [
+                    {
+                      "config": {
+                        "passive": true
+                      },
+                      "name": "default"
+                    },
+                    {
+                      "config": {
+                        "passive": false
+                      },
+                      "name": "GigabitEthernet0/1"
+                    }
+                  ],
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "CAMPUS",
+              "profile": "iosxe",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-eigrp-named-topology": {
+    "native_sha256": "15dc9036421ff1448ae6ec002c5ae0b8ea53e2a18651303bcb2e5d81762f1de7",
+    "statements": 7,
+    "syntax_sha256": "390aea4a1b6b06f1830363464343c88aa8e376876c44754647715bca7393efbe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "eigrp-process": [
+            {
+              "eigrp-family": [
+                {
+                  "base-topology": {
+                    "maximum-paths": 4,
+                    "variance": 2
+                  },
+                  "config": {
+                    "autonomous-system": 64515
+                  },
+                  "family": "ipv4",
+                  "unicast": true,
+                  "vrf": "default"
+                }
+              ],
+              "id": "LAB-ECMP",
+              "profile": "iosxe",
+              "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-endpoint-tracking-policy-stub": {
     "native_sha256": "c4ce08ef2d1aa55fef82442c8ed2052d775f69fa1d28582343528c0ea068aafa",
@@ -2091,6 +2239,18 @@
     "native_sha256": "ea64f569c17248ff32a8bb515d3e24c3f7b27799ea0289055f3478bfdc53b0da",
     "statements": 6,
     "syntax_sha256": "610148b41a282ba5dfd110add9491cf6d6939301fbece638c54eb1453ef736ae",
+    "typed": null
+  },
+  "iosxe-pnp-https-backup-ipv6": {
+    "native_sha256": "1a38a0a88d66402ba3e9deb928067baa1b8bad7d1f0777d3ef35c8fa64631698",
+    "statements": 2,
+    "syntax_sha256": "fa51972f252b74fcef2923ac0b051ae66b7c33f273ea8d2905fba7ea65bdb6de",
+    "typed": null
+  },
+  "iosxe-pnp-https-profile": {
+    "native_sha256": "4867d58727512702663b6fee5836c17c1ce61de0bb71bd7be344b842945baf2e",
+    "statements": 2,
+    "syntax_sha256": "bbcfa12dd445400d097515cc549267104b06010dcf2004acc066eb565e277a78",
     "typed": null
   },
   "iosxe-port-security-sticky": {

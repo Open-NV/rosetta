@@ -1367,3 +1367,33 @@ iosxr-nsr-process-failure-switchover|Failure and upgrade behavior
 iosxr-appmgr-peer-addresses|Application hosting
 iosxr-eem-policy-registration|Event automation
 vyos-macsec-software-traffic|MACsec forwarding
+eos-ipfix-sampled-tracker|NetFlow and IPFIX
+eos-ipfix-hardware-tracker|NetFlow and IPFIX
+eos-mvpn-rsvp-p2mp|VPN multicast
+eos-dci-multidomain-vrf|DC interconnect
+eos-file-systems-crash-nfs|File services
+eos-guest-kvm-definition|Application hosting
+iosxe-c8000v-bundle-boot-variable|Boot and upgrade
+iosxe-pnp-https-profile|Zero-touch provisioning
+iosxe-pnp-https-backup-ipv6|Zero-touch provisioning
+vyos-tacacs-disabled-server-endpoint|TACACS+
+vyos-tls-syslog-name-validation|TLS and trust
+vyos-ipv6-ra-zero-router-lifetime|IPv6 first-hop security
+vyos-bng-pppoe-session-policy-timers|BNG and service policies
+vyos-container-log-policy-placeholder|Application hosting
+ios-eigrp-passive-default|EIGRP
+ios-eigrp-stub-receive|EIGRP
+iosxe-eigrp-classic-passive|EIGRP
+iosxe-eigrp-named-interface|EIGRP
+iosxe-eigrp-named-topology|EIGRP
+iosxe-sdwan-eigrp-service-interface|EIGRP
+iosxe-sdwan-eigrp-service-split-horizon|EIGRP
+iosxe-sdwan-eigrp-service-static|EIGRP
+iosxe-sdwan-eigrp-service-qualified-unicast|EIGRP
+iosxe-sdwan-eigrp-service-omp-unicast|EIGRP
+nxos-eigrp-ipv6-link|EIGRP
+iosxr-eigrp-vrf-passive|EIGRP
+iosxr-eigrp-link-timers|EIGRP
+iosxe-sdwan-eigrp-service-dual-stack-tables|EIGRP
+sonic-acl-portchannel-binding|ACL bindings
+sonic-policer-bytes-sr-tcm-profile|Policing

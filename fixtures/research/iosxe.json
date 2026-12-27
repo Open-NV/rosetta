@@ -1314,5 +1314,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-pppoe-baa-xe.html",
     "assumption": "IOS XE 17.x PPPoE BBA profile syntax on supported aggregation routers. The synthetic profile and virtual-template are configured, but the profile is not bound to an access interface and PPPoE is not enabled, so this does not initiate subscriber sessions. Exact platform support and subscriber policy dependencies need validation.",
     "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
+  },
+  {
+    "id": "iosxe-c8000v-bundle-boot-variable",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/access-and-use-the-grub-mode/accessing-and-using-the-grub-mode.html",
+    "assumption": "Cisco Catalyst 8000V IOS XE bundle boot mode. The named .bin image must already be present in local bootflash and must match the device and release. This boot variable takes effect on the next reload. No reload or save command is included.",
+    "native": "boot system bootflash:c8000v-universalk9.17.04.01a.SPA.bin\n"
+  },
+  {
+    "id": "iosxe-pnp-https-profile",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html",
+    "assumption": "Manual IOS XE HTTPS profile. Configure the two named trustpoints and check transport support, server routing and certificate validation against the target release.",
+    "native": "pnp profile LAB-PNP\n transport https ipv4 192.0.2.200 port 443 source GigabitEthernet1 localcert LAB-CLIENT-TP remotecert LAB-SERVER-TP\n"
+  },
+  {
+    "id": "iosxe-pnp-https-backup-ipv6",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/pnp/configuration/xe-16-6/pnp-xe-16-6-book.html",
+    "assumption": "Cisco IOS XE PnP agent profile using a backup HTTPS server address over IPv6. Requires the primary profile and client/server trustpoints, an IPv6 route, and a reachable deployment server. 2001:db8::/32 is documentation space. This does not enable classic ZTP, which starts automatically on supported IOS XE releases.",
+    "native": "pnp profile LAB-PNP\n backup transport https ipv6 2001:db8:100::200 port 443 source GigabitEthernet1 localcert LAB-CLIENT-TP remotecert LAB-SERVER-TP\n"
+  },
+  {
+    "id": "iosxe-eigrp-classic-passive",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html",
+    "assumption": "Autonomous XE routed link with a passive default. Confirm which subnet is active and whether other direct networks should be advertised.",
+    "native": "router eigrp 64512\n network 198.51.100.0 0.0.0.255\n passive-interface default\n no passive-interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "iosxe-eigrp-named-interface",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html",
+    "assumption": "Named address family with an explicit passive default and one active link. Confirm the link is included in the intended instance.",
+    "native": "router eigrp CAMPUS\n address-family ipv4 unicast autonomous-system 64512\n  network 192.0.2.0 0.0.0.255\n  af-interface default\n   passive-interface\n  exit-af-interface\n  af-interface GigabitEthernet0/1\n   no passive-interface\n  exit-af-interface\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-eigrp-named-topology",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html",
+    "assumption": "Use unequal cost load sharing only after checking feasible successors, maximum paths and platform support.",
+    "native": "router eigrp LAB-ECMP\n address-family ipv4 unicast autonomous-system 64515\n  topology base\n   maximum-paths 4\n   variance 2\n  exit-af-topology\n exit-address-family\n"
   }
 ]

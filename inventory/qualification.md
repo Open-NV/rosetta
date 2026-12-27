@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 180 | 29 | 33 | 90 | 57 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 186 | 12 | 13 | 110 | 63 | 0 | 0 | 0 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 77 | 62 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 174 | 15 | 21 | 98 | 55 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 175 | 25 | 28 | 110 | 37 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 171 | 18 | 29 | 93 | 49 | 26 | 3 | 9 |
-| [sonic](platforms/sonic.md) | 166 | 38 | 61 | 54 | 51 | 79 | 0 | 2 |
-| [vyos](platforms/vyos.md) | 163 | 20 | 29 | 93 | 41 | 25 | 0 | 1 |
-| Total | 1417 | 206 | 277 | 725 | 415 | 130 | 3 | 12 |
+| [ios](platforms/ios.md) | 180 | 29 | 33 | 88 | 59 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 186 | 12 | 13 | 109 | 64 | 0 | 0 | 0 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 76 | 63 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 15 | 21 | 96 | 57 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 175 | 25 | 28 | 109 | 38 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 171 | 18 | 24 | 98 | 49 | 26 | 3 | 9 |
+| [sonic](platforms/sonic.md) | 166 | 38 | 59 | 55 | 52 | 79 | 0 | 2 |
+| [vyos](platforms/vyos.md) | 163 | 20 | 24 | 98 | 41 | 26 | 0 | 1 |
+| Total | 1417 | 206 | 265 | 729 | 423 | 131 | 3 | 12 |
 
 Missing, native only and typed example partition the working set. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

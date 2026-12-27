@@ -226,3 +226,57 @@ def test_sonic_acl_ambiguous_values_are_rejected(changes):
     next(iter(rows["ACL_RULE"].values())).update(changes)
     with pytest.raises(ConfigError):
         parse("sonic", json.dumps(rows))
+
+
+def test_custom_acl_capabilities_resolve_before_rule_or_table():
+    from opennv_rosetta import parse, translate
+
+    original = decode_json(fixture("sonic", "sonic-acl-portchannel-binding")["native"])
+    for keys in [list(original), list(reversed(original))]:
+        source = json.dumps({k: original[k] for k in keys})
+        model = parse("sonic", source)
+        assert json.loads(translate("sonic", model)) == original
+        filters = model["opennv-rosetta:device"]["packet-filters"]
+        assert filters["sonic-table-type"] == [
+            {
+                "name": "LAB_PORTCHANNEL_L3",
+                "matches": ["SRC_IP"],
+                "actions": ["PACKET_ACTION"],
+                "bind-points": ["PORTCHANNEL"],
+            }
+        ]
+        assert filters["access-list"][0]["sonic-type"] == "LAB_PORTCHANNEL_L3"
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("MATCHES", ["DST_IP"]),
+        ("MATCHES", ["SRC_IP", "SRC_IPV6"]),
+        ("MATCHES", ["SRC_IP", "SRC_IP"]),
+        ("MATCHES", ["SRC_IP", []]),
+        ("ACTIONS", ["MIRROR_INGRESS_ACTION"]),
+        ("ACTIONS", "PACKET_ACTION"),
+        ("BIND_POINTS", ["PORT"]),
+        ("BIND_POINTS", []),
+        ("EXTRA", ["unknown"]),
+    ],
+)
+def test_custom_acl_rejects_conflicts_and_unsupported_types(key, value):
+    from opennv_rosetta import parse
+
+    db = decode_json(fixture("sonic", "sonic-acl-portchannel-binding")["native"])
+    db["ACL_TABLE_TYPE"]["LAB_PORTCHANNEL_L3"][key] = value
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps(db))
+
+
+def test_custom_acl_requires_referenced_and_satisfied_type():
+    from opennv_rosetta import parse
+
+    db = decode_json(fixture("sonic", "sonic-acl-portchannel-binding")["native"])
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps({"ACL_TABLE_TYPE": db["ACL_TABLE_TYPE"]}))
+    db.pop("ACL_TABLE_TYPE")
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps(db))

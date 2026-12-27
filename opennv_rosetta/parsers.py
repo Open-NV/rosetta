@@ -11,6 +11,7 @@ from . import (
     acl,
     bmp,
     dhcp_relay,
+    eigrp,
     encapsulation,
     fhrp,
     filter_native,
@@ -67,6 +68,7 @@ class Projection:
     wan: dict = field(default_factory=dict)
     overlay: dict = field(default_factory=dict)
     v3_processes: dict = field(default_factory=dict)
+    eigrp_config: eigrp.Projection = field(default_factory=eigrp.Projection)
     ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
@@ -318,6 +320,8 @@ class Projection:
             device.setdefault("routing", {})["xr-gateway"] = list(self.xr_gateways.values())
         if self.v3_processes:
             device.setdefault("routing", {})["ospfv3-process"] = list(self.v3_processes.values())
+        if processes := self.eigrp_config.data():
+            device.setdefault("routing", {})["eigrp-process"] = processes
         if self.ospf_processes:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
@@ -374,6 +378,9 @@ class Projection:
             return self.maps.filters.xr(s)
         if self.maps.active is not None:
             return self.maps.iosxr(s)
+        if (s.parents or (line,))[0].startswith("router eigrp "):
+            self.open_family = None
+            return self.eigrp_config.cli(os, s)
         if self.telephony.cli(os, s):
             self.open_family = None
             return True
@@ -497,7 +504,7 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
-            if ospfv3.interface(os, cfg, line):
+            if eigrp.interface(os, cfg, line) or ospfv3.interface(os, cfg, line):
                 return True
             if os in management.CDP and line in {"cdp enable", "no cdp enable"}:
                 assign(cfg, "cdp-enabled", line == "cdp enable")
@@ -845,7 +852,7 @@ class Projection:
             return True
         if management.sonic(self.system, table, key, fields):
             return True
-        if table in {"ACL_TABLE", "ACL_RULE"}:
+        if table in {"ACL_TABLE_TYPE", "ACL_TABLE", "ACL_RULE"}:
             return self.filters.sonic(table, key, fields)
         if table in {"VXLAN_TUNNEL", "VXLAN_TUNNEL_MAP", "VXLAN_EVPN_NVO"}:
             return True
@@ -958,7 +965,11 @@ def parse(platform, text):
     snapshot = inspect(platform, text)
     project = Projection(platform)
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
-    for index, stmt in enumerate(snapshot.statements):
+    statements = snapshot.statements
+    if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
+        # JSON object ordering cannot determine whether a custom type resolves.
+        statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
+    for index, stmt in enumerate(statements):
         if platform == "iosxr" and (stmt.parents or (stmt.command,))[0] in xr_gateway.ROOTS:
             has_child = index + 1 < len(snapshot.statements) and snapshot.statements[
                 index + 1

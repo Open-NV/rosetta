@@ -39,7 +39,7 @@ expect {
 }
 # The only additional disk is a read-only copy of the tracked guest probe.
 # Verify a private RAM copy before executing it. No key material crosses serial.
-send -- "sudo -n sh -c 'umask 077 && head -c $size /dev/vda > /run/rosetta.py && echo $sha  /run/rosetta.py | sha256sum -c - >/dev/null && echo ROSETTA_READY && exec timeout 320 python3 -I /run/rosetta.py'\r"
+send -- "sudo -n sh -c 'umask 077 && head -c $size /dev/vda > /run/rosetta.py && echo \"$sha  /run/rosetta.py\" | sha256sum -c - >/dev/null && echo ROSETTA_READY && exec timeout 320 python3 -I /run/rosetta.py'\r"
 expect {
     -re {\nROSETTA_READY\r*\n} { puts $out "verified" }
     -re {vyos@[^\r\n]+\$ *$} { exit 1 }

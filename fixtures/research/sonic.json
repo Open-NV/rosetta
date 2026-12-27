@@ -1188,5 +1188,19 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
     "assumption": "The disable branch depends on literal false. Verify existing groups are withdrawn by pimd.",
     "native": "{\n  \"IGMP_INTERFACE_QUERY\": {\n    \"PortChannel10\": {\n      \"enabled\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-portchannel-binding",
+    "feature": "acl-bindings",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Upstream SONiC custom ACL_TABLE_TYPE binding example, narrowed to a PortChannel binding. Requires PortChannel1 to exist and the selected release/ASIC to support the table type, ingress stage, match/action, and LAG binding. The pinned CONFIG_DB YANG/path index does not define ACL_TABLE_TYPE/ACL_TABLE/ACL_RULE, so syntax is documentation-backed but remains unverified by that model. Test on the target image before use.",
+    "native": "{\n  \"ACL_TABLE_TYPE\": {\n    \"LAB_PORTCHANNEL_L3\": {\n      \"MATCHES\": [\n        \"SRC_IP\"\n      ],\n      \"ACTIONS\": [\n        \"PACKET_ACTION\"\n      ],\n      \"BIND_POINTS\": [\n        \"PORTCHANNEL\"\n      ]\n    }\n  },\n  \"ACL_TABLE\": {\n    \"LAB_PORTCHANNEL_ACL\": {\n      \"policy_desc\": \"synthetic L3 policy on one lab port channel\",\n      \"type\": \"LAB_PORTCHANNEL_L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"PortChannel1\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_PORTCHANNEL_ACL|RULE_100\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IP\": \"192.0.2.0/24\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-policer-bytes-sr-tcm-profile",
+    "feature": "policing",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Upstream SONiC CONFIG_DB POLICER profile shape using byte metering and single-rate three-color mode. This is a named profile only and is not attached to a port or ACL. No policing behavior occurs until a supported consumer references it. Meter and action support, units, and resource limits depend on release, SAI, and ASIC. The pinned CONFIG_DB YANG/path index does not include this table, so local model status remains unverified.",
+    "native": "{\n  \"POLICER\": {\n    \"LAB_BYTES_POLICER\": {\n      \"meter_type\": \"bytes\",\n      \"mode\": \"sr_tcm\",\n      \"cir\": \"1000000\",\n      \"cbs\": \"1000000\",\n      \"color\": \"blind\",\n      \"green_packet_action\": \"forward\",\n      \"yellow_packet_action\": \"drop\",\n      \"red_packet_action\": \"drop\"\n    }\n  }\n}"
   }
 ]

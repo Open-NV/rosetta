@@ -223,6 +223,59 @@
       }
     }
   },
+  "sonic-acl-portchannel-binding": {
+    "native_sha256": "baaf36d588acd7d12e081a50c2386af218409482619ecc5426afdbede2c07541",
+    "statements": 3,
+    "syntax_sha256": "15a3f695b62bc69372294ef7e1222b207f0b30938cf6c89610c58f6b1542c46a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic L3 policy on one lab port channel",
+              "family": "ipv4",
+              "name": "LAB_PORTCHANNEL_ACL",
+              "native-platform": "sonic",
+              "ports": [
+                "PortChannel1"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    }
+                  ],
+                  "native-key": "LAB_PORTCHANNEL_ACL|RULE_100",
+                  "priority": 100,
+                  "sequence": 1
+                }
+              ],
+              "sonic-type": "LAB_PORTCHANNEL_L3",
+              "stage": "INGRESS",
+              "style": "standard"
+            }
+          ],
+          "sonic-table-type": [
+            {
+              "actions": [
+                "PACKET_ACTION"
+              ],
+              "bind-points": [
+                "PORTCHANNEL"
+              ],
+              "matches": [
+                "SRC_IP"
+              ],
+              "name": "LAB_PORTCHANNEL_L3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-acl-standard-host-deny": {
     "native_sha256": "bafe11ffaf1a3350a814f4435af945c8d1e13c2f5c0173cba360469e3f3e9f76",
     "statements": 2,
@@ -1837,6 +1890,12 @@
     "native_sha256": "06c37f609bb4c65b5ac051cfd3d8ba7931aa8869474da7c4e0575419f5dfae71",
     "statements": 3,
     "syntax_sha256": "b9b73237c7dd80faebaaf0c59258af24aaaccef086e70ab6ee8d17c8f1a51663",
+    "typed": null
+  },
+  "sonic-policer-bytes-sr-tcm-profile": {
+    "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
+    "statements": 1,
+    "syntax_sha256": "ed6ffe138ccd275df69aa181e8eecdd37fb514abd6acfa220f5f2c6462263e5c",
     "typed": null
   },
   "sonic-policy-aspath": {
