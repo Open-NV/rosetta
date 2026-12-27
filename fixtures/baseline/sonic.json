@@ -534,6 +534,12 @@
     "syntax_sha256": "72633adad31e42140262ce8d331ec177d20e6c77bce4e2903fb11ccaa1a4c4b8",
     "typed": null
   },
+  "sonic-clock-timezone-configdb": {
+    "native_sha256": "0ba0ad8bfa8ee23e0f19ea21e7059d7b28fa528db5c70b6463c7e8690f64855d",
+    "statements": 1,
+    "syntax_sha256": "169cc1dcf87d793b67ed8b3085df1d648910d1e266d38e1a6b6b773647f9aa22",
+    "typed": null
+  },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
     "statements": 1,
@@ -2282,6 +2288,12 @@
     "syntax_sha256": "d47a4f24eec6b52506e22b2df426fdec583e5c5f1a29c4f9141782ba27a53a9e",
     "typed": null
   },
+  "sonic-restconf-listener-port": {
+    "native_sha256": "f3d613a651d4af0a53934b4b40851d4d256fd189a82ae06aa233310575684ffc",
+    "statements": 1,
+    "syntax_sha256": "908def6ae5a11159159baa8edf77d335c2622444b9514a2d0758395c369a0e32",
+    "typed": null
+  },
   "sonic-route-map-deny-statement": {
     "native_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c",
     "statements": 1,
@@ -3002,6 +3014,130 @@
                 "vni": 10010
               },
               "name": "VrfTenantA"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vrrp-dual-vip-v2": {
+    "native_sha256": "62e3f0aab52473ff3ea252a6d1825bba880c1d1f7c91b7330518b3d8962b9f3b",
+    "statements": 1,
+    "syntax_sha256": "fa0711f6811a09d287a0efb6797287fc5e708162c5e8ed2b0b707f453944e07f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-vrrp": [
+            {
+              "advertisement-seconds": 2,
+              "family": "ipv4",
+              "interface": "Vlan100",
+              "preempt": false,
+              "preempt-format": "title-case",
+              "priority": 98,
+              "version": 2,
+              "virtual-address": [
+                "192.0.2.1/24",
+                "192.0.2.2/24"
+              ],
+              "vrid": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vrrp-dual-vip-v6": {
+    "native_sha256": "bb728bef79e671517587e465e6eb53e86ab22100afc30f237e38c176e4793aad",
+    "statements": 1,
+    "syntax_sha256": "7b3ce9b08a0817b7fdb4a7c6f0268a221f3280d17b98cb9f13917b70f30bb134",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-vrrp": [
+            {
+              "family": "ipv6",
+              "interface": "Vlan100",
+              "preempt": true,
+              "priority": 105,
+              "virtual-address": [
+                "2001:db8::2/64",
+                "2001:db8::1/64"
+              ],
+              "vrid": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vrrp-ethernet-v6": {
+    "native_sha256": "8af5da9e559e577f56e1da803b179ae2d4a2d0f1140247fa8fc6553b8ca6d4d2",
+    "statements": 1,
+    "syntax_sha256": "ef632c1496a3f9fc55f5cb0810432472af7f19c4aeba1ebf469e4ea80e6aea03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-vrrp": [
+            {
+              "advertisement-seconds": 1,
+              "family": "ipv6",
+              "interface": "Ethernet4",
+              "preempt": false,
+              "virtual-address": [
+                "2001:db8:1::1/64"
+              ],
+              "vrid": 255
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vrrp-ipv4-configdb": {
+    "native_sha256": "a0cd12d988ec4f389efdbaa95f6610932d07e74554bf82d159726260ab80218b",
+    "statements": 1,
+    "syntax_sha256": "42e44379568d61027c0869a0bbbdb6ef7504257887cceda13d0f6b152e249c8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-vrrp": [
+            {
+              "advertisement-seconds": 1,
+              "family": "ipv4",
+              "interface": "Vlan100",
+              "preempt": true,
+              "priority": 120,
+              "version": 2,
+              "virtual-address": [
+                "192.0.2.254"
+              ],
+              "vrid": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-vrrp-portchannel-v3": {
+    "native_sha256": "96bdffb648608b736b2983a8b22220789d20a42301a8ec8dd483687302a0dba3",
+    "statements": 1,
+    "syntax_sha256": "2f045539e6c8ee63c6003a9583d846cb31aac039bbae66cdf3284da24f6eab28",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-vrrp": [
+            {
+              "family": "ipv4",
+              "interface": "PortChannel002",
+              "preempt": true,
+              "preempt-format": "title-case",
+              "priority": 115,
+              "version": 3,
+              "virtual-address": [
+                "198.51.100.1/25"
+              ],
+              "vrid": 254
             }
           ]
         }

@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **147** have primary examples, **48** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **48** have strict offline cases and **26** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -40,7 +40,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1053) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1179) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1193) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L675) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1046) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |

@@ -1209,5 +1209,26 @@
     "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html",
     "assumption": "Receive-only stub on a single-homed branch. Verify the neighbor sees a stub without local route advertisements.",
     "native": "router eigrp 64620\n network 198.51.100.7 0.0.0.0\n eigrp stub receive-only\n"
+  },
+  {
+    "id": "ios-persistent-autoinstall-network-config",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html",
+    "assumption": "Cisco IOS 15.1S router supporting AutoInstall. It has no usable NVRAM configuration, can obtain bootstrap addressing, and can reach the synthetic TFTP endpoint 192.0.2.200 with the network configuration file present. `service config` takes effect at reload. This record does not reload the device or provide a server-side file.",
+    "native": "service config\nboot network tftp://192.0.2.200/rosetta-network-confg\n"
+  },
+  {
+    "id": "ios-persistent-config-archive",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html",
+    "assumption": "Cisco IOS Release 15S router with a writable flash filesystem. The archive path is a local synthetic filename prefix. The periodic archive preserves configuration checkpoints for a later, separately reviewed rollback operation. No replacement, reload, or save command is included.",
+    "native": "archive\n path flash:rosetta-config\n maximum 5\n time-period 1440\n"
+  },
+  {
+    "id": "ios-persistent-vty-ssh-source-filter",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
+    "assumption": "Cisco IOS router with VTY lines 0 through 15, a previously configured SSH host key, and an existing local or AAA authentication method. ACL 99 permits only the RFC 5737 documentation subnet. Verify the VTY range and substitute the intended management source range before deployment. No account or authentication secret is configured here.",
+    "native": "ip ssh version 2\naccess-list 99 permit 192.0.2.0 0.0.0.255\nline vty 0 15\n access-class 99 in\n transport input ssh\n"
   }
 ]

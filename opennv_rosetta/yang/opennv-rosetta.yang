@@ -816,6 +816,25 @@ module opennv-rosetta {
       }
     }
     container routing {
+      list sonic-vrrp {
+        key "interface family vrid";
+        description
+          "SONiC CONFIG_DB VRRP or VRRP6 instance on an existing interface.
+           Address order, explicit masks and preemption spelling are retained.";
+        leaf interface { type identifier; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf vrid { type uint8 { range "1..255"; } }
+        leaf-list virtual-address {
+          type string { length "2..49"; }
+          min-elements 1;
+          ordered-by user;
+        }
+        leaf version { type uint8 { range "2..3"; } }
+        leaf priority { type uint8 { range "1..254"; } }
+        leaf advertisement-seconds { type uint8 { range "1..255"; } units seconds; }
+        leaf preempt { type boolean; }
+        leaf preempt-format { type enumeration { enum title-case; } }
+      }
       container sonic-frr {
         description
           "SONiC FRR management framework rows, preserving native composite

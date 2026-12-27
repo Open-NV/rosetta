@@ -2096,6 +2096,24 @@
     "syntax_sha256": "5a0eec6122a6629a82a4b64bd5760be6ea0cdb9ff5e7d25d1490e249afce1632",
     "typed": null
   },
+  "ios-persistent-autoinstall-network-config": {
+    "native_sha256": "8a9689d8dd9084e551839e2b0b530a6a42d0ccaca97eec743506bb835a11b979",
+    "statements": 2,
+    "syntax_sha256": "8bb9b4408c20f170f2660fa0b9f4248220750e121c5a395ea1b6cdb679fe63dd",
+    "typed": null
+  },
+  "ios-persistent-config-archive": {
+    "native_sha256": "53a21f00e27eaaf91e48f682db689b22beb15113109b81fba38dc4820a2f963b",
+    "statements": 4,
+    "syntax_sha256": "277a17bfda83dc9ee1ac7f4b2c1242b031777ae35b7b0d4f24f093b9bc0b08da",
+    "typed": null
+  },
+  "ios-persistent-vty-ssh-source-filter": {
+    "native_sha256": "630fd9de885a7b1285026a27d84ddf005c8239c1f07ca1796d156fa0b8e529ef",
+    "statements": 5,
+    "syntax_sha256": "e3620c85ffdd53c96c92a555ef3090d52c78a3509b4224bdcecf94b959e9d9ca",
+    "typed": null
+  },
   "ios-pim-rp": {
     "native_sha256": "c3a4f9257c91b0210743add4a7138cf0abaa4e33fc375cd80fcd9002ab449bb9",
     "statements": 4,

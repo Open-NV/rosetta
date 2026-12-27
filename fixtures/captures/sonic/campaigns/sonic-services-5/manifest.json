@@ -1,0 +1,37 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-services-5",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-acl-portchannel-binding",
+      "status": "passed",
+      "input_sha256": "8efc68043f105df158658f8cd221dafe3c4bdbd21b3a8e95aef8299c92d19903"
+    },
+    {
+      "case_id": "sonic-policer-bytes-sr-tcm-profile",
+      "status": "passed",
+      "input_sha256": "983f8288a3e1aff7fb73dc6da5b687ec5096bd6a2199b75376886eb2bf1909bd"
+    },
+    {
+      "case_id": "sonic-vrrp-ipv4-configdb",
+      "status": "passed",
+      "input_sha256": "e11bf32ada00706121e9b29cf91ca4a3fa61ca807731f77fcba40002fad32f18"
+    },
+    {
+      "case_id": "sonic-restconf-listener-port",
+      "status": "passed",
+      "input_sha256": "c9d7daffa9d039ce484c37b99c754c4f5d3160e3988498f701ef6f064f914b19"
+    },
+    {
+      "case_id": "sonic-clock-timezone-configdb",
+      "status": "passed",
+      "input_sha256": "dd4126c3b4516581fae9485f2a03cdcc043d6d6480045be2e04c0bf62eaf11be"
+    }
+  ]
+}

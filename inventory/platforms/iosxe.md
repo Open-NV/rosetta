@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **173** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -40,11 +40,11 @@ Example links open the first case in each group. Vector includes independent exp
 | SSH | V | — | [Path](../schema/search.md#match-iosxe-ssh) | [Vector 1](../../fixtures/typed/iosxe.json#L1836) · [Strict 1](../../fixtures/research/iosxe.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxe-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxe.json#L444) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxe-file-services) | [Inspect 1](../../fixtures/research/iosxe.json#L1060) | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | [Path](../schema/search.md#match-iosxe-redundancy) | [Plan 1](../../fixtures/hardware/iosxe.json#L75) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Redundancy | H | — | [Path](../schema/search.md#match-iosxe-redundancy) | [Inspect 1](../../fixtures/research/iosxe.json#L1382) · [Plan 1](../../fixtures/hardware/iosxe.json#L75) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Inspect 2](../../fixtures/research/iosxe.json#L1067) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | [Inspect 3](../../fixtures/research/iosxe.json#L1291) | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Inspect 4](../../fixtures/research/iosxe.json#L1291) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-iosxe-licensing) | [Inspect 1](../../fixtures/research/iosxe.json#L1298) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -249,7 +249,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | — | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L941) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L941) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | — | [Path](../schema/search.md#match-iosxe-trustsec) | [Plan 1](../../fixtures/hardware/iosxe.json#L102) | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -316,7 +316,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L183) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1375) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 

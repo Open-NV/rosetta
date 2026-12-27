@@ -1202,5 +1202,54 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md",
     "assumption": "Upstream SONiC CONFIG_DB POLICER profile shape using byte metering and single-rate three-color mode. This is a named profile only and is not attached to a port or ACL. No policing behavior occurs until a supported consumer references it. Meter and action support, units, and resource limits depend on release, SAI, and ASIC. The pinned CONFIG_DB YANG/path index does not include this table, so local model status remains unverified.",
     "native": "{\n  \"POLICER\": {\n    \"LAB_BYTES_POLICER\": {\n      \"meter_type\": \"bytes\",\n      \"mode\": \"sr_tcm\",\n      \"cir\": \"1000000\",\n      \"cbs\": \"1000000\",\n      \"color\": \"blind\",\n      \"green_packet_action\": \"forward\",\n      \"yellow_packet_action\": \"drop\",\n      \"red_packet_action\": \"drop\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-vrrp-ipv4-configdb",
+    "feature": "fhrp-vrrp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+    "assumption": "Upstream SONiC CONFIG_DB VRRP adaptation design, one IPv4 VRRPv2 instance on an already configured Vlan100. The HLD defines VRRP|interface|vrid with vip, priority, adv_interval, version, and pre_empt fields. This is configuration schema evidence, not proof every community image/ASIC ships the implementation. Confirm that the target build includes the VRRP adaptation and that a peer exists before runtime qualification.",
+    "native": "{\"VRRP\":{\"Vlan100|5\":{\"vrid\":\"5\",\"vip\":\"192.0.2.254\",\"priority\":\"120\",\"adv_interval\":\"1\",\"version\":\"2\",\"pre_empt\":\"true\"}}}"
+  },
+  {
+    "id": "sonic-restconf-listener-port",
+    "feature": "restconf",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/Management%20Framework.md",
+    "assumption": "SONiC management-framework CONFIG_DB REST_SERVER schema. This fragment changes only the listener port from the documented default. It does not change authentication, install certificates, enable the service in a build that omits it, or claim broad YANG path coverage. Confirm the management-framework version, RESTCONF availability, and access-control policy on the target image.",
+    "native": "{\"REST_SERVER\":{\"default\":{\"port\":\"8443\"}}}"
+  },
+  {
+    "id": "sonic-clock-timezone-configdb",
+    "feature": "clock",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/OpenConfig_System.md",
+    "assumption": "Upstream SONiC DEVICE_METADATA timezone field using an IANA time-zone database name. The example selects Etc/UTC and changes only the configured zone. It does not set the hardware clock or establish NTP reachability. Confirm the timezone database and transformer behavior in the target SONiC build.",
+    "native": "{\"DEVICE_METADATA\":{\"localhost\":{\"timezone\":\"Etc/UTC\"}}}"
+  },
+  {
+    "id": "sonic-vrrp-dual-vip-v2",
+    "feature": "fhrp-vrrp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+    "assumption": "Upstream adaptation design with a pre-existing routed parent. Check the target build supports this table and accepts explicit prefixes and flag spelling. No tracking, peer election or virtual MAC programming is inferred.",
+    "native": "{\n  \"VRRP\": {\n    \"Vlan100|5\": {\n      \"vrid\": \"5\",\n      \"vip\": \"192.0.2.1/24,192.0.2.2/24\",\n      \"adv_interval\": \"2\",\n      \"priority\": \"98\",\n      \"pre_empt\": \"False\",\n      \"version\": \"2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vrrp-dual-vip-v6",
+    "feature": "fhrp-vrrp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+    "assumption": "Upstream adaptation design with a pre-existing routed parent. Check the target build supports this table and accepts explicit prefixes and flag spelling. No tracking, peer election or virtual MAC programming is inferred.",
+    "native": "{\n  \"VRRP6\": {\n    \"Vlan100|5\": {\n      \"vrid\": \"5\",\n      \"vip\": \"2001:db8::2/64,2001:db8::1/64\",\n      \"priority\": \"105\",\n      \"pre_empt\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vrrp-portchannel-v3",
+    "feature": "fhrp-vrrp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+    "assumption": "Upstream adaptation design with a pre-existing routed parent. Check the target build supports this table and accepts explicit prefixes and flag spelling. No tracking, peer election or virtual MAC programming is inferred.",
+    "native": "{\n  \"VRRP\": {\n    \"PortChannel002|254\": {\n      \"vrid\": \"254\",\n      \"vip\": \"198.51.100.1/25\",\n      \"priority\": \"115\",\n      \"pre_empt\": \"True\",\n      \"version\": \"3\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vrrp-ethernet-v6",
+    "feature": "fhrp-vrrp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md",
+    "assumption": "Upstream adaptation design with a pre-existing routed parent. Check the target build supports this table and accepts explicit prefixes and flag spelling. No tracking, peer election or virtual MAC programming is inferred.",
+    "native": "{\n  \"VRRP6\": {\n    \"Ethernet4|255\": {\n      \"vrid\": \"255\",\n      \"vip\": \"2001:db8:1::1/64\",\n      \"adv_interval\": \"1\",\n      \"pre_empt\": \"false\"\n    }\n  }\n}\n"
   }
 ]

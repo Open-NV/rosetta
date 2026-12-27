@@ -10,7 +10,7 @@ The [feature inventory](../inventory/README.md) distinguishes protocol applicabi
 | IOS XR | Separate router hierarchies, selected interface and group forms, IPv6 link-local autoconfiguration, priority, preempt delay and tracked interfaces | Use the session reader for a single final commit. Strict rendering emits only the candidate. The [ASR 9000 guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html) excludes GLBP on that hardware. |
 | EOS | Shared VRID, IPv4 version selection, explicit IPv4 or IPv6 virtual addresses and named tracking | [The IPv4 version command](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) only selects the IPv4 version. IPv6 runs version 3. Supply tracked objects separately. |
 | VyOS | Named VRRP groups, address/prefix, unicast peer, source, tracking and preemption | [VyOS 1.5](https://docs.vyos.io/en/1.5/configuration/highavailability/) and the pinned rolling path catalog. Verify keepalived behavior separately. |
-| Community SONiC | No native VRRP mapping established | A related table or vendor distribution does not qualify the community image. |
+| Community SONiC | CONFIG_DB VRRP and VRRP6 groups on VLAN, Ethernet or PortChannel interfaces | [Upstream adaptation design](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md). Confirm the image implements this design before use. |
 
 ## Interpretation
 
@@ -21,3 +21,11 @@ The strict subset requires explicit virtual addresses, or XR IPv6 link-local aut
 ## Lab work outstanding
 
 Test each group against a compatible peer with identical virtual IPs and a separate client. Record roles, MAC ownership, reachability and packet loss during uplink failure, preemption delay, restoration and restart. Check both address families independently. For GLBP, exercise multiple clients and compare actual forwarder selection before and after weight changes. A single-guest CLI readback cannot establish these properties.
+
+## SONiC adaptation design
+
+The keyed list `routing/sonic-vrrp` keeps the interface, family and VRID distinct.
+The mandatory `vrid` must match the composite key. Address order and masks survive round trips. The design describes bare addresses and lowercase flags, while its examples include prefixes and title-case flags. Both forms have regression cases.
+The [initial database test](../fixtures/captures/sonic/campaigns/sonic-services-5/sonic-vrrp-ipv4-configdb.json) used one bare IPv4 address. It verifies only the projected fields in Redis.
+
+The profile accepts priority 1–254. Test address ownership, virtual MAC programming and peer failover separately. VRRP6 omits the version selector. For version 3, the profile limits whole-second advertisements to 40 seconds to fit the [12-bit centisecond field](https://www.rfc-editor.org/rfc/rfc9568.html#section-5.2.7). The database design defaults to version 3 when omitted. Track rows and vendor CLI dialects remain outside this adapter.

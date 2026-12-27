@@ -83,3 +83,10 @@ bash lab/sonic/run.sh export-campaign lab/sonic/campaign-research-21.json
 ```
 
 The five independent runs cover 142 cases. In 140 cases, every supplied field matched exactly. The two earlier type differences remain part of the regression suite.
+
+The [five service and policy cases](campaign-services-5.json) returned [five exact CONFIG_DB matches](../../fixtures/captures/sonic/campaigns/sonic-services-5/manifest.json) on the same VS build. They cover a port-channel ACL binding, a byte policer, an IPv4 VRRP instance, the RESTCONF listener port and a timezone. Arbitrary Redis keys can survive this test. Check the target schema, daemons, peer behavior and ASIC programming separately.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-services-5.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-services-5.json
+```

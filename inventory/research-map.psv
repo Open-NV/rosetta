@@ -1400,3 +1400,18 @@ sonic-policer-bytes-sr-tcm-profile|Policing
 nxos-poap-perpetual|Zero-touch provisioning
 nxos-dhcp-local-guest-relay|DHCP relay
 nxos-srte-dynamic-pcep|SR policy and PCEP
+sonic-vrrp-ipv4-configdb|FHRP VRRP
+sonic-restconf-listener-port|RESTCONF
+sonic-clock-timezone-configdb|Clock
+ios-persistent-autoinstall-network-config|Zero-touch provisioning
+ios-persistent-config-archive|Failure and upgrade behavior
+ios-persistent-vty-ssh-source-filter|Remote access
+iosxe-persistent-cns-initial-no-persist|Zero-touch provisioning
+iosxe-persistent-vty-ssh-source-filter|Remote access
+iosxe-persistent-config-archive|Failure and upgrade behavior
+iosxe-persistent-dual-supervisor-sso|Redundancy
+sonic-vrrp-dual-vip-v2|FHRP VRRP
+sonic-vrrp-dual-vip-v6|FHRP VRRP
+sonic-vrrp-portchannel-v3|FHRP VRRP
+sonic-vrrp-ethernet-v6|FHRP VRRP
+eos-select-boot-image|Boot and upgrade

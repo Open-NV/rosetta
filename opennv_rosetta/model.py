@@ -92,6 +92,7 @@ def validate(candidate):
         sonic_frr,
         sonic_qos,
         sonic_routes,
+        sonic_vrrp,
         voice,
         vyos_macsec,
         xr_gateway,
@@ -109,6 +110,7 @@ def validate(candidate):
     validate_management(system)
     if "voice" in device:
         voice.validate(device["voice"])
+    sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
     relay = device.get("dhcp-relay")
@@ -328,6 +330,7 @@ KEYS = {
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "vlan-priority": ("vlan-id",),
+    "sonic-vrrp": ("interface", "family", "vrid"),
     "sonic-ospf-router": ("vrf",),
     "sonic-ospf-area": ("vrf", "area-id"),
     "sonic-ospf-network": ("vrf", "area-id", "prefix"),

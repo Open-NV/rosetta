@@ -2235,6 +2235,30 @@
     "syntax_sha256": "44b2ad7328be4b47010e957153f73e04de1e54edc39605b4ebdae72a31e09ca8",
     "typed": null
   },
+  "iosxe-persistent-cns-initial-no-persist": {
+    "native_sha256": "0af968de53f74cafda78ed2d4b1e092af3452f443d02e32edf9ee262dbf08ba8",
+    "statements": 1,
+    "syntax_sha256": "8bb33a766feed64c4674d90796ab6978db3a5df2055990b20ad0e7005b9c9225",
+    "typed": null
+  },
+  "iosxe-persistent-config-archive": {
+    "native_sha256": "6b2c8e74efad7e1cbab8bdbbf0d7707d92c39d2e8e43b51834f4729b6da8842d",
+    "statements": 4,
+    "syntax_sha256": "c3e8d9a035cb91af8044515a20e37dae877874d56735a90d4fe6ef3ccbffa636",
+    "typed": null
+  },
+  "iosxe-persistent-dual-supervisor-sso": {
+    "native_sha256": "745262fefe55019dbc6bdcdc0e599e870f00764f135bda858279c5fbfea2cc61",
+    "statements": 2,
+    "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
+    "typed": null
+  },
+  "iosxe-persistent-vty-ssh-source-filter": {
+    "native_sha256": "630fd9de885a7b1285026a27d84ddf005c8239c1f07ca1796d156fa0b8e529ef",
+    "statements": 5,
+    "syntax_sha256": "e3620c85ffdd53c96c92a555ef3090d52c78a3509b4224bdcecf94b959e9d9ca",
+    "typed": null
+  },
   "iosxe-pim-rp": {
     "native_sha256": "ea64f569c17248ff32a8bb515d3e24c3f7b27799ea0289055f3478bfdc53b0da",
     "statements": 6,

@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [173](../fixtures/research/ios.json) | 80 | 0 | 126 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [194](../fixtures/research/iosxe.json) | 74 | 0 | 139 |
+| ios | [139](../fixtures/typed/ios.json) | [176](../fixtures/research/ios.json) | 80 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [198](../fixtures/research/iosxe.json) | 74 | 0 | 141 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [120](../fixtures/research/iosxe_sdwan.json) | 79 | 0 | 69 |
 | nxos | [139](../fixtures/typed/nxos.json) | [207](../fixtures/research/nxos.json) | 83 | 0 | 132 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [188](../fixtures/research/iosxr.json) | 36 | 26 | 123 |
-| eos | [118](../fixtures/typed/eos.json) | [170](../fixtures/research/eos.json) | 54 | 0 | 135 |
-| sonic | [91](../fixtures/typed/sonic.json) | [172](../fixtures/research/sonic.json) | 94 | 0 | 99 |
+| eos | [118](../fixtures/typed/eos.json) | [171](../fixtures/research/eos.json) | 54 | 0 | 136 |
+| sonic | [91](../fixtures/typed/sonic.json) | [179](../fixtures/research/sonic.json) | 99 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [177](../fixtures/research/vyos.json) | 51 | 0 | 132 |
 
 ## ios
@@ -192,6 +192,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bng-pppoe-profile | bng-and-service-policies | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/ir-15-mt-book/bba-pppoe-baa.html) |
 | ios-eigrp-passive-default | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-eigrp-stub-receive | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
+| ios-persistent-autoinstall-network-config | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html) |
+| ios-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html) |
+| ios-persistent-vty-ssh-source-filter | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 
 ## iosxe
 
@@ -391,6 +394,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-eigrp-classic-passive | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-named-interface | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-named-topology | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
+| iosxe-persistent-cns-initial-no-persist | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18) |
+| iosxe-persistent-vty-ssh-source-filter | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
+| iosxe-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76) |
+| iosxe-persistent-dual-supervisor-sso | redundancy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19) |
 
 ## iosxe_sdwan
 
@@ -1096,6 +1103,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dci-multidomain-vrf | dc-interconnect | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-configuring-evpn) |
 | eos-file-systems-crash-nfs | file-services | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-guest-kvm-definition | application-hosting | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
+| eos-select-boot-image | boot-and-upgrade | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-switch-booting-commands) |
 
 ## sonic
 
@@ -1273,6 +1281,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-frr-igmp-disable | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 | sonic-acl-portchannel-binding | acl-bindings | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-policer-bytes-sr-tcm-profile | policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-vrrp-ipv4-configdb | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
+| sonic-restconf-listener-port | restconf | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/Management%20Framework.md) |
+| sonic-clock-timezone-configdb | clock | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/OpenConfig_System.md) |
+| sonic-vrrp-dual-vip-v2 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
+| sonic-vrrp-dual-vip-v6 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
+| sonic-vrrp-portchannel-v3 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
+| sonic-vrrp-ethernet-v6 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
 
 ## vyos
 

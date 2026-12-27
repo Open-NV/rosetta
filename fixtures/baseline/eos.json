@@ -1945,6 +1945,12 @@
     "syntax_sha256": "dcd20660b30815bd619bbe0019579705917135439e953497285966f6cb20b4a5",
     "typed": null
   },
+  "eos-select-boot-image": {
+    "native_sha256": "e43497ace722de1f99a2ae178a6e58cd6fb95caa708571ddb666347b66158684",
+    "statements": 1,
+    "syntax_sha256": "cef101baef4cf96e2edca0f06f104ed358749c697800e8f8702a674513de0e3b",
+    "typed": null
+  },
   "eos-sflow": {
     "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",
     "statements": 4,

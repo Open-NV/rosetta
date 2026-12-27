@@ -1188,5 +1188,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-command-line-interface-cli",
     "assumption": "EOS 4.37.1F guest KVM configuration only. The disk image path is a fictional local placeholder and must exist on a supported target before this definition could be used. No `enable` statement is included, so this fragment does not start a guest. KVM availability and resource limits vary by platform.",
     "native": "virtual-machine LAB-MONITOR\n   disk-image flash:lab-monitor.qcow2 image-format qcow2\n   memory-size 536870912\n"
+  },
+  {
+    "id": "eos-select-boot-image",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Select an existing, verified local EOS image for the next boot in an isolated lab. The file name is synthetic. The command does not validate or install an image. Never apply this example to a live switch.",
+    "native": "boot system flash:LAB-EOS.swi\n"
   }
 ]

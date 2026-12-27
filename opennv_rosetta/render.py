@@ -25,6 +25,7 @@ from . import (
     sonic_frr,
     sonic_qos,
     sonic_routes,
+    sonic_vrrp,
     sonic_vxlan,
     voice,
     vyos_macsec,
@@ -322,6 +323,7 @@ def _vyos(system, interfaces, vlans, routing):
 
 def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos):
     result = sonic_qos.render(qos)
+    result.update(sonic_vrrp.render(routing.get("sonic-vrrp", [])))
     result.update(sonic_frr.render(routing.get("sonic-frr", {})))
     if "bmp" in routing:
         result.update(bmp.render(routing["bmp"]))

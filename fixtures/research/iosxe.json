@@ -1356,5 +1356,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html",
     "assumption": "Use unequal cost load sharing only after checking feasible successors, maximum paths and platform support.",
     "native": "router eigrp LAB-ECMP\n address-family ipv4 unicast autonomous-system 64515\n  topology base\n   maximum-paths 4\n   variance 2\n  exit-af-topology\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-persistent-cns-initial-no-persist",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18",
+    "assumption": "Cisco IOS XE Gibraltar 16.11 routing platform supporting the CNS configuration agent. This is a first-boot onboarding command and initiates a connection to the synthetic documentation address 192.0.2.200. A compatible CNS configuration engine is required. `no-persist` suppresses automatic writing of the downloaded configuration to NVRAM. It is documentation-only and is not run by this task.",
+    "native": "cns config initial 192.0.2.200 no-persist\n"
+  },
+  {
+    "id": "iosxe-persistent-vty-ssh-source-filter",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
+    "assumption": "Cisco IOS XE router with VTY lines 0 through 15, a previously configured SSH host key, and an existing local or AAA authentication method. ACL 99 permits only the RFC 5737 documentation subnet. Verify the VTY range and substitute the intended management source range before deployment. No account or authentication secret is configured here.",
+    "native": "ip ssh version 2\naccess-list 99 permit 192.0.2.0 0.0.0.255\nline vty 0 15\n access-class 99 in\n transport input ssh\n"
+  },
+  {
+    "id": "iosxe-persistent-config-archive",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76",
+    "assumption": "Cisco IOS XE 17 router with a writable bootflash filesystem. The local archive uses a synthetic filename prefix and keeps five periodic checkpoints at 24-hour intervals. These checkpoints support later configuration rollback. This fragment does not replace configuration, reload, or copy running configuration to startup configuration.",
+    "native": "archive\n path bootflash:rosetta-config\n maximum 5\n time-period 1440\n"
+  },
+  {
+    "id": "iosxe-persistent-dual-supervisor-sso",
+    "feature": "redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19",
+    "assumption": "Cisco Catalyst 9400 IOS XE 17.18 with the supported dual-supervisor hardware and matching IOS XE images on both supervisors. Entering SSO mode reloads the standby supervisor. This is a hardware-dependent graceful failover configuration, not a supported C8000V or generic virtual-router case.",
+    "native": "redundancy\n mode sso\n"
   }
 ]
