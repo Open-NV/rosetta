@@ -1,0 +1,178 @@
+{
+  "revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "templates": {
+    "ospfd.conf.db.area.j2": "d0213c3a3450e1479b90de2cf2fdd94485a9a03b84ae298e4cf4b703d6aa134e",
+    "ospfd.conf.db.comm_list.j2": "4f54580667c23e219b7e393cdb3afaeb73ff42a936507b1a588ff34522947e9e",
+    "ospfd.conf.db.distributeroute.j2": "500053f9a5f5344c416299bb9398d11879ff7adb2d896b20e8b346bcfd2a9a1b",
+    "ospfd.conf.db.interface.j2": "aeede814b00d1504b074d44879fff9ccb2dda0f9f5ef90d5fa947d0d8f85e7bf",
+    "ospfd.conf.db.policyrange.j2": "12cd399c874c9fb388e0f157270f0131ee148c9400c6e5e9f757a658fa3a0af3",
+    "ospfd.conf.db.vlink.j2": "93be898c3c85c1e7f397d54cf32291ca59b72aafa0bc31c741659a942462abf6",
+    "ospfd.conf.j2": "da5009416e8f7c6a980ce4d598c91346d933b2ea6b56e4b958ffbeaf78ca3cf6"
+  },
+  "cases": {
+    "sonic-frr-router": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "auto-cost reference-bandwidth 100000",
+        "passive-interface default"
+      ]
+    },
+    "sonic-frr-passive-false": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17"
+      ],
+      "hazard": "passive-presence"
+    },
+    "sonic-frr-compatibility": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "default-metric 50",
+        "compatible rfc1583"
+      ]
+    },
+    "sonic-frr-throttle": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "timers throttle spf 40 150 2500"
+      ]
+    },
+    "sonic-frr-lsa-timers": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "timers throttle lsa all 400",
+        "timers lsa min-arrival 250",
+        "refresh timer 1200"
+      ]
+    },
+    "sonic-frr-startup-drain": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "max-metric router-lsa on-startup 300",
+        "max-metric router-lsa on-shutdown 60"
+      ]
+    },
+    "sonic-frr-maintenance": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "max-metric router-lsa administrative"
+      ]
+    },
+    "sonic-frr-distances": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "distance ospf intra-area 109 inter-area 111 external 114"
+      ]
+    },
+    "sonic-frr-global-distance": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "write-multiplier 15",
+        "distance 119"
+      ]
+    },
+    "sonic-frr-stub": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "area 0.0.0.1 stub",
+        "area 0.0.0.1 default-cost 20"
+      ]
+    },
+    "sonic-frr-stub-no-summary": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "area 0.0.0.7 stub no-summary"
+      ]
+    },
+    "sonic-frr-area-filter": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "area 0.0.0.10 filter-list prefix SITE-IN in",
+        "area 0.0.0.10 filter-list prefix SITE-OUT out"
+      ]
+    },
+    "sonic-frr-network": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "network 192.0.2.0/24 area 0.0.0.0"
+      ]
+    },
+    "sonic-frr-range-metric": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "area 0.0.0.10 range 198.51.100.0/24",
+        "area 0.0.0.10 range 198.51.100.0/24 advertise cost 45"
+      ]
+    },
+    "sonic-frr-range-hide": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "area 0.0.0.10 range 203.0.113.0/24",
+        "area 0.0.0.10 range 203.0.113.0/24 not-advertise"
+      ]
+    },
+    "sonic-frr-passive-loopback": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "passive-interface Loopback0"
+      ]
+    },
+    "sonic-frr-vrf-isolation": {
+      "expected": [
+        "router ospf vrf VrfRed",
+        "ospf router-id 192.0.2.1",
+        "network 198.51.100.0/24 area 0.0.0.1",
+        "router ospf vrf VrfBlue",
+        "ospf router-id 192.0.2.2",
+        "network 203.0.113.0/24 area 0.0.0.2"
+      ],
+      "hazard": "vrf-scope"
+    },
+    "sonic-frr-link-ptp": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "interface Ethernet0",
+        "ip ospf area 0.0.0.0",
+        "ip ospf network point-to-point",
+        "ip ospf cost 20",
+        "ip ospf bfd"
+      ]
+    },
+    "sonic-frr-link-broadcast": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "interface Vlan100",
+        "ip ospf network broadcast",
+        "ip ospf priority 0"
+      ]
+    },
+    "sonic-frr-link-address": {
+      "expected": [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "interface Ethernet4",
+        "ip ospf dead-interval 12 192.0.2.9",
+        "ip ospf hello-interval 3 192.0.2.9",
+        "ip ospf retransmit-interval 4 192.0.2.9",
+        "ip ospf transmit-delay 2 192.0.2.9"
+      ]
+    }
+  }
+}

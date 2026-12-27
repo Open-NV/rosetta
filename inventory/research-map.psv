@@ -1332,3 +1332,29 @@ iosxe-sdwan-smart-license-offline-transport|Licensing
 iosxe-sdwan-controller-omp-send-path-limit|OMP
 nxos-smart-license-offline-transport|Licensing
 nxos-app-hosting-declaration|Application hosting
+sonic-frr-router|OSPFv2
+sonic-frr-passive-false|OSPFv2
+sonic-frr-compatibility|OSPFv2
+sonic-frr-throttle|OSPF convergence
+sonic-frr-lsa-timers|OSPF convergence
+sonic-frr-startup-drain|OSPF convergence
+sonic-frr-maintenance|OSPF convergence
+sonic-frr-distances|OSPFv2
+sonic-frr-global-distance|OSPFv2
+sonic-frr-stub|OSPF areas
+sonic-frr-stub-no-summary|OSPF areas
+sonic-frr-area-filter|OSPF areas
+sonic-frr-network|OSPF areas
+sonic-frr-range-metric|OSPF areas
+sonic-frr-range-hide|OSPF areas
+sonic-frr-passive-loopback|OSPF areas
+sonic-frr-vrf-isolation|OSPF areas
+sonic-frr-link-ptp|OSPFv2
+sonic-frr-link-broadcast|OSPFv2
+sonic-frr-link-address|OSPF convergence
+sonic-frr-pim-sm|PIM
+sonic-frr-pim-ecmp|PIM
+sonic-frr-pim-ssm|PIM
+sonic-frr-igmp-v2|IGMP and MLD
+sonic-frr-igmp-v3|IGMP and MLD
+sonic-frr-igmp-disable|IGMP and MLD

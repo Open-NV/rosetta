@@ -1006,5 +1006,187 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
     "assumption": "Assumes an operational aggregate subinterface with outer VLAN 345. Verify the target interface name, encapsulation and next-hop resolution separately.",
     "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.64/26\": {\n      \"nexthop\": \"192.0.2.145\",\n      \"ifname\": \"PortChannel24.345\",\n      \"distance\": \"12\",\n      \"tag\": \"345\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-router",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Assume 100 Gbit reference and passive by default. No active interface exceptions in this fragment.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"auto-cost-reference-bandwidth\": \"100000\",\n      \"passive-interface-default\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-passive-false",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Negative test. The template checks field presence and may enable passive mode even when the value is false.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"passive-interface-default\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-compatibility",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Compare legacy route selection and the default redistribution metric separately. No redistribution implied.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"ospf-rfc1583-compatible\": \"true\",\n      \"default-metric\": \"50\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-throttle",
+    "feature": "ospf-convergence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Static template order differs from the order of fields in the dynamic handler. Verify all three timer positions before enabling.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"spf-throttle-delay\": \"40\",\n      \"spf-initial-delay\": \"150\",\n      \"spf-maximum-delay\": \"2500\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-lsa-timers",
+    "feature": "ospf-convergence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "LSA minimum interval and arrival are in milliseconds. Refresh is in seconds. Verify unsupported ranges on the target.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"lsa-min-interval-timer\": \"400\",\n      \"lsa-min-arrival-timer\": \"250\",\n      \"lsa-refresh-timer\": \"1200\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-startup-drain",
+    "feature": "ospf-convergence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Check both drain timers on a real adjacency before depending on maintenance behavior.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"max-metric-on-startup\": \"300\",\n      \"max-metric-on-shutdown\": \"60\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-maintenance",
+    "feature": "ospf-convergence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "A persistent administrative drain requires a separate restoration plan and observed neighbor routes.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"max-metric-administrative\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-distances",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Class-specific distances are distinct from distance-all. Measure inter-protocol route preference independently.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"distance-intra-area\": \"109\",\n      \"distance-inter-area\": \"111\",\n      \"distance-external\": \"114\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-global-distance",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Global administrative distance applies to OSPF. Confirm event loop write limits for the deployed daemon.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\",\n      \"distance-all\": \"119\",\n      \"write-multiplier\": \"15\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-stub",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2",
+    "assumption": "Stub area with default cost. Verify all area peers agree and that an ABR originates the expected default.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA\": {\n    \"default|0.0.0.1\": {\n      \"stub\": \"true\",\n      \"stub-default-cost\": \"20\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-stub-no-summary",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2",
+    "assumption": "Totally stubby area on the ABR. Verify filtering and the remaining default on a separate receiver.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA\": {\n    \"default|0.0.0.7\": {\n      \"stub-no-summary\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-area-filter",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2",
+    "assumption": "Referenced prefix lists must already exist. Verify direction across the ABR.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA\": {\n    \"default|0.0.0.10\": {\n      \"filter-list-in\": \"SITE-IN\",\n      \"filter-list-out\": \"SITE-OUT\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-network",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Composite network key has no attributes. Verify presence of the empty hash on round trip and interface matching.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA_NETWORK\": {\n    \"default|0.0.0.0|192.0.2.0/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-range-metric",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.policyrange.j2",
+    "assumption": "The template emits the range before its metric. Confirm the advertised ABR metric when component routes exist.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA_POLICY_ADDRESS_RANGE\": {\n    \"default|0.0.0.10|198.51.100.0/24\": {\n      \"metric\": \"45\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-range-hide",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.policyrange.j2",
+    "assumption": "A suppressed range must not gain a metric that implicitly advertises it. Check downstream LSA absence.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA_POLICY_ADDRESS_RANGE\": {\n    \"default|0.0.0.10|203.0.113.0/24\": {\n      \"advertise\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-passive-loopback",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "The all-zero suffix denotes the whole interface. Verify the loopback exists and is included in OSPF.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_ROUTER_PASSIVE_INTERFACE\": {\n    \"default|Loopback0|0.0.0.0\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-vrf-isolation",
+    "feature": "ospf-areas",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2",
+    "assumption": "Negative test. Each network belongs to exactly one VRF. Check for unfiltered child iteration in the upstream template.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"VrfRed\": {\n      \"router-id\": \"192.0.2.1\"\n    },\n    \"VrfBlue\": {\n      \"router-id\": \"192.0.2.2\"\n    }\n  },\n  \"OSPFV2_ROUTER_AREA_NETWORK\": {\n    \"VrfRed|0.0.0.1|198.51.100.0/24\": {},\n    \"VrfBlue|0.0.0.2|203.0.113.0/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-link-ptp",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Interface-wide settings require a routed port and a compatible BFD service. No peer or BFD liveness is inferred.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet0|0.0.0.0\": {\n      \"area-id\": \"0.0.0.0\",\n      \"network-type\": \"POINT_TO_POINT_NETWORK\",\n      \"metric\": \"20\",\n      \"bfd-enable\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-link-broadcast",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Broadcast interface with zero priority should not become DR. Test election after neighbor bringup.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Vlan100|0.0.0.0\": {\n      \"network-type\": \"BROADCAST_NETWORK\",\n      \"priority\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-link-address",
+    "feature": "ospf-convergence",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "The address suffix scopes the four explicit timers. Confirm the local IP exists and peer hello and dead intervals agree.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet4|192.0.2.9\": {\n      \"dead-interval\": \"12\",\n      \"hello-interval\": \"3\",\n      \"retransmission-interval\": \"4\",\n      \"transmit-delay\": \"2\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-pim-sm",
+    "feature": "pim",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "The handler splits family and interface. Lowercase ipv4 is inferred. Verify BFD integration and DR election with pimd enabled.",
+    "native": "{\n  \"PIM_INTERFACE\": {\n    \"default|ipv4|Ethernet0\": {\n      \"mode\": \"sm\",\n      \"dr-priority\": \"200\",\n      \"bfd-enabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-pim-ecmp",
+    "feature": "pim",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "IPv4 AF token is inferred. Require equal-cost RPF routes and test rebalance after removal of one path.",
+    "native": "{\n  \"PIM_GLOBALS\": {\n    \"default|ipv4\": {\n      \"ecmp-enabled\": \"true\",\n      \"ecmp-rebalance-enabled\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-pim-ssm",
+    "feature": "pim",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "Assume VrfBlue and the SSM prefix list exist. Check the inferred AF token against the deployed management client.",
+    "native": "{\n  \"PIM_GLOBALS\": {\n    \"VrfBlue|ipv4\": {\n      \"ssm-ranges\": \"SSM-LAB\",\n      \"join-prune-interval\": \"55\",\n      \"keep-alive-timer\": \"200\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-igmp-v2",
+    "feature": "igmp-and-mld",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "Use the bare interface key consumed by the handler. Check version two query units on the wire. No MLD coverage.",
+    "native": "{\n  \"IGMP_INTERFACE_QUERY\": {\n    \"Vlan20\": {\n      \"enabled\": \"true\",\n      \"version\": \"2\",\n      \"query-interval\": \"100\",\n      \"query-max-response-time\": \"80\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-igmp-v3",
+    "feature": "igmp-and-mld",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "Assume an IPv4 multicast receiver. Verify source-specific join and leave timers. Does not establish MLD support.",
+    "native": "{\n  \"IGMP_INTERFACE_QUERY\": {\n    \"Ethernet8\": {\n      \"enabled\": \"true\",\n      \"version\": \"3\",\n      \"last-member-query-count\": \"3\",\n      \"last-member-query-interval\": \"12\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-frr-igmp-disable",
+    "feature": "igmp-and-mld",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py",
+    "assumption": "The disable branch depends on literal false. Verify existing groups are withdrawn by pimd.",
+    "native": "{\n  \"IGMP_INTERFACE_QUERY\": {\n    \"PortChannel10\": {\n      \"enabled\": \"false\"\n    }\n  }\n}\n"
   }
 ]

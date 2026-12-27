@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [139](../fixtures/typed/nxos.json) | [203](../fixtures/research/nxos.json) | 77 | 0 | 129 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [178](../fixtures/research/iosxr.json) | 32 | 26 | 116 |
 | eos | [118](../fixtures/typed/eos.json) | [164](../fixtures/research/eos.json) | 54 | 0 | 131 |
-| sonic | [91](../fixtures/typed/sonic.json) | [144](../fixtures/research/sonic.json) | 67 | 0 | 92 |
+| sonic | [91](../fixtures/typed/sonic.json) | [170](../fixtures/research/sonic.json) | 93 | 0 | 97 |
 | vyos | [85](../fixtures/typed/vyos.json) | [171](../fixtures/research/vyos.json) | 50 | 0 | 126 |
 
 ## ios
@@ -1211,6 +1211,32 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-static-svi-bfd | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-static-vrf-ecmp | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-static-tagged-uplink | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-frr-router | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-passive-false | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-compatibility | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-throttle | ospf-convergence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-lsa-timers | ospf-convergence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-startup-drain | ospf-convergence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-maintenance | ospf-convergence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-distances | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-global-distance | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-stub | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2) |
+| sonic-frr-stub-no-summary | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2) |
+| sonic-frr-area-filter | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.area.j2) |
+| sonic-frr-network | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-range-metric | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.policyrange.j2) |
+| sonic-frr-range-hide | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.policyrange.j2) |
+| sonic-frr-passive-loopback | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-vrf-isolation | ospf-areas | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.comm_list.j2) |
+| sonic-frr-link-ptp | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-frr-link-broadcast | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-frr-link-address | ospf-convergence | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-frr-pim-sm | pim | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-frr-pim-ecmp | pim | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-frr-pim-ssm | pim | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-frr-igmp-v2 | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-frr-igmp-v3 | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
+| sonic-frr-igmp-disable | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 
 ## vyos
 

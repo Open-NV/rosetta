@@ -88,6 +88,7 @@ def validate(candidate):
         fhrp,
         neighbor_discovery,
         ospfv3,
+        sonic_frr,
         sonic_qos,
         sonic_routes,
         voice,
@@ -107,6 +108,7 @@ def validate(candidate):
     validate_management(system)
     if "voice" in device:
         voice.validate(device["voice"])
+    sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
     relay = device.get("dhcp-relay")
     if relay:
@@ -315,6 +317,15 @@ KEYS = {
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "vlan-priority": ("vlan-id",),
+    "sonic-ospf-router": ("vrf",),
+    "sonic-ospf-area": ("vrf", "area-id"),
+    "sonic-ospf-network": ("vrf", "area-id", "prefix"),
+    "sonic-ospf-range": ("vrf", "area-id", "prefix"),
+    "sonic-ospf-passive": ("vrf", "interface", "address"),
+    "sonic-ospf-link": ("interface", "address"),
+    "sonic-pim-global": ("vrf", "family"),
+    "sonic-pim-link": ("vrf", "family", "interface"),
+    "sonic-igmp-query": ("interface",),
     "qos-map": ("kind", "name"),
     "map-entry": ("input",),
     "qos-binding": ("port",),

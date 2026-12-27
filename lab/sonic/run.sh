@@ -12,6 +12,7 @@ CONTAINER_PATH="${CACHE_ROOT}/sonic-container.id"
 CASE_ROOT="$CACHE_ROOT"
 DOCKER_COMMAND_DEADLINE="${DOCKER_COMMAND_DEADLINE:-30}"
 OWNED_CONTAINER_ID=''
+OSPF_RENDER=0
 RUN_TOKEN="$(date +%s)-$$-${RANDOM}"
 
 usage() {
@@ -333,6 +334,11 @@ PY_EXTRACT
     write_case_failure "$fixture_id" "$result_path" configgen-readback-failed
     return 1
   fi
+  if [[ "$OSPF_RENDER" == 1 ]] && grep -Fqx "$fixture_id" "$CASE_ROOT/ospf-ids"; then
+    if ! docker_call exec "$cid" timeout 30s sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2 >"$CASE_ROOT/$fixture_id.ospf"; then
+      touch "$CASE_ROOT/$fixture_id.error"
+    fi
+  fi
   python3 lab/sonic/verify_readback.py "$fixture_id" "$payload" "$readback_path" "$result_path"
 }
 
@@ -429,6 +435,9 @@ PY_SAFE_FIXTURES
   trap 'exit 131' QUIT
   start_container
   db_start
+  if [[ "$OSPF_RENDER" == 1 ]]; then
+    docker_call cp "$CASE_ROOT/ospfd" "$(require_running_container):/tmp/ospfd"
+  fi
   local failures=0
   local -a results=()
   for fixture in "${fixtures[@]}"; do
@@ -454,6 +463,9 @@ report = {'cases': cases, 'passed': sum(c['status'] == 'passed' for c in cases),
 (root / 'sonic-probe-summary.json').write_text(json.dumps(report, indent=2) + '\n')
 print(f"Saved per-case reports and sonic-probe-summary.json ({report['passed']} passed, {report['failed']} failed).")
 PY_SUMMARY
+  if [[ "$OSPF_RENDER" == 1 ]]; then
+    python3 lab/sonic/ospf_templates.py summarize "$CASE_ROOT" || return 1
+  fi
   [[ "$failures" -eq 0 ]] || return 1
   echo 'Probe complete; EXIT trap will remove the owned container by ID.'
 }
@@ -513,6 +525,10 @@ PY_CAMPAIGN_PLAN
   )" || return 1
   [[ -n "$ids" ]] || { echo 'Campaign has no fixture IDs.' >&2; return 1; }
   mkdir -p "$CASE_ROOT"
+  if [[ "$campaign_id" == sonic-frr-26 ]]; then
+    OSPF_RENDER=1
+    python3 lab/sonic/ospf_templates.py prepare "$CASE_ROOT"
+  fi
   local -a campaign_ids=()
   while IFS= read -r fixture; do [[ -n "$fixture" ]] && campaign_ids+=("$fixture"); done <<< "$ids"
   echo "Running campaign from $spec with ${#campaign_ids[@]} fixed fixture IDs."

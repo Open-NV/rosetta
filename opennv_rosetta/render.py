@@ -21,6 +21,7 @@ from . import (
     route_map,
     sdwan,
     sonic,
+    sonic_frr,
     sonic_qos,
     sonic_routes,
     sonic_vxlan,
@@ -318,6 +319,7 @@ def _vyos(system, interfaces, vlans, routing):
 
 def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos):
     result = sonic_qos.render(qos)
+    result.update(sonic_frr.render(routing.get("sonic-frr", {})))
     if "bmp" in routing:
         result.update(bmp.render(routing["bmp"]))
     if filters:
@@ -502,6 +504,8 @@ def translate(platform, candidate):
             raise ConfigError("Target discard behavior requires an explicit mapping")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
+    if "sonic-frr" in args[3] and platform != "sonic":
+        raise ConfigError("FRR management rows require the SONiC renderer")
     if "sonic-qos" in device and platform != "sonic":
         raise ConfigError("QoS maps require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":

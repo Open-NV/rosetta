@@ -20,6 +20,7 @@ from . import (
     ospfv3,
     sdwan,
     sonic,
+    sonic_frr,
     sonic_qos,
     sonic_routes,
     sonic_vxlan,
@@ -84,6 +85,7 @@ class Projection:
     peers: dict = field(default_factory=dict)
     peer_families: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
+    frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
@@ -268,6 +270,8 @@ class Projection:
             for row in relay.get("relay", []):
                 row["family"] = "ipv4" if row["family"] == 4 else "ipv6"
             device["dhcp-relay"] = relay
+        if self.frr:
+            device.setdefault("routing", {})["sonic-frr"] = self.frr
         if self.qos:
             device["sonic-qos"] = self.qos
         if filters := self.filters.data():
@@ -823,6 +827,8 @@ class Projection:
             return False
         if table == "BMP":
             return self.monitoring.sonic(key, fields)
+        if sonic_frr.consume(self.frr, table, key, fields):
+            return True
         if sonic_qos.consume(self.qos, table, key, fields):
             return True
         vxlan_tables = {

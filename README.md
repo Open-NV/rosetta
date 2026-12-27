@@ -25,6 +25,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
+- [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [SONiC static routes](docs/sonic-routes.md) covers positional next hops, VRF lookups, tags, distances, BFD and advertisement flags.
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.

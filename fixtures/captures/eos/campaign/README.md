@@ -10,6 +10,7 @@ Each report records a fresh isolated guest using the same verified [archive](../
 | [4](trial-4.json) | 8 of 9 | Both simple prefix-based permit rules matched. The alternative IPv4 binding spelling was also rejected. The IPv6 attachment was skipped. |
 | [5](trial-5.json) | 9 of 13 | Both inbound ACL bindings failed independently. The named standard community syntax was rejected. The AS-path list definition missed its exact expected line although the route-map reference matched. |
 | [6](trial-6.json) | 11 of 13 | Both BGP filters and their route maps matched. Independent IPv4 and IPv6 inbound bindings on Vlan110 were rejected again. |
+| [7](trial-7.json) | 13 of 16 | Both ACLs bound to routed Ethernet2. The same inbound commands were unavailable on Vlan110. Ethernet2 setup accepted `no shutdown` but the line was absent from readback. |
 
 The command arrays distinguish attempted, accepted, rejected and skipped steps. Expected and observed statements are tracked separately. A prompt mismatch is a runner issue and cannot establish that the guest rejected syntax. The reader matches a line only under the expected parent. The saved representation omits indentation and retains the order of matching lines. [Replay tests](../../../../tests/opennv/test_eos_live_replay.py) restore this limited hierarchy for candidate comparison and require a round trip for every matching case.
 

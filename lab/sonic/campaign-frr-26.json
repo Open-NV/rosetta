@@ -1,0 +1,47 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-frr-26",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-frr-router",
+    "sonic-frr-passive-false",
+    "sonic-frr-compatibility",
+    "sonic-frr-throttle",
+    "sonic-frr-lsa-timers",
+    "sonic-frr-startup-drain",
+    "sonic-frr-maintenance",
+    "sonic-frr-distances",
+    "sonic-frr-global-distance",
+    "sonic-frr-stub",
+    "sonic-frr-stub-no-summary",
+    "sonic-frr-area-filter",
+    "sonic-frr-network",
+    "sonic-frr-range-metric",
+    "sonic-frr-range-hide",
+    "sonic-frr-passive-loopback",
+    "sonic-frr-vrf-isolation",
+    "sonic-frr-link-ptp",
+    "sonic-frr-link-broadcast",
+    "sonic-frr-link-address",
+    "sonic-frr-pim-sm",
+    "sonic-frr-pim-ecmp",
+    "sonic-frr-pim-ssm",
+    "sonic-frr-igmp-v2",
+    "sonic-frr-igmp-v3",
+    "sonic-frr-igmp-disable"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

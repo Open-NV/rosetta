@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **100** have primary examples, **45** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **105** have primary examples, **50** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -162,10 +162,10 @@ Example links open the first case in each group. Vector includes independent exp
 | BFD | P | [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | — | — | — | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
-| OSPFv2 | V | — | — | — | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv2 | V | — | — | [Strict 7](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | P | — | — | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | P | — | — | — | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF areas | P | — | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | P | — | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | P | — | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 321](#source-321) | — | [Inspect 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
@@ -199,9 +199,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | P | — | — | — | Version, source filters, joins, querier, timers, last member and groups |
+| IGMP and MLD | P | — | — | [Strict 3](../../fixtures/research/sonic.json#L1172) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | — | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | P | — | — | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| PIM | P | — | — | [Strict 3](../../fixtures/research/sonic.json#L1151) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from lab.eos.campaign.validate_report import InvalidReport, validate_report
 from opennv_rosetta import ConfigError, parse, translate
 from opennv_rosetta.render import normalized
 
@@ -91,12 +92,13 @@ def test_evidence_counts_rejections_as_failures_even_when_other_cases_passed():
         8,
         9,
         11,
+        13,
     ]
     for index, trial in enumerate(REPORTS):
         assert trial["network_mode"] == "none"
         assert trial["raw_cli_output_retained"] is False
         assert trial["overall_status"] == "mismatches"
-        assert len(trial["cases"]) == (9 if index < 4 else 13)
+        assert len(trial["cases"]) == [9, 9, 9, 9, 13, 13, 16][index]
         for case in trial["cases"]:
             assert set(case["readback"]) <= set(case["expected_readback"])
             assert set(case["missing"]) == set(case["expected_readback"]) - set(case["readback"])
@@ -137,3 +139,31 @@ def test_eos_filter_corrections_reach_running_config_without_masking_svi_failure
         "ip as-path access-list CAMPAIGN-AS permit _64513_ any"
         in cases["as-path-filter"]["readback"]
     )
+
+
+def test_same_inbound_acls_differ_by_interface_context():
+    cases = {c["id"]: c for c in REPORTS[6]["cases"]}
+    assert cases["routed-port-setup"]["status"] == "readback_mismatch"
+    assert cases["routed-port-setup"]["missing"] == ["no shutdown"]
+    for family, svi_id in (("ipv4", "svi-acl-filters"), ("ipv6", "svi-acl-ipv6")):
+        svi = cases[svi_id]
+        routed = cases["routed-port-acl-" + family]
+        assert routed["status"] == "passed"
+        assert routed["readback"] == ["interface Ethernet2", svi["failed_command"]]
+        assert svi["readback"] == ["interface Vlan110"]
+        rejected = svi["commands"][svi["failed_command_index"]]
+        assert rejected["status"] == "cli_rejected"
+        assert rejected["cli_reason"] == "unavailable_command"
+        assert rejected["attempts"] == 3
+
+
+def test_current_campaign_allowlist_rejects_unplanned_report_fields(tmp_path):
+    summary = validate_report(BASE / "trial-7.json")
+    assert len(summary) == 16
+    assert all(row[-1] == "roundtrip" for row in summary)
+    report = json.loads((BASE / "trial-7.json").read_text())
+    report["cases"][0]["commands"][0]["debug"] = "unrecognized"
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report))
+    with pytest.raises(InvalidReport):
+        validate_report(path)

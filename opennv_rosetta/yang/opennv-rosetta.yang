@@ -767,6 +767,126 @@ module opennv-rosetta {
       }
     }
     container routing {
+      container sonic-frr {
+        description
+          "SONiC FRR management framework rows, preserving native composite
+           keys and the distinction between absent and explicit values.";
+        list sonic-ospf-router {
+          key "vrf";
+          leaf vrf { type identifier; }
+          container config {
+            leaf router-id { type ip-literal; }
+            leaf passive-interface-default { type boolean; }
+            leaf ospf-rfc1583-compatible { type boolean; }
+            leaf max-metric-administrative { type boolean; }
+            leaf max-metric-on-shutdown { type uint8 { range "5..100"; } units seconds; }
+            leaf max-metric-on-startup { type uint32 { range "5..86400"; } units seconds; }
+            leaf auto-cost-reference-bandwidth { type uint32 { range "1..4294967"; } units Mbps; }
+            leaf write-multiplier { type uint8 { range "1..100"; } }
+            leaf lsa-refresh-timer { type uint16 { range "10..1800"; } units seconds; }
+            leaf lsa-min-arrival-timer { type uint16 { range "0..60000"; } units milliseconds; }
+            leaf lsa-min-interval-timer { type uint16 { range "0..5000"; } units milliseconds; }
+            leaf spf-initial-delay { type uint32 { range "0..600000"; } units milliseconds; }
+            leaf spf-maximum-delay { type uint32 { range "0..600000"; } units milliseconds; }
+            leaf spf-throttle-delay { type uint32 { range "0..600000"; } units milliseconds; }
+            leaf default-metric { type uint32 { range "0..16777214"; } }
+            leaf distance-all { type uint8 { range "1..255"; } }
+            leaf distance-external { type uint8 { range "1..255"; } }
+            leaf distance-inter-area { type uint8 { range "1..255"; } }
+            leaf distance-intra-area { type uint8 { range "1..255"; } }
+          }
+        }
+        list sonic-ospf-area {
+          key "vrf area-id";
+          leaf vrf { type identifier; }
+          leaf area-id { type ip-literal; }
+          container config {
+            leaf stub { type boolean; }
+            leaf stub-no-summary { type boolean; }
+            leaf stub-default-cost { type uint32 { range "0..16777215"; } }
+            leaf import-list { type identifier; }
+            leaf export-list { type identifier; }
+            leaf filter-list-in { type identifier; }
+            leaf filter-list-out { type identifier; }
+          }
+        }
+        list sonic-ospf-network {
+          key "vrf area-id prefix";
+          leaf vrf { type identifier; }
+          leaf area-id { type ip-literal; }
+          leaf prefix { type prefix; }
+        }
+        list sonic-ospf-range {
+          key "vrf area-id prefix";
+          leaf vrf { type identifier; }
+          leaf area-id { type ip-literal; }
+          leaf prefix { type prefix; }
+          container config {
+            leaf advertise { type boolean; }
+            leaf metric { type uint32 { range "0..16777215"; } }
+          }
+        }
+        list sonic-ospf-passive {
+          key "vrf interface address";
+          leaf vrf { type identifier; }
+          leaf interface { type identifier; }
+          leaf address { type ip-literal; }
+        }
+        list sonic-ospf-link {
+          key "interface address";
+          leaf interface { type identifier; }
+          leaf address { type ip-literal; }
+          container config {
+            leaf vrf-name { type identifier; }
+            leaf area-id { type ip-literal; }
+            leaf metric { type uint16 { range "1..65535"; } }
+            leaf priority { type uint8; }
+            leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
+            leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+            leaf retransmission-interval { type uint16 { range "1..65535"; } units seconds; }
+            leaf transmit-delay { type uint16 { range "1..65535"; } units seconds; }
+            leaf bfd-enable { type boolean; }
+            leaf network-type {
+              type enumeration { enum POINT_TO_POINT_NETWORK; enum BROADCAST_NETWORK; }
+            }
+          }
+        }
+        list sonic-pim-global {
+          key "vrf family";
+          leaf vrf { type identifier; }
+          leaf family { type enumeration { enum ipv4; } }
+          container config {
+            leaf join-prune-interval { type uint16 { range "1..65535"; } units seconds; }
+            leaf keep-alive-timer { type uint16 { range "1..65535"; } units seconds; }
+            leaf ssm-ranges { type identifier; }
+            leaf ecmp-enabled { type boolean; }
+            leaf ecmp-rebalance-enabled { type boolean; }
+          }
+        }
+        list sonic-pim-link {
+          key "vrf family interface";
+          leaf vrf { type identifier; }
+          leaf family { type enumeration { enum ipv4; } }
+          leaf interface { type identifier; }
+          container config {
+            leaf mode { type enumeration { enum sm; } mandatory true; }
+            leaf dr-priority { type uint32; }
+            leaf bfd-enabled { type boolean; }
+          }
+        }
+        list sonic-igmp-query {
+          key "interface";
+          leaf interface { type identifier; }
+          container config {
+            leaf enabled { type boolean; }
+            leaf version { type uint8 { range "2..3"; } }
+            leaf query-interval { type uint16 { range "1..1800"; } units seconds; }
+            leaf query-max-response-time { type uint8 { range "10..250"; } units deciseconds; }
+            leaf last-member-query-count { type uint8 { range "1..255"; } }
+            leaf last-member-query-interval { type uint8 { range "1..255"; } units deciseconds; }
+          }
+        }
+      }
       container bmp {
         presence "Explicit monitoring settings";
         description
