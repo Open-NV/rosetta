@@ -593,6 +593,82 @@
       }
     }
   },
+  "iosxe-sdwan-cedge-vrrp-ipv4": {
+    "native_sha256": "66fc24011721c901be11624701e075de2810c9afcda7e85c8d81fd7f27a28619",
+    "statements": 8,
+    "syntax_sha256": "417d533af48325d158d5bf22ad942d858462100e5214705114061000c5c80d03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "advertisement-ms": 1000,
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/2",
+                "vrf": "LAB-VRF"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-cedge-vrrp-ipv6": {
+    "native_sha256": "c3513daf7d46553082eefe020959e55236ae439b4b9d2c69294be7e2245bffcb",
+    "statements": 8,
+    "syntax_sha256": "ac0e057afd4662f19e8c437acf1c3301a33b1c93ff942b4e819928b49d62c9c9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:40::2/64"
+                ],
+                "gateway-group": [
+                  {
+                    "additional-address": [
+                      "2001:db8:40::1/64"
+                    ],
+                    "address-family-mode": true,
+                    "family": "ipv6",
+                    "group-id": 40,
+                    "ipv6-address": "fe80::40",
+                    "preempt": true,
+                    "preempt-delay": 20,
+                    "priority": 110,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/3",
+                "vrf": "LAB-VRF"
+              },
+              "name": "GigabitEthernet0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-cli-addon-description": {
     "native_sha256": "657f32de23d7b90cd24be4bc8b36cb1a4fbd006183dea6b770c152b7b3ad5f6b",
     "statements": 3,

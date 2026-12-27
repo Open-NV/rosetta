@@ -1896,6 +1896,62 @@
     }
   },
   {
+    "id": "vrrp-1",
+    "native": "interface GigabitEthernet2\n vrrp 1 address-family ipv4\n  address 192.0.2.1 primary\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 1,
+                    "ipv4-address": "192.0.2.1",
+                    "address-family-mode": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-255",
+    "native": "interface GigabitEthernet2\n vrrp 255 address-family ipv4\n  address 192.0.2.1 primary\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "ipv4-address": "192.0.2.1",
+                    "address-family-mode": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "system\n host-name edge-01\n",
     "expected": {

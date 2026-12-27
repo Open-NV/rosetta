@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [117](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 38 | 0 | 31 |
-| iosxe | [130](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 36 | 0 | 34 |
-| iosxe_sdwan | [138](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
-| nxos | [123](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
-| iosxr | [89](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 21 | 31 |
-| eos | [106](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 36 | 0 | 40 |
+| ios | [126](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 43 | 0 | 34 |
+| iosxe | [139](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 42 | 0 | 37 |
+| iosxe_sdwan | [140](../fixtures/typed/iosxe_sdwan.json) | [54](../fixtures/research/iosxe_sdwan.json) | 44 | 0 | 26 |
+| nxos | [129](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 42 | 0 | 30 |
+| iosxr | [89](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
+| eos | [108](../fixtures/typed/eos.json) | [53](../fixtures/research/eos.json) | 38 | 0 | 41 |
 | sonic | [82](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 36 | 0 | 40 |
-| vyos | [66](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 30 | 0 | 38 |
+| vyos | [68](../fixtures/typed/vyos.json) | [54](../fixtures/research/vyos.json) | 33 | 0 | 39 |
 
 ## ios
 
@@ -73,6 +73,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_nm_snmp_2960_cg.html) |
 | ios-system-lldp-interface | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_int_lldp_cg.html) |
 | ios-system-syslog-buffer | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html) |
+| ios-hsrp-v2-preempt-timers | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp-v2.html) |
+| ios-hsrp-v1-interface-track | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp-gshut.html) |
+| ios-vrrp-v2-advertisement | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-vrrp.html) |
+| ios-vrrp-route-tracking | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-vrrp.html) |
+| ios-glbp-weighted-tracking | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/Configuring-GLBP.html) |
 
 ## iosxe
 
@@ -132,6 +137,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-system-syslog-buffer | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/configuring_system_message_logs.html) |
 | iosxe-api-netconf | netconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html) |
 | iosxe-api-restconf | restconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/restconf_protocol.html) |
+| iosxe-hsrp-v2-high-group | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-v2.html) |
+| iosxe-hsrp-track-routing | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-0.html) |
+| iosxe-vrrp-v2-timer-priority | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-vrrp-0.html) |
+| iosxe-vrrpv3-ipv6-preempt | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhrp-vrrpv3-xe.html) |
+| iosxe-glbp-host-dependent | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-glbp-0.html) |
+| iosxe-glbp-weighted-forwarder-track | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-glbp-0.html) |
 
 ## iosxe_sdwan
 
@@ -189,6 +200,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 | iosxe-sdwan-system-lldp | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 | iosxe-sdwan-system-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html) |
+| iosxe-sdwan-cedge-vrrp-ipv4 | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
+| iosxe-sdwan-cedge-vrrp-ipv6 | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 
 ## nxos
 
@@ -245,6 +258,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-system-snmp-metadata | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-snmp-10x.html) |
 | nxos-system-lldp | lldp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-lldp-10x.html) |
 | nxos-system-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-system-message-logging-10x.html) |
+| nxos-hsrp-v2-svi-priority | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html) |
+| nxos-hsrp-v2-ipv6-linklocal | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html) |
+| nxos-hsrp-uplink-track | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html) |
+| nxos-vrrpv3-ipv4-delay | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
+| nxos-vrrpv3-tracked-uplink | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
+| nxos-vrrpv3-ipv6-virtual-gateway | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html) |
 
 ## iosxr
 
@@ -302,6 +321,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-system-snmp-metadata | snmp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-management/711x/b-system-management-cg-711x-ncs560/implementing-snmp.html) |
 | iosxr-system-lldp | lldp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-711x/configuring-ethernet-interfaces.html) |
 | iosxr-system-syslog | syslog | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-logging.html) |
+| iosxr-hsrp-v2-track-preempt | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html) |
+| iosxr-hsrp-ipv6-linklocal-global | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html) |
+| iosxr-vrrpv3-ipv4-track | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-vrrp.html) |
+| iosxr-vrrp-ipv6-autoconfig | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-vrrp.html) |
 
 ## eos
 
@@ -358,6 +381,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-system-banner | banners | Typed | [Source](https://www.arista.com/en/um-eos/eos-managing-display-attributes) |
 | eos-system-lldp-interface | lldp | Typed | [Source](https://www.arista.com/en/um-eos/eos-link-layer-discovery-protocol) |
 | eos-system-snmp-metadata | snmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
+| eos-vrrp-v3-ipv6-priority | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-vrrp-tracked-object-decrement | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 
 ## sonic
 
@@ -435,7 +460,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ospfv3 | ospfv3 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
 | vyos-isis | isis | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/isis.html) |
 | vyos-bfd | bfd | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html) |
-| vyos-vrrp | vrrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/index.html) |
+| vyos-vrrp | vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/index.html) |
 | vyos-vxlan | vxlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html) |
 | vyos-wireguard | wireguard | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
 | vyos-dhcp-relay | dhcp-relay | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
@@ -470,3 +495,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-system-lldp | lldp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/lldp.html) |
 | vyos-system-ssh | ssh | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/ssh.html) |
 | vyos-system-snmp-metadata | snmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/snmp.html) |
+| vyos-vrrp-tracked-delayed-preempt | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |
+| vyos-vrrp-unicast-peers | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |

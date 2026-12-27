@@ -362,5 +362,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/implementing-secure-logging.html",
     "assumption": "IOS XR 7.11.x. Use a synthetic remote destination in the default VRF. Configure source/interface and transport reachability separately. Commit is explicit.",
     "native": "logging host 192.0.2.203 vrf default\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-v2-track-preempt",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html",
+    "assumption": "Cisco ASR 9000 IOS XR 7.9.x on a supported Ethernet interface. HSRP configuration uses the global router hsrp hierarchy and requires commit. Validate platform scale/licensing and HSRP version compatibility with peers before deployment. The fragment starts in configuration mode and includes a single plain commit.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/1\n  address-family ipv4\n   hsrp 10 version 2\n    address 192.0.2.1\n    priority 120\n    preempt delay 30\n    track TenGigE 0/2/0/2 20\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-ipv6-linklocal-global",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html",
+    "assumption": "Cisco ASR 9000 IOS XR 7.9.x HSRP IPv6 on a supported Ethernet interface. Configure a virtual link-local address (or autoconfig) as well as any global VIP. Commit rejects an IPv6 group without link-local configuration. The fragment starts in configuration mode and includes a single plain commit.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/2\n  address-family ipv6\n   hsrp 20\n    address linklocal autoconfig\n    address global 2001:db8:20::1\n    priority 110\n    preempt delay 20\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrpv3-ipv4-track",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-vrrp.html",
+    "assumption": "Cisco ASR 9000 IOS XR 7.9.x VRRPv3 IPv4 on a supported routed Ethernet interface. Track the separate uplink and configure the same VRID and VIP on peers. XR's router vrrp configuration is committed transactionally. The fragment starts in configuration mode and includes a single plain commit.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/1\n  address-family ipv4 vrrp 100 version 3\n   address 192.0.2.1\n   priority 120\n   preempt delay 15\n   timer 4\n   track interface GigabitEthernet 0/0/0/2 30\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-ipv6-autoconfig",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-vrrp.html",
+    "assumption": "Cisco ASR 9000 IOS XR 7.9.x VRRP for IPv6. IPv6 VRRP uses the address-family ipv6 form and requires a virtual link-local address. Validate scale against the router family and active BFD/BVI configuration. Commit applies the candidate. The fragment starts in configuration mode and includes a single plain commit.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/2\n  address-family ipv6 vrrp 50\n   address linklocal autoconfig\n   priority 110\n   preempt delay 15\n   timer 4\n   track interface GigabitEthernet 0/0/0/3 20\ncommit\n"
   }
 ]

@@ -12,6 +12,7 @@ import hashlib
 import io
 import itertools
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -178,7 +179,8 @@ def references(features, platforms):
                 raise ValueError(f"Inconsistent lookup at line {line}")
             if row["branch_sha256"] != sources[p][row["source"], branch(p, path)]:
                 raise ValueError(f"Changed schema, refresh {p} path hints")
-            found[key] = (line, row)
+            slug = re.sub("[^a-z0-9]+", "-", feature.lower()).strip("-")
+            found[key] = (p + "-" + slug, row)
     return found
 
 
@@ -207,12 +209,12 @@ def guide(rows, platforms):
             "| Feature | Upstream definition | Matched path |",
             "|---|---|---|",
         ]
-        for (p, feature), (line, row) in found.items():
+        for (p, feature), (anchor, row) in found.items():
             if p != platform:
                 continue
             source = row["source"]
             report.append(
-                f'| <a id="match-{line}"></a>{feature} | [{source}]({link}/{source}) | `{row["path"]}` |'
+                f'| <a id="match-{anchor}"></a>{feature} | [{source}]({link}/{source}) | `{row["path"]}` |'
             )
         report.append("")
     return "\n".join(report)

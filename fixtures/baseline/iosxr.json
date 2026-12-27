@@ -589,6 +589,66 @@
     "syntax_sha256": "ad1229763a2be893e6c8495ee1acdbb9604d4dbeb909efa44e5cbe543da9f18c",
     "typed": null
   },
+  "iosxr-hsrp-ipv6-linklocal-global": {
+    "native_sha256": "ab09b7c34a3ed631e5e2d9c38a1afb75316c95680d13f3c63652175ef488939a",
+    "statements": 9,
+    "syntax_sha256": "5300b1cc28c25971cdf94a2cc90afb5596b4b8b7863daf3aeff1dd5533c380d9",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "2001:db8:20::1",
+                "family": "ipv6",
+                "group-id": 20,
+                "interface": "TenGigE0/2/0/2",
+                "linklocal-autoconfig": true,
+                "preempt-delay": 20,
+                "priority": 110,
+                "protocol": "hsrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-v2-track-preempt": {
+    "native_sha256": "ba80631862e2577f21c22bb4e132eeb122ec7978fc47a3c123db9f5f410fade2",
+    "statements": 9,
+    "syntax_sha256": "31492be0279a6e8b86950e8b2d8b0bb6cb2df22994fe132f282f216beea78fea",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.1",
+                "family": "ipv4",
+                "group-id": 10,
+                "interface": "TenGigE0/2/0/1",
+                "preempt-delay": 30,
+                "priority": 120,
+                "protocol": "hsrp",
+                "version": 2,
+                "xr-track": [
+                  {
+                    "decrement": 20,
+                    "interface": "TenGigE0/2/0/2"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-interface-ipv4": {
     "native_sha256": "a199f4ef80c0e2c8cf343e37dde6894316eabddcd9d9c8b0479b4dcdf052b1d7",
     "statements": 5,
@@ -1356,5 +1416,72 @@
     "statements": 10,
     "syntax_sha256": "2a4e05979dcd602c45ca3dbca2bb79edd4cfe24cd18b8cc2135fb2a24c4c91e3",
     "typed": null
+  },
+  "iosxr-vrrp-ipv6-autoconfig": {
+    "native_sha256": "8876723adfa26ce9c750c44cc53d3c6cc7d0f73af4938b3e4a4ac5d5691e5c5e",
+    "statements": 9,
+    "syntax_sha256": "184872e578e60ad04fe2f5a50b46670026cb5848a6cb95f564a0fa393f9bcf19",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "advertisement-seconds": 4,
+                "family": "ipv6",
+                "group-id": 50,
+                "interface": "GigabitEthernet0/0/0/2",
+                "linklocal-autoconfig": true,
+                "preempt-delay": 15,
+                "priority": 110,
+                "protocol": "vrrp",
+                "xr-track": [
+                  {
+                    "decrement": 20,
+                    "interface": "GigabitEthernet0/0/0/3"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrpv3-ipv4-track": {
+    "native_sha256": "55b28adf8bc91e832c100ada7ce83611fb70c1873c4fdfe81e9921e4e3f32e52",
+    "statements": 9,
+    "syntax_sha256": "48946caf2ede4b75125fe23f2ee0da5e9c9c792a4e0db932e202153bd76c608c",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.1",
+                "advertisement-seconds": 4,
+                "family": "ipv4",
+                "group-id": 100,
+                "interface": "GigabitEthernet0/0/0/1",
+                "preempt-delay": 15,
+                "priority": 120,
+                "protocol": "vrrp",
+                "version": 3,
+                "xr-track": [
+                  {
+                    "decrement": 30,
+                    "interface": "GigabitEthernet0/0/0/2"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   }
 }

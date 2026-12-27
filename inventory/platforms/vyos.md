@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 203 feature families, **49** have primary examples, **25** have strict offline cases and **7** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **49** have primary examples, **26** have strict offline cases and **7** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -24,25 +24,25 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Hostname | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-587) | [Vector 3](../../fixtures/typed/vyos.json#L661) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | [Path](../schema/search.md#match-588) | [Vector 2](../../fixtures/typed/vyos.json#L700) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | V | — | [Path](../schema/search.md#match-589) | [Strict 1](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
-| Clock | V | — | [Path](../schema/search.md#match-590) | [Strict 1](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-591) | [Vector 3](../../fixtures/typed/vyos.json#L785) · [Strict 1](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | ? | — | [Path](../schema/search.md#match-592) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| Hostname | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-vyos-hostname) | [Vector 3](../../fixtures/typed/vyos.json#L705) | Short name, FQDN, case, escaped labels, replace and default |
+| Domain and resolver | V | — | [Path](../schema/search.md#match-vyos-domain-and-resolver) | [Vector 2](../../fixtures/typed/vyos.json#L744) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Banners | V | — | [Path](../schema/search.md#match-vyos-banners) | [Strict 1](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Clock | V | — | [Path](../schema/search.md#match-vyos-clock) | [Strict 1](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
+| NTP | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-vyos-ntp) | [Vector 3](../../fixtures/typed/vyos.json#L829) · [Strict 1](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
+| PTP and SyncE | ? | — | [Path](../schema/search.md#match-vyos-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | P | — | [Path](../schema/search.md#match-593) | — | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | V | — | [Path](../schema/search.md#match-594) | — | Privilege, groups, command roles, password references and SSH keys |
+| Console and VTY | P | — | [Path](../schema/search.md#match-vyos-console-and-vty) | — | Line ranges, timeout, access-class, transport and terminal settings |
+| Local users and RBAC | V | — | [Path](../schema/search.md#match-vyos-local-users-and-rbac) | — | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | P | — | — | — | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | — | [Path](../schema/search.md#match-595) | — | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | P | — | [Path](../schema/search.md#match-596) | — | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | V | — | [Path](../schema/search.md#match-597) | [Vector 1](../../fixtures/typed/vyos.json#L772) · [Strict 1](../../fixtures/research/vyos.json#L353) | Version, source filtering, idle timeout, host key references and algorithms |
+| RADIUS | V | — | [Path](../schema/search.md#match-vyos-radius) | — | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | P | — | [Path](../schema/search.md#match-vyos-tacacs) | — | Legacy hosts, named groups, deadtime and command authorization |
+| SSH | V | — | [Path](../schema/search.md#match-vyos-ssh) | [Vector 1](../../fixtures/typed/vyos.json#L816) · [Strict 1](../../fixtures/research/vyos.json#L353) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | P | — | [Path](../schema/search.md#match-598) | — | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | P | — | [Path](../schema/search.md#match-vyos-file-services) | — | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | - | — | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
-| Configuration transactions | V | — | [Path](../schema/search.md#match-599) | — | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | [Path](../schema/search.md#match-600) | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Configuration transactions | V | — | [Path](../schema/search.md#match-vyos-configuration-transactions) | — | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Event automation | V | — | [Path](../schema/search.md#match-vyos-event-automation) | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | - | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -60,13 +60,13 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Syslog | V | — | [Path](../schema/search.md#match-601) | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | — | [Path](../schema/search.md#match-602) | [Vector 2](../../fixtures/typed/vyos.json#L731) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
-| NetFlow and IPFIX | V | — | [Path](../schema/search.md#match-603) | — | Records, exporters, caches, sampling, templates and direction |
-| sFlow | V | — | [Path](../schema/search.md#match-604) | — | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-605) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
+| Syslog | V | — | [Path](../schema/search.md#match-vyos-syslog) | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| SNMP | V | — | [Path](../schema/search.md#match-vyos-snmp) | [Vector 2](../../fixtures/typed/vyos.json#L775) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| NetFlow and IPFIX | V | — | [Path](../schema/search.md#match-vyos-netflow-and-ipfix) | — | Records, exporters, caches, sampling, templates and direction |
+| sFlow | V | — | [Path](../schema/search.md#match-vyos-sflow) | — | Collectors, polling, agent ID, ingress/egress and sample rates |
+| SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | P | — | [Path](../schema/search.md#match-606) | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | P | — | [Path](../schema/search.md#match-vyos-active-probes) | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | ? | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -74,28 +74,28 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Ethernet identity | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-607) | [Vector 3](../../fixtures/typed/vyos.json#L895) | Aliases, slot/port/lane, description, subinterface naming and ranges |
-| Administrative state | V | — | [Path](../schema/search.md#match-608) | [Vector 1](../../fixtures/typed/vyos.json#L952) | Shutdown, no shutdown, disable, absence, inherited defaults |
-| Frame size | V | — | [Path](../schema/search.md#match-609) | [Vector 3](../../fixtures/typed/vyos.json#L838) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-610) | [Plan 1](../../fixtures/hardware/vyos.json#L3) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Ethernet identity | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-vyos-ethernet-identity) | [Vector 3](../../fixtures/typed/vyos.json#L939) | Aliases, slot/port/lane, description, subinterface naming and ranges |
+| Administrative state | V | — | [Path](../schema/search.md#match-vyos-administrative-state) | [Vector 1](../../fixtures/typed/vyos.json#L996) | Shutdown, no shutdown, disable, absence, inherited defaults |
+| Frame size | V | — | [Path](../schema/search.md#match-vyos-frame-size) | [Vector 3](../../fixtures/typed/vyos.json#L882) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Port speed and duplex | H | — | [Path](../schema/search.md#match-vyos-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/vyos.json#L3) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 55](#source-55) | — | — | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/vyos.json#L21) | Transmit and receive control, advertisement, peer response and pause counters |
-| NIC offload | H | — | [Path](../schema/search.md#match-611) | [Plan 2](../../fixtures/hardware/vyos.json#L30) | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
+| NIC offload | H | — | [Path](../schema/search.md#match-vyos-nic-offload) | [Plan 2](../../fixtures/hardware/vyos.json#L30) | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | H | — | — | [Plan 1](../../fixtures/hardware/vyos.json#L48) | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | — | — | — | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | - | — | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | - | — | — | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
-| Loopback | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-612) | — | Numbered, host routes, secondary addresses, VRF, source use |
+| Loopback | V | [local-readback 22](#source-22) | [Path](../schema/search.md#match-vyos-loopback) | — | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | — | — | — | No switchport, unnumbered, v4/v6, VRF, secondary address |
-| 802.1Q subinterfaces | V | [documented 97](#source-97) | [Path](../schema/search.md#match-613) | [Vector 3](../../fixtures/typed/vyos.json#L595) · [Strict 1](../../fixtures/research/vyos.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | V | — | [Path](../schema/search.md#match-614) | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | — | [Path](../schema/search.md#match-615) | — | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | [Path](../schema/search.md#match-616) | [Inspect 1](../../fixtures/research/vyos.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| 802.1Q subinterfaces | V | [documented 97](#source-97) | [Path](../schema/search.md#match-vyos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/vyos.json#L595) · [Strict 1](../../fixtures/research/vyos.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
+| QinQ and EVC | V | — | [Path](../schema/search.md#match-vyos-qinq-and-evc) | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| Port aggregation | V | — | [Path](../schema/search.md#match-vyos-port-aggregation) | — | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | — | [Path](../schema/search.md#match-vyos-lacp) | [Inspect 1](../../fixtures/research/vyos.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | - | — | — | — | Desirable, auto, non-silent and negotiated suspension |
 | Serial and WAN | ? | — | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
-| Cellular | H | — | [Path](../schema/search.md#match-617) | [Plan 1](../../fixtures/hardware/vyos.json#L66) | LTE/5G, APN, SIM profile, signal and failover |
-| Wi-Fi | H | — | [Path](../schema/search.md#match-618) | [Plan 1](../../fixtures/hardware/vyos.json#L75) | SSID mapping, radios, channel, encryption references and client isolation |
+| Cellular | H | — | [Path](../schema/search.md#match-vyos-cellular) | [Plan 1](../../fixtures/hardware/vyos.json#L66) | LTE/5G, APN, SIM profile, signal and failover |
+| Wi-Fi | H | — | [Path](../schema/search.md#match-vyos-wi-fi) | [Plan 1](../../fixtures/hardware/vyos.json#L75) | SSID mapping, radios, channel, encryption references and client isolation |
 
 ## Switching
 
@@ -104,15 +104,15 @@ Example links open the first case in each group. Vector includes independent exp
 | VLAN database | V | — | — | — | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | V | — | — | — | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | V | — | — | — | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
-| SVI and IRB | V | — | [Path](../schema/search.md#match-619) | — | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| SVI and IRB | V | — | [Path](../schema/search.md#match-vyos-svi-and-irb) | — | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | ? | — | — | — | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | — | — | [Inspect 2](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | V | — | [Path](../schema/search.md#match-620) | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | P | — | [Path](../schema/search.md#match-621) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP | V | — | [Path](../schema/search.md#match-vyos-stp) | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | — | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | ? | — | [Path](../schema/search.md#match-622) | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | — | [Path](../schema/search.md#match-623) | [Vector 1](../../fixtures/typed/vyos.json#L757) · [Strict 2](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| CDP | ? | — | [Path](../schema/search.md#match-vyos-cdp) | — | Version, timers, holdtime, global and per-interface overrides |
+| LLDP | V | — | [Path](../schema/search.md#match-vyos-lldp) | [Vector 1](../../fixtures/typed/vyos.json#L801) · [Strict 2](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | ? | — | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -129,21 +129,21 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | ? | — | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | ? | — | — | — | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 22](#source-22) | — | [Vector 3](../../fixtures/typed/vyos.json#L971) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
-| IPv6 addressing | V | [local-readback 22](#source-22) | — | [Vector 2](../../fixtures/typed/vyos.json#L1034) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | [Path](../schema/search.md#match-624) | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | — | [Path](../schema/search.md#match-625) | [Vector 2](../../fixtures/typed/vyos.json#L1076) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | V | — | [Path](../schema/search.md#match-626) | [Inspect 1](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | [Path](../schema/search.md#match-627) | [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | V | — | [Path](../schema/search.md#match-628) | [Inspect 1](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | V | — | [Path](../schema/search.md#match-629) | [Inspect 1](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
+| IPv4 addressing | V | [local-readback 22](#source-22) | — | [Vector 3](../../fixtures/typed/vyos.json#L1015) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv6 addressing | V | [local-readback 22](#source-22) | — | [Vector 2](../../fixtures/typed/vyos.json#L1078) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
+| Neighbor discovery | V | — | [Path](../schema/search.md#match-vyos-neighbor-discovery) | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| VRF and route leaking | V | — | [Path](../schema/search.md#match-vyos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/vyos.json#L1120) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
+| DHCP server | V | — | [Path](../schema/search.md#match-vyos-dhcp-server) | [Inspect 1](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP relay | V | — | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCPv6 | V | — | [Path](../schema/search.md#match-vyos-dhcpv6) | [Inspect 1](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DNS proxy and forwarding | V | — | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Inspect 1](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | - | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | — | [Path](../schema/search.md#match-630) | [Inspect 1](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | V | — | [Path](../schema/search.md#match-vyos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/vyos.json#L661) · [Strict 3](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
-| Anycast gateway | P | — | [Path](../schema/search.md#match-631) | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | V | — | [Path](../schema/search.md#match-632) | [Inspect 1](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | V | — | [Path](../schema/search.md#match-633) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | P | — | [Path](../schema/search.md#match-634) | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Anycast gateway | P | — | [Path](../schema/search.md#match-vyos-anycast-gateway) | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
+| NAT44 | V | — | [Path](../schema/search.md#match-vyos-nat44) | [Inspect 1](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT64 and NPTv6 | V | — | [Path](../schema/search.md#match-vyos-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| Carrier-grade NAT | P | — | [Path](../schema/search.md#match-vyos-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -151,42 +151,42 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) | [Path](../schema/search.md#match-635) | [Vector 8](../../fixtures/typed/vyos.json#L1114) · [Strict 1](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | V | — | [Path](../schema/search.md#match-636) | [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | — | [Path](../schema/search.md#match-637) | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-638) | [Inspect 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | — | [Path](../schema/search.md#match-639) | — | Versions, default origination, authentication, passive, offset and timers |
+| Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) | [Path](../schema/search.md#match-vyos-static-routes) | [Vector 8](../../fixtures/typed/vyos.json#L1158) · [Strict 1](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Policy-based routing | V | — | [Path](../schema/search.md#match-vyos-policy-based-routing) | [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
+| ECMP and hashing | P | — | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| BFD | V | — | [Path](../schema/search.md#match-vyos-bfd) | [Inspect 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| RIP and RIPng | V | — | [Path](../schema/search.md#match-vyos-rip-and-ripng) | — | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | - | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
-| OSPFv2 | V | — | [Path](../schema/search.md#match-640) | [Vector 6](../../fixtures/typed/vyos.json#L155) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | — | [Path](../schema/search.md#match-641) | [Inspect 1](../../fixtures/research/vyos.json#L101) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
-| OSPF areas | V | — | [Path](../schema/search.md#match-642) | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | V | — | [Path](../schema/search.md#match-643) | — | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | — | [Path](../schema/search.md#match-644) | [Inspect 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | P | — | [Path](../schema/search.md#match-645) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | [Path](../schema/search.md#match-646) | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | — | [Path](../schema/search.md#match-647) | [Vector 7](../../fixtures/typed/vyos.json#L428) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | — | [Path](../schema/search.md#match-648) | — | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | — | [Path](../schema/search.md#match-649) | — | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | — | [Path](../schema/search.md#match-650) | [Vector 7](../../fixtures/typed/vyos.json#L272) · [Strict 3](../../fixtures/research/vyos.json#L241) · [Inspect 2](../../fixtures/research/vyos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
+| OSPFv2 | V | — | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L155) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv3 | V | — | [Path](../schema/search.md#match-vyos-ospfv3) | [Inspect 1](../../fixtures/research/vyos.json#L101) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPF areas | V | — | [Path](../schema/search.md#match-vyos-ospf-areas) | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | V | — | [Path](../schema/search.md#match-vyos-ospf-convergence) | — | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| IS-IS | V | — | [Path](../schema/search.md#match-vyos-is-is) | [Inspect 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| Redistribution | V | — | [Path](../schema/search.md#match-vyos-redistribution) | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Prefix sets | V | — | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L428) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Community sets | V | — | [Path](../schema/search.md#match-vyos-community-sets) | — | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | — | [Path](../schema/search.md#match-vyos-as-path-lists) | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Route maps | V | — | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 7](../../fixtures/typed/vyos.json#L272) · [Strict 3](../../fixtures/research/vyos.json#L241) · [Inspect 2](../../fixtures/research/vyos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | — | [Path](../schema/search.md#match-651) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | — | [Path](../schema/search.md#match-652) | [Vector 3](../../fixtures/typed/vyos.json#L1242) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | V | — | [Path](../schema/search.md#match-653) | — | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | — | [Path](../schema/search.md#match-654) | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Instance and AS | V | — | [Path](../schema/search.md#match-vyos-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | — | [Path](../schema/search.md#match-vyos-neighbors) | [Vector 3](../../fixtures/typed/vyos.json#L1286) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Templates | V | — | [Path](../schema/search.md#match-vyos-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
+| Address families | V | — | [Path](../schema/search.md#match-vyos-address-families) | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | — | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-655) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Timers and restart | V | — | [Path](../schema/search.md#match-vyos-timers-and-restart) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | — | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | [Path](../schema/search.md#match-656) | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | — | — | [Vector 2](../../fixtures/typed/vyos.json#L1314) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
-| Path selection | V | — | [Path](../schema/search.md#match-657) | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | [Path](../schema/search.md#match-658) | — | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | V | — | [Path](../schema/search.md#match-659) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-660) | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| Prefix limits | V | — | [Path](../schema/search.md#match-vyos-prefix-limits) | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | V | — | — | [Vector 2](../../fixtures/typed/vyos.json#L1358) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Path selection | V | — | [Path](../schema/search.md#match-vyos-path-selection) | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Route reflection | V | — | [Path](../schema/search.md#match-vyos-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| RPKI | V | — | [Path](../schema/search.md#match-vyos-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | — | — | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
 
@@ -194,9 +194,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| IGMP and MLD | V | — | [Path](../schema/search.md#match-661) | — | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | [Path](../schema/search.md#match-662) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | V | — | [Path](../schema/search.md#match-663) | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| IGMP and MLD | V | — | [Path](../schema/search.md#match-vyos-igmp-and-mld) | — | Version, source filters, joins, querier, timers, last member and groups |
+| Snooping | P | — | [Path](../schema/search.md#match-vyos-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| PIM | V | — | [Path](../schema/search.md#match-vyos-pim) | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | P | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
@@ -204,14 +204,14 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | V | — | [Path](../schema/search.md#match-664) | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | [Path](../schema/search.md#match-665) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | V | — | [Path](../schema/search.md#match-vyos-mpls-forwarding) | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | [Path](../schema/search.md#match-vyos-ldp) | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | ? | — | — | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | ? | — | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | P | — | — | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | V | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
-| SRv6 | V | — | [Path](../schema/search.md#match-666) | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SRv6 | V | — | [Path](../schema/search.md#match-vyos-srv6) | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | P | — | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | ? | — | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
@@ -219,15 +219,15 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-667) | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
-| DMVPN and NHRP | P | — | [Path](../schema/search.md#match-668) | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
-| VXLAN | V | — | [Path](../schema/search.md#match-669) | [Inspect 1](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | V | — | [Path](../schema/search.md#match-670) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| GRE and IP tunnels | V | — | [Path](../schema/search.md#match-vyos-gre-and-ip-tunnels) | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| DMVPN and NHRP | P | — | [Path](../schema/search.md#match-vyos-dmvpn-and-nhrp) | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
+| VXLAN | V | — | [Path](../schema/search.md#match-vyos-vxlan) | [Inspect 1](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
+| EVPN | V | — | [Path](../schema/search.md#match-vyos-evpn) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | V | — | [Path](../schema/search.md#match-671) | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | V | — | [Path](../schema/search.md#match-vyos-geneve-and-gretap) | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
 
@@ -235,26 +235,26 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Standard IPv4 ACLs | V | — | — | [Strict 2](../../fixtures/research/vyos.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | — | [Vector 2](../../fixtures/typed/vyos.json#L3) · [Strict 3](../../fixtures/research/vyos.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | — | [Path](../schema/search.md#match-672) | [Vector 2](../../fixtures/typed/vyos.json#L79) · [Strict 2](../../fixtures/research/vyos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| IPv6 ACLs | V | — | [Path](../schema/search.md#match-vyos-ipv6-acls) | [Vector 2](../../fixtures/typed/vyos.json#L79) · [Strict 2](../../fixtures/research/vyos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | V | — | — | — | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | — | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | V | — | [Path](../schema/search.md#match-673) | [Inspect 1](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | V | — | [Path](../schema/search.md#match-vyos-firewall) | [Inspect 1](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | V | — | [Path](../schema/search.md#match-674) | [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec policy | V | — | [Path](../schema/search.md#match-vyos-macsec-policy) | [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | P | — | — | — | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | V | — | [Path](../schema/search.md#match-675) | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | V | — | [Path](../schema/search.md#match-676) | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
-| WireGuard | V | — | [Path](../schema/search.md#match-677) | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
-| OpenVPN and SSTP | V | — | [Path](../schema/search.md#match-678) | — | Client/server, pool, PKI references, transport and tunnel options |
+| IPsec and IKE | V | — | [Path](../schema/search.md#match-vyos-ipsec-and-ike) | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| Remote access | V | — | [Path](../schema/search.md#match-vyos-remote-access) | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| WireGuard | V | — | [Path](../schema/search.md#match-vyos-wireguard) | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
+| OpenVPN and SSTP | V | — | [Path](../schema/search.md#match-vyos-openvpn-and-sstp) | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | - | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| PPPoE and subscribers | V | — | [Path](../schema/search.md#match-679) | — | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
-| BNG and service policies | P | — | [Path](../schema/search.md#match-680) | — | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| PPPoE and subscribers | V | — | [Path](../schema/search.md#match-vyos-pppoe-and-subscribers) | — | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
+| BNG and service policies | P | — | [Path](../schema/search.md#match-vyos-bng-and-service-policies) | — | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
@@ -263,8 +263,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Classification | V | — | — | — | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
 | Marking and trust | V | — | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | V | — | — | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | V | — | [Path](../schema/search.md#match-681) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | P | — | [Path](../schema/search.md#match-682) | [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Shaping and scheduling | V | — | [Path](../schema/search.md#match-vyos-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Buffers and WRED | P | — | [Path](../schema/search.md#match-vyos-buffers-and-wred) | [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | - | — | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
@@ -299,7 +299,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SONiC persistence | - | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
 | SONiC ASIC namespaces | - | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | V | — | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
-| VyOS VPP | P | — | [Path](../schema/search.md#match-683) | [Plan 1](../../fixtures/hardware/vyos.json#L57) | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
+| VyOS VPP | P | — | [Path](../schema/search.md#match-vyos-vyos-vpp) | [Plan 1](../../fixtures/hardware/vyos.json#L57) | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
 
 ## Scale
 

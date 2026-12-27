@@ -415,3 +415,30 @@ vyos-system-banner|Banners
 vyos-system-lldp|LLDP
 vyos-system-ssh|SSH
 vyos-system-snmp-metadata|SNMP
+eos-vrrp-v3-ipv6-priority|FHRP VRRP
+eos-vrrp-tracked-object-decrement|FHRP VRRP
+ios-hsrp-v2-preempt-timers|FHRP HSRP
+ios-hsrp-v1-interface-track|FHRP HSRP
+ios-vrrp-v2-advertisement|FHRP VRRP
+ios-vrrp-route-tracking|FHRP VRRP
+ios-glbp-weighted-tracking|FHRP GLBP
+iosxe-hsrp-v2-high-group|FHRP HSRP
+iosxe-hsrp-track-routing|FHRP HSRP
+iosxe-vrrp-v2-timer-priority|FHRP VRRP
+iosxe-vrrpv3-ipv6-preempt|FHRP VRRP
+iosxe-glbp-host-dependent|FHRP GLBP
+iosxe-glbp-weighted-forwarder-track|FHRP GLBP
+iosxe-sdwan-cedge-vrrp-ipv4|FHRP VRRP
+iosxe-sdwan-cedge-vrrp-ipv6|FHRP VRRP
+iosxr-hsrp-v2-track-preempt|FHRP HSRP
+iosxr-hsrp-ipv6-linklocal-global|FHRP HSRP
+iosxr-vrrpv3-ipv4-track|FHRP VRRP
+iosxr-vrrp-ipv6-autoconfig|FHRP VRRP
+nxos-hsrp-v2-svi-priority|FHRP HSRP
+nxos-hsrp-v2-ipv6-linklocal|FHRP HSRP
+nxos-hsrp-uplink-track|FHRP HSRP
+nxos-vrrpv3-ipv4-delay|FHRP VRRP
+nxos-vrrpv3-tracked-uplink|FHRP VRRP
+nxos-vrrpv3-ipv6-virtual-gateway|FHRP VRRP
+vyos-vrrp-tracked-delayed-preempt|FHRP VRRP
+vyos-vrrp-unicast-peers|FHRP VRRP

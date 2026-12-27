@@ -1,0 +1,23 @@
+# First-hop redundancy
+
+The [feature inventory](../inventory/README.md) distinguishes protocol applicability, virtual test plans and local observations. The 27 initial first-hop examples are offline tests derived from platform guides. Each has a source and release assumptions in [the research register](../inventory/coverage.md). No election, gratuitous ARP, neighbor advertisement, forwarding or failover was observed for these cases.
+
+| Profile | Selected operations | Scope |
+|---|---|---|
+| Classic IOS and autonomous XE | Standby groups and versions, VRRP IPv4, GLBP load balancing, weighting, timers and interface tracking | [IOS HSRPv2](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp-v2.html) and [IOS XE HSRPv2](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-v2.html). XE also has separate VRRP address-family forms. |
+| Controller-managed XE | Interface address families with a primary virtual address, selected IPv6 additional addresses, priority, preempt delay and advertisement timer | The [qualified command guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vrrp.html) limits this mode to VRRP. Verify [interface options](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) and Manager preview before deployment. |
+| Nexus NX-OS | Explicit activation of HSRP or VRRPv3, SVIs, profile-specific tracking and timers | Check release, VDC, SVI activation, L2 VLAN state, vPC and track-object prerequisites. [Nexus examples](../fixtures/research/nxos.json) |
+| IOS XR | Separate router hierarchies, selected interface and group forms, IPv6 link-local autoconfiguration, priority, preempt delay and tracked interfaces | Use the session reader for a single final commit. Strict rendering emits only the candidate. The [ASR 9000 guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-79x/implementing-hsrp.html) excludes GLBP on that hardware. |
+| EOS | Shared VRID, IPv4 version selection, explicit IPv4 or IPv6 virtual addresses and named tracking | [The IPv4 version command](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) only selects the IPv4 version. IPv6 runs version 3. Supply tracked objects separately. |
+| VyOS | Named VRRP groups, address/prefix, unicast peer, source, tracking and preemption | [VyOS 1.5](https://docs.vyos.io/en/1.5/configuration/highavailability/) and the pinned rolling path catalog. Verify keepalived behavior separately. |
+| Community SONiC | No native VRRP mapping established | A related table or vendor distribution does not qualify the community image. |
+
+## Interpretation
+
+Rosetta uses interface groups keyed by protocol, group number and family. Configuration on another profile needs explicit review. Autonomous IOS VRRP advertisement values in seconds stay distinct from address-family values in milliseconds. The same group number may appear under independent IPv4 and IPv6 contexts. Named VyOS groups retain their interface, VRID and prefixes. XR router-level groups retain protocol, interface, family and number. Object references can refer to separately supplied definitions. A parsed fragment cannot establish that these dependencies are present.
+
+The strict subset requires explicit virtual addresses, or XR IPv6 link-local autoconfiguration. High HSRP numbers require an explicit version 2 where appropriate. Unsupported authentication, implicit defaults, tracking variants and timer encodings remain outside the profile. Real limits vary across platforms, releases and hardware.
+
+## Lab work outstanding
+
+Test each group against a compatible peer with identical virtual IPs and a separate client. Record roles, MAC ownership, reachability and packet loss during uplink failure, preemption delay, restoration and restart. Check both address families independently. For GLBP, exercise multiple clients and compare actual forwarder selection before and after weight changes. A single-guest CLI readback cannot establish these properties.

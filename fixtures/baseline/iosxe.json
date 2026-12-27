@@ -515,6 +515,186 @@
       }
     }
   },
+  "iosxe-glbp-host-dependent": {
+    "native_sha256": "497e71b8e0c24bfe16994147eb8cf6882902259dd47b68736e6302e452a8514f",
+    "statements": 7,
+    "syntax_sha256": "ba5f3431b617bc1916c9826f93c0340789fff8566d21ccdb8bde23cc8a8ffd5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.12/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 12,
+                    "hello": 5,
+                    "hold": 18,
+                    "ipv4-address": "192.0.2.1",
+                    "load-balancing": "host-dependent",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "iosxe",
+                    "protocol": "glbp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/4"
+              },
+              "name": "GigabitEthernet0/0/4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-glbp-weighted-forwarder-track": {
+    "native_sha256": "d222575c8897e7537ece4530c3d793ff58f6cc984c134f68f8b1db6b92634327",
+    "statements": 8,
+    "syntax_sha256": "7950a91a5ea2bd2ea8d49330740e8e9da4fe4337a2523092cf19ef84e6e3c5d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.22/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "forwarder-preempt-delay": 30,
+                    "group-id": 22,
+                    "hello": 5,
+                    "hold": 18,
+                    "ipv4-address": "192.0.2.1",
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "12"
+                      }
+                    ],
+                    "profile": "iosxe",
+                    "protocol": "glbp",
+                    "weighting": {
+                      "lower": 90,
+                      "maximum": 110,
+                      "upper": 105
+                    }
+                  }
+                ],
+                "name": "GigabitEthernet0/0/4"
+              },
+              "name": "GigabitEthernet0/0/4"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 12,
+                "interface": "GigabitEthernet0/0/5",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-hsrp-track-routing": {
+    "native_sha256": "7d8b22af41baafdbf2717022511b84cdee0d3fb4d1f64d4767d2ed6fed42b385",
+    "statements": 7,
+    "syntax_sha256": "02c493203bbea331a8d6361972bf20a9c4484a71ac8bfe540be91be85e0be157",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 1,
+                    "ipv4-address": "198.51.100.1",
+                    "preempt": true,
+                    "priority": 110,
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "100"
+                      }
+                    ],
+                    "profile": "iosxe",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 100,
+                "interface": "GigabitEthernet0/0/1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-hsrp-v2-high-group": {
+    "native_sha256": "03fd6e97a970f3e3c2e53a15dd86c1ca4f5c32e4edbbc8b6bf31ca8ac1ee70f6",
+    "statements": 7,
+    "syntax_sha256": "378ab76676131407d9816929475a90f34f811c47bed90a7aecb7e729bb6d9014",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 350,
+                    "hello": 5,
+                    "hold": 15,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "iosxe",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "hsrp-version": 2,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-ipv6-acl": {
     "native_sha256": "26219c81a917a6d8b62c9f35b2e288ff787cf053a218049d4c702052484b18a7",
     "statements": 3,
@@ -1238,6 +1418,82 @@
               "vrf": "LAB-RED"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-vrrp-v2-timer-priority": {
+    "native_sha256": "a6f32c01c73e88137ddc595f4bc6198a09255cd74b9b76bb25975d91c1a8fe03",
+    "statements": 5,
+    "syntax_sha256": "a5c24da832027e70043c9a042efa036436b85e2ce8074c31aed1c4a423149224",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "advertisement-seconds": 3,
+                    "family": "ipv4",
+                    "group-id": 20,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 120,
+                    "profile": "iosxe",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-vrrpv3-ipv6-preempt": {
+    "native_sha256": "dc0e7a3abfb13fbd6c30f7fb7b42fbec4c042cc4327219e6d3810f7145da6ba7",
+    "statements": 8,
+    "syntax_sha256": "8ee84bbe1f39d81be253677e19e51b4404e899411156f411c8f4a0d121273265",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:30::2/64"
+                ],
+                "gateway-group": [
+                  {
+                    "additional-address": [
+                      "2001:db8:30::1/64"
+                    ],
+                    "address-family-mode": true,
+                    "family": "ipv6",
+                    "group-id": 30,
+                    "ipv6-address": "fe80::30",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "iosxe",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/3"
+              },
+              "name": "GigabitEthernet0/0/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "vrrp-version-3": true
+          }
         }
       }
     }

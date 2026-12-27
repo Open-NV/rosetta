@@ -355,5 +355,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-system-message-logging-10x.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Informational remote logging to a synthetic host over the management VRF. Verify VRF and reachable server.",
     "native": "logging server 192.0.2.202 6 use-vrf management\nlogging origin-id hostname\n"
+  },
+  {
+    "id": "nxos-hsrp-v2-svi-priority",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) on an SVI with Layer 3 routing and an active VLAN. Enable the HSRP feature first. HSRPv2 group 300 is used because version 1 only permits group IDs 0–255. Configure peers consistently.",
+    "native": "feature hsrp\ninterface Vlan120\n ip address 192.0.2.2/24\n hsrp version 2\n hsrp 300\n  priority 120\n  preempt\n  timers 5 15\n  ip 192.0.2.1\n"
+  },
+  {
+    "id": "nxos-hsrp-v2-ipv6-linklocal",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) HSRP for IPv6. HSRPv2 is mandatory for IPv6. Use a configured interface IPv6 address and an IPv6 VIP from the same intended LAN prefix. Feature and SVI/VLAN must already exist.",
+    "native": "feature hsrp\ninterface Vlan121\n ipv6 address 2001:db8:121::2/64\n hsrp version 2\n hsrp 10 ipv6\n  priority 110\n  preempt\n  ip 2001:db8:121::1\n"
+  },
+  {
+    "id": "nxos-hsrp-uplink-track",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_hsrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) HSRP on an SVI. HSRP and track features are enabled by default or explicitly enabled per platform. Object 10 tracks Ethernet1/12 line protocol and group 12 decrements priority on failure. Configure HSRP attributes before the VIP activates the group.",
+    "native": "feature hsrp\ntrack 10 interface Ethernet1/12 line-protocol\ninterface Vlan122\n ip address 203.0.113.2/24\n hsrp 12\n  priority 150\n  track 10 decrement 20\n  preempt delay minimum 30\n  ip 203.0.113.1\n"
+  },
+  {
+    "id": "nxos-vrrpv3-ipv4-delay",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) VRRPv3 on a routed SVI. Enable the VRRPv3 feature, use group ID 1–255, configure the physical SVI address before the group, and match group/version/VIP on peers.",
+    "native": "feature vrrpv3\ninterface Vlan130\n ip address 198.51.100.2/24\n vrrpv3 30 address-family ipv4\n  priority 120\n  preempt delay minimum 30\n  timers advertise 100\n  address 198.51.100.1 primary\n"
+  },
+  {
+    "id": "nxos-vrrpv3-tracked-uplink",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) VRRPv3 with object tracking. Track object 10 must be configured globally and resolve to a meaningful path state. This record reduces VRRP group priority by 20 when the tracked state fails. Confirm tracked object and VRRP feature support on the exact Nexus hardware.",
+    "native": "feature vrrpv3\ntrack 10 interface Ethernet1/12 ip routing\ninterface Vlan131\n ip address 203.0.113.2/24\n vrrpv3 31 address-family ipv4\n  priority 150\n  object-track 10 decrement 20\n  preempt delay minimum 15\n  address 203.0.113.1 primary\n"
+  },
+  {
+    "id": "nxos-vrrpv3-ipv6-virtual-gateway",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_vrrp.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) VRRPv3 for IPv6. VRRPv3 must be globally enabled and the SVI must already have IPv6 L3 configuration. Group range is 1–255. Confirm target hardware supports this address-family and match group and VIP on peers.",
+    "native": "feature vrrpv3\ninterface Vlan132\n ipv6 address 2001:db8:132::2/64\n vrrpv3 32 address-family ipv6\n  priority 120\n  preempt delay minimum 30\n  timers advertise 1000\n  address 2001:db8:132::1 primary\n"
   }
 ]

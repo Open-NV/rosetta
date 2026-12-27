@@ -362,5 +362,19 @@
     "source": "https://docs.vyos.io/en/1.5/configuration/service/snmp.html",
     "assumption": "VyOS 1.5.x. Metadata-only system contact and location. No SNMP community or credentials are configured.",
     "native": "set service snmp contact \"lab-operations@example.invalid\"\nset service snmp location \"LAB-ROOM-08\"\n"
+  },
+  {
+    "id": "vyos-vrrp-tracked-delayed-preempt",
+    "feature": "fhrp-vrrp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/highavailability/",
+    "assumption": "VyOS 1.5.x VRRP using the native set command tree. This is a second synthetic group on eth1. Use a unique VRID for that address family on the interface. The tracked eth2 failure moves the group to FAULT. Configure consistent priority and delay behavior on sync-group members.",
+    "native": "set high-availability vrrp group EDGE-B interface eth1\nset high-availability vrrp group EDGE-B vrid 21\nset high-availability vrrp group EDGE-B address 198.51.100.1/24\nset high-availability vrrp group EDGE-B priority 120\nset high-availability vrrp group EDGE-B preempt-delay 30\nset high-availability vrrp group EDGE-B track interface eth2\n"
+  },
+  {
+    "id": "vyos-vrrp-unicast-peers",
+    "feature": "fhrp-vrrp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/highavailability/",
+    "assumption": "VyOS 1.5.x VRRP group configured for unicast on a single L2 segment where multicast is unavailable. Peer address and hello source must be reciprocal and reachable. Use the documented interface-local VRRP group and avoid reusing the same VRID/address family on that interface.",
+    "native": "set high-availability vrrp group EDGE-C interface eth2\nset high-availability vrrp group EDGE-C vrid 22\nset high-availability vrrp group EDGE-C address 203.0.113.1/24\nset high-availability vrrp group EDGE-C priority 110\nset high-availability vrrp group EDGE-C no-preempt\nset high-availability vrrp group EDGE-C peer-address 203.0.113.3\nset high-availability vrrp group EDGE-C hello-source-address 203.0.113.2\n"
   }
 ]

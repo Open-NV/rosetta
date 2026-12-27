@@ -82,6 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
+    from . import fhrp, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -93,6 +94,7 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     validate_management(system)
+    fhrp.validate_system(system)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
     validate_lists(device.get("access-lists", {}).get("cli-acl", []))
@@ -117,6 +119,7 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        fhrp.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
         if "." in row["name"] and "access-control" in cfg.get("managed-macsec", {}):
@@ -163,6 +166,7 @@ def validate(candidate):
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+    xr_gateway.validate(routing.get("xr-gateway", []))
     for process in routing.get("ospfv2-process", []):
         if "router-id" in process:
             ip(process["router-id"], family=4)
@@ -191,6 +195,12 @@ def validate(candidate):
 
 
 KEYS = {
+    "xr-gateway": ("protocol", "interface", "family", "group-id"),
+    "xr-track": ("interface",),
+    "gateway-group": ("protocol", "group-id", "family"),
+    "interface-track": ("id",),
+    "priority-track": ("object",),
+    "vrrp-group": ("name",),
     "lldp-port": ("name",),
     "scoped-resolver": ("vrf", "address"),
     "log-server": ("address",),

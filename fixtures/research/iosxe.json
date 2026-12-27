@@ -376,5 +376,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/restconf_protocol.html",
     "assumption": "IOS XE 17.18.x RESTCONF uses HTTPS and model-based access. Enable only with existing authenticated AAA and a restricted management plane. Confirm the HTTP secure server prerequisites for this release.",
     "native": "ip http secure-server\nrestconf\n"
+  },
+  {
+    "id": "iosxe-hsrp-v2-high-group",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-v2.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x on a routed IPv4 Ethernet interface. HSRPv2 is required for group 350, and the remote peer must use HSRPv2 with the same group and virtual address.",
+    "native": "interface GigabitEthernet0/0/0\n ip address 192.0.2.2 255.255.255.0\n standby version 2\n standby 350 priority 120\n standby 350 preempt delay minimum 30\n standby 350 timers 5 15\n standby 350 ip 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-hsrp-track-routing",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-0.html",
+    "assumption": "Autonomous IOS XE 17.x HSRP on IPv4. Track object 100 monitors routing on a separate uplink and lowers group priority by 20 when that object fails. Configure equivalent group semantics on the peer.",
+    "native": "track 100 interface GigabitEthernet0/0/1 ip routing\ninterface GigabitEthernet0/0/0\n ip address 198.51.100.2 255.255.255.0\n standby 1 priority 110\n standby 1 preempt\n standby 1 track 100 decrement 20\n standby 1 ip 198.51.100.1\n"
+  },
+  {
+    "id": "iosxe-vrrp-v2-timer-priority",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-vrrp-0.html",
+    "assumption": "Autonomous IOS XE 17.x using the VRRPv2 IPv4 interface syntax. The virtual address is in the directly connected subnet. Validate support on the selected router or Catalyst release and match VRID, VIP, and protocol version on peers.",
+    "native": "interface GigabitEthernet0/0/2\n ip address 203.0.113.2 255.255.255.0\n vrrp 20 ip 203.0.113.1\n vrrp 20 priority 120\n vrrp 20 timers advertise 3\n"
+  },
+  {
+    "id": "iosxe-vrrpv3-ipv6-preempt",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhrp-vrrpv3-xe.html",
+    "assumption": "Autonomous IOS XE 17.x VRRPv3 example for IPv6. VRRPv3 must be enabled globally, and the IPv6 virtual link-local address is required for the group to operate. VRRPv2 and VRRPv3 are not configured together on this interface.",
+    "native": "fhrp version vrrp v3\ninterface GigabitEthernet0/0/3\n ipv6 address 2001:db8:30::2/64\n vrrp 30 address-family ipv6\n  address FE80::30 primary\n  address 2001:db8:30::1/64\n  priority 120\n  preempt delay minimum 30\n"
+  },
+  {
+    "id": "iosxe-glbp-host-dependent",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-glbp-0.html",
+    "assumption": "Autonomous IOS XE 17.x GLBP on a platform that supports multiple virtual MAC addresses on the selected interface. Configure same group/VIP among peers. Host-dependent load sharing keeps each client mapped to a stable forwarder while members remain healthy.",
+    "native": "interface GigabitEthernet0/0/4\n ip address 192.0.2.12 255.255.255.0\n glbp 12 timers 5 18\n glbp 12 load-balancing host-dependent\n glbp 12 priority 120\n glbp 12 preempt delay minimum 30\n glbp 12 ip 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-glbp-weighted-forwarder-track",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-glbp-0.html",
+    "assumption": "Autonomous IOS XE 17.x GLBP on hardware able to provide multiple virtual MAC addresses. Track object 12 reduces GLBP weighting by 20 when the monitored uplink loses IP routing. Configure compatible thresholds and the same group/VIP on peer gateways.",
+    "native": "track 12 interface GigabitEthernet0/0/5 ip routing\ninterface GigabitEthernet0/0/4\n ip address 192.0.2.22 255.255.255.0\n glbp 22 timers 5 18\n glbp 22 weighting 110 lower 90 upper 105\n glbp 22 weighting track 12 decrement 20\n glbp 22 forwarder preempt delay minimum 30\n glbp 22 ip 192.0.2.1\n"
   }
 ]

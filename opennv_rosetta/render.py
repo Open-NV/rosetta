@@ -6,7 +6,19 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import acl, encapsulation, filter_native, management, ospf, policy, route_map, sdwan, sonic
+from . import (
+    acl,
+    encapsulation,
+    fhrp,
+    filter_native,
+    management,
+    ospf,
+    policy,
+    route_map,
+    sdwan,
+    sonic,
+    xr_gateway,
+)
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -43,6 +55,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
     lines.extend(management.lines(os, system))
+    lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
@@ -144,10 +157,12 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        lines.extend(fhrp.interface_lines(os, cfg))
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
     lines.extend(sdwan.lines(overlay))
+    lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(ospf.settings(os, routing.get("ospfv2-process", [])))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
@@ -200,6 +215,7 @@ def _vyos(system, interfaces, vlans, routing):
     if "hostname" in system:
         lines.append(f"set system host-name {system['hostname']}")
     lines.extend(management.lines("vyos", system))
+    lines.extend(fhrp.global_lines("vyos", system))
     attributes = _ntp_options(system)
     for server in system.get("ntp-server", []):
         suffix = " prefer" if attributes.get(server, {}).get("prefer") else ""

@@ -1128,6 +1128,182 @@
     }
   },
   {
+    "id": "hsrp-v1-0",
+    "native": "interface Vlan20\n hsrp version 1\n hsrp 0\n  priority 110\n  preempt\n  ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan20",
+              "config": {
+                "name": "Vlan20",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 0,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v1-255",
+    "native": "interface Vlan20\n hsrp version 1\n hsrp 255\n  priority 110\n  preempt\n  ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan20",
+              "config": {
+                "name": "Vlan20",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-300",
+    "native": "interface Vlan20\n hsrp version 2\n hsrp 300\n  priority 110\n  preempt\n  ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan20",
+              "config": {
+                "name": "Vlan20",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 300,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-4095",
+    "native": "interface Vlan20\n hsrp version 2\n hsrp 4095\n  priority 110\n  preempt\n  ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan20",
+              "config": {
+                "name": "Vlan20",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 4095,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-1",
+    "native": "interface Vlan100\n vrrpv3 1 address-family ipv4\n  address 192.0.2.1 primary\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan100",
+              "config": {
+                "name": "Vlan100",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 1,
+                    "ipv4-address": "192.0.2.1",
+                    "address-family-mode": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-255",
+    "native": "interface Vlan100\n vrrpv3 255 address-family ipv4\n  address 192.0.2.1 primary\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan100",
+              "config": {
+                "name": "Vlan100",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "ipv4-address": "192.0.2.1",
+                    "address-family-mode": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

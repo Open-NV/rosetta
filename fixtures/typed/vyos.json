@@ -658,6 +658,50 @@
     }
   },
   {
+    "id": "vrrp-1",
+    "native": "set high-availability vrrp group EDGE interface eth0\nset high-availability vrrp group EDGE vrid 1\nset high-availability vrrp group EDGE address 192.0.2.1/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "name": "EDGE",
+                "interface": "eth0",
+                "vrid": 1,
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-255",
+    "native": "set high-availability vrrp group EDGE interface eth0\nset high-availability vrrp group EDGE vrid 255\nset high-availability vrrp group EDGE address 192.0.2.1/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "name": "EDGE",
+                "interface": "eth0",
+                "vrid": 255,
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "set system host-name 'edge-01'\n",
     "expected": {

@@ -899,7 +899,82 @@
     "native_sha256": "1ca92adc312488533c674dd207e69fc9123321537f72b915121fdc461965af83",
     "statements": 4,
     "syntax_sha256": "ed64fe46edaba1e9d187ad739e475b917ccef522cf849c651725084e08b931f2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "address": [
+                  "192.0.2.254/24"
+                ],
+                "interface": "eth0",
+                "name": "LAB",
+                "priority": 110,
+                "vrid": 10
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-vrrp-tracked-delayed-preempt": {
+    "native_sha256": "4f63bbfe0f8fe483cce17a0440c8bb2bd83f49c099fe696132928f2609af0abc",
+    "statements": 6,
+    "syntax_sha256": "b23c96e6e4d637686e4923e437e705878605287262cd0056fef17240003a5de3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "interface": "eth1",
+                "name": "EDGE-B",
+                "preempt-delay": 30,
+                "priority": 120,
+                "track-interface": [
+                  "eth2"
+                ],
+                "vrid": 21
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-vrrp-unicast-peers": {
+    "native_sha256": "6caebd3eb89db84d18b2eeb8215501bdb0005dbe92786bef310c2c8bc268d78a",
+    "statements": 7,
+    "syntax_sha256": "fa7a5ff0459428f47f6ce9bcd41536d9c7df98cbba488b8fd0dc483a1f89a531",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "hello-source-address": "203.0.113.2",
+                "interface": "eth2",
+                "name": "EDGE-C",
+                "no-preempt": true,
+                "peer-address": [
+                  "203.0.113.3"
+                ],
+                "priority": 110,
+                "vrid": 22
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-vxlan": {
     "native_sha256": "c83baba00baf52572c3c3f19e0d80892c317cb55575eecaabbd7d43c6d1a3554",

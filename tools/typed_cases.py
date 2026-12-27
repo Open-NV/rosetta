@@ -656,6 +656,104 @@ def vectors(platform):
                     ]
                 },
             )
+    if platform in {"ios", "iosxe", "nxos"}:
+        for version, n in ((1, 0), (1, 255), (2, 300), (2, 4095)):
+            name = "Vlan20" if platform == "nxos" else port
+            if platform == "nxos":
+                native = f"interface {name}\n hsrp version {version}\n hsrp {n}\n  priority 110\n  preempt\n  ip 192.0.2.1"
+            else:
+                native = f"interface {name}\n standby version {version}\n standby {n} priority 110\n standby {n} preempt\n standby {n} ip 192.0.2.1"
+            group = {
+                "protocol": "hsrp",
+                "profile": platform,
+                "family": "ipv4",
+                "group-id": n,
+                "priority": 110,
+                "preempt": True,
+                "ipv4-address": "192.0.2.1",
+            }
+            yield case(
+                f"hsrp-v{version}-{n}",
+                native,
+                interfaces={
+                    "interface": [
+                        {
+                            "name": name,
+                            "config": {
+                                "name": name,
+                                "hsrp-version": version,
+                                "gateway-group": [group],
+                            },
+                        }
+                    ]
+                },
+            )
+    if platform in {"ios", "iosxe"}:
+        for balance in ("weighted", "host-dependent", "round-robin"):
+            group = {
+                "protocol": "glbp",
+                "profile": platform,
+                "family": "ipv4",
+                "group-id": 15,
+                "load-balancing": balance,
+                "ipv4-address": "192.0.2.1",
+            }
+            yield case(
+                "glbp-" + balance,
+                f"interface {port}\n glbp 15 load-balancing {balance}\n glbp 15 ip 192.0.2.1",
+                interfaces={
+                    "interface": [
+                        {"name": port, "config": {"name": port, "gateway-group": [group]}}
+                    ]
+                },
+            )
+    if platform not in ("sonic", "iosxr"):
+        for vrid in (1, 255):
+            name = "Vlan100" if platform in {"nxos", "eos"} else port
+            if platform == "vyos":
+                native = f"set high-availability vrrp group EDGE interface eth0\nset high-availability vrrp group EDGE vrid {vrid}\nset high-availability vrrp group EDGE address 192.0.2.1/24"
+                yield case(
+                    f"vrrp-{vrid}",
+                    native,
+                    system={
+                        "config": {
+                            "vrrp-group": [
+                                {
+                                    "name": "EDGE",
+                                    "interface": "eth0",
+                                    "vrid": vrid,
+                                    "address": ["192.0.2.1/24"],
+                                }
+                            ]
+                        }
+                    },
+                )
+                continue
+            group = {
+                "protocol": "vrrp",
+                "profile": platform,
+                "family": "shared" if platform == "eos" else "ipv4",
+                "group-id": vrid,
+                "ipv4-address": "192.0.2.1",
+            }
+            if platform in ("ios", "iosxe"):
+                command = f"vrrp {vrid} ip 192.0.2.1"
+            elif platform == "eos":
+                command = f"vrrp {vrid} ipv4 192.0.2.1"
+            else:
+                group["address-family-mode"] = True
+                command = (
+                    "vrrpv3" if platform == "nxos" else "vrrp"
+                ) + f" {vrid} address-family ipv4\n  address 192.0.2.1 primary"
+            yield case(
+                f"vrrp-{vrid}",
+                f"interface {name}\n {command}",
+                interfaces={
+                    "interface": [
+                        {"name": name, "config": {"name": name, "gateway-group": [group]}}
+                    ]
+                },
+            )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

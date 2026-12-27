@@ -229,10 +229,32 @@ module opennv-rosetta {
           type enumeration {
             enum bgp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum vpc; enum interface-vlan; enum dhcp; enum macsec;
+            enum hsrp; enum vrrpv3;
             enum telemetry; enum nxapi; enum lldp; enum bfd;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
+        }
+        leaf vrrp-version-3 { type boolean; description "Global IOS XE VRRPv3 selector."; }
+        list interface-track {
+          key "id";
+          leaf id { type uint16 { range "1..1000"; } }
+          leaf interface { type identifier; mandatory true; }
+          leaf mode { type enumeration { enum ip-routing; enum line-protocol; } mandatory true; }
+        }
+        list vrrp-group {
+          key "name";
+          description "Named VyOS group with explicit interface and VRID.";
+          leaf name { type identifier; }
+          leaf interface { type identifier; mandatory true; }
+          leaf vrid { type uint8 { range "1..255"; } mandatory true; }
+          leaf priority { type uint8 { range "1..254"; } }
+          leaf-list address { type prefix; min-elements 1; ordered-by user; }
+          leaf-list peer-address { type ip-literal; ordered-by user; }
+          leaf-list track-interface { type identifier; ordered-by user; }
+          leaf hello-source-address { type ip-literal; }
+          leaf preempt-delay { type uint16; }
+          leaf no-preempt { type boolean; }
         }
         leaf banner-state { type enumeration { enum enabled; enum disabled; } }
         leaf-list domain-search { type string { length "1..253"; } ordered-by user; }
@@ -347,6 +369,48 @@ module opennv-rosetta {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
           leaf enabled { type boolean; }
+          leaf hsrp-version { type uint8 { range "1..2"; } }
+          list gateway-group {
+            key "protocol group-id family";
+            description
+              "Explicit first-hop group in native context. Retain the source
+               profile to avoid inferring election and timer equivalence.";
+            leaf protocol { type enumeration { enum hsrp; enum glbp; enum vrrp; } }
+            leaf group-id { type uint16 { range "0..4095"; } }
+            leaf family {
+              type enumeration { enum ipv4; enum ipv6; enum shared; }
+              description "EOS can configure IPv4 and IPv6 on one VRID.";
+            }
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum eos; }
+              mandatory true;
+            }
+            leaf address-family-mode { type boolean; }
+            leaf ipv4-version { type uint8 { range "2..3"; } }
+            leaf ipv4-address { type ip-literal; }
+            leaf ipv6-address { type ip-literal; }
+            leaf-list additional-address { type prefix; ordered-by user; }
+            leaf priority { type uint8; }
+            leaf preempt { type boolean; }
+            leaf preempt-delay { type uint16 { range "0..3600"; } units seconds; }
+            leaf forwarder-preempt-delay { type uint16 { range "0..3600"; } units seconds; }
+            leaf hello { type uint16 { range "1..255"; } units seconds; }
+            leaf hold { type uint16 { range "1..255"; } units seconds; }
+            leaf advertisement-ms { type uint16 { range "1..40950"; } units milliseconds; }
+            leaf advertisement-seconds { type uint8 { range "1..255"; } units seconds; }
+            leaf load-balancing { type enumeration { enum host-dependent; enum weighted; enum round-robin; } }
+            container weighting {
+              presence "GLBP gateway weighting thresholds.";
+              leaf maximum { type uint8 { range "1..254"; } mandatory true; }
+              leaf lower { type uint8; mandatory true; }
+              leaf upper { type uint8; mandatory true; }
+            }
+            list priority-track {
+              key "object";
+              leaf object { type identifier; }
+              leaf decrement { type uint8 { range "1..255"; } mandatory true; }
+            }
+          }
           container dot1q {
             presence "Explicit layer-3 subinterface encapsulation.";
             description "Outer and optional inner wire tags, independent of the subinterface number.";
@@ -476,6 +540,25 @@ module opennv-rosetta {
             leaf cost { type uint16 { range "1..65535"; } }
             leaf point-to-point { type boolean; }
           }
+        }
+      }
+      list xr-gateway {
+        key "protocol interface family group-id";
+        description "IOS XR router-level first-hop configuration.";
+        leaf protocol { type enumeration { enum hsrp; enum vrrp; } }
+        leaf interface { type identifier; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf group-id { type uint16 { range "0..4095"; } }
+        leaf version { type uint8 { range "2..3"; } }
+        leaf priority { type uint8; }
+        leaf address { type ip-literal; }
+        leaf linklocal-autoconfig { type boolean; }
+        leaf preempt-delay { type uint16 { range "0..3600"; } units seconds; }
+        leaf advertisement-seconds { type uint8 { range "1..255"; } units seconds; }
+        list xr-track {
+          key "interface";
+          leaf interface { type identifier; }
+          leaf decrement { type uint8 { range "1..255"; } }
         }
       }
       list vrf-static-route {

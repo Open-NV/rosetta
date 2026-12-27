@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import acl, encapsulation, filter_native, management, ospf, sdwan, sonic
+from . import acl, encapsulation, fhrp, filter_native, management, ospf, sdwan, sonic, xr_gateway
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -52,6 +52,7 @@ class Projection:
     access_lists: acl.Lists = field(default_factory=acl.Lists)
     maps: RouteMaps = field(default_factory=RouteMaps)
     open_family: tuple[str, ...] | None = None
+    xr_gateways: dict = field(default_factory=dict)
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
@@ -166,6 +167,8 @@ class Projection:
             device.setdefault("vlans", {})["member"] = self.members
         if self.routes:
             device["routing"] = {"static-route": self.routes}
+        if self.xr_gateways:
+            device.setdefault("routing", {})["xr-gateway"] = list(self.xr_gateways.values())
         if self.ospf_processes:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
@@ -201,6 +204,10 @@ class Projection:
             and len(s.fields) == 1
         ):
             assign(self.system, line.split()[1] + "-banner", s.fields[0])
+            return True
+        if not s.parents and fhrp.global_command(os, self.system, line):
+            return True
+        if fhrp.command(os, self.interfaces, s):
             return True
         if not s.parents and management.cli(os, self.system, line):
             return True
@@ -447,6 +454,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if fhrp.vyos(self.system, s.fields):
+            return True
         if management.vyos(self.system, s.fields):
             return True
         if self.filters.vyos(s.fields):
@@ -638,8 +647,14 @@ def parse(platform, text):
     snapshot = inspect(platform, text)
     project = Projection(platform)
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
-    for stmt in snapshot.statements:
-        if not process(stmt):
+    for index, stmt in enumerate(snapshot.statements):
+        if platform == "iosxr" and (stmt.parents or (stmt.command,))[0] in xr_gateway.ROOTS:
+            has_child = index + 1 < len(snapshot.statements) and snapshot.statements[
+                index + 1
+            ].parents == stmt.parents + (stmt.command,)
+            if not xr_gateway.command(project.xr_gateways, stmt, has_child):
+                raise ConfigError(f"Unsupported XR gateway line {stmt.index}")
+        elif not process(stmt):
             unit = "row" if platform == "sonic" else "line"
             raise ConfigError(f"{platform} {unit} {stmt.index} is outside the typed profile")
     return project.data()

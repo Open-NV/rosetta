@@ -563,6 +563,152 @@
       }
     }
   },
+  "ios-glbp-weighted-tracking": {
+    "native_sha256": "938d1d7cd7a907489c840f19fb7f60d9eb020c41d3456d223eb654ca0441efff",
+    "statements": 10,
+    "syntax_sha256": "db449c016d956b39eb1b0ce3aa58b71b006a22be2cf904d4fd79667cb98aac42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 10,
+                    "hello": 5,
+                    "hold": 18,
+                    "ipv4-address": "192.0.2.1",
+                    "load-balancing": "host-dependent",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "10"
+                      }
+                    ],
+                    "profile": "ios",
+                    "protocol": "glbp",
+                    "weighting": {
+                      "lower": 90,
+                      "maximum": 110,
+                      "upper": 105
+                    }
+                  }
+                ],
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "GigabitEthernet0/1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-hsrp-v1-interface-track": {
+    "native_sha256": "9d4ecd5fcaaa678097ea780dc60431a010c6752e6b7aeb584902e6ec27b38ccd",
+    "statements": 7,
+    "syntax_sha256": "3d1ba5cc95c23c21fb9e874a1d049067ca7e8382f55508978e24e31673d621ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 1,
+                    "ipv4-address": "198.51.100.1",
+                    "preempt": true,
+                    "priority": 110,
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "10"
+                      }
+                    ],
+                    "profile": "ios",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "GigabitEthernet0/1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-hsrp-v2-preempt-timers": {
+    "native_sha256": "942ba2ec326829a2742cb761b7d4fcaf57cea520b123d398a4a8c78f65d1e290",
+    "statements": 7,
+    "syntax_sha256": "ee27d99df8a29dbf2a92d0f323f67f4c7859b54c839767a960409fe77059061b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 350,
+                    "hello": 5,
+                    "hold": 15,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "ios",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "hsrp-version": 2,
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-interface-logging": {
     "native_sha256": "396854334339402197cd78e9c42b6938d60aa6d83976d4c483854d745b5e4cbd",
     "statements": 2,
@@ -1354,6 +1500,88 @@
                 "vlan-id": 120
               },
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vrrp-route-tracking": {
+    "native_sha256": "d43da4e899e0cb186fab35140e183b56acccc8bd2631048a0d2c852de3726695",
+    "statements": 6,
+    "syntax_sha256": "b2ec9cb9017934bea316a7f0941c5eed366905b53d039d305987e89b4c415b78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 21,
+                    "ipv4-address": "198.51.100.1",
+                    "priority": 120,
+                    "priority-track": [
+                      {
+                        "decrement": 25,
+                        "object": "20"
+                      }
+                    ],
+                    "profile": "ios",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 20,
+                "interface": "GigabitEthernet0/1",
+                "mode": "ip-routing"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-vrrp-v2-advertisement": {
+    "native_sha256": "63c91c78159f1736f52d37c2eab29b07c4d5afbc9d9fa445be51792c6bc65964",
+    "statements": 5,
+    "syntax_sha256": "9f19d3d351504f5995a3a008ce566e6fea4c419ba94e9bc0822652e293b3ad76",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "advertisement-seconds": 3,
+                    "family": "ipv4",
+                    "group-id": 20,
+                    "ipv4-address": "203.0.113.1",
+                    "priority": 120,
+                    "profile": "ios",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
             }
           ]
         }

@@ -505,6 +505,144 @@
       }
     }
   },
+  "nxos-hsrp-uplink-track": {
+    "native_sha256": "ebd7162c6e928a8d6c5289a9859046008f1df78b4c340c3142d2019270b6cfa9",
+    "statements": 9,
+    "syntax_sha256": "2c247859e0b0134913c751acc3ea0c938c7292b498e8c4a83240f4c84e1eefae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 12,
+                    "ipv4-address": "203.0.113.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 150,
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "10"
+                      }
+                    ],
+                    "profile": "nxos",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "name": "Vlan122"
+              },
+              "name": "Vlan122"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "Ethernet1/12",
+                "mode": "line-protocol"
+              }
+            ],
+            "nxos-feature": [
+              "hsrp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-hsrp-v2-ipv6-linklocal": {
+    "native_sha256": "b3cc44feee190bbdd7defab878989ac59961dec76c69f99bb98225c95d10098d",
+    "statements": 8,
+    "syntax_sha256": "19603a9dc4d05bf512a4b33a42c34530fd2986fad77d7e5a0844900ed34964b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:121::2/64"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv6",
+                    "group-id": 10,
+                    "ipv6-address": "2001:db8:121::1",
+                    "preempt": true,
+                    "priority": 110,
+                    "profile": "nxos",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "hsrp-version": 2,
+                "name": "Vlan121"
+              },
+              "name": "Vlan121"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "hsrp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-hsrp-v2-svi-priority": {
+    "native_sha256": "cd31bdcffce19546eedd14585e8aeb1f77a3cbf41541cd26bfe9aa54ef962617",
+    "statements": 9,
+    "syntax_sha256": "177163a02b614937fdb1a2d25110ba42bd97d851d94b0189d71daead1891e6b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 300,
+                    "hello": 5,
+                    "hold": 15,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "priority": 120,
+                    "profile": "nxos",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "hsrp-version": 2,
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "hsrp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-lacp-port-channel": {
     "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
     "statements": 7,
@@ -1295,6 +1433,147 @@
               "name": "LAB-RED"
             }
           ]
+        }
+      }
+    }
+  },
+  "nxos-vrrpv3-ipv4-delay": {
+    "native_sha256": "b9e00aeb979821e6c2b819bb8bbed3b121a7c27d928d7505eef8cdabe0608730",
+    "statements": 8,
+    "syntax_sha256": "e6b3aebe85f932f1bea986e0f6d84d43d586a53c5f82dd7cc49289abf4ee957e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "advertisement-ms": 100,
+                    "family": "ipv4",
+                    "group-id": 30,
+                    "ipv4-address": "198.51.100.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "nxos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Vlan130"
+              },
+              "name": "Vlan130"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "vrrpv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vrrpv3-ipv6-virtual-gateway": {
+    "native_sha256": "aa26f3101dae458ad2582885912a9efbc025ae93e9c5b84198e37de0e2c8044a",
+    "statements": 8,
+    "syntax_sha256": "e217bc840a1e9695fdc43c4a1d7893f364765d41ae8d56b96a0b7383f4acb621",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:132::2/64"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "advertisement-ms": 1000,
+                    "family": "ipv6",
+                    "group-id": 32,
+                    "ipv6-address": "2001:db8:132::1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "priority": 120,
+                    "profile": "nxos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Vlan132"
+              },
+              "name": "Vlan132"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "vrrpv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vrrpv3-tracked-uplink": {
+    "native_sha256": "0e6bd387fffcd2faabc21f8f5fcd9937232d8463baeeaf4c42f661d723ef12e5",
+    "statements": 9,
+    "syntax_sha256": "f3709d7a8a95285a1468df81d9ade5ef383fa04991d0f7cd4c7889fae1830fb6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "address-family-mode": true,
+                    "family": "ipv4",
+                    "group-id": 31,
+                    "ipv4-address": "203.0.113.1",
+                    "preempt": true,
+                    "preempt-delay": 15,
+                    "priority": 150,
+                    "priority-track": [
+                      {
+                        "decrement": 20,
+                        "object": "10"
+                      }
+                    ],
+                    "profile": "nxos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Vlan131"
+              },
+              "name": "Vlan131"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "interface-track": [
+              {
+                "id": 10,
+                "interface": "Ethernet1/12",
+                "mode": "ip-routing"
+              }
+            ],
+            "nxos-feature": [
+              "vrrpv3"
+            ]
+          }
         }
       }
     }

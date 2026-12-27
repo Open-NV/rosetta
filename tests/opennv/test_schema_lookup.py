@@ -20,8 +20,9 @@ def test_exact_schema_path_hints_are_bound_to_the_selected_model():
     }.items():
         assert lookup[platform, "Hostname"][1]["path"] == expected
     report = guide(read_features(), PLATFORMS)
-    for line, _ in lookup.values():
-        assert f'<a id="match-{line}"></a>' in report
+    assert len({a for a, _ in lookup.values()}) == len(lookup)
+    for anchor, _ in lookup.values():
+        assert f'<a id="match-{anchor}"></a>' in report
 
 
 def test_whole_segments_and_unrelated_models():

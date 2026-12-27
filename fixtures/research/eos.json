@@ -355,5 +355,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-snmp",
     "assumption": "Arista EOS 4.x. Sets metadata only and does not create SNMP credentials or communities.",
     "native": "snmp-server location LAB-ROOM-06\nsnmp-server contact lab-operations@example.invalid\n"
+  },
+  {
+    "id": "eos-vrrp-v3-ipv6-priority",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "The IPv6 virtual router requires VRRPv3. The separate IPv4 version selector explicitly sets v3 on this VRID. Check peer settings, address scope and VLAN availability on the lab switch.",
+    "native": "interface Vlan220\n ipv6 address 2001:db8:220::2/64\n vrrp 3 ipv4 version 3\n vrrp 3 priority-level 120\n vrrp 3 preempt delay minimum 20\n vrrp 3 ipv6 2001:db8:220::1\n"
+  },
+  {
+    "id": "eos-vrrp-tracked-object-decrement",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "Arista EOS 4.37.x VRRP on an SVI with a previously defined track object named UPSTREAM. The tracked object lowers VRID 15 priority by 20 when down. The track object definition is a separate dependency and must exist on the target platform. Configure the same VRRP group/VIP on peer switches.",
+    "native": "interface Vlan20\n ip address 10.1.1.3/24\n vrrp 15 priority-level 120\n vrrp 15 preempt delay minimum 30\n vrrp 15 tracked-object UPSTREAM decrement 20\n vrrp 15 ipv4 10.1.1.1\n"
   }
 ]

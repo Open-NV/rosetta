@@ -376,5 +376,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sm_log_cg.html",
     "assumption": "Cisco IOS 15.2(3)E. Local buffer and informational threshold are synthetic. Verify platform buffer limits and source-interface reachability before adding a remote host.",
     "native": "logging buffered 8192 informational\nlogging trap notifications\nlogging source-interface Loopback0\n"
+  },
+  {
+    "id": "ios-hsrp-v2-preempt-timers",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp-v2.html",
+    "assumption": "Classic Cisco IOS 15M&T on a routed Ethernet interface. HSRPv2 is selected so group 350 is valid (HSRPv1 group IDs stop at 255). Verify the platform image includes HSRP and that the peer uses version 2 with matching group and VIP.",
+    "native": "interface GigabitEthernet0/0\n ip address 192.0.2.2 255.255.255.0\n standby version 2\n standby 350 priority 120\n standby 350 preempt delay minimum 30\n standby 350 timers 5 15\n standby 350 ip 192.0.2.1\n"
+  },
+  {
+    "id": "ios-hsrp-v1-interface-track",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp-gshut.html",
+    "assumption": "Classic Cisco IOS 15M&T HSRPv1-compatible syntax on an IPv4 routed interface and group 1. The tracked object is local to this router and must represent a meaningful upstream path. Configure matching group and VIP on the peer.",
+    "native": "track 10 interface GigabitEthernet0/1 ip routing\ninterface GigabitEthernet0/0\n ip address 198.51.100.2 255.255.255.0\n standby 1 priority 110\n standby 1 preempt\n standby 1 track 10 decrement 20\n standby 1 ip 198.51.100.1\n"
+  },
+  {
+    "id": "ios-vrrp-v2-advertisement",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-vrrp.html",
+    "assumption": "Classic Cisco IOS 15M&T VRRPv2 on a supported IPv4 routed Ethernet interface. The virtual address must share the interface subnet, and all group members need matching VIP and compatible settings.",
+    "native": "interface GigabitEthernet0/2\n ip address 203.0.113.2 255.255.255.0\n vrrp 20 priority 120\n vrrp 20 timers advertise 3\n vrrp 20 ip 203.0.113.1\n"
+  },
+  {
+    "id": "ios-vrrp-route-tracking",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-vrrp.html",
+    "assumption": "Classic Cisco IOS 15M&T VRRPv2 on IPv4. The external routing object is tracked and decrements priority by 25 on failure. The IP address owner has fixed priority 255 and cannot be reduced by tracking, so use a non-owner interface address distinct from the VIP.",
+    "native": "track 20 interface GigabitEthernet0/1 ip routing\ninterface GigabitEthernet0/2\n ip address 198.51.100.2 255.255.255.0\n vrrp 21 priority 120\n vrrp 21 track 20 decrement 25\n vrrp 21 ip 198.51.100.1\n"
+  },
+  {
+    "id": "ios-glbp-weighted-tracking",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/Configuring-GLBP.html",
+    "assumption": "Classic Cisco IOS 15M&T GLBP on a platform capable of supporting multiple virtual MAC addresses per physical interface. Track object 10 is an upstream routing-health example. Configure matching group, VIP, and compatible weighting thresholds on peer gateways. This is not HSRP or VRRP syntax.",
+    "native": "track 10 interface GigabitEthernet0/1 ip routing\ninterface GigabitEthernet0/0\n ip address 192.0.2.2 255.255.255.0\n glbp 10 timers 5 18\n glbp 10 load-balancing host-dependent\n glbp 10 priority 120\n glbp 10 preempt delay minimum 30\n glbp 10 weighting 110 lower 90 upper 105\n glbp 10 weighting track 10 decrement 20\n glbp 10 ip 192.0.2.1\n"
   }
 ]

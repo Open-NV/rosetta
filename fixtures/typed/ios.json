@@ -996,6 +996,264 @@
     }
   },
   {
+    "id": "hsrp-v1-0",
+    "native": "interface GigabitEthernet0/1\n standby version 1\n standby 0 priority 110\n standby 0 preempt\n standby 0 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 0,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v1-255",
+    "native": "interface GigabitEthernet0/1\n standby version 1\n standby 255 priority 110\n standby 255 preempt\n standby 255 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-300",
+    "native": "interface GigabitEthernet0/1\n standby version 2\n standby 300 priority 110\n standby 300 preempt\n standby 300 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 300,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-4095",
+    "native": "interface GigabitEthernet0/1\n standby version 2\n standby 4095 priority 110\n standby 4095 preempt\n standby 4095 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 4095,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "glbp-weighted",
+    "native": "interface GigabitEthernet0/1\n glbp 15 load-balancing weighted\n glbp 15 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "gateway-group": [
+                  {
+                    "protocol": "glbp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 15,
+                    "load-balancing": "weighted",
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "glbp-host-dependent",
+    "native": "interface GigabitEthernet0/1\n glbp 15 load-balancing host-dependent\n glbp 15 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "gateway-group": [
+                  {
+                    "protocol": "glbp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 15,
+                    "load-balancing": "host-dependent",
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "glbp-round-robin",
+    "native": "interface GigabitEthernet0/1\n glbp 15 load-balancing round-robin\n glbp 15 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "gateway-group": [
+                  {
+                    "protocol": "glbp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 15,
+                    "load-balancing": "round-robin",
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-1",
+    "native": "interface GigabitEthernet0/1\n vrrp 1 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 1,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrrp-255",
+    "native": "interface GigabitEthernet0/1\n vrrp 255 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "gateway-group": [
+                  {
+                    "protocol": "vrrp",
+                    "profile": "ios",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {
