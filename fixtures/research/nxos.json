@@ -691,5 +691,488 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
     "assumption": "Candidate WRED policy from the NX-OS 10.7 guide and intentionally not attached. Thresholds and support are ASIC/queue specific. Cisco documents minimum/maximum threshold limitations on N9300 platforms.",
     "native": "policy-map type queuing LAB-WRED\n  class type queuing c-out-q1\n    random-detect minimum-threshold 10 bytes maximum-threshold 1000 bytes"
+  },
+  {
+    "id": "nxos-management-mgmt0-vrf",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13",
+    "assumption": "Nexus 9000 NX-OS 10.7. Management VRF is built in and only mgmt0 belongs to it. The interface address and gateway are illustrative.",
+    "native": "interface mgmt0\n vrf member management\n ip address 192.0.2.10/24\n no shutdown\nvrf context management\n ip route 0.0.0.0/0 192.0.2.1"
+  },
+  {
+    "id": "nxos-console-line-timeout",
+    "feature": "console-and-vty",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/fundamentals/cisco-nexus-9000-nx-os-fundamentals-configuration-guide-102x/m-configuring-terninal-settings.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 line configuration example. Confirm permitted transports and timeout policy for the target release before deployment.",
+    "native": "line console\n exec-timeout 10\nline vty\n exec-timeout 10"
+  },
+  {
+    "id": "nxos-rbac-bgp-reader",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html",
+    "assumption": "Nexus 9000 9.2 role rule granting read access to a named feature. Verify the target feature name and effective role. No account or credentials included.",
+    "native": "role name LAB-BGP-READ\n rule 15 permit read feature router-bgp"
+  },
+  {
+    "id": "nxos-aaa-login-local-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html",
+    "assumption": "NX-OS 10.7 login method list using the local database only. Service behavior and console policy should be verified locally.",
+    "native": "aaa authentication login default local\naaa authentication login console local"
+  },
+  {
+    "id": "nxos-radius-server-address",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-radius.html",
+    "assumption": "NX-OS 10.7 RADIUS server endpoint only. No shared key is supplied. Authentication is incomplete until an authorized key is configured privately.",
+    "native": "radius-server host 192.0.2.20"
+  },
+  {
+    "id": "nxos-tacacs-group-aaa",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
+    "assumption": "NX-OS 10.6 TACACS+ feature and group reference. Server key and reachable server are intentionally absent.",
+    "native": "feature tacacs+\naaa group server tacacs+ LAB-TAC\n server 192.0.2.21\n use-vrf management\naaa authentication login default group LAB-TAC local"
+  },
+  {
+    "id": "nxos-ssh-source-management",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html",
+    "assumption": "NX-OS 10.7 SSH management source selection. Verify that the named interface exists and is reachable through the selected VRF.",
+    "native": "ip ssh source-interface mgmt0"
+  },
+  {
+    "id": "nxos-scp-server-state",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html",
+    "assumption": "NX-OS file transfer server option. Enable only when the management exposure and account controls are reviewed.",
+    "native": "feature scp-server"
+  },
+  {
+    "id": "nxos-eem-safe-notify",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html",
+    "assumption": "NX-OS 10.7 EEM applet with a notification action only. Event matching and action execution require platform validation.",
+    "native": "event manager applet LAB-LINK-NOTICE\n event syslog pattern \"LINK-3-UPDOWN\"\n action 1.0 syslog msg \"Synthetic link event observed\""
+  },
+  {
+    "id": "nxos-netflow-v9-exporter",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-netflow-104x.html",
+    "assumption": "NX-OS 10.7 NetFlow v9 exporter fragment. The collector address is documentation-only and no packets are sent by this fixture.",
+    "native": "flow exporter LAB-EXPORT\n destination 192.0.2.30\n source loopback0\n transport udp 2055\n version 9"
+  },
+  {
+    "id": "nxos-netflow-ipv4-record",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-netflow-104x.html",
+    "assumption": "NX-OS 10.7 flow record with IPv4 endpoints and transport counters. Verify record-field support on the target ASIC and release.",
+    "native": "flow record LAB-IPV4\n match ipv4 source address\n match ipv4 destination address\n match transport source-port\n match transport destination-port\n collect counter bytes long\n collect counter packets long"
+  },
+  {
+    "id": "nxos-sflow-collector-interface",
+    "feature": "sflow",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-sflow-10x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 sFlow collector and source. Supported sampling values and TCAM needs vary by platform. Source is a placeholder physical interface.",
+    "native": "feature sflow\nsflow collector-ip 192.0.2.31 vrf default\nsflow data-source interface ethernet 1/10"
+  },
+  {
+    "id": "nxos-span-local-rx",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-switched-port-analyzer.html",
+    "assumption": "NX-OS 10.7 local SPAN candidate. Session is left shut so the fragment does not begin mirroring traffic. Port existence and platform limits need verification.",
+    "native": "monitor session 5\n source interface ethernet 1/10 rx\n destination interface ethernet 1/20"
+  },
+  {
+    "id": "nxos-erspan-source-session",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-erspan-10x.html",
+    "assumption": "NX-OS 10.7 ERSPAN source syntax candidate. Destination is RFC 5737 documentation space. Validate source and platform support before enabling.",
+    "native": "monitor erspan origin ip-address 192.0.2.41 global\nmonitor session 6 type erspan-source shut\n source interface ethernet 1/10 both\n erspan-id 106\n destination ip 192.0.2.40"
+  },
+  {
+    "id": "nxos-sla-icmp-echo",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/ip-sla/cisco-nexus-9000-series-nx-os-ip-slas-configuration-guide/m-configuring-icmp-echo-operations.html",
+    "assumption": "NX-OS IP SLA ICMP echo operation with a documentation-only target. Scheduling initiates probes and is omitted from this passive candidate.",
+    "native": "feature sla sender\nip sla 101\n icmp-echo 192.0.2.60\n frequency 30\n timeout 1000"
+  },
+  {
+    "id": "nxos-sla-dns-operation",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/IP-SLAs/b-nexus-9000-series-nx-os-ip-slas-configuration-guide-102x/m-configuring-dns-operations.html",
+    "assumption": "NX-OS IP SLA DNS operation form. The synthetic query name and resolver must be replaced only in an authorized isolated test.",
+    "native": "feature sla sender\nip sla 102\n dns example.invalid name-server 192.0.2.53\n frequency 60"
+  },
+  {
+    "id": "nxos-udld-aggressive-interface",
+    "feature": "link-detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "NX-OS 10.7 UDLD aggressive mode is intended for a supported point-to-point optical link. Actual interface medium and peer behavior must be verified.",
+    "native": "feature udld\ninterface ethernet 1/11\n udld aggressive"
+  },
+  {
+    "id": "nxos-qinq-dot1q-tunnel",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 Q-in-Q interface candidate. Outer VLAN and port behavior vary by platform and design.",
+    "native": "interface ethernet 1/12\n switchport\n switchport mode dot1q-tunnel\n switchport access vlan 120"
+  },
+  {
+    "id": "nxos-vtp-transparent-domain",
+    "feature": "vtp-and-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html",
+    "assumption": "NX-OS VTP transparent mode relays received advertisements without synchronizing VLAN state. Domain name is synthetic. Verify release defaults.",
+    "native": "feature vtp\nvtp domain LAB-TRANSPARENT\nvtp mode transparent"
+  },
+  {
+    "id": "nxos-pvlan-isolated-and-promiscuous",
+    "feature": "private-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-private-vlans.html",
+    "assumption": "NX-OS 10.7 private VLAN example. The isolated secondary has no SVI. VLAN associations and port modes require a complete supported topology.",
+    "native": "feature private-vlan\nvlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan isolated\ninterface ethernet 1/13\n switchport\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121"
+  },
+  {
+    "id": "nxos-static-mac-entry",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
+    "assumption": "Static MAC entry on a synthetic VLAN and interface. Confirm interface/VLAN support and avoid overlap with dynamic forwarding use.",
+    "native": "mac address-table static 0200.0000.0120 vlan 120 interface ethernet 1/14"
+  },
+  {
+    "id": "nxos-storm-control-broadcast",
+    "feature": "storm-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
+    "assumption": "NX-OS interface broadcast storm threshold example. Threshold and action are platform-dependent. This does not enable the interface.",
+    "native": "interface ethernet 1/15\n storm-control broadcast level 1.00\n storm-control action trap"
+  },
+  {
+    "id": "nxos-global-ipv4-routing",
+    "feature": "static-routes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html",
+    "assumption": "NX-OS 10.7 IPv4 static route to a documentation prefix. Installation depends on resolvable next-hop reachability.",
+    "native": "ip route 203.0.113.0/24 192.0.2.1"
+  },
+  {
+    "id": "nxos-global-ipv6-routing",
+    "feature": "ipv6-addressing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html",
+    "assumption": "NX-OS IPv6 interface address candidate using documentation prefixes. Interface must exist and IPv6 support is release/platform dependent.",
+    "native": "interface ethernet 1/16\n no switchport\n ipv6 address 2001:db8:16::1/64\n no shutdown"
+  },
+  {
+    "id": "nxos-dhcpv6-relay-global",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "NX-OS 10.7 DHCPv6 relay destination on a Layer 3 interface. DHCP feature and platform support are prerequisites. Server is documentation-only.",
+    "native": "feature dhcp\ninterface ethernet 1/17\n ipv6 dhcp relay destination 2001:db8::53"
+  },
+  {
+    "id": "nxos-nat-static-inside-outside",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html",
+    "assumption": "NX-OS 10.7 static NAT interface roles only. NAT support and TCAM requirements are platform-specific. Addresses are documentation values.",
+    "native": "feature nat\ninterface ethernet 1/18\n ip nat inside\ninterface ethernet 1/19\n ip nat outside"
+  },
+  {
+    "id": "nxos-nat-dynamic-pool",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html",
+    "assumption": "NX-OS dynamic NAT pool candidate. ACL and pool are synthetic. Confirm platform, address ownership, and translation limits before use.",
+    "native": "feature nat\nip access-list LAB-SOURCES\n permit ip 192.0.2.0/24 any\nip nat pool LAB-POOL 198.51.100.10 198.51.100.20 prefix-length 24\nip nat inside source list LAB-SOURCES pool LAB-POOL"
+  },
+  {
+    "id": "nxos-pbr-ipv4-next-hop",
+    "feature": "policy-based-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html",
+    "assumption": "NX-OS 10.7 IPv4 PBR pattern. Feature, route-map support, ACL TCAM and interface readiness vary by ASIC/release. Next hop is documentation-only.",
+    "native": "feature pbr\nip access-list LAB-PBR\n permit ip 192.0.2.0/24 any\nroute-map LAB-PBR permit 10\n match ip address LAB-PBR\n set ip next-hop 192.0.2.254\ninterface vlan 120\n ip policy route-map LAB-PBR"
+  },
+  {
+    "id": "nxos-pbr-ipv6-next-hop",
+    "feature": "policy-based-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html",
+    "assumption": "NX-OS IPv6 PBR form documented for selected platforms. Verify IPv6 support in the target release and route-map match/set matrix.",
+    "native": "feature pbr\nipv6 access-list LAB-PBR6\n permit ipv6 2001:db8:120::/64 any\nroute-map LAB-PBR6 permit 10\n match ipv6 address LAB-PBR6\n set ipv6 next-hop 2001:db8::fe\ninterface vlan 120\n ipv6 policy route-map LAB-PBR6"
+  },
+  {
+    "id": "nxos-ecmp-bgp-maxpaths",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "NX-OS BGP IPv4 ECMP candidate. Maximum path count and feature/license limits depend on platform and release.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  maximum-paths 4"
+  },
+  {
+    "id": "nxos-bfd-interface-profile",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_bidirectional_forwarding_detection_93x.html",
+    "assumption": "NX-OS BFD interface candidate. Hardware offload and supported timer ranges vary. Peer configuration is required for a session.",
+    "native": "feature bfd\ninterface ethernet 1/20\n bfd interval 300 min_rx 300 multiplier 3"
+  },
+  {
+    "id": "nxos-rip-ipv4-process",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "NX-OS 10.7 RIP IPv4 process candidate. RIP is disabled by default. Use only on a deliberately bounded lab segment.",
+    "native": "feature rip\nrouter rip LAB\n address-family ipv4 unicast\n  distance 120"
+  },
+  {
+    "id": "nxos-rip-redistribution-filter",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "NX-OS RIP redistribution statement with a named route map. The route map must exist and the effect depends on the source protocol.",
+    "native": "router rip LAB\n address-family ipv4 unicast\n  redistribute static route-map LAB-REDIST"
+  },
+  {
+    "id": "nxos-eigrp-process-id",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "NX-OS EIGRP instance candidate. EIGRP support and required license vary by Nexus model. Autonomous-system is explicitly set.",
+    "native": "feature eigrp\nrouter eigrp LAB\n autonomous-system 64512\n router-id 192.0.2.101"
+  },
+  {
+    "id": "nxos-eigrp-interface-enable",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "NX-OS EIGRP interface attachment candidate. Interface, address family and instance must match a supported target topology.",
+    "native": "interface ethernet 1/21\n ip router eigrp LAB"
+  },
+  {
+    "id": "nxos-ospfv3-ipv6-interface",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "NX-OS OSPFv3 IPv6 interface activation. IPv6 addressing and supported interface capability are prerequisites.",
+    "native": "feature ospfv3\nrouter ospfv3 LAB\n router-id 192.0.2.101\ninterface ethernet 1/22\n ipv6 router ospfv3 LAB area 0.0.0.0"
+  },
+  {
+    "id": "nxos-ospfv3-stub-area",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "NX-OS OSPFv3 area-type example for a synthetic area. Every router in the area must use compatible area settings.",
+    "native": "router ospfv3 LAB\n address-family ipv6 unicast\n  area 0.0.0.10 stub"
+  },
+  {
+    "id": "nxos-ospfv2-interface-timers",
+    "feature": "ospf-convergence",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "NX-OS OSPFv2 hello/dead interval candidate. Values must match adjacent routers and are not a recommended production tuning.",
+    "native": "interface ethernet 1/23\n ip ospf hello-interval 10\n ip ospf dead-interval 40"
+  },
+  {
+    "id": "nxos-ospfv2-area-filter-list",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "NX-OS OSPF area filter-list syntax candidate. Named prefix-list is synthetic and direction must be checked for the intended ABR behavior.",
+    "native": "router ospf LAB\n area 0.0.0.10 filter-list prefix LAB-AREA in"
+  },
+  {
+    "id": "nxos-isis-level-instance",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "NX-OS 10.7 IS-IS instance candidate. NET is a synthetic private lab identifier. Ensure uniqueness and verify address-family support.",
+    "native": "feature isis\nrouter isis LAB\n net 49.0001.0000.0000.0101.00\n is-type level-2"
+  },
+  {
+    "id": "nxos-isis-interface-attach",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "NX-OS IS-IS interface attachment candidate. Configured instance must exist and peer link settings must match.",
+    "native": "interface ethernet 1/24\n ip router isis LAB"
+  },
+  {
+    "id": "nxos-isis-ecmp-path-limit",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "NX-OS IS-IS maximum path candidate. Actual route installation depends on equal-cost topology and platform limits.",
+    "native": "router isis LAB\n maximum-paths 4"
+  },
+  {
+    "id": "nxos-ospf-redistribute-static",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "NX-OS OSPF redistribution candidate with route-map reference. The synthetic map must be reviewed to prevent unintended route export.",
+    "native": "router ospf LAB\n redistribute static route-map LAB-REDIST"
+  },
+  {
+    "id": "nxos-rip-passive-interface",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "NX-OS RIP passive interface candidate to suppress protocol updates on a synthetic segment. Exact interface behavior should be verified.",
+    "native": "feature rip\nrouter rip LAB\n address-family ipv4 unicast\ninterface ethernet 1/25\n ip router rip LAB\n ip rip passive-interface"
+  },
+  {
+    "id": "nxos-eigrp-passive-interface",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "NX-OS EIGRP passive interface example. Confirm EIGRP instance support and that the interface should not form an adjacency.",
+    "native": "router eigrp LAB\n passive-interface ethernet 1/26"
+  },
+  {
+    "id": "nxos-bfd-short-interface",
+    "feature": "bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x.pdf#page=181",
+    "assumption": "NX-OS 10.5 interface BFD timer values. Verify hardware interval support and actual negotiated timing. No protocol binding is modeled.",
+    "native": "interface ethernet 1/27\n bfd interval 100 min_rx 100 multiplier 3"
+  },
+  {
+    "id": "nxos-ipv6-dhcp-relay-source",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "NX-OS DHCPv6 relay source-interface form. The loopback must exist and be reachable. No DHCP server is contacted by this fixture.",
+    "native": "ipv6 dhcp relay source-interface loopback 2"
+  },
+  {
+    "id": "nxos-dns-name-server-management-vrf",
+    "feature": "domain-and-resolver",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html",
+    "assumption": "NX-OS DNS client resolver in management VRF. This is name resolution for the device, not a DNS proxy service.",
+    "native": "ip name-server 192.0.2.53 use-vrf management\nip domain-name lab.example"
+  },
+  {
+    "id": "nxos-syslog-server-management-vrf",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html",
+    "assumption": "NX-OS remote syslog server with management VRF and severity. Verify reachability, facility and policy on target.",
+    "native": "logging server 192.0.2.70 6 facility local1 use-vrf management"
+  },
+  {
+    "id": "nxos-ip-route-management-vrf",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13",
+    "assumption": "NX-OS management VRF static default route. Management VRF has static routing only. Next hop is synthetic.",
+    "native": "vrf context management\n ip route 0.0.0.0/0 192.0.2.1"
+  },
+  {
+    "id": "nxos-nat-static-map",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html",
+    "assumption": "NX-OS static NAT mapping candidate. Use only for documentation-space lab hosts and verify ASIC support and translation direction.",
+    "native": "feature nat\nip nat inside source static 192.0.2.10 198.51.100.10"
+  },
+  {
+    "id": "nxos-ospf-maximum-paths",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "NX-OS OSPFv2 ECMP candidate. Route sharing occurs only for equal-cost paths supported by the platform.",
+    "native": "router ospf LAB\n maximum-paths 4"
+  },
+  {
+    "id": "nxos-ip-verify-rpf",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-unicast-rpf.html",
+    "assumption": "NX-OS unicast RPF check on a synthetic L3 interface. Interface and hardware support vary. This can drop traffic that fails RIB reverse lookup.",
+    "native": "interface ethernet 1/28\n ip verify unicast source reachable-via rx"
+  },
+  {
+    "id": "nxos-ospfv3-router-area-range",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "NX-OS OSPFv3 area range candidate. Use only on an ABR. This specific range command can vary with release and should be verified against target CLI.",
+    "native": "router ospfv3 LAB\n address-family ipv6 unicast\n  area 0.0.0.10 range 2001:db8:10::/48 advertise"
+  },
+  {
+    "id": "nxos-isis-overload-bit",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/vxlan/cisco-n9000-series-nx-os-vxlan-configuration-guide-release-107x/m_configuring_the_underlay.html",
+    "assumption": "NX-OS IS-IS overload bit configuration used to signal transit avoidance in the documented fabric context. Confirm exact release syntax and intended lifecycle.",
+    "native": "router isis LAB\n set-overload-bit"
+  },
+  {
+    "id": "nxos-span-vlan-source",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-switched-port-analyzer.html",
+    "assumption": "NX-OS VLAN-source SPAN syntax candidate. Source VLAN and destination must exist. Session remains shutdown until explicitly enabled.",
+    "native": "monitor session 7 shut\nmonitor session 7\n source vlan 120 both\n destination interface ethernet 1/29"
+  },
+  {
+    "id": "nxos-route-map-redistribute-eigrp",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "NX-OS EIGRP redistribution policy attachment candidate. Route-map definition and redistribution effects require target-specific review.",
+    "native": "router eigrp LAB\n address-family ipv4 unicast\n  redistribute static route-map LAB-REDIST"
+  },
+  {
+    "id": "nxos-rip-maximum-paths",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "NX-OS RIP equal-cost route limit candidate. Verify implementation bounds and routes in an isolated routing domain.",
+    "native": "feature rip\nrouter rip LAB\n address-family ipv4 unicast\n  maximum-paths 4"
+  },
+  {
+    "id": "nxos-eigrp-maximum-paths",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
+    "assumption": "NX-OS EIGRP ECMP path count candidate. Platform maximum and installed equal-cost routes need hardware verification.",
+    "native": "router eigrp LAB\n address-family ipv4 unicast\n  maximum-paths 4"
+  },
+  {
+    "id": "nxos-ospfv3-interface-cost",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "NX-OS OSPFv3 interface cost candidate. Interface must have IPv6 and belong to the matching OSPFv3 instance.",
+    "native": "interface ethernet 1/30\n ospfv3 cost 20"
+  },
+  {
+    "id": "nxos-isis-interface-metric",
+    "feature": "is-is",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
+    "assumption": "NX-OS IS-IS per-interface metric candidate. Check level, instance and metric style against adjacent devices.",
+    "native": "interface ethernet 1/31\n isis metric 20 level-2"
+  },
+  {
+    "id": "nxos-netflow-monitor-attach",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m_configuring-netflow-104x.html",
+    "assumption": "NX-OS NetFlow monitor attachment candidate. Flow record/exporter/monitor must be defined and platform must support NetFlow on the interface.",
+    "native": "flow monitor LAB-MONITOR\n record LAB-IPV4\n exporter LAB-EXPORT\ninterface ethernet 1/32\n ip flow monitor LAB-MONITOR input"
+  },
+  {
+    "id": "nxos-ospfv2-passive-default",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "NX-OS OSPF passive-interface default candidate. Explicitly enable only intended peer links in a full deployment.",
+    "native": "router ospf LAB\n passive-interface default\n no passive-interface ethernet 1/33"
+  },
+  {
+    "id": "nxos-ipv4-rip-redistribute-connected",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "NX-OS RIP connected-route redistribution candidate with a named policy. Avoid in production until the export set is verified.",
+    "native": "router rip LAB\n address-family ipv4 unicast\n  redistribute direct route-map LAB-REDIST"
+  },
+  {
+    "id": "nxos-sla-icmp-schedule",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/ip-sla/cisco-nexus-9000-series-nx-os-ip-slas-configuration-guide.pdf#page=56",
+    "assumption": "NX-OS scheduled IP SLA probe to a documentation address. Scheduling produces periodic test traffic and is intended only for a lab.",
+    "native": "feature sla sender\nip sla 103\n icmp-echo 192.0.2.61\n frequency 30\nip sla schedule 103 life 60 start-time now"
+  },
+  {
+    "id": "nxos-ipv4-static-blackhole",
+    "feature": "static-routes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html",
+    "assumption": "NX-OS static discard route candidate for a documentation prefix. This deliberately discards matching traffic if installed.",
+    "native": "ip route 198.51.100.0/24 Null0"
+  },
+  {
+    "id": "nxos-ipv6-static-route",
+    "feature": "static-routes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html",
+    "assumption": "NX-OS IPv6 static route candidate to a documentation next hop. RIB installation requires resolvable next-hop reachability.",
+    "native": "ipv6 route 2001:db8:120::/48 2001:db8::1"
+  },
+  {
+    "id": "nxos-ospfv3-redistribute-static",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "NX-OS OSPFv3 static redistribution candidate. Review route-map filtering and AS-external policy before use.",
+    "native": "router ospfv3 LAB\n address-family ipv6 unicast\n  redistribute static route-map LAB-REDIST"
+  },
+  {
+    "id": "nxos-qinq-vlan-mapping",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html",
+    "assumption": "NX-OS VLAN mapping to a dot1q tunnel. Customer VLAN range and provider tag are illustrative and depend on interface capability.",
+    "native": "interface ethernet 1/35\n switchport\n switchport mode trunk\n switchport vlan mapping 120 dot1q-tunnel 200"
   }
 ]

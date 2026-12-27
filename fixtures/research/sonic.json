@@ -607,5 +607,257 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-neighbor.yang",
     "assumption": "Community SONiC at 07b0b1a. Generic frrcfgd neighbor AF context. Confirm that referenced maps exist and that the daemon applied this family to the intended session.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::20\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8::20|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"nhself\": \"true\",\n      \"send_community\": \"both\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-more-console-port-serial",
+    "feature": "console-and-vty",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-console.yang",
+    "assumption": "Pinned upstream YANG CONSOLE_PORT fields: serial line 1 at 115200 baud, hardware flow control disabled. Requires SONiC console-management support and physical serial hardware. No session is started.",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"1\": {\n      \"baud_rate\": \"115200\",\n      \"flow_control\": \"0\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-console-port-log-policy",
+    "feature": "console-and-vty",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-console.yang",
+    "assumption": "Pinned upstream CONSOLE_PORT logging fields only. Disabled so no session content is collected. Requires console-management support and a connected remote device to have effect.",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"2\": {\n      \"logging_enabled\": \"no\",\n      \"logrotate_count\": \"3\",\n      \"logrotate_size\": \"1M\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-console-switch-management",
+    "feature": "console-and-vty",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-console.yang",
+    "assumption": "Pinned upstream global console-management toggle. Controlled-device operation is release and platform dependent. This candidate leaves it disabled.",
+    "native": "{\n  \"CONSOLE_SWITCH\": {\n    \"console_mgmt\": {\n      \"enabled\": \"no\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-ztp-inband-v4",
+    "feature": "zero-touch-provisioning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang",
+    "assumption": "Pinned upstream ZTP mode leaves. Enables the in-band IPv4 discovery mode. Actual provisioning requires an external reachable server and image-specific ZTP support.",
+    "native": "{\n  \"ZTP\": {\n    \"mode\": {\n      \"inband\": \"true\",\n      \"ipv4\": \"true\",\n      \"ipv6\": \"false\",\n      \"out-of-band\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-ztp-outofband-v6",
+    "feature": "zero-touch-provisioning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang",
+    "assumption": "Pinned upstream ZTP mode leaves. Selects out-of-band IPv6 discovery. Requires a management-network path and ZTP server. No server URL or credentials are included.",
+    "native": "{\n  \"ZTP\": {\n    \"mode\": {\n      \"inband\": \"false\",\n      \"ipv4\": \"false\",\n      \"ipv6\": \"true\",\n      \"out-of-band\": \"true\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-ztp-profile-default",
+    "feature": "zero-touch-provisioning",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ztp.yang",
+    "assumption": "Pinned upstream ZTP profile leaf. Profile identifier is a synthetic lab value. The ZTP service must provide matching profile data.",
+    "native": "{\n  \"ZTP\": {\n    \"mode\": {\n      \"profile\": \"LAB-BASE\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dns-nameserver-v4",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Pinned upstream DNS_NAMESERVER table stores resolver addresses. SONiC CONFIG_DB configures the host resolver. It does not establish a DNS forwarding proxy.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dns-nameserver-v6",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Pinned upstream DNS_NAMESERVER table accepts inet:ip-address, including IPv6. This is a resolver endpoint only, not a DNS proxy listener.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"2001:db8::53\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dns-resolver-options",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Pinned upstream DNS_OPTIONS/GLOBAL option fields. The schema requires at least one DNS_NAMESERVER entry to be present in the same candidate or existing CONFIG_DB.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"attempts\": \"3\",\n      \"ndots\": \"1\",\n      \"search\": \"lab.example.invalid\",\n      \"timeout\": \"4\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-interface-address",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang",
+    "assumption": "Pinned upstream DHCP_SERVER table holds server IP addresses. This does not create a pool. DHCP service behavior depends on the DHCP server feature being installed and enabled.",
+    "native": "{\n  \"DHCP_SERVER\": {\n    \"192.0.2.1\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-vlan-pool",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Pinned upstream DHCP_SERVER_IPV4 table: VLAN name, gateway, lease, mode, netmask and state are YANG fields. Vlan100 must already exist and the DHCP server feature must be supported.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-range",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Pinned upstream DHCP_SERVER_IPV4_RANGE leaf-list range. The VLAN server pool and feature activation are prerequisites. Range is a synthetic lab-only address interval.",
+    "native": "{\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"LAB_RANGE\": {\n      \"range\": \"192.0.2.100,192.0.2.199\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-port-ranges",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Pinned upstream DHCP_SERVER_IPV4_PORT table binds a VLAN name and port to configured range names. The referenced VLAN and range must exist in CONFIG_DB.",
+    "native": "{\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ranges\": \"LAB_RANGE\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-option60-match",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Pinned upstream DHCP_SERVER_IPV4_MATCH models option60 matching. Match data is synthetic. No MAC address, client identifier or real subscriber data is used.",
+    "native": "{\n  \"DHCP_SERVER_IPV4_MATCH\": {\n    \"LAB-OPTION60\": {\n      \"type\": \"option60\",\n      \"value\": \"lab-client\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-dhcp-server-custom-option",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Pinned upstream DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS fields use a synthetic string option. DHCP option ID 224 is lab-only and may be reserved by local policy.",
+    "native": "{\n  \"DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS\": {\n    \"LAB-OPT\": {\n      \"always_send\": \"false\",\n      \"id\": \"224\",\n      \"type\": \"string\",\n      \"value\": \"lab-value\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-dscp-to-tc",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-tc-map.yang",
+    "assumption": "Pinned upstream DSCP_TO_TC_MAP maps DSCP 46 to traffic class 5. Map is not effective until referenced by a port QoS map. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"LAB_DSCP\": {\n      \"46\": \"5\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-dscp-default-classes",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-tc-map.yang",
+    "assumption": "Pinned upstream DSCP_TO_TC_MAP with a small synthetic class map. Check the hardware traffic-class range and application support on the target ASIC. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"LAB_DSCP_LOW\": {\n      \"0\": \"0\",\n      \"16\": \"2\",\n      \"24\": \"3\",\n      \"8\": \"1\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-dot1p-to-tc",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dot1p-tc-map.yang",
+    "assumption": "Pinned upstream DOT1P_TO_TC_MAP table maps 802.1p priorities into traffic classes. ASIC support and port attachment are platform dependent. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"DOT1P_TO_TC_MAP\": {\n    \"LAB_DOT1P\": {\n      \"0\": \"0\",\n      \"5\": \"5\",\n      \"7\": \"7\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-tc-to-queue",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-queue-map.yang",
+    "assumption": "Pinned upstream TC_TO_QUEUE_MAP maps traffic class keys to queue indices. Queue existence and ASIC queue count are target-dependent. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-tc-to-dscp",
+    "feature": "marking-and-trust",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-tc-dscp-map.yang",
+    "assumption": "Pinned upstream TC_TO_DSCP_MAP maps internal traffic class 5 to DSCP 46. This table is used only when referenced by a PORT_QOS_MAP. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"TC_TO_DSCP_MAP\": {\n    \"LAB_TC_DSCP\": {\n      \"5\": \"46\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-port-marking-map",
+    "feature": "marking-and-trust",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Pinned upstream PORT_QOS_MAP leaf references a TC_TO_DSCP_MAP. The map name is included to satisfy the YANG reference. Target port name and ASIC support must be checked. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_dscp_map\": \"LAB_TC_DSCP\"\n    }\n  },\n  \"TC_TO_DSCP_MAP\": {\n    \"LAB_TC_DSCP\": {\n      \"5\": \"46\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-port-classifier-map",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Pinned upstream PORT_QOS_MAP references DSCP-to-TC and TC-to-queue maps. This is a synthetic port attachment. Queue shape and ASIC support must be verified. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"DSCP_TO_TC_MAP\": {\n    \"LAB_DSCP\": {\n      \"46\": \"5\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"dscp_to_tc_map\": \"LAB_DSCP\",\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE\": {\n      \"5\": \"5\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-scheduler-meter",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "Pinned upstream SCHEDULER meter fields are type-checked in YANG. Synthetic rate and burst values require target ASIC support and a queue binding. Semantics are meter-type dependent.",
+    "native": "{\n  \"SCHEDULER\": {\n    \"LAB_METER\": {\n      \"cbs\": \"64000\",\n      \"cir\": \"1000000\",\n      \"meter_type\": \"bytes\",\n      \"pbs\": \"128000\",\n      \"pir\": \"2000000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-copp-meter-group",
+    "feature": "control-plane-policing",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Pinned upstream COPP_GROUP schema for a synthetic trap policer. Rates are illustrative and must be engineered for the platform control-plane profile before use.",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_COPP\": {\n      \"cbs\": \"100\",\n      \"cir\": \"1000\",\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"queue\": \"4\",\n      \"red_action\": \"drop\",\n      \"trap_action\": \"trap\",\n      \"trap_priority\": \"1\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-mac-move-guard-global",
+    "feature": "port-security",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang",
+    "assumption": "Pinned upstream MAC_MOVE_GUARD global anti-move guard. This is MAC move protection, not IEEE port-security or a static MAC allowlist. Enable only with the platform feature support confirmed.",
+    "native": "{\n  \"MAC_MOVE_GUARD\": {\n    \"GLOBAL\": {\n      \"action\": \"DISABLE_PORT\",\n      \"action_interval\": \"30\",\n      \"detect_interval\": \"10\",\n      \"enabled\": \"true\",\n      \"threshold\": \"5\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-telemetry-tls-file-references",
+    "feature": "tls-and-trust",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-telemetry.yang",
+    "assumption": "Pinned upstream TELEMETRY certificate path fields. These are non-secret file references only. Matching CA/certificate/private-key files must be provisioned securely outside this fixture before enabling TLS.",
+    "native": "{\n  \"TELEMETRY\": {\n    \"certs\": {\n      \"ca_crt\": \"/etc/sonic/telemetry/ca.pem\",\n      \"server_crt\": \"/etc/sonic/telemetry/server.crt\",\n      \"server_key\": \"/etc/sonic/telemetry/server.key\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-dot1p-port-map",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Pinned upstream PORT_QOS_MAP dot1p_to_tc_map leaf reference. Included DOT1P_TO_TC_MAP supplies the referenced map. Target port and ASIC support must be checked. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"DOT1P_TO_TC_MAP\": {\n    \"LAB_DOT1P\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet4\": {\n      \"dot1p_to_tc_map\": \"LAB_DOT1P\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-portchannel-map",
+    "feature": "classification",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "Pinned upstream PORT_QOS_MAP can attach maps to a port-channel name. PortChannel1 must exist and map/queue support is target-specific. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "native": "{\n  \"PORT_QOS_MAP\": {\n    \"PortChannel1\": {\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE_PC\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE_PC\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-packet-meter",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "Pinned upstream SCHEDULER meter_type packets with synthetic committed/peak rates and burst sizes. Requires platform support and a queue scheduler reference. Exact packet-rate behavior is ASIC dependent.",
+    "native": "{\n  \"SCHEDULER\": {\n    \"LAB_PACKET_METER\": {\n      \"cbs\": \"100\",\n      \"cir\": \"1000\",\n      \"meter_type\": \"packets\",\n      \"pbs\": \"200\",\n      \"pir\": \"2000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-mac-move-guard-learn-action",
+    "feature": "port-security",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang",
+    "assumption": "Pinned upstream MAC_MOVE_GUARD action variant disables learning for MAC moves detected with ACL context. This is MAC move protection rather than IEEE port-security.",
+    "native": "{\n  \"MAC_MOVE_GUARD\": {\n    \"GLOBAL\": {\n      \"action\": \"DISABLE_LEARN_ON_MAC_WITH_ACL\",\n      \"action_interval\": \"60\",\n      \"detect_interval\": \"20\",\n      \"enabled\": \"true\",\n      \"threshold\": \"8\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-mac-move-guard-disabled",
+    "feature": "port-security",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mac-move-guard.yang",
+    "assumption": "Pinned upstream MAC_MOVE_GUARD explicit disabled state with synthetic threshold values. Provides a distinct disabled-state config. Not a static MAC permit list.",
+    "native": "{\n  \"MAC_MOVE_GUARD\": {\n    \"GLOBAL\": {\n      \"action\": \"DISABLE_PORT\",\n      \"action_interval\": \"60\",\n      \"detect_interval\": \"30\",\n      \"enabled\": \"false\",\n      \"threshold\": \"10\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-meter-bytes-egress",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "Pinned upstream SCHEDULER meter fields, bytes-based synthetic committed and peak rates. Scheduling/meter semantics and interface binding must be verified for the target ASIC.",
+    "native": "{\n  \"SCHEDULER\": {\n    \"LAB_BYTES_EGRESS\": {\n      \"cbs\": \"32000\",\n      \"cir\": \"5000000\",\n      \"meter_type\": \"bytes\",\n      \"pbs\": \"64000\",\n      \"pir\": \"10000000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-meter-packets-low-rate",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "Pinned upstream SCHEDULER meter fields with packet rates. Rates are synthetic. Confirm packet-rate support and scheduler-to-queue binding on the target.",
+    "native": "{\n  \"SCHEDULER\": {\n    \"LAB_PACKET_LOW\": {\n      \"cbs\": \"50\",\n      \"cir\": \"250\",\n      \"meter_type\": \"packets\",\n      \"pbs\": \"100\",\n      \"pir\": \"500\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-qos-meter-packets-high-rate",
+    "feature": "shaping-and-scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-scheduler.yang",
+    "assumption": "Pinned upstream SCHEDULER meter fields with a separate synthetic packet-rate profile. ASIC granularity and queue attachment are not portable.",
+    "native": "{\n  \"SCHEDULER\": {\n    \"LAB_PACKET_HIGH\": {\n      \"cbs\": \"500\",\n      \"cir\": \"5000\",\n      \"meter_type\": \"packets\",\n      \"pbs\": \"1000\",\n      \"pir\": \"10000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-copp-meter-drop-profile",
+    "feature": "control-plane-policing",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang",
+    "assumption": "Pinned upstream COPP_GROUP fields for a synthetic drop-oriented control-plane policer. No trap binding is included. Connect it only through a platform-validated trap policy.",
+    "native": "{\n  \"COPP_GROUP\": {\n    \"LAB_COPP_DROP\": {\n      \"cbs\": \"100\",\n      \"cir\": \"500\",\n      \"meter_type\": \"packets\",\n      \"mode\": \"sr_tcm\",\n      \"queue\": \"4\",\n      \"red_action\": \"drop\",\n      \"trap_action\": \"drop\",\n      \"trap_priority\": \"2\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-more-console-ssh-hardening",
+    "feature": "ssh",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang",
+    "assumption": "SSH server port, inactivity timeout and session cap. Verify endpoint activation and authentication independently.",
+    "native": "{\n  \"SSH_SERVER\": {\n    \"POLICIES\": {\n      \"inactivity_timeout\": \"600\",\n      \"max_sessions\": \"4\",\n      \"ports\": \"22\"\n    }\n  }\n}"
   }
 ]

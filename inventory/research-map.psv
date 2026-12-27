@@ -892,3 +892,108 @@ vyos-more-remote-pool|Remote access
 vyos-more-node-exporter|Telemetry
 vyos-more-icmp-module|Active probes
 vyos-more-timer-entry|Event automation
+sonic-more-console-port-serial|Console and VTY
+sonic-more-console-port-log-policy|Console and VTY
+sonic-more-console-switch-management|Console and VTY
+sonic-more-ztp-inband-v4|Zero-touch provisioning
+sonic-more-ztp-outofband-v6|Zero-touch provisioning
+sonic-more-ztp-profile-default|Zero-touch provisioning
+sonic-more-dns-nameserver-v4|Domain and resolver
+sonic-more-dns-nameserver-v6|Domain and resolver
+sonic-more-dns-resolver-options|Domain and resolver
+sonic-more-dhcp-server-interface-address|DHCP server
+sonic-more-dhcp-server-vlan-pool|DHCP server
+sonic-more-dhcp-server-range|DHCP server
+sonic-more-dhcp-server-port-ranges|DHCP server
+sonic-more-dhcp-server-option60-match|DHCP server
+sonic-more-dhcp-server-custom-option|DHCP server
+sonic-more-qos-dscp-to-tc|Classification
+sonic-more-qos-dscp-default-classes|Classification
+sonic-more-qos-dot1p-to-tc|Classification
+sonic-more-qos-tc-to-queue|Classification
+sonic-more-qos-tc-to-dscp|Marking and trust
+sonic-more-qos-port-marking-map|Marking and trust
+sonic-more-qos-port-classifier-map|Classification
+sonic-more-qos-scheduler-meter|Shaping and scheduling
+sonic-more-copp-meter-group|Control-plane policing
+sonic-more-mac-move-guard-global|Port security
+sonic-more-telemetry-tls-file-references|TLS and trust
+sonic-more-qos-dot1p-port-map|Classification
+sonic-more-qos-portchannel-map|Classification
+sonic-more-qos-packet-meter|Shaping and scheduling
+sonic-more-mac-move-guard-learn-action|Port security
+sonic-more-mac-move-guard-disabled|Port security
+sonic-more-qos-meter-bytes-egress|Shaping and scheduling
+sonic-more-qos-meter-packets-low-rate|Shaping and scheduling
+sonic-more-qos-meter-packets-high-rate|Shaping and scheduling
+sonic-more-copp-meter-drop-profile|Control-plane policing
+sonic-more-console-ssh-hardening|SSH
+nxos-management-mgmt0-vrf|Management VRF
+nxos-console-line-timeout|Console and VTY
+nxos-rbac-bgp-reader|Local users and RBAC
+nxos-aaa-login-local-fallback|AAA method lists
+nxos-radius-server-address|RADIUS
+nxos-tacacs-group-aaa|TACACS+
+nxos-ssh-source-management|SSH
+nxos-scp-server-state|File services
+nxos-eem-safe-notify|Event automation
+nxos-netflow-v9-exporter|NetFlow and IPFIX
+nxos-netflow-ipv4-record|NetFlow and IPFIX
+nxos-sflow-collector-interface|sFlow
+nxos-span-local-rx|SPAN and ERSPAN
+nxos-erspan-source-session|SPAN and ERSPAN
+nxos-sla-icmp-echo|Active probes
+nxos-sla-dns-operation|Active probes
+nxos-udld-aggressive-interface|Link detection
+nxos-qinq-dot1q-tunnel|QinQ and EVC
+nxos-vtp-transparent-domain|VTP and DTP
+nxos-pvlan-isolated-and-promiscuous|Private VLAN
+nxos-static-mac-entry|Bridging and FDB
+nxos-storm-control-broadcast|Storm control
+nxos-global-ipv4-routing|Static routes
+nxos-global-ipv6-routing|IPv6 addressing
+nxos-dhcpv6-relay-global|DHCPv6
+nxos-nat-static-inside-outside|NAT44
+nxos-nat-dynamic-pool|NAT44
+nxos-pbr-ipv4-next-hop|Policy-based routing
+nxos-pbr-ipv6-next-hop|Policy-based routing
+nxos-ecmp-bgp-maxpaths|ECMP and hashing
+nxos-bfd-interface-profile|BFD
+nxos-rip-ipv4-process|RIP and RIPng
+nxos-rip-redistribution-filter|RIP and RIPng
+nxos-eigrp-process-id|EIGRP
+nxos-eigrp-interface-enable|EIGRP
+nxos-ospfv3-ipv6-interface|OSPFv3
+nxos-ospfv3-stub-area|OSPF areas
+nxos-ospfv2-interface-timers|OSPF convergence
+nxos-ospfv2-area-filter-list|OSPF areas
+nxos-isis-level-instance|IS-IS
+nxos-isis-interface-attach|IS-IS
+nxos-isis-ecmp-path-limit|ECMP and hashing
+nxos-ospf-redistribute-static|Redistribution
+nxos-rip-passive-interface|RIP and RIPng
+nxos-eigrp-passive-interface|EIGRP
+nxos-bfd-short-interface|BFD
+nxos-ipv6-dhcp-relay-source|DHCPv6
+nxos-dns-name-server-management-vrf|Domain and resolver
+nxos-syslog-server-management-vrf|Syslog
+nxos-ip-route-management-vrf|Management VRF
+nxos-nat-static-map|NAT44
+nxos-ospf-maximum-paths|ECMP and hashing
+nxos-ip-verify-rpf|Reverse path validation
+nxos-ospfv3-router-area-range|OSPF areas
+nxos-isis-overload-bit|IS-IS
+nxos-span-vlan-source|SPAN and ERSPAN
+nxos-route-map-redistribute-eigrp|Redistribution
+nxos-rip-maximum-paths|RIP and RIPng
+nxos-eigrp-maximum-paths|ECMP and hashing
+nxos-ospfv3-interface-cost|OSPFv3
+nxos-isis-interface-metric|IS-IS
+nxos-netflow-monitor-attach|NetFlow and IPFIX
+nxos-ospfv2-passive-default|OSPF areas
+nxos-ipv4-rip-redistribute-connected|Redistribution
+nxos-sla-icmp-schedule|Active probes
+nxos-ipv4-static-blackhole|Static routes
+nxos-ipv6-static-route|Static routes
+nxos-ospfv3-redistribute-static|Redistribution
+nxos-qinq-vlan-mapping|QinQ and EVC

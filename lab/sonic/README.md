@@ -57,7 +57,7 @@ The [second campaign](../../fixtures/captures/sonic/campaigns/sonic-extra-20/man
 
 ## Additional CONFIG_DB cases
 
-The [services campaign](campaign-services-37.json) pins 37 new synthetic cases to the same image and limits. It covers routing, monitoring, management, policy, overlays and port settings. Each input is checked against pinned field names and kept separate from the earlier readbacks. Examples with external dependencies such as authentication servers contain no credentials. The lab starts only Redis and the configuration tooling. It cannot authenticate clients or establish that a service applied a row.
+The [services campaign](campaign-services-37.json) pins 37 synthetic cases to the same image and limits. All 37 [matched the supplied CONFIG_DB rows and values](../../fixtures/captures/sonic/campaigns/sonic-services-37/manifest.json). It covers routing, monitoring, management, policy, overlays and port settings. Each input is checked against pinned field names and kept separate from the earlier readbacks. Examples with external dependencies such as authentication servers contain no credentials. The lab starts only Redis and the configuration tooling. It cannot authenticate clients or establish that a service applied a row.
 
 ```sh
 bash lab/sonic/run.sh campaign lab/sonic/campaign-services-37.json
@@ -65,3 +65,10 @@ bash lab/sonic/run.sh export-campaign lab/sonic/campaign-services-37.json
 ```
 
 Review mismatches even when the campaign exits nonzero. The exporter requires a new destination, filters the observations to the synthetic inputs and never overwrites the previous campaigns.
+
+The [access and QoS campaign](campaign-access-36.json) uses the same image, memory, CPU and network isolation for 36 different cases. It includes console and provisioning settings, resolver rows, DHCP server fields, traffic classification, queue references, scheduling, MAC move protection and telemetry file references. No file contents, client credentials or peer traffic are involved.
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-access-36.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-access-36.json
+```

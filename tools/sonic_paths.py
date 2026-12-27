@@ -26,6 +26,32 @@ UNVERIFIED_TABLES = [
     "ACL_INTERFACE",
 ]
 
+# Dynamic CONFIG_DB child keys and scalar domains for pinned QoS mapping YANG.
+NESTED_MAPS = {
+    "DSCP_TO_TC_MAP": {
+        "key_min": 0,
+        "key_max": 63,
+        "value_kind": "tc",
+        "value_min": 0,
+        "value_max": 15,
+    },
+    "DOT1P_TO_TC_MAP": {
+        "key_min": 0,
+        "key_max": 7,
+        "value_kind": "tc",
+        "value_min": 0,
+        "value_max": 15,
+    },
+    "TC_TO_QUEUE_MAP": {"key_min": 0, "key_max": 15, "value_kind": "queue-index"},
+    "TC_TO_DSCP_MAP": {
+        "key_min": 0,
+        "key_max": 15,
+        "value_kind": "dscp",
+        "value_min": 0,
+        "value_max": 63,
+    },
+}
+
 
 def generate() -> dict[str, object]:
     lines = SOURCE.read_bytes().decode("utf-8").splitlines()
@@ -49,7 +75,8 @@ def generate() -> dict[str, object]:
         name: {
             "fields": sorted(record["fields"]),
             "sources": sorted(record["sources"]),
-            **({"dynamic_keys": True} if name == "TC_TO_QUEUE_MAP" else {}),
+            **({"dynamic_keys": True} if name in NESTED_MAPS else {}),
+            **({"nested_map": NESTED_MAPS[name]} if name in NESTED_MAPS else {}),
         }
         for name, record in sorted(tables.items())
     }
@@ -63,9 +90,9 @@ def generate() -> dict[str, object]:
         "unverified_tables": UNVERIFIED_TABLES,
         "limitations": {
             "missing_yang_imports": schema.get("pyang_error_counts", {}).get("MODULE_NOT_FOUND", 0),
-            "value_validation": "not-performed",
-            "entry_key_validation": "not-performed",
-            "field_presence": "schema-path-presence-only",
+            "value_validation": "four-qos-maps-only",
+            "entry_key_validation": "four-qos-maps-only",
+            "field_presence": "schema-path-presence-only-except-four-qos-maps",
         },
     }
 
@@ -124,6 +151,7 @@ def main() -> int:
             "unverified_tables": result.unverified_tables,
             "known_fields": result.known_fields,
             "unverified_fields": result.unverified_fields,
+            "invalid_fields": result.invalid_fields,
         },
     }
     print(json.dumps(report, indent=2))

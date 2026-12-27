@@ -64,6 +64,15 @@ class ValidationResult:
             for field in entry.fields
         )
 
+    @property
+    def invalid_fields(self) -> int:
+        return sum(
+            field.status in {"invalid_key", "invalid_value"}
+            for table in self.tables
+            for entry in table.entries
+            for field in entry.fields
+        )
+
 
 @lru_cache(maxsize=1)
 def _model() -> dict[str, Any]:
@@ -78,6 +87,26 @@ def _model() -> dict[str, Any]:
             for name, record in tables.items()
         ):
             raise ValueError
+        for record in tables.values():
+            nested = record.get("nested_map")
+            if nested is not None and (
+                not isinstance(nested, dict)
+                or type(nested.get("key_min")) is not int
+                or type(nested.get("key_max")) is not int
+                or nested["key_min"] < 0
+                or nested["key_min"] > nested["key_max"]
+                or nested.get("value_kind") not in {"tc", "dscp", "queue-index"}
+                or (
+                    nested.get("value_kind") in {"tc", "dscp"}
+                    and (
+                        type(nested.get("value_min")) is not int
+                        or type(nested.get("value_max")) is not int
+                        or nested["value_min"] < 0
+                        or nested["value_min"] > nested["value_max"]
+                    )
+                )
+            ):
+                raise ValueError
         if not isinstance(document.get("unverified_tables"), list):
             raise ValueError
         return document
@@ -85,12 +114,61 @@ def _model() -> dict[str, Any]:
         raise ConfigError("SONiC path model is unavailable or invalid") from None
 
 
+def _nested_map_status(record: dict[str, Any], key: Any, value: Any) -> str:
+    """Check the pinned shape and numeric domains for a known QoS map leaf."""
+    spec = record.get("nested_map")
+    if not isinstance(spec, dict):
+        return "unverified_field"
+    if not isinstance(key, str) or not key.isascii() or not key.isdecimal():
+        return "unverified_field"
+    if len(key) > 3:
+        return "invalid_key"
+    number = int(key)
+    if str(number) != key:
+        return "invalid_key"
+    if number < spec["key_min"] or number > spec["key_max"]:
+        return "invalid_key"
+    if not isinstance(value, str):
+        return "invalid_value"
+    value_kind = spec["value_kind"]
+    if value_kind == "tc":
+        if (
+            len(value) > 2
+            or not value.isascii()
+            or not value.isdecimal()
+            or str(int(value)) != value
+            or not spec["value_min"] <= int(value) <= spec["value_max"]
+        ):
+            return "invalid_value"
+    elif value_kind == "dscp":
+        if (
+            len(value) > 2
+            or not value.isascii()
+            or not value.isdecimal()
+            or str(int(value)) != value
+            or not spec["value_min"] <= int(value) <= spec["value_max"]
+        ):
+            return "invalid_value"
+    elif value_kind == "queue-index":
+        # Pinned YANG describes queue indexes 0–9. Empty matches its optional
+        # pattern but has no useful queue meaning, so keep it unresolved.
+        if value == "":
+            return "unverified_field"
+        if len(value) != 1 or not value.isascii() or not value.isdecimal():
+            return "invalid_value"
+        return "known"
+    else:
+        return "unverified_field"
+    return "known"
+
+
 def validate(text: str) -> ValidationResult:
-    """Classify CONFIG_DB table/field names without checking values or keys.
+    """Classify CONFIG_DB paths and check four pinned QoS map shapes.
 
     Results contain only positional indexes and status codes. Input values,
     table names, entry keys, and field names are never copied into diagnostics.
     An absent path is unverified because the extracted YANG set has known gaps.
+    Four QoS maps also check numeric child keys and scalar value domains.
     """
     if not isinstance(text, str) or "\x00" in text:
         raise ConfigError("Invalid SONiC CONFIG_DB JSON") from None
@@ -113,12 +191,21 @@ def validate(text: str) -> ValidationResult:
         for entry_index, fields in enumerate(entries.values(), 1):
             if not isinstance(fields, dict):
                 raise ConfigError(f"SONiC CONFIG_DB entry {entry_index} must be an object")
+            nested_map = bool(record and record.get("nested_map"))
+            if nested_map and any(not isinstance(value, str) for value in fields.values()):
+                raise ConfigError("SONiC QoS map entry has an unsupported value shape")
             field_results = tuple(
                 FieldResult(
                     index,
-                    "known" if record is not None and name in field_names else "unverified_field",
+                    (
+                        _nested_map_status(record, name, value)
+                        if nested_map
+                        else "known"
+                        if record is not None and name in field_names
+                        else "unverified_field"
+                    ),
                 )
-                for index, name in enumerate(fields, 1)
+                for index, (name, value) in enumerate(fields.items(), 1)
             )
             entry_results.append(EntryResult(entry_index, field_results))
         results.append(

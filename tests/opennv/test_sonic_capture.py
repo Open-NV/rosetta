@@ -138,7 +138,8 @@ def test_readback_rejects_invalid_shapes_without_raising(expected, actual, issue
 
 
 CAMPAIGN = json.loads((ROOT / "lab/sonic/campaign-extra-20.json").read_text())
-EXTRA = CAPTURES / "campaigns" / CAMPAIGN["campaign_id"]
+SERVICES = json.loads((ROOT / "lab/sonic/campaign-services-37.json").read_text())
+CAMPAIGNS = [(CAMPAIGN, 20, 2), (SERVICES, 37, 0)]
 OBSERVED_TYPES = {
     "sonic-system-syslog": {"SYSLOG_SERVER:192.0.2.221:port": "514"},
     "sonic-system-lldp": {
@@ -150,13 +151,15 @@ OBSERVED_TYPES = {
 }
 
 
-def test_sonic_campaign_identity_and_outcomes():
-    actual = json.loads((EXTRA / "manifest.json").read_text())
+@pytest.mark.parametrize("plan,count,failures", CAMPAIGNS)
+def test_sonic_campaign_identity_and_outcomes(plan, count, failures):
+    folder = CAPTURES / "campaigns" / plan["campaign_id"]
+    actual = json.loads((folder / "manifest.json").read_text())
     baseline = json.loads((CAPTURES / "manifest.json").read_text())
-    keys = CAMPAIGN["source_fixture_ids"]
+    keys = plan["source_fixture_ids"]
     assert [entry["case_id"] for entry in actual["cases"]] == keys
-    assert set(keys) == {p.stem for p in EXTRA.glob("*.json")} - {"manifest"}
-    assert len(set(keys)) == 20
+    assert set(keys) == {p.stem for p in folder.glob("*.json")} - {"manifest"}
+    assert len(set(keys)) == count
     assert set(keys).isdisjoint(row["case_id"] for row in baseline["cases"])
     for field in (
         "campaign_id",
@@ -165,29 +168,37 @@ def test_sonic_campaign_identity_and_outcomes():
         "build_label",
         "source_revision",
     ):
-        assert actual[field] == CAMPAIGN[field]
+        assert actual[field] == plan[field]
     assert actual["artifact_sha256"] == baseline["artifact_sha256"]
     assert actual["image_config_id"] == baseline["config_id"]
-    assert (actual["passed"], actual["failed"]) == (18, 2)
-    assert {
-        row["case_id"] for row in actual["cases"] if row["status"] == "failed"
-    } == OBSERVED_TYPES.keys()
+    assert (actual["passed"], actual["failed"]) == (count - failures, failures)
+    assert {row["case_id"] for row in actual["cases"] if row["status"] == "failed"} == (
+        OBSERVED_TYPES.keys() & set(keys)
+    )
 
 
-@pytest.mark.parametrize("key", CAMPAIGN["source_fixture_ids"])
-def test_second_sonic_campaign_pins_exact_observed_values(key):
-    case = json.loads((EXTRA / (key + ".json")).read_text())
-    manifest = json.loads((EXTRA / "manifest.json").read_text())
+@pytest.mark.parametrize(
+    "plan,key",
+    [
+        pytest.param(plan, key, id=key)
+        for plan, _, _ in CAMPAIGNS
+        for key in plan["source_fixture_ids"]
+    ],
+)
+def test_sonic_campaign_pins_exact_observed_values(plan, key):
+    folder = CAPTURES / "campaigns" / plan["campaign_id"]
+    case = json.loads((folder / (key + ".json")).read_text())
+    manifest = json.loads((folder / "manifest.json").read_text())
     record = next(row for row in manifest["cases"] if row["case_id"] == key)
     data = _fixture_payloads()[key]
     digest = hashlib.sha256(
         (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
     ).hexdigest()
     assert case["case_id"] == key == case["provenance"]["source_fixture_id"]
-    assert case["artifact"]["config_id"] == CAMPAIGN["image_config_id"]
-    assert case["artifact"]["sha256"] == CAMPAIGN["artifact_sha256"]
-    assert case["artifact"]["build_label"] == CAMPAIGN["build_label"]
-    assert case["provenance"]["source_revision"] == CAMPAIGN["source_revision"]
+    assert case["artifact"]["config_id"] == plan["image_config_id"]
+    assert case["artifact"]["sha256"] == plan["artifact_sha256"]
+    assert case["artifact"]["build_label"] == plan["build_label"]
+    assert case["provenance"]["source_revision"] == plan["source_revision"]
     assert case["provenance"]["database"] == "CONFIG_DB"
     assert case["provenance"]["redis_database_id"] == 4
     assert case["input_sha256"] == record["input_sha256"] == digest

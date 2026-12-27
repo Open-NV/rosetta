@@ -596,6 +596,242 @@
     "syntax_sha256": "c885367544f8957f598dcd2c7443d4cbfe88cc2c37e5e84a606883ca50e9c421",
     "typed": null
   },
+  "sonic-more-console-port-log-policy": {
+    "native_sha256": "6b64927d5d64ba1bf1fdb566dd8e6e256dbf95af9f89957f2542c944eb24e255",
+    "statements": 1,
+    "syntax_sha256": "d26dc30d5b8be03ecd6a7dfadc6ddf82a33820e1f7ece2c3f7568b7c3570463f",
+    "typed": null
+  },
+  "sonic-more-console-port-serial": {
+    "native_sha256": "dfd00c62e04843be31ed8e72978cb457e3a8be03ca2f6b21b76038f3e8fd9419",
+    "statements": 1,
+    "syntax_sha256": "37cea03fdd476fedb9a3610eb50edd890ae88a95d383f96c51ee641ef6730541",
+    "typed": null
+  },
+  "sonic-more-console-ssh-hardening": {
+    "native_sha256": "36d6e856294a3cea427921810a0e3909f9bd9f6dfe6c09428957e03f39c97874",
+    "statements": 1,
+    "syntax_sha256": "ca84918f3f58a3da28deea47311d77f76f1324015366ae98f42dcff4b4ea1bf8",
+    "typed": null
+  },
+  "sonic-more-console-switch-management": {
+    "native_sha256": "98e7b0ce0c7f651d26306fcccab92ec762d7f4ddbf3c8983f8bace1b9fb3f44d",
+    "statements": 1,
+    "syntax_sha256": "a232a3eca2f7dac4e3350221dee3d2443cabe240e7ee21e2fad13039184dea57",
+    "typed": null
+  },
+  "sonic-more-copp-meter-drop-profile": {
+    "native_sha256": "1a4789c2182a08171251565ca476a103e10eb5e31c67282551d18f2e33d98f87",
+    "statements": 1,
+    "syntax_sha256": "856f45c15132fef6bf8b17fad270dd1552c91bfad97a96d3f56afafed994d8a3",
+    "typed": null
+  },
+  "sonic-more-copp-meter-group": {
+    "native_sha256": "11ec6f99158dcbd14932148a9ce3e28248ea7aca61c248e567d0cb607c33abe4",
+    "statements": 1,
+    "syntax_sha256": "16a16f2a207c4ccfc82e62b0c0653632a763f7e1a1aaccaf72339b7d19d6ab50",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-custom-option": {
+    "native_sha256": "1416d2fb27b28371c5df7aa9e507ed4bd2b875abf8b1ca7bca5a31b5b28475cd",
+    "statements": 1,
+    "syntax_sha256": "f7cdb101c7bc946fc50cb8f0a03018525553a8f06f5e29c8b441e3b3eacaf239",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-interface-address": {
+    "native_sha256": "0a7bea0081022562f1b36223d100f0927a7abd50ed94d5679342116e29396409",
+    "statements": 1,
+    "syntax_sha256": "2255920e870045e7319534083d544800a2c7924264ab08c16fd8b32df8669e50",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-option60-match": {
+    "native_sha256": "03124525bcea4c99541d39c74fcf227876ff88bc8fba39a6a89adcb9cf46cb35",
+    "statements": 1,
+    "syntax_sha256": "0d746d4795660b580d483bc87a31f48169d20fbf8365d4ecea7141dcb92f7dc6",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-port-ranges": {
+    "native_sha256": "ddbe89fb30339708f50194b3c5900f8b18d08c4ac7fab5661c0d3ba1ef6efd93",
+    "statements": 1,
+    "syntax_sha256": "68c8a8e3530491d4b7bc31d9f74ea5f7ce92a6bcbac492cf25a64bbe18f56419",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-range": {
+    "native_sha256": "4eca8b0629d9af771622cd3bd09d120cf686abf88c086e1c7a6a078be00ab981",
+    "statements": 1,
+    "syntax_sha256": "5d73b23160e05fbf2ff51ac16bbcbd5764d42ccef29a818521e84cce71706e82",
+    "typed": null
+  },
+  "sonic-more-dhcp-server-vlan-pool": {
+    "native_sha256": "54c8685eddfadecd432bbd37d49270404f4950b37f35c27ce6dacd5e42188313",
+    "statements": 1,
+    "syntax_sha256": "a3898685a05f515812f1a872085723e7a54af69d90c3e0e9611c41fc3df4eb04",
+    "typed": null
+  },
+  "sonic-more-dns-nameserver-v4": {
+    "native_sha256": "b7b6a1c46b9865d70a631fe0b52f79be20f33042cf1d156ff8551a317fcb1f57",
+    "statements": 1,
+    "syntax_sha256": "4de78a16812c76774621ab30d686f7bf4a424d1be11142581aa100da987874fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-more-dns-nameserver-v6": {
+    "native_sha256": "7ce6c788a1f36ad10f9eaa7c55d2a0aeba519a5eb155f1249ecb2e3aa2c96b7c",
+    "statements": 1,
+    "syntax_sha256": "eb124c3f06f6de2d5d73986730750c224f35976476473faca7f60d3ebad92b28",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "2001:db8::53"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-more-dns-resolver-options": {
+    "native_sha256": "2d45c3d6bf7411111226e40ee8770d26a35f67a4c022ea73675cb11d3e7b17ba",
+    "statements": 2,
+    "syntax_sha256": "9892dcb2435f0d7ec6522047616f2902b5c87063aa0335b2552e406d6435cb2f",
+    "typed": null
+  },
+  "sonic-more-mac-move-guard-disabled": {
+    "native_sha256": "12a2f3f12592eae07b3467e94e6b8377f092c9d8e4574fd43723779476bbd6ee",
+    "statements": 1,
+    "syntax_sha256": "2e6ebdf4706568214cea97aeba13835a435d60631ec4cc73a1d659ec7f52c3af",
+    "typed": null
+  },
+  "sonic-more-mac-move-guard-global": {
+    "native_sha256": "f378f9f25609a0ea643777e3a9fccf88f4fbf72fe60e02f4b278469d9677c853",
+    "statements": 1,
+    "syntax_sha256": "bedae9a90cc99561b61fd065790d8ac225cb50fff30aa8f227266550e9fc34bf",
+    "typed": null
+  },
+  "sonic-more-mac-move-guard-learn-action": {
+    "native_sha256": "9810314ae341da33a25e9a4923ffeeac899f90838e63fdd0ebfdafacd99c5a4d",
+    "statements": 1,
+    "syntax_sha256": "d6e2d30407cbf98f1991109b4da33bfb45c1d5db21042c3db19524cd2c6508c0",
+    "typed": null
+  },
+  "sonic-more-qos-dot1p-port-map": {
+    "native_sha256": "f1ad95fe88b66ed588442e3562913b37bafd50ffcdf404286cef517f88846de2",
+    "statements": 2,
+    "syntax_sha256": "46cbc34f773c5834bdd1e2f1a35fb5a05afcdfe652b33c1f3f68455d430311ae",
+    "typed": null
+  },
+  "sonic-more-qos-dot1p-to-tc": {
+    "native_sha256": "950f26b6df756d2f3739dc81b6125a52738c031e291e85265d3307913eed40dc",
+    "statements": 1,
+    "syntax_sha256": "b01124c93308a9d2afd7077ad61aaef8a9d4beb796fa79f8258c1f82c5b81a92",
+    "typed": null
+  },
+  "sonic-more-qos-dscp-default-classes": {
+    "native_sha256": "3a93408a38d8661b86be9058cbb7c5171d1348747ec21514ce6edc24ef4b9f2e",
+    "statements": 1,
+    "syntax_sha256": "03dd3fade547c6b45fdd09669ccee350af9c9b081445a009ce3ac93306bac11e",
+    "typed": null
+  },
+  "sonic-more-qos-dscp-to-tc": {
+    "native_sha256": "3589ad922cea3fdcac8358ac648eb166a6bdfc0099b837f672378f33ec414f37",
+    "statements": 1,
+    "syntax_sha256": "b70f13aaaa601c6e7987af3fdcf61551f599f2afc0b350b755fdee9c7bb04275",
+    "typed": null
+  },
+  "sonic-more-qos-meter-bytes-egress": {
+    "native_sha256": "4984ea0476261a425fd259fe439f4547460f552b9331b1d6fbd783e1225e02de",
+    "statements": 1,
+    "syntax_sha256": "d749c7ccb4571afb78ebb18a511643c75c9f8fd22d13ff4508ca6e0c2320c157",
+    "typed": null
+  },
+  "sonic-more-qos-meter-packets-high-rate": {
+    "native_sha256": "18c02540b18f250de328bb736010fdd8f248accc66362505cc844f36ac070c9a",
+    "statements": 1,
+    "syntax_sha256": "05a8ab289cb2c71f7e8f9b80e74ead27cf93bb7f8d25892d3923213d24496cc2",
+    "typed": null
+  },
+  "sonic-more-qos-meter-packets-low-rate": {
+    "native_sha256": "a3d2022c183f3395a8ca24fd8a492b5f5369fd9f864c7c387da7c91376fbf1e4",
+    "statements": 1,
+    "syntax_sha256": "310c74acbfdf3bd68491f745ec3636e9419e3f88ad01fe88fc0b36e179aae156",
+    "typed": null
+  },
+  "sonic-more-qos-packet-meter": {
+    "native_sha256": "a769c28cf81a3690d85c297b690b9e83c80f5f536919bc4a506f9bdf47d9de4b",
+    "statements": 1,
+    "syntax_sha256": "34460a8b706f06cec426251965895ab8a64f61d363f20d2ae178e6ff031ad496",
+    "typed": null
+  },
+  "sonic-more-qos-port-classifier-map": {
+    "native_sha256": "3dca7a3ed99644ceb19ed1eac8fedd521d00a8f76638f094da5428dae0baa161",
+    "statements": 3,
+    "syntax_sha256": "7efbb6aaf917fbbd75c6b798bbc934a5ad7ab6b6c0d9baafaa5247841ba25d48",
+    "typed": null
+  },
+  "sonic-more-qos-port-marking-map": {
+    "native_sha256": "ffa46e4f103ced512340ea5a3fea3d39d169d32053f87a1e69b677781dabd72e",
+    "statements": 2,
+    "syntax_sha256": "47d8ca98329b10da0c9011a8cb737a33497c0f02c0334d0319dc3fdd496201a1",
+    "typed": null
+  },
+  "sonic-more-qos-portchannel-map": {
+    "native_sha256": "2d77b6a9c6337545e828b071600591cfb3bf3d434e005d6f6c7af49ae00abb77",
+    "statements": 2,
+    "syntax_sha256": "4734f43b181f11ac1ac4fb80d5602d7397e16c64c5b2c10864faf8beea6f4a3c",
+    "typed": null
+  },
+  "sonic-more-qos-scheduler-meter": {
+    "native_sha256": "8e143b35fdae4bc2f065246c591f7d56de3836ee9023eeaf78ec281c7c1af187",
+    "statements": 1,
+    "syntax_sha256": "7fa67cdce91c10d50d016e9baf53df3fae1e4b582e6214607b2148b01109d0ab",
+    "typed": null
+  },
+  "sonic-more-qos-tc-to-dscp": {
+    "native_sha256": "972debc43b0f55350c13367fbdf3794a4e4c8fac36f51bd056382d183a3efc70",
+    "statements": 1,
+    "syntax_sha256": "c5f5871dfdfcb017f32c14fb052832d03802f684c7b0b417fe6f0e83b6c75c18",
+    "typed": null
+  },
+  "sonic-more-qos-tc-to-queue": {
+    "native_sha256": "ac69265c0cb9e5f9fd2096c3485d020f8cfd72ed1082716bf0f57fe67d3514e7",
+    "statements": 1,
+    "syntax_sha256": "a1fe9a1db700dac787f1e14466f8c49ac416e65942adb105ed93920e465af1df",
+    "typed": null
+  },
+  "sonic-more-telemetry-tls-file-references": {
+    "native_sha256": "0d542f5da07857243fb00429d44d408fa62706d60790d4ba7ef85c4192c2232d",
+    "statements": 1,
+    "syntax_sha256": "a44ea35d88f0177df431df69fa42e37694ae6be502204445943116c92e067060",
+    "typed": null
+  },
+  "sonic-more-ztp-inband-v4": {
+    "native_sha256": "3fe72a335d4ac5f0ca0cb80a74e1f1c2da8c216a1236e587ce4824c7f3e15f5a",
+    "statements": 1,
+    "syntax_sha256": "1088338c9192e9281b0cf9bb39ef5335907c5c092daf65cba6a68b750596450b",
+    "typed": null
+  },
+  "sonic-more-ztp-outofband-v6": {
+    "native_sha256": "80070eef00d6c98bff12a2007b8a425b5891c07751fb3f5a0f14444c91de158f",
+    "statements": 1,
+    "syntax_sha256": "d2f2e8b39d9f7d8708ce39410ff2890812844bf21ffef7e1a1c1afcba797b519",
+    "typed": null
+  },
+  "sonic-more-ztp-profile-default": {
+    "native_sha256": "b1e8d3a59cf5397e2cc8023cd4a148280f019e782b0a2511040eac6c4058419a",
+    "statements": 1,
+    "syntax_sha256": "49d842ab64d57ab10284116e39c5adb667ddf9883ddec690fe47b1c2976d6e75",
+    "typed": null
+  },
   "sonic-nat-lifetime": {
     "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
     "statements": 1,
