@@ -14,6 +14,8 @@ EDGE = "iosxe_sdwan"
 # emits separators after some global commands, so replacing every ! is unsafe.
 ROOT_MODES = (
     r"system",
+    r"voice class codec [0-9]+",
+    r"dial-peer voice [0-9]+ voip",
     r"interface \S+",
     r"vrf definition \S+",
     r"router bgp [0-9]+",

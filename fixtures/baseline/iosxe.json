@@ -549,6 +549,12 @@
     "syntax_sha256": "2ca6110470e13d513f4506d7e5fbcd116389df00cb50acff97d5d40813ceeafd",
     "typed": null
   },
+  "iosxe-autoinstall-tftp-option": {
+    "native_sha256": "91cdc1225ad32a2124fba99584cadd63a09f6e62c28e7fe94666a8fefe857ada",
+    "statements": 3,
+    "syntax_sha256": "d1e1d98370186611a1dfc92fad2456e2714db4a3f9d3c0021cd9fcbf393dda4e",
+    "typed": null
+  },
   "iosxe-bfd-ospf": {
     "native_sha256": "6f46db3bda25d17d7b8017cf2ffc7be0a326a3e609fd9ba31c829a1f43670013",
     "statements": 2,
@@ -1162,6 +1168,12 @@
     "syntax_sha256": "35c31e1ec33c7a61c6f7f29d0ea058deba4cb73d4f2ea35133e4871842acee37",
     "typed": null
   },
+  "iosxe-host-app-management": {
+    "native_sha256": "c32314b0dbaadedaa3627f43b3ab1f5182fdbfb49545df152f44f7fc29f40b6e",
+    "statements": 2,
+    "syntax_sha256": "dcbcf10dfd2fd0b79c50d91af3df90d702efbbac17a777a7655d1232f7e1c626",
+    "typed": null
+  },
   "iosxe-hsrp-track-routing": {
     "native_sha256": "7d8b22af41baafdbf2717022511b84cdee0d3fb4d1f64d4767d2ed6fed42b385",
     "statements": 7,
@@ -1277,6 +1289,12 @@
     "native_sha256": "ca0a8934aad11e5765617002b2a2853ab167426f1555624d7a439d85df85b51e",
     "statements": 4,
     "syntax_sha256": "49d7d85b3c19f13205deec4efd06e54369f552eb46e9cc00676ab91268d44176",
+    "typed": null
+  },
+  "iosxe-ips-protection-security": {
+    "native_sha256": "0ccae490bb64174a5e12ad251747e7ef7460b54acdb26633a04dcd1e3196cfcd",
+    "statements": 4,
+    "syntax_sha256": "536de4409ab99c9238fbef13c0661c3d92ca528aacfd1998a5d861e4c1655a91",
     "typed": null
   },
   "iosxe-ipsec-ikev2-profile": {
@@ -2194,6 +2212,28 @@
     "statements": 9,
     "syntax_sha256": "a72524137952b774d94f3a28e2bdb727e6f15a6bf35d7731af79119a8eea8853",
     "typed": null
+  },
+  "iosxe-sip-target-voip": {
+    "native_sha256": "0ea468b98d98c07195dee246cdd1750dbe5bdb551a165f597b9535b5659c57a2",
+    "statements": 4,
+    "syntax_sha256": "2f6142ece2aaef37e7191d49ef3384aefa65d61fc15046977d8964a80e9f5d8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "dial-peer": [
+            {
+              "config": {
+                "destination-pattern": "7202",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.72"
+              },
+              "tag": 702
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-snmpv3-user": {
     "native_sha256": "371e238d5af0218a8648411182023bbf761dc2cd11530a43374b64fe5011a117",

@@ -1271,3 +1271,26 @@ iosxr-bmp-ipv6-server|BGP monitoring
 nxos-glbp-weighted|FHRP GLBP
 nxos-glbp-host-dependent|FHRP GLBP
 nxos-glbp-round-robin|FHRP GLBP
+ios-secure-file-service|File services
+ios-boot-variable-flash|Boot and upgrade
+ios-epc-buffer-and-point|Packet capture
+ios-rmon-delta-sample|Counters and thresholds
+ios-qinq-service-instance|QinQ and EVC
+ios-lisp-map-resolver|LISP and fabric access
+ios-sip-target-voip|Voice and SIP
+iosxe-sip-target-voip|Voice and SIP
+iosxe-host-app-management|Application hosting
+iosxe-ips-protection-security|Threat and content policy
+iosxe-autoinstall-tftp-option|Zero-touch provisioning
+sonic-clock-ntp-pool|NTP
+sonic-local-auth-order|AAA method lists
+sonic-gnmi-save-disabled|Configuration transactions
+sonic-fdb-sync-fpm|Bridging and FDB
+sonic-erspan-capture|Packet capture
+sonic-fast-linkup-port|Link detection
+sonic-static-route-bfd-v4|BFD
+sonic-static-route-bfd-v6|BFD
+sonic-redistribute-static-bgp|Redistribution
+sonic-mpls-interface-enable|MPLS forwarding
+iosxe-sdwan-sip-target|Voice and SIP
+iosxe-sdwan-sip-codec-list|Voice and SIP

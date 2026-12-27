@@ -13,9 +13,9 @@ ios,System,RADIUS,V,native example,,,2,typed coverage / readback / deployment qu
 ios,System,TACACS+,V,native example,,,2,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 ios,System,SSH,V,typed fragment,,,2,readback / deployment qualification,Run isolated image checks on the target release
 ios,System,TLS and trust,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-ios,System,File services,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+ios,System,File services,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 ios,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-ios,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,System,Boot and upgrade,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,System,Configuration transactions,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,System,Event automation,V,native example,,,2,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 ios,System,Zero-touch provisioning,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -30,9 +30,9 @@ ios,Visibility,SNMP,V,typed fragment,,,2,readback / deployment qualification,Run
 ios,Visibility,NetFlow and IPFIX,P,native example,,,3,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Visibility,sFlow,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Visibility,SPAN and ERSPAN,X,native example,,,11,typed coverage / readback / deployment qualification,Use a different supported image or physical target
-ios,Visibility,Packet capture,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Visibility,Packet capture,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Visibility,Active probes,V,native example,,,3,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-ios,Visibility,Counters and thresholds,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Visibility,Counters and thresholds,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Visibility,Environmental alarms,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Interfaces,Ethernet identity,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Interfaces,Administrative state,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -49,7 +49,7 @@ ios,Interfaces,Link detection,P,native example,,,,typed coverage / readback / de
 ios,Interfaces,Loopback,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Interfaces,Routed Ethernet,T,typed fragment,,,10,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Interfaces,802.1Q subinterfaces,T,typed fragment,,,7 89,readback / deployment qualification,Repeat the specific vendor test on the target release
-ios,Interfaces,QinQ and EVC,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Interfaces,QinQ and EVC,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Interfaces,Port aggregation,T,typed fragment,,,10,readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,Interfaces,LACP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,Interfaces,PAgP,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -150,7 +150,7 @@ ios,Overlay,VXLAN,?,missing,,,,applicability / example / typed coverage / readba
 ios,Overlay,EVPN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Overlay,EVPN multihoming,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Overlay,DC interconnect,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-ios,Overlay,LISP and fabric access,P,missing,,,6,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Overlay,LISP and fabric access,P,native example,,,6,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Overlay,OTV,X,native example,,,8,typed coverage / readback / deployment qualification,Use a different supported image or physical target
 ios,Overlay,GENEVE and GRETAP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Security,Standard IPv4 ACLs,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -206,7 +206,7 @@ ios,Interfaces,ATM PVCs,H,native example,,,,typed coverage / readback / deployme
 ios,Interfaces,Frame Relay,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Interfaces,DSL controllers,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 ios,Interfaces,Vehicle power management,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-ios,Services,Voice and SIP,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+ios,Services,Voice and SIP,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 ios,Services,Application hosting,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,Services,TLS inspection,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 ios,SD-WAN,Application optimization,-,missing,,,,,Revisit only if the deployment uses this role
@@ -233,7 +233,7 @@ iosxe,System,Redundancy,H,native example,,,,typed coverage / readback / deployme
 iosxe,System,Boot and upgrade,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,System,Configuration transactions,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxe,System,Event automation,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxe,System,Zero-touch provisioning,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxe,System,Zero-touch provisioning,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,API,NETCONF,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release
 iosxe,API,RESTCONF,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release
@@ -375,7 +375,7 @@ iosxe,Security,MAC ACLs,P,native example,,,,typed coverage / readback / deployme
 iosxe,Security,ACL bindings,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Security,Control-plane policing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Security,Firewall,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxe,Security,Threat and content policy,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxe,Security,Threat and content policy,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Security,MACsec policy,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Security,MACsec forwarding,H,typed fragment,iosxe-macsec-link-a iosxe-macsec-link-b,,,readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe,Security,IPsec and IKE,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -421,8 +421,8 @@ iosxe,Interfaces,ATM PVCs,H,native example,,,,typed coverage / readback / deploy
 iosxe,Interfaces,Frame Relay,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxe,Interfaces,DSL controllers,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe,Interfaces,Vehicle power management,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-iosxe,Services,Voice and SIP,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxe,Services,Application hosting,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxe,Services,Voice and SIP,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxe,Services,Application hosting,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxe,Services,TLS inspection,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxe,SD-WAN,Application optimization,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxe,SD-WAN,Service insertion,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
@@ -636,7 +636,7 @@ iosxe_sdwan,Interfaces,ATM PVCs,H,native example,,,109,typed coverage / readback
 iosxe_sdwan,Interfaces,Frame Relay,H,native example,,,131,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe_sdwan,Interfaces,DSL controllers,H,native example,,,202,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe_sdwan,Interfaces,Vehicle power management,H,native example,,,141,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-iosxe_sdwan,Services,Voice and SIP,C,native example,,,211,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
+iosxe_sdwan,Services,Voice and SIP,C,typed fragment,iosxe-sdwan-voice-outbound,,211,readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Services,Application hosting,C,native example,,,108,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Services,TLS inspection,C,native example,,,205,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,SD-WAN,Application optimization,C,native example,,,107,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
@@ -1306,7 +1306,7 @@ sonic,System,TLS and trust,P,native example,,local-readback,292,typed coverage /
 sonic,System,File services,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,System,Configuration transactions,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,System,Configuration transactions,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 sonic,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Zero-touch provisioning,P,native example,,local-readback,270 271 272,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1320,7 +1320,7 @@ sonic,Visibility,SNMP,V,typed fragment,,local-readback,87,deployment qualificati
 sonic,Visibility,NetFlow and IPFIX,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Visibility,sFlow,P,native example,,local-readback,238 239,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,SPAN and ERSPAN,P,native example,,local-readback,40,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Visibility,Packet capture,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Visibility,Packet capture,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,Active probes,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Visibility,Counters and thresholds,P,native example,,local-readback,240,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Visibility,Environmental alarms,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
@@ -1335,7 +1335,7 @@ sonic,Interfaces,Hardware flow offload,?,missing,,,,applicability / example / ty
 sonic,Interfaces,Breakout and lanes,H,typed fragment,,local-readback,49,deployment qualification,"Check SKU, license and physical behavior"
 sonic,Interfaces,PoE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-sonic,Interfaces,Link detection,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Interfaces,Loopback,V,typed fragment,,local-readback,28 41,deployment qualification,Run isolated image checks on the target release
 sonic,Interfaces,Routed Ethernet,V,typed fragment,,local-readback,27,deployment qualification,Run isolated image checks on the target release
 sonic,Interfaces,802.1Q subinterfaces,V,typed fragment,,local-readback,33,deployment qualification,Run isolated image checks on the target release
@@ -1352,7 +1352,7 @@ sonic,Switching,Trunk VLANs,V,typed fragment,,,,readback / deployment qualificat
 sonic,Switching,SVI and IRB,V,typed fragment,,local-readback,26 37,deployment qualification,Run isolated image checks on the target release
 sonic,Switching,VTP and DTP,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Switching,Private VLAN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Switching,Bridging and FDB,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,Switching,Bridging and FDB,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 sonic,Switching,STP,P,native example,,local-readback,42,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,STP edge protection,P,native example,,local-readback,243,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,Storm control,P,native example,,local-readback,241 242,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1389,7 +1389,7 @@ sonic,IP,ICMP and path discovery,V,missing,,,,example / typed coverage / readbac
 sonic,Routing,Static routes,V,typed fragment,,local-readback,35,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Policy-based routing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,ECMP and hashing,P,native example,,local-readback,250,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Routing,BFD,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Routing,BFD,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,RIP and RIPng,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,EIGRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,OSPFv2,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1398,7 +1398,7 @@ sonic,Routing,OSPF areas,P,missing,,,,example / typed coverage / readback / depl
 sonic,Routing,OSPF convergence,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,IS-IS,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,IGP fast reroute,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Routing,Redistribution,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+sonic,Routing,Redistribution,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Prefix sets,V,typed fragment,,local-readback,68 69 70 71,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Community sets,V,typed fragment,,local-readback,251,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,AS path lists,V,typed fragment,,local-readback,252,deployment qualification,Run isolated image checks on the target release
@@ -1424,7 +1424,7 @@ sonic,Multicast,Snooping,P,missing,,,,example / typed coverage / readback / depl
 sonic,Multicast,PIM,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Multicast,MSDP and anycast RP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Multicast,VPN multicast,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Transport,MPLS forwarding,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Transport,MPLS forwarding,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Transport,LDP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Transport,RSVP-TE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Transport,L2VPN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability

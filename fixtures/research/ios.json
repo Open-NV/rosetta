@@ -1139,5 +1139,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
     "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
     "native": "interface GigabitEthernet0/1\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
+  },
+  {
+    "id": "ios-secure-file-service",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_ssh/configuration/15-s/sec-usr-ssh-15-s-book/sec-secure-copy.pdf#page=3",
+    "native": "ip scp server enable\n",
+    "assumption": "IOS 15S server-side SCP switch. Requires an independently secured SSH service, AAA authorization and restricted access. Exercise only in an isolated lab."
+  },
+  {
+    "id": "ios-boot-variable-flash",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/1900/software/configuration/guide/Software_Configuration/upgrade.pdf#page=19",
+    "native": "boot system flash0: LAB-ROUTER-IMAGE.bin\n",
+    "assumption": "IOS boot-variable spelling for 1900, 2900 and 3900 series. The file is an offline placeholder. Never save this example or reload a router with it."
+  },
+  {
+    "id": "ios-epc-buffer-and-point",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.pdf#page=8",
+    "native": "monitor capture buffer LABBUF size 256 max-size 192 circular\nmonitor capture point ip cef LABPOINT FastEthernet0/1 both\nmonitor capture point associate LABPOINT LABBUF\n",
+    "assumption": "IOS 15.1SG privileged EXEC syntax for an ephemeral capture definition. The sample neither starts nor exports a capture. Verify memory, interface and authorization separately."
+  },
+  {
+    "id": "ios-rmon-delta-sample",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/rmon/configuration/15-sy/rmon-15-sy-book.pdf#page=18",
+    "native": "rmon alarm 21 ifEntry.20.1 30 delta rising-threshold 45 2 falling-threshold 5 owner LAB\n",
+    "assumption": "RMON counter example with a synthetic interface index and external event reference. Check MIB support and resolve event 2 before testing the rising and falling transitions."
+  },
+  {
+    "id": "ios-qinq-service-instance",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-s/atm-15-s-book/atm-sup-eth-infra.pdf#page=7",
+    "native": "interface GigabitEthernet0/1\n service instance 25 ethernet LAB-EVC\n  encapsulation dot1q 125 second-dot1q 25\n",
+    "assumption": "IOS 15S Ethernet service instance. Confirm service instance support, EVC registration and inner tag matching. No rewrite or forwarding bridge is included."
+  },
+  {
+    "id": "ios-lisp-map-resolver",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html",
+    "native": "router lisp\n ipv4 itr map-resolver 192.0.2.57\n",
+    "assumption": "IOS LISP resolver for an IPv4 ingress tunnel router. Check the image, ITR role, mapping database, locator reachability and encapsulation independently. No SD-Access claim."
+  },
+  {
+    "id": "ios-sip-target-voip",
+    "feature": "voice-and-sip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube_fund/configuration/15-mt/cube-fund-15-mt-book.pdf#page=79",
+    "native": "dial-peer voice 701 voip\n destination-pattern 7101\n session protocol sipv2\n session target ipv4:192.0.2.71\n",
+    "assumption": "IOS 15M&T CUBE-style outbound dial peer. Use only an isolated voice lab. No live provider, registration, inbound trust or codec negotiation is included."
   }
 ]

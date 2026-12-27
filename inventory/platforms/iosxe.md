@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **166** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **170** have primary examples, **61** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -44,7 +44,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Inspect 1](../../fixtures/research/iosxe.json#L1067) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1291) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-iosxe-licensing) | — | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -245,7 +245,7 @@ Example links open the first case in each group. Vector includes independent exp
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L934) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Inspect 1](../../fixtures/research/iosxe.json#L619) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Inspect 2](../../fixtures/research/iosxe.json#L423) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
-| Threat and content policy | P | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1284) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | — | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
@@ -322,8 +322,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Voice and SIP | P | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | P | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| Voice and SIP | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L1270) | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Application hosting | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1277) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence

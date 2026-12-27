@@ -82,7 +82,16 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import bmp, dhcp_relay, fhrp, neighbor_discovery, sonic_qos, vyos_macsec, xr_gateway
+    from . import (
+        bmp,
+        dhcp_relay,
+        fhrp,
+        neighbor_discovery,
+        sonic_qos,
+        voice,
+        vyos_macsec,
+        xr_gateway,
+    )
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -94,6 +103,8 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     validate_management(system)
+    if "voice" in device:
+        voice.validate(device["voice"])
     sonic_qos.validate(device.get("sonic-qos", {}))
     relay = device.get("dhcp-relay")
     if relay:
@@ -229,6 +240,9 @@ def validate(candidate):
 
 
 KEYS = {
+    "dial-peer": ("tag",),
+    "codec-class": ("tag",),
+    "codec-priority": ("rank",),
     "xr-gateway": ("protocol", "interface", "family", "group-id"),
     "xr-track": ("interface",),
     "gateway-group": ("protocol", "group-id", "family"),
@@ -292,6 +306,8 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member == "voice" and old.get("profile") != new.get("profile"):
+            raise ConfigError("Cannot merge different voice profiles")
         if member == "bmp" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different monitoring profiles")
         if member in {"pfc-priority", "watchdog-priority"}:

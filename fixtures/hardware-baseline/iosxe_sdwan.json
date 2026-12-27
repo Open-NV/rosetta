@@ -626,6 +626,21 @@
     "native_sha256": "97170d9a3eb12b539d3f59bea930cc7abc63ec1c0fd1f508a6e4f24c215c6671",
     "statements": 3,
     "syntax_sha256": "0655393163ff508a358dec03a15618ef2369f79d4281968427e843fbd2ef28be",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "dial-peer": [
+            {
+              "config": {
+                "description": "LAB-SIP-TEST",
+                "destination-pattern": "9341"
+              },
+              "tag": 341
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   }
 }

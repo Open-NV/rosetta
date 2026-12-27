@@ -866,5 +866,75 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang",
     "assumption": "SONiC local outbound table selection using serialized booleans. Confirm the running feature and table contents independently. No external BMP connection is configured.",
     "native": "{\"BMP\":{\"table\":{\"bgp_neighbor_table\":\"false\",\"bgp_rib_in_table\":\"false\",\"bgp_rib_out_table\":\"true\"}}}\n"
+  },
+  {
+    "id": "sonic-clock-ntp-pool",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Pinned community SONiC YANG permits an NTP pool association and iburst. The .invalid hostname is a synthetic placeholder and will not resolve. Verify DNS, VRF reachability, and target-version NTP client support before using a real pool.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"ntp-pool.lab.invalid\": {\n      \"server_address\": \"ntp-pool.lab.invalid\",\n      \"association_type\": \"pool\",\n      \"iburst\": \"on\",\n      \"admin_state\": \"enabled\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-local-auth-order",
+    "feature": "aaa-method-lists",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang",
+    "assumption": "Pinned SONiC AAA YANG supports selecting local authentication. This only sets the AAA method order. It creates no user or role and does not establish account privileges. Verify local account provisioning and console recovery behavior on the target release.",
+    "native": "{\n  \"AAA\": {\n    \"authentication\": {\n      \"login\": \"local\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-gnmi-save-disabled",
+    "feature": "configuration-transactions",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang",
+    "assumption": "Pinned SONiC gNMI YANG exposes save_on_set. This case selects the false state only. The field controls persistence after gNMI Set and does not define transaction atomicity or rollback. Verify supported gNMI server behavior and current config-save workflow.",
+    "native": "{\n  \"GNMI\": {\n    \"gnmi\": {\n      \"save_on_set\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fdb-sync-fpm",
+    "feature": "bridging-and-fdb",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang",
+    "assumption": "Pinned SONiC FDB synchronization YANG allows selecting the FPM transport to synchronize MAC state with FRR. Verify the FPM channel, fdbsyncd/FRR integration, and platform behavior before applying this global setting.",
+    "native": "{\n  \"FDB_SYNC\": {\n    \"global\": {\n      \"mac_sync_mode\": \"fpm\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-erspan-capture",
+    "feature": "packet-capture",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang",
+    "assumption": "Pinned SONiC mirror-session YANG defines an ERSPAN export session and its source/outer-header fields. Addresses are documentation ranges. Verify platform ERSPAN support, routing to the collector, GRE handling, and source-port syntax. This config does not capture or export packets by itself.",
+    "native": "{\n  \"MIRROR_SESSION\": {\n    \"LAB_ERSPAN\": {\n      \"type\": \"ERSPAN\",\n      \"src_port\": \"Ethernet8\",\n      \"src_ip\": \"192.0.2.8\",\n      \"dst_ip\": \"198.51.100.90\",\n      \"gre_type\": \"0x88BE\",\n      \"direction\": \"RX\",\n      \"dscp\": \"10\",\n      \"ttl\": \"32\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-fast-linkup-port",
+    "feature": "link-detection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang",
+    "assumption": "This case joins the pinned fast-linkup and port models. Parameters and Ethernet0 are synthetic. Verify the ASIC/HWSKU implementation, port lane map, safe timing values, and feature installation before applying.",
+    "native": "{\n  \"SWITCH_FAST_LINKUP\": {\n    \"GLOBAL\": {\n      \"polling_time\": \"4\",\n      \"guard_time\": \"2\",\n      \"ber_threshold\": \"12\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"fast_linkup\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-route-bfd-v4",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Pinned SONiC static-route YANG exposes per-route BFD and requires an interface when BFD is enabled. IPv4 prefix, next hop, and interface are lab placeholders. Verify staticroutebfd daemon support and adjacency reachability on the target platform.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.2\",\n      \"ifname\": \"Ethernet8\",\n      \"bfd\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-route-bfd-v6",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Pinned SONiC static-route YANG exposes per-route BFD and requires an interface when BFD is enabled. IPv6 prefix, next hop, and interface are lab placeholders. Verify IPv6 staticroutebfd support and adjacency reachability on the target platform.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:100::/48\": {\n      \"nexthop\": \"2001:db8:8::2\",\n      \"ifname\": \"Ethernet8\",\n      \"bfd\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-redistribute-static-bgp",
+    "feature": "redistribution",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-common.yang",
+    "assumption": "This route map permits every static route. The example assumes a synthetic routing table with documentation prefixes only. Check dependencies, address family and export scope in a closed lab.",
+    "native": "{\n  \"ROUTE_MAP_SET\": {\n    \"LAB-REDIST\": {\n      \"name\": \"LAB-REDIST\"\n    }\n  },\n  \"ROUTE_MAP\": {\n    \"LAB-REDIST|10\": {\n      \"route_operation\": \"permit\",\n      \"match_protocol\": \"static\"\n    }\n  },\n  \"ROUTE_REDISTRIBUTE\": {\n    \"default|static|bgp|ipv4\": {\n      \"route_map\": [\"LAB-REDIST\"]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mpls-interface-enable",
+    "feature": "mpls-forwarding",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "Pinned SONiC interface YANG has an MPLS enable/disable leaf. This config only enables the interface flag. It does not configure label distribution or prove dataplane forwarding. Verify ASIC/platform support, control-plane prerequisites, and route behavior on the target release.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"mpls\": \"enable\"\n    }\n  }\n}\n"
   }
 ]

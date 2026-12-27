@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **139** have primary examples, **55** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **56** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -321,7 +321,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Voice and SIP | C | [documented 211](#source-211) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L318) | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Voice and SIP | C | [documented 211](#source-211) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L773) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L318) | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | C | [documented 108](#source-108) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L291) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | C | [documented 205](#source-205) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L273) | Trustpoint references, profile selection, exceptions and verification of consent |
 

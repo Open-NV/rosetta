@@ -21,6 +21,7 @@ from . import (
     sonic,
     sonic_qos,
     sonic_vxlan,
+    voice,
     vyos_macsec,
     xr_gateway,
 )
@@ -75,6 +76,7 @@ class Projection:
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
+    telephony: voice.Projection = field(default_factory=voice.Projection)
     monitoring: bmp.Projection = field(default_factory=bmp.Projection)
     peers: dict = field(default_factory=dict)
     peer_families: dict = field(default_factory=dict)
@@ -301,6 +303,8 @@ class Projection:
             device.setdefault("overlays", {})["vxlan"] = sonic_vxlan.to_candidate(profile)
         if self.routes:
             device["routing"] = {"static-route": self.routes}
+        if telephony := self.telephony.data(self.platform):
+            device["voice"] = telephony
         if monitor := self.monitoring.data(self.platform):
             device.setdefault("routing", {})["bmp"] = monitor
         if self.xr_gateways:
@@ -359,6 +363,9 @@ class Projection:
             return self.maps.filters.xr(s)
         if self.maps.active is not None:
             return self.maps.iosxr(s)
+        if self.telephony.cli(os, s):
+            self.open_family = None
+            return True
         if self.monitoring.cli(os, s):
             return True
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):

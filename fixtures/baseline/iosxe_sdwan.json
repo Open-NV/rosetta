@@ -1855,6 +1855,65 @@
     "syntax_sha256": "17b1b064b7da4e7d5ad050e14a4a94eed898ead1dcb07d6c26d34c1d3820c5c0",
     "typed": null
   },
+  "iosxe-sdwan-sip-codec-list": {
+    "native_sha256": "7f85411daf0ef99f448af2df94d46e96adc476cbf7ff86be853d60e18a7dc9f7",
+    "statements": 7,
+    "syntax_sha256": "76fe6ffacd05c3483842cc6add52d55cde044815a9703d8975388396e4ef7e4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "codec-class": [
+            {
+              "codec-priority": [
+                {
+                  "codec": "g711ulaw",
+                  "rank": 1
+                },
+                {
+                  "codec": "g729r8",
+                  "rank": 2
+                }
+              ],
+              "tag": 51
+            }
+          ],
+          "dial-peer": [
+            {
+              "config": {
+                "codec-class-tag": 51,
+                "description": "LAB-CODEC-PEER",
+                "destination-pattern": "051T"
+              },
+              "tag": 351
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-sip-target": {
+    "native_sha256": "90c0a90e35416589c88860b7a4cbff0761c3765aaf338794332208e17c7e2843",
+    "statements": 3,
+    "syntax_sha256": "cc82ac3dcd86f29d162f6a35b5b2423b76c6707fc6b8f66a2ef895625d3a9bc9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "dial-peer": [
+            {
+              "config": {
+                "destination-pattern": "010.",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.49"
+              },
+              "tag": 349
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-ssm-map-dns": {
     "native_sha256": "66951449f16ca2f22b2cc1cea4b88ed36e37d2c79a17ccebe69d81a00e3df9b5",
     "statements": 1,

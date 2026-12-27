@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [131](../fixtures/typed/ios.json) | [163](../fixtures/research/ios.json) | 74 | 0 | 118 |
-| iosxe | [144](../fixtures/typed/iosxe.json) | [181](../fixtures/research/iosxe.json) | 68 | 0 | 132 |
-| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [110](../fixtures/research/iosxe_sdwan.json) | 68 | 0 | 66 |
+| ios | [131](../fixtures/typed/ios.json) | [170](../fixtures/research/ios.json) | 75 | 0 | 125 |
+| iosxe | [144](../fixtures/typed/iosxe.json) | [185](../fixtures/research/iosxe.json) | 69 | 0 | 136 |
+| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [112](../fixtures/research/iosxe_sdwan.json) | 70 | 0 | 67 |
 | nxos | [134](../fixtures/typed/nxos.json) | [201](../fixtures/research/nxos.json) | 70 | 0 | 127 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [173](../fixtures/research/iosxr.json) | 30 | 26 | 111 |
 | eos | [113](../fixtures/typed/eos.json) | [155](../fixtures/research/eos.json) | 48 | 0 | 122 |
-| sonic | [87](../fixtures/typed/sonic.json) | [124](../fixtures/research/sonic.json) | 55 | 0 | 83 |
+| sonic | [87](../fixtures/typed/sonic.json) | [134](../fixtures/research/sonic.json) | 55 | 0 | 90 |
 | vyos | [80](../fixtures/typed/vyos.json) | [165](../fixtures/research/vyos.json) | 48 | 0 | 121 |
 
 ## ios
@@ -182,6 +182,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | ios-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | ios-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-secure-file-service | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_ssh/configuration/15-s/sec-usr-ssh-15-s-book/sec-secure-copy.pdf#page=3) |
+| ios-boot-variable-flash | boot-and-upgrade | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/1900/software/configuration/guide/Software_Configuration/upgrade.pdf#page=19) |
+| ios-epc-buffer-and-point | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.pdf#page=8) |
+| ios-rmon-delta-sample | counters-and-thresholds | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/rmon/configuration/15-sy/rmon-15-sy-book.pdf#page=18) |
+| ios-qinq-service-instance | qinq-and-evc | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-s/atm-15-s-book/atm-sup-eth-infra.pdf#page=7) |
+| ios-lisp-map-resolver | lisp-and-fabric-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_lisp/command/ip-lisp-cr-book/lisp-rtr-ipv4-config-cmds.html) |
+| ios-sip-target-voip | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube_fund/configuration/15-mt/cube-fund-15-mt-book.pdf#page=79) |
 
 ## iosxe
 
@@ -368,6 +375,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 | iosxe-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 | iosxe-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
+| iosxe-sip-target-voip | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/ios-xe/config/ios-xe-book.pdf#page=103) |
+| iosxe-host-app-management | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/179/b_179_programmability_cr.pdf#page=25) |
+| iosxe-ips-protection-security | threat-and-content-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_utd/configuration/xe-17/sec-data-utd-xe-17-book.pdf#page=51) |
+| iosxe-autoinstall-tftp-option | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/xe-16-6/fundamentals-xe-16-6-book.pdf#page=59) |
 
 ## iosxe_sdwan
 
@@ -483,6 +494,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-peer-group-limit | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
 | iosxe-sdwan-remote-access-vt | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html) |
 | iosxe-sdwan-remote-access-profile-reference | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html) |
+| iosxe-sdwan-sip-target | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#ariaid-title29) |
+| iosxe-sdwan-sip-codec-list | voice-and-sip | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#voice-class-codec--dial-peer-voice__GUID-AAFC79B2-8D65-4D2C-BC6E-1307CD1635FE) |
 
 ## nxos
 
@@ -1156,6 +1169,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-copp-meter-drop-profile | control-plane-policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-copp.yang) |
 | sonic-more-console-ssh-hardening | ssh | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang) |
 | sonic-bmp-rib-snapshot | bgp-monitoring | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang) |
+| sonic-clock-ntp-pool | ntp | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) |
+| sonic-local-auth-order | aaa-method-lists | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-aaa.yang) |
+| sonic-gnmi-save-disabled | configuration-transactions | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-gnmi.yang) |
+| sonic-fdb-sync-fpm | bridging-and-fdb | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
+| sonic-erspan-capture | packet-capture | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |
+| sonic-fast-linkup-port | link-detection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang) |
+| sonic-static-route-bfd-v4 | bfd | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-route-bfd-v6 | bfd | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-redistribute-static-bgp | redistribution | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-common.yang) |
+| sonic-mpls-interface-enable | mpls-forwarding | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang) |
 
 ## vyos
 

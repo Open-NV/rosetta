@@ -792,6 +792,12 @@
     "syntax_sha256": "bf675040d89dd242aa4ec437a1186aaab866a24281baa0438df4ed373305500e",
     "typed": null
   },
+  "ios-boot-variable-flash": {
+    "native_sha256": "9da025b4124441b1521ec48dc7077087b684bdb45eecc8d52fe2158fd11c8774",
+    "statements": 1,
+    "syntax_sha256": "d120c706b1f1184e9cf5877103c7258a69582cc863da32d7651157d286461697",
+    "typed": null
+  },
   "ios-cdp-advertisement-timer": {
     "native_sha256": "e413b1599d51e938e71ca9aa2f688de0d53e8cab17073409032acd30c5f61e19",
     "statements": 2,
@@ -1002,6 +1008,12 @@
     "native_sha256": "7a08938f7b93dbb6cc4e73e64780e155c3017ee0c346706299e61b6ca2177bd1",
     "statements": 3,
     "syntax_sha256": "776fa7f9ead524713dc554e35e621b60809959a8952854faa5d52df01991590f",
+    "typed": null
+  },
+  "ios-epc-buffer-and-point": {
+    "native_sha256": "e1006fde0f524e7ec9ee7059aefede000320e7f87159ecd25edd7c7078ab9d64",
+    "statements": 3,
+    "syntax_sha256": "05e27ee0e67eea12fb8debbfe1147647641a58be4e09a061f51b8f1baf125082",
     "typed": null
   },
   "ios-etherchannel-lacp": {
@@ -1429,6 +1441,12 @@
         }
       }
     }
+  },
+  "ios-lisp-map-resolver": {
+    "native_sha256": "b20171d7dab64deba4e424e0dbe913e228a4c8a79f1c4771b1d932b3e532f86d",
+    "statements": 2,
+    "syntax_sha256": "0a897342ba57da981901dfc4c33eec53167bfa89c297ef549c51ab4499c44bfe",
+    "typed": null
   },
   "ios-local-operator-privilege": {
     "native_sha256": "63fe864c40c6d42b18600359f4da85e910eddf4fc13d56e32e02e36ce02d80c4",
@@ -2002,6 +2020,12 @@
     "syntax_sha256": "94eae965f51f9c95fb8ac51462271fb307420c2ae6d7e2668ed7d4dbe1f4a736",
     "typed": null
   },
+  "ios-qinq-service-instance": {
+    "native_sha256": "58f3f4cc6e2dc69a2122e625c20a164df48f1e91db4c3051c0975a25abfbdce8",
+    "statements": 3,
+    "syntax_sha256": "f89403f7dee0a3d84ae8bff7993fd68b70fff6badd1604ff005306c986bae7b9",
+    "typed": null
+  },
   "ios-qos-class": {
     "native_sha256": "94d5263dde60f185b1580742aadfeacfe9ca03d44eedbfd35f28d712b8fab36a",
     "statements": 2,
@@ -2030,6 +2054,12 @@
     "native_sha256": "2a17539deb2ce7a94ca8e9e5d565bb4eb4ff636b586e4a8903bda4269f126a8e",
     "statements": 4,
     "syntax_sha256": "8752559938d0aae027dcfd60779663dcc6cff8e0948330c0f127924dc90411de",
+    "typed": null
+  },
+  "ios-rmon-delta-sample": {
+    "native_sha256": "7489f0a1300d1e5d638c6318da8b55d2098ac2e123de371764a2eef1451d3a3c",
+    "statements": 1,
+    "syntax_sha256": "8b8986054728b0d17a2169bc02cfab2eae6c3558dc43ead757ff4ad9cd8dd699",
     "typed": null
   },
   "ios-route-map-prefix-match": {
@@ -2105,11 +2135,39 @@
     "syntax_sha256": "a1ba5708a2a03ab77569f20317a6ec9d78d31564909c3e766bb63a2ad1acada3",
     "typed": null
   },
+  "ios-secure-file-service": {
+    "native_sha256": "746f8a99261c98dbaffa4e36db97b6914199847fb3db2c9604e5d307eaeb3738",
+    "statements": 1,
+    "syntax_sha256": "8792d7e17455c115f1df868d6a6a04c1a3fef9adf64080c37af6f58ace9f6913",
+    "typed": null
+  },
   "ios-serial-ppp": {
     "native_sha256": "759ebdca393c822c5cc6e7a451ca7fdf009bed147390706cbcc8fe521a0395ac",
     "statements": 2,
     "syntax_sha256": "84c5ba3eadc9df5fdf6d2b645e11487a82625ca61ae064947909c4bb72a09a71",
     "typed": null
+  },
+  "ios-sip-target-voip": {
+    "native_sha256": "04bb1879571096c698555bda5d362a9d395188e2ca691cc323d2e0e005b64ad4",
+    "statements": 4,
+    "syntax_sha256": "922a751d090562aeac8f08e313d417af3d372d4f9167e1997db4847ef857e13a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "voice": {
+          "dial-peer": [
+            {
+              "config": {
+                "destination-pattern": "7101",
+                "session-protocol": "sipv2",
+                "target-ipv4": "192.0.2.71"
+              },
+              "tag": 701
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-snmp-location-contact": {
     "native_sha256": "3512ee8e2138cc5eefc8a75c44e04afad04b62093056464bdfca2869445e448e",

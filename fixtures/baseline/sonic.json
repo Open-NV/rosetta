@@ -475,6 +475,12 @@
       }
     }
   },
+  "sonic-clock-ntp-pool": {
+    "native_sha256": "e241c0d5affe521ab0dda693f55b2982fd71808e5993b96d03155601ba2db2bc",
+    "statements": 1,
+    "syntax_sha256": "72633adad31e42140262ce8d331ec177d20e6c77bce4e2903fb11ccaa1a4c4b8",
+    "typed": null
+  },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
     "statements": 1,
@@ -503,10 +509,28 @@
       }
     }
   },
+  "sonic-erspan-capture": {
+    "native_sha256": "f80c630ce9718589c57b166042f3d11b10a29b17f03b28c1e0723d901abad033",
+    "statements": 1,
+    "syntax_sha256": "4736576284966e37ef43c815a485fc05e2b5653e84cba474bbc37dfccb12a3b0",
+    "typed": null
+  },
   "sonic-evpn-mh-delay": {
     "native_sha256": "c233053c1d2dd647e4d85e35e120deaf9a030eb5cf27957ee86eb66b598fe6d2",
     "statements": 1,
     "syntax_sha256": "d1c654e1a80556480d2e7fc794a6dcd007d20aa1de638f6be014b01598c6916d",
+    "typed": null
+  },
+  "sonic-fast-linkup-port": {
+    "native_sha256": "95e73bed08e383b4740250b5b35d9fa5b2eeb13189cb6fa6e576389c8a366b80",
+    "statements": 2,
+    "syntax_sha256": "354538dc2ba80ad4aa15dfed907c00d49a9b31c33cbcfcebfca992fb0c612942",
+    "typed": null
+  },
+  "sonic-fdb-sync-fpm": {
+    "native_sha256": "13a03ef690b0366dc5db2b896526f9692722d30b51b4cf9d7cfe471ac06d550d",
+    "statements": 1,
+    "syntax_sha256": "88d57dab058f7618909cb66d397f3a474244665557a8c505c8e3ff6244ff2547",
     "typed": null
   },
   "sonic-fg-ecmp": {
@@ -519,6 +543,12 @@
     "native_sha256": "cd692a038bc4376c150dda6a9b0aaaaeae7e36e539e1ae32dc23f0a3c386dacf",
     "statements": 1,
     "syntax_sha256": "043e241fea1b47ced74c272f813dccf28268b36f216ddd87536aabf828244024",
+    "typed": null
+  },
+  "sonic-gnmi-save-disabled": {
+    "native_sha256": "ba1df3ce0c1f8d913c42bd3a87b2f9f2c4d42a9297c7e3d019c473f104355f8d",
+    "statements": 1,
+    "syntax_sha256": "bd841df96752a4ba5d0f246e370d69e982a5348b1bf1954f14fed341b88542ec",
     "typed": null
   },
   "sonic-gnmi-vrf": {
@@ -548,6 +578,12 @@
         }
       }
     }
+  },
+  "sonic-local-auth-order": {
+    "native_sha256": "a31cc0cc165a4ac982deb9627423fe9f6d6d434c29fd959b63430b4b1603c79d",
+    "statements": 1,
+    "syntax_sha256": "b58e096c6718bbebf439868f2f136fee51e9cd5ea05ce8f106642be92a9dc13f",
+    "typed": null
   },
   "sonic-loopback-addresses": {
     "native_sha256": "3e7e56197ab38c63ccdc93bb4001ce463541c21f230d342c57d6145f92203972",
@@ -1053,6 +1089,12 @@
     "syntax_sha256": "49d842ab64d57ab10284116e39c5adb667ddf9883ddec690fe47b1c2976d6e75",
     "typed": null
   },
+  "sonic-mpls-interface-enable": {
+    "native_sha256": "76ec1a029c3d9118e2fabf06766f0710e6c0119693172b4fd96822ef9bd64a0d",
+    "statements": 1,
+    "syntax_sha256": "6b5cf3eba56e26dd8c644e7d23c4c12f632dbb175d6f6e39fff09764d2921359",
+    "typed": null
+  },
   "sonic-nat-lifetime": {
     "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
     "statements": 1,
@@ -1468,6 +1510,12 @@
     "syntax_sha256": "3e04edfc99bea4cf3aec25aff02707d258132a536069dfccb482efb6885c843a",
     "typed": null
   },
+  "sonic-redistribute-static-bgp": {
+    "native_sha256": "4cc0e0593a24a63026f02d1dc7ef64734e0cb7e6e31d25a95ba49038d1264fe3",
+    "statements": 3,
+    "syntax_sha256": "7a55895e3359dff02227be73e4a7d1cd6c15fd234d6ece1f0cf1b3bd06f0d0ef",
+    "typed": null
+  },
   "sonic-relay6-servers": {
     "native_sha256": "ac2ebe5827efb03236a586a19cfcc5773c879387a2ea3ac81c7719f34e09c731",
     "statements": 2,
@@ -1606,6 +1654,18 @@
         }
       }
     }
+  },
+  "sonic-static-route-bfd-v4": {
+    "native_sha256": "53753fa16dba2ef3679cd025ef03f1db49f27ad3e8da3e04b6c0887847e91b84",
+    "statements": 1,
+    "syntax_sha256": "e209ba5afdd5619bc2915eadf3e09ef06ec96afd05d331fa9880d59fb6730054",
+    "typed": null
+  },
+  "sonic-static-route-bfd-v6": {
+    "native_sha256": "91730bfa3f857f0078e19baf4eff4ffd6068fe6e523f6b59485a3be7ec335db1",
+    "statements": 1,
+    "syntax_sha256": "af014fa3970e58e3e116f3afa54fb29a8eb3f7ec262b8860fbd852ca538efa54",
+    "typed": null
   },
   "sonic-storm-broadcast": {
     "native_sha256": "f13ba11339d73591443b79b2a45df848d62f20f37b5016bcb2602da3fd422538",

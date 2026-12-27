@@ -206,6 +206,39 @@ module opennv-rosetta {
         }
       }
     }
+    container voice {
+      presence "Explicit profile-specific VoIP settings";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; } mandatory true; }
+      list codec-class {
+        key tag;
+        leaf tag { type uint16 { range "1..10000"; } }
+        list codec-priority {
+          key rank;
+          min-elements 1;
+          unique codec;
+          leaf rank { type uint8 { range "1..24"; } }
+          leaf codec {
+            type enumeration {
+              enum g711alaw; enum g711ulaw; enum g722-64; enum g729r8; enum ilbc;
+            }
+            mandatory true;
+          }
+        }
+      }
+      list dial-peer {
+        key tag;
+        leaf tag { type uint32 { range "1..2147483647"; } }
+        container config {
+          leaf description { type string { length "1..64"; } }
+          leaf destination-pattern { type string { length "1..32"; pattern '[0-9.]+T?'; } }
+          leaf session-protocol { type enumeration { enum sipv2; } }
+          leaf target-ipv4 { type ip-literal; }
+          leaf codec-class-tag {
+            type leafref { path "../../../codec-class/tag"; }
+          }
+        }
+      }
+    }
     container routing-policy {
       list bgp-filter {
         key "kind name";

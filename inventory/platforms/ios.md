@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **139** have primary examples, **54** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **146** have primary examples, **55** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -40,9 +40,9 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | [documented 2](#source-2) | — | [Inspect 2](../../fixtures/research/ios.json#L934) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | [documented 2](#source-2) | — | [Vector 1](../../fixtures/typed/ios.json#L1468) · [Strict 1](../../fixtures/research/ios.json#L353) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L941) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L1144) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L147) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1151) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Inspect 1](../../fixtures/research/ios.json#L948) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -67,9 +67,9 @@ Example links open the first case in each group. Vector includes independent exp
 | NetFlow and IPFIX | P | [documented 3](#source-3) | — | [Inspect 5](../../fixtures/research/ios.json#L164) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
-| Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Packet capture | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1158) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [documented 3](#source-3) | — | [Inspect 2](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1165) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L120) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -91,7 +91,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Loopback | V | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | T | [vendor-pass 10](#source-10) | — | [Strict 1](../../fixtures/research/ios.json#L507) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 7](#source-7) · [documented 89](#source-89) | — | [Vector 4](../../fixtures/typed/ios.json#L911) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
-| QinQ and EVC | P | — | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| QinQ and EVC | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1172) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | T | [vendor-pass 10](#source-10) | — | [Vector 1](../../fixtures/typed/ios.json#L2370) · [Strict 1](../../fixtures/research/ios.json#L493) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | — | — | [Vector 2](../../fixtures/typed/ios.json#L2326) · [Inspect 2](../../fixtures/research/ios.json#L59) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L955) | Desirable, auto, non-silent and negotiated suspension |
@@ -231,7 +231,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | P | [caveat 6](#source-6) | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| LISP and fabric access | P | [caveat 6](#source-6) | — | [Inspect 1](../../fixtures/research/ios.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L129) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
@@ -323,7 +323,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Voice and SIP | P | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
+| Voice and SIP | P | — | — | [Strict 1](../../fixtures/research/ios.json#L1186) | Dial peers, codec ordering, SIP registration, media binding and survivability |
 | Application hosting | ? | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | ? | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 

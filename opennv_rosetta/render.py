@@ -22,6 +22,7 @@ from . import (
     sonic,
     sonic_qos,
     sonic_vxlan,
+    voice,
     vyos_macsec,
     xr_gateway,
 )
@@ -482,6 +483,7 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    voice_cli = voice.render(platform, device["voice"]) if "voice" in device else ""
     monitor = args[3].get("bmp")
     if monitor and monitor["profile"] != platform:
         raise ConfigError("BGP monitoring requires the original profile")
@@ -564,6 +566,7 @@ def translate(platform, candidate):
             result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
         elif relay_native:
             result = _merge_relay_cli(result, relay_native)
+    result = voice_cli + result
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

@@ -1265,5 +1265,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719",
     "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
     "native": "interface GigabitEthernet1/0/19\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
+  },
+  {
+    "id": "iosxe-sip-target-voip",
+    "feature": "voice-and-sip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/ios-xe/config/ios-xe-book.pdf#page=103",
+    "native": "dial-peer voice 702 voip\n destination-pattern 7202\n session protocol sipv2\n session target ipv4:192.0.2.72\n",
+    "assumption": "IOS XE 17.6 or later CUBE dial-peer skeleton. A compatible licensed router and a simulated peer without external connectivity are needed to verify call setup and media."
+  },
+  {
+    "id": "iosxe-host-app-management",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/command/179/b_179_programmability_cr.pdf#page=25",
+    "native": "app-hosting appid LAB-APP\n app-vnic management guest-interface 0\n",
+    "assumption": "IOS XE 17.9 application guest management NIC mapping. Verify platform support and networking isolation. No application artifact, activation or start is requested."
+  },
+  {
+    "id": "iosxe-ips-protection-security",
+    "feature": "threat-and-content-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_utd/configuration/xe-17/sec-data-utd-xe-17-book.pdf#page=51",
+    "native": "utd engine standard\n threat-inspection\n  threat protection\n  policy security\n",
+    "assumption": "Autonomous IOS XE UTD engine settings for a separately provisioned, licensed compatible inspection service. No traffic redirection, signature download or external service activation is included."
+  },
+  {
+    "id": "iosxe-autoinstall-tftp-option",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/configuration/xe-16-6/fundamentals-xe-16-6-book.pdf#page=59",
+    "native": "ip dhcp pool LAB-BOOTSTRAP\n network 192.0.2.0 255.255.255.0\n option 150 ip 192.0.2.75\n",
+    "assumption": "IOS XE AutoInstall helper on an isolated provisioning segment. A separate TFTP server and intended client identity are required. No bootstrap contents are supplied."
   }
 ]

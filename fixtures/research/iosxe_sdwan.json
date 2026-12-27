@@ -768,5 +768,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html",
     "assumption": "An IPsec profile reference for a remote access template on supported 26.x cEdges. This fragment requires the separate transform set and authenticated IKEv2 profile. No keys or endpoint credentials are included.",
     "native": "crypto ipsec profile LAB-REMOTE\n set transform-set LAB-TRANSFORM\n"
+  },
+  {
+    "id": "iosxe-sdwan-sip-target",
+    "feature": "voice-and-sip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#ariaid-title29",
+    "native": "dial-peer voice 349 voip\n destination-pattern 010.\n session protocol sipv2 target ipv4:192.0.2.49\n",
+    "assumption": "Qualified controller mode syntax combines the target and protocol. Verify the preview on a voice-capable cEdge before simulating SIP in an isolated voice lab."
+  },
+  {
+    "id": "iosxe-sdwan-sip-codec-list",
+    "feature": "voice-and-sip",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html#voice-class-codec--dial-peer-voice__GUID-AAFC79B2-8D65-4D2C-BC6E-1307CD1635FE",
+    "native": "voice class codec 51\n codec preference 1 g711ulaw\n codec preference 2 g729r8\ndial-peer voice 351 voip\n description LAB-CODEC-PEER\n destination-pattern 051T\n voice-class codec 51\n",
+    "assumption": "This dial peer references a local codec class with two priorities. Confirm codec availability, media resources and ordering with a simulated call. No registration or provider is involved."
   }
 ]
