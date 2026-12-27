@@ -18,6 +18,7 @@ Usage: lab/c8000v/run.sh COMMAND
 Commands:
   build    build the arm64 runner image from the local Dockerfile
   start    create and start the isolated named container
+  full     start once with the isolated streaming full-config readback mode
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -113,6 +114,7 @@ build_image() {
 }
 
 start_container() {
+  local readback_mode="${1:-scoped}"
   need_cmd docker
   need_cmd shasum
   verify_image
@@ -123,6 +125,14 @@ start_container() {
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
+  # An empty array expansion fails under nounset on macOS Bash 3.2.
+  local -a readback_env=(-e ROSETTA_C8000V_READBACK=)
+  if [[ "$readback_mode" == 'full' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=full)
+  elif [[ "$readback_mode" != 'scoped' ]]; then
+    echo 'Unsupported C8000V readback mode.' >&2
+    exit 2
+  fi
   OWNED_CID="$(docker create \
     --name "$LAB_NAME" \
     --label opennv.rosetta.owner=lab-c8000v \
@@ -134,6 +144,7 @@ start_container() {
     --tmpfs /tmp:rw,noexec,nosuid,size=512m \
     --cap-drop ALL \
     --security-opt no-new-privileges \
+    "${readback_env[@]}" \
     "$IMAGE_TAG")"
   printf '%s\n' "$OWNED_CID" > "${CONTAINER_PATH}.part"
   mv "${CONTAINER_PATH}.part" "$CONTAINER_PATH"
@@ -180,7 +191,8 @@ PY
 command_name="${1:-help}"
 case "$command_name" in
   build) build_image ;;
-  start) start_container ;;
+  start) start_container scoped ;;
+  full) start_container full ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

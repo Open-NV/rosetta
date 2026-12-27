@@ -67,3 +67,20 @@ and one unexpected nonempty response line. The runner stopped without
 matching any running configuration. No raw response is in the repository,
 so the counters cannot distinguish a console event from a different CLI
 response. The other three queries did not run. The guest was removed.
+
+## Single full readback
+
+After a build, `bash lab/c8000v/run.sh full` starts a separate fresh trial.
+The default `start` command retains the original scoped queries. Both modes
+apply the same 13 synthetic CLI inputs. Full mode checks `terminal length 0`
+at the EXEC prompt and streams one `show running-config` through Expect.
+Unrelated configuration and banner text stay out of the report. The complete
+response can contain sensitive data in guest and parser memory. Never enable
+Expect tracing, full console logging or shared diagnostic dumps.
+
+A successful capture requires the target hostname, VRF with IPv4 address
+family and its closing command, loopback description and address, exact VRF
+route, final `end` and the privileged prompt. Extra target child commands,
+duplicates and pagination fail the trial. An explicit loopback `no shutdown`
+may be omitted by the guest. The eight-line projection excludes that optional
+command and offers no evidence of link state, traffic, persistence or rollback.

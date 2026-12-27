@@ -17,12 +17,24 @@ fi
 # Never let a previous successful capture satisfy this run's checks.
 rm -f "$capture"
 
+case "${ROSETTA_C8000V_READBACK:-scoped}" in
+    scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
+    full) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
+esac
+
 timeout --signal=TERM --kill-after=30s 50m \
     expect -f /lab/run-c8000v.exp "$image" "$capture"
 
 test -s "$capture" || { echo "C8000V capture was not produced by this run." >&2; exit 1; }
 
-readback=$(awk '/^Matched lines from actual show running-config serial output:$/ { capture=1; next } capture { print }' "$capture")
+readback=$(awk -v heading="$readback_heading" '$0 == heading { capture=1; next } capture { print }' "$capture")
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = full ]; then
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 8 ] || {
+        echo 'Full readback did not contain exactly eight allowlisted lines.' >&2
+        exit 1
+    }
+fi
 for expected_line in \
     'hostname ROSETTA-C8000V' \
     'vrf definition LAB-RED' \

@@ -196,6 +196,16 @@ checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave loopback interface"
 checked_command "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0" {ROSETTA-C8000V\(config\)# *$} "configure VRF static route"
 checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
 
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) ne ""} {
+    if {$env(ROSETTA_C8000V_READBACK) ne "full"} {
+        puts stderr "Unsupported C8000V readback mode."
+        exit 2
+    }
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    full_readback
+    exit 0
+}
+
 # Emulated guests can take several minutes to construct the first running config.
 # Keep the overall container deadline. Issue only one query for each context.
 proc readback_line {raw} {

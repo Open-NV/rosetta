@@ -1,0 +1,188 @@
+#!/usr/bin/expect -f
+# Sourced only when ROSETTA_C8000V_READBACK=full.
+
+proc full_mismatch {reason} {
+    puts stderr "C8000V full-readback mismatch: category=$reason"
+    exit 1
+}
+
+proc full_clean_line {raw} {
+    regsub -all {\x1b\[[0-9;]*m} $raw "" line
+    if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $line] || [string first "\033" $line] >= 0} {
+        return -code error "control sequence"
+    }
+    regsub {[ \t]+$} $line "" line
+    return $line
+}
+
+proc full_close_block {} {
+    global full_block full_vrf_af full_vrf_footer full_loop_description full_loop_address
+    if {$full_block eq "vrf"} {
+        if {!$full_vrf_af || !$full_vrf_footer} { full_mismatch "incomplete-vrf-block" }
+    } elseif {$full_block eq "loopback"} {
+        if {!$full_loop_description || !$full_loop_address} { full_mismatch "incomplete-loopback-block" }
+    }
+    set full_block ""
+}
+
+proc full_line {raw} {
+    global full_command full_lines full_block full_banner_delimiter full_end_seen
+    global full_vrf_af full_vrf_footer full_vrf_separator full_loop_description full_loop_address full_loop_no_shutdown full_seen
+    if {[catch {full_clean_line $raw} line]} { full_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        full_mismatch "cli-error-or-pagination"
+    }
+    if {$full_end_seen} { full_mismatch "data-after-end" }
+    if {$line eq $full_command || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {$full_banner_delimiter ne ""} {
+        if {$line eq $full_banner_delimiter} { set full_banner_delimiter "" }
+        return
+    }
+    if {$line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line]} { return }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        full_close_block
+        set full_block "other"
+        set full_banner_delimiter $delimiter
+        return
+    }
+    if {$line eq "!"} {
+        if {$full_block eq "vrf" || $full_block eq "loopback"} { full_close_block }
+        set full_block ""
+        return
+    }
+    if {$line eq "end"} {
+        if {$full_block eq "vrf" || $full_block eq "loopback"} { full_close_block }
+        set full_block ""
+        foreach key {hostname vrf loopback route} {
+            if {!$full_seen($key)} { full_mismatch "missing-target-$key" }
+        }
+        set full_end_seen 1
+        return
+    }
+    if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
+        if {$full_block eq "vrf"} {
+            if {$line eq " !" && !$full_vrf_separator && !$full_vrf_af} {
+                set full_vrf_separator 1
+                return
+            }
+            if {$line eq " address-family ipv4" && !$full_vrf_af && !$full_vrf_footer} {
+                set full_vrf_af 1
+                lappend full_lines $line
+                return
+            }
+            if {$line eq " exit-address-family" && $full_vrf_af && !$full_vrf_footer} {
+                set full_vrf_footer 1
+                lappend full_lines $line
+                return
+            }
+            full_mismatch "unexpected-vrf-line"
+        }
+        if {$full_block eq "loopback"} {
+            if {$line eq " description LAB-ROSETTA-LOOPBACK" && !$full_loop_description} {
+                set full_loop_description 1
+                lappend full_lines $line
+                return
+            }
+            if {$line eq " ip address 192.0.2.101 255.255.255.255" && !$full_loop_address} {
+                set full_loop_address 1
+                lappend full_lines $line
+                return
+            }
+            if {$line eq " no shutdown" && !$full_loop_no_shutdown} {
+                set full_loop_no_shutdown 1
+                return
+            }
+            full_mismatch "unexpected-loopback-line"
+        }
+        # Indented lines outside target blocks are unrelated config and are not
+        # retained or interpreted as allowlisted evidence.
+        return
+    }
+    if {$full_block eq "vrf" || $full_block eq "loopback"} { full_close_block }
+    set full_block "other"
+    if {[regexp {^hostname[ \t]+(.+)$} $line -> hostname]} {
+        if {$hostname ne "ROSETTA-C8000V" || $full_seen(hostname)} { full_mismatch "unexpected-or-duplicate-hostname" }
+        set full_seen(hostname) 1
+        lappend full_lines $line
+        return
+    }
+    if {$line eq "vrf definition LAB-RED"} {
+        if {$full_seen(vrf)} { full_mismatch "duplicate-vrf-block" }
+        set full_seen(vrf) 1
+        set full_block "vrf"
+        set full_vrf_af 0
+        set full_vrf_footer 0
+        set full_vrf_separator 0
+        lappend full_lines $line
+        return
+    }
+    if {$line eq "interface Loopback101"} {
+        if {$full_seen(loopback)} { full_mismatch "duplicate-loopback-block" }
+        set full_seen(loopback) 1
+        set full_block "loopback"
+        set full_loop_description 0
+        set full_loop_address 0
+        set full_loop_no_shutdown 0
+        lappend full_lines $line
+        return
+    }
+    if {[regexp {^ip route vrf LAB-RED 198\.51\.100\.0([ \t].*)?$} $line]} {
+        if {$line ne "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0" || $full_seen(route)} {
+            full_mismatch "unexpected-or-duplicate-target-route"
+        }
+        set full_seen(route) 1
+        lappend full_lines $line
+        return
+    }
+    if {[regexp {^ip route vrf LAB-RED 198\.51\.100\.0/24} $line]} { full_mismatch "unexpected-target-route" }
+}
+
+proc full_readback {} {
+    global readback_timeout_seconds timeout sent_commands capture full_command full_block full_lines
+    global terms_prompt_pattern
+    global full_banner_delimiter full_end_seen full_vrf_af full_vrf_footer full_vrf_separator
+    global full_loop_description full_loop_address full_loop_no_shutdown full_seen
+    set full_command "show running-config"
+    set full_lines {}
+    set full_block ""
+    set full_banner_delimiter ""
+    set full_end_seen 0
+    set full_vrf_af 0
+    set full_vrf_footer 0
+    set full_vrf_separator 0
+    set full_loop_description 0
+    set full_loop_address 0
+    set full_loop_no_shutdown 0
+    set full_seen(hostname) 0
+    set full_seen(vrf) 0
+    set full_seen(loopback) 0
+    set full_seen(route) 0
+
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable terminal pagination for full readback"
+    puts stderr "C8000V stage: verifying full running-config with the value-filtered stream parser"
+    set_stage_timeout "full running-config readback" $readback_timeout_seconds "streaming allowlisted configuration"
+    send -- "$full_command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -re {([^\r\n]*)[\r\n]+} {
+            full_line $expect_out(1,string)
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {
+            if {!$full_end_seen} { full_mismatch "missing-end-marker" }
+        }
+        timeout { puts stderr "C8000V stage: timed out during full running-config readback"; exit 124 }
+        eof { qemu_failure "full running-config readback" }
+    }
+    set capture_handle [open $capture w]
+    puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"
+    foreach line $sent_commands { puts $capture_handle $line }
+    puts $capture_handle "Allowlisted lines matched while streaming full show running-config output:"
+    foreach line $full_lines { puts $capture_handle $line }
+    close $capture_handle
+    puts stderr "C8000V stage: full running-config target blocks and end marker matched"
+}

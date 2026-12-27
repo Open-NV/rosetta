@@ -10,6 +10,7 @@ RUN mkdir -p /inputs /captures \
 
 COPY run-container.sh /lab/run-container.sh
 COPY run-c8000v.exp /lab/run-c8000v.exp
-RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp
+COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
+RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp
 
 ENTRYPOINT ["/lab/run-container.sh"]
