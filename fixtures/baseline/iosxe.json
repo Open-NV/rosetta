@@ -567,7 +567,29 @@
     "native_sha256": "e35201cc9efffec3e81b56d68922fa70981026086d7dcef344f38efd8ef456e3",
     "statements": 4,
     "syntax_sha256": "4d2e9b04c3d19b00054957fc68c81845aed0b793cbfa985ee4b1ce32463d3e70",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "enabled": true,
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
   },
   "iosxe-mab-fallback": {
     "native_sha256": "3e7864eac89e7b77ec268e0731e3b741a1060da5396760d61cb4bc9e42384bf8",

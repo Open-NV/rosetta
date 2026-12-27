@@ -856,6 +856,58 @@
     }
   },
   {
+    "id": "routing4-1",
+    "native": "ip routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "routing4-0",
+    "native": "no ip routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ipv4-routing": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "routing6-1",
+    "native": "ipv6 unicast-routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "routing6-0",
+    "native": "no ipv6 unicast-routing\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": false
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {
@@ -2067,6 +2119,38 @@
             {
               "prefix": "2001:db8:1::/64",
               "next-hop": "2001:db8::2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-4-null0",
+    "native": "ip route 198.51.100.0 255.255.255.0 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "198.51.100.0/24",
+              "next-hop": "Null0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-6-null0",
+    "native": "ipv6 route 2001:db8:1::/64 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "Null0"
             }
           ]
         }

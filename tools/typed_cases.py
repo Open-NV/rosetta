@@ -599,6 +599,17 @@ def vectors(platform):
             else:
                 native = f"{'ipv6' if v6 else 'ip'} prefix-list {name} seq {seq} {action} {details}"
         yield case(f"prefix-{index}", native, **{"routing-policy": policy})
+    if platform in ("ios", "iosxe", "eos"):
+        for version, command, key in (
+            ("4", "ip routing", "ipv4-routing"),
+            ("6", "ipv6 unicast-routing", "ipv6-unicast-routing"),
+        ):
+            for enabled in (True, False):
+                yield case(
+                    f"routing{version}-{int(enabled)}",
+                    ("" if enabled else "no ") + command,
+                    system={"config": {key: enabled}},
+                )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,
@@ -961,6 +972,28 @@ def vectors(platform):
             ),
             routing={"static-route": [{"prefix": prefix, "next-hop": hop}]},
         )
+    if platform != "sonic":
+        for version, network in [(4, "198.51.100.0/24"), (6, "2001:db8:1::/64")]:
+            for action in ("blackhole", "reject") if platform == "vyos" else ("Null0",):
+                if platform == "vyos":
+                    command = (
+                        "set protocols static "
+                        + ("route" if version == 4 else "route6")
+                        + f" {network} {action}"
+                    )
+                elif xr:
+                    command = (
+                        f"router static\n address-family ipv{version} unicast\n  {network} {action}"
+                    )
+                elif ios and version == 4:
+                    command = "ip route 198.51.100.0 255.255.255.0 Null0"
+                else:
+                    command = ("ip" if version == 4 else "ipv6") + f" route {network} {action}"
+                yield case(
+                    f"static-{version}-{action.lower()}",
+                    command,
+                    routing={"static-route": [{"prefix": network, "next-hop": action}]},
+                )
     for n, (local, peer, remote) in enumerate(
         [
             (64512, "192.0.2.2", 64513),

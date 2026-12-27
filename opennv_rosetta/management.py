@@ -14,6 +14,8 @@ SSH = {
     "iosxe_sdwan": "ip ssh version 2",
     "iosxr": "ssh server v2",
 }
+ROUTING_PLATFORMS = {"ios", "iosxe", "eos"}
+ROUTING_FLAGS = {"ip routing": "ipv4-routing", "ipv6 unicast-routing": "ipv6-unicast-routing"}
 TOGGLES = {
     "netconf-yang": "netconf",
     "restconf": "restconf",
@@ -101,6 +103,8 @@ def cli(platform, cfg, line):
         store(cfg, "snmp-" + m[1], text_value(m[2]))
     elif line == SSH.get(platform):
         store(cfg, "ssh-version", 2)
+    elif platform in ROUTING_PLATFORMS and line.removeprefix("no ") in ROUTING_FLAGS:
+        store(cfg, ROUTING_FLAGS[line.removeprefix("no ")], not line.startswith("no "))
     elif line in TOGGLES and platform == "iosxe":
         store(cfg, TOGGLES[line], True)
     elif line == ("lldp" if platform == "iosxr" else "lldp run") and platform != "nxos":
@@ -213,6 +217,11 @@ def lines(platform, cfg):
         out.append(SSH[platform])
     if "ssh-port" in cfg and vy:
         out.append(f"set service ssh port {cfg['ssh-port']}")
+    for command, key in ROUTING_FLAGS.items():
+        if key in cfg:
+            if platform not in ROUTING_PLATFORMS:
+                raise ConfigError("No global routing switch for this profile")
+            out.append(("" if cfg[key] else "no ") + command)
     for command, key in TOGGLES.items():
         if cfg.get(key):
             if platform != "iosxe":

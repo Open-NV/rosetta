@@ -20,6 +20,7 @@ LEGEND = {
     "P": "Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest.",
     "C": "Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery.",
     "H": "Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide.",
+    "N": "The cited platform source expressly limits support. Check the exact vendor distribution and release.",
     "X": "Documented limitation of the selected virtual image. This says nothing about all physical SKUs.",
     "?": "Unresolved applicability or lab path. Do not assume support.",
     "-": "Outside this profile's intended role. No equivalent is asserted.",
@@ -79,16 +80,20 @@ def read_features():
 def generate():
     if __package__:
         from .evidence import hardware_plan, matrix
+        from .profile_report import profiles
     else:
         from evidence import hardware_plan, matrix
+        from profile_report import profiles
 
     rows = read_features()
-    yield INV / "matrix.csv", matrix(rows)
+    csv_data = matrix(rows)
+    yield INV / "matrix.csv", csv_data
+    yield from profiles(csv_data, rows, REFERENCES, LEGEND)
     yield INV / "hardware.md", hardware_plan()
     output = [
         "# Rosetta feature and lab inventory",
         "",
-        f"{len(rows)} feature families across {len(PLATFORMS)} operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. Local captures and offline translation results have separate evidence.",
+        f"{len(rows)} feature families across {len(PLATFORMS)} operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.",
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
@@ -100,12 +105,12 @@ def generate():
         "",
         "## Platform and image references",
         "",
-        "| Profile | Target | Candidate lab |",
+        "| Profile inventory | Target | Candidate lab |",
         "|---|---|---|",
     ]
     for p, h in zip(PLATFORMS, HEADINGS, strict=True):
         target, image = REFERENCES[p]
-        output.append(f"| [{h}](../docs/platforms/{p}.md) | {target} | {image} |")
+        output.append(f"| [{h}](platforms/{p}.md) | {target} | {image} |")
     output += [
         "",
         "Cisco’s image pages report a CML test subset. Image versions and test cases vary between releases. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, the CML NX-OS DHCP server case and [9300v Lite IPsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html). Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.",
@@ -235,4 +240,5 @@ if __name__ == "__main__":
             if not dest.exists() or dest.read_text() != content:
                 raise SystemExit(f"Stale inventory, regenerate {dest.name}")
         else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(content)

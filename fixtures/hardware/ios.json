@@ -70,5 +70,68 @@
     "assumption": "The authenticator, AAA integration, EAP credentials and supplicant are already configured separately. This is a single interface policy delta.",
     "native": "interface GigabitEthernet1/0/3\n authentication linksec policy should-secure\n",
     "verification": "Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic."
+  },
+  {
+    "id": "ios-lab-hardware-span-session",
+    "feature": "SPAN and ERSPAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_span_and_rspan.html",
+    "assumption": "Catalyst 3750-X IOS 15.2(3)E local SPAN with distinct synthetic source and destination ports. IOSvL2 CML 2.9 lists port mirroring as unsupported. A SPAN destination stops acting as a normal switch port. Use an isolated lab destination.",
+    "native": "monitor session 2 source interface GigabitEthernet1/0/1 both\nmonitor session 2 destination interface GigabitEthernet1/0/2",
+    "scope": "Physical Catalyst 3750-X. Not supported by IOSvL2 virtual image",
+    "verification": "show monitor session 2 reports the configured source and destination on supported hardware. The IOSvL2 exclusion is documented at https://developer.cisco.com/docs/modeling-labs/2-9/iosvl2/."
+  },
+  {
+    "id": "ios-lab-hardware-private-vlan-host",
+    "feature": "Private VLAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swpvlan.html",
+    "assumption": "Catalyst 3750-X with an image and license that support private VLANs, IOS 15.0(2)SE or later, and VTP transparent mode. Primary VLAN 120 and isolated secondary VLAN 121 are lab-only. Keep them off any production trunk. IOSvL2 does not support private VLANs.",
+    "native": "vtp mode transparent\nvlan 120\n private-vlan primary\n private-vlan association 121\nvlan 121\n private-vlan isolated\ninterface GigabitEthernet1/0/3\n switchport mode private-vlan host\n switchport private-vlan host-association 120 121",
+    "scope": "Physical Catalyst 3750-X with feature support. Not supported by IOSvL2 virtual image",
+    "verification": "show vlan private-vlan reports primary VLAN 120 and isolated VLAN 121. Show interfaces status reports the host port association. IOSvL2 exclusions are listed at https://developer.cisco.com/docs/modeling-labs/2-9/iosvl2/."
+  },
+  {
+    "id": "ios-lab-hardware-bfd-interface",
+    "feature": "BFD",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Cisco IOS router image and hardware that support single-hop BFD, with a routed Gigabit Ethernet peer at 192.0.2.2 and a matching static route. IOSv CML 2.4 lists BFD as unsupported. This physical-router case does not claim IOSv support.",
+    "native": "interface GigabitEthernet0/0\n bfd interval 300 min_rx 300 multiplier 3\nip route static bfd GigabitEthernet 0/0 192.0.2.2",
+    "scope": "Cisco IOS routed interface with BFD support. Physical router required for this lab target",
+    "verification": "show bfd neighbors confirms the session only with a configured peer. IOSv's unsupported list is https://developer.cisco.com/docs/modeling-labs/2-4/iosv/."
+  },
+  {
+    "id": "ios-lab-hardware-serial-ppp",
+    "feature": "Serial and WAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/819/software/configuration/Guide/819_SCG/6ser_conf.html",
+    "assumption": "Cisco 819 ISR synchronous serial interface hardware and supported IOS release. PPP requires a compatible peer. This case configures encapsulation only and leaves addressing and activation to the lab topology.",
+    "native": "interface Serial0\n encapsulation ppp",
+    "scope": "Cisco 819 ISR synchronous serial interface",
+    "verification": "show interfaces Serial0 reports PPP encapsulation when the serial interface hardware is present."
+  },
+  {
+    "id": "ios-lab-hardware-pause-receive",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html",
+    "assumption": "Catalyst 3750-X IOS 15.0(2)SE or later on a compatible physical port. This switch family can receive pause frames but does not send them. Peer behavior and congestion effects require a lab link.",
+    "native": "interface GigabitEthernet1/0/4\n flowcontrol receive on",
+    "scope": "Physical Catalyst 3750-X Ethernet port",
+    "verification": "show interfaces GigabitEthernet1/0/4 and show flowcontrol interface GigabitEthernet1/0/4 report the receive flow-control state."
+  },
+  {
+    "id": "ios-lab-hardware-environment-traps",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsnmp.html",
+    "assumption": "Catalyst 3750-X IOS 15.0(2)SE or later. Enables environmental notifications only. An SNMP notification receiver must already be configured, and the chassis must provide the relevant fan, supply, and temperature sensors.",
+    "native": "snmp-server enable traps envmon fan shutdown status supply temperature",
+    "scope": "Physical Catalyst 3750-X environmental monitor",
+    "verification": "show running-config includes the environmental trap selection. Sensor state and emitted notifications require the physical chassis and a separately configured receiver."
+  },
+  {
+    "id": "ios-lab-iosv-otv-unsupported-command",
+    "feature": "OTV",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "Negative virtual-image case: IOSv CML 2.4 explicitly lists OTV as unsupported. The native commands shown are the documented IOS XE OTV command family and are expected to be rejected by IOSv. Do not treat this as an IOSv supported configuration. See the image support matrix at https://developer.cisco.com/docs/modeling-labs/2-4/iosv/.",
+    "native": "interface Overlay1\n no shutdown\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/24\n otv join-interface GigabitEthernet0/0/0",
+    "scope": "IOSv CML 2.4 virtual exclusion. Negative parser/configuration case",
+    "verification": "IOSv is documented as not supporting OTV. A rejected command is the expected virtual-image result. Use ASR 1000 IOS XE hardware for an OTV implementation."
   }
 ]

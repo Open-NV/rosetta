@@ -132,7 +132,11 @@ class Projection:
         return False
 
     def route(self, prefix, hop):
-        self.routes.append({"prefix": ip(prefix, "network"), "next-hop": ip(hop)})
+        if self.platform not in {"vyos", "sonic"} and hop.lower() == "null0":
+            hop = "Null0"
+        else:
+            hop = ip(hop)
+        self.routes.append({"prefix": ip(prefix, "network"), "next-hop": hop})
 
     def data(self):
         device = {}
@@ -454,6 +458,20 @@ class Projection:
                 assign(self.instances.setdefault(name, {"name": name}), "table", number(table))
             case ("set", "system", "host-name", name):
                 assign(self.system, "hostname", name)
+            case (
+                "set",
+                "protocols",
+                "static",
+                ("route" | "route6") as kind,
+                prefix,
+                ("blackhole" | "reject") as action,
+            ):
+                self.routes.append(
+                    {
+                        "prefix": ip(prefix, "network", 4 if kind == "route" else 6),
+                        "next-hop": action,
+                    }
+                )
             case ("set", "service", "ntp", "server", server):
                 self.ntp(server)
             case ("set", "service", "ntp", "server", server, "prefer"):

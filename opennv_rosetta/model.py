@@ -148,7 +148,12 @@ def validate(candidate):
     routing = device.get("routing", {})
     for row in routing.get("static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]
-        if ip(prefix, "network") != prefix or ip(hop, family=ip_network(prefix).version) != hop:
+        if ip(prefix, "network") != prefix:
+            raise ConfigError("Use canonical route keys")
+        if hop in {"Null0", "blackhole", "reject"}:
+            if "outgoing-interface" in row:
+                raise ConfigError("Discard route cannot specify another interface")
+        elif ip(hop, family=ip_network(prefix).version) != hop:
             raise ConfigError("Use canonical route keys")
     for row in routing.get("vrf-static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]

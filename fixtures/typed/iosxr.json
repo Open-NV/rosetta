@@ -1636,6 +1636,38 @@
     }
   },
   {
+    "id": "static-4-null0",
+    "native": "router static\n address-family ipv4 unicast\n  198.51.100.0/24 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "198.51.100.0/24",
+              "next-hop": "Null0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-6-null0",
+    "native": "router static\n address-family ipv6 unicast\n  2001:db8:1::/64 Null0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "Null0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-0",
     "native": "router bgp 64512\n bgp router-id 192.0.2.10\n neighbor 192.0.2.2\n  remote-as 64513\n",
     "expected": {

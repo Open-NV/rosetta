@@ -70,6 +70,62 @@ The authenticator, AAA integration, EAP credentials and supplicant are already c
 
 **Verification required**  Verify the selected authorization method, peer identity and MACsec counters during test traffic. Repeat with an incapable endpoint and record the observed cleartext or blocked behavior. Restore the original policy before reconnecting any non-lab traffic.
 
+### ios-lab-hardware-span-session
+
+**SPAN and ERSPAN** · Physical Catalyst 3750-X. Not supported by IOSvL2 virtual image · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_span_and_rspan.html)
+
+Catalyst 3750-X IOS 15.2(3)E local SPAN with distinct synthetic source and destination ports. IOSvL2 CML 2.9 lists port mirroring as unsupported. A SPAN destination stops acting as a normal switch port. Use an isolated lab destination.
+
+**Verification required**  show monitor session 2 reports the configured source and destination on supported hardware. The IOSvL2 exclusion is documented at https://developer.cisco.com/docs/modeling-labs/2-9/iosvl2/.
+
+### ios-lab-hardware-private-vlan-host
+
+**Private VLAN** · Physical Catalyst 3750-X with feature support. Not supported by IOSvL2 virtual image · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swpvlan.html)
+
+Catalyst 3750-X with an image and license that support private VLANs, IOS 15.0(2)SE or later, and VTP transparent mode. Primary VLAN 120 and isolated secondary VLAN 121 are lab-only. Keep them off any production trunk. IOSvL2 does not support private VLANs.
+
+**Verification required**  show vlan private-vlan reports primary VLAN 120 and isolated VLAN 121. Show interfaces status reports the host port association. IOSvL2 exclusions are listed at https://developer.cisco.com/docs/modeling-labs/2-9/iosvl2/.
+
+### ios-lab-hardware-bfd-interface
+
+**BFD** · Cisco IOS routed interface with BFD support. Physical router required for this lab target · [Reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html)
+
+Cisco IOS router image and hardware that support single-hop BFD, with a routed Gigabit Ethernet peer at 192.0.2.2 and a matching static route. IOSv CML 2.4 lists BFD as unsupported. This physical-router case does not claim IOSv support.
+
+**Verification required**  show bfd neighbors confirms the session only with a configured peer. IOSv's unsupported list is https://developer.cisco.com/docs/modeling-labs/2-4/iosv/.
+
+### ios-lab-hardware-serial-ppp
+
+**Serial and WAN** · Cisco 819 ISR synchronous serial interface · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/819/software/configuration/Guide/819_SCG/6ser_conf.html)
+
+Cisco 819 ISR synchronous serial interface hardware and supported IOS release. PPP requires a compatible peer. This case configures encapsulation only and leaves addressing and activation to the lab topology.
+
+**Verification required**  show interfaces Serial0 reports PPP encapsulation when the serial interface hardware is present.
+
+### ios-lab-hardware-pause-receive
+
+**Ethernet pause** · Physical Catalyst 3750-X Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html)
+
+Catalyst 3750-X IOS 15.0(2)SE or later on a compatible physical port. This switch family can receive pause frames but does not send them. Peer behavior and congestion effects require a lab link.
+
+**Verification required**  show interfaces GigabitEthernet1/0/4 and show flowcontrol interface GigabitEthernet1/0/4 report the receive flow-control state.
+
+### ios-lab-hardware-environment-traps
+
+**Environmental alarms** · Physical Catalyst 3750-X environmental monitor · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swsnmp.html)
+
+Catalyst 3750-X IOS 15.0(2)SE or later. Enables environmental notifications only. An SNMP notification receiver must already be configured, and the chassis must provide the relevant fan, supply, and temperature sensors.
+
+**Verification required**  show running-config includes the environmental trap selection. Sensor state and emitted notifications require the physical chassis and a separately configured receiver.
+
+### ios-lab-iosv-otv-unsupported-command
+
+**OTV** · IOSv CML 2.4 virtual exclusion. Negative parser/configuration case · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html)
+
+Negative virtual-image case: IOSv CML 2.4 explicitly lists OTV as unsupported. The native commands shown are the documented IOS XE OTV command family and are expected to be rejected by IOSv. Do not treat this as an IOSv supported configuration. See the image support matrix at https://developer.cisco.com/docs/modeling-labs/2-4/iosv/.
+
+**Verification required**  IOSv is documented as not supporting OTV. A rejected command is the expected virtual-image result. Use ASR 1000 IOS XE hardware for an OTV implementation.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -135,6 +191,62 @@ Provision a mutually valid chain called LAB-MKA separately on each peer. Check p
 Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.
 
 **Verification required**  Use the other link case for the peer. Compare MKA session status, elected key server, bidirectional protected octets and replay drops with baseline. Test loss and restoration of the peer in an isolated network.
+
+### iosxe-lab-c9400-sso-redundancy
+
+**Redundancy** · Physical Catalyst 9400 with redundant supervisors, IOS XE 17.18.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg/nonstop_forwarding_with_stateful_switchover.html)
+
+Catalyst 9400 IOS XE 17.18.x with compatible redundant supervisor modules and matching images. Entering SSO mode reloads the standby supervisor. Use a planned isolated hardware maintenance window and verify supervisor compatibility first.
+
+**Verification required**  show redundancy states reports configured and operational SSO after the standby supervisor finishes initializing.
+
+### iosxe-lab-c9300-environment-traps
+
+**Environmental alarms** · Physical Catalyst 9300 environmental monitor · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/network_management_commands.html)
+
+Catalyst 9300 IOS XE 17.18.x. Enables environmental SNMP traps only. Configure a notification host separately and verify that the exact chassis has the relevant sensors. No community or user is included.
+
+**Verification required**  The running configuration shows the selected environmental trap families. Sensor state and delivery require chassis hardware and an independently configured receiver.
+
+### iosxe-lab-c9300-pause-receive
+
+**Ethernet pause** · Physical Catalyst 9300 Ethernet interface · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html)
+
+Catalyst 9300 IOS XE 17.18.x physical Ethernet port. Pause capability and negotiation depend on the specific port and its peer. Use a lab link and verify the operational state.
+
+**Verification required**  show flowcontrol interface GigabitEthernet1/0/4 and show interfaces GigabitEthernet1/0/4 report configured and operational receive flow control.
+
+### iosxe-lab-c9300-trustsec-monitor
+
+**TrustSec** · Physical Catalyst 9300 TrustSec SGACL monitor mode · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/cts/b_1718_cts_9300_cg/configuring_security_group_acl_policies.html)
+
+Catalyst 9300 IOS XE 17.18.x. Enables role-based monitor mode for a synthetic policy lab. It does not configure authentication, SGT assignment, or an enforcement policy. Verify supported interfaces and policy state on the exact SKU.
+
+**Verification required**  show cts role-based permissions reports role-based policy state when a lab policy is installed. This monitor-mode fixture alone does not enforce access policy.
+
+### iosxe-lab-asr1000-ethernet-cfm-oam
+
+**Ethernet OAM** · Physical ASR 1000 IOS XE 17 Ethernet CFM service edge · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-cfm-0.html)
+
+Physical ASR 1000 IOS XE 17 service-provider EVC/CFM deployment. VLAN 120 and maintenance domain LAB are synthetic. Configure the matching service and peer MEP on the far end before expecting continuity state.
+
+**Verification required**  show ethernet cfm maintenance-points reports configured local and remote maintenance points after the VLAN service and peer are present.
+
+### iosxe-lab-asr1000-serial-ppp
+
+**Serial and WAN** · Physical Cisco ASR 1000 with 8-port channelized T1/E1 serial SPA · [Reference](https://www.cisco.com/c/en/us/td/docs/interfaces_modules/shared_port_adapters/configuration/ASR1000/xe-16-7/asr1000-sip-spa-16-7-book/m_asr-spa-t1serial-config.html)
+
+ASR 1000 IOS XE 16.7.x with the 8-port channelized T1/E1 serial SPA in the documented slot/subslot/port layout. The synthetic serial interface uses PPP. Controller framing, clocking, IP addressing, and peer configuration are separate prerequisites.
+
+**Verification required**  show interfaces Serial2/0/0:0 reports the configured PPP encapsulation when the SPA and channel are installed and supported.
+
+### iosxe-lab-c9300-wred-policy
+
+**Buffers and WRED** · Physical Catalyst 9300 wired port QoS, IOS XE 17.18.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html)
+
+Catalyst 9300 IOS XE 17.18.x wired egress queue and supported policy-map configuration. DSCP AF11 thresholds are synthetic and hardware queue limits vary by interface and ASIC. Apply only on an isolated test port with matching class policy.
+
+**Verification required**  show policy-map interface GigabitEthernet1/0/5 reports the policy attachment and WRED counters. Confirm queue and threshold programming against the specific hardware.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -392,6 +504,54 @@ Open FEC is only applicable to supported 400GBASE-ZR coherent optics. Both ends 
 
 **Verification required**  show interfaces Ethernet4/1 hardware reports O-FEC capability and active encoding with a compatible coherent optic installed.
 
+### eos-hw-macsec-l2-forwarding
+
+**MACsec forwarding** · Arista EOS 4.37.1F on a platform supporting L2 protocol forwarding and the required TCAM profile. Ethernet1/1 is a lab bridge port. · [Reference](https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding)
+
+This config forwards tagged MACsec L2 protocol frames across the selected Ethernet port. It does not encrypt traffic or establish MKA. L2 protocol forwarding requires a compatible platform and TCAM profile, and the profile must be applied in the correct L2 protocol configuration context. The native fragment starts in the EOS L2 protocol configuration mode, then exits to global mode before binding the profile.
+
+**Verification required**  show l2-protocol forwarding interface Ethernet1/1 detail reports LAB-MACSEC-FWD and tagged MACSEC forwarding. Confirm the required TCAM system profile and test with a controlled tagged MACsec frame source and destination.
+
+### eos-hw-ethernet-pause-negotiation
+
+**Ethernet pause** · Arista EOS 4.37.1F on a physical Ethernet port whose MAC/PHY and link partner support pause-frame negotiation. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Ethernet data ports accept explicit on/off flow-control settings, not desired. The peer must use a compatible send/receive setting for negotiation. This lab example enables both directions and must be coordinated at both ends.
+
+**Verification required**  show flow-control interface ethernet 1/1 reports configured and operational receive/send settings. Show interfaces ethernet 1/1 hardware reports link properties. Confirm RxPause/TxPause counters change only during controlled congestion tests.
+
+### eos-hw-ethernet-oam-symbol-lfs
+
+**Ethernet OAM** · Arista EOS 4.37.1F on a physical Ethernet port supporting EOAM Link Fault Signaling. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+This profile configures Link Fault Signaling on supported physical ports. The low-impact log action is chosen instead of errdisable/linkfault. Threshold and frame period are synthetic and require platform/optics baseline review.
+
+**Verification required**  show monitor ethernet oam profile LAB-LFS displays the configured link-error values. Validate actual symbol error counters and resulting syslog behavior using a controlled optics/link fault test.
+
+### eos-hw-qsfp-forced-40g
+
+**Port speed and duplex** · Arista EOS 4.37.1F on a QSFP+ port/SKU that supports a single 40GbE lane group. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+The forced 40G mode is documented for compatible QSFP+ ports and disables auto-negotiation. Port lane mode, optic/cable, peer speed and platform-specific forwarding-agent impact must be checked before applying. This can interrupt connectivity.
+
+**Verification required**  show interfaces status and show interfaces ethernet 1/1 hardware report a 40G full-duplex operational link when compatible optics/cable and peer are installed. Confirm lane status and error counters.
+
+### eos-macsec-endpoint-a
+
+**MACsec forwarding** · Two isolated Arista EOS endpoints with MACsec-capable hardware ports and matching XPN support. · [Reference](https://www.arista.com/en/um-eos/eos-data-plane-security)
+
+The named profile already has securely provisioned matching keys on both switches. Check ASIC, port and transceiver restrictions before changing the profile. Apply each endpoint case to a separate lab switch.
+
+**Verification required**  Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association.
+
+### eos-macsec-endpoint-b
+
+**MACsec forwarding** · Two isolated Arista EOS endpoints with MACsec-capable hardware ports and matching XPN support. · [Reference](https://www.arista.com/en/um-eos/eos-data-plane-security)
+
+The named profile already has securely provisioned matching keys on both switches. Check ASIC, port and transceiver restrictions before changing the profile. Apply each endpoint case to a separate lab switch.
+
+**Verification required**  Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25
@@ -441,6 +601,14 @@ The selected ASIC, transceiver and peer must support Reed-Solomon FEC at this sp
 The scheduler object is only useful when referenced by a queue and supported by the platform QoS model. This fragment defines a synthetic DWRR scheduler only.
 
 **Verification required**  show runningconfiguration and the platform queue state confirm scheduler profile association and service behavior after it is referenced by a queue.
+
+### sonic-hw-macsec-forwarding-profile
+
+**MACsec forwarding** · SONiC upstream MACsec CONFIG_DB model on a physical, MACsec-capable single-ASIC or gearbox platform with a vendor MACsec SAI implementation. Profile fields and feature packaging can vary by release. · [Reference](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md)
+
+This is a non-deployable schema example: both key fields are explicit placeholders and must be replaced with securely provisioned matching CAK/CKN values before use. MACsec must be built/enabled in the image, and the HWSKU/SAI plus port ASIC or gearbox must support MACsec. The upstream HLD documents CONFIG_DB profile and PORT binding. Actual hardware dataplane behavior is vendor-specific.
+
+**Verification required**  show macsec Ethernet0 reports the selected profile and enabled encrypted port state after provisioning valid peer-matched keys. Confirm MKA/secure association state and protected traffic counters on both physical peers. The placeholder fixture itself must not be applied.
 
 ## [vyos](../fixtures/hardware/vyos.json)
 
@@ -499,3 +667,19 @@ This is Linux kernel flowtable hardware offload, not VPP. Every interface in the
 The interface must be an Ethernet device supported by VyOS VPP/DPDK. Queue count must fit enabled worker cores and NIC capabilities. Hugepages and CPU isolation are configured and rebooted in a separate prior step. They cannot be introduced in the same commit as VPP configuration. No unsupported-NIC bypass is used.
 
 **Verification required**  On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host.
+
+### vyos-hw-cellular-wwan-dhcp
+
+**Cellular** · VyOS rolling 1.5.x on a supported WWAN modem, such as the documented Sierra Wireless MC7710, with an active lab SIM and carrier profile. · [Reference](https://docs.vyos.io/en/rolling/configuration/interfaces/wwan.html)
+
+Requires a supported QMI cellular modem, working SIM, antenna and carrier service. Replace the synthetic APN with the carrier-provided APN. No SIM PIN or subscriber credential is included.
+
+**Verification required**  show interfaces wwan wwan0 and show interfaces wwan wwan0 summary report DHCP address, modem identity and connected state. Use show interfaces wwan wwan0 signal to inspect signal. Redact device identifiers from shared output.
+
+### vyos-hw-wifi-access-point-wpa2
+
+**Wi-Fi** · VyOS rolling 1.5.x with a physical AP-capable WLAN adapter and a locally permitted 2.4 GHz channel. This fixture leaves DHCP service and bridging to a separate lab configuration. · [Reference](https://docs.vyos.io/en/rolling/configuration/interfaces/wireless.html)
+
+AP operation depends on a wireless chipset/driver that supports AP mode, regulatory country/channel availability and installed firmware. The password is a conspicuous lab placeholder, not a usable secret. Provision a private replacement before commit.
+
+**Verification required**  show interfaces wireless wlan0 brief reports wlan0 state and address. Verify the SSID and WPA2 association from a controlled client, then confirm client traffic only through the intended lab bridge or DHCP service.

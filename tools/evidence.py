@@ -16,6 +16,8 @@ VECTOR_FEATURE = {
     "aclbind": "ACL bindings",
     "acl4": "Extended IPv4 ACLs",
     "acl6": "IPv6 ACLs",
+    "routing4": "Global IPv4 routing",
+    "routing6": "Global IPv6 unicast routing",
     "resolver": "Domain and resolver",
     "snmp": "SNMP",
     "banner": "Banners",
@@ -81,6 +83,7 @@ def image_evidence(rows):
                 "documented",
                 "caveat",
                 "vendor-pass",
+                "platform-limit",
                 "excluded",
                 "local-readback",
                 "local-rejection",
@@ -99,8 +102,10 @@ def image_evidence(rows):
                 indexed[platform, key].append((grade, item["image"], i))
     for feature, row in features.items():
         for platform in PLATFORMS:
-            if row[platform] in {"T", "X"}:
-                required = {"T": "vendor-pass", "X": "excluded"}.get(row[platform])
+            if row[platform] in {"T", "X", "N"}:
+                required = {"T": "vendor-pass", "X": "excluded", "N": "platform-limit"}.get(
+                    row[platform]
+                )
                 if required and required not in {kind for kind, _, _ in indexed[platform, feature]}:
                     raise ValueError(f"Missing evidence {platform} {feature}")
     return indexed

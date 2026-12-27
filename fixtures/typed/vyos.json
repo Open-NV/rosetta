@@ -1109,6 +1109,70 @@
     }
   },
   {
+    "id": "static-4-blackhole",
+    "native": "set protocols static route 198.51.100.0/24 blackhole\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "198.51.100.0/24",
+              "next-hop": "blackhole"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-4-reject",
+    "native": "set protocols static route 198.51.100.0/24 reject\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "198.51.100.0/24",
+              "next-hop": "reject"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-6-blackhole",
+    "native": "set protocols static route6 2001:db8:1::/64 blackhole\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "blackhole"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-6-reject",
+    "native": "set protocols static route6 2001:db8:1::/64 reject\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "reject"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "bgp-0",
     "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id '192.0.2.10'\nset protocols bgp neighbor 192.0.2.2 remote-as '64513'\n",
     "expected": {

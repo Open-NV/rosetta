@@ -652,7 +652,29 @@
     "native_sha256": "c3b907cf30d479e2688a00dddea7a254d9ba888f798731834c9eb0d77c1b3d3c",
     "statements": 4,
     "syntax_sha256": "6ac03de6cd54414ae72ad2275de8e7076cc30513dfe2d5999043016c8af21331",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
   },
   "ios-lacp-port-channel": {
     "native_sha256": "6a541f3f457fa4469d8703cc922e736fca068568611e8d76e9c456001062f220",

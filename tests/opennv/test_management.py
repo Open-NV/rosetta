@@ -100,3 +100,38 @@ def test_sonic_multiple_ntp_source_interfaces_and_explicit_disable():
     assert json.loads(translate("sonic", model)) == config
     with pytest.raises(ConfigError):
         translate("ios", model)
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe", "eos"])
+def test_independent_explicit_routing_flags(platform):
+    native = "no ip routing\nipv6 unicast-routing\n"
+    model = parse(platform, native)
+    assert model == {
+        ROOT: {"system": {"config": {"ipv4-routing": False, "ipv6-unicast-routing": True}}}
+    }
+    assert translate(platform, model).strip() == native.strip()
+    assert "ipv4-routing" not in parse(platform, "ipv6 unicast-routing")[ROOT]["system"]["config"]
+
+
+@pytest.mark.parametrize("platform", ["iosxr", "nxos", "iosxe_sdwan", "sonic", "vyos"])
+def test_no_implicit_routing_equivalence(platform):
+    for native in ("no ip routing", "ipv6 unicast-routing"):
+        with pytest.raises(ConfigError):
+            parse(platform, native)
+        with pytest.raises(ConfigError):
+            translate(platform, parse("eos", native))
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "ip routing\nno ip routing",
+        "ip routing vrf blue",
+        "no ip routing delete-routes",
+        "default ip routing",
+        "interface Ethernet1\n ip routing",
+    ],
+)
+def test_no_silent_route_removal_or_conflicting_intent(native):
+    with pytest.raises(ConfigError):
+        parse("eos", native)

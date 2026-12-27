@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [107](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 37 | 0 | 31 |
-| iosxe | [119](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 35 | 0 | 34 |
-| iosxe_sdwan | [133](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
-| nxos | [118](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
-| iosxr | [84](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 20 | 31 |
-| eos | [97](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 35 | 0 | 40 |
+| ios | [113](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 38 | 0 | 31 |
+| iosxe | [125](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 36 | 0 | 34 |
+| iosxe_sdwan | [135](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
+| nxos | [120](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
+| iosxr | [86](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 20 | 31 |
+| eos | [103](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 35 | 0 | 40 |
 | sonic | [82](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 36 | 0 | 40 |
-| vyos | [59](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 29 | 0 | 38 |
+| vyos | [63](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 29 | 0 | 38 |
 
 ## ios
 
@@ -33,7 +33,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-default-originate | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
 | ios-bgp-route-map-in | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-ospf-passive-interface | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
-| ios-ipv6-interface | routing-ipv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1537) |
+| ios-ipv6-interface | routing-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1537) |
 | ios-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960x_cg.pdf#page=191) |
 | ios-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_sec_1525ex_dhcp_cg.html) |
 | ios-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swadmin.html) |
@@ -101,7 +101,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/snmp-configuration.html) |
 | iosxe-syslog-source | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
-| iosxe-ipv6-svi | routing-ipv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
+| iosxe-ipv6-svi | routing-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
 | iosxe-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) |
 | iosxe-vrf-static-route | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25) |
 | iosxe-ospf-network-type | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |

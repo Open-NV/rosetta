@@ -52,5 +52,14 @@
     "native": "{\"SCHEDULER\":{\"lab_drr\":{\"type\":\"DWRR\",\"weight\":\"10\"}}}",
     "scope": "SONiC-compatible Broadcom single-ASIC switch with queue scheduler support, SONiC static models at 07b0b1a",
     "verification": "show runningconfiguration and the platform queue state confirm scheduler profile association and service behavior after it is referenced by a queue."
+  },
+  {
+    "id": "sonic-hw-macsec-forwarding-profile",
+    "feature": "MACsec forwarding",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
+    "assumption": "This is a non-deployable schema example: both key fields are explicit placeholders and must be replaced with securely provisioned matching CAK/CKN values before use. MACsec must be built/enabled in the image, and the HWSKU/SAI plus port ASIC or gearbox must support MACsec. The upstream HLD documents CONFIG_DB profile and PORT binding. Actual hardware dataplane behavior is vendor-specific.",
+    "native": "{\"MACSEC_PROFILE\":{\"LAB_MACSEC\":{\"cipher_suite\":\"GCM-AES-128\",\"primary_cak\":\"LAB_PLACEHOLDER_REPLACE_WITH_SECURE_CAK\",\"primary_ckn\":\"LAB_PLACEHOLDER_REPLACE_WITH_SECURE_CKN\",\"policy\":\"security\",\"enable_replay_protect\":\"true\",\"replay_window\":\"64\",\"send_sci\":\"true\",\"priority\":\"128\"}},\"PORT\":{\"Ethernet0\":{\"macsec\":\"LAB_MACSEC\"}}}",
+    "scope": "SONiC upstream MACsec CONFIG_DB model on a physical, MACsec-capable single-ASIC or gearbox platform with a vendor MACsec SAI implementation. Profile fields and feature packaging can vary by release.",
+    "verification": "show macsec Ethernet0 reports the selected profile and enabled encrypted port state after provisioning valid peer-matched keys. Confirm MKA/secure association state and protected traffic counters on both physical peers. The placeholder fixture itself must not be applied."
   }
 ]

@@ -55,7 +55,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="local-readback">Local readback</option>
 <option value="local-rejection">Local rejection</option>
 <option value="vendor-pass">Vendor test</option>
-<option value="excluded">Vendor limitation</option>
+<option value="excluded">Virtual limitation</option>
+<option value="platform-limit">Platform limitation</option>
 <option value="typed">Typed example</option>
 <option value="research">Sourced example</option>
 <option value="missing">No primary example</option>
@@ -69,7 +70,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 "use strict";
 const byId=id=>document.getElementById(id);
 const data=JSON.parse(byId("inventory").textContent);
-const plans={T:"Vendor test",V:"Virtual candidate",P:"Partial",C:"Controller",H:"Hardware",X:"Virtual limitation","?":"Unresolved","-":"Outside profile"};
+const plans={T:"Vendor test",V:"Virtual candidate",P:"Partial",C:"Controller",H:"Hardware",X:"Virtual limitation",N:"Platform limitation","?":"Unresolved","-":"Outside profile"};
 const add=(parent,tag,words="",style="")=>{
   const el=document.createElement(tag);
   el.textContent=words;

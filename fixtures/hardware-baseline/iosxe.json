@@ -35,6 +35,48 @@
     "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
     "typed": null
   },
+  "iosxe-lab-asr1000-ethernet-cfm-oam": {
+    "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
+    "statements": 5,
+    "syntax_sha256": "2503ef6fe9aafd489d3aa25e509881ef1a975ae26559d72b6f8b5794f255fc8e",
+    "typed": null
+  },
+  "iosxe-lab-asr1000-serial-ppp": {
+    "native_sha256": "03fe4f12a57dbf7c170717a5a909d1956164e14141905aed293938c2940cd30f",
+    "statements": 2,
+    "syntax_sha256": "acbad945eac2d431abb9a22b5c87e83587d4bb071819ba45a046a804ed9457c8",
+    "typed": null
+  },
+  "iosxe-lab-c9300-environment-traps": {
+    "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",
+    "statements": 1,
+    "syntax_sha256": "0aa8d5b31ab425a59f733607a0f064794bc8f0ba19b803ea09e9b3768c951cbe",
+    "typed": null
+  },
+  "iosxe-lab-c9300-pause-receive": {
+    "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",
+    "statements": 2,
+    "syntax_sha256": "c29968532723e9f8504de7b7d7795847a667f5e58060419f64e8ffae0b03a59c",
+    "typed": null
+  },
+  "iosxe-lab-c9300-trustsec-monitor": {
+    "native_sha256": "67b6e624d43de240e44592f892556d43a75aaacac218a3859d7b8667c0cd6a3c",
+    "statements": 1,
+    "syntax_sha256": "fe5d4422f2f80b19265252dd0d6e68fa67c9697f9dcc50b14cd614758b6124cd",
+    "typed": null
+  },
+  "iosxe-lab-c9300-wred-policy": {
+    "native_sha256": "a5b5589e1a3f72a621ae28fef03b2a90e21eb2f9394b939c1754edd797b5f944",
+    "statements": 8,
+    "syntax_sha256": "da3f7dce60aa33136c8dd56a4467d661b94776866f1f0dcea21572ca2d8fdab4",
+    "typed": null
+  },
+  "iosxe-lab-c9400-sso-redundancy": {
+    "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
+    "statements": 2,
+    "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
+    "typed": null
+  },
   "iosxe-macsec-link-a": {
     "native_sha256": "c69e04d7df8c76fa82b3f6a39c10dc8c9aa71e20afece8393c5b24522c00c617",
     "statements": 8,

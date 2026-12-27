@@ -34,5 +34,97 @@
     "statements": 2,
     "syntax_sha256": "fe313425b72a2189b60a9cdc01ca38f074a83136485854f56774b5016dfb4fce",
     "typed": null
+  },
+  "eos-hw-ethernet-oam-symbol-lfs": {
+    "native_sha256": "21d5cb3ead90dfbb023e602bae69f1d97622da09f8e6780ac4acc38c3ae64964",
+    "statements": 9,
+    "syntax_sha256": "83bb6d330d4534d45dad99db32c5206c2959128bed46347abc12641ac87f69f0",
+    "typed": null
+  },
+  "eos-hw-ethernet-pause-negotiation": {
+    "native_sha256": "6c83f023806c9ba3c228d2a5a0f97b5d6f38c10691ed77d4fac1219afb3c8850",
+    "statements": 3,
+    "syntax_sha256": "dd5d1acbf543102f136f5f42a846806e8ddb338cf1a2df88d87c338340718bd7",
+    "typed": null
+  },
+  "eos-hw-macsec-l2-forwarding": {
+    "native_sha256": "f2f5cee3ddf808803cb12e50a2dbec9ed31ef41d8d7a42d2d5b55becdf4d0749",
+    "statements": 4,
+    "syntax_sha256": "4a8f7bfd590b72c52fef2a1984c34e128c78b1ccc7678621727f4a5a24fec681",
+    "typed": null
+  },
+  "eos-hw-qsfp-forced-40g": {
+    "native_sha256": "8165a5c94fa5e19f79e627f9382593fa786a351419fd422d5b4ee46e36d545dd",
+    "statements": 2,
+    "syntax_sha256": "4a56a5a1af06dd89482c4b0ee839d118d3c99f14d2098879bed14236a8f64d3d",
+    "typed": null
+  },
+  "eos-macsec-endpoint-a": {
+    "native_sha256": "c51a421bbbca22787a107fbd78ab5dfc5054b3cde7dded9ee35f7c911f7bfe2c",
+    "statements": 6,
+    "syntax_sha256": "e1694f8f035260c775b3606cfc8d0363afcd82f4a29e2855daf06b0fe889ddf2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB-SECURE"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "key-server-priority": 10,
+                "name": "LAB-SECURE"
+              },
+              "name": "LAB-SECURE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-macsec-endpoint-b": {
+    "native_sha256": "59da1a7bb6d7d15e736c74115b12ac7fba121b384936125ac9412b2e005c0ac2",
+    "statements": 6,
+    "syntax_sha256": "4f2afcc3e89ad4fcdc68e8cbfe34d37bdaeb9c69a1da7dd4d2a5ea5af9faddfc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "policy": "LAB-SECURE"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-XPN-256",
+                "key-server-priority": 100,
+                "name": "LAB-SECURE"
+              },
+              "name": "LAB-SECURE"
+            }
+          ]
+        }
+      }
+    }
   }
 }

@@ -52,5 +52,59 @@
     "native": "interface Ethernet4/1\n error-correction encoding open",
     "scope": "Arista DCS-7280CR3-36S 400GBASE-ZR coherent port, EOS 4.37.1F",
     "verification": "show interfaces Ethernet4/1 hardware reports O-FEC capability and active encoding with a compatible coherent optic installed."
+  },
+  {
+    "id": "eos-hw-macsec-l2-forwarding",
+    "feature": "MACsec forwarding",
+    "source": "https://www.arista.com/en/um-eos/eos-layer-2-protocol-forwarding",
+    "assumption": "This config forwards tagged MACsec L2 protocol frames across the selected Ethernet port. It does not encrypt traffic or establish MKA. L2 protocol forwarding requires a compatible platform and TCAM profile, and the profile must be applied in the correct L2 protocol configuration context. The native fragment starts in the EOS L2 protocol configuration mode, then exits to global mode before binding the profile.",
+    "native": "forwarding profile LAB-MACSEC-FWD\n macsec tagged forward\n exit\nexit\ninterface Ethernet1/1\n l2-protocol forwarding profile LAB-MACSEC-FWD",
+    "scope": "Arista EOS 4.37.1F on a platform supporting L2 protocol forwarding and the required TCAM profile. Ethernet1/1 is a lab bridge port.",
+    "verification": "show l2-protocol forwarding interface Ethernet1/1 detail reports LAB-MACSEC-FWD and tagged MACSEC forwarding. Confirm the required TCAM system profile and test with a controlled tagged MACsec frame source and destination."
+  },
+  {
+    "id": "eos-hw-ethernet-pause-negotiation",
+    "feature": "Ethernet pause",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Ethernet data ports accept explicit on/off flow-control settings, not desired. The peer must use a compatible send/receive setting for negotiation. This lab example enables both directions and must be coordinated at both ends.",
+    "native": "interface Ethernet1/1\n flowcontrol receive on\n flowcontrol send on",
+    "scope": "Arista EOS 4.37.1F on a physical Ethernet port whose MAC/PHY and link partner support pause-frame negotiation.",
+    "verification": "show flow-control interface ethernet 1/1 reports configured and operational receive/send settings. Show interfaces ethernet 1/1 hardware reports link properties. Confirm RxPause/TxPause counters change only during controlled congestion tests."
+  },
+  {
+    "id": "eos-hw-ethernet-oam-symbol-lfs",
+    "feature": "Ethernet OAM",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "This profile configures Link Fault Signaling on supported physical ports. The low-impact log action is chosen instead of errdisable/linkfault. Threshold and frame period are synthetic and require platform/optics baseline review.",
+    "native": "monitor ethernet oam\n profile LAB-LFS\n link-error\n symbol action log\n symbol period 300 frames\n symbol threshold 20\n recovery-time 40\nexit\nexit\ninterface Ethernet1/1\n monitor ethernet oam profile LAB-LFS",
+    "scope": "Arista EOS 4.37.1F on a physical Ethernet port supporting EOAM Link Fault Signaling.",
+    "verification": "show monitor ethernet oam profile LAB-LFS displays the configured link-error values. Validate actual symbol error counters and resulting syslog behavior using a controlled optics/link fault test."
+  },
+  {
+    "id": "eos-hw-qsfp-forced-40g",
+    "feature": "Port speed and duplex",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "The forced 40G mode is documented for compatible QSFP+ ports and disables auto-negotiation. Port lane mode, optic/cable, peer speed and platform-specific forwarding-agent impact must be checked before applying. This can interrupt connectivity.",
+    "native": "interface Ethernet1/1\n speed forced 40gfull",
+    "scope": "Arista EOS 4.37.1F on a QSFP+ port/SKU that supports a single 40GbE lane group.",
+    "verification": "show interfaces status and show interfaces ethernet 1/1 hardware report a 40G full-duplex operational link when compatible optics/cable and peer are installed. Confirm lane status and error counters."
+  },
+  {
+    "id": "eos-macsec-endpoint-a",
+    "feature": "MACsec forwarding",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "Two isolated Arista EOS endpoints with MACsec-capable hardware ports and matching XPN support.",
+    "assumption": "The named profile already has securely provisioned matching keys on both switches. Check ASIC, port and transceiver restrictions before changing the profile. Apply each endpoint case to a separate lab switch.",
+    "native": "mac security\n profile LAB-SECURE\n  cipher aes256-gcm-xpn\n  mka key-server priority 10\n!\ninterface Ethernet1\n mac security profile LAB-SECURE\n",
+    "verification": "Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association."
+  },
+  {
+    "id": "eos-macsec-endpoint-b",
+    "feature": "MACsec forwarding",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "scope": "Two isolated Arista EOS endpoints with MACsec-capable hardware ports and matching XPN support.",
+    "assumption": "The named profile already has securely provisioned matching keys on both switches. Check ASIC, port and transceiver restrictions before changing the profile. Apply each endpoint case to a separate lab switch.",
+    "native": "mac security\n profile LAB-SECURE\n  cipher aes256-gcm-xpn\n  mka key-server priority 100\n!\ninterface Ethernet2\n mac security profile LAB-SECURE\n",
+    "verification": "Verify elected MKA roles, session status and packet counters in both directions. Test rekey and peer failure. Confirm whether any unprotected data traverses the link with no valid association."
   }
 ]

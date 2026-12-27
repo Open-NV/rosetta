@@ -260,6 +260,14 @@ module opennv-rosetta {
         leaf netconf { type boolean; }
         leaf restconf { type boolean; }
         leaf https-server { type boolean; }
+        leaf ipv4-routing {
+          type boolean;
+          description "Explicit global IPv4 routing selection. Omission leaves the state unspecified.";
+        }
+        leaf ipv6-unicast-routing {
+          type boolean;
+          description "Explicit global IPv6 unicast routing selection. Omission leaves the state unspecified.";
+        }
         leaf lldp-enabled { type boolean; }
         leaf lldp-timer { type uint16 { range "5..254"; } }
         leaf lldp-holdtime { type uint16 { range "10..255"; } }
@@ -472,7 +480,16 @@ module opennv-rosetta {
       list static-route {
         key "prefix next-hop";
         leaf prefix { type prefix; }
-        leaf next-hop { type ip-literal; }
+        leaf next-hop {
+          type union {
+            type ip-literal;
+            type enumeration { enum Null0; enum blackhole; enum reject; }
+          }
+          description
+            "Next-hop address or explicit discard syntax. Null0 is a CLI
+             interface. VyOS blackhole and reject have different ICMP
+             behavior. They are deliberately distinct keys.";
+        }
         leaf outgoing-interface { type identifier; }
       }
       container bgp {

@@ -35,6 +35,48 @@
     "syntax_sha256": "aa96cfe9340ae0b73b2010112b2e1e5f3418a9499a6d6b69c6ef67f159ee554a",
     "typed": null
   },
+  "ios-lab-hardware-bfd-interface": {
+    "native_sha256": "d30f41ba50ad760c802dd7a9c71bfe75d8151b97daf8f081b0578b621c0a9a9b",
+    "statements": 3,
+    "syntax_sha256": "789341a3757eb5f0efba1f87485e9dc048c615e1bf3bead25580b6db7bac7835",
+    "typed": null
+  },
+  "ios-lab-hardware-environment-traps": {
+    "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",
+    "statements": 1,
+    "syntax_sha256": "0aa8d5b31ab425a59f733607a0f064794bc8f0ba19b803ea09e9b3768c951cbe",
+    "typed": null
+  },
+  "ios-lab-hardware-pause-receive": {
+    "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",
+    "statements": 2,
+    "syntax_sha256": "c29968532723e9f8504de7b7d7795847a667f5e58060419f64e8ffae0b03a59c",
+    "typed": null
+  },
+  "ios-lab-hardware-private-vlan-host": {
+    "native_sha256": "7b4c509dd799838a526a6c3fed9c404fbbaddec0b11b5fe30b548ac8cf836346",
+    "statements": 9,
+    "syntax_sha256": "1c15fdd619af19a866d56f075ae5b3091a877160ef4807e0d05004f130fc347f",
+    "typed": null
+  },
+  "ios-lab-hardware-serial-ppp": {
+    "native_sha256": "0517dc2fb3b0fee236535c66793d707dd123bc8aea371a19d32c64d55274d647",
+    "statements": 2,
+    "syntax_sha256": "d47d36ba5c51ed017fc971bd372dac9d122a20ff223d1e28d7984399ea332901",
+    "typed": null
+  },
+  "ios-lab-hardware-span-session": {
+    "native_sha256": "0da152e664246e6b85faec5e735a4399074bc51f115ca1a3c8425145374fd003",
+    "statements": 2,
+    "syntax_sha256": "ce0e3294b8eaf17c028868f17444d0c90c51cf3dee8ecae379d39734f89cfc7d",
+    "typed": null
+  },
+  "ios-lab-iosv-otv-unsupported-command": {
+    "native_sha256": "7a912ec06786d42ba7e04663f5faa4606f547d8d63e3aab84e4fccbb03608745",
+    "statements": 5,
+    "syntax_sha256": "853cc5febbb68bd0955c37c6a40fc2f173bef73527432d402c9109fc7c5d0367",
+    "typed": null
+  },
   "ios-macsec-linksec-must-secure": {
     "native_sha256": "3b0738cfd7178cbb0197f029ade3bfc77ecfef5ff5944289752ceb8cd308548b",
     "statements": 2,

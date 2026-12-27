@@ -223,7 +223,9 @@ def _vyos(system, interfaces, vlans, routing):
     lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
     for route in routing.get("static-route", []):
         kind = "route6" if ":" in route["prefix"] else "route"
-        lines.append(f"set protocols static {kind} {route['prefix']} next-hop {route['next-hop']}")
+        hop = route["next-hop"]
+        suffix = hop if hop in {"blackhole", "reject"} else f"next-hop {hop}"
+        lines.append(f"set protocols static {kind} {route['prefix']} {suffix}")
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
         lines.extend(render_families("vyos", bgp))
@@ -311,6 +313,12 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    for route in device.get("routing", {}).get("static-route", []):
+        hop = route["next-hop"]
+        if (hop in {"blackhole", "reject"} and platform != "vyos") or (
+            hop == "Null0" and platform in {"vyos", "sonic"}
+        ):
+            raise ConfigError("Target discard behavior requires an explicit mapping")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
     policies = device.get("macsec", {}).get("policy", [])

@@ -70,5 +70,68 @@
     "assumption": "Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.",
     "native": "mka policy LAB-WAN\n key-server priority 96\n macsec-cipher-suite gcm-aes-256\n!\ninterface TenGigabitEthernet1/0/2\n mka policy LAB-WAN\n mka pre-shared-key key-chain LAB-MKA\n macsec replay-protection window-size 0\n macsec network-link\n",
     "verification": "Use the other link case for the peer. Compare MKA session status, elected key server, bidirectional protected octets and replay drops with baseline. Test loss and restoration of the peer in an isolated network."
+  },
+  {
+    "id": "iosxe-lab-c9400-sso-redundancy",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg/nonstop_forwarding_with_stateful_switchover.html",
+    "assumption": "Catalyst 9400 IOS XE 17.18.x with compatible redundant supervisor modules and matching images. Entering SSO mode reloads the standby supervisor. Use a planned isolated hardware maintenance window and verify supervisor compatibility first.",
+    "native": "redundancy\n mode sso",
+    "scope": "Physical Catalyst 9400 with redundant supervisors, IOS XE 17.18.x",
+    "verification": "show redundancy states reports configured and operational SSO after the standby supervisor finishes initializing."
+  },
+  {
+    "id": "iosxe-lab-c9300-environment-traps",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/network_management_commands.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x. Enables environmental SNMP traps only. Configure a notification host separately and verify that the exact chassis has the relevant sensors. No community or user is included.",
+    "native": "snmp-server enable traps envmon fan shutdown status supply temperature",
+    "scope": "Physical Catalyst 9300 environmental monitor",
+    "verification": "The running configuration shows the selected environmental trap families. Sensor state and delivery require chassis hardware and an independently configured receiver."
+  },
+  {
+    "id": "iosxe-lab-c9300-pause-receive",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x physical Ethernet port. Pause capability and negotiation depend on the specific port and its peer. Use a lab link and verify the operational state.",
+    "native": "interface GigabitEthernet1/0/4\n flowcontrol receive on",
+    "scope": "Physical Catalyst 9300 Ethernet interface",
+    "verification": "show flowcontrol interface GigabitEthernet1/0/4 and show interfaces GigabitEthernet1/0/4 report configured and operational receive flow control."
+  },
+  {
+    "id": "iosxe-lab-c9300-trustsec-monitor",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/cts/b_1718_cts_9300_cg/configuring_security_group_acl_policies.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x. Enables role-based monitor mode for a synthetic policy lab. It does not configure authentication, SGT assignment, or an enforcement policy. Verify supported interfaces and policy state on the exact SKU.",
+    "native": "cts role-based monitor enable",
+    "scope": "Physical Catalyst 9300 TrustSec SGACL monitor mode",
+    "verification": "show cts role-based permissions reports role-based policy state when a lab policy is installed. This monitor-mode fixture alone does not enforce access policy."
+  },
+  {
+    "id": "iosxe-lab-asr1000-ethernet-cfm-oam",
+    "feature": "Ethernet OAM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-cfm-0.html",
+    "assumption": "Physical ASR 1000 IOS XE 17 service-provider EVC/CFM deployment. VLAN 120 and maintenance domain LAB are synthetic. Configure the matching service and peer MEP on the far end before expecting continuity state.",
+    "native": "ethernet cfm ieee\nethernet cfm global\nethernet cfm domain LAB level 3\n service lab vlan 120\n continuity-check interval 1s\nexit",
+    "scope": "Physical ASR 1000 IOS XE 17 Ethernet CFM service edge",
+    "verification": "show ethernet cfm maintenance-points reports configured local and remote maintenance points after the VLAN service and peer are present."
+  },
+  {
+    "id": "iosxe-lab-asr1000-serial-ppp",
+    "feature": "Serial and WAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/interfaces_modules/shared_port_adapters/configuration/ASR1000/xe-16-7/asr1000-sip-spa-16-7-book/m_asr-spa-t1serial-config.html",
+    "assumption": "ASR 1000 IOS XE 16.7.x with the 8-port channelized T1/E1 serial SPA in the documented slot/subslot/port layout. The synthetic serial interface uses PPP. Controller framing, clocking, IP addressing, and peer configuration are separate prerequisites.",
+    "native": "interface Serial2/0/0:0\n encapsulation ppp",
+    "scope": "Physical Cisco ASR 1000 with 8-port channelized T1/E1 serial SPA",
+    "verification": "show interfaces Serial2/0/0:0 reports the configured PPP encapsulation when the SPA and channel are installed and supported."
+  },
+  {
+    "id": "iosxe-lab-c9300-wred-policy",
+    "feature": "Buffers and WRED",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x wired egress queue and supported policy-map configuration. DSCP AF11 thresholds are synthetic and hardware queue limits vary by interface and ASIC. Apply only on an isolated test port with matching class policy.",
+    "native": "class-map match-any LAB-WRED\n match dscp af11\npolicy-map LAB-WRED\n class LAB-WRED\n  random-detect dscp-based\n  random-detect dscp af11 percent 10 20\ninterface GigabitEthernet1/0/5\n service-policy output LAB-WRED",
+    "scope": "Physical Catalyst 9300 wired port QoS, IOS XE 17.18.x",
+    "verification": "show policy-map interface GigabitEthernet1/0/5 reports the policy attachment and WRED counters. Confirm queue and threshold programming against the specific hardware."
   }
 ]

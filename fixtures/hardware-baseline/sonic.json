@@ -31,6 +31,12 @@
       }
     }
   },
+  "sonic-hw-macsec-forwarding-profile": {
+    "native_sha256": "cb381f9d0421f6bd25929e4d09ac5a64fb24c828523597c0dac119b201873249",
+    "statements": 2,
+    "syntax_sha256": "85b5e5867dafad835cef18145a90c440101c71654f60c85e8229462287abe605",
+    "typed": null
+  },
   "sonic-hw-pfc-watchdog": {
     "native_sha256": "372c3437a1f27537a26f1e04b562d5cff6514adcd346a6b3fb119c9f11100e6e",
     "statements": 1,

@@ -1,6 +1,6 @@
 # Rosetta feature and lab inventory
 
-201 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. Local captures and offline translation results have separate evidence.
+203 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
 
 The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
@@ -13,22 +13,23 @@ The variation column is a set of cases to investigate across the row. A cell doe
 | **P** | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | **C** | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
 | **H** | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| **N** | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | **X** | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
 | **?** | Unresolved applicability or lab path. Do not assume support. |
 | **-** | Outside this profile's intended role. No equivalent is asserted. |
 
 ## Platform and image references
 
-| Profile | Target | Candidate lab |
+| Profile inventory | Target | Candidate lab |
 |---|---|---|
-| [IOS](../docs/platforms/ios.md) | Classic IOS 15.x router and switch | [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately |
-| [XE](../docs/platforms/iosxe.md) | Autonomous IOS XE 17.x | [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching |
-| [XE SD-WAN](../docs/platforms/iosxe_sdwan.md) | Controller-managed IOS XE cEdge | [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab |
-| [NX-OS](../docs/platforms/nxos.md) | Nexus NX-OS | [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset |
-| [XR](../docs/platforms/iosxr.md) | IOS XR | [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd |
-| [EOS](../docs/platforms/eos.md) | Arista EOS | [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon |
-| [SONiC](../docs/platforms/sonic.md) | Community SONiC | [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths |
-| [VyOS](../docs/platforms/vyos.md) | VyOS rolling | [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM |
+| [IOS](platforms/ios.md) | Classic IOS 15.x router and switch | [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately |
+| [XE](platforms/iosxe.md) | Autonomous IOS XE 17.x | [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching |
+| [XE SD-WAN](platforms/iosxe_sdwan.md) | Controller-managed IOS XE cEdge | [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab |
+| [NX-OS](platforms/nxos.md) | Nexus NX-OS | [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset |
+| [XR](platforms/iosxr.md) | IOS XR | [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd |
+| [EOS](platforms/eos.md) | Arista EOS | [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon |
+| [SONiC](platforms/sonic.md) | Community SONiC | [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths |
+| [VyOS](platforms/vyos.md) | VyOS rolling | [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM |
 
 Cisco’s image pages report a CML test subset. Image versions and test cases vary between releases. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, the CML NX-OS DHCP server case and [9300v Lite IPsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html). Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.
 
@@ -93,7 +94,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Frame size | P | P | C | P | P | P | P | V | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | H | H | H | H | H | H | H | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | H | H | H | H | H | H | H | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | H | ? | H | H | H | H | H | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | H | ? | H | H | H | N | H | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | ? | ? | ? | ? | ? | ? | H | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | H | ? | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
@@ -141,6 +142,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Global IPv4 routing | V | V | ? | ? | ? | V | ? | ? | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | V | V | ? | ? | ? | V | ? | ? | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | V | C | V | V | V | V | V | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | V | C | V | V | V | V | V | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | V | C | V | V | V | V | V | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |

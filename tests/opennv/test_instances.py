@@ -55,3 +55,36 @@ def test_declaration_scope():
 def test_invalid_scoped_commands(command):
     with pytest.raises(ConfigError):
         parse("iosxe", command)
+
+
+@pytest.mark.parametrize("action", ["reject", "blackhole"])
+def test_vyos_discard_routing_is_never_inferred_from_null0(action):
+    vyos = parse("vyos", f"set protocols static route 192.0.2.0/24 {action}")
+    cli = parse("eos", "ip route 192.0.2.0/24 null0")
+    assert cli[ROOT]["routing"]["static-route"][0]["next-hop"] == "Null0"
+    for target, doc in (
+        ("sonic", cli),
+        ("vyos", cli),
+        ("eos", vyos),
+        ("iosxe", vyos),
+        ("sonic", vyos),
+    ):
+        with pytest.raises(ConfigError):
+            translate(target, doc)
+    assert translate("iosxe", cli).strip() == "ip route 192.0.2.0 255.255.255.0 Null0"
+
+
+@pytest.mark.parametrize(
+    "platform,native",
+    [
+        ("vyos", "set protocols static route 192.0.2.0/24 next-hop Null0"),
+        ("vyos", "set protocols static route6 192.0.2.0/24 reject"),
+        ("sonic", '{"STATIC_ROUTE":{"192.0.2.0/24":{"nexthop":"Null0"}}}'),
+        ("ios", "ip route 192.0.2.0 255.255.255.0 discard"),
+        ("ios", "ip route 192.0.2.0 255.255.255.0 Null1"),
+        ("eos", "ip route 192.0.2.0/24 blackhole"),
+    ],
+)
+def test_reject_ambiguous_discard_spelling(platform, native):
+    with pytest.raises(ConfigError):
+        parse(platform, native)

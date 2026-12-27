@@ -1,0 +1,327 @@
+# VyOS rolling
+
+[All platforms](../README.md) · [Release notes and references](../../docs/platforms/vyos.md) · [Lab status](../../lab/README.md) · [Raw matrix](../matrix.csv)
+
+Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
+
+Of 203 feature families, **49** have primary examples, **24** have strict offline cases and **7** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+
+| Plan | Families | Evidence needed or available |
+|---|---:|---|
+| V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
+| P | 36 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| H | 7 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 22 | Unresolved applicability or lab path. Do not assume support. |
+| - | 39 | Outside this profile's intended role. No equivalent is asserted. |
+
+The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
+
+Example links open the first case in each group. Vector includes independent expected model data. Strict means a documented example passes typed parsing and rendering. Candidate covers a separate XR commit boundary. Inspect preserves native syntax only. Plan needs hardware or controller verification. Counts include only primary objectives.
+
+## System
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Hostname | V | [local-readback 22](#source-22) | [Vector 3](../../fixtures/typed/vyos.json#L595) | Short name, FQDN, case, escaped labels, replace and default |
+| Domain and resolver | V | — | [Vector 2](../../fixtures/typed/vyos.json#L634) · [Strict 1](../../fixtures/research/vyos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Banners | V | — | [Strict 1](../../fixtures/research/vyos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Clock | V | — | [Strict 1](../../fixtures/research/vyos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
+| NTP | V | [local-readback 22](#source-22) | [Vector 3](../../fixtures/typed/vyos.json#L719) · [Strict 1](../../fixtures/research/vyos.json#L164) | Server, peer, prefer, polling, version, source VRF and authentication |
+| PTP and SyncE | ? | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| Management VRF | V | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
+| Console and VTY | P | — | — | Line ranges, timeout, access-class, transport and terminal settings |
+| Local users and RBAC | V | — | — | Privilege, groups, command roles, password references and SSH keys |
+| AAA method lists | P | — | — | Login, exec, commands, accounting, named/default and fallback |
+| RADIUS | V | — | — | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | P | — | — | Legacy hosts, named groups, deadtime and command authorization |
+| SSH | V | — | [Vector 1](../../fixtures/typed/vyos.json#L706) · [Strict 1](../../fixtures/research/vyos.json#L353) | Version, source filtering, idle timeout, host key references and algorithms |
+| TLS and trust | P | — | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
+| File services | P | — | — | SCP, SFTP and TFTP source, VRF and permissions |
+| Redundancy | - | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Boot and upgrade | P | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Configuration transactions | V | — | — | Archive, checkpoint, rollback, commit confirmed and persistence |
+| Event automation | V | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Zero-touch provisioning | P | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Licensing | - | — | — | Entitlements, evaluation tags, feature gates and offline registration |
+
+## API
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| NETCONF | ? | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| RESTCONF | - | — | — | Data paths, media types, PATCH, DELETE and errors |
+| gNMI and OpenConfig | ? | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
+| Vendor APIs | V | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Telemetry | P | — | — | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+
+## Visibility
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Syslog | V | — | [Strict 2](../../fixtures/research/vyos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| SNMP | V | — | [Vector 2](../../fixtures/typed/vyos.json#L665) · [Strict 1](../../fixtures/research/vyos.json#L360) · [Inspect 1](../../fixtures/research/vyos.json#L171) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| NetFlow and IPFIX | V | — | — | Records, exporters, caches, sampling, templates and direction |
+| sFlow | V | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
+| SPAN and ERSPAN | P | — | — | Local, remote, tunnel session ID, filtering, truncation and replication |
+| Packet capture | V | — | — | Embedded capture, direction, circular buffer, ACL and export |
+| Active probes | P | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Counters and thresholds | P | — | — | Counter width, refresh, clear, link transitions, rates and storms |
+| Environmental alarms | ? | — | — | Power budget, sensors, fan thresholds and failure notifications |
+
+## Interfaces
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Ethernet identity | V | [local-readback 22](#source-22) | [Vector 3](../../fixtures/typed/vyos.json#L829) | Aliases, slot/port/lane, description, subinterface naming and ranges |
+| Administrative state | V | — | [Vector 1](../../fixtures/typed/vyos.json#L886) | Shutdown, no shutdown, disable, absence, inherited defaults |
+| Frame size | V | — | [Vector 3](../../fixtures/typed/vyos.json#L772) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Port speed and duplex | H | — | [Plan 1](../../fixtures/hardware/vyos.json#L3) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Optics and PHY | H | [caveat 55](#source-55) | — | Media type, DOM, laser controls, FEC, polarity and signal loss |
+| Ethernet pause | H | — | [Plan 1](../../fixtures/hardware/vyos.json#L21) | Transmit and receive control, advertisement, peer response and pause counters |
+| NIC offload | H | — | [Plan 2](../../fixtures/hardware/vyos.json#L30) | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
+| Hardware flow offload | H | — | [Plan 1](../../fixtures/hardware/vyos.json#L48) | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
+| Breakout and lanes | ? | — | — | Profile selection, child interfaces, naming, reload and dependency order |
+| PoE | - | — | — | Inline power, class, policing, negotiation and fault recovery |
+| Chassis and stacking | - | — | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Link detection | P | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Loopback | V | [local-readback 22](#source-22) | — | Numbered, host routes, secondary addresses, VRF, source use |
+| Routed Ethernet | V | — | — | No switchport, unnumbered, v4/v6, VRF, secondary address |
+| 802.1Q subinterfaces | V | — | [Inspect 1](../../fixtures/research/vyos.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
+| QinQ and EVC | V | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
+| Port aggregation | V | — | — | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | — | [Inspect 1](../../fixtures/research/vyos.json#L17) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| PAgP | - | — | — | Desirable, auto, non-silent and negotiated suspension |
+| Serial and WAN | ? | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
+| Cellular | H | — | [Plan 1](../../fixtures/hardware/vyos.json#L66) | LTE/5G, APN, SIM profile, signal and failover |
+| Wi-Fi | H | — | [Plan 1](../../fixtures/hardware/vyos.json#L75) | SSID mapping, radios, channel, encryption references and client isolation |
+
+## Switching
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| VLAN database | V | — | — | Single, list, range, name, suspension and reserved IDs |
+| Access VLAN | V | — | — | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | — | — | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| SVI and IRB | V | — | — | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
+| VTP and DTP | - | — | — | Version, domain, pruning, server/client/transparent and negotiation |
+| Private VLAN | ? | — | — | Isolated, community, promiscuous, associations and trunk mapping |
+| Bridging and FDB | V | — | [Inspect 2](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| STP | V | — | — | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | P | — | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| Storm control | ? | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| CDP | ? | — | — | Version, timers, holdtime, global and per-interface overrides |
+| LLDP | V | — | [Vector 1](../../fixtures/typed/vyos.json#L691) · [Strict 2](../../fixtures/research/vyos.json#L178) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| Multichassis aggregation | ? | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Fabric extenders | - | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| TRILL and FabricPath | - | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
+| Storage Ethernet | - | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| Port security | ? | — | — | Sticky/static secure MAC, aging, violation actions and recovery |
+| 802.1X and MAB | P | — | — | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| DHCP snooping | ? | — | — | Trust, rate limits, Option 82, bindings and persistence |
+| ARP inspection and IP source guard | ? | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| IPv6 first-hop security | P | — | — | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
+
+## IP
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Global IPv4 routing | ? | — | — | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
+| Global IPv6 unicast routing | ? | — | — | Independent activation, route removal, resource template and router advertisements |
+| IPv4 addressing | V | [local-readback 22](#source-22) | [Vector 3](../../fixtures/typed/vyos.json#L905) · [Strict 1](../../fixtures/research/vyos.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv6 addressing | V | [local-readback 22](#source-22) | [Vector 2](../../fixtures/typed/vyos.json#L968) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
+| Neighbor discovery | V | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| VRF and route leaking | V | — | [Vector 2](../../fixtures/typed/vyos.json#L1010) · [Strict 1](../../fixtures/research/vyos.json#L31) | RD, import/export RTs, address families, shared services, default VRF |
+| DHCP server | V | — | [Inspect 1](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP relay | V | — | [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCPv6 | V | — | [Inspect 1](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DNS proxy and forwarding | V | — | [Inspect 1](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
+| FHRP HSRP | - | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
+| FHRP VRRP | V | — | [Inspect 1](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP GLBP | - | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
+| Anycast gateway | P | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
+| NAT44 | V | — | [Inspect 1](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT64 and NPTv6 | V | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| Carrier-grade NAT | P | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Reverse path validation | V | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| ICMP and path discovery | V | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+
+## Routing
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) | [Vector 8](../../fixtures/typed/vyos.json#L1048) · [Strict 1](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Policy-based routing | V | — | [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
+| ECMP and hashing | P | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| BFD | V | — | [Inspect 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| RIP and RIPng | V | — | — | Versions, default origination, authentication, passive, offset and timers |
+| EIGRP | - | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| OSPFv2 | V | — | [Vector 6](../../fixtures/typed/vyos.json#L155) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv3 | V | — | [Inspect 1](../../fixtures/research/vyos.json#L101) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPF areas | V | — | — | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
+| OSPF convergence | V | — | — | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| IS-IS | V | — | [Inspect 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IGP fast reroute | P | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| Redistribution | V | — | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Prefix sets | V | — | [Vector 7](../../fixtures/typed/vyos.json#L428) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Community sets | V | — | — | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | — | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Route maps | V | — | [Vector 7](../../fixtures/typed/vyos.json#L272) · [Strict 3](../../fixtures/research/vyos.json#L241) · [Inspect 2](../../fixtures/research/vyos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
+| Routing Policy Language | - | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
+
+## BGP
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Instance and AS | V | — | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Neighbors | V | — | [Vector 3](../../fixtures/typed/vyos.json#L1176) · [Strict 1](../../fixtures/research/vyos.json#L52) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Templates | V | — | — | Peer groups, session/policy templates, inheritance order and overrides |
+| Address families | V | — | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Session protection | V | — | — | TTL security, multihop, password reference, update source and allowed AS |
+| Timers and restart | V | — | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Policy attachment | V | — | — | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | — | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Origination | V | — | [Vector 2](../../fixtures/typed/vyos.json#L1248) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Path selection | V | — | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
+| Route reflection | V | — | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| RPKI | V | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| BGP monitoring | V | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| FlowSpec | P | — | — | Match components, address families, validation, actions and TCAM distribution |
+| Link state | ? | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
+
+## Multicast
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| IGMP and MLD | V | — | — | Version, source filters, joins, querier, timers, last member and groups |
+| Snooping | P | — | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| PIM | V | — | — | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| MSDP and anycast RP | P | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
+| VPN multicast | ? | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
+
+## Transport
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| MPLS forwarding | V | — | — | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| RSVP-TE | ? | — | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| L2VPN | P | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |
+| VPLS | ? | — | — | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
+| L3VPN | P | — | — | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| SR-MPLS | V | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
+| SRv6 | V | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
+| SR policy and PCEP | P | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
+| Ethernet OAM | ? | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+
+## Overlay
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| GRE and IP tunnels | V | — | — | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
+| DMVPN and NHRP | P | — | — | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
+| VXLAN | V | — | [Inspect 1](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
+| EVPN | V | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN multihoming | P | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
+| DC interconnect | ? | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
+| LISP and fabric access | - | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| OTV | - | — | — | Join interface, internal VLAN, adjacency server and AED election |
+| GENEVE and GRETAP | V | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+
+## Security
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Standard IPv4 ACLs | V | — | [Strict 2](../../fixtures/research/vyos.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
+| Extended IPv4 ACLs | V | — | [Vector 2](../../fixtures/typed/vyos.json#L3) · [Strict 3](../../fixtures/research/vyos.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | — | [Vector 2](../../fixtures/typed/vyos.json#L79) · [Strict 2](../../fixtures/research/vyos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| MAC ACLs | P | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| ACL bindings | V | — | — | Routed, bridged, management, control plane, ingress/egress and detach order |
+| Control-plane policing | P | — | — | Class maps, system policies, ACL match, exception rates and punt paths |
+| Firewall | V | — | [Inspect 1](../../fixtures/research/vyos.json#L66) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Threat and content policy | P | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
+| MACsec policy | V | — | [Inspect 3](../../fixtures/research/vyos.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec forwarding | P | — | — | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
+| IPsec and IKE | V | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| Remote access | V | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| WireGuard | V | — | [Inspect 1](../../fixtures/research/vyos.json#L136) | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
+| OpenVPN and SSTP | V | — | — | Client/server, pool, PKI references, transport and tunnel options |
+| TrustSec | - | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
+
+## Access
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| PPPoE and subscribers | V | — | — | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
+| BNG and service policies | P | — | — | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+
+## QoS
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Classification | V | — | — | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Marking and trust | V | — | — | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
+| Policing | V | — | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
+| Shaping and scheduling | V | — | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Buffers and WRED | P | — | [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Lossless Ethernet | ? | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| TCAM and hardware profiles | - | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
+
+## SD-WAN
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Mode and onboarding | - | — | — | Controller mode, bootstrap, identity, system IP, site, organization and certificates |
+| Controller connections | - | — | — | Manager, Controller, Validator, preferences, affinity and control connection state |
+| Transport VPN | - | — | — | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
+| Management VPN | - | — | — | VPN 512, management VRF, DNS, default route, SSH source and reachability |
+| Service VPNs | - | — | — | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
+| OMP | - | — | — | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
+| TLOC extension | - | — | — | Physical and virtual extension, loopback transport, redundancy and path selection |
+| Overlay BFD | - | — | — | Color timers, app route probes, loss, jitter, latency and tunnel failure |
+| Application-aware routing | - | — | — | SLA classes, app lists, preferred colors, fallback, loss and restoration |
+| Central control policy | - | — | — | Site/TLOC/prefix/VPN lists, sequence, direction, default action and activation |
+| Central data policy | - | — | — | Service chaining, DIA, next-hop, DSCP, cflowd, topology and policy counters |
+| Localized policy | - | — | — | Route policy, local ACL, QoS, object references and attachment |
+| Device and feature templates | - | — | — | Variables, defaults, CLI add-on, preview, attach, rollback and drift |
+| Configuration groups | - | — | — | Feature profiles, variable precedence, associated devices and deploy validation |
+| Cloud and security integration | - | — | — | SIG, cloud on-ramp, tunnel services, tracker failover and entitlement |
+| Redundancy and topology | - | — | — | Hub/spoke, regional, multitenant, service insertion, site failover and isolation |
+
+## Platform
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| NX-OS feature activation | - | — | — | Feature dependencies, licensing, feature-set, VDC scope and removal ordering |
+| IOS XR hierarchy | - | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
+| EOS extensions | - | — | — | Daemon config, aliases, extensions, management API transport and config sessions |
+| SONiC persistence | - | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
+| SONiC ASIC namespaces | - | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
+| VyOS configuration tree | V | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
+| VyOS VPP | P | — | [Plan 1](../../fixtures/hardware/vyos.json#L57) | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
+
+## Scale
+
+| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
+|---|---|---|---|---|
+| Device resource behavior | P | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Failure and upgrade behavior | P | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+
+## Image and platform evidence
+
+### Source 22
+
+**local-readback** · [2026.12.24-0014-rolling](../../fixtures/captures/vyos/provenance.json)
+
+Same-session allowlisted readback after commit. Description, dual-stack addresses, IPv6 loopback, static next hops and one NTP server.
+
+### Source 55
+
+**caveat** · [Ethernet transceiver inspection](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html)
+
+Read-only inspection on a physical port with module EEPROM and driver support. Use show interfaces ethernet eth5 transceiver and check media, link and peer. No generic optics configuration is assumed.
+
+### Source 66
+
+**documented** · [VyOS rolling static routes](https://docs.vyos.io/en/rolling/configuration/protocols/static.html)
+
+Reject and blackhole have different ICMP behavior. Preserve the explicit action and address family.
