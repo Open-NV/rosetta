@@ -84,6 +84,28 @@ def test_policy_candidate_preflight_and_expected_model():
     assert len(require_valid(translate("vyos", model)).commands) == 34
 
 
+def test_policy_live_capture_readback_and_typed_roundtrip():
+    candidate = (POLICY / "candidate.set").read_text()
+    readback = (POLICY / "running-readback.set").read_text()
+    cases = json.loads((POLICY / "cases.json").read_text())
+    provenance = json.loads((POLICY / "provenance.json").read_text())
+    digest = (POLICY / "vyos-iso.sha256").read_text().split()[0]
+
+    assert "\n".join(case["native"] for case in cases) + "\n" == candidate
+    assert provenance["phase"] == "policy"
+    assert provenance["minisign_verified"] is True
+    assert provenance["commit_readback_confirmed"] is True
+    assert provenance["readback_statement_count"] == 34
+    assert provenance["iso_sha256"] == digest
+    assert len(require_valid(candidate).commands) == 34
+    assert len(require_valid(readback).commands) == 34
+
+    expected = parse("vyos", candidate)
+    observed = parse("vyos", readback)
+    assert observed == expected
+    assert parse("vyos", translate("vyos", observed)) == observed
+
+
 POLICY_CONSOLE = r"""#!/usr/bin/env python3
 import os
 import sys

@@ -21,3 +21,5 @@ Run the offline checks from the repository root.
 ```
 
 [Four fresh runs](../../../fixtures/captures/eos/campaign/) tested nine cases each. The last two matched eight of nine. Both ACL definitions read back in trial 4. The two IPv4 attachment spellings were rejected on this guest. IPv6 attachment was skipped. In [trial 5](../../../fixtures/captures/eos/campaign/trial-5.json) the ACL definitions matched. Both independent SVI attachments and the standard community-list spelling were rejected. The AS-path route-map reference matched without an exact list definition match. Nine of 13 cases passed.
+
+[Trial 6](../../../fixtures/captures/eos/campaign/trial-6.json) matched 11 of 13 cases. The named community command without the legacy keyword and the AS-path list with explicit `any` origin matched their respective route-map contexts. Both independent Vlan110 bindings were rejected again. The runner returns a nonzero exit on any miss. Keep the full filtered report even when some cases fail.

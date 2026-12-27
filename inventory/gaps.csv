@@ -873,13 +873,13 @@ iosxr,System,RADIUS,V,native example,,,,typed coverage / readback / deployment q
 iosxr,System,TACACS+,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,System,SSH,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,System,TLS and trust,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxr,System,File services,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxr,System,File services,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxr,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,System,Configuration transactions,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,System,Zero-touch provisioning,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxr,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,System,Licensing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,API,NETCONF,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,API,RESTCONF,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,API,gNMI and OpenConfig,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -916,7 +916,7 @@ iosxr,Interfaces,PAgP,?,missing,,,,applicability / example / typed coverage / re
 iosxr,Interfaces,Serial and WAN,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxr,Interfaces,Cellular,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Interfaces,Wi-Fi,-,missing,,,,,Revisit only if the deployment uses this role
-iosxr,Switching,VLAN database,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,Switching,VLAN database,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Switching,Access VLAN,?,native example,,,,applicability / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxr,Switching,Trunk VLANs,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Switching,SVI and IRB,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -974,7 +974,7 @@ iosxr,Routing,Community sets,V,typed fragment,,,,readback / deployment qualifica
 iosxr,Routing,AS path lists,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Routing,Route maps,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Routing,Routing Policy Language,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-iosxr,BGP,Instance and AS,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxr,BGP,Instance and AS,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,BGP,Neighbors,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,BGP,Templates,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,BGP,Address families,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1054,7 +1054,7 @@ iosxr,SD-WAN,Configuration groups,-,missing,,,,,Revisit only if the deployment u
 iosxr,SD-WAN,Cloud and security integration,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,SD-WAN,Redundancy and topology,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Platform,NX-OS feature activation,-,missing,,,,,Revisit only if the deployment uses this role
-iosxr,Platform,IOS XR hierarchy,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxr,Platform,IOS XR hierarchy,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Platform,EOS extensions,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Platform,SONiC persistence,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Platform,SONiC ASIC namespaces,-,missing,,,,,Revisit only if the deployment uses this role
@@ -1185,9 +1185,9 @@ eos,Routing,IS-IS,V,native example,,,,typed coverage / readback / deployment qua
 eos,Routing,IGP fast reroute,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Routing,Redistribution,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 eos,Routing,Prefix sets,V,typed fragment,,local-readback local-rejection,220 222 313,review negative evidence / deployment qualification,Run isolated image checks on the target release
-eos,Routing,Community sets,V,typed fragment,,local-rejection,315,readback / review negative evidence / deployment qualification,Run isolated image checks on the target release
-eos,Routing,AS path lists,V,typed fragment,,local-mismatch,316,readback / review negative evidence / deployment qualification,Run isolated image checks on the target release
-eos,Routing,Route maps,V,typed fragment,,local-readback,222 313,deployment qualification,Run isolated image checks on the target release
+eos,Routing,Community sets,V,typed fragment,,local-readback local-rejection,315 318,review negative evidence / deployment qualification,Run isolated image checks on the target release
+eos,Routing,AS path lists,V,typed fragment,,local-readback local-mismatch,316 318,review negative evidence / deployment qualification,Run isolated image checks on the target release
+eos,Routing,Route maps,V,typed fragment,,local-readback,222 313 318,deployment qualification,Run isolated image checks on the target release
 eos,Routing,Routing Policy Language,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 eos,BGP,Instance and AS,V,typed fragment,,local-readback local-rejection,52 88,review negative evidence / deployment qualification,Run isolated image checks on the target release
 eos,BGP,Neighbors,V,typed fragment,,local-readback local-control-plane,88 219,deployment qualification,Run isolated image checks on the target release
@@ -1232,7 +1232,7 @@ eos,Security,Standard IPv4 ACLs,V,typed fragment,,,,readback / deployment qualif
 eos,Security,Extended IPv4 ACLs,V,typed fragment,,local-readback,224 313,deployment qualification,Run isolated image checks on the target release
 eos,Security,IPv6 ACLs,V,typed fragment,,local-readback,224 313,deployment qualification,Run isolated image checks on the target release
 eos,Security,MAC ACLs,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-eos,Security,ACL bindings,P,typed fragment,,local-rejection,223 225 314,readback / review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies
+eos,Security,ACL bindings,P,typed fragment,,local-rejection,223 225 314 319,readback / review negative evidence / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Security,Control-plane policing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,Security,Firewall,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 eos,Security,Threat and content policy,-,missing,,,,,Revisit only if the deployment uses this role
@@ -1614,10 +1614,10 @@ vyos,Routing,OSPF convergence,V,native example,,,,typed coverage / readback / de
 vyos,Routing,IS-IS,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Routing,IGP fast reroute,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Routing,Redistribution,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-vyos,Routing,Prefix sets,V,typed fragment,,local-readback,216,deployment qualification,Run isolated image checks on the target release
-vyos,Routing,Community sets,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-vyos,Routing,AS path lists,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-vyos,Routing,Route maps,V,typed fragment,,local-readback,216,deployment qualification,Run isolated image checks on the target release
+vyos,Routing,Prefix sets,V,typed fragment,,local-readback,216 320,deployment qualification,Run isolated image checks on the target release
+vyos,Routing,Community sets,V,typed fragment,,local-readback,320,deployment qualification,Run isolated image checks on the target release
+vyos,Routing,AS path lists,V,typed fragment,,local-readback,320,deployment qualification,Run isolated image checks on the target release
+vyos,Routing,Route maps,V,typed fragment,,local-readback,216 320,deployment qualification,Run isolated image checks on the target release
 vyos,Routing,Routing Policy Language,-,missing,,,,,Revisit only if the deployment uses this role
 vyos,BGP,Instance and AS,V,typed fragment,,local-readback,216,deployment qualification,Run isolated image checks on the target release
 vyos,BGP,Neighbors,V,typed fragment,,local-readback,216,deployment qualification,Run isolated image checks on the target release

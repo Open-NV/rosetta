@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **128** have primary examples, **39** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **128** have primary examples, **39** have strict offline cases and **25** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -169,10 +169,10 @@ Example links open the first case in each group. Vector includes independent exp
 | IS-IS | V | — | [Path](../schema/search.md#match-vyos-is-is) | [Inspect 1](../../fixtures/research/vyos.json#L108) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-vyos-igp-fast-reroute) | [Inspect 1](../../fixtures/research/vyos.json#L843) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-vyos-redistribution) | [Inspect 1](../../fixtures/research/vyos.json#L836) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L604) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | — | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L850) | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | — | [Path](../schema/search.md#match-vyos-as-path-lists) | [Strict 1](../../fixtures/research/vyos.json#L857) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 7](../../fixtures/typed/vyos.json#L448) · [Strict 3](../../fixtures/research/vyos.json#L241) · [Inspect 2](../../fixtures/research/vyos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
+| Prefix sets | V | [local-readback 216](#source-216) · [local-readback 320](#source-320) | [Path](../schema/search.md#match-vyos-prefix-sets) | [Vector 7](../../fixtures/typed/vyos.json#L604) · [Strict 4](../../fixtures/research/vyos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Community sets | V | [local-readback 320](#source-320) | [Path](../schema/search.md#match-vyos-community-sets) | [Strict 1](../../fixtures/research/vyos.json#L850) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | [local-readback 320](#source-320) | [Path](../schema/search.md#match-vyos-as-path-lists) | [Strict 1](../../fixtures/research/vyos.json#L857) | Regex, AS sets, dotted notation, private AS and ordering |
+| Route maps | V | [local-readback 216](#source-216) · [local-readback 320](#source-320) | [Path](../schema/search.md#match-vyos-route-maps) | [Vector 7](../../fixtures/typed/vyos.json#L448) · [Strict 3](../../fixtures/research/vyos.json#L241) · [Inspect 2](../../fixtures/research/vyos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -387,3 +387,9 @@ The BGP guide lists FlowSpec, BGP-LS, EVPN and VPN address families. Advertising
 **documented** · [Rolling VRF guide](https://docs.vyos.io/en/rolling/configuration/vrf/)
 
 BGP VRF export/import into the VPN SAFI is described for L3VPN. Check route leaking and forwarding independently on the installed build.
+
+### Source 320
+
+**local-readback** · [2026.12.24-0014-rolling policy](../../fixtures/captures/vyos/policy/provenance.json)
+
+All 34 statements matched the same-session configuration after commit. Dual-stack policy sets were unattached. No route exchange or persistence check.

@@ -1304,3 +1304,8 @@ sonic-static-sink|Static routes
 sonic-static-svi-bfd|BFD
 sonic-static-vrf-ecmp|VRF and route leaking
 sonic-static-tagged-uplink|Static routes
+iosxr-bgp-router-id-standalone|Instance and AS
+iosxr-asr-group-inheritance|IOS XR hierarchy
+iosxr-bg-vlan-attachment|VLAN database
+iosxr-file-source-if|File services
+iosxr-licensing-disconnected|Licensing

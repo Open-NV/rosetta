@@ -478,8 +478,8 @@
   {
     "id": "ios-dai",
     "feature": "arp-inspection-and-ip-source-guard",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/b_1522e_consolidated_3750x_3560X_cg_chapter_011001.pdf#page=8",
-    "assumption": "DAI depends on valid DHCP snooping bindings unless an ARP ACL is configured. Enable only after verifying legitimate clients and trusted uplinks.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_dynamic_arp_inspection.html",
+    "assumption": "Catalyst 3750-X/3560-X with Cisco IOS 15.2(3)E or later. DAI depends on valid DHCP snooping bindings unless an ARP ACL is configured. Validate VLAN membership and trusted uplinks before enabling it.",
     "native": "ip dhcp snooping\nip dhcp snooping vlan 120\nip arp inspection vlan 120"
   },
   {
@@ -534,8 +534,8 @@
   {
     "id": "ios-ospf-network",
     "feature": "ospf-areas",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
-    "assumption": "IOS 15 OSPFv2 area membership example. The RFC5737 subnet is synthetic and must correspond to an interface before adjacency forms.",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_ospf/configuration/15-0s/iro-cfg.html",
+    "assumption": "Cisco IOS 15.0S OSPFv2 network and area syntax. The RFC 5737 subnet is synthetic and must match an interface for OSPF to run there.",
     "native": "router ospf 10\n router-id 192.0.2.1\n network 192.0.2.0 0.0.0.255 area 0"
   },
   {
@@ -548,15 +548,15 @@
   {
     "id": "ios-ospfv3",
     "feature": "ospfv3",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/configuration/15-0sy/ip6-ospf.html",
-    "assumption": "IOS 15SY OSPFv3 process and interface activation. IPv6 documentation prefix and router ID are synthetic. Peer area and interface settings must match.",
-    "native": "ipv6 unicast-routing\ninterface GigabitEthernet0/0\n ipv6 address 2001:db8:120::1/64\n ipv6 ospf 10 area 0\nrouter ospfv3 10\n router-id 192.0.2.1"
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/ipv6/configuration/15-0sy/ip6-ospf.html",
+    "assumption": "Cisco IOS 15.0SY OSPFv3 uses the classic `ipv6 router ospf` process form with interface-level `ipv6 ospf` activation. IPv6 documentation prefix and router ID are synthetic. Peers and interface area settings must match.",
+    "native": "ipv6 unicast-routing\ninterface GigabitEthernet0/0\n ipv6 address 2001:db8:120::1/64\n ipv6 ospf 10 area 0\nipv6 router ospf 10\n router-id 192.0.2.1"
   },
   {
     "id": "ios-ospf-passive",
     "feature": "ospf-areas",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
-    "assumption": "OSPF passive-interface example for a synthetic user-facing subnet. Passive interfaces advertise the connected network but do not form adjacencies.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-sy/iri-15-sy-book/iri-ip-prot-indep.pdf#page=20",
+    "assumption": "Cisco IOS 15SY passive-interface default behavior. The example suppresses OSPF hellos on interfaces by default and re-enables them on the named lab interface. Interface and neighbor settings must be coordinated.",
     "native": "router ospf 10\n passive-interface default\n no passive-interface GigabitEthernet0/0"
   },
   {
@@ -576,8 +576,8 @@
   {
     "id": "ios-route-redistribution",
     "feature": "redistribution",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/15-s/iro-cfg.html",
-    "assumption": "Candidate OSPF redistribution guarded by a named route map. The referenced map must be explicitly defined before use to avoid broad redistribution.",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_ospf/configuration/15-0s/iro-cfg.html",
+    "assumption": "Cisco IOS 15.0S OSPF redistribution syntax. The route map and prefix list constrain the synthetic static route. Confirm the intended source routes before applying to a real routing process.",
     "native": "route-map LAB-REDIST permit 10\n match ip address prefix-list LAB-STATIC\n set metric 20\nip prefix-list LAB-STATIC permit 198.51.100.0/24\nrouter ospf 10\n redistribute static subnets route-map LAB-REDIST"
   },
   {

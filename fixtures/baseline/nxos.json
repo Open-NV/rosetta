@@ -1615,9 +1615,9 @@
     }
   },
   "nxos-ldp-router-id": {
-    "native_sha256": "4f3ba5d21a4a9e1f879fbf230af5b96568d14d1aab9b10fc50c76b26b8fe16fc",
+    "native_sha256": "5b9956c5b70efbbd9b9f6f4e356010d28f144567e88d58e0468cea10bdc488ef",
     "statements": 3,
-    "syntax_sha256": "4b53992f82cea5c70d2edbf7deeab14adee85e39c49e37917a5cbf3628265324",
+    "syntax_sha256": "e07b575ce18beb54206e03d0ccb21de6322139668a36ad20a5c39335565ea7ea",
     "typed": null
   },
   "nxos-loopback-host-route": {
@@ -1767,9 +1767,9 @@
     "typed": null
   },
   "nxos-mpls-forwarding": {
-    "native_sha256": "57a72fdb5a6ebe42c43ff98d5ff4ca6f61d507df515b4ad50d8b86d2d46b8654",
-    "statements": 1,
-    "syntax_sha256": "85726e36b33d9d20c747a965714815cd2baa46fa0dc149749ac386a176b6af67",
+    "native_sha256": "d9d78bac5648600b6adfdd06e6da7857f0f910cbdeac3d4007ff8bfdaab2eb08",
+    "statements": 3,
+    "syntax_sha256": "a5d7ff893f6fd0f26fb08c45f29bb3dda17b4a205b38bb9368717b013569a593",
     "typed": null
   },
   "nxos-msdp-peer": {

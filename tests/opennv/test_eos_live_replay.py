@@ -84,7 +84,14 @@ def test_acl_rules_read_back_independently_of_rejected_attachment():
 
 
 def test_evidence_counts_rejections_as_failures_even_when_other_cases_passed():
-    assert [sum(c["status"] == "passed" for c in r["cases"]) for r in REPORTS] == [5, 7, 8, 8, 9]
+    assert [sum(c["status"] == "passed" for c in r["cases"]) for r in REPORTS] == [
+        5,
+        7,
+        8,
+        8,
+        9,
+        11,
+    ]
     for index, trial in enumerate(REPORTS):
         assert trial["network_mode"] == "none"
         assert trial["raw_cli_output_retained"] is False
@@ -113,3 +120,20 @@ def test_split_acl_bindings_and_filter_definitions_have_independent_outcomes():
         "route-map CAMPAIGN-MATCH-AS permit 10",
         "match as-path CAMPAIGN-AS",
     ]
+
+
+def test_eos_filter_corrections_reach_running_config_without_masking_svi_failures():
+    cases = {c["id"]: c for c in REPORTS[5]["cases"]}
+    assert {key for key, c in cases.items() if c["status"] != "passed"} == {
+        "svi-acl-filters",
+        "svi-acl-ipv6",
+    }
+    for name in ("svi-acl-filters", "svi-acl-ipv6"):
+        assert cases[name]["status"] == "cli_rejected"
+    assert (
+        "ip community-list CAMPAIGN-COMM permit 64512:150" in cases["community-filter"]["readback"]
+    )
+    assert (
+        "ip as-path access-list CAMPAIGN-AS permit _64513_ any"
+        in cases["as-path-filter"]["readback"]
+    )

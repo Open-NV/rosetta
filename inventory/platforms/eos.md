@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **133** have primary examples, **46** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **133** have primary examples, **46** have strict offline cases and **25** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -169,9 +169,9 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-eos-redistribution) | [Inspect 1](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 220](#source-220) · [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L744) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | [local-rejection 315](#source-315) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | [local-mismatch 316](#source-316) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) | — | [Vector 7](../../fixtures/typed/eos.json#L588) · [Strict 3](../../fixtures/research/eos.json#L248) · [Inspect 2](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
+| Community sets | V | [local-rejection 315](#source-315) · [local-readback 318](#source-318) | [Path](../schema/search.md#match-eos-community-sets) | [Strict 1](../../fixtures/research/eos.json#L871) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | [local-mismatch 316](#source-316) · [local-readback 318](#source-318) | [Path](../schema/search.md#match-eos-as-path-lists) | [Strict 1](../../fixtures/research/eos.json#L878) | Regex, AS sets, dotted notation, private AS and ordering |
+| Route maps | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 318](#source-318) | — | [Vector 7](../../fixtures/typed/eos.json#L588) · [Strict 3](../../fixtures/research/eos.json#L248) · [Inspect 2](../../fixtures/research/eos.json#L59) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | ? | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -241,7 +241,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Extended IPv4 ACLs | V | [local-readback 224](#source-224) · [local-readback 313](#source-313) | — | [Vector 4](../../fixtures/typed/eos.json#L3) · [Strict 3](../../fixtures/research/eos.json#L66) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | [local-readback 224](#source-224) · [local-readback 313](#source-313) | — | [Vector 4](../../fixtures/typed/eos.json#L200) · [Strict 3](../../fixtures/research/eos.json#L150) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L563) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
-| ACL bindings | P | [local-rejection 223](#source-223) · [local-rejection 225](#source-225) · [local-rejection 314](#source-314) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
+| ACL bindings | P | [local-rejection 223](#source-223) · [local-rejection 225](#source-225) · [local-rejection 314](#source-314) · [local-rejection 319](#source-319) | [Path](../schema/search.md#match-eos-acl-bindings) | [Vector 4](../../fixtures/typed/eos.json#L148) · [Inspect 1](../../fixtures/research/eos.json#L570) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L577) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
@@ -446,3 +446,15 @@ The named standard form was rejected. Subsequent community route-map steps were 
 **local-mismatch** · [cEOSarm-lab 4.35.8M campaign trial 5](../../fixtures/captures/eos/campaign/trial-5.json)
 
 The AS-path route-map reference matched, but the list definition did not match the exact expected line. No route advertisement was attempted.
+
+### Source 318
+
+**local-readback** · [cEOSarm-lab 4.35.8M campaign trial 6](../../fixtures/captures/eos/campaign/trial-6.json)
+
+A named community without the legacy standard word and an AS-path list with explicit any origin matched their expected lines and unattached route maps. No live peer or filter behavior tested.
+
+### Source 319
+
+**local-rejection** · [cEOSarm-lab 4.35.8M campaign trial 6](../../fixtures/captures/eos/campaign/trial-6.json)
+
+IPv4 and IPv6 SVI ACL bindings were independently rejected again. Both ACL definitions matched.

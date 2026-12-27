@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **135** have primary examples, **34** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **140** have primary examples, **35** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -39,13 +39,13 @@ Example links open the first case in each group. Vector includes independent exp
 | TACACS+ | V | — | [Path](../schema/search.md#match-iosxr-tacacs) | [Inspect 1](../../fixtures/research/iosxr.json#L822) | Legacy hosts, named groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-iosxr-ssh) | [Vector 1](../../fixtures/typed/iosxr.json#L1234) · [Candidate 1](../../fixtures/research/iosxr.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxr-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxr.json#L829) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | [Path](../schema/search.md#match-iosxr-file-services) | — | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | [Path](../schema/search.md#match-iosxr-file-services) | [Inspect 1](../../fixtures/research/iosxr.json#L1235) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L138) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Candidate 1](../../fixtures/research/iosxr.json#L66) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | P | — | [Path](../schema/search.md#match-iosxr-event-automation) | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | [Path](../schema/search.md#match-iosxr-zero-touch-provisioning) | — | DHCP options, identity, bootstrap, template assignment, image drift |
-| Licensing | P | — | [Path](../schema/search.md#match-iosxr-licensing) | — | Entitlements, evaluation tags, feature gates and offline registration |
+| Licensing | P | — | [Path](../schema/search.md#match-iosxr-licensing) | [Inspect 1](../../fixtures/research/iosxr.json#L1242) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
 
@@ -106,7 +106,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| VLAN database | P | — | — | — | Single, list, range, name, suspension and reserved IDs |
+| VLAN database | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1228) | Single, list, range, name, suspension and reserved IDs |
 | Access VLAN | ? | — | [Path](../schema/search.md#match-iosxr-access-vlan) | [Inspect 1](../../fixtures/research/iosxr.json#L899) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
 | Trunk VLANs | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L906) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | P | — | [Path](../schema/search.md#match-iosxr-svi-and-irb) | [Inspect 1](../../fixtures/research/iosxr.json#L913) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
@@ -179,7 +179,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Instance and AS | V | — | [Path](../schema/search.md#match-iosxr-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
+| Instance and AS | V | — | [Path](../schema/search.md#match-iosxr-instance-and-as) | [Strict 1](../../fixtures/research/iosxr.json#L1214) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | — | [Path](../schema/search.md#match-iosxr-neighbors) | [Vector 3](../../fixtures/typed/iosxr.json#L1737) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxr-templates) | [Inspect 1](../../fixtures/research/iosxr.json#L1074) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L738) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
@@ -304,7 +304,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NX-OS feature activation | - | — | — | — | Feature dependencies, licensing, feature-set, VDC scope and removal ordering |
-| IOS XR hierarchy | V | — | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
+| IOS XR hierarchy | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1221) | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
 | EOS extensions | - | — | — | — | Daemon config, aliases, extensions, management API transport and config sessions |
 | SONiC persistence | - | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
 | SONiC ASIC namespaces | - | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |

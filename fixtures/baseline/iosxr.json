@@ -518,10 +518,22 @@
       }
     }
   },
+  "iosxr-asr-group-inheritance": {
+    "native_sha256": "7c4a14e8d812fcc418f621d6beec521547821627620a562007658314f01ee542",
+    "statements": 5,
+    "syntax_sha256": "3eeb3f945396fe06b85953564492ecad1ae2704ed67604f6470a42bfd9349c2d",
+    "typed": null
+  },
   "iosxr-bfd-interface": {
     "native_sha256": "a91f78057e91e31eddde7e3e40e76cbb23fde3be2170d9e0301b2bdd393c8782",
     "statements": 4,
     "syntax_sha256": "31ba8941dfb033913c0e2491ba5369e0622da1475c0d5cd3380cf08de9f9b5be",
+    "typed": null
+  },
+  "iosxr-bg-vlan-attachment": {
+    "native_sha256": "f518522789e67334d065b35716134fc0707abac980d53da27de7a47c866ac0d5",
+    "statements": 4,
+    "syntax_sha256": "a0d202357693a50736c794aeeccd1b54a2fc2e016cdd6eb78d3988d66ae7b480",
     "typed": null
   },
   "iosxr-bgp-add-paths-ebgp": {
@@ -649,6 +661,23 @@
     "statements": 5,
     "syntax_sha256": "b798cdbdd4d8b5d13612912f25e8715c77612b243646a5dba1525fea3fc70abf",
     "typed": null
+  },
+  "iosxr-bgp-router-id-standalone": {
+    "native_sha256": "91d6f20286e4a8ec37fa3fc0f44e853eb3d9e313ac246259e8f3f133e2e2b208",
+    "statements": 2,
+    "syntax_sha256": "ee10b30bcdd35e7aa701293f8e00d6109b5a3fa790ed04e69ae345acf6159169",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64521,
+              "router-id": "192.0.2.21"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-rpki-cache": {
     "native_sha256": "bc10042406611093a3b83d3e6430590ad9b025e8233d85dd28b362471f740929",
@@ -915,6 +944,12 @@
     "syntax_sha256": "bf6b65aa6d992539af78e2607b32a12111ff74b984f96d8a3ebd9a49d476438e",
     "typed": null
   },
+  "iosxr-file-source-if": {
+    "native_sha256": "3c9a01992e28e78e20303a76182033944113fd19400f3354dcb43006136592e2",
+    "statements": 1,
+    "syntax_sha256": "11e57019926bb49522f187cbf2d3e9934e2d6a37cd3935b3d28a62e02a57843d",
+    "typed": null
+  },
   "iosxr-gnmi-grpc-agent": {
     "native_sha256": "15df2b2fbcb706c2631a5d571c7b2a5b9429a0b082285b5dea102c479b2ec814",
     "statements": 5,
@@ -1175,6 +1210,12 @@
     "native_sha256": "3f1ae71c02f29b01f6ae9d806125b87f0ec4a31313805da6c3ba491ac57b39ff",
     "statements": 5,
     "syntax_sha256": "52cdc4c3b50e26c377b1817aee97c496f095144321e946a569b5c86a3de9c4c4",
+    "typed": null
+  },
+  "iosxr-licensing-disconnected": {
+    "native_sha256": "8a751af32ca3a29ab4801eac5ca72bb977930b513b8db40efd5c85468392bd56",
+    "statements": 1,
+    "syntax_sha256": "bfed87c6ee500d6d50ea7e2d76a3e3f74a5502b2d95812d5e68a56724bfe701b",
     "typed": null
   },
   "iosxr-local-user-taskgroup": {

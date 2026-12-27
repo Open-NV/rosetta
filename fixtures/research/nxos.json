@@ -506,16 +506,16 @@
   {
     "id": "nxos-mpls-forwarding",
     "feature": "mpls-forwarding",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/m-configuring-static-mpls.html",
-    "assumption": "MPLS feature-set install/activation and forwarding support depend on image, platform and license. This fragment does not label or forward live traffic.",
-    "native": "feature-set mpls"
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/static-mpls-configuration-and-limitations/static-mpls-configurations.html",
+    "assumption": "Nexus 9000 NX-OS 10.7(x) static MPLS activation example spanning the feature-set installation and configuration steps. Use this as a syntax fixture only. Hardware, license and mode checks are required. No label binding is configured.",
+    "native": "install feature-set mpls\nfeature-set mpls\nfeature mpls static"
   },
   {
     "id": "nxos-ldp-router-id",
     "feature": "ldp",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/m-configuring-ldp.html",
-    "assumption": "NX-OS MPLS LDP configuration candidate. Feature-set, hardware support, loopback reachability and license prerequisites apply.",
-    "native": "feature mpls ldp\nmpls ldp configuration\n  router-id 192.0.2.1 force"
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/mvpn-configuration-and-operation/mvpn-configurations.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.7(x) MPLS LDP configuration. The LDP router ID is selected from a configured loopback and forced for deterministic selection. The loopback must be operational and reachable, and MPLS support/licensing must be available. Forcing a different router ID can interrupt existing LDP sessions.",
+    "native": "feature mpls ldp\nmpls ldp configuration\n  router-id loopback0 force"
   },
   {
     "id": "nxos-l3vpn-vrf",

@@ -1931,9 +1931,9 @@
     }
   },
   "ios-ospfv3": {
-    "native_sha256": "2fab1bf7a37efe8b5ed156ea0b2a1e11898f7ee8ab6b33ec7f800e30485b70d1",
+    "native_sha256": "2687fee794dfdbb0320c3c0ce47455b5aa5359d03e864c6f6f75914c90ea1050",
     "statements": 6,
-    "syntax_sha256": "7edc05d0dcdd6e16512d98d9433400b44597732b480ce1eba3bce5cc11abfe5d",
+    "syntax_sha256": "a76a566b0cb51f43e6db035fd7b3dbe09d1407923036587ffc4dab1d6a6defd1",
     "typed": null
   },
   "ios-pagp-nonsilent-channel": {

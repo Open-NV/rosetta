@@ -38,6 +38,8 @@ This starts a fresh VyOS live ISO guest under the same fixed-container refusal, 
 
 The campaign applies 34 dual-stack prefix-list, community-list, AS-path-list, and route-map statements in one commit. The route maps are not attached to BGP peers, and the policy sets do not create routes or traffic. Sanitization requires every candidate statement exactly once in the running-config readback. Sanitized results are written under `.lab-cache/vyos-policy/<run-id>/`; the raw serial transcript stays in the private cache scratch directory on failure and is removed after successful sanitization. The existing `run.sh extra` two-phase campaign remains separate.
 
+A fresh run on 2026-12-27 booted VyOS `2026.12.24-0014-rolling` from the signature-verified ISO. All 34 candidate statements matched the committed running-config readback. The candidate and readback parse to the same typed model, and the model round-trips through the renderer. The saved sanitized evidence is in [fixtures/captures/vyos/policy](../../fixtures/captures/vyos/policy/); the live ISO configuration was not installed or saved across reboot.
+
 Offline candidate, source references, and expected typed model are in [fixtures/captures/vyos/policy](../../fixtures/captures/vyos/policy/). The synthetic console and readback failure tests are in `tests/opennv/test_vyos_campaign.py`.
 
 ## Evidence
