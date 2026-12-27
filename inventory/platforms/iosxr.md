@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **149** have primary examples, **42** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **149** have primary examples, **43** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -146,7 +146,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-vrrp) | [Candidate 2](../../fixtures/research/iosxr.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [platform-limit 100](#source-100) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L990) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1263) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1263) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxr.json#L1270) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxr-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | [Path](../schema/search.md#match-iosxr-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxr.json#L997) | Strict/loose, default exception, VRF and asymmetric path tests |

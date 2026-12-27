@@ -19,6 +19,7 @@ from . import (
     fhrp,
     filter_native,
     management,
+    nat44,
     neighbor_discovery,
     ospf,
     ospfv3,
@@ -100,6 +101,7 @@ class Projection:
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
     aaa: aaa_servers.AAAConfig | None = None
+    translations: nat44.Parser = field(default_factory=nat44.Parser)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
 
     def __post_init__(self):
@@ -313,6 +315,8 @@ class Projection:
 
     def data(self):
         device = {}
+        if self.translations.data:
+            device["nat44"] = {"profile": self.platform, **self.translations.data}
         if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
             device["aaa-servers"] = self.aaa.candidate()
             aaa_servers.render(self.platform, device["aaa-servers"])
@@ -437,7 +441,7 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
-        if self.templates.cli(self, s):
+        if self.translations.cli(os, s) or self.templates.cli(self, s):
             self.open_family = None
             return True
         if self.relay_parser:
@@ -574,6 +578,11 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if os in nat44.ROLES and line in {"ip nat inside", "ip nat outside"}:
+                if "nat44-role" in cfg:
+                    raise ConfigError("Duplicate NAT role")
+                cfg["nat44-role"] = {"profile": os, "side": line.split()[-1]}
+                return True
             if eigrp.interface(os, cfg, line) or ospfv3.interface(os, cfg, line):
                 return True
             if os in management.CDP and line in {"cdp enable", "no cdp enable"}:
@@ -776,7 +785,7 @@ class Projection:
         return False
 
     def vyos(self, s):
-        if self.templates.vyos(self, s.fields):
+        if self.translations.vyos(s.fields) or self.templates.vyos(self, s.fields):
             return True
         if self.relay_parser and self.relay_parser.cli(s):
             return True
@@ -912,6 +921,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if self.translations.sonic(table, key, fields):
+            return True
         if table in {"POLICER", "REST_SERVER", "DEVICE_METADATA"}:
             self.sonic_services_db.setdefault(table, {})[key] = dict(fields)
             if table == "DEVICE_METADATA" and key == "localhost" and "hostname" in fields:

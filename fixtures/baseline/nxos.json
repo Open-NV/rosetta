@@ -2175,19 +2175,124 @@
     "native_sha256": "68f3a16dcfebad7eb8f6cac59fa540c11876ba5e47bfc7de7f28c31b4a3cd057",
     "statements": 5,
     "syntax_sha256": "073b57a61e5d4fb10a0099415858aaa8439c3bd1d20fbb8ab7581391c16ec222",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-SOURCES",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.10",
+              "last": "198.51.100.20",
+              "name": "LAB-POOL",
+              "prefix-length": 24
+            }
+          ],
+          "dynamic-mapping": [
+            {
+              "access-list": "LAB-SOURCES",
+              "pool": "LAB-POOL",
+              "position": 1
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nat"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-nat-static-inside-outside": {
     "native_sha256": "ba6bc660d1648f3018dd8e9f2ffb2aff9509eb918bec5da00919961fa1b37b8e",
     "statements": 5,
     "syntax_sha256": "2119454e0a9d5d09f8fe74fa46a03ad28d4623a35bae75256d9ba4f72c0cacdf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/18",
+                "nat44-role": {
+                  "profile": "nxos",
+                  "side": "inside"
+                }
+              },
+              "name": "Ethernet1/18"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/19",
+                "nat44-role": {
+                  "profile": "nxos",
+                  "side": "outside"
+                }
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nat"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-nat-static-map": {
     "native_sha256": "e1d826fc05bad58bfe1acfc2b4b5c612174c385d7a6bd239d06390faacc0906e",
     "statements": 2,
     "syntax_sha256": "6c9ebd6bdf69107e1a751d6fd9c84b5a15c371fb8b9e2087ba6e4be4194d43be",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "nxos",
+          "static-mapping": [
+            {
+              "global-address": "198.51.100.10",
+              "local-address": "192.0.2.10",
+              "position": 1
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nat"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-nd-advertisement-window": {
     "native_sha256": "0fb277ca5408eb4d56d44a84fcdf284001ea90770fc279bc11ae093ee6d51f59",

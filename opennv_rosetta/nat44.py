@@ -1,0 +1,441 @@
+"""Explicit, profile-specific NAT44 mappings with strict packet selection and address families."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from ipaddress import IPv4Address, IPv4Network
+
+from .model import ConfigError, ip, text_value
+
+ROLES = {"ios", "iosxe", "iosxe_sdwan", "nxos"}
+POOLS = {"ios", "iosxe", "nxos"}
+STATIC = "static-mapping"
+DYNAMIC = "dynamic-mapping"
+POOL = "address-pool"
+RULES = "translation-rule"
+CGN = "cgn-service"
+SONIC_TABLES = {"NAT_GLOBAL", "STATIC_NAT", "STATIC_NAPT", "NAT_POOL", "NAT_BINDINGS"}
+DIRECTION = {"nat_type": "direction", "twice_nat_id": "twice-nat-id"}
+ATTRIBUTES = {
+    ("description",): "description",
+    ("source", "address"): "source-address",
+    ("destination", "address"): "destination-address",
+    ("destination", "port"): "destination-port",
+    ("protocol",): "protocol",
+    ("inbound-interface", "name"): "inbound-interface",
+    ("outbound-interface", "name"): "outbound-interface",
+    ("translation", "address"): "translation-address",
+    ("translation", "port"): "translation-port",
+}
+
+
+def _check(condition):
+    if not condition:
+        raise ConfigError("Invalid, conflicting or unsupported NAT44 setting")
+
+
+def _number(value):
+    _check(isinstance(value, str) and re.fullmatch(r"[1-9][0-9]{0,8}", value))
+    return int(value)
+
+
+def _assign(row, key, value):
+    _check(key not in row)
+    row[key] = value
+
+
+def _append(data, key, row):
+    rows = data.setdefault(key, [])
+    if key in (STATIC, DYNAMIC):
+        row["position"] = len(rows) + 1
+    rows.append(row)
+    return True
+
+
+def _range(value):
+    endpoints = value.split("-")
+    _check(len(endpoints) in (1, 2))
+    for item in endpoints:
+        _check(ip(item, family=4) == item)
+    if len(endpoints) == 2:
+        _check(IPv4Address(endpoints[0]) <= IPv4Address(endpoints[1]))
+    return endpoints
+
+
+def _mapping_options(fields, allowed):
+    _check(set(fields) <= set(allowed) | set(DIRECTION))
+    return {
+        attr: _number(fields[k]) if k == "twice_nat_id" else fields[k]
+        for k, attr in DIRECTION.items()
+        if k in fields
+    }
+
+
+@dataclass
+class Parser:
+    data: dict = field(default_factory=dict)
+    rules: dict = field(default_factory=dict)
+
+    def cli(self, os, s):
+        line = s.command
+        if os == "iosxr":
+            return self._xr(s)
+        if os == "eos":
+            if not s.parents and (m := re.fullmatch(r"ip nat profile (\S+)", line)):
+                return _append(self.data, DYNAMIC, {"eos-profile": m[1]})
+            if len(s.parents) == 1 and (
+                parent := re.fullmatch(r"ip nat profile (\S+)", s.parents[0])
+            ):
+                m = re.fullmatch(r"ip nat source dynamic access-list (\S+) overload", line)
+                _check(m)
+                row = self.data[DYNAMIC][-1]
+                _check(row["eos-profile"] == parent[1])
+                _assign(row, "access-list", m[1])
+                row["overload"] = True
+                return True
+            return False
+        if s.parents or os not in ROLES:
+            return False
+        if os in POOLS and (
+            m := re.fullmatch(r"ip nat pool (\S+) (\S+) (\S+) (prefix-length|netmask) (\S+)", line)
+        ):
+            return _append(
+                self.data,
+                POOL,
+                {
+                    "name": m[1],
+                    "first": m[2],
+                    "last": m[3],
+                    m[4]: _number(m[5]) if m[4] == "prefix-length" else m[5],
+                },
+            )
+        if m := re.fullmatch(
+            r"ip nat inside source list (\S+) (interface|pool) (\S+)( overload)?", line
+        ):
+            row = {"access-list": m[1], m[2]: m[3]}
+            if m[4]:
+                row["overload"] = True
+            return _append(self.data, DYNAMIC, row)
+        if os in POOLS and (m := re.fullmatch(r"ip nat inside source static (\S+) (\S+)", line)):
+            return _append(self.data, STATIC, {"local-address": m[1], "global-address": m[2]})
+        if os in {"ios", "iosxe"} and (
+            m := re.fullmatch(
+                r"ip nat inside source static (tcp|udp) (\S+) (\d+) (\S+) (\d+)", line
+            )
+        ):
+            return _append(
+                self.data,
+                STATIC,
+                {
+                    "protocol": m[1],
+                    "local-address": m[2],
+                    "local-port": _number(m[3]),
+                    "global-address": m[4],
+                    "global-port": _number(m[5]),
+                },
+            )
+        return False
+
+    def _xr(self, s):
+        line = s.command
+        if not s.parents:
+            if m := re.fullmatch(r"service cgn (\S+)", line):
+                return _append(self.data, CGN, {"name": m[1]})
+            return False
+        if not s.parents[0].startswith("service cgn "):
+            return False
+        _check(self.data.get(CGN))
+        row = self.data[CGN][-1]
+        _check(s.parents[0] == "service cgn " + row["name"])
+        if len(s.parents) == 1:
+            if m := re.fullmatch(r"service-location preferred-active (\S+)", line):
+                _assign(row, "preferred-active", m[1])
+            elif m := re.fullmatch(r"service-type nat44 (\S+)", line):
+                _assign(row, "service-type-name", m[1])
+            else:
+                return False
+            return True
+        _check(s.parents[1] == "service-type nat44 " + row.get("service-type-name", ""))
+        if len(s.parents) == 2 and (m := re.fullmatch(r"inside-vrf (\S+)", line)):
+            return _append(row, "vrf-map", {"inside-vrf": m[1]})
+        if len(s.parents) == 3 and (
+            m := re.fullmatch(
+                r"map outside-vrf (\S+)(?: outsideServiceApp (\S+))? address-pool (\S+)", line
+            )
+        ):
+            _check(row.get("vrf-map"))
+            entry = row["vrf-map"][-1]
+            _check(s.parents[2] == "inside-vrf " + entry["inside-vrf"])
+            _assign(entry, "outside-vrf", m[1])
+            if m[2]:
+                entry["outside-service-app"] = m[2]
+            entry["address-pool"] = m[3]
+            return True
+        return False
+
+    def vyos(self, words):
+        if words[:2] != ("set", "nat"):
+            return False
+        _check(len(words) >= 7 and words[2] in {"source", "destination"} and words[3] == "rule")
+        key = words[2], _number(words[4])
+        name = ATTRIBUTES.get(tuple(words[5:-1]))
+        _check(name)
+        if key not in self.rules:
+            self.rules[key] = {"direction": key[0], "number": key[1]}
+            _append(self.data, RULES, self.rules[key])
+        _assign(self.rules[key], name, _number(words[-1]) if name.endswith("-port") else words[-1])
+        return True
+
+    def sonic(self, table, key, fields):
+        if table not in SONIC_TABLES:
+            return False
+        _check(fields and all(isinstance(v, str) and v for v in fields.values()))
+        if table == "NAT_GLOBAL":
+            _check(
+                key == "Values"
+                and set(fields)
+                <= {"admin_mode", "nat_timeout", "nat_tcp_timeout", "nat_udp_timeout"}
+            )
+            _assign(
+                self.data,
+                "timeouts",
+                {
+                    k.replace("_", "-"): v if k == "admin_mode" else _number(v)
+                    for k, v in fields.items()
+                },
+            )
+            return True
+        if table == "NAT_POOL":
+            _check("nat_ip" in fields and set(fields) <= {"nat_ip", "nat_port"})
+            first, *last = _range(fields["nat_ip"])
+            pool = {"name": key, "first": first}
+            if last:
+                pool["last"] = last[0]
+            if "nat_port" in fields:
+                pool["ports"] = fields["nat_port"]
+            return _append(self.data, POOL, pool)
+        if table == "NAT_BINDINGS":
+            _check("nat_pool" in fields)
+            return _append(
+                self.data,
+                "binding",
+                {"name": key, "pool": fields["nat_pool"], **_mapping_options(fields, {"nat_pool"})},
+            )
+        _check("local_ip" in fields)
+        if table == "STATIC_NAPT":
+            parts = key.split("|")
+            _check(len(parts) == 3 and parts[1] in {"TCP", "UDP"} and "local_port" in fields)
+            row = {
+                "global-address": parts[0],
+                "protocol": parts[1].lower(),
+                "global-port": _number(parts[2]),
+                "local-port": _number(fields["local_port"]),
+                **_mapping_options(fields, {"local_ip", "local_port"}),
+            }
+        else:
+            row = {"global-address": key, **_mapping_options(fields, {"local_ip"})}
+        return _append(self.data, STATIC, {**row, "local-address": fields["local_ip"]})
+
+
+def _pool(row, sonic):
+    _check(ip(row["first"], family=4) == row["first"])
+    if "last" in row:
+        _range(row["first"] + "-" + row["last"])
+    masks = set(row) & {"netmask", "prefix-length"}
+    if sonic:
+        _check(not masks and re.fullmatch(r"[A-Za-z0-9][-A-Za-z0-9_]{0,31}", row["name"]))
+        if "ports" in row:
+            bounds = row["ports"].split("-")
+            _check(len(bounds) == 2 and 1 <= _number(bounds[0]) < _number(bounds[1]) <= 65535)
+    else:
+        _check(len(masks) == 1 and "last" in row and "ports" not in row)
+        mask = row.get("netmask", row.get("prefix-length"))
+        try:
+            subnet = IPv4Network(f"{row['first']}/{mask}", strict=False)
+        except ValueError:
+            raise ConfigError("Invalid NAT pool mask") from None
+        _check(IPv4Address(row["last"]) in subnet)
+        if "netmask" in row:
+            _check(mask == str(subnet.netmask) and subnet.prefixlen > 0)
+
+
+def _rule(row):
+    source = row["direction"] == "source"
+    matched = "outbound-interface" if source else "inbound-interface"
+    other = "inbound-interface" if source else "outbound-interface"
+    _check(matched in row and other not in row)
+    if "description" in row:
+        text_value(row["description"])
+    for f in ("source-address", "destination-address"):
+        if f in row:
+            addr = row[f]
+            _check(ip(addr, "network" if "/" in addr else "host", 4) == addr)
+    if "destination-port" in row or "translation-port" in row:
+        _check("protocol" in row)
+    if row["translation-address"] == "masquerade":
+        _check(source)
+    else:
+        _range(row["translation-address"])
+
+
+def validate(device):
+    data = device.get("nat44", {})
+    os = data.get("profile")
+    roles = {
+        row["config"]["nat44-role"]["profile"]
+        for row in device.get("interfaces", {}).get("interface", [])
+        if "nat44-role" in row["config"]
+    }
+    _check(roles <= ROLES and len(roles) <= 1 and (not roles or not os or os in roles))
+    if "nat44" not in device:
+        return
+    allowed = {
+        "ios": {POOL, STATIC, DYNAMIC},
+        "iosxe": {POOL, STATIC, DYNAMIC},
+        "iosxe_sdwan": {DYNAMIC},
+        "nxos": {POOL, STATIC, DYNAMIC},
+        "iosxr": {CGN},
+        "eos": {DYNAMIC},
+        "vyos": {RULES},
+        "sonic": {STATIC, POOL, "binding", "timeouts"},
+    }
+    _check(
+        os in allowed
+        and set(data) - {"profile"} <= allowed[os]
+        and any(data.get(k) for k in allowed[os])
+    )
+    if os == "sonic":
+        _check("timeouts" not in data or data["timeouts"])
+        _check(len(data.get(POOL, [])) <= 16 and len(data.get("binding", [])) <= 16)
+    for pool in data.get(POOL, []):
+        _pool(pool, os == "sonic")
+    for row in data.get("binding", []):
+        _check(
+            all(re.fullmatch(r"[A-Za-z0-9][-A-Za-z0-9_]{0,31}", row[k]) for k in ("name", "pool"))
+        )
+    seen = set()
+    for pos, row in enumerate(data.get(STATIC, []), 1):
+        _check(row["position"] == pos)
+        _check(os == "sonic" or not set(row) & {"direction", "twice-nat-id"})
+        mapping = set(row) & {"protocol", "local-port", "global-port"}
+        _check(not mapping or (len(mapping) == 3 and os in {"ios", "iosxe", "sonic"}))
+        for end in ("local", "global"):
+            address = row[end + "-address"]
+            _check(ip(address, family=4) == address)
+            identity = (end, address, row.get("protocol"), row.get(end + "-port"))
+            _check(identity not in seen)
+            seen.add(identity)
+    seen = set()
+    for pos, row in enumerate(data.get(DYNAMIC, []), 1):
+        _check(row["position"] == pos)
+        if os == "eos":
+            _check("eos-profile" in row and row.get("overload"))
+            key = row["eos-profile"]
+        else:
+            _check("eos-profile" not in row)
+            if os == "iosxe_sdwan" or "interface" in row:
+                _check(os != "nxos" and "interface" in row and row.get("overload"))
+            if os == "nxos":
+                _check("pool" in row and "overload" not in row)
+            key = row["access-list"]
+        _check(key not in seen)
+        seen.add(key)
+    for row in data.get(RULES, []):
+        _rule(row)
+    for service in data.get(CGN, []):
+        for row in service["vrf-map"]:
+            _check(ip(row["address-pool"], "network", 4) == row["address-pool"])
+
+
+def _sonic_options(row):
+    return {key: str(row[name]) for key, name in DIRECTION.items() if name in row}
+
+
+def config_db(data):
+    tables = {}
+    if "timeouts" in data:
+        tables["NAT_GLOBAL"] = {
+            "Values": {k.replace("-", "_"): str(v) for k, v in data["timeouts"].items()}
+        }
+    for pool in data.get(POOL, []):
+        row = {"nat_ip": pool["first"] + ("-" + pool["last"] if "last" in pool else "")}
+        if "ports" in pool:
+            row["nat_port"] = pool["ports"]
+        tables.setdefault("NAT_POOL", {})[pool["name"]] = row
+    for binding in data.get("binding", []):
+        tables.setdefault("NAT_BINDINGS", {})[binding["name"]] = {
+            "nat_pool": binding["pool"],
+            **_sonic_options(binding),
+        }
+    for mapping in data.get(STATIC, []):
+        table = "STATIC_NAT"
+        key = mapping["global-address"]
+        fields = {"local_ip": mapping["local-address"], **_sonic_options(mapping)}
+        if "protocol" in mapping:
+            table = "STATIC_NAPT"
+            key += "|" + mapping["protocol"].upper() + "|" + str(mapping["global-port"])
+            fields["local_port"] = str(mapping["local-port"])
+        tables.setdefault(table, {})[key] = fields
+    return tables
+
+
+def lines(data):
+    for row in data.get(POOL, []):
+        mask = "netmask" if "netmask" in row else "prefix-length"
+        yield f"ip nat pool {row['name']} {row['first']} {row['last']} {mask} {row[mask]}"
+    for row in data.get(STATIC, []):
+        start = "ip nat inside source static "
+        if "protocol" in row:
+            yield (
+                start
+                + f"{row['protocol']} {row['local-address']} {row['local-port']} {row['global-address']} {row['global-port']}"
+            )
+        else:
+            yield start + row["local-address"] + " " + row["global-address"]
+    for row in data.get(DYNAMIC, []):
+        if "eos-profile" in row:
+            yield "ip nat profile " + row["eos-profile"]
+            yield " ip nat source dynamic access-list " + row["access-list"] + " overload"
+            yield "!"
+        else:
+            kind = "pool" if "pool" in row else "interface"
+            yield (
+                "ip nat inside source list "
+                + row["access-list"]
+                + " "
+                + kind
+                + " "
+                + row[kind]
+                + (" overload" if row.get("overload") else "")
+            )
+    for row in data.get(RULES, []):
+        prefix = f"set nat {row['direction']} rule {row['number']} "
+        for words, key in ATTRIBUTES.items():
+            if key in row:
+                value = str(row[key])
+                if key == "description":
+                    value = "'" + value + "'"
+                yield prefix + " ".join(words) + " " + value
+    for service in data.get(CGN, []):
+        yield "service cgn " + service["name"]
+        if "preferred-active" in service:
+            yield " service-location preferred-active " + service["preferred-active"]
+        yield " service-type nat44 " + service["service-type-name"]
+        for row in service["vrf-map"]:
+            yield "  inside-vrf " + row["inside-vrf"]
+            suffix = (
+                " outsideServiceApp " + row["outside-service-app"]
+                if "outside-service-app" in row
+                else ""
+            )
+            yield (
+                "   map outside-vrf "
+                + row["outside-vrf"]
+                + suffix
+                + " address-pool "
+                + row["address-pool"]
+            )
+            yield "  !"
+        yield " !"
+        yield "!"

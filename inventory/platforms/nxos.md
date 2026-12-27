@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **157** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **61** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -148,7 +148,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | — | [Path](../schema/search.md#match-nxos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/nxos.json#L1356) · [Strict 3](../../fixtures/research/nxos.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L1305) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1312) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | [Inspect 3](../../fixtures/research/nxos.json#L871) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L871) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Inspect 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |

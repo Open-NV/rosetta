@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **139** have primary examples, **59** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -145,7 +145,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | C | [documented 99](#source-99) · [documented 153](#source-153) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-vrrp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2789) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L367) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [caveat 98](#source-98) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | C | — | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | — | Strict/loose, default exception, VRF and asymmetric path tests |

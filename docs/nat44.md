@@ -1,0 +1,38 @@
+# NAT44 translation profiles
+
+Rosetta models selected IPv4 translation rules in `device/nat44` and keeps
+inside and outside roles on the interface that owns them. The profile records
+the original platform. The translator refuses automatic conversion between
+profiles. Each operating system resolves packet matches, zones, routing and
+overlapping translations differently. Changes to an existing policy or
+interface role require explicit replacement review.
+
+| Profile and reference | Examples covered | Required target checks |
+|---|---|---|
+| [IOS](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) and [autonomous IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) | Static inside source, TCP and UDP ports, list to pool with optional overload, list to interface with overload | ACL selection, interface roles, return path, port exhaustion and timeouts |
+| [Managed IOS XE](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) | Explicit inside and outside roles and interface overload for an IPv4 ACL | Manager preview, service VPN, forwarding path, centralized policy and readback after attachment |
+| [Nexus NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) | Explicit feature activation, interface roles, static addresses and pool with prefix length | SKU, ASIC table allocation, direction, capacity and rule installation |
+| [IOS XR CGN](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) | Service, optional active location, inside and outside VRFs, application name and public pool prefix | Service card, VRFs, return routes, session capacity and standby failover |
+| [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Dynamic source NAT profile with ACL and overload | Profile attachment, platform support and hardware counters |
+| [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) | STATIC_NAT, STATIC_NAPT, NAT_GLOBAL, NAT_POOL and NAT_BINDINGS | Confirm table schemas on the selected image, NAT zones, ACLs and ASIC programming |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) | Numbered source and destination rules, masquerade, fixed address, source pool, translated port and paired hairpin rules | Rule execution order, route lookup, connection tracking, firewall direction and unintended matches |
+
+## Evidence and limits
+
+[Tests](../tests/opennv/test_nat44.py) round-trip the native examples,
+reject mixed profiles and check missing fields, invalid IPv4 ranges,
+malformed ports and conflicting mappings. SONiC uses string-valued database
+fields. The [pinned schema](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang)
+defines distinct timeouts. The [static destination](../fixtures/captures/sonic/campaigns/sonic-services-37/sonic-nat-static-destination.json)
+and [global timeouts](../fixtures/captures/sonic/campaigns/sonic-services-37/sonic-nat-lifetime.json)
+matched the isolated CONFIG_DB readback. Those records establish database
+behavior only.
+
+The [reference checker](references.md) can identify omitted ACLs, interfaces,
+VRFs and pools. External dependencies remain possible in fragments. Route
+map selection, overlapping policy rules, additional VRF qualifiers, dynamic
+state, underlay reachability and hardware behavior need independent review.
+For an isolated test, compare the pre-translation and post-translation
+tuples for an allowed packet and an unmatched packet. Repeat in the reverse
+direction and after session expiration. Verify return traffic and collect
+hit counts on the intended rule before testing failover.

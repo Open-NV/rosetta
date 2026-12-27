@@ -1421,7 +1421,23 @@
     "native_sha256": "67d8717267611903c2eff04d96c798e4724ac477aa0dabb18856949cdaf8c96a",
     "statements": 4,
     "syntax_sha256": "f002cb0f25a2c94da6e913133c9a7e8f6161295d3feb8e99f429be22e1cbe767",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "description": "LAB-POOL",
+              "direction": "source",
+              "number": 120,
+              "outbound-interface": "eth0",
+              "source-address": "100.64.10.0/24",
+              "translation-address": "198.51.100.20-198.51.100.29"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-ssh-listen-port": {
     "native_sha256": "ab4f5b3fcbe3e51c98716249c3aec5c83878da8ff908493b4e26f8d304393457",
@@ -1491,6 +1507,85 @@
     "statements": 1,
     "syntax_sha256": "1acf4e5de8af8a57915921c336f514a3bbb2aafd0d4ce23f9c8e772caa3f4474",
     "typed": null
+  },
+  "vyos-nat44-dnat-tcp": {
+    "native_sha256": "554ae422d03030ee31d6d8c5c6949f482b5bfb7e23ada8b1ef88309c39240076",
+    "statements": 7,
+    "syntax_sha256": "a50f1752e592b2da6225f283085d47d3081da0fcef2e351159cce7817388ceda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "description": "Synthetic HTTPS endpoint",
+              "destination-address": "198.51.100.41",
+              "destination-port": 8443,
+              "direction": "destination",
+              "inbound-interface": "eth1",
+              "number": 120,
+              "protocol": "tcp",
+              "translation-address": "192.0.2.41",
+              "translation-port": 443
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-nat44-paired-loopback": {
+    "native_sha256": "bb410423833fa7e371b19ddcc0727054dd41fc562701e96621930de8d47a0314",
+    "statements": 11,
+    "syntax_sha256": "9ee9e49d4526fb5f61ccea02e633a6efda8dabcb203202542a2af9e720fa8dd5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "destination-address": "198.51.100.44",
+              "destination-port": 443,
+              "direction": "destination",
+              "inbound-interface": "eth2",
+              "number": 151,
+              "protocol": "tcp",
+              "translation-address": "192.0.2.44"
+            },
+            {
+              "destination-address": "192.0.2.44",
+              "destination-port": 443,
+              "direction": "source",
+              "number": 151,
+              "outbound-interface": "eth2",
+              "protocol": "tcp",
+              "source-address": "192.0.2.0/24",
+              "translation-address": "masquerade"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-nat44-snat-pinned-host": {
+    "native_sha256": "dc624eefeee3f4f8c3e99a75e3aaff003e17ba4daca684750517dffab50c3e58",
+    "statements": 3,
+    "syntax_sha256": "8034596f03af74f9c1e8b11e83e1702b71c5c2f4b398f1a86537653b87a6c44a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "direction": "source",
+              "number": 31,
+              "outbound-interface": "eth1",
+              "source-address": "192.0.2.31",
+              "translation-address": "198.51.100.31"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-netflow-exporter": {
     "native_sha256": "df00effd60f305eb12cda352096f14fea36ac892bda8faa4dc1fa8fed6ae94fd",
@@ -1945,7 +2040,22 @@
     "native_sha256": "c64509ef2f749f07cb1b56fe7d1c66633fce4daf975d0f6143dd49e732eca9ff",
     "statements": 3,
     "syntax_sha256": "30250e6ce821e7aff754f4adb44867d2b05aa37eca21c47ea9da688b13b0e895",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "vyos",
+          "translation-rule": [
+            {
+              "direction": "source",
+              "number": 100,
+              "outbound-interface": "eth0",
+              "source-address": "192.0.2.0/24",
+              "translation-address": "masquerade"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-sr-mpls-isis-label-block": {
     "native_sha256": "f0316f33c39e2a99b526754662779d02ea88b92f28e140566e6242cc57e9ab80",

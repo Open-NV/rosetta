@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [182](../fixtures/research/ios.json) | 89 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [208](../fixtures/research/iosxe.json) | 87 | 0 | 141 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [127](../fixtures/research/iosxe_sdwan.json) | 85 | 0 | 70 |
-| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 90 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 47 | 26 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 63 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [184](../fixtures/research/sonic.json) | 111 | 0 | 101 |
-| vyos | [85](../fixtures/typed/vyos.json) | [181](../fixtures/research/vyos.json) | 60 | 0 | 132 |
+| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 93 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 91 | 0 | 142 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [127](../fixtures/research/iosxe_sdwan.json) | 86 | 0 | 70 |
+| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 93 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 48 | 26 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 64 | 0 | 136 |
+| sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 117 | 0 | 101 |
+| vyos | [85](../fixtures/typed/vyos.json) | [184](../fixtures/research/vyos.json) | 65 | 0 | 132 |
 
 ## ios
 
@@ -121,7 +121,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-gre | gre-and-ip-tunnels | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-impl-tun.html) |
 | ios-mpls-forwarding | mpls-forwarding | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_ldp/configuration/15-s/mp-ldp-15-s-book/mp-ldp-overview.html) |
 | ios-ldp-router-id | ldp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_ldp/configuration/15-s/mp-ldp-15-s-book/mp-ldp-overview.html) |
-| ios-nat44 | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.html) |
+| ios-nat44 | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.html) |
 | ios-serial-ppp | serial-and-wan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-cfg-ser-if.html) |
 | ios-gre-keepalive | gre-and-ip-tunnels | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-impl-tun.html) |
 | ios-mac-acl | mac-acls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swacl.html) |
@@ -201,6 +201,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vpdn-ppp-client-address-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156) |
 | ios-bgp-peer-af-limits-v4-v6 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
 | ios-bgp-ipv6-ibgp-reflector-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
+| ios-nat44-pool-pat | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
+| ios-nat44-static-two-ports | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
+| ios-nat44-host-only | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-sy/nat-15-sy-book/iadnat-addr-consv.html) |
 
 ## iosxe
 
@@ -211,7 +214,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ospf-process | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-bgp-vrf | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/rtng/b_173_rtng_9300_cg/configuring_vrf_lite.html) |
 | iosxe-qos-class-map | qos-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/qos/b_1713_qos_9300_cg.pdf#page=54) |
-| iosxe-nat-overload | services-nat | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/nat/nat-configuration-guide/nat.html) |
+| iosxe-nat-overload | services-nat | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/nat/nat-configuration-guide/nat.html) |
 | iosxe-route-map-pbr | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-pbr-rec-next-hop-support.html) |
 | iosxe-switch-vlan | switching-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/vlan/b_1715_vlan_9300_cg.pdf#page=58) |
 | iosxe-etherchannel-lacp | switching-etherchannel | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html) |
@@ -414,6 +417,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-ipv4-af-ibgp-reflection-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-session-binding-ipv4 | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-policy-inheritance-sequence | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-nat44-pool-pat | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-nat44-static-two-ports | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
+| iosxe-nat44-host-only | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html) |
 
 ## iosxe_sdwan
 
@@ -436,7 +442,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-static-route-service-vrf | sdwan-service-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
 | iosxe-sdwan-transport-static-route | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-service-dhcp-relay | sdwan-service-interface | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
-| iosxe-sdwan-service-nat | sdwan-service-nat | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) |
+| iosxe-sdwan-service-nat | sdwan-service-nat | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html) |
 | iosxe-sdwan-service-qos | sdwan-service-qos | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/ios-xe-17/qos-book-xe/forwarding-qos.html) |
 | iosxe-sdwan-system-dns | sdwan-system-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-transport-tunnel-interface | sdwan-transport | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
@@ -675,8 +681,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-global-ipv4-routing | static-routes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html) |
 | nxos-global-ipv6-routing | ipv6-addressing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html) |
 | nxos-dhcpv6-relay-global | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
-| nxos-nat-static-inside-outside | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
-| nxos-nat-dynamic-pool | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
+| nxos-nat-static-inside-outside | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
+| nxos-nat-dynamic-pool | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
 | nxos-pbr-ipv4-next-hop | policy-based-routing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html) |
 | nxos-pbr-ipv6-next-hop | policy-based-routing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_policy-based_routing_101x.html) |
 | nxos-ecmp-bgp-maxpaths | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
@@ -700,7 +706,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-dns-name-server-management-vrf | domain-and-resolver | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html) |
 | nxos-syslog-server-management-vrf | syslog | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/troubleshooting/cisco-n9000-series-nx-os-troubleshooting-guide-release-10-7-x/troubleshooting-fundamentals-and-methodology/symptoms.html) |
 | nxos-ip-route-management-vrf | management-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
-| nxos-nat-static-map | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
+| nxos-nat-static-map | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_static_and_dynamic_nat_translation_9x.html) |
 | nxos-ospf-maximum-paths | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-ip-verify-rpf | reverse-path-validation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-unicast-rpf.html) |
 | nxos-ospfv3-router-area-range | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ospfv3-93x.html) |
@@ -949,7 +955,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-licensing-disconnected | licensing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html) |
 | iosxr-eigrp-global-v4 | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
 | iosxr-eigrp-vrf-v4 | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
-| iosxr-nat44-cgn-pool-map | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
+| iosxr-nat44-cgn-pool-map | nat44 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
 | iosxr-nat64-stateful-pools | nat64-and-nptv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
 | iosxr-vendor-api-grpc-mtls | vendor-apis | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html) |
 | iosxr-nsr-process-failure-switchover | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/711x/configuration/guide/b-ip-addresses-cg-ncs5500-711x/configuring-transports.pdf#page=2) |
@@ -1084,7 +1090,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ipv6-neighbor-advertisement-timers | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 | eos-dhcpv4-synthetic-scope | dhcp-server | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
 | eos-dhcpv6-subnet-dns | dhcpv6 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
-| eos-dynamic-nat-overload-profile | nat44 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-dynamic-nat-overload-profile | nat44 | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-urpf-loose-mode | reverse-path-validation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-pbr-class-and-policy | policy-based-routing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-bgp-ecmp-limit | ecmp-and-hashing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -1218,8 +1224,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-nd-ra-options | neighbor-discovery | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
 | sonic-relay6-servers | dhcpv6 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 | sonic-sag-gateway | anycast-gateway | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang) |
-| sonic-nat-static-destination | nat44 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
-| sonic-nat-lifetime | nat44 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
+| sonic-nat-static-destination | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
+| sonic-nat-lifetime | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-fg-ecmp | ecmp-and-hashing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fine-grained-ecmp.yang) |
 | sonic-policy-community | community-sets | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang) |
 | sonic-policy-aspath | as-path-lists | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang) |
@@ -1334,6 +1340,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-bgp-af-max-prefix-warning-only | prefix-limits | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-af-route-reflector-client-ipv4 | route-reflection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
 | sonic-bgp-af-route-reflector-client-ipv6 | route-reflection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang) |
+| sonic-nat44-two-protocols | nat44 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md) |
+| sonic-nat44-pool-pat | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
+| sonic-nat44-disabled-timeouts | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
+| sonic-nat44-twice-id | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 
 ## vyos
 
@@ -1349,7 +1359,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-ipv4 | bgp-ipv4 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-policy | bgp-policy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-firewall-input | firewall-input | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/) |
-| vyos-source-nat | source-nat | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-source-nat | source-nat | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-dhcp-server | dhcp-server | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
 | vyos-macsec-mka | macsec-mka | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
 | vyos-macsec-static-sak | macsec-static-sak | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
@@ -1453,7 +1463,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-bridge-vlan-svi | svi-and-irb | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-more-ipv6-source-validation | reverse-path-validation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-more-nat64-source-prefix | nat64-and-nptv6 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat64.html) |
-| vyos-more-source-pool | nat44 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-more-source-pool | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-more-icmp-input-rate | icmp-and-path-discovery | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-more-static-ecmp | ecmp-and-hashing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
 | vyos-more-ospf-interface-timers | ospf-convergence | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
@@ -1520,3 +1530,6 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-max-prefix-ipv6 | prefix-limits | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-rr-ipv4-client | route-reflection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-nat44-dnat-tcp | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-nat44-snat-pinned-host | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-nat44-paired-loopback | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |

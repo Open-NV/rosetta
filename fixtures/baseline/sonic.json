@@ -2121,13 +2121,144 @@
     "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
     "statements": 1,
     "syntax_sha256": "de7d31bb94551bd872ac69fc29479ac85c512bac7c65621bced032a4e1c75b58",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "sonic",
+          "timeouts": {
+            "admin-mode": "enabled",
+            "nat-tcp-timeout": 7200,
+            "nat-timeout": 600,
+            "nat-udp-timeout": 180
+          }
+        }
+      }
+    }
   },
   "sonic-nat-static-destination": {
     "native_sha256": "c033862b5a4ff97c7eb7f10a886e77353e416c64b976c127eb2065e1cc99500e",
     "statements": 1,
     "syntax_sha256": "e29ffd12147e61801c7a815b5ca86f4116c4df88168c08889fa30e442c806ebf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "sonic",
+          "static-mapping": [
+            {
+              "direction": "dnat",
+              "global-address": "203.0.113.50",
+              "local-address": "192.0.2.50",
+              "position": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-nat44-disabled-timeouts": {
+    "native_sha256": "93801f91580f34ff7247f4c0a7d940ee26eaa63383c3125b23e8d46e013e71fe",
+    "statements": 1,
+    "syntax_sha256": "4dcf89648f2fe212ffcbcc6ead880a726df5a497088a345b1c0e594c6366c53e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "sonic",
+          "timeouts": {
+            "admin-mode": "disabled",
+            "nat-tcp-timeout": 432000,
+            "nat-timeout": 300,
+            "nat-udp-timeout": 120
+          }
+        }
+      }
+    }
+  },
+  "sonic-nat44-pool-pat": {
+    "native_sha256": "74d925cb3d995061bf663b1095b03e1fbce3f28976f74be9a551983ea1eb7542",
+    "statements": 2,
+    "syntax_sha256": "6700201a661c3665b763118a5959a836b8b651601878688fc295a659fcc97a6d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.64",
+              "last": "198.51.100.71",
+              "name": "LAB_POOL",
+              "ports": "1024-4095"
+            }
+          ],
+          "binding": [
+            {
+              "direction": "snat",
+              "name": "LAB_PAT",
+              "pool": "LAB_POOL"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-nat44-twice-id": {
+    "native_sha256": "e827f0fb46ef1f9a1682d5f1714d7ccebc850cb7ece98ccb043041dbd9ee3539",
+    "statements": 2,
+    "syntax_sha256": "bd0fbde1d33bb16d0a921f4609a1b8cbf4afade39ed95e9b951b94b4725696db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "sonic",
+          "static-mapping": [
+            {
+              "direction": "snat",
+              "global-address": "198.51.100.51",
+              "local-address": "192.0.2.51",
+              "position": 1,
+              "twice-nat-id": 31
+            },
+            {
+              "direction": "dnat",
+              "global-address": "198.51.100.52",
+              "local-address": "192.0.2.52",
+              "position": 2,
+              "twice-nat-id": 31
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-nat44-two-protocols": {
+    "native_sha256": "cdc3d24e9946e23bb9c351ce29a9df830801587600fdc56302e34e458eba6299",
+    "statements": 2,
+    "syntax_sha256": "0edb4561736d16c23627a45d5d6a88a6efcefb7a0dd10a176f77b0ba5372fa21",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "sonic",
+          "static-mapping": [
+            {
+              "direction": "dnat",
+              "global-address": "198.51.100.44",
+              "global-port": 8443,
+              "local-address": "192.0.2.44",
+              "local-port": 443,
+              "position": 1,
+              "protocol": "tcp"
+            },
+            {
+              "direction": "dnat",
+              "global-address": "198.51.100.44",
+              "global-port": 8443,
+              "local-address": "192.0.2.45",
+              "local-port": 443,
+              "position": 2,
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-nd-ra-options": {
     "native_sha256": "3f0f36ac515d61f6bf1ab656f164a0c02952e1e071e28efdac4897f462e58e37",

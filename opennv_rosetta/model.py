@@ -88,6 +88,7 @@ def validate(candidate):
         dhcp_relay,
         eigrp,
         fhrp,
+        nat44,
         neighbor_discovery,
         ospfv3,
         sonic_frr,
@@ -109,6 +110,7 @@ def validate(candidate):
     from .route_map import validate_maps
     from .switching import allowed_vlans
 
+    nat44.validate(device)
     validate_management(system)
     if "aaa-servers" in device:
         from .aaa_servers import from_candidate
@@ -388,6 +390,8 @@ def merge(candidate, running):
             modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
             if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):
                 raise ConfigError("Cannot merge different routing process profiles")
+        if member in {"nat44", "nat44-role"} and old != new:
+            raise ConfigError("Review replacement of NAT44 policy separately")
         if member == "aaa-servers" and old != new:
             raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):

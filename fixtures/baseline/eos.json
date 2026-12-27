@@ -1031,7 +1031,45 @@
     "native_sha256": "cd93219fb7f4e05846830c6fbd36919d75205d0997fef162c410df3dbb00b4ee",
     "statements": 4,
     "syntax_sha256": "b61a9d9117abc1b986f00dd00daa7926d3f621f90c56275997bc220222daedaf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-NAT-SOURCES",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAB-NAT-SOURCES",
+              "eos-profile": "LAB-PAT",
+              "overload": true,
+              "position": 1
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-eapi-https": {
     "native_sha256": "4d224d5d8ee5454913ba9771e7d04a93f79617709eb2810936cc5b09ea701bd2",

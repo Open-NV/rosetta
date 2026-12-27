@@ -18,6 +18,7 @@ from . import (
     fhrp,
     filter_native,
     management,
+    nat44,
     neighbor_discovery,
     ospf,
     ospfv3,
@@ -119,6 +120,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             lines.append(" description " + cfg["description"])
         if "dot1q" in cfg:
             lines.append(encapsulation.render(os, cfg))
+        if "nat44-role" in cfg:
+            lines.append(" ip nat " + cfg["nat44-role"]["side"])
         lines.extend(acl.attachments(os, cfg))
         if "cdp-enabled" in cfg:
             if os not in management.CDP:
@@ -525,6 +528,11 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    translation = device.get("nat44")
+    if (translation and translation["profile"] != platform) or any(
+        role["profile"] != platform for row in args[1] if (role := row["config"].get("nat44-role"))
+    ):
+        raise ConfigError("NAT44 requires the original profile")
     template_data = args[3].get("bgp", {}).get("peer-templates")
     if template_data and template_data["profile"] != platform:
         raise ConfigError("BGP templates require the original platform")
@@ -606,6 +614,18 @@ def translate(platform, candidate):
         ) + _vyos(*args)
     else:
         result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists)
+    if translation:
+        if platform == "sonic":
+            result = (
+                json.dumps(
+                    {**json.loads(result), **nat44.config_db(translation)},
+                    indent=2,
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+        else:
+            result += "".join(line + "\n" for line in nat44.lines(translation))
     if aaa := device.get("aaa-servers"):
         aaa_native = aaa_servers.render(platform, aaa)
         if platform == "sonic":

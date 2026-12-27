@@ -1265,5 +1265,26 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "assumption": "VyOS rolling, IPv6 unicast iBGP client under the IPv6 AF. The client/reflector must be iBGP and the IPv6 session must be independently reachable.",
     "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '2001:db8:100::3' remote-as '64512'\nset protocols bgp neighbor '2001:db8:100::3' address-family ipv6-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-nat44-dnat-tcp",
+    "feature": "nat44",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "Rolling VyOS. TCP requests arriving on eth1 for a documentation address are translated to an internal host. Interface addresses, route, return path and forward firewall policy must be supplied separately.",
+    "native": "set nat destination rule 120 description 'Synthetic HTTPS endpoint'\nset nat destination rule 120 inbound-interface name eth1\nset nat destination rule 120 destination address 198.51.100.41\nset nat destination rule 120 protocol tcp\nset nat destination rule 120 destination port 8443\nset nat destination rule 120 translation address 192.0.2.41\nset nat destination rule 120 translation port 443\n"
+  },
+  {
+    "id": "vyos-nat44-snat-pinned-host",
+    "feature": "nat44",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "Single inside host with a fixed egress address. The alias on eth1 and upstream routing are external. Verify no unexpected matches for other sources.",
+    "native": "set nat source rule 31 outbound-interface name eth1\nset nat source rule 31 source address 192.0.2.31\nset nat source rule 31 translation address 198.51.100.31\n"
+  },
+  {
+    "id": "vyos-nat44-paired-loopback",
+    "feature": "nat44",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "Hairpin NAT on one inside subnet. Destination and source use separate rule namespaces. Assume eth2 is the client and server LAN, the gateway supports masquerade, return traffic uses this router and firewall policy permits the flow. Check packet tracing for unintended SNAT of direct traffic.",
+    "native": "set nat destination rule 151 inbound-interface name eth2\nset nat destination rule 151 destination address 198.51.100.44\nset nat destination rule 151 destination port 443\nset nat destination rule 151 protocol tcp\nset nat destination rule 151 translation address 192.0.2.44\nset nat source rule 151 outbound-interface name eth2\nset nat source rule 151 source address 192.0.2.0/24\nset nat source rule 151 destination address 192.0.2.44\nset nat source rule 151 destination port 443\nset nat source rule 151 protocol tcp\nset nat source rule 151 translation address masquerade\n"
   }
 ]

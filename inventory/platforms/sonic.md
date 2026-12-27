@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **59** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **60** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -146,7 +146,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | P | [local-readback 356](#source-356) · [local-readback 366](#source-366) · [local-readback 367](#source-367) · [local-readback 368](#source-368) · [local-readback 369](#source-369) | — | [Strict 5](../../fixtures/research/sonic.json#L1207) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | [local-readback 247](#source-247) | — | [Inspect 1](../../fixtures/research/sonic.json#L472) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | [local-readback 248](#source-248) · [local-readback 249](#source-249) | [Path](../schema/search.md#match-sonic-nat44) | [Inspect 2](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | [local-readback 248](#source-248) · [local-readback 249](#source-249) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |

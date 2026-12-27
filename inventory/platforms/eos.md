@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **53** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **54** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -145,7 +145,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | [Path](../schema/search.md#match-eos-anycast-gateway) | [Inspect 1](../../fixtures/research/eos.json#L1088) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | — | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |

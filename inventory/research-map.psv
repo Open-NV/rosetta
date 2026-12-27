@@ -1465,3 +1465,16 @@ iosxe-sdwan-bgp-service-vpn-limit-and-omp|Prefix limits
 iosxe-sdwan-bgp-ipv6-service-vpn-limit|Prefix limits
 iosxe-sdwan-bgp-default-ipv4-af-limit-community|Prefix limits
 iosxe-sdwan-peer-group-limit-af|Templates
+ios-nat44-pool-pat|NAT44
+ios-nat44-static-two-ports|NAT44
+ios-nat44-host-only|NAT44
+iosxe-nat44-pool-pat|NAT44
+iosxe-nat44-static-two-ports|NAT44
+iosxe-nat44-host-only|NAT44
+vyos-nat44-dnat-tcp|NAT44
+vyos-nat44-snat-pinned-host|NAT44
+vyos-nat44-paired-loopback|NAT44
+sonic-nat44-two-protocols|NAT44
+sonic-nat44-pool-pat|NAT44
+sonic-nat44-disabled-timeouts|NAT44
+sonic-nat44-twice-id|NAT44

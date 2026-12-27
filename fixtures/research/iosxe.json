@@ -1454,5 +1454,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
     "assumption": "Autonomous IOS XE. LAB-SITE inherits the inbound policy at sequence 20. Its outbound policy is local to the child template. Both route maps must already exist. Verify effective policy and ordering on the intended release. No peer-group membership.",
     "native": "router bgp 64512\n template peer-policy LAB-BASE\n  route-map LAB-IN in\n exit-peer-policy\n template peer-policy LAB-SITE\n  inherit peer-policy LAB-BASE 20\n  route-map LAB-OUT out\n exit-peer-policy\n neighbor 192.0.2.172 remote-as 64514\n address-family ipv4 unicast\n  neighbor 192.0.2.172 activate\n  neighbor 192.0.2.172 inherit peer-policy LAB-SITE\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-nat44-pool-pat",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Synthetic routed inside subnet. The numbered standard ACL feeds the PAT pool. Verify inside and outside placement, public pool reachability, address exclusions, license and available port capacity on the intended build.",
+    "native": "access-list 15 permit 192.0.2.0 0.0.0.255\nip nat pool LAB-EDGE 198.51.100.17 198.51.100.29 netmask 255.255.255.240\nip nat inside source list 15 pool LAB-EDGE overload\n"
+  },
+  {
+    "id": "iosxe-nat44-static-two-ports",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "Two different protocols share a synthetic global address. TCP remaps the port. UDP retains the original port. No interface roles or firewall permissions implicit. Test transport separation and unsolicited inbound handling with isolated traffic.",
+    "native": "ip nat inside source static tcp 192.0.2.15 443 198.51.100.15 8443\nip nat inside source static udp 192.0.2.16 5300 198.51.100.15 5300\n"
+  },
+  {
+    "id": "iosxe-nat44-host-only",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html",
+    "assumption": "One-to-one inside source translation for an isolated test subnet. Verify return routing, interface roles, ARP and existing mappings independently. No port overloading intended.",
+    "native": "ip nat inside source static 192.0.2.18 198.51.100.18\n"
   }
 ]

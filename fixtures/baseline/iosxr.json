@@ -1936,7 +1936,28 @@
     "native_sha256": "6a759c6a33060cbef4ea08ceaa3164c3c00946801b752f68480df90c96d7f46a",
     "statements": 5,
     "syntax_sha256": "ab35da7a7e85cec2a632beea1aa12bdcb208735b4d1d7b667c32306b036a4cc9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "preferred-active": "0/1/CPU0",
+              "service-type-name": "LAB-NAT44",
+              "vrf-map": [
+                {
+                  "address-pool": "198.51.100.0/28",
+                  "inside-vrf": "LAB-IN",
+                  "outside-service-app": "ServiceApp2",
+                  "outside-vrf": "LAB-OUT"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-nat64-stateful-pools": {
     "native_sha256": "2841de7652fc8af160d562d66109bda63ac636fe77fb82b0560b3dae78387b87",

@@ -47,6 +47,7 @@ iosxe,research,iosxe-bgp-vrf-prefix-limit-restart,bgp-vrf,1
 iosxe,research,iosxe-explicit-deny-sequence,route-map-prefix-list,1
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
 iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
+iosxe,research,iosxe-nat-overload,nat-egress-interface,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,2
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
@@ -131,9 +132,13 @@ iosxr,typed,vrf,interface-vrf,1
 iosxr,research,iosxr-bgp-ipv4-ibgp-reflector-client-policy,bgp-route-policy,1
 iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
+iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
+iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
 iosxr,research,iosxr-v4-destination-local-preference,route-policy-prefix-set,1
 iosxr,research,iosxr-v6-destination-community,route-policy-prefix-set,1
+iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-inside-vrf,1
+iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-outside-vrf,1
 eos,typed,aclbind-ipv4-in,interface-acl,1
 eos,typed,aclbind-ipv4-out,interface-acl,1
 eos,typed,aclbind-ipv6-in,interface-acl,1
@@ -180,5 +185,11 @@ vyos,typed,dhcp-relay-profile,dhcp-relay-listen-interface,1
 vyos,typed,dhcp-relay-profile,dhcp-relay-upstream-interface,1
 vyos,research,vyos-explicit-deny-sequence,route-map-prefix-list,1
 vyos,research,vyos-macsec-software-traffic,macsec-source-interface,1
+vyos,research,vyos-more-source-pool,nat-interface,1
+vyos,research,vyos-nat44-dnat-tcp,nat-interface,1
+vyos,research,vyos-nat44-paired-loopback,nat-interface,1
+vyos,research,vyos-nat44-paired-loopback,nat-interface,2
+vyos,research,vyos-nat44-snat-pinned-host,nat-interface,1
+vyos,research,vyos-source-nat,nat-interface,1
 vyos,research,vyos-v4-local-preference,route-map-prefix-list,1
 vyos,research,vyos-v6-add-community,route-map-prefix-list,1

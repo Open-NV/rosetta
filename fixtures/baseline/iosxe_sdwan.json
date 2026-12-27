@@ -2295,7 +2295,65 @@
     "native_sha256": "a366bb5fd610c48925cc863d7b96389670753c016be4f3b83a479667982fc965",
     "statements": 7,
     "syntax_sha256": "dedd1eb0e071132a080057057537996540141ffd437a30482f354049930536b3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "10.10.10.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-NAT",
+              "platform": "iosxe_sdwan",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet3",
+                "nat44-role": {
+                  "profile": "iosxe_sdwan",
+                  "side": "inside"
+                }
+              },
+              "name": "GigabitEthernet3"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "nat44-role": {
+                  "profile": "iosxe_sdwan",
+                  "side": "outside"
+                }
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAB-NAT",
+              "interface": "GigabitEthernet1",
+              "overload": true,
+              "position": 1
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-ospf": {
     "native_sha256": "2b3d90386124cfc325b8e0f6db2923edd60cc59ec3ea13aebad8af7fbe5385ba",

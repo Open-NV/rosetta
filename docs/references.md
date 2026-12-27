@@ -39,6 +39,7 @@ The checker covers these references.
 
 - BGP template route maps, update-source interfaces and EOS neighbor route maps.
 - RADIUS and TACACS+ server and group VRFs.
+- NAT44 IPv4 ACLs, pools, egress and matching interfaces, and CGN VRFs.
 - MACsec policy references and VyOS MACsec source interfaces. Key chains and
   key material remain external.
 

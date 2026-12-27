@@ -451,7 +451,7 @@ module opennv-rosetta {
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
-            enum vpc; enum interface-vlan; enum dhcp; enum macsec;
+            enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
             enum telemetry; enum nxapi; enum lldp; enum bfd;
           }
@@ -802,6 +802,11 @@ module opennv-rosetta {
             type enumeration { enum must-secure; enum should-secure; enum must-not-secure; }
             description "Classic IOS authentication linksec policy.";
           }
+          container nat44-role {
+            presence "NAT side of this interface.";
+            leaf profile { type cli-profile; mandatory true; }
+            leaf side { type enumeration { enum inside; enum outside; } mandatory true; }
+          }
           container vyos-macsec {
             presence "A VyOS logical MACsec interface without secret material.";
             leaf source-interface {
@@ -881,6 +886,88 @@ module opennv-rosetta {
           leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
           leaf name { type identifier; }
           leaf enabled { type boolean; }
+        }
+      }
+    }
+    container nat44 {
+      presence "Explicit IPv4 address translation rules, grouped by native profile.";
+      leaf profile { type cli-profile; mandatory true; }
+      container timeouts {
+        presence "SONiC NAT_GLOBAL Values row.";
+        leaf admin-mode { type enumeration { enum enabled; enum disabled; } }
+        leaf nat-timeout { type uint32 { range "300..432000"; } units seconds; }
+        leaf nat-tcp-timeout { type uint32 { range "300..432000"; } units seconds; }
+        leaf nat-udp-timeout { type uint16 { range "120..600"; } units seconds; }
+      }
+      list address-pool {
+        key "name";
+        ordered-by user;
+        leaf name { type identifier; }
+        leaf first { type ip-literal; mandatory true; }
+        leaf last { type ip-literal; }
+        leaf prefix-length { type uint8 { range "1..32"; } }
+        leaf netmask { type ip-literal; }
+        leaf ports { type string { length "1..11"; } }
+      }
+      list static-mapping {
+        key "position";
+        ordered-by user;
+        leaf position { type uint32; }
+        leaf local-address { type ip-literal; mandatory true; }
+        leaf global-address { type ip-literal; mandatory true; }
+        leaf protocol { type enumeration { enum tcp; enum udp; } }
+        leaf local-port { type uint16 { range "1..65535"; } }
+        leaf global-port { type uint16 { range "1..65535"; } }
+        leaf direction { type enumeration { enum snat; enum dnat; } }
+        leaf twice-nat-id { type uint16 { range "1..9999"; } }
+      }
+      list dynamic-mapping {
+        key "position";
+        ordered-by user;
+        leaf position { type uint32; }
+        leaf access-list { type identifier; mandatory true; }
+        choice translation {
+          mandatory true;
+          leaf pool { type identifier; }
+          leaf interface { type identifier; }
+          leaf eos-profile { type identifier; }
+        }
+        leaf overload { type boolean; must ". = 'true'"; }
+      }
+      list binding {
+        key "name";
+        leaf name { type identifier; }
+        leaf pool { type identifier; mandatory true; }
+        leaf direction { type enumeration { enum snat; enum dnat; } }
+        leaf twice-nat-id { type uint16 { range "1..9999"; } }
+      }
+      list translation-rule {
+        key "direction number";
+        ordered-by user;
+        leaf direction { type enumeration { enum source; enum destination; } }
+        leaf number { type uint32 { range "1..999999"; } }
+        leaf description { type string { length "1..128"; } }
+        leaf inbound-interface { type identifier; }
+        leaf outbound-interface { type identifier; }
+        leaf source-address { type string { length "1..18"; } }
+        leaf destination-address { type string { length "1..18"; } }
+        leaf destination-port { type uint16 { range "1..65535"; } }
+        leaf protocol { type enumeration { enum tcp; enum udp; } }
+        leaf translation-address { type string { length "1..31"; } mandatory true; }
+        leaf translation-port { type uint16 { range "1..65535"; } }
+      }
+      list cgn-service {
+        key "name";
+        leaf name { type identifier; }
+        leaf preferred-active { type string { pattern '[0-9]+/[0-9]+/CPU[0-9]+'; } }
+        leaf service-type-name { type identifier; mandatory true; }
+        list vrf-map {
+          key "inside-vrf";
+          min-elements 1;
+          leaf inside-vrf { type identifier; }
+          leaf outside-vrf { type identifier; mandatory true; }
+          leaf outside-service-app { type identifier; }
+          leaf address-pool { type prefix; mandatory true; }
         }
       }
     }

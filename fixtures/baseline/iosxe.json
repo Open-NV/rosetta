@@ -2051,7 +2051,139 @@
     "native_sha256": "6f0da450ea49aa409ef90c578461be10d03127c3f08114488058f7c5126b84ad",
     "statements": 3,
     "syntax_sha256": "bfb368758b4223ff8adf79187d2c5dfe483f4cb82589c5b28a228903a202d20a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "10.20.0.0",
+                    "wildcard": "0.0.255.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-NAT",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "nat44": {
+          "dynamic-mapping": [
+            {
+              "access-list": "LAB-NAT",
+              "interface": "GigabitEthernet0/0/1",
+              "overload": true,
+              "position": 1
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-nat44-host-only": {
+    "native_sha256": "173721e43b0bbc54fbc174c72b41edddfba4751c506c5ff51e325f37bd7d7c75",
+    "statements": 1,
+    "syntax_sha256": "77146fe7bdc566f6e4f8bfd8756312751b8fd0b191890b887de883fa24e81484",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "iosxe",
+          "static-mapping": [
+            {
+              "global-address": "198.51.100.18",
+              "local-address": "192.0.2.18",
+              "position": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-nat44-pool-pat": {
+    "native_sha256": "cbc7402cce05bb6f4e1a160597fdba000f98e9c7fd8839cd35bd8ec99938364e",
+    "statements": 3,
+    "syntax_sha256": "57cda1ebb48365938510f590937f4e5b88703b2029331e7d0dff14f414049482",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "15",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "nat44": {
+          "address-pool": [
+            {
+              "first": "198.51.100.17",
+              "last": "198.51.100.29",
+              "name": "LAB-EDGE",
+              "netmask": "255.255.255.240"
+            }
+          ],
+          "dynamic-mapping": [
+            {
+              "access-list": "15",
+              "overload": true,
+              "pool": "LAB-EDGE",
+              "position": 1
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-nat44-static-two-ports": {
+    "native_sha256": "3664b710466383d67e54992731db17ab02dba4c85af013c082e5009d026e7dde",
+    "statements": 2,
+    "syntax_sha256": "8a2395fe9c7d37f5bd331b835336b29fc93d7b0dad5a7df0e7027f4f02d960bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "nat44": {
+          "profile": "iosxe",
+          "static-mapping": [
+            {
+              "global-address": "198.51.100.15",
+              "global-port": 8443,
+              "local-address": "192.0.2.15",
+              "local-port": 443,
+              "position": 1,
+              "protocol": "tcp"
+            },
+            {
+              "global-address": "198.51.100.15",
+              "global-port": 5300,
+              "local-address": "192.0.2.16",
+              "local-port": 5300,
+              "position": 2,
+              "protocol": "udp"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-nat64-prefix": {
     "native_sha256": "ae53918d78928901a87dcce5d24d4881bbbaaf1657a588346f91a68f31cc4f45",

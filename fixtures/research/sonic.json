@@ -1286,5 +1286,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang",
     "assumption": "Pinned SONiC BGP_NEIGHBOR_AF common leaf rrclient is boolean. The IPv6 AF and iBGP ASN are explicit. Platform routing-framework support and peer transport reachability remain to verify.",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.1\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:100::3\": {\n      \"asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR_AF\": {\n    \"default|2001:db8:100::3|ipv6_unicast\": {\n      \"admin_status\": \"up\",\n      \"rrclient\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat44-two-protocols",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md",
+    "assumption": "Community CONFIG_DB. Separate upper-case TCP and UDP keys share a global endpoint. Verify orchestration and ASIC entries. No forwarding claim.",
+    "native": "{\n  \"STATIC_NAPT\": {\n    \"198.51.100.44|TCP|8443\": {\n      \"local_ip\": \"192.0.2.44\",\n      \"local_port\": \"443\",\n      \"nat_type\": \"dnat\"\n    },\n    \"198.51.100.44|UDP|8443\": {\n      \"local_ip\": \"192.0.2.45\",\n      \"local_port\": \"443\",\n      \"nat_type\": \"dnat\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat44-pool-pat",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
+    "assumption": "Community SONiC NAT pool with bounded port range. A binding names this pool. Zone, selection and hardware eligibility must be checked before use. No ACL attachment is inferred.",
+    "native": "{\n  \"NAT_POOL\": {\n    \"LAB_POOL\": {\n      \"nat_ip\": \"198.51.100.64-198.51.100.71\",\n      \"nat_port\": \"1024-4095\"\n    }\n  },\n  \"NAT_BINDINGS\": {\n    \"LAB_PAT\": {\n      \"nat_pool\": \"LAB_POOL\",\n      \"nat_type\": \"snat\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat44-disabled-timeouts",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
+    "assumption": "SONiC NAT_GLOBAL with disabled administration and explicit timers at model boundaries. Test the admin transition and daemon rollback independently. Preserve the string encoding.",
+    "native": "{\n  \"NAT_GLOBAL\": {\n    \"Values\": {\n      \"admin_mode\": \"disabled\",\n      \"nat_timeout\": \"300\",\n      \"nat_tcp_timeout\": \"432000\",\n      \"nat_udp_timeout\": \"120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-nat44-twice-id",
+    "feature": "nat44",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
+    "assumption": "Static source and destination translations use the same twice NAT ID. Verify source and destination zones, session creation in both directions and actual hardware support separately.",
+    "native": "{\n  \"STATIC_NAT\": {\n    \"198.51.100.51\": {\n      \"local_ip\": \"192.0.2.51\",\n      \"nat_type\": \"snat\",\n      \"twice_nat_id\": \"31\"\n    },\n    \"198.51.100.52\": {\n      \"local_ip\": \"192.0.2.52\",\n      \"nat_type\": \"dnat\",\n      \"twice_nat_id\": \"31\"\n    }\n  }\n}\n"
   }
 ]

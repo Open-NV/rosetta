@@ -56,6 +56,29 @@ def check_references(
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
 
+    translation = device.get("nat44", {})
+    pools = {r["name"] for r in translation.get("address-pool", [])}
+    for index, mapping in enumerate(translation.get("dynamic-mapping", []), 1):
+        ref(
+            "nat-access-list",
+            index,
+            (translation["profile"], "ipv4", mapping["access-list"]) in acl_definitions,
+        )
+        if "pool" in mapping:
+            ref("nat-address-pool", index, mapping["pool"] in pools)
+        if "interface" in mapping:
+            ref("nat-egress-interface", index, mapping["interface"] in interface_names)
+    for index, binding in enumerate(translation.get("binding", []), 1):
+        ref("nat-address-pool", index, binding["pool"] in pools)
+    for index, rule in enumerate(translation.get("translation-rule", []), 1):
+        for key in ("inbound-interface", "outbound-interface"):
+            if key in rule:
+                ref("nat-interface", index, rule[key] in interface_names)
+    for index, service in enumerate(translation.get("cgn-service", []), 1):
+        for mapping in service["vrf-map"]:
+            for key in ("inside-vrf", "outside-vrf"):
+                ref("nat-" + key, index, mapping[key] in vrfs)
+
     position = 0
     for route_map in policy.get("route-map", []):
         for statement in route_map.get("statement", []):
