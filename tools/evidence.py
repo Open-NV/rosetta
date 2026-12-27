@@ -43,6 +43,8 @@ VECTOR_FEATURE = {
     "trunk": "Trunk VLANs",
     "static": "Static routes",
     "bgp": "Neighbors",
+    "peertimers": "Timers and restart",
+    "multihop": "Session protection",
     "origination": "Origination",
     "policy": "Policy attachment",
     "system": "Mode and onboarding",

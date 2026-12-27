@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **76** have primary examples, **46** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **78** have primary examples, **48** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -139,7 +139,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxe-neighbor-discovery) | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2077) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-dhcp-server) | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L2944) · [Strict 1](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | — | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L3051) · [Strict 1](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | [Path](../schema/search.md#match-iosxe-dhcpv6) | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-fhrp-hsrp) | [Vector 4](../../fixtures/typed/iosxe.json#L1199) · [Strict 2](../../fixtures/research/iosxe.json#L381) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -183,11 +183,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbors | V | — | [Path](../schema/search.md#match-iosxe-neighbors) | [Vector 3](../../fixtures/typed/iosxe.json#L2771) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Strict 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
-| Session protection | V | — | — | — | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/iosxe.json#L2889) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L2869) | TTL security, multihop, password reference, update source and allowed AS |
+| Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxe.json#L2843) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/iosxe.json#L2996) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | [Path](../schema/search.md#match-iosxe-prefix-limits) | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L2843) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Origination | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L2950) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | [Path](../schema/search.md#match-iosxe-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |

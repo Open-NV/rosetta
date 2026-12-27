@@ -50,7 +50,26 @@
     "native_sha256": "6e01397b5e4f28551deed93b52b1cfb890780a813a6455a9002f9f493d629613",
     "statements": 3,
     "syntax_sha256": "b1512f0fa7bb0b01ac360488aad4632b1652a593617a032a920878013ab02ddf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64532
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.9",
+                "config": {
+                  "ebgp-multihop": 2,
+                  "remote-as": 64533
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-bgp-max": {
     "native_sha256": "c791d434ee66da932d50b78040d0dde346dfd61e0d446c1c6f2fd0a56d93aa1e",
@@ -68,7 +87,27 @@
     "native_sha256": "a636eae5e152553758324f07b6ab03cd4e0120adbbda840bd5d7d53d4bb1dd78",
     "statements": 3,
     "syntax_sha256": "4f970ecb70b263191acb20f5693f668d4e25393690a26ba69b920819e1cc2970",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64532
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "hold-time": 45,
+                  "keepalive": 15,
+                  "remote-as": 64533
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-bgp-restart": {
     "native_sha256": "7343475895fed99959b48e5e074ac30849c2eebfe32af16cab353d846b3b7817",

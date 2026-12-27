@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **59** have primary examples, **37** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **61** have primary examples, **39** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | — | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1809) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2701) · [Strict 1](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2808) · [Strict 1](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-fhrp-hsrp) | [Vector 4](../../fixtures/typed/nxos.json#L1131) · [Strict 3](../../fixtures/research/nxos.json#L360) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -184,11 +184,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbors | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-neighbors) | [Vector 3](../../fixtures/typed/nxos.json#L2583) · [Inspect 2](../../fixtures/research/nxos.json#L38) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | — | — | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [documented 17](#source-17) | — | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
-| Session protection | V | — | — | — | TTL security, multihop, password reference, update source and allowed AS |
-| Timers and restart | V | — | — | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
+| Session protection | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L2681) | TTL security, multihop, password reference, update source and allowed AS |
+| Timers and restart | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2655) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | — | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2655) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Origination | V | — | — | [Vector 2](../../fixtures/typed/nxos.json#L2762) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | — | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |

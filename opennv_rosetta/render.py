@@ -21,7 +21,7 @@ from . import (
     sonic_vxlan,
     xr_gateway,
 )
-from .bgp import PEER_ACTIVATION, network_line, render_families, render_vrf_families
+from .bgp import PEER_ACTIVATION, network_line, render_families, render_vrf_families, session_lines
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
 from .macsec import policy_lines
@@ -206,6 +206,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.extend([f" neighbor {name}", f"  remote-as {asn}"])
             else:
                 lines.append(f" neighbor {name} remote-as {asn}")
+            lead = "  " if xr or os == "nxos" else f" neighbor {name} "
+            lines.extend(session_lines(peer["config"], lead))
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
         lines.append("!")
@@ -263,6 +265,17 @@ def _vyos(system, interfaces, vlans, routing):
             lines.append(
                 f"set protocols bgp neighbor {peer['address']} remote-as {peer['config']['remote-as']}"
             )
+            cfg = peer["config"]
+            base = f"set protocols bgp neighbor {peer['address']} "
+            if "description" in cfg:
+                lines.append(base + f"description '{cfg['description']}'")
+            for leaf, native in (
+                ("ebgp-multihop", "ebgp-multihop"),
+                ("keepalive", "timers keepalive"),
+                ("hold-time", "timers holdtime"),
+            ):
+                if leaf in cfg:
+                    lines.append(base + f"{native} {cfg[leaf]}")
     return "".join(line + "\n" for line in lines)
 
 
@@ -316,9 +329,19 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, ov
             fields["router_id"] = cfg["router-id"]
         result["BGP_GLOBALS"] = {"default": fields}
         for peer in bgp.get("neighbor", []):
-            result.setdefault("BGP_NEIGHBOR", {})["default|" + peer["address"]] = {
-                "asn": str(peer["config"]["remote-as"])
-            }
+            cfg = peer["config"]
+            values = {"asn": str(cfg["remote-as"])}
+            for leaf, native in (
+                ("description", "name"),
+                ("keepalive", "keepalive"),
+                ("hold-time", "holdtime"),
+                ("ebgp-multihop", "ebgp_multihop_ttl"),
+            ):
+                if leaf in cfg:
+                    values[native] = str(cfg[leaf])
+            if "ebgp-multihop" in cfg:
+                values["ebgp_multihop"] = "true"
+            result.setdefault("BGP_NEIGHBOR", {})["default|" + peer["address"]] = values
     if vxlan := overlays.get("vxlan"):
         typed = sonic_vxlan.from_candidate(
             vxlan,

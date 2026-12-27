@@ -13,3 +13,20 @@ Source references:
 - [Cisco IOS XE IP Routing Configuration Guide: Configuring a Basic BGP Network](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html)
 
 These mappings model configuration syntax, not BGP operational state. Platform release, device mode, VRF existence, interface membership, and route-map dependencies still need validation against the target. Translation between cEdge and autonomous profiles is rejected when the source row carries profile-specific semantics, so a service-VPN OMP rule is never flattened into an autonomous VRF.
+
+## Neighbor sessions
+
+The default BGP instance has independent neighbor descriptions, keepalive and hold timers in seconds and explicit eBGP hop counts. These settings can also appear on modeled IOS-family VRF peers. Under the common profile, timers on CLI targets require both values. SONiC and VyOS can preserve an individual timer without supplying an implicit value for the other one. The SONiC profile requires the generic default-VRF neighbor key and an enabled multihop flag paired with an explicit TTL.
+
+This subset leaves zero keepalive, minimum hold-time, passwords, template inheritance, BFD interactions and dynamic neighbors outside the common session option mapping. Release-specific limits remain relevant. An eBGP hop count permits reaching a peer beyond the directly connected segment. It provides no authentication or TTL security guarantee.
+
+Sources for these [offline vectors](../fixtures/typed/) include the following native references. The peer state and negotiated parameters require separate observation.
+
+- [ios](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp4.html)
+- [iosxe](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html)
+- [iosxr](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp.html)
+- [nxos](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-basic-bgp-101x.html)
+- [eos](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp)
+- [vyos](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html)
+- [iosxe_sdwan](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html)
+- [sonic](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-common.yang)

@@ -1240,6 +1240,50 @@ def vectors(platform):
                 }
             },
         )
+    # Each representation is independent of the translator and parser.
+    for number, (peer, keep, hold, hops) in enumerate(
+        [
+            ("192.0.2.2", 10, 30, None),
+            ("192.0.2.18", 30, 90, 2),
+            ("2001:db8:20::2", 20, 60, 8),
+            ("203.0.113.2", 60, 180, 255),
+        ]
+    ):
+        label = f"TRANSIT LAB {number}"
+        config = {"remote-as": 64513, "description": label, "keepalive": keep, "hold-time": hold}
+        fields = {"asn": "64513", "name": label, "keepalive": str(keep), "holdtime": str(hold)}
+        peer_cmd = f"set protocols bgp neighbor {peer} "
+        vyos_lines = [
+            "set protocols bgp system-as 64512",
+            peer_cmd + f"description '{label}'",
+            peer_cmd + "remote-as 64513",
+            peer_cmd + f"timers keepalive {keep}",
+            peer_cmd + f"timers holdtime {hold}",
+        ]
+        cli_lines = [f"description {label}", "remote-as 64513", f"timers {keep} {hold}"]
+        if hops is not None:
+            cli_lines.append(f"ebgp-multihop {hops}")
+            vyos_lines.append(peer_cmd + f"ebgp-multihop {hops}")
+            fields.update(ebgp_multihop="true", ebgp_multihop_ttl=str(hops))
+            config["ebgp-multihop"] = hops
+        if xr or platform == "nxos":
+            cli = [f" neighbor {peer}"] + ["  " + line for line in cli_lines]
+        else:
+            cli = [f" neighbor {peer} " + line for line in cli_lines]
+        db = {
+            "BGP_GLOBALS": {"default": {"local_asn": "64512"}},
+            "BGP_NEIGHBOR": {"default|" + peer: fields},
+        }
+        yield case(
+            ("peertimers" if hops is None else "multihop") + f"-{number}",
+            choose("router bgp 64512\n" + "\n".join(cli), "\n".join(vyos_lines), db),
+            routing={
+                "bgp": {
+                    "config": {"local-as": 64512},
+                    "neighbor": [{"address": peer, "config": config}],
+                }
+            },
+        )
     if platform != "sonic":
         for version, prefix in [(4, "192.0.2.0/24"), (6, "2001:db8:1::/48")]:
             family = f"ipv{version}-unicast"

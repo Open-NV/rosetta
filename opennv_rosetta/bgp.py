@@ -3,11 +3,43 @@
 import re
 from ipaddress import ip_network
 
-from .model import ConfigError, ip
+from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 PEER_ACTIVATION = IOS | {"eos"}
 VRF_AFI_PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
+
+
+def session_options(command):
+    """Commands shared by supported flat and hierarchical CLI neighbors."""
+    if m := re.fullmatch(r"timers ([0-9]{1,5}) ([0-9]{1,5})", command):
+        return {"keepalive": int(m[1]), "hold-time": int(m[2])}
+    if m := re.fullmatch(r"ebgp-multihop ([0-9]{1,3})", command):
+        return {"ebgp-multihop": int(m[1])}
+    if m := re.fullmatch(r"description (.+)", command):
+        return {"description": text_value(m[1])}
+    return {}
+
+
+def session_lines(config, lead):
+    if "description" in config:
+        yield lead + "description " + config["description"]
+    if "ebgp-multihop" in config:
+        yield lead + f"ebgp-multihop {config['ebgp-multihop']}"
+    if ("hold-time" in config) != ("keepalive" in config):
+        raise ConfigError("CLI neighbor timers require an explicit pair")
+    if "keepalive" in config:
+        yield lead + f"timers {config['keepalive']} {config['hold-time']}"
+
+
+def validate_session(peer, local_as):
+    cfg = peer.get("config", {})
+    if not cfg.get("remote-as"):
+        raise ConfigError("BGP neighbor requires a remote AS")
+    if "description" in cfg:
+        text_value(cfg["description"])
+    if "ebgp-multihop" in cfg and cfg["remote-as"] == local_as:
+        raise ConfigError("eBGP multihop requires a distinct remote AS")
 
 
 def family_header(platform, command):
@@ -94,6 +126,7 @@ def render_vrf_families(platform, bgp):
             lead = f"  neighbor {peer['address']} "
             cfg = peer["config"]
             lines.append(lead + f"remote-as {cfg['remote-as']}")
+            lines.extend(session_lines(cfg, lead))
             for switch in ("activate", "next-hop-self"):
                 if cfg.get(switch):
                     lines.append(lead + switch)
@@ -113,6 +146,9 @@ def render_vrf_families(platform, bgp):
 
 
 def validate_bgp(bgp):
+    local_as = bgp.get("config", {}).get("local-as")
+    for peer in bgp.get("neighbor", []):
+        validate_session(peer, local_as)
     neighbors = {r["address"] for r in bgp.get("neighbor", [])}
     for prefix in bgp.get("config", {}).get("network", []):
         if ip(prefix, "network", 4) != prefix:
@@ -148,6 +184,7 @@ def validate_bgp(bgp):
             if ip(prefix, "network", version) != prefix:
                 raise ConfigError("Invalid VRF BGP address-family prefix")
         for peer in family.get("neighbor", []):
+            validate_session(peer, local_as)
             cfg = peer.get("config", {})
             if not cfg.get("remote-as") or any(
                 cfg.get(k) is False for k in ("activate", "next-hop-self")

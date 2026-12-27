@@ -1581,6 +1581,113 @@
     }
   },
   {
+    "id": "peertimers-0",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\",\n      \"holdtime\": \"30\",\n      \"keepalive\": \"10\",\n      \"name\": \"TRANSIT LAB 0\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 0",
+                  "keepalive": 10,
+                  "hold-time": 30
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-1",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.18\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"2\",\n      \"holdtime\": \"90\",\n      \"keepalive\": \"30\",\n      \"name\": \"TRANSIT LAB 1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.18",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 1",
+                  "keepalive": 30,
+                  "hold-time": 90,
+                  "ebgp-multihop": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-2",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:20::2\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"8\",\n      \"holdtime\": \"60\",\n      \"keepalive\": \"20\",\n      \"name\": \"TRANSIT LAB 2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:20::2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 2",
+                  "keepalive": 20,
+                  "hold-time": 60,
+                  "ebgp-multihop": 8
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-3",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|203.0.113.2\": {\n      \"asn\": \"64513\",\n      \"ebgp_multihop\": \"true\",\n      \"ebgp_multihop_ttl\": \"255\",\n      \"holdtime\": \"180\",\n      \"keepalive\": \"60\",\n      \"name\": \"TRANSIT LAB 3\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 3",
+                  "keepalive": 60,
+                  "hold-time": 180,
+                  "ebgp-multihop": 255
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "dhcp-relay-profile",
     "native": "{\n  \"DHCPV4_RELAY\": {\n    \"Vlan120\": {\n      \"agent_relay_mode\": \"discard\",\n      \"dhcpv4_servers\": \"192.0.2.53,192.0.2.54\",\n      \"max_hop_count\": 8\n    }\n  }\n}\n",
     "expected": {

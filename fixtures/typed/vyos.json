@@ -1355,6 +1355,113 @@
     }
   },
   {
+    "id": "peertimers-0",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.2 description 'TRANSIT LAB 0'\nset protocols bgp neighbor 192.0.2.2 remote-as 64513\nset protocols bgp neighbor 192.0.2.2 timers keepalive 10\nset protocols bgp neighbor 192.0.2.2 timers holdtime 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 0",
+                  "keepalive": 10,
+                  "hold-time": 30
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-1",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.18 description 'TRANSIT LAB 1'\nset protocols bgp neighbor 192.0.2.18 remote-as 64513\nset protocols bgp neighbor 192.0.2.18 timers keepalive 30\nset protocols bgp neighbor 192.0.2.18 timers holdtime 90\nset protocols bgp neighbor 192.0.2.18 ebgp-multihop 2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.18",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 1",
+                  "keepalive": 30,
+                  "hold-time": 90,
+                  "ebgp-multihop": 2
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-2",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 2001:db8:20::2 description 'TRANSIT LAB 2'\nset protocols bgp neighbor 2001:db8:20::2 remote-as 64513\nset protocols bgp neighbor 2001:db8:20::2 timers keepalive 20\nset protocols bgp neighbor 2001:db8:20::2 timers holdtime 60\nset protocols bgp neighbor 2001:db8:20::2 ebgp-multihop 8\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:20::2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 2",
+                  "keepalive": 20,
+                  "hold-time": 60,
+                  "ebgp-multihop": 8
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "multihop-3",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 203.0.113.2 description 'TRANSIT LAB 3'\nset protocols bgp neighbor 203.0.113.2 remote-as 64513\nset protocols bgp neighbor 203.0.113.2 timers keepalive 60\nset protocols bgp neighbor 203.0.113.2 timers holdtime 180\nset protocols bgp neighbor 203.0.113.2 ebgp-multihop 255\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.2",
+                "config": {
+                  "remote-as": 64513,
+                  "description": "TRANSIT LAB 3",
+                  "keepalive": 60,
+                  "hold-time": 180,
+                  "ebgp-multihop": 255
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "origination-ipv4",
     "native": "set protocols bgp system-as 64512\nset protocols bgp address-family ipv4-unicast network 192.0.2.0/24\n",
     "expected": {

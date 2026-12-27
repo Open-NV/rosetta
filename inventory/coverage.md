@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [127](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 44 | 0 | 34 |
-| iosxe | [140](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 44 | 0 | 37 |
-| iosxe_sdwan | [181](../fixtures/typed/iosxe_sdwan.json) | [72](../fixtures/research/iosxe_sdwan.json) | 53 | 0 | 34 |
-| nxos | [130](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 43 | 0 | 30 |
-| iosxr | [89](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
-| eos | [109](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 41 | 0 | 77 |
-| sonic | [83](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 37 | 0 | 40 |
-| vyos | [69](../fixtures/typed/vyos.json) | [99](../fixtures/research/vyos.json) | 37 | 0 | 70 |
+| ios | [131](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 44 | 0 | 34 |
+| iosxe | [144](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 44 | 0 | 37 |
+| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [72](../fixtures/research/iosxe_sdwan.json) | 53 | 0 | 34 |
+| nxos | [134](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 43 | 0 | 30 |
+| iosxr | [93](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
+| eos | [113](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 42 | 0 | 77 |
+| sonic | [87](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 37 | 0 | 40 |
+| vyos | [73](../fixtures/typed/vyos.json) | [99](../fixtures/research/vyos.json) | 38 | 0 | 70 |
 
 ## ios
 
@@ -405,7 +405,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-peer-template | templates | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-ipv6-family | address-families | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-gtsm | session-protection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-bgp-peer-timers | timers-and-restart | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-peer-timers | timers-and-restart | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-policy-attachment | policy-attachment | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-prefix-limit | prefix-limits | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-origination | origination | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -555,7 +555,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-peer-group-ebgp | templates | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ipv4-ipv6-unicast | address-families | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ebgp-ttl-security | session-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-bgp-neighbor-timers | timers-and-restart | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-neighbor-timers | timers-and-restart | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-prefix-policy-attachment | policy-attachment | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-inbound-prefix-limit | prefix-limits | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-bgp-ebgp-multipath | path-selection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |

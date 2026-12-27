@@ -20,7 +20,7 @@ from . import (
     sonic_vxlan,
     xr_gateway,
 )
-from .bgp import PEER_ACTIVATION, family_header, network_prefix, vrf_family_header
+from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
@@ -117,6 +117,12 @@ class Projection:
             return True
         return False
 
+    def peer(self, address, values):
+        cfg = self.peers.setdefault(ip(address), {})
+        for key, value in values.items():
+            assign(cfg, key, value)
+        return True
+
     def bgp_vrf_af(self, profile, vrf, name, line):
         key = (profile, vrf, name)
         family = self.vrf_families.setdefault(
@@ -126,6 +132,13 @@ class Projection:
         version = 4 if name == "ipv4-unicast" else 6
         if prefix := network_prefix(profile, line, version):
             append(family, "network", prefix)
+            return True
+        if (m := re.fullmatch(r"neighbor (\S+) (.+)", line)) and (options := session_options(m[2])):
+            address = ip(m[1])
+            peers = family.setdefault("neighbor", {})
+            cfg = peers.setdefault(address, {"address": address, "config": {}})["config"]
+            for key, value in options.items():
+                assign(cfg, key, value)
             return True
         if m := re.fullmatch(
             r"neighbor (\S+) (remote-as ([0-9]+)|activate|next-hop-self|route-map (\S+) (in|out)|send-community both)",
@@ -274,7 +287,7 @@ class Projection:
                 ]
             if self.peers:
                 bgp["neighbor"] = [
-                    {"address": n, "config": {"remote-as": a}} for n, a in self.peers.items()
+                    {"address": n, "config": values} for n, values in self.peers.items()
                 ]
             if self.vrf_families:
                 bgp["vrf-afi-safi"] = [
@@ -572,24 +585,21 @@ class Projection:
                     assign(self.bgp, "router-id", ip(m[2], family=4))
                     return True
                 if not xr and (m := re.fullmatch(r"neighbor (\S+) remote-as (\d+)", line)):
-                    assign(self.peers, ip(m[1]), number(m[2]))
-                    return True
-                if os in {"iosxr", "nxos"} and re.fullmatch(r"neighbor \S+", line):
-                    peer = ip(line.split()[1])
-                    if peer not in self.peers:
-                        self.peers[peer] = None
-                    return True
+                    return self.peer(m[1], {"remote-as": number(m[2])})
+                if os in PEER_ACTIVATION and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
+                    if options := session_options(m[2]):
+                        return self.peer(m[1], options)
+                if os in {"iosxr", "nxos"} and (m := re.fullmatch(r"neighbor (\S+)", line)):
+                    return self.peer(m[1], {})
             if (
                 len(s.parents) == 2
                 and os in {"iosxr", "nxos"}
-                and (m := re.fullmatch(r"neighbor (\S+)", s.parents[1]))
-                and (a := re.fullmatch(r"remote-as (\d+)", line))
+                and (m := re.fullmatch(r"neighbor (\S+)(?: remote-as [0-9]+)?", s.parents[1]))
             ):
-                peer = ip(m[1])
-                if self.peers.get(peer) is None:
-                    self.peers.pop(peer, None)
-                assign(self.peers, peer, number(a[1]))
-                return True
+                if a := re.fullmatch(r"remote-as (\d+)", line):
+                    return self.peer(m[1], {"remote-as": number(a[1])})
+                if options := session_options(line):
+                    return self.peer(m[1], options)
         return False
 
     def vyos(self, s):
@@ -659,7 +669,24 @@ class Projection:
             case ("set", "protocols", "bgp", "parameters", "router-id", addr):
                 assign(self.bgp, "router-id", ip(addr, family=4))
             case ("set", "protocols", "bgp", "neighbor", peer, "remote-as", asn):
-                assign(self.peers, ip(peer), number(asn))
+                return self.peer(peer, {"remote-as": number(asn)})
+            case ("set", "protocols", "bgp", "neighbor", peer, "description", label):
+                return self.peer(peer, {"description": label})
+            case ("set", "protocols", "bgp", "neighbor", peer, "ebgp-multihop", ttl):
+                return self.peer(peer, {"ebgp-multihop": number(ttl)})
+            case (
+                "set",
+                "protocols",
+                "bgp",
+                "neighbor",
+                peer,
+                "timers",
+                ("keepalive" | "holdtime") as timer,
+                value,
+            ):
+                return self.peer(
+                    peer, {"hold-time" if timer == "holdtime" else timer: number(value)}
+                )
             case ("set", "interfaces", ("ethernet" | "loopback") as kind, name, *tail):
                 if (
                     kind == "ethernet"
@@ -791,8 +818,31 @@ class Projection:
             assign(self.bgp, "local-as", number(fields["local_asn"]))
             if "router_id" in fields:
                 assign(self.bgp, "router-id", ip(fields["router_id"], family=4))
-        elif table == "BGP_NEIGHBOR" and set(fields) == {"asn"} and key.startswith("default|"):
-            assign(self.peers, ip(key[8:]), number(fields["asn"]))
+        elif table == "BGP_NEIGHBOR" and "asn" in fields and key.startswith("default|"):
+            if set(fields) - {
+                "asn",
+                "name",
+                "holdtime",
+                "keepalive",
+                "ebgp_multihop",
+                "ebgp_multihop_ttl",
+            }:
+                return False
+            if ("ebgp_multihop_ttl" in fields) != ("ebgp_multihop" in fields) or fields.get(
+                "ebgp_multihop", "true"
+            ) != "true":
+                return False
+            values = {"remote-as": number(fields["asn"])}
+            if "name" in fields:
+                values["description"] = fields["name"]
+            for native, leaf in (
+                ("keepalive", "keepalive"),
+                ("holdtime", "hold-time"),
+                ("ebgp_multihop_ttl", "ebgp-multihop"),
+            ):
+                if native in fields:
+                    values[leaf] = number(fields[native])
+            return self.peer(key[8:], values)
         else:
             return False
         return True

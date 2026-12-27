@@ -40,6 +40,12 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping bgp-session-options {
+    leaf description { type string { length "1..80"; } }
+    leaf ebgp-multihop { type uint8 { range "1..255"; } }
+    leaf keepalive { type uint16 { range "1..65535"; } units "seconds"; }
+    leaf hold-time { type uint16 { range "0 | 3..65535"; } units "seconds"; }
+  }
   grouping prefix-match {
     leaf prefix { type prefix; mandatory true; }
     leaf ge { type uint8 { range "0..128"; } }
@@ -703,6 +709,7 @@ module opennv-rosetta {
             leaf address { type ip-literal; }
             container config {
               uses ios-vrf-peer-options;
+              uses bgp-session-options;
               leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
             }
           }
@@ -711,6 +718,7 @@ module opennv-rosetta {
           key "address";
           leaf address { type ip-literal; }
           container config {
+            uses bgp-session-options;
             leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
           }
         }
