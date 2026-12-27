@@ -87,10 +87,11 @@ def image_evidence(rows):
                 "excluded",
                 "local-readback",
                 "local-rejection",
+                "local-mismatch",
             }:
                 raise ValueError(f"Unknown virtual evidence at line {i}")
             source = item["source"]
-            if grade in {"local-readback", "local-rejection"}:
+            if grade.startswith("local-"):
                 path = (BASE / "inventory" / source).resolve()
                 if not path.is_relative_to(BASE / "fixtures/captures") or not path.is_file():
                     raise ValueError("Missing local capture")

@@ -1,0 +1,112 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-extra-20",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 18,
+  "failed": 2,
+  "cases": [
+    {
+      "case_id": "sonic-prefix-v4-exact",
+      "status": "passed",
+      "input_sha256": "7d758497d33d1f053a9e9eeed3212c366eb65fc89cf38d8adb0f961ec7320aa9"
+    },
+    {
+      "case_id": "sonic-prefix-v4-range",
+      "status": "passed",
+      "input_sha256": "aa6be443aabd5d710c19ca1ea5924f748f9a8c0db9cb85287f9d01a4329076c7"
+    },
+    {
+      "case_id": "sonic-prefix-v6-exact",
+      "status": "passed",
+      "input_sha256": "e37413ef214f0f9de48ca7e5f111bd358521d26857ea332175726d65ee0c643e"
+    },
+    {
+      "case_id": "sonic-prefix-v6-range",
+      "status": "passed",
+      "input_sha256": "714cd0508ff7be9a0b0f42845fa5d60a513b6019207b69d4268a6d458bacd6e0"
+    },
+    {
+      "case_id": "sonic-route-map-local-preference",
+      "status": "passed",
+      "input_sha256": "45eaaa5bb3dc6944113896e7f5622c431c621dc677aef46e75a78c36f4ae1b12"
+    },
+    {
+      "case_id": "sonic-route-map-deny-statement",
+      "status": "passed",
+      "input_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c"
+    },
+    {
+      "case_id": "sonic-route-map-set-med",
+      "status": "passed",
+      "input_sha256": "6b576ac607c8a7c128dad7d818549c3174857b4cd952ab819800a2eff4b8a997"
+    },
+    {
+      "case_id": "sonic-route-map-set-community",
+      "status": "passed",
+      "input_sha256": "1a153995f206525b2efc2364866a278fb221bd52c8c6d8361eb3f39a4d3a4fc7"
+    },
+    {
+      "case_id": "sonic-acl-standard-subnet-permit",
+      "status": "passed",
+      "input_sha256": "1b79e1d4c7f219aad38469fe367c81f9ddedfa8a2a9f31d03857e2f430c50bf1"
+    },
+    {
+      "case_id": "sonic-acl-standard-host-deny",
+      "status": "passed",
+      "input_sha256": "bafe11ffaf1a3350a814f4435af945c8d1e13c2f5c0173cba360469e3f3e9f76"
+    },
+    {
+      "case_id": "sonic-acl-extended-tcp-destination-port",
+      "status": "passed",
+      "input_sha256": "cf44c8f903e791fdc352bc05ad75bf68715e34e1cc857b502551dbcefd7ed8a4"
+    },
+    {
+      "case_id": "sonic-acl-extended-udp-range-drop",
+      "status": "passed",
+      "input_sha256": "2b437e2ae24331696ac5c4217d067e42208b3d02f0862a59fc3ffb8f8dd9004d"
+    },
+    {
+      "case_id": "sonic-acl-ipv6-source-drop",
+      "status": "passed",
+      "input_sha256": "b9961082896b023e5df1299718f5a9cc8bc932e09dc2adf53024147994025b55"
+    },
+    {
+      "case_id": "sonic-acl-ipv6-icmpv6-allow",
+      "status": "passed",
+      "input_sha256": "a9afe8d367d873d3d65e7ceb87a301ed0521d7b6e1d402b4a88ffc209a5dd15b"
+    },
+    {
+      "case_id": "sonic-system-domain-resolver",
+      "status": "passed",
+      "input_sha256": "111065b65daaf6b9c8539d478b66bf6d7011d86d2ba2fe070e457ff47e7e1f63"
+    },
+    {
+      "case_id": "sonic-system-syslog",
+      "status": "failed",
+      "input_sha256": "7a16f36af44de1a652dfb657fdb1e4d4c4bdeb2a701b56bb3098e03dfb8e1e7f"
+    },
+    {
+      "case_id": "sonic-system-clock-ntp",
+      "status": "passed",
+      "input_sha256": "bee9ba6e3279969b2bd757c8c028a98202d56a2db65e391cda90cd4f34ba8579"
+    },
+    {
+      "case_id": "sonic-system-banner",
+      "status": "passed",
+      "input_sha256": "2b823a88fd9e70cdf939c1fcce9fbd64dfe9c67771c02fc1fb3af67d032e1710"
+    },
+    {
+      "case_id": "sonic-system-lldp",
+      "status": "failed",
+      "input_sha256": "a53d9fe840de4296adc914aacdb0f9c3faf05f51f6ee303d8c1453aa41ca33d1"
+    },
+    {
+      "case_id": "sonic-system-snmp-metadata",
+      "status": "passed",
+      "input_sha256": "c2e3c119c5f8baa01d80c63f93442ce7ebd46a175f87135bc841c8b052477756"
+    }
+  ]
+}

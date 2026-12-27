@@ -135,3 +135,72 @@ def test_readback_allows_extra_rows_and_fields_outside_provided_fields():
 )
 def test_readback_rejects_invalid_shapes_without_raising(expected, actual, issue):
     assert _READBACK.compare(expected, actual) == [issue]
+
+
+CAMPAIGN = json.loads((ROOT / "lab/sonic/campaign-extra-20.json").read_text())
+EXTRA = CAPTURES / "campaigns" / CAMPAIGN["campaign_id"]
+OBSERVED_TYPES = {
+    "sonic-system-syslog": {"SYSLOG_SERVER:192.0.2.221:port": "514"},
+    "sonic-system-lldp": {
+        "LLDP:GLOBAL:enabled": "True",
+        "LLDP:GLOBAL:hello_time": "30",
+        "LLDP:GLOBAL:multiplier": "4",
+        "LLDP_PORT:Ethernet0:enabled": "True",
+    },
+}
+
+
+def test_sonic_campaign_identity_and_outcomes():
+    actual = json.loads((EXTRA / "manifest.json").read_text())
+    baseline = json.loads((CAPTURES / "manifest.json").read_text())
+    keys = CAMPAIGN["source_fixture_ids"]
+    assert [entry["case_id"] for entry in actual["cases"]] == keys
+    assert set(keys) == {p.stem for p in EXTRA.glob("*.json")} - {"manifest"}
+    assert len(set(keys)) == 20
+    assert set(keys).isdisjoint(row["case_id"] for row in baseline["cases"])
+    for field in (
+        "campaign_id",
+        "artifact_sha256",
+        "image_config_id",
+        "build_label",
+        "source_revision",
+    ):
+        assert actual[field] == CAMPAIGN[field]
+    assert actual["artifact_sha256"] == baseline["artifact_sha256"]
+    assert actual["image_config_id"] == baseline["config_id"]
+    assert (actual["passed"], actual["failed"]) == (18, 2)
+    assert {
+        row["case_id"] for row in actual["cases"] if row["status"] == "failed"
+    } == OBSERVED_TYPES.keys()
+
+
+@pytest.mark.parametrize("key", CAMPAIGN["source_fixture_ids"])
+def test_second_sonic_campaign_pins_exact_observed_values(key):
+    case = json.loads((EXTRA / (key + ".json")).read_text())
+    manifest = json.loads((EXTRA / "manifest.json").read_text())
+    record = next(row for row in manifest["cases"] if row["case_id"] == key)
+    data = _fixture_payloads()[key]
+    digest = hashlib.sha256(
+        (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+    ).hexdigest()
+    assert case["case_id"] == key == case["provenance"]["source_fixture_id"]
+    assert case["artifact"]["config_id"] == CAMPAIGN["image_config_id"]
+    assert case["artifact"]["sha256"] == CAMPAIGN["artifact_sha256"]
+    assert case["artifact"]["build_label"] == CAMPAIGN["build_label"]
+    assert case["provenance"]["source_revision"] == CAMPAIGN["source_revision"]
+    assert case["provenance"]["database"] == "CONFIG_DB"
+    assert case["provenance"]["redis_database_id"] == 4
+    assert case["input_sha256"] == record["input_sha256"] == digest
+    assert _READBACK._strict_equal(data, case["expected_config"])
+    actual = case["sanitized_readback_config"]
+    mismatches = OBSERVED_TYPES.get(key, {})
+    issues = [path + ":unequal" for path in mismatches]
+    assert _READBACK.compare(data, actual) == issues
+    assert case["issues"] == (
+        issues + ["runner:reported-failed"] + ["runner:" + x for x in issues] if issues else []
+    )
+    for path, value in mismatches.items():
+        table, row, field = path.split(":")
+        data[table][row][field] = value
+    assert _READBACK._strict_equal(data, actual)
+    assert case["status"] == record["status"] == ("failed" if issues else "passed")

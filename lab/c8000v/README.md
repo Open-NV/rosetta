@@ -1,0 +1,43 @@
+# Catalyst 8000V isolated serial lab
+
+This directory prepares an x86-64 Catalyst 8000V IOS XE 17.18.05 disk runner inside an ARM64 Debian container. It uses QEMU TCG with `-cpu max`, one guest vCPU and 4 GiB guest RAM. Docker is capped at one CPU and 6 GiB RAM with swap disabled. The run path has no host network access. Two guest NIC models attach only to a private QEMU hub with no uplink.
+
+The default local image path is `~/Downloads/c8000v-universalk9_8G_serial.17.18.05.qcow2`. Set `C8000V_IMAGE_PATH` to override it. Its expected SHA-512 is:
+
+```text
+4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac
+```
+
+The host verifies the local image digest, streams it into the private container storage as a root-owned mode-0400 file, and verifies it again inside the container. QEMU opens the container copy read-only with snapshot mode so guest disk writes go to an ephemeral overlay and are discarded when the runner exits. Only after successful readback does the host copy the sanitized capture out to `~/Library/Caches/opennv-rosetta/c8000v/captures/` with private permissions. A stale capture is removed before every guest run. The host keeps the complete runner log private in the same cache and prints only explicit stage messages. No host file bind mounts are used.
+
+## Vendor constraints
+
+Cisco's current KVM guide lists supported 17.18.x hosts and gives a `.qcow2` example with one vCPU, 4096 MB, an IDE disk, and a VirtIO NIC. It lists VirtIO as supported from IOS XE 17.4.1 and later and one vCPU with 4 GB minimum. The same guide describes KVM on x86 hardware with virtualization extensions. It does not qualify QEMU TCG on ARM64 Docker, so this runner is a best-effort parser and CLI lab rather than a supported Catalyst 8000V deployment. TCG startup can be slow. The 4 GB guest budget is limited to this synthetic CLI check. [Cisco KVM installation and requirements](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/install-cisco-catalyst-8000v-in-kvm-environment/installing-in-kvm-environments-overview.html) · [Cisco KVM CLI sample](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/install-cisco-catalyst-8000v-in-kvm-environment/create-vm-using-cli.html) · [Cisco install overview](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/installation-overview/overview-of-c8000v-installation.html)
+
+Cisco documents adding a serial device before boot and selecting Serial Console during first boot. The supplied filename identifies this as a serial image. The expect script declines the initial configuration dialog and stops without responding if it encounters terms or license prompts. It does not configure licensing, accept terms or access a controller. Raw boot and CLI output stays off the terminal. The external capture contains only synthetic configuration lines after each was confirmed in running-config. [Cisco console access guide](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/configure-console-access/configuring-console-access.html)
+
+The guest receives two `virtio-net-pci` NICs, each attached to a separate QEMU hub ID without a tap, bridge, user-mode backend, or host uplink. Cisco's KVM guide lists VirtIO from IOS XE 17.4.1 and later. `--network none` also disconnects the container from Docker networks. The disconnected interface devices support CLI representation checks only. No controller, WAN, licensing server, DNS server, or external peer is reachable. The container has no Linux capabilities and has a private 512 MiB `/tmp` tmpfs for QEMU scratch files within the 6 GiB container memory limit. It has no host bind mounts.
+
+## Planned readback
+
+The QEMU PC machine uses its default SeaBIOS firmware, boots the IDE qcow2 disk first with the boot menu disabled, and exposes the guest serial console on stdio. Cisco documents selecting the serial console during first boot through GRUB and notes that boot time varies by release and hypervisor. The script reports only fixed boot milestones such as firmware menu, image load, and IOS XE banner; serial text remains suppressed. The expect session sends Return at the console-ready prompt, declines the initial configuration dialogs, and checks an IOS XE prompt after every command. It stops at a license or terms prompt only when the line has an explicit yes/no response shape, and stops at unexpected login prompts. It then captures the matched lines from actual `show running-config` serial responses for hostname, IPv4 VRF, loopback interface, and a VRF static route to `Null0`. Input commands and readback are separated in the private capture. The container checks required evidence only in the readback section. QEMU snapshot mode discards the changes. The container deadline is 50 minutes. The sanitized result file is outside the repository. [Cisco console access and first-boot guidance](https://www.cisco.com/c/en/us/td/docs/routers/C8000V/Configuration/c8000v-installation-configuration-guide.pdf#page=143)
+
+## Commands
+
+```sh
+lab/c8000v/run.sh help
+lab/c8000v/run.sh build
+lab/c8000v/run.sh start
+lab/c8000v/run.sh status
+lab/c8000v/run.sh cleanup
+```
+
+`build` downloads Debian packages through Docker's build network. `start` creates the exclusive container name `opennv-rosetta-lab`, verifies the exact local image digest, and runs the automated serial test. An existing container with that name causes a refusal. The runner records its container ID outside the repository and removes only that verified ID on normal exit, errors, or handled signals. `status` and manual `cleanup` require the recorded ID to match both the expected ownership label and exact container name. Status reports omit container IDs and raw console output; when running, they report only QEMU memory and disk counters plus whitelisted stage lines.
+
+## Observed guest attempt
+
+On 2026-12-27, the local disk image SHA-512 was verified, copied into a private container, and verified again there. The guest trial stopped when an overly broad license/terms matcher saw Cisco terms wording. That matcher did not distinguish a static software notice from an interactive prompt, so this run did not establish which it was. It accepted no terms and provided no credentials. It did not reach an IOS XE CLI prompt, so no configuration or readback capture was produced. The owned container and its record were removed, and the exact container name is absent. Raw runner output remains private in the external cache. No Cisco binary or transcript is stored in this repository.
+
+## Initial setup on a fresh disk
+
+The runner declines setup, stops AutoInstall when prompted and never saves a startup configuration. Some [IOS XE 17.18 releases](https://www.cisco.com/c/en/us/td/docs/routers/secure-routers/sec-8100-series/software-config-guide/cisco-8100-series-secure-routers-software-configuration-guide/m-using-cisco-ios-xe-software.pdf#page=16) require an enable secret even if the user declines setup. This is a conditional path, pending C8000V confirmation. Only after the initial dialog, the runner can generate a random disposable secret for this fresh guest. It recognizes the explicit option to proceed without saving. It may reuse that secret once for its own enable request. The secret is excluded from logs and captures. It never supplies a preexisting account, accepts terms or saves a disk change.

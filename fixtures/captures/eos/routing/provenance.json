@@ -1,0 +1,36 @@
+{
+  "guest_version": "Arista cEOS-lab 4.35.8M",
+  "archive_filename": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "archive_checksum_verified": true,
+  "container_architecture": "arm64",
+  "container_resources": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "memory_and_swap_limit_gib": 3,
+    "swap_available_gib": 0
+  },
+  "container_capabilities": [
+    "NET_ADMIN",
+    "SYS_ADMIN",
+    "SYS_NICE",
+    "SYS_RESOURCE"
+  ],
+  "capture_time_utc": "2026-12-27T18:22:19Z",
+  "docker_network": "none",
+  "private_network_namespace": true,
+  "interfaces": {
+    "eth0": "labmgmt0",
+    "eth1": "labdata0"
+  },
+  "tun_device": true,
+  "private_network_sysctls": [
+    "ipv4",
+    "ipv6"
+  ],
+  "candidate_file": "candidate.txt",
+  "readback_file": "running-readback.cfg",
+  "selected_lines": 16,
+  "container_removed_after_capture": true,
+  "session_establishment_tested": false
+}

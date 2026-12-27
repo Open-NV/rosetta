@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+umask 077
+
+image=/inputs/c8000v-universalk9_8G_serial.17.18.05.qcow2
+capture=/captures/c8000v-readback-verified.txt
+expected=4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac
+
+test -r "$image"
+chmod 0400 "$image"
+actual="$(sha512sum "$image" | awk '{print $1}')"
+if [ "$actual" != "$expected" ]; then
+    echo "SHA-512 mismatch for read-only C8000V image mount" >&2
+    exit 1
+fi
+
+# Never let a previous successful capture satisfy this run's checks.
+rm -f "$capture"
+
+timeout --signal=TERM --kill-after=30s 50m \
+    expect -f /lab/run-c8000v.exp "$image" "$capture"
+
+test -s "$capture" || { echo "C8000V capture was not produced by this run." >&2; exit 1; }
+
+readback=$(awk '/^Matched lines from actual show running-config serial output:$/ { capture=1; next } capture { print }' "$capture")
+for expected_line in \
+    'hostname ROSETTA-C8000V' \
+    'vrf definition LAB-RED' \
+    'interface Loopback101' \
+    'description LAB-ROSETTA-LOOPBACK' \
+    'ip address 192.0.2.101 255.255.255.255' \
+    'ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0'
+do
+    if ! printf '%s\n' "$readback" | grep -Fq "$expected_line"; then
+        echo "Readback did not contain expected line: $expected_line" >&2
+        exit 1
+    fi
+done
+
+echo "C8000V serial CLI readback matched the synthetic IOS XE fixture set."

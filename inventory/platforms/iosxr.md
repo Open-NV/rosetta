@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 203 feature families, **44** have primary examples, **24** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **47** have primary examples, **24** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -92,7 +92,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Port aggregation | V | — | [Candidate 2](../../fixtures/research/iosxr.json#L52) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | — | — | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | ? | — | — | Desirable, auto, non-silent and negotiated suspension |
-| Serial and WAN | H | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
+| Serial and WAN | H | — | [Plan 1](../../fixtures/hardware/iosxr.json#L75) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | - | — | — | SSID mapping, radios, channel, encryption references and client isolation |
 
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Anycast gateway | V | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
-| Carrier-grade NAT | H | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
+| Carrier-grade NAT | H | — | [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
@@ -212,7 +212,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SR-MPLS | V | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | V | — | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | V | — | — | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | H | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | H | — | [Plan 1](../../fixtures/hardware/iosxr.json#L84) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 

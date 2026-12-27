@@ -9,6 +9,7 @@ ARTIFACT_PATH="${CACHE_ROOT}/${ARTIFACT_NAME}"
 CHECKSUM_PATH="${ARTIFACT_PATH}.sha256"
 IMAGE_PATH="${CACHE_ROOT}/sonic-image.ref"
 CONTAINER_PATH="${CACHE_ROOT}/sonic-container.id"
+CASE_ROOT="$CACHE_ROOT"
 DOCKER_COMMAND_DEADLINE="${DOCKER_COMMAND_DEADLINE:-30}"
 OWNED_CONTAINER_ID=''
 RUN_TOKEN="$(date +%s)-$$-${RANDOM}"
@@ -25,6 +26,8 @@ Commands:
   db-start start local Redis for CONFIG_DB probes
   apply ID clear CONFIG_DB, apply one fixture and compare every provided field
   probe [ID ...] create an isolated container, roundtrip fixtures, always clean up
+  campaign [SPEC]  run the fixed offline-prepared additional-fixture campaign
+  export-campaign  export verified campaign readbacks into a new capture subdirectory
   status   show only the recorded, owned container ID
   cleanup  stop/remove only the recorded container ID after ownership verification
   help     print this help
@@ -287,10 +290,10 @@ apply_fixture() {
   [[ -n "$fixture_id" ]] || { echo 'Specify a SONiC fixture ID.' >&2; exit 2; }
   [[ "$fixture_id" =~ ^sonic-[a-z0-9-]+$ ]] || { echo 'Invalid SONiC fixture ID.' >&2; return 2; }
   cid="$(require_running_container)"
-  payload="${CACHE_ROOT}/${fixture_id}.json"
+  payload="${CASE_ROOT}/${fixture_id}.json"
   container_path="/tmp/rosetta-${fixture_id}.json"
-  readback_path="${CACHE_ROOT}/${fixture_id}.readback.json"
-  result_path="${CACHE_ROOT}/${fixture_id}.result.json"
+  readback_path="${CASE_ROOT}/${fixture_id}.readback.json"
+  result_path="${CASE_ROOT}/${fixture_id}.result.json"
   if ! python3 - "$fixture_id" "$payload" <<'PY_EXTRACT'
 import json
 import sys
@@ -393,8 +396,8 @@ probe_cleanup() {
 
 probe() {
   local -a fixtures
-  local fixture fixture_arg fixture_list fixture_count=0
-  if [[ "$#" -eq 1 ]]; then
+  local fixture fixture_list fixture_count=0
+  if [[ "$#" -eq 0 ]]; then
     fixture_list="$(python3 - <<'PY_SAFE_FIXTURES'
 import json
 from pathlib import Path
@@ -409,19 +412,9 @@ PY_SAFE_FIXTURES
     fixtures=( $fixture_list )
     fixture_count="$(printf '%s\n' "$fixture_list" | wc -l | tr -d ' ')"
   else
-    shift
-    for fixture_arg in "$@"; do
-      if [[ "$fixture_arg" == *$'\n'* ]]; then
-        while IFS= read -r fixture; do
-          if [[ -n "$fixture" ]]; then
-            fixtures+=("$fixture")
-            fixture_count=$((fixture_count + 1))
-          fi
-        done <<< "$fixture_arg"
-      else
-        fixtures+=("$fixture_arg")
-        fixture_count=$((fixture_count + 1))
-      fi
+    for fixture in "$@"; do
+      fixtures+=("$fixture")
+      fixture_count=$((fixture_count + 1))
     done
   fi
   [[ "$fixture_count" -gt 0 ]] || { echo 'Specify at least one SONiC fixture ID.' >&2; exit 2; }
@@ -446,7 +439,7 @@ PY_SAFE_FIXTURES
       failures=$((failures + 1))
     fi
   done
-  python3 - "$CACHE_ROOT" "${results[@]}" <<'PY_SUMMARY'
+  python3 - "$CASE_ROOT" "${results[@]}" <<'PY_SUMMARY'
 import json
 import sys
 from pathlib import Path
@@ -465,6 +458,82 @@ PY_SUMMARY
   echo 'Probe complete; EXIT trap will remove the owned container by ID.'
 }
 
+run_campaign() {
+  local spec="${1:-lab/sonic/campaign-extra-20.json}" actual_sha image_ref ids fixture campaign_id
+  [[ "$#" -le 1 ]] || { echo 'campaign accepts at most one campaign spec.' >&2; return 2; }
+  verify_cache >/dev/null
+  [[ -s "$IMAGE_PATH" ]] || { echo 'Load the verified image before running a campaign.' >&2; return 1; }
+  actual_sha="$(shasum -a 256 "$ARTIFACT_PATH" | awk '{print $1}')"
+  image_ref="$(cat "$IMAGE_PATH")"
+  campaign_id="$(python3 - "$spec" <<'PY_CAMPAIGN_ID'
+import json
+import re
+import sys
+from pathlib import Path
+value = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')).get('campaign_id', '')
+if not re.fullmatch(r'sonic-[a-z0-9-]+', value):
+    raise SystemExit('Invalid campaign ID.')
+print(value)
+PY_CAMPAIGN_ID
+  )" || return 1
+  CASE_ROOT="${CACHE_ROOT}/campaigns/${campaign_id}"
+  [[ ! -e "$CASE_ROOT" ]] || { echo 'Campaign cache directory exists; refusing to overwrite it.' >&2; return 1; }
+  ids="$(python3 - "$spec" "$actual_sha" "$image_ref" "$CASE_ROOT" <<'PY_CAMPAIGN_PLAN'
+import json
+import re
+import sys
+from pathlib import Path
+
+spec_path, actual_sha, image_ref, cache_root = sys.argv[1:]
+spec = json.loads(Path(spec_path).read_text(encoding='utf-8'))
+if spec.get('schema') != 'opennv-rosetta-sonic-campaign/v1':
+    raise SystemExit('Unsupported campaign manifest.')
+if spec.get('artifact_sha256') != actual_sha or spec.get('image_config_id') != image_ref:
+    raise SystemExit('Cached artifact or loaded image does not match campaign provenance.')
+ids = spec.get('source_fixture_ids')
+if not isinstance(ids, list) or not ids or len(ids) != len(set(ids)):
+    raise SystemExit('Campaign fixture list is invalid.')
+rows = json.loads(Path('fixtures/research/sonic.json').read_text(encoding='utf-8'))
+by_id = {row['id']: row for row in rows}
+frozen = {case['case_id'] for case in json.loads(Path('fixtures/captures/sonic/manifest.json').read_text(encoding='utf-8'))['cases']}
+for fixture_id in ids:
+    if not re.fullmatch(r'sonic-[a-z0-9-]+', fixture_id) or fixture_id not in by_id:
+        raise SystemExit('Campaign contains an unknown fixture ID.')
+    payload = json.loads(by_id[fixture_id]['native'])
+    if any('macsec' in str(table).lower() for table in payload):
+        raise SystemExit('Campaign includes an excluded MACsec fixture.')
+    if fixture_id in frozen:
+        raise SystemExit('Campaign overlaps frozen captures.')
+    cache = Path(cache_root)
+    for suffix in ('.json', '.readback.json', '.result.json'):
+        if (cache / f'{fixture_id}{suffix}').exists():
+            raise SystemExit('Campaign cache output already exists; select a fresh ROSETTA_CACHE_DIR.')
+print('\n'.join(ids))
+PY_CAMPAIGN_PLAN
+  )" || return 1
+  [[ -n "$ids" ]] || { echo 'Campaign has no fixture IDs.' >&2; return 1; }
+  mkdir -p "$CASE_ROOT"
+  local -a campaign_ids=()
+  while IFS= read -r fixture; do [[ -n "$fixture" ]] && campaign_ids+=("$fixture"); done <<< "$ids"
+  echo "Running campaign from $spec with ${#campaign_ids[@]} fixed fixture IDs."
+  probe "${campaign_ids[@]}"
+}
+
+export_campaign() {
+  local spec="${1:-lab/sonic/campaign-extra-20.json}" campaign_id cache output
+  campaign_id="$(python3 - "$spec" <<'PY_CAMPAIGN_EXPORT_ID'
+import json
+import sys
+from pathlib import Path
+print(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))['campaign_id'])
+PY_CAMPAIGN_EXPORT_ID
+  )" || return 1
+  cache="${CACHE_ROOT}/campaigns/${campaign_id}"
+  output="${2:-fixtures/captures/sonic/campaigns/${campaign_id}}"
+  [[ "$#" -le 2 ]] || { echo 'export-campaign accepts a spec and optional output directory.' >&2; return 2; }
+  python3 lab/sonic/export_campaign.py "$spec" "$cache" "$output"
+}
+
 command_name="${1:-help}"
 case "$command_name" in
   fetch) fetch ;;
@@ -473,7 +542,9 @@ case "$command_name" in
   start) start_standalone ;;
   db-start) db_start ;;
   apply) shift; apply_fixture "${1:-}" ;;
-  probe) probe "$@" ;;
+  probe) shift; probe "$@" ;;
+  campaign) shift; run_campaign "$@" ;;
+  export-campaign) shift; export_campaign "$@" ;;
   status)
     need_cmd docker
     cid="$(owned_container_id)"

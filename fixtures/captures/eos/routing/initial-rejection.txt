@@ -1,0 +1,9 @@
+Detected interface Ethernet1
+ip routing unavailable at attempt 1
+ip routing unavailable at attempt 2
+ip routing unavailable at attempt 3
+ip routing unavailable at attempt 4
+ip routing unavailable at attempt 5
+ip routing unavailable at attempt 6
+ip routing unavailable at attempt 7
+cEOS routing CLI check failed during applying synthetic command 2 (global): EOS rejected a synthetic command in global mode (% Unavailable command)

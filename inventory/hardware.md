@@ -388,6 +388,30 @@ Provision a mutually valid chain called LAB-MKA separately on each peer. Check p
 
 **Verification required**  Verify both peer sessions and encrypted packet deltas. Confirm the applied window and election. Test a planned rollover using separate key provisioning, then verify traffic continuity and counters across the transition.
 
+### nxos-n9k-hardware-ptp-boundary-clock
+
+**PTP and SyncE** · Physical Cisco Nexus 9000 with supported PTP-capable line cards and interfaces. NX-OS 10.5(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ptp-10x.html)
+
+Cisco Nexus 9000 NX-OS 10.5 with PTP-capable hardware and a matching external clock profile. The synthetic source address is 192.0.2.10. Confirm the exact line-card and port support before enabling PTP offload or telecom profiles.
+
+**Verification required**  show ptp clock and show ptp port interface ethernet 1/10 display the clock and port state. Lock requires a reachable compatible grandmaster at 192.0.2.11.
+
+### nxos-n9k-hardware-link-level-pause-receive
+
+**Ethernet pause** · Physical Cisco Nexus 9000 supported Ethernet interface. NX-OS 10.5(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-105x.pdf#page=165)
+
+NX-OS 10.5 on a Nexus 9000 SKU and Ethernet port supporting LLFC. The receive-only option enables honoring peer PAUSE frames. Confirm platform support and account for the interface flap when applying the change.
+
+**Verification required**  show running-config interface Ethernet1/11 confirms the LLFC receive setting. Show interface Ethernet1/11 reports pause counters. Validate behavior with a compatible peer in an isolated link.
+
+### nxos-n9k-hardware-fex-uplink
+
+**Fabric extenders** · Physical Cisco Nexus 9000 parent and supported Nexus 2000 FEX. NX-OS 10.5(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fex/cisco-nexus-2000-series-nx-os-fabric-extender-configuration-guide-for-cisco-nexus-9000-series-switches--release-105x/m-configuring-fex.html)
+
+Nexus 9000 parent with a supported Nexus 2000 Fabric Extender and a free synthetic FEX ID 101. The FEX feature set must be installed and enabled. Interface and FEX compatibility varies by parent SKU and release.
+
+**Verification required**  show fex and show interface port-channel101 fex-intf display association and fabric-interface status after a supported FEX is cabled.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -453,6 +477,30 @@ Provision a mutually valid chain called LAB-MKA separately on each peer. Check p
 Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples. LAB-MKA-BACKUP must be provisioned independently. Commit and rollback belong to the lab session.
 
 **Verification required**  Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test.
+
+### iosxr-asr9k-hardware-serial-ppp
+
+**Serial and WAN** · Physical Cisco ASR 9000 with supported 4xT 12-in-1 Serial SPA. IOS XR 7.5.x · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-5/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-75x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_010110.html)
+
+IOS XR 7.5 on an ASR 9000 with the supported 4xT 12-in-1 Serial SPA and an installed channelized T1/E1 or clear-channel controller. Serial0/2/1/1 is a lab interface path. Validate actual rack, slot, subslot, and port mapping. PPP requires a compatible far-end.
+
+**Verification required**  show running-config interface Serial0/2/1/1 confirms encapsulation. Link and protocol state require a compatible serial cable and peer.
+
+### iosxr-ncs5500-hardware-cfm-continuity-check
+
+**Ethernet OAM** · Physical Cisco NCS 5500 supported Ethernet service and line card. IOS XR 7.9.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/79x/b-interfaces-hardware-component-cg-ncs5500-79x/configuring-ethernet-oam.html)
+
+IOS XR 7.9 on an NCS 5500 Ethernet line card with a supported Layer 2 service and peer MEP. This config creates a synthetic CFM domain and down-MEP service. Service association and MEP operation require matching Ethernet service topology.
+
+**Verification required**  show ethernet cfm local maintenance-points domain LAB service LAB-SVC lists local MEPs. Show ethernet cfm configuration-errors reports activation problems.
+
+### iosxr-asr9k-hardware-cgnat-nat44-vrf-map
+
+**Carrier-grade NAT** · Physical Cisco ASR 9000 CGv6/CGN deployment with supported ISM service card. IOS XR 7.9.x · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/configuration/guide/b-cgnat-cg-asr9k-79x.pdf#page=85)
+
+IOS XR 7.9 on an ASR 9000 CGv6 deployment with a supported ISM service card, licensed application, and pre-existing inside and outside VRFs. The TEST-NET public pool is synthetic. Configure routing and service application interfaces separately before forwarding traffic.
+
+**Verification required**  show running-config service cgn confirms the instance and VRF mapping. Use the release-specific CGv6 show commands to verify translations after configuring service interfaces and traffic.
 
 ## [eos](../fixtures/hardware/eos.json)
 

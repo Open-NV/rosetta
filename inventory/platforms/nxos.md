@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 203 feature families, **44** have primary examples, **33** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **47** have primary examples, **33** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | V | — | [Vector 2](../../fixtures/typed/nxos.json#L1161) · [Strict 1](../../fixtures/research/nxos.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Strict 1](../../fixtures/research/nxos.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | [Vector 6](../../fixtures/typed/nxos.json#L1187) · [Strict 1](../../fixtures/research/nxos.json#L115) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | — | [Plan 1](../../fixtures/hardware/nxos.json#L75) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | — | Privilege, groups, command roles, password references and SSH keys |
@@ -79,7 +79,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Frame size | P | — | [Vector 3](../../fixtures/typed/nxos.json#L1310) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | — | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Plan 1](../../fixtures/hardware/nxos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | — | — | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | — | [Plan 1](../../fixtures/hardware/nxos.json#L84) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Plan 1](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
@@ -114,7 +114,7 @@ Example links open the first case in each group. Vector includes independent exp
 | CDP | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [documented 16](#source-16) | [Strict 1](../../fixtures/research/nxos.json#L346) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Inspect 1](../../fixtures/research/nxos.json#L31) · [Plan 1](../../fixtures/hardware/nxos.json#L39) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
-| Fabric extenders | H | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
+| Fabric extenders | H | — | [Plan 1](../../fixtures/hardware/nxos.json#L93) | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | H | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | H | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 14](#source-14) | — | Sticky/static secure MAC, aging, violation actions and recovery |

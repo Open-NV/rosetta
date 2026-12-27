@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install '.[dev]'
+      - name: Install Expect for offline console simulations
+        run: sudo apt-get update -qq && sudo apt-get install -y expect
       - run: make check
       - run: python -m build
       - run: python -m pip install --no-deps --force-reinstall dist/*.whl

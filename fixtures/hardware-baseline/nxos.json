@@ -93,6 +93,24 @@
     "syntax_sha256": "683c4d9950957f7abb09e6472bcbfd295b63a219f944f49a569dce4dd00ab13e",
     "typed": null
   },
+  "nxos-n9k-hardware-fex-uplink": {
+    "native_sha256": "6afd075f60d4dd5f6138041bb8dc7b77a381ef7060a466e94df6555bf47061d1",
+    "statements": 8,
+    "syntax_sha256": "21bc26c14f06bcef414d608acf03c97d8c0692d8bc18aa1a6363af7a148e7484",
+    "typed": null
+  },
+  "nxos-n9k-hardware-link-level-pause-receive": {
+    "native_sha256": "a687d46ef68a62af46b49806313e8bc16f108cf9c6e177dc8320dd536b592b42",
+    "statements": 2,
+    "syntax_sha256": "ff56cb20d63e7c305cb011445cedc5dad7dc4839a51f339f815bf898cc21b186",
+    "typed": null
+  },
+  "nxos-n9k-hardware-ptp-boundary-clock": {
+    "native_sha256": "7b2e22c0fecbf68afb3fde2f2e8c33e40ca25d262d71bbc21f50f2bdbea2b3ba",
+    "statements": 12,
+    "syntax_sha256": "8fa320b3ed4c0f3ff795eca71e307492e6b6dccc3850bbbe47520a93724cbd4b",
+    "typed": null
+  },
   "nxos-n9k-pfc-on": {
     "native_sha256": "130e2ab6df5c1692edb5303ba96c5b5c49f3486f5560c40001a1feb4a7f1eb38",
     "statements": 2,

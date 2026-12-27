@@ -1,0 +1,15 @@
+FROM --platform=linux/arm64 debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends coreutils expect qemu-system-x86 seabios \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /inputs /captures \
+ && chmod 0700 /inputs /captures
+
+COPY run-container.sh /lab/run-container.sh
+COPY run-c8000v.exp /lab/run-c8000v.exp
+RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp
+
+ENTRYPOINT ["/lab/run-container.sh"]

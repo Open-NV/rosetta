@@ -1,0 +1,212 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LAB_NAME='opennv-rosetta-lab'
+IMAGE_TAG='opennv-rosetta-c8000v:local'
+EXPECTED_SHA512='4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac'
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+CACHE_ROOT="${ROSETTA_CACHE_DIR:-${HOME}/Library/Caches/opennv-rosetta/c8000v}"
+IMAGE_PATH="${C8000V_IMAGE_PATH:-${HOME}/Downloads/c8000v-universalk9_8G_serial.17.18.05.qcow2}"
+CAPTURE_DIR="${CACHE_ROOT}/captures"
+CONTAINER_PATH="${CACHE_ROOT}/container.id"
+OWNED_CID=''
+
+usage() {
+  cat <<'EOF'
+Usage: lab/c8000v/run.sh COMMAND
+
+Commands:
+  build    build the arm64 runner image from the local Dockerfile
+  start    create and start the isolated named container
+  status   inspect only the recorded container after ownership checks
+  cleanup  stop and remove only the recorded container after ownership checks
+  help     print this help
+
+The image is read from C8000V_IMAGE_PATH or the default Downloads path and
+checked against its expected SHA-512 before Docker creates the container.
+Docker and guest execution require separate explicit authorization.
+
+Optional environment:
+  ROSETTA_CACHE_DIR  Override the external cache and capture root
+  C8000V_IMAGE_PATH  Override the local qcow2 image path
+EOF
+}
+
+need_cmd() {
+  command -v "$1" >/dev/null 2>&1 || { echo "Required command not found: $1" >&2; exit 1; }
+}
+
+verify_image() {
+  [[ -f "$IMAGE_PATH" ]] || { echo "Expected local disk image not found: $IMAGE_PATH" >&2; exit 1; }
+  local actual
+  actual="$(shasum -a 512 "$IMAGE_PATH" | awk '{print $1}')"
+  [[ "$actual" == "$EXPECTED_SHA512" ]] || { echo 'C8000V image SHA-512 mismatch.' >&2; exit 1; }
+  echo 'C8000V image SHA-512 verified.'
+}
+
+exact_name_id() {
+  docker ps --all --filter "name=^/${LAB_NAME}$" --format '{{.ID}}'
+}
+
+owned_container_id() {
+  [[ -s "$CONTAINER_PATH" ]] || { echo 'No recorded owned container ID.' >&2; exit 1; }
+  local cid label name
+  cid="$(cat "$CONTAINER_PATH")"
+  label="$(docker inspect --format '{{ index .Config.Labels "opennv.rosetta.owner" }}' "$cid")"
+  name="$(docker inspect --format '{{.Name}}' "$cid")"
+  [[ "$label" == 'lab-c8000v' && "$name" == "/${LAB_NAME}" ]] || {
+    echo 'Recorded container does not match the owned label and exact name.' >&2; exit 1;
+  }
+  printf '%s\n' "$cid"
+}
+
+remove_owned_container() {
+  local cid="$1" label name
+  if ! docker inspect "$cid" >/dev/null 2>&1; then
+    echo "Could not inspect recorded container ID $cid. Keeping its record for later cleanup." >&2
+    return 1
+  fi
+  label="$(docker inspect --format '{{ index .Config.Labels "opennv.rosetta.owner" }}' "$cid" 2>/dev/null || true)"
+  name="$(docker inspect --format '{{.Name}}' "$cid" 2>/dev/null || true)"
+  if [[ "$label" != 'lab-c8000v' || "$name" != "/${LAB_NAME}" ]]; then
+    echo "Cleanup refused for container ID $cid because ownership checks failed." >&2
+    return 1
+  fi
+  docker rm --force "$cid" >/dev/null
+}
+
+remove_record_if_id_matches() {
+  local cid="$1" recorded
+  if [[ -f "$CONTAINER_PATH" ]]; then
+    recorded="$(cat "$CONTAINER_PATH")"
+    if [[ "$recorded" == "$cid" ]]; then
+      rm -f "$CONTAINER_PATH"
+    fi
+  fi
+}
+
+cleanup_on_exit() {
+  local exit_status=$? cleanup_failed=0
+  trap - EXIT INT TERM HUP
+  if [[ -n "$OWNED_CID" ]]; then
+    if remove_owned_container "$OWNED_CID"; then
+      remove_record_if_id_matches "$OWNED_CID"
+    else
+      echo "Owned container cleanup failed. Recorded ID remains in $CONTAINER_PATH." >&2
+      cleanup_failed=1
+    fi
+  fi
+  if [[ "$exit_status" == 0 && "$cleanup_failed" == 1 ]]; then
+    exit_status=1
+  fi
+  exit "$exit_status"
+}
+
+trap cleanup_on_exit EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+build_image() {
+  need_cmd docker
+  docker build --platform linux/arm64 --tag "$IMAGE_TAG" "$SCRIPT_DIR"
+}
+
+start_container() {
+  need_cmd docker
+  need_cmd shasum
+  verify_image
+  local conflict
+  conflict="$(exact_name_id)"
+  [[ -z "$conflict" ]] || { echo "Container name conflict (${LAB_NAME}); refusing reuse or removal." >&2; exit 1; }
+  umask 077
+  mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
+  chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
+  rm -f "$CAPTURE_DIR/c8000v-readback-verified.txt"
+  OWNED_CID="$(docker create \
+    --name "$LAB_NAME" \
+    --label opennv.rosetta.owner=lab-c8000v \
+    --network none \
+    --cpus 1 \
+    --memory 6g \
+    --memory-swap 6g \
+    --pids-limit 64 \
+    --tmpfs /tmp:rw,noexec,nosuid,size=512m \
+    --cap-drop ALL \
+    --security-opt no-new-privileges \
+    "$IMAGE_TAG")"
+  printf '%s\n' "$OWNED_CID" > "${CONTAINER_PATH}.part"
+  mv "${CONTAINER_PATH}.part" "$CONTAINER_PATH"
+  echo 'Created the owned C8000V container.'
+  echo 'Copying the verified image into the private container storage.'
+  need_cmd python3
+  python3 - "$IMAGE_PATH" <<'PY' | docker cp - "$OWNED_CID:/inputs"
+import os
+import sys
+import tarfile
+from pathlib import Path
+
+source = Path(sys.argv[1])
+info = tarfile.TarInfo(source.name)
+info.size = source.stat().st_size
+info.mode = 0o400
+info.uid = 0
+info.gid = 0
+info.uname = "root"
+info.gname = "root"
+info.mtime = 0
+with source.open("rb") as stream, tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as archive:
+    archive.addfile(info, stream)
+PY
+  local session_log="$CACHE_ROOT/runner-session.log" start_status
+  (umask 077; : > "$session_log")
+  chmod 600 "$session_log"
+  if docker start --attach "$OWNED_CID" 2>&1 | tee "$session_log" | while IFS= read -r line; do
+    case "$line" in
+      'C8000V stage:'*) printf '%s\n' "$line" ;;
+    esac
+  done; then
+    start_status=0
+  else
+    start_status=$?
+  fi
+  [[ "$start_status" == 0 ]] || { echo 'C8000V runner exited unsuccessfully; raw runner output remains private in the external cache.' >&2; return "$start_status"; }
+  local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
+  docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
+  chmod 600 "$capture_file"
+  echo 'C8000V runner completed; verified synthetic readback is in the external cache.'
+}
+
+command_name="${1:-help}"
+case "$command_name" in
+  build) build_image ;;
+  start) start_container ;;
+  status)
+    need_cmd docker
+    if [[ ! -s "$CONTAINER_PATH" ]]; then
+      conflict="$(exact_name_id)"
+      [[ -z "$conflict" ]] || { echo 'C8000V name is occupied without an owned container record.' >&2; exit 1; }
+      echo 'C8000V container: absent'
+      if [[ -f "$CACHE_ROOT/runner-session.log" ]]; then
+        grep -E '^C8000V stage:' "$CACHE_ROOT/runner-session.log" || true
+      fi
+      exit 0
+    fi
+    cid="$(owned_container_id)"
+    docker inspect --format 'State={{.State.Status}} MemoryBytes={{.HostConfig.Memory}} SwapLimitBytes={{.HostConfig.MemorySwap}} NanoCPUs={{.HostConfig.NanoCpus}} NetworkMode={{.HostConfig.NetworkMode}} MountCount={{len .Mounts}}' "$cid"
+    if [[ "$(docker inspect --format '{{.State.Running}}' "$cid")" == 'true' ]]; then
+      docker exec "$cid" sh -c 'for c in /proc/[0-9]*/comm; do [ -r "$c" ] || continue; comm=$(cat "$c" 2>/dev/null || true); case "$comm" in qemu-system-x86*) d=${c%/comm}; awk '\''{ printf "QemuRSSKiB=%d\n", $2 * 4 }'\'' "$d/statm"; awk '\''/^(read_bytes|write_bytes):/ { printf "%s=%s ", substr($1,1,length($1)-1), $2 } END { print "" }'\'' "$d/io" ;; esac; done' 2>/dev/null || true
+    fi
+    if [[ -f "$CACHE_ROOT/runner-session.log" ]]; then
+      grep -E '^C8000V stage:' "$CACHE_ROOT/runner-session.log" || true
+    fi
+    ;;
+  cleanup)
+    need_cmd docker
+    cid="$(owned_container_id)"
+    remove_owned_container "$cid"
+    remove_record_if_id_matches "$cid"
+    ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

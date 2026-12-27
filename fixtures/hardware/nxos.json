@@ -70,5 +70,32 @@
     "assumption": "Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples.",
     "native": "feature macsec\nmacsec policy LAB-WAN\n cipher-suite GCM-AES-256\n security-policy must-secure\n key-server-priority 96\n window-size 64\n!\ninterface Ethernet1/2\n macsec keychain LAB-MKA policy LAB-WAN\n",
     "verification": "Verify both peer sessions and encrypted packet deltas. Confirm the applied window and election. Test a planned rollover using separate key provisioning, then verify traffic continuity and counters across the transition."
+  },
+  {
+    "id": "nxos-n9k-hardware-ptp-boundary-clock",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/105x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-105x/m-configuring-ptp-10x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5 with PTP-capable hardware and a matching external clock profile. The synthetic source address is 192.0.2.10. Confirm the exact line-card and port support before enabling PTP offload or telecom profiles.",
+    "native": "feature ptp\nptp device-type boundary-clock\nptp source 192.0.2.10\nptp domain 24\ninterface Ethernet1/10\n no switchport\n ip address 192.0.2.10/24\n ptp\n ptp transport ipv4\n ptp transmission unicast\n ptp role slave\n ptp master 192.0.2.11",
+    "scope": "Physical Cisco Nexus 9000 with supported PTP-capable line cards and interfaces. NX-OS 10.5(x)",
+    "verification": "show ptp clock and show ptp port interface ethernet 1/10 display the clock and port state. Lock requires a reachable compatible grandmaster at 192.0.2.11."
+  },
+  {
+    "id": "nxos-n9k-hardware-link-level-pause-receive",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/qos/cisco-nexus-9000-series-nx-os-quality-of-service-configuration-guide-105x.pdf#page=165",
+    "assumption": "NX-OS 10.5 on a Nexus 9000 SKU and Ethernet port supporting LLFC. The receive-only option enables honoring peer PAUSE frames. Confirm platform support and account for the interface flap when applying the change.",
+    "native": "interface Ethernet1/11\n flowcontrol receive on",
+    "scope": "Physical Cisco Nexus 9000 supported Ethernet interface. NX-OS 10.5(x)",
+    "verification": "show running-config interface Ethernet1/11 confirms the LLFC receive setting. Show interface Ethernet1/11 reports pause counters. Validate behavior with a compatible peer in an isolated link."
+  },
+  {
+    "id": "nxos-n9k-hardware-fex-uplink",
+    "feature": "Fabric extenders",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fex/cisco-nexus-2000-series-nx-os-fabric-extender-configuration-guide-for-cisco-nexus-9000-series-switches--release-105x/m-configuring-fex.html",
+    "assumption": "Nexus 9000 parent with a supported Nexus 2000 Fabric Extender and a free synthetic FEX ID 101. The FEX feature set must be installed and enabled. Interface and FEX compatibility varies by parent SKU and release.",
+    "native": "install feature-set fex\nfeature-set fex\nfex 101\n pinning max-links 1\ninterface port-channel101\n switchport\n switchport mode fex-fabric\n fex associate 101",
+    "scope": "Physical Cisco Nexus 9000 parent and supported Nexus 2000 FEX. NX-OS 10.5(x)",
+    "verification": "show fex and show interface port-channel101 fex-intf display association and fabric-interface status after a supported FEX is cabled."
   }
 ]

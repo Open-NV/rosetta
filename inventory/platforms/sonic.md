@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 203 feature families, **45** have primary examples, **34** have strict offline cases and **24** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **44** have primary examples, **33** have strict offline cases and **30** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -24,10 +24,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
 | Hostname | V | — | [Vector 3](../../fixtures/typed/sonic.json#L894) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | [Vector 2](../../fixtures/typed/sonic.json#L933) · [Strict 1](../../fixtures/research/sonic.json#L311) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | P | — | [Strict 1](../../fixtures/research/sonic.json#L332) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
-| Clock | V | — | [Strict 1](../../fixtures/research/sonic.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 44](#source-44) | [Vector 5](../../fixtures/typed/sonic.json#L1016) · [Strict 1](../../fixtures/research/sonic.json#L157) | Server, peer, prefer, polling, version, source VRF and authentication |
+| Domain and resolver | V | [local-readback 82](#source-82) | [Vector 2](../../fixtures/typed/sonic.json#L933) · [Strict 1](../../fixtures/research/sonic.json#L311) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Banners | P | [local-readback 85](#source-85) | [Strict 1](../../fixtures/research/sonic.json#L332) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Clock | V | — | — | Time zone, DST recurrence, UTC offset and local logging |
+| NTP | V | [local-readback 44](#source-44) · [local-readback 84](#source-84) | [Vector 5](../../fixtures/typed/sonic.json#L1016) · [Strict 2](../../fixtures/research/sonic.json#L157) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | ? | — | — | Line ranges, timeout, access-class, transport and terminal settings |
@@ -59,8 +59,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| Syslog | V | — | [Strict 1](../../fixtures/research/sonic.json#L318) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | — | [Vector 2](../../fixtures/typed/sonic.json#L964) · [Strict 1](../../fixtures/research/sonic.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| Syslog | V | [local-mismatch 83](#source-83) | [Strict 1](../../fixtures/research/sonic.json#L318) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
+| SNMP | V | [local-readback 87](#source-87) | [Vector 2](../../fixtures/typed/sonic.json#L964) · [Strict 1](../../fixtures/research/sonic.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | ? | — | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | [local-readback 40](#source-40) | [Inspect 1](../../fixtures/research/sonic.json#L129) | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | P | — | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | — | [Vector 2](../../fixtures/typed/sonic.json#L990) · [Strict 1](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | [local-mismatch 86](#source-86) | [Vector 2](../../fixtures/typed/sonic.json#L990) · [Strict 1](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | — | — | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -163,10 +163,10 @@ Example links open the first case in each group. Vector includes independent exp
 | IS-IS | P | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | — | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
-| Prefix sets | V | — | [Vector 7](../../fixtures/typed/sonic.json#L727) · [Strict 4](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
+| Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) | [Vector 7](../../fixtures/typed/sonic.json#L727) · [Strict 4](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | — | Regex, AS sets, dotted notation, private AS and ordering |
-| Route maps | V | — | [Vector 3](../../fixtures/typed/sonic.json#L662) · [Strict 2](../../fixtures/research/sonic.json#L241) · [Inspect 2](../../fixtures/research/sonic.json#L255) | Sequence, match groups, set actions, continue, call, permit and deny |
+| Route maps | V | [local-readback 72](#source-72) · [local-readback 73](#source-73) · [local-readback 74](#source-74) · [local-readback 75](#source-75) | [Vector 3](../../fixtures/typed/sonic.json#L662) · [Strict 2](../../fixtures/research/sonic.json#L241) · [Inspect 2](../../fixtures/research/sonic.json#L255) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | ? | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 
 ## BGP
@@ -232,9 +232,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| Standard IPv4 ACLs | V | — | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
-| Extended IPv4 ACLs | V | [local-readback 31](#source-31) | [Strict 3](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
-| IPv6 ACLs | V | [local-readback 39](#source-39) | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
+| Standard IPv4 ACLs | V | [local-readback 76](#source-76) · [local-readback 77](#source-77) | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
+| Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) | [Strict 3](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
+| IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | Class maps, system policies, ACL match, exception rates and punt paths |
@@ -482,3 +482,123 @@ sonic-qos-queue-map provided fields only. Services, hardware behavior and persis
 **platform-limit** · [Community SONiC FAQ](https://github.com/sonic-net/SONiC/wiki/technical_faq)
 
 The upstream FAQ documents priority flow control only. Verify any vendor-specific global pause extensions separately.
+
+### Source 68
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-prefix-v4-exact.json)
+
+sonic-prefix-v4-exact. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 69
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-prefix-v4-range.json)
+
+sonic-prefix-v4-range. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 70
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-prefix-v6-exact.json)
+
+sonic-prefix-v6-exact. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 71
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-prefix-v6-range.json)
+
+sonic-prefix-v6-range. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 72
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-local-preference.json)
+
+sonic-route-map-local-preference. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 73
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-deny-statement.json)
+
+sonic-route-map-deny-statement. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 74
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-med.json)
+
+sonic-route-map-set-med. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 75
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-community.json)
+
+sonic-route-map-set-community. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 76
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-standard-subnet-permit.json)
+
+sonic-acl-standard-subnet-permit. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 77
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-standard-host-deny.json)
+
+sonic-acl-standard-host-deny. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 78
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-extended-tcp-destination-port.json)
+
+sonic-acl-extended-tcp-destination-port. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 79
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-extended-udp-range-drop.json)
+
+sonic-acl-extended-udp-range-drop. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 80
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-ipv6-source-drop.json)
+
+sonic-acl-ipv6-source-drop. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 81
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-acl-ipv6-icmpv6-allow.json)
+
+sonic-acl-ipv6-icmpv6-allow. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 82
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-domain-resolver.json)
+
+sonic-system-domain-resolver. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 83
+
+**local-mismatch** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-syslog.json)
+
+sonic-system-syslog. The port number came back as a string. One strict JSON type mismatch.
+
+### Source 84
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-clock-ntp.json)
+
+sonic-system-clock-ntp. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 85
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-banner.json)
+
+sonic-system-banner. Supplied fields matched exactly. No service or forwarding test.
+
+### Source 86
+
+**local-mismatch** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-lldp.json)
+
+sonic-system-lldp. Two booleans and two numbers came back as strings. Four strict JSON type mismatches.
+
+### Source 87
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-system-snmp-metadata.json)
+
+sonic-system-snmp-metadata. Supplied fields matched exactly. No service or forwarding test.

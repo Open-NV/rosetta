@@ -404,7 +404,7 @@ nxos-system-lldp|LLDP
 nxos-system-syslog|Syslog
 sonic-system-domain-resolver|Domain and resolver
 sonic-system-syslog|Syslog
-sonic-system-clock-ntp|Clock
+sonic-system-clock-ntp|NTP
 sonic-system-banner|Banners
 sonic-system-lldp|LLDP
 sonic-system-snmp-metadata|SNMP

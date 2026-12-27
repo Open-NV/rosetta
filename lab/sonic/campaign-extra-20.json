@@ -1,0 +1,39 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-extra-20",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-prefix-v4-exact",
+    "sonic-prefix-v4-range",
+    "sonic-prefix-v6-exact",
+    "sonic-prefix-v6-range",
+    "sonic-route-map-local-preference",
+    "sonic-route-map-deny-statement",
+    "sonic-route-map-set-med",
+    "sonic-route-map-set-community",
+    "sonic-acl-standard-subnet-permit",
+    "sonic-acl-standard-host-deny",
+    "sonic-acl-extended-tcp-destination-port",
+    "sonic-acl-extended-udp-range-drop",
+    "sonic-acl-ipv6-source-drop",
+    "sonic-acl-ipv6-icmpv6-allow",
+    "sonic-system-domain-resolver",
+    "sonic-system-syslog",
+    "sonic-system-clock-ntp",
+    "sonic-system-banner",
+    "sonic-system-lldp",
+    "sonic-system-snmp-metadata"
+  ],
+  "excluded": ["MACsec fixtures"],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

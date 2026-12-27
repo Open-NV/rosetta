@@ -20,6 +20,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
 - [VyOS path checker](docs/vyos-paths.md) checks command paths and argument counts against 9,489 indexed configuration paths.
+- [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 
 ## Try it offline

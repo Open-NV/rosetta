@@ -20,6 +20,7 @@ Commands:
   verify   verify the local archive against its adjacent and expected SHA-512
   load     import the verified archive into the local Docker image store
   start    create/start the isolated cEOS container and capture CLI readback
+  routing  run an isolated cEOS routing/BGP configuration readback variant
   status   inspect only the recorded container after ownership checks
   cleanup  stop/remove only the recorded container after ownership checks
   help     print this help
@@ -140,8 +141,23 @@ load_image() {
 }
 
 run_configuration() {
-  local cid="$1"
+  local cid="$1" mode="${2:-baseline}"
   need_cmd python3
+  if [[ "$mode" == 'routing' ]]; then
+    local routing_capture_dir="$CAPTURE_DIR/routing"
+    mkdir -p "$routing_capture_dir"
+    chmod 700 "$routing_capture_dir"
+    if run_bounded 900 "$routing_capture_dir/session.log" python3 \
+      "$SCRIPT_DIR/routing_session.py" "$cid" "$routing_capture_dir"; then
+      chmod 600 "$routing_capture_dir/session.log"
+      return 0
+    else
+      local status=$?
+      chmod 600 "$routing_capture_dir/session.log" 2>/dev/null || true
+      echo "cEOS routing CLI check failed; sanitized output is in $routing_capture_dir/session.log" >&2
+      return "$status"
+    fi
+  fi
   if run_bounded 900 "$CAPTURE_DIR/session.log" python3 "$SCRIPT_DIR/cli_session.py" "$cid" "$CAPTURE_DIR"; then
     chmod 600 "$CAPTURE_DIR/session.log"
     docker logs "$cid" >"$CACHE_ROOT/container.log" 2>&1 || true
@@ -160,6 +176,10 @@ run_configuration() {
 }
 
 start_container() {
+  local mode="${1:-baseline}"
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' ]] || {
+    echo 'Unknown cEOS run mode.' >&2; exit 2;
+  }
   need_cmd docker
   need_cmd shasum
   need_cmd python3
@@ -178,10 +198,33 @@ start_container() {
   umask 077
   mkdir -p "$CACHE_ROOT" "$CAPTURE_DIR"
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
+  local -a device_args=()
+  local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
+  if [[ "$mode" == 'routing' ]]; then
+    device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
+    # Only the private guest network namespace needs IP stack sysctls.
+    # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
+    init_script='for family in ipv4 ipv6; do
+  dir=/proc/sys/net/$family
+  mount --bind "$dir" "$dir" || exit 1
+  mount -o remount,bind,rw,nosuid,nodev,noexec "$dir" || exit 1
+done
+ip link add eth0 type veth peer name labmgmt0 || exit 1
+ip link set eth0 up || exit 1
+ip addr add 172.31.255.1/30 dev labmgmt0 || exit 1
+ip link set labmgmt0 up || exit 1
+ip link add eth1 type veth peer name labdata0 || exit 1
+ip link set eth1 up || exit 1
+ip addr add 192.0.2.102/30 dev labdata0 || exit 1
+ip link set labdata0 up || exit 1
+mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1
+exec /sbin/init "$@"'
+  fi
   OWNED_CID="$(docker create \
     --name "$LAB_NAME" \
     --label opennv.rosetta.owner=lab-eos \
     --network none \
+    ${device_args[@]+"${device_args[@]}"} \
     --cpus 1 \
     --memory 3g \
     --memory-swap 3g \
@@ -201,7 +244,7 @@ start_container() {
     --env MGMT_INTF=eth0 \
     --entrypoint /bin/sh \
     "$IMAGE_TAG" \
-    -c 'mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"' \
+    -c "$init_script" \
     ceos-init \
     systemd.setenv=INTFTYPE=eth \
     systemd.setenv=ETBA=1 \
@@ -220,26 +263,42 @@ start_container() {
   local deadline=$((SECONDS + 360))
   while (( SECONDS < deadline )); do
     if [[ "$(docker inspect --format '{{.State.Running}}' "$OWNED_CID")" != 'true' ]]; then
-      docker logs "$OWNED_CID" >"$CACHE_ROOT/container.log" 2>&1 || true
+      if [[ "$mode" == 'baseline' ]]; then
+        docker logs "$OWNED_CID" >"$CACHE_ROOT/container.log" 2>&1 || true
+      fi
       docker inspect --format 'status={{.State.Status}} exit={{.State.ExitCode}} error={{.State.Error}}' \
         "$OWNED_CID" >"$CACHE_ROOT/container-state.log" 2>/dev/null || true
-      chmod 600 "$CACHE_ROOT/container.log" "$CACHE_ROOT/container-state.log" 2>/dev/null || true
-      echo "cEOS container exited before CLI readiness; private diagnostics are in $CACHE_ROOT." >&2
+      chmod 600 "$CACHE_ROOT/container-state.log" 2>/dev/null || true
+      if [[ "$mode" == 'baseline' ]]; then
+        chmod 600 "$CACHE_ROOT/container.log" 2>/dev/null || true
+        echo "cEOS container exited before CLI readiness; private diagnostics are in $CACHE_ROOT." >&2
+      else
+        echo 'cEOS routing container exited before CLI readiness.' >&2
+      fi
       exit 1
     fi
-    if run_bounded 25 "$CAPTURE_DIR/readiness.log" docker exec "$OWNED_CID" Cli -p 15 -c 'show version'; then
+    if [[ "$mode" == 'routing' ]]; then
+      if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
+        ready=1
+        break
+      fi
+    elif run_bounded 25 "$CAPTURE_DIR/readiness.log" docker exec "$OWNED_CID" Cli -p 15 -c 'show version'; then
       ready=1
       break
     fi
     sleep 5
   done
   if [[ "$ready" != 1 ]]; then
-    docker logs "$OWNED_CID" >"$CACHE_ROOT/container.log" 2>&1 || true
-    chmod 600 "$CACHE_ROOT/container.log" 2>/dev/null || true
-    echo "Timed out after six minutes waiting for cEOS CLI; private diagnostics are in $CACHE_ROOT." >&2
+    if [[ "$mode" == 'baseline' ]]; then
+      docker logs "$OWNED_CID" >"$CACHE_ROOT/container.log" 2>&1 || true
+      chmod 600 "$CACHE_ROOT/container.log" 2>/dev/null || true
+      echo "Timed out after six minutes waiting for cEOS CLI; private diagnostics are in $CACHE_ROOT." >&2
+    else
+      echo 'Timed out after six minutes waiting for cEOS routing CLI.' >&2
+    fi
     exit 124
   fi
-  run_configuration "$OWNED_CID"
+  run_configuration "$OWNED_CID" "$mode"
 }
 
 command_name="${1:-help}"
@@ -249,7 +308,8 @@ case "$command_name" in
     verify_image
     ;;
   load) load_image ;;
-  start) start_container ;;
+  start) start_container baseline ;;
+  routing) start_container routing ;;
   status)
     need_cmd docker
     cid="$(owned_container_id)"

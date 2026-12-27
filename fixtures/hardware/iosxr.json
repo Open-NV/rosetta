@@ -70,5 +70,32 @@
     "assumption": "Provision a mutually valid chain called LAB-MKA separately on each peer. Check port capability, license, matching cipher and clock. These are isolated single-end examples. LAB-MKA-BACKUP must be provisioned independently. Commit and rollback belong to the lab session.",
     "native": "macsec-policy LAB-WAN\n cipher-suite GCM-AES-256\n key-server-priority 96\n security-policy must-secure\n window-size 64\n!\ninterface HundredGigE0/0/0/2\n macsec psk-keychain LAB-MKA fallback-key-chain LAB-MKA-BACKUP policy LAB-WAN\n",
     "verification": "Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test."
+  },
+  {
+    "id": "iosxr-asr9k-hardware-serial-ppp",
+    "feature": "Serial and WAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-5/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-75x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_010110.html",
+    "assumption": "IOS XR 7.5 on an ASR 9000 with the supported 4xT 12-in-1 Serial SPA and an installed channelized T1/E1 or clear-channel controller. Serial0/2/1/1 is a lab interface path. Validate actual rack, slot, subslot, and port mapping. PPP requires a compatible far-end.",
+    "native": "interface Serial0/2/1/1\n encapsulation ppp",
+    "scope": "Physical Cisco ASR 9000 with supported 4xT 12-in-1 Serial SPA. IOS XR 7.5.x",
+    "verification": "show running-config interface Serial0/2/1/1 confirms encapsulation. Link and protocol state require a compatible serial cable and peer."
+  },
+  {
+    "id": "iosxr-ncs5500-hardware-cfm-continuity-check",
+    "feature": "Ethernet OAM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/79x/b-interfaces-hardware-component-cg-ncs5500-79x/configuring-ethernet-oam.html",
+    "assumption": "IOS XR 7.9 on an NCS 5500 Ethernet line card with a supported Layer 2 service and peer MEP. This config creates a synthetic CFM domain and down-MEP service. Service association and MEP operation require matching Ethernet service topology.",
+    "native": "ethernet cfm\n domain LAB level 3 id string LAB-DOMAIN\n  service LAB-SVC down-meps\n   continuity-check interval 1m loss-threshold 3\ninterface TenGigE0/0/0/1 l2transport\n ethernet cfm\n  mep domain LAB service LAB-SVC mep-id 1",
+    "scope": "Physical Cisco NCS 5500 supported Ethernet service and line card. IOS XR 7.9.x",
+    "verification": "show ethernet cfm local maintenance-points domain LAB service LAB-SVC lists local MEPs. Show ethernet cfm configuration-errors reports activation problems."
+  },
+  {
+    "id": "iosxr-asr9k-hardware-cgnat-nat44-vrf-map",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/configuration/guide/b-cgnat-cg-asr9k-79x.pdf#page=85",
+    "assumption": "IOS XR 7.9 on an ASR 9000 CGv6 deployment with a supported ISM service card, licensed application, and pre-existing inside and outside VRFs. The TEST-NET public pool is synthetic. Configure routing and service application interfaces separately before forwarding traffic.",
+    "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   map outside-vrf LAB-OUT address-pool 198.51.100.0/24",
+    "scope": "Physical Cisco ASR 9000 CGv6/CGN deployment with supported ISM service card. IOS XR 7.9.x",
+    "verification": "show running-config service cgn confirms the instance and VRF mapping. Use the release-specific CGv6 show commands to verify translations after configuring service interfaces and traffic."
   }
 ]

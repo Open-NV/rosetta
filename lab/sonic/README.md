@@ -33,4 +33,24 @@ To run a smaller subset, pass fixture IDs:
 lab/sonic/run.sh probe sonic-port-basic sonic-vlan-members
 ```
 
+## Prepared additional campaign
+
+`campaign-extra-20.json` is a fixed list of 20 additional non-MACsec fixture IDs. It pins both the archive SHA-256 and image config ID from the first run. It includes prefix lists, route maps, ACLs, and the six SONiC system cases. The runner checks the pinned artifact and image identities, confirms every source ID exists and does not overlap the frozen manifest, and uses a new private cache directory at `ROSETTA_CACHE_DIR/campaigns/sonic-extra-20`. A cache directory collision is an error; it will not reuse prior campaign readbacks.
+
+After an authorized lab slot is available, the operator can use:
+
+```sh
+lab/sonic/run.sh load
+lab/sonic/run.sh campaign
+lab/sonic/run.sh export-campaign
+```
+
+`campaign` runs the one existing isolated guest workflow against only those fixed IDs, one fresh CONFIG_DB per fixture, and cleans up its owned container on completion or error. `export-campaign` reads the private candidate, readback, and verifier result files. It projects only fixture-provided rows and fields, preserving JSON booleans, numbers, strings, and arrays without coercion. A missing path, strict type/value mismatch, or failed runner result becomes an explicit failed case; it cannot be exported as passed. The output is a new subdirectory under `fixtures/captures/sonic/campaigns/`, so the original frozen manifest and captures stay untouched. Existing output directories are never overwritten. Raw database readbacks stay in the private cache.
+
+The campaign spec itself is the source-ID and image-digest manifest. The export adds a campaign manifest and one existing-format capture JSON per case. A failed campaign export returns nonzero and retains mismatch paths without recording mismatching field values as successful evidence.
+
 Never use real credentials or MACsec key material in a fixture.
+
+## Recorded second run
+
+The [second campaign](../../fixtures/captures/sonic/campaigns/sonic-extra-20/manifest.json) used the identical archive and image ID. Eighteen cases had exact readbacks. The syslog port and four LLDP settings were returned as JSON strings. We retain the two failures and five original mismatches. Both the runner and exporter return a nonzero exit code when differences are present. Run the export after reviewing the campaign status and verifying container removal. Use a fresh output location within the campaigns directory on a repeat run. Never overwrite a prior result.

@@ -1,0 +1,219 @@
+#!/usr/bin/expect -f
+set timeout 2700
+set image [lindex $argv 0]
+set capture [lindex $argv 1]
+set base_name ""
+set setup_secret ""
+set confirmed_setup 0
+set awaiting_enable 0
+set unsaved_option 0
+set initial_setup 0
+set enable_tried 0
+set sent_commands {}
+set matched_lines {}
+log_user 0
+set terms_prompt_pattern {((license|terms|end user agreement)[^\r\n]{0,120}(\[yes/no\]|\(yes/no\)|\[y/n\])\s*:?\s*$|(accept|agree)[^\r\n]{0,80}(\[yes/no\]|\(yes/no\)|\[y/n\])\s*:?\s*$)}
+
+proc qemu_failure {stage} {
+    global expect_out
+    set diagnostic ""
+    if {[info exists expect_out(buffer)]} {
+        set diagnostic [string tolower $expect_out(buffer)]
+    }
+    set reason "serial console exited before the expected prompt"
+    if {[regexp {could not open|cannot open|no such file} $diagnostic]} {
+        set reason "QEMU could not open the configured disk or firmware input"
+    } elseif {[regexp {invalid parameter|invalid .*device|could not create} $diagnostic]} {
+        set reason "QEMU rejected a configured virtual device"
+    } elseif {[regexp {failed to initialize|kvm.*not available|tcg.*not available} $diagnostic]} {
+        set reason "QEMU could not initialize its selected TCG machine"
+    }
+    puts stderr "C8000V stage: $stage failed: $reason"
+    exit 1
+}
+
+puts stderr "C8000V stage: starting QEMU TCG with the read-only disk"
+spawn qemu-system-x86_64 \
+    -machine pc,accel=tcg \
+    -cpu max \
+    -smp 1 \
+    -m 4096 \
+    -drive "file=$image,format=qcow2,if=ide,snapshot=on" \
+    -boot order=c,menu=off \
+    -display none \
+    -serial stdio \
+    -monitor none \
+    -no-reboot \
+    -netdev hubport,id=isolated0,hubid=1 \
+    -device virtio-net-pci,netdev=isolated0 \
+    -netdev hubport,id=isolated1,hubid=2 \
+    -device virtio-net-pci,netdev=isolated1
+
+expect {
+    -nocase -re $terms_prompt_pattern {
+        puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+        exit 2
+    }
+    -nocase -re {grub} {
+        puts stderr "C8000V stage: firmware boot menu observed"
+        exp_continue -continue_timer
+    }
+    -nocase -re {loading[^\r\n]{0,100}(kernel|image)} {
+        puts stderr "C8000V stage: system image loading observed"
+        exp_continue -continue_timer
+    }
+    -nocase -re {cisco ios xe software, version} {
+        puts stderr "C8000V stage: IOS XE software banner observed"
+        exp_continue -continue_timer
+    }
+    -nocase -re {username:} {
+        puts stderr "Stopped at a username prompt. No credentials are configured for this lab."
+        exit 2
+    }
+    -nocase -re {enter enable secret:\s*$} {
+        if {!$initial_setup || $setup_secret ne ""} { puts stderr "Unexpected setup prompt"; exit 2 }
+        set fd [open /dev/urandom rb]
+        binary scan [read $fd 14] H* secret_suffix
+        set setup_secret "Aa1!$secret_suffix"
+        unset secret_suffix
+        close $fd
+        send -- "$setup_secret\r"
+        exp_continue -continue_timer
+    }
+    -nocase -re {confirm enable secret:\s*$} {
+        if {$setup_secret eq "" || $confirmed_setup} { puts stderr "Unexpected confirmation"; exit 2 }
+        set confirmed_setup 1
+        send -- "$setup_secret\r"
+        exp_continue -continue_timer
+    }
+    -nocase -re {\[0\] Go to the IOS command prompt without saving this config} {
+        set unsaved_option 1
+        exp_continue -continue_timer
+    }
+    -nocase -re {Enter your selection \[2\]:\s*$} {
+        if {!$unsaved_option} { puts stderr "Unknown setup menu"; exit 2 }
+        send -- "0\r"
+        exp_continue -continue_timer
+    }
+    -nocase -re {password:\s*$} {
+        if {!$awaiting_enable || !$confirmed_setup} {
+            puts stderr "Stopped at an unexpected password prompt."
+            exit 2
+        }
+        set awaiting_enable 0
+        send -- "$setup_secret\r"
+        exp_continue -continue_timer
+    }
+    -nocase -re {Would you like to terminate autoinstall\? \[yes\]} {
+        send -- "yes\r"
+        exp_continue -continue_timer
+    }
+    -re {Would you like to enter the initial configuration dialog\? \[yes/no\]:} {
+        set initial_setup 1
+        send -- "no\r"
+        exp_continue -continue_timer
+    }
+    -re {Would you like to enter basic management setup\? \[yes/no\]:} {
+        send -- "no\r"
+        exp_continue -continue_timer
+    }
+    -re {Press RETURN to get started!?} {
+        send -- "\r"
+        exp_continue -continue_timer
+    }
+    -re {([A-Za-z0-9_.-]+)> *$} {
+        set base_name $expect_out(1,string)
+        if {$enable_tried} {puts stderr "Repeated enable prompt"; exit 2}
+        set enable_tried 1
+        set awaiting_enable 1
+        send -- "enable\r"
+        exp_continue -continue_timer
+    }
+    -re {([A-Za-z0-9_.-]+)# *$} { set base_name $expect_out(1,string) }
+    timeout { puts stderr "TIMED OUT waiting for an unauthenticated IOS XE privileged prompt"; exit 124 }
+    eof { qemu_failure "boot" }
+}
+unset setup_secret
+puts stderr "C8000V stage: privileged IOS XE prompt reached"
+
+set timeout 60
+proc checked_command {command expected_prompt description} {
+    global sent_commands terms_prompt_pattern
+    lappend sent_commands $command
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command)} {
+            puts stderr "IOS XE rejected command: $description"
+            exit 1
+        }
+        -re $expected_prompt { }
+        timeout { puts stderr "TIMED OUT waiting for prompt after $description"; exit 124 }
+        eof { qemu_failure "configuration command" }
+    }
+    puts stderr "C8000V stage: confirmed $description"
+}
+
+puts stderr "C8000V stage: applying synthetic IOS XE configuration"
+checked_command "configure terminal" "${base_name}\\(config\\)# *$" "enter global configuration"
+checked_command "hostname ROSETTA-C8000V" {ROSETTA-C8000V\(config\)# *$} "set hostname"
+checked_command "vrf definition LAB-RED" {ROSETTA-C8000V\(config-vrf\)# *$} "enter VRF configuration"
+checked_command "address-family ipv4" {ROSETTA-C8000V\(config-vrf-af[^)]*\)# *$} "enter VRF IPv4 address family"
+checked_command "exit-address-family" {ROSETTA-C8000V\(config-vrf\)# *$} "leave VRF IPv4 address family"
+checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave VRF configuration"
+checked_command "interface Loopback101" {ROSETTA-C8000V\(config-if\)# *$} "enter loopback interface"
+checked_command "description LAB-ROSETTA-LOOPBACK" {ROSETTA-C8000V\(config-if\)# *$} "set loopback description"
+checked_command "ip address 192.0.2.101 255.255.255.255" {ROSETTA-C8000V\(config-if\)# *$} "set loopback address"
+checked_command "no shutdown" {ROSETTA-C8000V\(config-if\)# *$} "enable loopback interface"
+checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave loopback interface"
+checked_command "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0" {ROSETTA-C8000V\(config\)# *$} "configure VRF static route"
+checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
+
+proc readback_line {command expected description} {
+    global matched_lines terms_prompt_pattern
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command)} {
+            puts stderr "IOS XE rejected readback command: $description"
+            exit 1
+        }
+        -re $expected {
+            set matched [string trim $expect_out(0,string)]
+            regsub -all {\r} $matched {} matched
+            lappend matched_lines $matched
+        }
+        timeout { puts stderr "TIMED OUT confirming readback: $description"; exit 124 }
+        eof { qemu_failure "running-config readback" }
+    }
+    puts stderr "C8000V stage: readback confirmed $description"
+    expect {
+        -re {ROSETTA-C8000V# *$} { }
+        timeout { puts stderr "TIMED OUT returning to privileged EXEC after $description"; exit 124 }
+        eof { qemu_failure "returning to privileged prompt" }
+    }
+}
+
+puts stderr "C8000V stage: verifying actual running-config serial output"
+readback_line "show running-config | include ^hostname" {hostname ROSETTA-C8000V} "hostname"
+readback_line "show running-config | section ^vrf definition LAB-RED" {\r*\nvrf definition LAB-RED\r*\n} "VRF definition"
+readback_line "show running-config | section ^vrf definition LAB-RED" {\r*\n address-family ipv4\r*\n} "VRF IPv4 address family"
+readback_line "show running-config | section ^interface Loopback101" {\r*\ninterface Loopback101\r*\n} "loopback interface"
+readback_line "show running-config | section ^interface Loopback101" {\r*\n description LAB-ROSETTA-LOOPBACK\r*\n} "loopback description"
+readback_line "show running-config | section ^interface Loopback101" {\r*\n ip address 192\.0\.2\.101 255\.255\.255\.255\r*\n} "loopback IPv4 address"
+readback_line "show running-config | include ^ip route vrf LAB-RED" {\r*\nip route vrf LAB-RED 198\.51\.100\.0 255\.255\.255\.0 Null0\r*\n} "VRF static route"
+
+set capture_handle [open $capture w]
+puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"
+foreach line $sent_commands { puts $capture_handle $line }
+puts $capture_handle "Matched lines from actual show running-config serial output:"
+foreach line $matched_lines { puts $capture_handle $line }
+close $capture_handle
+puts stderr "C8000V stage: all requested readback checks matched in running-config"
+exit 0

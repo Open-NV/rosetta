@@ -284,6 +284,32 @@ def lines(platform, cfg):
     return out
 
 
+def sonic_boolean(value):
+    if type(value) is bool:
+        return value
+    if value == "True":
+        return True
+    if value == "False":
+        return False
+    raise ConfigError("Invalid SONiC boolean representation")
+
+
+def sonic_uint(value, low, high):
+    if type(value) is int:
+        parsed = value
+    elif (
+        isinstance(value, str)
+        and len(value) <= len(str(high))
+        and re.fullmatch(r"0|[1-9][0-9]*", value)
+    ):
+        parsed = int(value)
+    else:
+        raise ConfigError("Invalid SONiC integer representation")
+    if not low <= parsed <= high:
+        raise ConfigError("SONiC integer outside supported range")
+    return parsed
+
+
 def sonic(cfg, table, key, fields):
     if table == "DNS_NAMESERVER" and not fields:
         append_unique(cfg, "name-server", ip(key))
@@ -301,7 +327,10 @@ def sonic(cfg, table, key, fields):
         store(cfg, "snmp-" + key.lower(), fields[key.title()])
     elif table == "SYSLOG_SERVER" and not fields.keys() - {"port", "protocol", "vrf", "severity"}:
         rename = {"protocol": "transport", "severity": "sonic-severity"}
-        log_target(cfg, key, **{rename.get(k, k): v for k, v in fields.items()})
+        attrs = {rename.get(k, k): v for k, v in fields.items()}
+        if "port" in attrs:
+            attrs["port"] = sonic_uint(attrs["port"], 1, 65535)
+        log_target(cfg, key, **attrs)
     elif (
         table == "LLDP"
         and key == "GLOBAL"
@@ -309,9 +338,15 @@ def sonic(cfg, table, key, fields):
         and not fields.keys() - {"enabled", "hello_time", "multiplier"}
     ):
         for k, v in fields.items():
+            if k == "enabled":
+                v = sonic_boolean(v)
+            elif k == "hello_time":
+                v = sonic_uint(v, 5, 254)
+            elif k == "multiplier":
+                v = sonic_uint(v, 1, 10)
             store(cfg, "lldp-" + ("timer" if k == "hello_time" else k), v)
     elif table == "LLDP_PORT" and set(fields) == {"enabled"}:
-        append_unique(cfg, "lldp-port", {"name": key, "enabled": fields["enabled"]})
+        append_unique(cfg, "lldp-port", {"name": key, "enabled": sonic_boolean(fields["enabled"])})
     elif (
         table == "NTP"
         and key == "global"

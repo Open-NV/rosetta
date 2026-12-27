@@ -16,9 +16,7 @@ import termios
 import time
 from pathlib import Path
 
-PROMPT_RE = re.compile(
-    r"(?m)(?:^|\n)([A-Za-z0-9_.:-]+(?:\([^()\n]*\))?[>#]) ?\s*$"
-)
+PROMPT_RE = re.compile(r"(?m)(?:^|\n)([A-Za-z0-9_.:-]+(?:\([^()\n]*\))?[>#]) ?\s*$")
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 CLI_ERROR_RE = re.compile(
     r"(?im)^\s*%(?:\s+)?(?:invalid input|incomplete command|ambiguous command|unavailable command|error)"
@@ -92,20 +90,35 @@ class CliPty:
         os.write(self.master, command.encode() + b"\n")
         prompt, response = self.wait_prompt()
         if CLI_ERROR_RE.search(response):
-            raise RuntimeError(f"EOS rejected a synthetic command in {expected_mode} mode")
+            category = CLI_ERROR_RE.search(response).group(0).strip()
+            raise RuntimeError(
+                f"EOS rejected a synthetic command in {expected_mode} mode ({category})"
+            )
 
         if expected_mode == "exec":
             mode_ok = prompt == f"{expected_name}#"
         elif expected_mode == "global":
             mode_ok = re.fullmatch(re.escape(expected_name) + r"\(config\)#", prompt) is not None
         elif expected_mode == "interface":
-            mode_ok = re.fullmatch(re.escape(expected_name) + r"\(config-if-[^)]*\)#", prompt) is not None
+            mode_ok = (
+                re.fullmatch(re.escape(expected_name) + r"\(config-if-[^)]*\)#", prompt) is not None
+            )
         elif expected_mode == "bgp":
-            mode_ok = re.fullmatch(re.escape(expected_name) + r"\(config-router-bgp\)#", prompt) is not None
+            mode_ok = (
+                re.fullmatch(re.escape(expected_name) + r"\(config-router-bgp\)#", prompt)
+                is not None
+            )
+        elif expected_mode == "bgp-af":
+            mode_ok = (
+                re.fullmatch(re.escape(expected_name) + r"\(config-router-bgp-af\)#", prompt)
+                is not None
+            )
         else:
             raise ValueError("Unknown expected EOS mode")
         if not mode_ok:
-            raise RuntimeError(f"EOS returned an unexpected prompt after a synthetic command in {expected_mode} mode")
+            raise RuntimeError(
+                f"EOS returned an unexpected prompt after a synthetic command in {expected_mode} mode"
+            )
 
         lines = response.splitlines()
         if lines and lines[0].strip() == command.strip():
@@ -171,12 +184,15 @@ def main() -> int:
             re.compile(r"^ntp server 192\.0\.2\.123$"),
         ]
         readback_lines = [
-            line for line in running.splitlines()
+            line
+            for line in running.splitlines()
             if any(pattern.fullmatch(line.strip()) for pattern in safe_patterns)
         ]
         actual_normalized = {line.strip() for line in readback_lines}
         if not required.issubset(actual_normalized):
-            raise RuntimeError("EOS running-config readback did not contain all required synthetic lines")
+            raise RuntimeError(
+                "EOS running-config readback did not contain all required synthetic lines"
+            )
 
         candidate_path = capture_dir / "eos-candidate.txt"
         readback_path = capture_dir / "eos-readback-verified.txt"
@@ -186,9 +202,7 @@ def main() -> int:
         if "no shutdown" in actual_normalized:
             normalization = "EOS retained the candidate no shutdown line in running-config.\n"
         else:
-            normalization = (
-                "EOS omitted candidate no shutdown from running-config output.\n"
-            )
+            normalization = "EOS omitted candidate no shutdown from running-config output.\n"
         normalization_path.write_text(normalization)
         os.chmod(candidate_path, 0o600)
         os.chmod(readback_path, 0o600)
