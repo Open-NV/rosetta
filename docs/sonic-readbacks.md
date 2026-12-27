@@ -26,3 +26,14 @@ representation.
 The campaign capture files retain their original readback evidence and status;
 normalization does not rewrite those records or mark their campaign result as
 passed.
+
+## Scope of the four runs
+
+| Isolated run | Exact CONFIG_DB matches | Differences |
+|---|---:|---|
+| [Baseline](../fixtures/captures/sonic/manifest.json) | 28 of 28 | None |
+| [Additional settings](../fixtures/captures/sonic/campaigns/sonic-extra-20/manifest.json) | 18 of 20 | The syslog and LLDP scalar types above |
+| [Services and routing](../fixtures/captures/sonic/campaigns/sonic-services-37/manifest.json) | 37 of 37 | None |
+| [Access, QoS and provisioning](../fixtures/captures/sonic/campaigns/sonic-access-36/manifest.json) | 36 of 36 | None |
+
+These 121 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.

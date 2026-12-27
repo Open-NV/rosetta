@@ -66,7 +66,7 @@ bash lab/sonic/run.sh export-campaign lab/sonic/campaign-services-37.json
 
 Review mismatches even when the campaign exits nonzero. The exporter requires a new destination, filters the observations to the synthetic inputs and never overwrites the previous campaigns.
 
-The [access and QoS campaign](campaign-access-36.json) uses the same image, memory, CPU and network isolation for 36 different cases. It includes console and provisioning settings, resolver rows, DHCP server fields, traffic classification, queue references, scheduling, MAC move protection and telemetry file references. No file contents, client credentials or peer traffic are involved.
+The [access and QoS campaign](campaign-access-36.json) uses the same image, memory, CPU and network isolation for 36 different cases. It includes console and provisioning settings, resolver rows, DHCP server fields, traffic classification, queue references, scheduling, MAC move protection and telemetry file references. No file contents, client credentials or peer traffic are involved. All [36 observed cases](../../fixtures/captures/sonic/campaigns/sonic-access-36/manifest.json) matched the submitted CONFIG_DB rows and field types.
 
 ```sh
 bash lab/sonic/run.sh campaign lab/sonic/campaign-access-36.json

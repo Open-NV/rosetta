@@ -1290,25 +1290,25 @@ eos,SD-WAN,Endpoint tracking,-,missing,,,,,Revisit only if the deployment uses t
 eos,SD-WAN,Underlay transport limits,-,missing,,,,,Revisit only if the deployment uses this role
 eos,SD-WAN,Device identity and location,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,System,Hostname,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-sonic,System,Domain and resolver,V,typed fragment,,local-readback,82,deployment qualification,Run isolated image checks on the target release
+sonic,System,Domain and resolver,V,typed fragment,,local-readback,82 273 274 275,deployment qualification,Run isolated image checks on the target release
 sonic,System,Banners,P,typed fragment,,local-readback,85,deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Clock,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 sonic,System,NTP,V,typed fragment,,local-readback,44 84,deployment qualification,Run isolated image checks on the target release
 sonic,System,PTP and SyncE,H,missing,,,,example / typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,System,Management VRF,V,native example,,local-readback,230,typed coverage / deployment qualification,Run isolated image checks on the target release
-sonic,System,Console and VTY,?,native example,,,,applicability / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+sonic,System,Console and VTY,?,native example,,local-readback,267 268 269,applicability / typed coverage / deployment qualification,Resolve platform and release applicability
 sonic,System,Local users and RBAC,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,AAA method lists,P,native example,,local-readback,231,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,RADIUS,V,native example,,local-readback,232,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,System,TACACS+,V,native example,,local-readback,233,typed coverage / deployment qualification,Run isolated image checks on the target release
-sonic,System,SSH,V,native example,,local-readback,234,typed coverage / deployment qualification,Run isolated image checks on the target release
-sonic,System,TLS and trust,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,System,SSH,V,native example,,local-readback,234 302,typed coverage / deployment qualification,Run isolated image checks on the target release
+sonic,System,TLS and trust,P,native example,,local-readback,292,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,File services,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Configuration transactions,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 sonic,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,System,Zero-touch provisioning,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,System,Zero-touch provisioning,P,native example,,local-readback,270 271 272,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,API,NETCONF,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,API,RESTCONF,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1362,7 +1362,7 @@ sonic,Switching,Multichassis aggregation,P,native example,,local-readback,244,ty
 sonic,Switching,Fabric extenders,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Switching,TRILL and FabricPath,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Switching,Storage Ethernet,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
-sonic,Switching,Port security,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Switching,Port security,P,native example,,local-readback,291 296 297,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,802.1X and MAB,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,DHCP snooping,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Switching,ARP inspection and IP source guard,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1373,7 +1373,7 @@ sonic,IP,IPv4 addressing,V,typed fragment,,,,readback / deployment qualification
 sonic,IP,IPv6 addressing,V,typed fragment,,local-readback,36,deployment qualification,Run isolated image checks on the target release
 sonic,IP,Neighbor discovery,V,native example,,local-readback,245,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,IP,VRF and route leaking,V,typed fragment,,local-readback,32,deployment qualification,Run isolated image checks on the target release
-sonic,IP,DHCP server,?,native example,,,,applicability / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+sonic,IP,DHCP server,?,native example,,local-readback,276 277 278 279 280 281,applicability / typed coverage / deployment qualification,Resolve platform and release applicability
 sonic,IP,DHCP relay,V,typed fragment,,local-readback,43,deployment qualification,Run isolated image checks on the target release
 sonic,IP,DHCPv6,V,native example,,local-readback,246,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,IP,DNS proxy and forwarding,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
@@ -1448,7 +1448,7 @@ sonic,Security,Extended IPv4 ACLs,V,typed fragment,,local-readback,31 78 79,depl
 sonic,Security,IPv6 ACLs,V,typed fragment,,local-readback,39 80 81,deployment qualification,Run isolated image checks on the target release
 sonic,Security,MAC ACLs,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Security,ACL bindings,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Security,Control-plane policing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Security,Control-plane policing,P,native example,,local-readback,290 301,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Security,Firewall,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Security,Threat and content policy,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Security,MACsec policy,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1460,10 +1460,10 @@ sonic,Security,OpenVPN and SSTP,-,missing,,,,,Revisit only if the deployment use
 sonic,Security,TrustSec,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Access,PPPoE and subscribers,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Access,BNG and service policies,-,missing,,,,,Revisit only if the deployment uses this role
-sonic,QoS,Classification,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,QoS,Marking and trust,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Classification,P,native example,,local-readback,282 283 284 285 288 293 294,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Marking and trust,P,native example,,local-readback,286 287,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,QoS,Policing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,QoS,Shaping and scheduling,P,native example,,local-readback,50,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Shaping and scheduling,P,native example,,local-readback,50 289 295 298 299 300,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,QoS,Buffers and WRED,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,QoS,Lossless Ethernet,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,QoS,TCAM and hardware profiles,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"

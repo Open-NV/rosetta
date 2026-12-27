@@ -1,0 +1,192 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-access-36",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 36,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-more-console-port-serial",
+      "status": "passed",
+      "input_sha256": "53f9f20bfc7d9de8222dcddc8e1823117f5f34d19dea9de95c96715d4dc393a6"
+    },
+    {
+      "case_id": "sonic-more-console-port-log-policy",
+      "status": "passed",
+      "input_sha256": "907abb81abf57193e156919e8a94cfee5d15b695f4fe76171a69fd15b518afc3"
+    },
+    {
+      "case_id": "sonic-more-console-switch-management",
+      "status": "passed",
+      "input_sha256": "cc830a4184eb8da2cb4d84d3ab39127485ec118b9facca3e73545488c246d94f"
+    },
+    {
+      "case_id": "sonic-more-ztp-inband-v4",
+      "status": "passed",
+      "input_sha256": "890b7044a81e42690c2288fc975ecc550ad618dcb35c347bb7e0398e9f8f51ea"
+    },
+    {
+      "case_id": "sonic-more-ztp-outofband-v6",
+      "status": "passed",
+      "input_sha256": "aeb2625337881b0a90420fa7139e3659ce5107b5d81185a9fcdbe8949a4a5a7e"
+    },
+    {
+      "case_id": "sonic-more-ztp-profile-default",
+      "status": "passed",
+      "input_sha256": "53e9f784f0b0ed7f4f43b2ff64d0fa1ccf6a994dffd324433077b22abe822682"
+    },
+    {
+      "case_id": "sonic-more-dns-nameserver-v4",
+      "status": "passed",
+      "input_sha256": "e289f3bc9191ee9112723d07b8fbe6eb1671a509e7d4292e0fc2e86d5a1b2219"
+    },
+    {
+      "case_id": "sonic-more-dns-nameserver-v6",
+      "status": "passed",
+      "input_sha256": "2f593e37f9a703a420aa06e5a07be497a0914a40f418e971f03400cb1affd005"
+    },
+    {
+      "case_id": "sonic-more-dns-resolver-options",
+      "status": "passed",
+      "input_sha256": "08a5b2d35e268acc5bbef70cc9e63757317e292fe685dbe469e1da3e0026941f"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-interface-address",
+      "status": "passed",
+      "input_sha256": "a459240f46db7928459b1680e5da08b9de615c6995a6445e0109ef6679286888"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-vlan-pool",
+      "status": "passed",
+      "input_sha256": "ba91fe59ee8f8b05aeba04229d4a85fb92ff8e6435966aad83706cebf560c0b8"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-range",
+      "status": "passed",
+      "input_sha256": "f02a5b8cfa6542160211c0c9da056aee72db71df381c2d0958040e5c066feee4"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-port-ranges",
+      "status": "passed",
+      "input_sha256": "8a8aa73c8a3a8632fb06a4feb3975dee34c675079949d839302949b5cc39432e"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-option60-match",
+      "status": "passed",
+      "input_sha256": "0370087ea23b9a9c0e8483271790d67a37f9e202d6626794745f0f6b4538173e"
+    },
+    {
+      "case_id": "sonic-more-dhcp-server-custom-option",
+      "status": "passed",
+      "input_sha256": "0346daa34d47d5313e2b239665a6a642f63bda42411732c05f6e233673cf3b5c"
+    },
+    {
+      "case_id": "sonic-more-qos-dscp-to-tc",
+      "status": "passed",
+      "input_sha256": "d18308535a46afaa1a24677bb178e9a935428c55494a6c012a5051411ecff308"
+    },
+    {
+      "case_id": "sonic-more-qos-dscp-default-classes",
+      "status": "passed",
+      "input_sha256": "31058113ab039a26d953edd2146c6fb4f205179380510d10ec75c441c4b31a2a"
+    },
+    {
+      "case_id": "sonic-more-qos-dot1p-to-tc",
+      "status": "passed",
+      "input_sha256": "19692d6deeb669442d35f37a350cf1f23ced71caa9f98a9eb1acff3b404bab7c"
+    },
+    {
+      "case_id": "sonic-more-qos-tc-to-queue",
+      "status": "passed",
+      "input_sha256": "35014007b96990cc815929e31488447f8661eabb95bc076d01c5708b31bcd550"
+    },
+    {
+      "case_id": "sonic-more-qos-tc-to-dscp",
+      "status": "passed",
+      "input_sha256": "a33fba6a998815ba00dd2a295eef2425866224e817917e8a03e6889014aa7e7e"
+    },
+    {
+      "case_id": "sonic-more-qos-port-marking-map",
+      "status": "passed",
+      "input_sha256": "209775c9e209ba64ec62a518cf548506f1225bf77210a09282dba4ade74454ee"
+    },
+    {
+      "case_id": "sonic-more-qos-port-classifier-map",
+      "status": "passed",
+      "input_sha256": "e632cf845425f2a1114e15d6efb329177311a61c5aab3a0ce18bd921dae7e60a"
+    },
+    {
+      "case_id": "sonic-more-qos-scheduler-meter",
+      "status": "passed",
+      "input_sha256": "d15700a1ca9624b690b26473a2cb6fa140dadf954d51238b8513477b1ba0aeca"
+    },
+    {
+      "case_id": "sonic-more-copp-meter-group",
+      "status": "passed",
+      "input_sha256": "15e5da2d8077b148035eab0caf47af1caf32fda101ab1f4d9c37f10271b63079"
+    },
+    {
+      "case_id": "sonic-more-mac-move-guard-global",
+      "status": "passed",
+      "input_sha256": "5bdac18d58ef8373fd58b8bbcb119a032c9f41644e945fb1d2994554b263162d"
+    },
+    {
+      "case_id": "sonic-more-telemetry-tls-file-references",
+      "status": "passed",
+      "input_sha256": "809c365f696eeba4dad206a30ebd2d7d44b22b0d3e425a33a28fc7a32d09dc79"
+    },
+    {
+      "case_id": "sonic-more-qos-dot1p-port-map",
+      "status": "passed",
+      "input_sha256": "bc425247ea64578608dae78bd14fb397b6f10c1508d1d3bf1c9f0366b3792e9c"
+    },
+    {
+      "case_id": "sonic-more-qos-portchannel-map",
+      "status": "passed",
+      "input_sha256": "8b4c19564f69e481b02d5852f254c8bfc069ab9a274b2b7e52a81dd959d8015d"
+    },
+    {
+      "case_id": "sonic-more-qos-packet-meter",
+      "status": "passed",
+      "input_sha256": "c82852a8f32b5f7004ba74cc059f49b6a4a7363e556d2fa3d114dca1d1a0cf7d"
+    },
+    {
+      "case_id": "sonic-more-mac-move-guard-learn-action",
+      "status": "passed",
+      "input_sha256": "da203691ffd9f5ad7e721f9fa6951668089ee4c67c76b01982d0cc28368ce92d"
+    },
+    {
+      "case_id": "sonic-more-mac-move-guard-disabled",
+      "status": "passed",
+      "input_sha256": "85cc72407aa0a5301fb18cf56f19fe1dff97087e54b5d24172444ace671f781b"
+    },
+    {
+      "case_id": "sonic-more-qos-meter-bytes-egress",
+      "status": "passed",
+      "input_sha256": "d0efdb931cada947cad298988f8999ba702e92965776364308cf0e27bc72eec4"
+    },
+    {
+      "case_id": "sonic-more-qos-meter-packets-low-rate",
+      "status": "passed",
+      "input_sha256": "d44a7dc7c0d222c2f004d030f04c179fbb1253a804cc20017c16fc930268e4a7"
+    },
+    {
+      "case_id": "sonic-more-qos-meter-packets-high-rate",
+      "status": "passed",
+      "input_sha256": "d4a47c1e8df13c853a737b0d8a4482c83b85f542f2278e6262f33fee72a607a0"
+    },
+    {
+      "case_id": "sonic-more-copp-meter-drop-profile",
+      "status": "passed",
+      "input_sha256": "152a49b11c67fd4e7366c797827f869fcf293fde36b658bec3ec47db05b0d1dc"
+    },
+    {
+      "case_id": "sonic-more-console-ssh-hardening",
+      "status": "passed",
+      "input_sha256": "c67e723973f95445cd5f4ec1eca33eb5c28f332a7871c4e2e5907705efbc8842"
+    }
+  ]
+}
