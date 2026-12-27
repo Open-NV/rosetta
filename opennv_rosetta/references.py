@@ -211,6 +211,19 @@ def check_references(
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
 
+    protection = device.get("l2-protection", {})
+    for index, vlan in enumerate(protection.get("dhcp-vlan", []), start=1):
+        ref("snooping-vlan", index, vlan in vlans)
+    for index, row in enumerate(device.get("dhcpv6", {}).get("relay", []), start=1):
+        if row["profile"] not in {"sonic", "vyos"}:
+            ref("dhcpv6-relay-interface", index, row["interface"] in interface_names)
+        if "server-vrf" in row:
+            ref("dhcpv6-server-vrf", index, row["server-vrf"] in vrfs)
+        if "outgoing-interface" in row:
+            ref("dhcpv6-outgoing-interface", index, row["outgoing-interface"] in interface_names)
+        for item in row.get("upstream", []):
+            ref("dhcpv6-upstream-interface", index, item["interface"] in interface_names)
+
     relay = device.get("dhcp-relay", {}).get("relay", [])
     for index, row in enumerate(relay, start=1):
         if row.get("interface") != "service":

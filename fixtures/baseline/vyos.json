@@ -989,7 +989,52 @@
     "native_sha256": "21e5a99b211f190313df234b37595569a52062401a0c963fa74c312da924fe5c",
     "statements": 4,
     "syntax_sha256": "df5ae0b7f208913275a6e38950c6bf93eda68c3fe142d76be7858b48f1079c72",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:2::53"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:2::53",
+                  "interface": "eth2"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth2"
+              },
+              "name": "eth2"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-dns-forwarding": {
     "native_sha256": "d089494e9d33797fad06b9649638609b1b0e85ef2b13763fdfc866ae49aa985a",
@@ -2162,6 +2207,110 @@
     "statements": 2,
     "syntax_sha256": "cd688be4a7fb0e5b324fbe64fdd842a9322f911e551ddd03c01d0e46b26662f8",
     "typed": null
+  },
+  "vyos-relay6-hops": {
+    "native_sha256": "e2799267adc055a05b5d314e097b6c53b53678ec5b49de97acfde55400568ce8",
+    "statements": 5,
+    "syntax_sha256": "4cb16bb90071e8cf2bbeefc691d8e25f4d94fd46975746e4d6c708e8ccb8e0f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "listen-interface": [
+                "eth1"
+              ],
+              "max-hop-count": 5,
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:1::53"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:1::53",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-relay6-id": {
+    "native_sha256": "0f1641e75efb7b6aee371077892a6e391c8e4f8901a8d0ca9287bef7a4737d55",
+    "statements": 5,
+    "syntax_sha256": "d107aefdab82e7fdb51ced3c3692796f81f5c27649ef1e4879f42acc08fa67f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "service",
+              "interface-id-option": true,
+              "listen-interface": [
+                "eth1"
+              ],
+              "profile": "vyos",
+              "servers": [
+                "2001:db8:1::53"
+              ],
+              "upstream": [
+                {
+                  "address": "2001:db8:1::53",
+                  "interface": "eth0"
+                }
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-resource-conntrack-capacity": {
     "native_sha256": "8498c526dd46b314343c35a35dc54fd32e06dacdd97b49193f98ded74f11639a",

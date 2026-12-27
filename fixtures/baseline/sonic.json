@@ -2814,11 +2814,102 @@
     "syntax_sha256": "7a55895e3359dff02227be73e4a7d1cd6c15fd234d6ece1f0cf1b3bd06f0d0ef",
     "typed": null
   },
+  "sonic-relay6-interface-id-false": {
+    "native_sha256": "b3d3dc2287a23bf6cb638532d7be3fe9fbad4781d3877fdef9acac32957cedc3",
+    "statements": 2,
+    "syntax_sha256": "101107af927efa042ef508973e559b8ba2c045b236d17bfb38ae85cdac96464e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Vlan120",
+              "interface-id-option": false,
+              "profile": "sonic",
+              "rfc6939-support": true,
+              "servers": [
+                "2001:db8::53"
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-relay6-interface-id-true": {
+    "native_sha256": "ae420dd3cf88c76f432c1b3208526c535abef773a5ef3b07520b26cc6a45a302",
+    "statements": 2,
+    "syntax_sha256": "00bebc5af6e82fe2fab3ec914225a576be0f31a53743cf40c00e5da288458705",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Vlan120",
+              "interface-id-option": true,
+              "profile": "sonic",
+              "rfc6939-support": true,
+              "servers": [
+                "2001:db8::53"
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-relay6-servers": {
     "native_sha256": "ac2ebe5827efb03236a586a19cfcc5773c879387a2ea3ac81c7719f34e09c731",
     "statements": 2,
     "syntax_sha256": "817d62ae66ea08b718a363659a8b2e128084bf6a4235759460165da852c410e2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Vlan214",
+              "interface-id-option": true,
+              "profile": "sonic",
+              "rfc6939-support": true,
+              "servers": [
+                "2001:db8:1::53",
+                "2001:db8:2::53"
+              ]
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 214
+              },
+              "vlan-id": 214
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-rest-client-auth": {
     "native_sha256": "31b18e0bdebf5eb2602b099ef0ec338c074d3eada4d5ed82bf86fac61680d089",

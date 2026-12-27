@@ -434,6 +434,35 @@ module opennv-rosetta {
         }
       }
     }
+    container dhcpv6 {
+      description "Profile-bound DHCPv6 relay declarations. DHCP server/client behavior is not inferred.";
+      list relay {
+        key "profile interface";
+        ordered-by user;
+        leaf profile { type cli-profile; mandatory true; }
+        leaf interface { type identifier; mandatory true; }
+        leaf-list servers { type ip-literal; min-elements 1; ordered-by user; }
+        leaf outgoing-interface { type identifier; }
+        leaf relay-profile { type identifier; }
+        leaf source-address { type ip-literal; }
+        leaf server-vrf { type identifier; }
+        leaf-list listen-interface { type identifier; ordered-by user; }
+        list listen-address {
+          key interface;
+          leaf interface { type identifier; }
+          leaf address { type ip-literal; mandatory true; }
+        }
+        list upstream {
+          key "interface address";
+          ordered-by user;
+          leaf interface { type identifier; }
+          leaf address { type ip-literal; }
+        }
+        leaf max-hop-count { type uint8 { range "1..255"; } }
+        leaf interface-id-option { type boolean; }
+        leaf rfc6939-support { type boolean; }
+      }
+    }
     container routing-policy {
       list bgp-filter {
         key "kind name";

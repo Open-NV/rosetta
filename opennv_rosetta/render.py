@@ -15,6 +15,7 @@ from . import (
     bgp_templates,
     bmp,
     dhcp_relay,
+    dhcpv6,
     eigrp,
     encapsulation,
     fhrp,
@@ -712,6 +713,21 @@ def translate(platform, candidate):
             result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
         elif relay_native:
             result = _merge_relay_cli(result, relay_native)
+    if dhcpv6_config := device.get("dhcpv6"):
+        dhcpv6_native = dhcpv6.render(platform, dhcpv6_config)
+        if platform == "sonic":
+            current = json.loads(result)
+            additions = json.loads(dhcpv6_native)
+            for table, rows in additions.items():
+                overlap = set(current.get(table, {})) & set(rows)
+                if overlap:
+                    raise ConfigError("SONiC DHCPv6 relay row conflicts with existing table data")
+                current.setdefault(table, {}).update(rows)
+            result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
+        elif platform in dhcpv6.CLI_PROFILES | {"iosxe_sdwan"}:
+            result = _merge_relay_cli(result, dhcpv6_native)
+        else:
+            result += dhcpv6_native
     result = voice_cli + result
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")

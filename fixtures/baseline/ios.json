@@ -3130,6 +3130,74 @@
     "syntax_sha256": "466c84f2ef924d04aaa54c178b1163c826eb52ec3535b17775ae59a77fb6d3e0",
     "typed": null
   },
+  "ios-relay6-link-local": {
+    "native_sha256": "3a388cbafbef7ab369c4ef36a3017b8fbc9c0cac4edff6165caff7229e0ad1df",
+    "statements": 3,
+    "syntax_sha256": "786bdf7bf27207ba1c802c56cd358d16bdf83fdccfab4544cb504e452e46f34c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "outgoing-interface": "GigabitEthernet0/2",
+              "profile": "ios",
+              "servers": [
+                "fe80::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-relay6-paired": {
+    "native_sha256": "509ccd976393f4b043c3ee5c6a0804914185cd127155691b8be732df5b93c733",
+    "statements": 4,
+    "syntax_sha256": "9147381a2f3b1595629cb3c2fdf14867052fbd23c8de173d161cf6d58cea914e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet0/1",
+              "profile": "ios",
+              "servers": [
+                "2001:db8::53",
+                "2001:db8::54"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-rip-v2": {
     "native_sha256": "2a17539deb2ce7a94ca8e9e5d565bb4eb4ff636b586e4a8903bda4269f126a8e",
     "statements": 4,

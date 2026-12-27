@@ -3525,6 +3525,90 @@
       }
     }
   },
+  "nxos-relay6-egress": {
+    "native_sha256": "2bb81bd93b095d253c9c2a2328a69c84a0344448817bee12f66ad7a399557875",
+    "statements": 5,
+    "syntax_sha256": "312d7a7377bf89abc3337ed5695e54af82033846668c067ff639ac07fe7d107b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Ethernet2/3",
+              "outgoing-interface": "vlan25",
+              "profile": "nxos",
+              "servers": [
+                "2001:db8:3::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "Ethernet2/3",
+                "routed": true
+              },
+              "name": "Ethernet2/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-relay6-vrf": {
+    "native_sha256": "75731e8049a45ddd420c91955ab4b388a5e7cef4c05a7de83980c75ddb6d412e",
+    "statements": 5,
+    "syntax_sha256": "f16fd29fba9a510ab98cdec61839eb52e7cc53fe19496d961c97337ce4f6d881",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Ethernet2/3",
+              "profile": "nxos",
+              "server-vrf": "BLUE",
+              "servers": [
+                "2001:db8:3::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "Ethernet2/3",
+                "routed": true
+              },
+              "name": "Ethernet2/3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-restconf-agent": {
     "native_sha256": "eea327d95a1a7238fe61f3c2e94d5b6141286aabff11f2910d07f31eec9396bf",
     "statements": 2,

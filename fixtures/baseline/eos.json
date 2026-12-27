@@ -2476,6 +2476,75 @@
       }
     }
   },
+  "eos-relay6-simple": {
+    "native_sha256": "52c3e5d14189f919d612e4f0cf476d30a6626dbddbeb56e46b6df711ef57ac97",
+    "statements": 4,
+    "syntax_sha256": "f5600a5978c42ca2630772227e0e3a319b6180b8ae4ae7d42fa418d220f39aee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Ethernet4",
+              "profile": "eos",
+              "servers": [
+                "2001:db8::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-relay6-source": {
+    "native_sha256": "44bebc43d1c24bb110d61b120282e1d3a547d4dc06b05f50e1c36aaa21273403",
+    "statements": 4,
+    "syntax_sha256": "43939602d34150fb3a69c6305bc5b7892451ab10b8ea2fa6063ceba394dc54d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "Ethernet4",
+              "profile": "eos",
+              "servers": [
+                "2001:db8::53"
+              ],
+              "source-address": "2001:db8:120::1"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-restconf-management-enable": {
     "native_sha256": "4cd27e2334724c147ed98d47536fecd82233a2f8376e6ee1a720301b6c6d7de9",
     "statements": 1,

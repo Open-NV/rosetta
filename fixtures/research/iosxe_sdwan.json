@@ -915,5 +915,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
     "native": "router bgp 64523\n bgp bestpath as-path multipath-relax\n bgp bestpath compare-routerid\n",
     "assumption": "Two explicit qualified cEdge BGP router settings. The number of paths and subsequent route installation remain separate. Verify the specific CLI template release and preview."
+  },
+  {
+    "id": "iosxe-sdwan-relay6-server-vpn-1",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98",
+    "assumption": "Modeled CLI add-on body for a source in service VPN 2. The separate server VPN and its egress must exist at the site. Verify Manager preview, attachment and inter-VPN policy.",
+    "native": "interface GigabitEthernet8\n vrf forwarding 2\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay destination vrf 1 2001:db8:1::53 GigabitEthernet2\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-relay6-server-vpn-100",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98",
+    "assumption": "Modeled CLI add-on body for a source in service VPN 2. The separate server VPN and its egress must exist at the site. Verify Manager preview, attachment and inter-VPN policy.",
+    "native": "interface GigabitEthernet8\n vrf forwarding 2\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay destination vrf 100 2001:db8:100::53 GigabitEthernet2\n!\n"
   }
 ]

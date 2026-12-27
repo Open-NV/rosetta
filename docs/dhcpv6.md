@@ -1,0 +1,37 @@
+# Typed DHCPv6 relay subset
+
+The model preserves selected relay configuration on all eight profiles.
+The cases are offline fragments. DHCPv6 server pools, client configuration,
+prefix delegation and relay packet delivery remain separate checks.
+
+## Client and server context
+
+IOS XR binds a named profile beneath `dhcp ipv6`. Each profile in this
+subset has one default-VRF unicast helper. Several interfaces may share it.
+A missing or conflicting definition fails validation. Confirm Neighbor
+Discovery and addressing on each referenced interface.
+
+The managed XE add-on uses an explicit client service VPN, an IPv6
+address and a separate destination clause with the server VPN and
+egress interface. Verify the Manager preview and attachment before use.
+A conflicting egress VRF is rejected. The closed-world reference check
+flags missing interfaces and VRFs across the relay profiles.
+
+IOS and IOS XE use interface-scoped `ipv6 dhcp relay destination` statements. IOS XE documentation permits an optional outgoing interface. This implementation stores it in compact form and restores the native separated type and number. EOS supports a relay `source-address` option on the destination command. The interface's IPv6 address and VRF remain in their existing interface model, so a relay row does not replace or infer those settings.
+
+NX-OS uses `ipv6 dhcp relay address`, with optional `use-vrf` and destination interface. The model requires the explicit `feature dhcp` activation already supported by the NX-OS system profile. VyOS uses its independent `service dhcpv6-relay` tree with listener interfaces, optional listener addresses, per-upstream server addresses, maximum hop count, and interface-ID option. Validation requires each listener to have an assigned global IPv6 address. An explicit listener address must match that assignment. SONiC uses `DHCP_RELAY` keyed by an existing VLAN interface with `dhcpv6_servers`, `interface_id`, and `rfc6939_support`. These field names and leaf-list shape match the pinned upstream YANG.
+
+Validation rejects IPv4 addresses, duplicate destinations, unknown fields, unsupported profile-specific fields, mismatched platform translation, commands in the wrong configuration mode, incomplete VyOS relay setup, and malformed SONiC row types. Examples use documentation addresses and synthetic link-local servers. Relay changes require complete replacement of the modeled group.
+
+## References
+
+- [IOS DHCPv6 relay agent](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130)
+- [Catalyst SD-WAN Manager DHCPv6 add-on](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98)
+- [IOS XR DHCPv6 stateless relay](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html)
+- [EOS DHCP command forms](https://www.arista.com/en/um-eos/eos-configuring-dhcp)
+
+- [Cisco IOS XE 17 DHCPv6 relay agent](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html)
+- [Cisco NX-OS 10.7 DHCPv6 relay](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html)
+- [Arista EOS DHCP overview](https://www.arista.com/en/um-eos/eos-dhcp-overview)
+- [VyOS rolling DHCP relay](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html)
+- [Pinned SONiC DHCPv6 relay YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang)

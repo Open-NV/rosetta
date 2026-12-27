@@ -1328,5 +1328,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/command/reference/cr_2960.pdf#page=200",
     "assumption": "Assume a controlled uplink with trusted ARP sources. Confirm the client binding and actual ARP handling before enforcement. Check the upstream DHCP trust boundary and lease acquisition.",
     "native": "ip dhcp snooping\nip dhcp snooping vlan 120\nvlan 120\n!\nip arp inspection vlan 120\ninterface GigabitEthernet0/24\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n ip arp inspection trust\n!\ninterface GigabitEthernet0/3\n switchport\n switchport mode access\n switchport access vlan 120\n ip arp inspection limit rate 20 burst interval 5\n!\n"
+  },
+  {
+    "id": "ios-relay6-paired",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130",
+    "assumption": "Two routed unicast destinations. Check route availability, return scope and relay counters for each server.",
+    "native": "interface GigabitEthernet0/1\n ipv6 address 2001:db8:120::1/64\n ipv6 dhcp relay destination 2001:db8::53\n ipv6 dhcp relay destination 2001:db8::54\n"
+  },
+  {
+    "id": "ios-relay6-link-local",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130",
+    "assumption": "A link-local DHCPv6 server must be reachable on the named outgoing interface. Verify the IOS interface type and index for the platform.",
+    "native": "interface GigabitEthernet0/1\n ipv6 address 2001:db8:120::1/64\n ipv6 dhcp relay destination fe80::53 GigabitEthernet 0/2\n"
   }
 ]

@@ -864,7 +864,7 @@
     "id": "nxos-dhcpv6-relay-global",
     "feature": "dhcpv6",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
-    "assumption": "NX-OS 10.7 DHCPv6 relay destination on a Layer 3 interface. DHCP feature and platform support are prerequisites. Server is documentation-only.",
+    "assumption": "Negative regression. This earlier destination spelling conflicts with the Nexus 9000 10.7 address form. See nxos-relay6-vrf for the documented command.",
     "native": "feature dhcp\ninterface ethernet 1/17\n ipv6 dhcp relay destination 2001:db8::53"
   },
   {
@@ -1545,5 +1545,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html",
     "assumption": "Assume a controlled uplink with trusted ARP sources. Confirm the client binding and actual ARP handling before enforcement. Check the upstream DHCP trust boundary and lease acquisition.",
     "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120\nvlan 120\n!\nip arp inspection vlan 120\ninterface Ethernet1/24\n switchport\n switchport mode trunk\n ip dhcp snooping trust\n ip arp inspection trust\n!\ninterface Ethernet1/3\n switchport\n switchport mode access\n switchport access vlan 120\n!\n"
+  },
+  {
+    "id": "nxos-relay6-vrf",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Routed Nexus 9000 port with an explicit relay destination. Confirm DHCP service state, referenced VRF or outbound SVI, image capability and return route.",
+    "native": "feature dhcp\ninterface Ethernet2/3\n no switchport\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay address 2001:db8:3::53 use-vrf BLUE\n"
+  },
+  {
+    "id": "nxos-relay6-egress",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "Routed Nexus 9000 port with an explicit relay destination. Confirm DHCP service state, referenced VRF or outbound SVI, image capability and return route.",
+    "native": "feature dhcp\ninterface Ethernet2/3\n no switchport\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay address 2001:db8:3::53 interface vlan 25\n"
   }
 ]

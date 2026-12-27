@@ -2120,6 +2120,78 @@
     "syntax_sha256": "a4aa486bbbb9989a468464e3ddddb93f5052516f024d72da74841f015d3e4e37",
     "typed": null
   },
+  "iosxe-sdwan-relay6-server-vpn-1": {
+    "native_sha256": "ab5ce841f645e876bbe2e84672c7b909242e4dee93578093868e76deccee003c",
+    "statements": 4,
+    "syntax_sha256": "cdaca0fc2bcd1e1ced7bede874e5dabeb660e9103f6dc659b9ecb6dfbb75f9e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet8",
+              "outgoing-interface": "GigabitEthernet2",
+              "profile": "iosxe_sdwan",
+              "server-vrf": "1",
+              "servers": [
+                "2001:db8:1::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "GigabitEthernet8",
+                "vrf": "2"
+              },
+              "name": "GigabitEthernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-relay6-server-vpn-100": {
+    "native_sha256": "936c2586de94e92b20bc8a73618b9eb7335e3d816b5a1ded36df0c295097408e",
+    "statements": 4,
+    "syntax_sha256": "fe48061c647e014dc33cef5b6e4c1017cc311f5a6692b7598eda83aa53a23b24",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet8",
+              "outgoing-interface": "GigabitEthernet2",
+              "profile": "iosxe_sdwan",
+              "server-vrf": "100",
+              "servers": [
+                "2001:db8:100::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "GigabitEthernet8",
+                "vrf": "2"
+              },
+              "name": "GigabitEthernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-remote-access-profile-reference": {
     "native_sha256": "fe3d0f302fcf39ee6eae3b78df8b6f2b0d14f4ad5ffc3f31d28548b799a27bca",
     "statements": 2,

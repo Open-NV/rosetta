@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **157** have primary examples, **68** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **69** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1914) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 5](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
-| DHCPv6 | P | — | — | [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
+| DHCPv6 | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1550) · [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-fhrp-hsrp) | [Vector 4](../../fixtures/typed/nxos.json#L1236) · [Strict 3](../../fixtures/research/nxos.json#L360) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | — | [Path](../schema/search.md#match-nxos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/nxos.json#L1356) · [Strict 3](../../fixtures/research/nxos.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |

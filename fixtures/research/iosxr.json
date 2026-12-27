@@ -983,7 +983,7 @@
     "id": "iosxr-dhcpv6-relay-profile",
     "feature": "dhcpv6",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html",
-    "assumption": "IOS XR DHCPv6 relay profile with documentation-only server address. Neighbor Discovery must be enabled. Check relay support and VRF reachability.",
+    "assumption": "Negative regression. This earlier binding under the physical interface conflicts with the documented DHCP IPv6 mode. See iosxr-relay6-single.",
     "native": "dhcp ipv6\n profile LAB-V6-RELAY relay\n  helper-address vrf default 2001:db8:100::20\ninterface TenGigE0/0/0/7\n dhcp ipv6 relay profile LAB-V6-RELAY"
   },
   {
@@ -1391,5 +1391,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
     "native": "router bgp 64523\n address-family ipv4 unicast\n  additional-paths send\n  additional-paths receive\n !\n!\n",
     "assumption": "Process-level IPv4 unicast capability in both directions. Peers and outbound selection policy are separate. Treat session reset requirements as a deployment check."
+  },
+  {
+    "id": "iosxr-relay6-single",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html",
+    "assumption": "Bind the default-VRF helper from the DHCP IPv6 hierarchy. Verify Neighbor Discovery, access interface addresses and return route. Sharing the profile across ports requires platform confirmation.",
+    "native": "dhcp ipv6\n profile LAB-RELAY relay\n  helper-address vrf default 2001:db8:100::53\n !\n interface TenGigE0/0/0/1 relay profile LAB-RELAY\n!\n"
+  },
+  {
+    "id": "iosxr-relay6-shared",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html",
+    "assumption": "Bind the default-VRF helper from the DHCP IPv6 hierarchy. Verify Neighbor Discovery, access interface addresses and return route. Sharing the profile across ports requires platform confirmation.",
+    "native": "dhcp ipv6\n profile LAB-RELAY relay\n  helper-address vrf default 2001:db8:100::53\n !\n interface TenGigE0/0/0/1 relay profile LAB-RELAY\n interface TenGigE0/0/0/2 relay profile LAB-RELAY\n!\n"
   }
 ]

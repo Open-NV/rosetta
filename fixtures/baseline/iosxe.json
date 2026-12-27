@@ -3310,6 +3310,74 @@
     "syntax_sha256": "ab71ca04e0f078bfe503f07c0316080d324e9c9eb9fafaf235515c8db52d3e8c",
     "typed": null
   },
+  "iosxe-relay6-link-local": {
+    "native_sha256": "428fd39515ced3f2a6a72f47a97378cafc6a09ffd58d3264bb2f3cf85ead0a7e",
+    "statements": 3,
+    "syntax_sha256": "7de869827a4968a30e0a159473e5dbb3bd19b024cf32b01c3231bf3d033d435a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet0/0/1",
+              "outgoing-interface": "GigabitEthernet0/0/2",
+              "profile": "iosxe",
+              "servers": [
+                "fe80::53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-relay6-paired": {
+    "native_sha256": "0d5575b68af98ce52890a4e420e491c7744f16a2fb1269690d1fe3e8a55e5b09",
+    "statements": 4,
+    "syntax_sha256": "91323fc936038980f9fb630604fd59c295358fa4bde03d472ac89812cde761e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "GigabitEthernet0/0/1",
+              "profile": "iosxe",
+              "servers": [
+                "2001:db8::53",
+                "2001:db8::54"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:120::1/64"
+                ],
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-remote-access-ssh-vty": {
     "native_sha256": "ebdfcba829c2bea344f09be3f9fb07d9aa4ec94151256954cfc68842c3622945",
     "statements": 5,

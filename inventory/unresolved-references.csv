@@ -16,9 +16,12 @@ ios,typed,static-vrf-1,static-route-vrf,1
 ios,typed,static-vrf-2,static-route-vrf,1
 ios,typed,policy-out,bgp-route-map,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
+ios,research,ios-dai,snooping-vlan,1
+ios,research,ios-dhcp-snooping,snooping-vlan,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
 ios,research,ios-gre,gre-source-interface,1
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
+ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
 ios,research,ios-v4-local-preference,route-map-prefix-list,1
 ios,research,ios-v6-add-community,route-map-prefix-list,1
 iosxe,typed,aclbind-ipv4-in,interface-acl,1
@@ -54,6 +57,7 @@ iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
 iosxe,research,iosxe-nat-overload,nat-egress-interface,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,2
+iosxe,research,iosxe-relay6-link-local,dhcpv6-outgoing-interface,1
 iosxe,research,iosxe-route-map-local-pref,route-map-prefix-list,1
 iosxe,research,iosxe-v4-local-preference,route-map-prefix-list,1
 iosxe,research,iosxe-v6-add-community,route-map-prefix-list,1
@@ -96,6 +100,12 @@ iosxe_sdwan,research,iosxe-sdwan-oob-interface,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-oob-reachability,static-route-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-ospfv3-lan,interface-ospfv3-process,1
 iosxe_sdwan,research,iosxe-sdwan-ospfv3-lan,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-1,dhcpv6-outgoing-interface,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-1,dhcpv6-server-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-1,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,dhcpv6-outgoing-interface,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,dhcpv6-server-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-relay6-server-vpn-100,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-network,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-outbound-policy,bgp-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-bgp-redistribute-omp,bgp-vrf,1
@@ -120,9 +130,12 @@ nxos,typed,dhcp-relay-profile,dhcp-relay-source-interface,1
 nxos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
+nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
 nxos,research,nxos-macsec-interface,interface-macsec-policy,1
 nxos,research,nxos-macsec-port-channel-member,interface-macsec-policy,1
+nxos,research,nxos-relay6-egress,dhcpv6-outgoing-interface,1
+nxos,research,nxos-relay6-vrf,dhcpv6-server-vrf,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
 iosxr,typed,aclbind-ipv4-in,interface-acl,1
@@ -142,6 +155,9 @@ iosxr,research,iosxr-bgp-session-group-template,bgp-template-source-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
+iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,1
+iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,2
+iosxr,research,iosxr-relay6-single,dhcpv6-relay-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
 iosxr,research,iosxr-v4-destination-local-preference,route-policy-prefix-set,1
 iosxr,research,iosxr-v6-destination-community,route-policy-prefix-set,1

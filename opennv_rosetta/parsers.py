@@ -16,6 +16,7 @@ from . import (
     bgp_templates,
     bmp,
     dhcp_relay,
+    dhcpv6,
     eigrp,
     encapsulation,
     fhrp,
@@ -74,6 +75,7 @@ def append(mapping, key, value):
 class Projection:
     platform: str
     relay_parser: dhcp_relay.RelayParser = field(init=False)
+    dhcpv6_config: dhcpv6.Projection = field(init=False)
     system: dict = field(default_factory=dict)
     interfaces: dict = field(default_factory=dict)
     vlans: dict = field(default_factory=dict)
@@ -117,6 +119,7 @@ class Projection:
 
     def __post_init__(self):
         self.isis_config = isis.Projection(self.platform)
+        self.dhcpv6_config = dhcpv6.Projection(self.platform)
         self.l2_protection = l2_protection.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
@@ -354,6 +357,8 @@ class Projection:
             for row in relay.get("relay", []):
                 row["family"] = "ipv4" if row["family"] == 4 else "ipv6"
             device["dhcp-relay"] = relay
+        if dhcpv6_data := self.dhcpv6_config.data():
+            device["dhcpv6"] = dhcpv6_data
         if self.sonic_vrrp_rows:
             device.setdefault("routing", {})["sonic-vrrp"] = self.sonic_vrrp_rows
         if self.frr:
@@ -474,6 +479,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.dhcpv6_config.cli(s):
+            return True
         if self.l2_protection.cli(s):
             return True
         if self.access.cli(os, s):
@@ -842,6 +849,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.dhcpv6_config.vyos(s.fields):
+            return True
         if self.access.vyos(s):
             return True
         if self.bfd_config.vyos(s):
@@ -1003,6 +1012,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if self.dhcpv6_config.sonic(table, key, fields):
+            return True
         if self.translations.sonic(table, key, fields):
             return True
         if table in {"POLICER", "REST_SERVER", "DEVICE_METADATA"}:

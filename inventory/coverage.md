@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [190](../fixtures/research/ios.json) | 108 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [217](../fixtures/research/iosxe.json) | 105 | 0 | 142 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [131](../fixtures/research/iosxe_sdwan.json) | 93 | 0 | 72 |
-| nxos | [139](../fixtures/typed/nxos.json) | [221](../fixtures/research/nxos.json) | 110 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [199](../fixtures/research/iosxr.json) | 54 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [178](../fixtures/research/eos.json) | 77 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [189](../fixtures/research/sonic.json) | 122 | 0 | 101 |
-| vyos | [85](../fixtures/typed/vyos.json) | [186](../fixtures/research/vyos.json) | 72 | 0 | 132 |
+| ios | [139](../fixtures/typed/ios.json) | [192](../fixtures/research/ios.json) | 110 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [219](../fixtures/research/iosxe.json) | 107 | 0 | 142 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [133](../fixtures/research/iosxe_sdwan.json) | 95 | 0 | 73 |
+| nxos | [139](../fixtures/typed/nxos.json) | [223](../fixtures/research/nxos.json) | 112 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [180](../fixtures/research/eos.json) | 79 | 0 | 136 |
+| sonic | [91](../fixtures/typed/sonic.json) | [191](../fixtures/research/sonic.json) | 125 | 0 | 101 |
+| vyos | [85](../fixtures/typed/vyos.json) | [188](../fixtures/research/vyos.json) | 75 | 0 | 133 |
 
 ## ios
 
@@ -209,6 +209,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swdhcp82.html) |
 | ios-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swdhcp82.html) |
 | ios-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/command/reference/cr_2960.pdf#page=200) |
+| ios-relay6-paired | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130) |
+| ios-relay6-link-local | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130) |
 
 ## iosxe
 
@@ -431,6 +433,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/ip/b_1717_ip_9500_cg/configuring_dhcp.html) |
 | iosxe-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/command_reference/b_1717_9500_cr/security_commands.html) |
 | iosxe-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_dynamic_arp_inspection.html) |
+| iosxe-relay6-paired | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html) |
+| iosxe-relay6-link-local | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_ip6-dhcp-rel-agent-xe-2.html) |
 
 ## iosxe_sdwan
 
@@ -567,6 +571,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-med-comparison-pair | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-missing-med-worst | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-relax-and-tie-break | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-relay6-server-vpn-1 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98) |
+| iosxe-sdwan-relay6-server-vpn-100 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98) |
 
 ## nxos
 
@@ -793,6 +799,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ipsg.html) |
 | nxos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dai.html) |
+| nxos-relay6-vrf | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-relay6-egress | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 
 ## iosxr
 
@@ -997,6 +1005,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-neighbor-group-two-members | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 | iosxr-rbac-task-pair | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-bgp-add-paths-both | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
+| iosxr-relay6-single | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html) |
+| iosxr-relay6-shared | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html) |
 
 ## eos
 
@@ -1180,6 +1190,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-l2-vlan-scope | dhcp-snooping | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-l2-guard-client | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-l2-dai-boundary | arp-inspection-and-ip-source-guard | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-relay6-source | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-dhcp) |
+| eos-relay6-simple | dhcpv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-configuring-dhcp) |
 
 ## sonic
 
@@ -1251,7 +1263,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-stp-host-guard | stp-edge-protection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-spanning-tree.yang) |
 | sonic-mclag-domain-and-member | multichassis-aggregation | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mclag.yang) |
 | sonic-nd-ra-options | neighbor-discovery | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan.yang) |
-| sonic-relay6-servers | dhcpv6 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
+| sonic-relay6-servers | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 | sonic-sag-gateway | anycast-gateway | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang) |
 | sonic-nat-static-destination | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-nat-lifetime | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
@@ -1374,6 +1386,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-nat44-disabled-timeouts | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-nat44-twice-id | nat44 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang) |
 | sonic-bgp-explicit-med-flags | path-selection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang) |
+| sonic-relay6-interface-id-true | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
+| sonic-relay6-interface-id-false | dhcpv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang) |
 
 ## vyos
 
@@ -1400,7 +1414,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-vxlan | vxlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html) |
 | vyos-wireguard | wireguard | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html) |
 | vyos-dhcp-relay | dhcp-relay | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
-| vyos-dhcpv6-relay | dhcpv6-relay | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-dhcpv6-relay | dhcpv6-relay | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-dns-forwarding | dns-forwarding | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
 | vyos-ntp | ntp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/ntp.html) |
 | vyos-snmp | snmp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/snmp.html) |
@@ -1565,3 +1579,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-nat44-paired-loopback | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-operator-show-membership | local-users-and-rbac | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in) |
 | vyos-bgp-dual-stack-multipath | path-selection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-relay6-hops | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-relay6-id | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |

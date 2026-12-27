@@ -1244,5 +1244,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-ipv4",
     "assumption": "Assume a controlled uplink with trusted ARP sources. Confirm the client binding and actual ARP handling before enforcement. Confirm the external relay and Option 82 path.",
     "native": "ip dhcp snooping\nip dhcp snooping information option\nip dhcp snooping vlan 120\nvlan 120\n!\nip arp inspection vlan 120\ninterface Ethernet24\n switchport\n switchport mode trunk\n ip arp inspection trust\n!\ninterface Ethernet3\n switchport\n switchport mode access\n switchport access vlan 120\n ip arp inspection limit rate 20 burst interval 5\n!\n"
+  },
+  {
+    "id": "eos-relay6-source",
+    "feature": "dhcpv6",
+    "source": "https://www.arista.com/en/um-eos/eos-configuring-dhcp",
+    "assumption": "Assume a routed port with IPv6 reachability. Confirm source selection, global relay state and return traffic on EOS.",
+    "native": "interface Ethernet4\n no switchport\n ipv6 address 2001:db8:120::1/64\n ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:120::1\n"
+  },
+  {
+    "id": "eos-relay6-simple",
+    "feature": "dhcpv6",
+    "source": "https://www.arista.com/en/um-eos/eos-configuring-dhcp",
+    "assumption": "Assume a routed port with IPv6 reachability. Confirm source selection, global relay state and return traffic on EOS.",
+    "native": "interface Ethernet4\n no switchport\n ipv6 address 2001:db8:120::1/64\n ipv6 dhcp relay destination 2001:db8::53\n"
   }
 ]

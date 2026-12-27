@@ -1510,3 +1510,19 @@ nxos-l2-dai-boundary|ARP inspection and IP source guard
 eos-l2-vlan-scope|DHCP snooping
 eos-l2-guard-client|ARP inspection and IP source guard
 eos-l2-dai-boundary|ARP inspection and IP source guard
+ios-relay6-paired|DHCPv6
+ios-relay6-link-local|DHCPv6
+iosxe-relay6-paired|DHCPv6
+iosxe-relay6-link-local|DHCPv6
+iosxe-sdwan-relay6-server-vpn-1|DHCPv6
+iosxe-sdwan-relay6-server-vpn-100|DHCPv6
+nxos-relay6-vrf|DHCPv6
+nxos-relay6-egress|DHCPv6
+iosxr-relay6-single|DHCPv6
+iosxr-relay6-shared|DHCPv6
+eos-relay6-source|DHCPv6
+eos-relay6-simple|DHCPv6
+vyos-relay6-hops|DHCPv6
+vyos-relay6-id|DHCPv6
+sonic-relay6-interface-id-true|DHCPv6
+sonic-relay6-interface-id-false|DHCPv6

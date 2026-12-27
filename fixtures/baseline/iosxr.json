@@ -2561,6 +2561,56 @@
       }
     }
   },
+  "iosxr-relay6-shared": {
+    "native_sha256": "cad815dd2a2e18f24eeb7e805440df5476ff6ccdb04c0d77aa29ca47bb1bc9d2",
+    "statements": 5,
+    "syntax_sha256": "3a2e1cc064fd3214c9ffb44b4d8127fd632bac982eaf63909769259e7dafb869",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "TenGigE0/0/0/1",
+              "profile": "iosxr",
+              "relay-profile": "LAB-RELAY",
+              "servers": [
+                "2001:db8:100::53"
+              ]
+            },
+            {
+              "interface": "TenGigE0/0/0/2",
+              "profile": "iosxr",
+              "relay-profile": "LAB-RELAY",
+              "servers": [
+                "2001:db8:100::53"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-relay6-single": {
+    "native_sha256": "1b4c26d69b11962df0ea57d8d5aa3b7fd706846f04cee3b3c696edc61432b487",
+    "statements": 4,
+    "syntax_sha256": "7ff650ff60144a451c9c786de5670e52512782288536a11a700739549951dc68",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcpv6": {
+          "relay": [
+            {
+              "interface": "TenGigE0/0/0/1",
+              "profile": "iosxr",
+              "relay-profile": "LAB-RELAY",
+              "servers": [
+                "2001:db8:100::53"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-replace-delimiters": {
     "native_sha256": "4130b55c8ed5d8ed69a9d32c109ee849dd4f33b777aecf8687ef7c385c44eb82",
     "statements": 12,

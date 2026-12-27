@@ -1321,5 +1321,19 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-global.yang",
     "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64523\",\n      \"always_compare_med\": \"false\",\n      \"deterministic_med\": \"true\",\n      \"med_confed\": \"false\",\n      \"med_missing_as_worst\": \"true\"\n    }\n  }\n}\n",
     "assumption": "Explicit false and true values are separate from absent fields. String booleans follow CONFIG_DB representation. FRR template and live route behavior require independent tests."
+  },
+  {
+    "id": "sonic-relay6-interface-id-true",
+    "feature": "dhcpv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang",
+    "assumption": "SONiC CONFIG_DB VLAN and DHCP_RELAY rows with explicit option control. Check the SVI, generated relay arguments and packet fields separately.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"DHCP_RELAY\": {\n    \"Vlan120\": {\n      \"dhcpv6_servers\": [\n        \"2001:db8::53\"\n      ],\n      \"interface_id\": \"true\",\n      \"rfc6939_support\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-relay6-interface-id-false",
+    "feature": "dhcpv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcpv6-relay.yang",
+    "assumption": "SONiC CONFIG_DB VLAN and DHCP_RELAY rows with explicit option control. Check the SVI, generated relay arguments and packet fields separately.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\"\n    }\n  },\n  \"DHCP_RELAY\": {\n    \"Vlan120\": {\n      \"dhcpv6_servers\": [\n        \"2001:db8::53\"\n      ],\n      \"interface_id\": \"false\",\n      \"rfc6939_support\": \"true\"\n    }\n  }\n}\n"
   }
 ]

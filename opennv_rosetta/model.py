@@ -95,6 +95,7 @@ def validate(candidate):
         bfd,
         bmp,
         dhcp_relay,
+        dhcpv6,
         eigrp,
         fhrp,
         isis,
@@ -170,6 +171,66 @@ def validate(candidate):
             row.get("profile") == "nxos" for row in relay.get("relay", [])
         ) and "dhcp" not in system.get("nxos-feature", []):
             raise ConfigError("NX-OS DHCP relay requires the explicit dhcp feature")
+    if "dhcpv6" in device:
+        dhcpv6.validate(device["dhcpv6"])
+        if any(
+            row.get("profile") == "nxos" for row in device["dhcpv6"].get("relay", [])
+        ) and "dhcp" not in system.get("nxos-feature", []):
+            raise ConfigError("NX-OS DHCPv6 relay requires the explicit dhcp feature")
+        interfaces_by_name = {
+            item["name"]: item["config"]
+            for item in device.get("interfaces", {}).get("interface", [])
+        }
+        vlan_names = {
+            "Vlan" + str(row["vlan-id"]) for row in device.get("vlans", {}).get("vlan", [])
+        }
+        for row in device["dhcpv6"].get("relay", []):
+            iface = interfaces_by_name.get(row["interface"], {})
+            if row["profile"] in dhcpv6.CLI_PROFILES | {"iosxe_sdwan", "iosxr"} and (
+                iface.get("routed") is False or "mode" in iface
+            ):
+                raise ConfigError("DHCPv6 relay requires a Layer 3 attachment")
+            if row["profile"] == "iosxe_sdwan":
+                from .sdwan import is_service_vpn
+
+                if not is_service_vpn(iface.get("vrf")) or not any(
+                    ":" in address for address in iface.get("address", [])
+                ):
+                    raise ConfigError(
+                        "Managed DHCPv6 relay needs an explicit client VPN and IPv6 assignment"
+                    )
+                outgoing = interfaces_by_name.get(row["outgoing-interface"], {})
+                if "vrf" in outgoing and outgoing["vrf"] != row["server-vrf"]:
+                    raise ConfigError("Managed DHCPv6 relay egress VPN mismatch")
+            if row["profile"] == "eos" and "source-address" in row:
+                addresses = interfaces_by_name.get(row["interface"], {}).get("address", [])
+                if row["source-address"] not in {
+                    str(ip_interface(address).ip) for address in addresses if ":" in address
+                }:
+                    raise ConfigError(
+                        "EOS DHCPv6 relay source address must be assigned to its interface"
+                    )
+            if row["profile"] == "vyos":
+                explicit = {
+                    item["interface"]: item["address"] for item in row.get("listen-address", [])
+                }
+                for interface in row["listen-interface"]:
+                    addresses = interfaces_by_name.get(interface, {}).get("address", [])
+                    globals_ = {
+                        str(ip_interface(address).ip)
+                        for address in addresses
+                        if ":" in address and not ip_interface(address).ip.is_link_local
+                    }
+                    if not globals_:
+                        raise ConfigError(
+                            "VyOS DHCPv6 listener needs an assigned global IPv6 address"
+                        )
+                    if interface in explicit and explicit[interface] not in globals_:
+                        raise ConfigError(
+                            "VyOS DHCPv6 listen address must be assigned to its interface"
+                        )
+            if row["profile"] == "sonic" and row["interface"] not in vlan_names:
+                raise ConfigError("SONiC DHCPv6 relay interface must reference a configured VLAN")
     fhrp.validate_system(system)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
@@ -448,6 +509,8 @@ def merge(candidate, running):
             raise ConfigError("Review NVGRE mapping changes separately")
         if member == "ip-tunnel" and old != new:
             raise ConfigError("Review replacement of tunnel endpoints separately")
+        if member == "dhcpv6" and old != new:
+            raise ConfigError("Replace DHCPv6 relay as a reviewed unit")
         if member == "l2-protection" and old != new:
             raise ConfigError("Replace Layer 2 protection as a reviewed unit")
         if member == "local-access" and old != new:

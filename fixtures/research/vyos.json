@@ -1300,5 +1300,19 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
     "native": "set protocols bgp system-as '64523'\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp '8'\nset protocols bgp address-family ipv4-unicast maximum-paths ibgp '4'\nset protocols bgp address-family ipv6-unicast maximum-paths ebgp '2'\nset protocols bgp address-family ipv6-unicast maximum-paths ibgp '2'\n",
     "assumption": "Both families set independent internal and external limits. No equal-cost candidates, kernel routes or data-plane load distribution are assumed."
+  },
+  {
+    "id": "vyos-relay6-hops",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Two isolated ports with one named upstream. Verify relay startup, the Interface-ID option or hop limit, and a real DHCPv6 exchange separately.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset service dhcpv6-relay listen-interface eth1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:1::53\nset service dhcpv6-relay max-hop-count 5\n"
+  },
+  {
+    "id": "vyos-relay6-id",
+    "feature": "dhcpv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Two isolated ports with one named upstream. Verify relay startup, the Interface-ID option or hop limit, and a real DHCPv6 exchange separately.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset service dhcpv6-relay listen-interface eth1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:1::53\nset service dhcpv6-relay use-interface-id-option\n"
   }
 ]
