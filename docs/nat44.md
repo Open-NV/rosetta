@@ -36,3 +36,25 @@ For an isolated test, compare the pre-translation and post-translation
 tuples for an allowed packet and an unmatched packet. Repeat in the reverse
 direction and after session expiration. Verify return traffic and collect
 hit counts on the intended rule before testing failover.
+
+## SONiC policy checks
+
+The [SONiC design](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md)
+prohibits reusing the same global address for whole-address and port-specific
+static mappings. Rosetta also checks static global ports against both ends
+of each pool range. These checks use interval comparisons without expanding
+the pool. Twice NAT in this profile requires two compatible static entries,
+one SNAT and one DNAT. The default static direction is DNAT. Unsupported
+mixed dynamic and static groups fail validation. Check their exact behavior
+on the intended software build before extending the model.
+
+**An unfiltered binding can select all hosts.** The pinned schema lacks
+the optional ACL selector described in the design. Rosetta refuses that
+selector on this profile. The pool example is for an isolated database test.
+A table match provides no evidence of NAT activation. The schema defaults
+the global administrative mode to disabled.
+
+For a complete device, run `require_resolved(candidate)` before rendering.
+This rejects a missing ACL, NAT pool or modeled interface reference.
+For EOS, separately confirm the service profile attachment on the intended
+tunnel. Preserving a profile definition alone provides no attachment.

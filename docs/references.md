@@ -26,6 +26,7 @@ values. `require_resolved()` returns the validated candidate or raises a
 The checker covers these references.
 
 - Route-map IPv4/IPv6 prefix-list, community-list, and AS-path-list matches.
+- VyOS BFD source interfaces, VRFs and named profiles.
 - IOS XR route-policy prefix-set references.
 - BGP route-map references in default, VRF, and neighbor address families,
   IOS XR neighbor address-family route-policy references and OMP route-map

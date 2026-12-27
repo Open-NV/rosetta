@@ -279,6 +279,44 @@ def _rule(row):
         _range(row["translation-address"])
 
 
+def _sonic_conflicts(data):
+    """Reject contradictory global mappings without expanding IPv4 ranges."""
+    groups = {}
+    for binding in data.get("binding", []):
+        # Only source bindings are supported in the community design.
+        _check(binding.get("direction", "snat") == "snat")
+        if "twice-nat-id" in binding:
+            groups.setdefault(binding["twice-nat-id"], []).append(("snat", None, True))
+    static = {}
+    for row in data.get(STATIC, []):
+        address = IPv4Address(row["global-address"])
+        port = row.get("global-port")
+        # A whole-address translation and a port translation cannot coexist.
+        ports = static.setdefault(address, set())
+        _check(not ports or (port is not None and None not in ports))
+        ports.add(port)
+        if "twice-nat-id" in row:
+            groups.setdefault(row["twice-nat-id"], []).append(
+                (row.get("direction", "dnat"), row.get("protocol"), False)
+            )
+    for pair in groups.values():
+        _check(len(pair) == 2 and {r[0] for r in pair} == {"snat", "dnat"})
+        # The dynamic/static form is ambiguous across design revisions. Only
+        # support explicit, compatible static pairs until it has been qualified.
+        _check(not any(r[2] for r in pair) and pair[0][1] == pair[1][1])
+    for pool in data.get(POOL, []):
+        start = IPv4Address(pool["first"])
+        end = IPv4Address(pool.get("last", pool["first"]))
+        bounds = tuple(map(int, pool["ports"].split("-"))) if "ports" in pool else None
+        for address, ports in static.items():
+            if start <= address <= end:
+                _check(
+                    bounds
+                    and None not in ports
+                    and all(not bounds[0] <= port <= bounds[1] for port in ports)
+                )
+
+
 def validate(device):
     data = device.get("nat44", {})
     os = data.get("profile")
@@ -326,6 +364,8 @@ def validate(device):
             identity = (end, address, row.get("protocol"), row.get(end + "-port"))
             _check(identity not in seen)
             seen.add(identity)
+    if os == "sonic":
+        _sonic_conflicts(data)
     seen = set()
     for pos, row in enumerate(data.get(DYNAMIC, []), 1):
         _check(row["position"] == pos)

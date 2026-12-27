@@ -147,3 +147,79 @@ def test_mixed_sonic_tables_do_not_clobber_nat_or_aaa():
     }
     model = parse("sonic", json.dumps(obj))
     assert json.loads(translate("sonic", model)) == obj
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_sonic_rejects_whole_address_and_port_overlap_in_both_orders(reverse):
+    pairs = [
+        ("STATIC_NAT", {"198.51.100.25": {"local_ip": "192.0.2.25"}}),
+        (
+            "STATIC_NAPT",
+            {"198.51.100.25|TCP|8443": {"local_ip": "192.0.2.26", "local_port": "443"}},
+        ),
+    ]
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps(dict(pairs[::-1] if reverse else pairs)))
+
+
+@pytest.mark.parametrize(
+    "directions",
+    [("snat",), ("dnat",), ("snat", "snat"), ("dnat", "dnat"), ("snat", "dnat", "snat")],
+)
+def test_sonic_incomplete_or_conflicting_twice_nat_groups(directions):
+    rows = {
+        f"198.51.100.{i}": {"local_ip": f"192.0.2.{i}", "twice_nat_id": "8", "nat_type": d}
+        for i, d in enumerate(directions, 1)
+    }
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps({"STATIC_NAT": rows}))
+
+
+@pytest.mark.parametrize(
+    "port,conflict",
+    [("999", False), ("1000", True), ("1500", True), ("2000", True), ("2001", False), (None, True)],
+)
+def test_sonic_pool_overlap_uses_inclusive_address_and_port_bounds(port, conflict):
+    tables = {"NAT_POOL": {"LAB": {"nat_ip": "198.51.100.4-198.51.100.8", "nat_port": "1000-2000"}}}
+    if port:
+        tables["STATIC_NAPT"] = {
+            f"198.51.100.8|UDP|{port}": {"local_ip": "192.0.2.9", "local_port": "53"}
+        }
+    else:
+        tables["STATIC_NAT"] = {"198.51.100.4": {"local_ip": "192.0.2.1"}}
+    if conflict:
+        with pytest.raises(ConfigError):
+            parse("sonic", json.dumps(tables))
+    else:
+        assert json.loads(translate("sonic", parse("sonic", json.dumps(tables)))) == tables
+
+
+@pytest.mark.parametrize(
+    "options", [{"nat_type": "dnat"}, {"twice_nat_id": "11"}, {"access_list": "SELECT"}]
+)
+def test_sonic_unqualified_binding_variants_are_refused(options):
+    with pytest.raises(ConfigError):
+        parse("sonic", json.dumps({"NAT_BINDINGS": {"GUEST": {"nat_pool": "TEST", **options}}}))
+
+
+def test_sonic_static_pair_allows_omitted_default_without_inventing_it():
+    tables = {
+        "STATIC_NAPT": {
+            "198.51.100.2|TCP|4443": {
+                "local_ip": "192.0.2.2",
+                "local_port": "443",
+                "twice_nat_id": "5",
+            },
+            "198.51.100.3|TCP|4444": {
+                "local_ip": "192.0.2.3",
+                "local_port": "444",
+                "nat_type": "snat",
+                "twice_nat_id": "5",
+            },
+        }
+    }
+    data = parse("sonic", json.dumps(tables))
+    assert json.loads(translate("sonic", data)) == tables
+    data[ROOT]["nat44"]["static-mapping"][1]["protocol"] = "udp"
+    with pytest.raises(ConfigError):
+        translate("sonic", data)

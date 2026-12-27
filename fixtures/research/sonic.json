@@ -1298,7 +1298,7 @@
     "id": "sonic-nat44-pool-pat",
     "feature": "nat44",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-nat.yang",
-    "assumption": "Community SONiC NAT pool with bounded port range. A binding names this pool. Zone, selection and hardware eligibility must be checked before use. No ACL attachment is inferred.",
+    "assumption": "Community SONiC NAT pool with bounded port range. A binding names this pool. Without an ACL the design selects all hosts. This isolated CONFIG_DB case supplies no enable flag or zones. Do not deploy it as a traffic policy.",
     "native": "{\n  \"NAT_POOL\": {\n    \"LAB_POOL\": {\n      \"nat_ip\": \"198.51.100.64-198.51.100.71\",\n      \"nat_port\": \"1024-4095\"\n    }\n  },\n  \"NAT_BINDINGS\": {\n    \"LAB_PAT\": {\n      \"nat_pool\": \"LAB_POOL\",\n      \"nat_type\": \"snat\"\n    }\n  }\n}\n"
   },
   {
