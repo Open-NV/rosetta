@@ -14,7 +14,10 @@ printf '%s  %s\n' "$expected" "$iso" | sha256sum --check -
 if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
-if [ "${1:-basic}" = policy ]; then
-    exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-policy.exp "$iso" /scratch
-fi
+case "${1:-basic}" in
+    policy|ospfv3)
+        exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
+    basic) ;;
+    *) echo "Unsupported VyOS lab phase" >&2; exit 2 ;;
+esac
 exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos.exp "$iso" "$capture"

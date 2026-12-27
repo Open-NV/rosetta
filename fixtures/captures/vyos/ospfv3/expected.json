@@ -1,0 +1,43 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "config": {
+            "address": [
+              "2001:db8:19::2/64"
+            ],
+            "name": "eth0"
+          },
+          "name": "eth0"
+        },
+        {
+          "config": {
+            "address": [
+              "2001:db8:19::19/128"
+            ],
+            "name": "lo"
+          },
+          "name": "lo"
+        }
+      ]
+    },
+    "routing": {
+      "ospfv3-process": [
+        {
+          "id": "default",
+          "ospfv3-link": [
+            {
+              "area": 0,
+              "cost": 30,
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos",
+          "router-id": "192.0.2.19",
+          "syntax": "set"
+        }
+      ]
+    }
+  }
+}

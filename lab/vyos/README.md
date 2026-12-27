@@ -36,11 +36,23 @@ After other network OS guests are finished, run the policy-only campaign from th
 
 This starts a fresh VyOS live ISO guest under the same fixed-container refusal, CPU and memory limits, network isolation, read-only ISO mount, private scratch directory, hidden password prompt, bounded runner, and owned-container cleanup described above. It uses the already cached and pinned ISO when present and verifies its signature and SHA-256 before QEMU starts. The candidate is preflighted offline before the runner proceeds.
 
-The campaign applies 34 dual-stack prefix-list, community-list, AS-path-list, and route-map statements in one commit. The route maps are not attached to BGP peers, and the policy sets do not create routes or traffic. Sanitization requires every candidate statement exactly once in the running-config readback. Sanitized results are written under `.lab-cache/vyos-policy/<run-id>/`; the raw serial transcript stays in the private cache scratch directory on failure and is removed after successful sanitization. The existing `run.sh extra` two-phase campaign remains separate.
+The campaign applies 34 dual-stack prefix-list, community-list, AS-path-list, and route-map statements in one commit. The route maps are not attached to BGP peers, and the policy sets do not create routes or traffic. Policy and OSPFv3 use the same phase-gated Expect runner and sanitizer, with literal per-phase candidate paths, markers, and exact statement counts. Sanitization requires every candidate statement exactly once in the running-config readback. Sanitized results are written under `.lab-cache/vyos-policy/<run-id>/`; the raw serial transcript stays in the private cache scratch directory on failure and is removed after successful sanitization. `run-vyos-policy.exp` and `sanitize-policy-capture.py` remain compatibility entrypoints for policy. The existing `run.sh extra` two-phase campaign remains separate.
 
 A fresh run on 2026-12-27 booted VyOS `2026.12.24-0014-rolling` from the signature-verified ISO. All 34 candidate statements matched the committed running-config readback. The candidate and readback parse to the same typed model, and the model round-trips through the renderer. The saved sanitized evidence is in [fixtures/captures/vyos/policy](../../fixtures/captures/vyos/policy/); the live ISO configuration was not installed or saved across reboot.
 
 Offline candidate, source references, and expected typed model are in [fixtures/captures/vyos/policy](../../fixtures/captures/vyos/policy/). The synthetic console and readback failure tests are in `tests/opennv/test_vyos_campaign.py`.
+
+## OSPFv3 readback campaign
+
+Run the fresh IPv6-only candidate from the repository root with:
+
+```sh
+./lab/vyos/run.sh ospfv3
+```
+
+This mode reuses the pinned, signature-verified rolling live ISO and the isolated one-vCPU, 2 GiB QEMU guest inside a one-CPU, 3 GiB container with Docker networking disabled and an internal QEMU hub only. It configures documentation-only IPv6 addresses on `eth0` and `lo`, OSPFv3 router ID `192.0.2.19`, area `0`, and interface cost `30` on `eth0`. There is no peer, IPv4 interface address, route redistribution, or area summarization. The candidate is preflighted against the pinned VyOS paths and typed model before a guest starts. Sanitization accepts only a complete, exact five-line running-config readback from the pinned release and removes the raw transcript after success. The guest configuration is not installed or saved across reboot.
+
+The candidate, source, and expected typed model are in [fixtures/captures/vyos/ospfv3](../../fixtures/captures/vyos/ospfv3/). The official rolling guide's interface-cost prose names `ipv6 cost`, while its OSPFv3 configuration example uses `cost`; this candidate follows the pinned path model and uses the example's `cost` leaf. The live CLI still needs to confirm that spelling on the target image.
 
 ## Evidence
 

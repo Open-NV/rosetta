@@ -1,0 +1,9 @@
+[
+  {
+    "id": "vyos-ospfv3-basic-ipv6-link",
+    "feature": "OSPFv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Offline candidate for VyOS rolling: adds IPv6-only documentation addresses to eth0 and lo, selects a synthetic unique router ID, enables OSPFv3 on eth0 in area 0, and sets interface cost 30. eth0 and lo must exist; the isolated lab has no neighbor, host uplink, or IPv4 interface address. No passive flag is included because the typed profile does not cover it. The pinned VyOS XML accepts the interface leaf 'cost'; the rolling guide's prose says 'ipv6 cost' but its configuration example uses 'cost'. Verify exact CLI acceptance and readback on the target release. No area range is configured because its ABR role and second-area dependency are outside this single-link test.",
+    "native": "set interfaces ethernet eth0 address 2001:db8:19::2/64\nset interfaces loopback lo address 2001:db8:19::19/128\nset protocols ospfv3 parameters router-id 192.0.2.19\nset protocols ospfv3 interface eth0 area 0\nset protocols ospfv3 interface eth0 cost 30"
+  }
+]
