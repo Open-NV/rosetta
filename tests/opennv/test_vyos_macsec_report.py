@@ -1,0 +1,111 @@
+"""Replay a fake serial console without invoking a VM or touching host interfaces."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from lab.vyos.macsec.report import FAILURES, decode_progress
+
+ROOT = Path(__file__).parents[2]
+RUNNER = ROOT / "lab/vyos/macsec/run.exp"
+SHA = "1" * 64
+START = f"start {SHA}\nlogin\nshell\nverified\n"
+SUCCESS = (
+    "ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 "
+    "tx_encrypted_delta=4 rx_decrypted_delta=440 "
+    "peer_tx_encrypted_delta=4 peer_rx_decrypted_delta=440"
+)
+
+
+def test_allowlisted_result_requires_every_counter():
+    report = decode_progress(START + SUCCESS, SHA, 0)
+    assert report["status"] == "pass"
+    assert report["counters"]["ping_rx"] == 3
+    for key, value in report["counters"].items():
+        for invalid in ("0", "1", "2", "-1", "3.1", "not_a_counter", "99999999999"):
+            with pytest.raises(ValueError):
+                decode_progress(
+                    START + SUCCESS.replace(f"{key}={value}", f"{key}={invalid}"), SHA, 0
+                )
+
+
+@pytest.mark.parametrize("reason", sorted(FAILURES))
+def test_failure_is_never_a_pass(reason):
+    message = START + "fail " + reason
+    assert decode_progress(message, SHA, 1)["reason"] == reason
+    with pytest.raises(ValueError):
+        decode_progress(message, SHA, 0)
+
+
+@pytest.mark.parametrize(
+    "progress,rc",
+    [
+        ("", 1),
+        ("start " + SHA, 0),
+        (START + SUCCESS, 1),
+        (START + "fail config details", 1),
+        (START + "fail extra", 1),
+        (START + SUCCESS.replace("ping_tx=3", "ping_tx=4"), 0),
+        (START + SUCCESS + "\nother", 0),
+        (START.replace("login", "other") + SUCCESS, 0),
+        (START.replace(SHA, "0" * 64) + SUCCESS, 0),
+    ],
+)
+def test_rejects_truncated_or_unexpected_markers(progress, rc):
+    with pytest.raises(ValueError):
+        decode_progress(progress, SHA, rc)
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
+@pytest.mark.parametrize(
+    "status,code,tail",
+    [
+        (SUCCESS, 0, SUCCESS),
+        ("ROSETTA_MACSEC_PROBE status=FAIL reason=mka_timeout", 1, "fail mka_timeout"),
+        ("ROSETTA_MACSEC_PROBE status=FAIL reason=unrecognized", 1, "verified"),
+        (SUCCESS + " forbidden", 1, "verified"),
+    ],
+)
+def test_exact_terminal_contract(tmp_path, status, code, tail):
+    fake = tmp_path / "qemu-system-x86_64"
+    fake.write_text(
+        f"#!{sys.executable}\n"
+        + """
+import os, sys
+args = sys.argv[1:]
+assert sum(arg.startswith("hubport,") for arg in args) == 2
+assert args.count("-netdev") == 2
+assert all("tap," not in arg and "user," not in arg for arg in args)
+input("login: ")
+input("Password: ")
+assert "sudo -n" in input("vyos@vyos:~$ ")
+print("ROSETTA_READY")
+print("unrelated terminal text")
+print(os.environ["FAKE_RESPONSE"])
+print("vyos@vyos:~$ ")
+"""
+    )
+    fake.chmod(0o700)
+    (tmp_path / "vyos-password").write_text("console-placeholder\n")
+    env = dict(
+        os.environ, PATH=str(tmp_path) + os.pathsep + os.environ["PATH"], FAKE_RESPONSE=status
+    )
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER), "test.iso", str(tmp_path), "disk", "1000", SHA],
+        env=env,
+        capture_output=True,
+        timeout=6,
+        check=False,
+    )
+    assert result.returncode == code
+    assert not result.stdout and not result.stderr
+    assert (tmp_path / "progress").read_text().splitlines() == [
+        *START.splitlines(),
+        *([] if tail == "verified" else [tail]),
+    ]

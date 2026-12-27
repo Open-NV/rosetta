@@ -10,10 +10,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [152](../fixtures/typed/iosxe.json) | [188](../fixtures/research/iosxe.json) | 70 | 0 | 139 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [114](../fixtures/research/iosxe_sdwan.json) | 71 | 0 | 69 |
 | nxos | [139](../fixtures/typed/nxos.json) | [203](../fixtures/research/nxos.json) | 77 | 0 | 129 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [178](../fixtures/research/iosxr.json) | 32 | 26 | 116 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [186](../fixtures/research/iosxr.json) | 32 | 26 | 123 |
 | eos | [118](../fixtures/typed/eos.json) | [164](../fixtures/research/eos.json) | 54 | 0 | 131 |
 | sonic | [91](../fixtures/typed/sonic.json) | [170](../fixtures/research/sonic.json) | 93 | 0 | 97 |
-| vyos | [85](../fixtures/typed/vyos.json) | [171](../fixtures/research/vyos.json) | 50 | 0 | 126 |
+| vyos | [85](../fixtures/typed/vyos.json) | [172](../fixtures/research/vyos.json) | 51 | 0 | 127 |
 
 ## ios
 
@@ -893,6 +893,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bg-vlan-attachment | vlan-database | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/l2vpn/71x/b-l2vpn-cg-71x-ncs540/b-l2vpn-cg-71x-ncs540_chapter_0110.pdf#page=44) |
 | iosxr-file-source-if | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/host-services-and-applications-commands.pdf#page=56) |
 | iosxr-licensing-disconnected | licensing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html) |
+| iosxr-eigrp-global-v4 | eigrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
+| iosxr-eigrp-vrf-v4 | eigrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
+| iosxr-nat44-cgn-pool-map | nat44 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
+| iosxr-nat64-stateful-pools | nat64-and-nptv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html) |
+| iosxr-vendor-api-grpc-mtls | vendor-apis | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html) |
+| iosxr-nsr-process-failure-switchover | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/711x/configuration/guide/b-ip-addresses-cg-ncs5500-711x/configuring-transports.pdf#page=2) |
+| iosxr-appmgr-peer-addresses | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/app-hosting/b-application-hosting-configuration-guide-ncs5500.pdf#page=72) |
+| iosxr-eem-policy-registration | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-monitoring/25xx/b-system-monitoring-cg-25xx-ncs560.pdf#page=68) |
 
 ## eos
 
@@ -1413,3 +1421,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-evpn-multihoming-uplink-tracking | evpn-multihoming | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-config-tree-retain-commit-history | vyos-configuration-tree | Inspect only | [Source](https://docs.vyos.io/en/rolling/cli.html) |
 | vyos-resource-conntrack-capacity | device-resource-behavior | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-macsec-software-traffic | macsec-forwarding | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |

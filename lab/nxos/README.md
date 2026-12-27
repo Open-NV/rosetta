@@ -81,31 +81,20 @@ Ethernet1/1, and BGP AS 64512 with a documentation-only peer and network.
 Each CLI command must return the expected NX-OS mode prompt; success requires
 the relevant lines to appear in actual `show running-config` output.
 
-## Limits
+## Trial outcomes
 
-The ARM64 runner image was built, and the local disk passed the expected
-SHA-512 check. A separate transfer probe copied the disk to a stopped,
-network-none container with all capabilities dropped, copied it back as a
-stream, and confirmed the mode-0400 tar metadata and matching SHA-512.
+[Trial 1](../../fixtures/captures/nxos/trial-1.json) and
+[trial 2](../../fixtures/captures/nxos/trial-2.json) used the same verified
+image. Both reached OVMF output and Linux startup. The serial console
+closed before either reached an NX-OS prompt or applied a command.
+The trials produced no CLI readback. The first retained no QEMU exit
+code. The second recorded a normal process exit. The cause remains unknown.
 
-An actual bounded guest trial reached OVMF output and Linux startup, then the
-QEMU serial process exited normally before the NX-OS prompt appeared. The
-allowlisted status contained no kernel panic, root filesystem error, explicit
-power-off, or bootloader fallback marker. This identifies the observed stop
-point and process outcome, but does not establish why the guest ended. No
-configuration commands ran and no CLI capture was produced. The owned
-container was removed after the trial.
+The initial run used QEMU's `-no-reboot` flag. The second allowed a warm
+restart inside the same disposable overlay and kept the original 40-minute
+startup limit. The runner would record a firmware return and abort on a
+second return after Linux startup. The trial recorded neither marker.
 
-The runner now records a sanitized QEMU process outcome on console EOF and
-recognizes common Linux startup failures and guest power-off messages. Offline
-fake-console tests cover those outcomes, the loader fallback, the NX-OS prompt,
-interactive terms, and firmware menu text. For another trial, first compare the
-guest's 5 GB and 2 virtual CPUs with Cisco's listed 8 GB and 4 vCPU
-recommendation, then test a supported KVM host or adjust TCG guest resources
-within the host's limits. The existing Apple Silicon one-CPU TCG run is outside
-Cisco's documented KVM support boundary. A successful CLI smoke test would not
-establish forwarding, interface behavior, scale, or Cisco supportability.
-
-## Bounded restart diagnostic
-
-The initial test used QEMU's `-no-reboot` option, under which a guest restart can end the process. The next diagnostic allows a warm restart inside the same guest with the same disposable disk overlay. A second observed return to firmware after Linux starts causes an early stop. The original 40-minute startup deadline and CPU and memory bounds still apply. The previous exit alone cannot distinguish restart from shutdown.
+Repeat on a supported x86 KVM host with Cisco's recommended memory and
+CPU allocation to separate emulation issues from boot configuration.
+No forwarding, interface or scale behavior was verified.

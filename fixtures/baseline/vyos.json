@@ -821,6 +821,34 @@
     "syntax_sha256": "5b47d0e1d99e507a2770eb892942ac4026a44385edff17c479efd685c91d3b66",
     "typed": null
   },
+  "vyos-macsec-software-traffic": {
+    "native_sha256": "fa5719d12267553f2c1aa8f348ad98aca64601bbddbc6e550230f577303a36a2",
+    "statements": 5,
+    "syntax_sha256": "51e141a4e77f3eb845edbf244f4cd6be90ca4898caad7a0f91154a3b204773d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "macsec0",
+                "vyos-macsec": {
+                  "cipher": "gcm-aes-128",
+                  "encrypt": true,
+                  "mka-priority": 10,
+                  "source-interface": "eth0"
+                }
+              },
+              "name": "macsec0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-macsec-static-sak": {
     "native_sha256": "ead74dfcb281d5140c73c8729660655af5b353b0ff022679993785f51302fde7",
     "statements": 7,

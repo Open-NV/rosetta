@@ -1,0 +1,24 @@
+# One-guest software MACsec trial
+
+Use `./lab/vyos/run.sh macsec` from the repository root. The [VyOS runner](../) verifies the rolling ISO signature and SHA-256 before starting QEMU. It uses one vCPU and 2 GiB of guest RAM within Docker's 1 CPU, 3 GiB limit. Docker networking is disabled. This trial uses a fresh live guest without writable persistent storage. Keep the shared lab name available for the entire run.
+
+The [Expect driver](run.exp) attaches two guest NICs to an isolated [QEMU hub](https://www.qemu.org/docs/master/system/invocation.html) with no host uplink. A separate read-only virtual disk contains only the guest [Python probe](probe.py). The guest verifies its SHA-256 after copying it to RAM. The probe checks the guest environment, interface addresses, absence of a default route and absence of a preexisting peer or MACsec devices. Do not run the probe directly on a host.
+
+| Endpoint | Underlay | Secured address | Configuration |
+|---|---|---|---|
+| VyOS | eth0 | 192.0.2.1/30 | macsec0, encrypt, GCM-AES-128, priority 10 |
+| Linux peer in its own network namespace | eth1 | 192.0.2.2/30 | macsec_linux supplicant, priority 20 |
+
+The [public input](../../../fixtures/captures/vyos/macsec/candidate.set) contains only nonsecret settings. The guest generates an ephemeral MKA CAK and CKN in memory, passes the complete CLI to a noninteractive VyOS configuration session and uses a separate guest RAM file for the peer. The two endpoints have separate IP stacks. No keys, console transcript, raw counters or device configuration are exported. There is no save step. The driver accepts a fixed failure reason or six bounded counters. Failures including setup, missing support, timeout and cleanup are distinct from a verified exchange.
+
+After a successful commit the test requires active TX and RX secure channels on each end, a warm-up, then three replies to three IPv4 requests with a 56-byte payload. Each end must record at least three additional encrypted TX packets and 252 additional decrypted RX octets. The [counter names](https://github.com/iproute2/iproute2/blob/main/ip/ipmacsec.c) and [kernel accounting](https://github.com/torvalds/linux/blob/master/drivers/net/macsec.c) distinguish packet and byte counters. Additional local protocol traffic can raise the deltas. The result cannot attribute every counted packet to an ICMP request.
+
+Recover only the allowlisted `trial.json` in the private `.lab-cache/vyos-macsec/` run directory. Review the exact guest probe hash, checksum, stage and outcome before attaching evidence. A passing software exchange does not qualify ASIC offload, physical ports, line rate, recovery, key rotation or peer failure handling.
+
+## References
+
+- [VyOS MACsec command guide](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html)
+- [VyOS noninteractive configuration scripts](https://docs.vyos.io/en/rolling/automation/command-scripting.html)
+- [Pinned configuration validation and service activation](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/interfaces_macsec.py)
+- [Pinned VyOS supplicant template](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/data/templates/macsec/wpa_supplicant.conf.j2)
+- [Linux MACsec management](https://man7.org/linux/man-pages/man8/ip-macsec.8.html)

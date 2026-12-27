@@ -1195,5 +1195,12 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
     "assumption": "VyOS rolling conntrack tuning. Memory consumption depends on workload and kernel implementation. Confirm table/hash sizing with measured connection scale and available RAM before applying. This case does not create traffic or enable a stateful feature.",
     "native": "set system conntrack table-size 524288\nset system conntrack hash-size 131072\nset system conntrack expect-table-size 4096"
+  },
+  {
+    "id": "vyos-macsec-software-traffic",
+    "feature": "macsec-forwarding",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "assumption": "Nonsecret portion of the VyOS side of the isolated MKA traffic test. The guest must provision ephemeral credentials, a peer and an isolated link. A configuration round trip cannot establish protected forwarding.",
+    "native": "set interfaces macsec macsec0 source-interface eth0\nset interfaces macsec macsec0 address 192.0.2.1/30\nset interfaces macsec macsec0 security cipher gcm-aes-128\nset interfaces macsec macsec0 security encrypt\nset interfaces macsec macsec0 security mka priority 10\n"
   }
 ]

@@ -1244,5 +1244,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html",
     "assumption": "Disconnected smart licensing transport setting only. License rights, offline reporting, usage transfer and deadlines must still be satisfied outside the configuration. No activation code is included.",
     "native": "license smart transport off\n"
+  },
+  {
+    "id": "iosxr-eigrp-global-v4",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html",
+    "assumption": "Cisco IOS XR 26.1.x ASR 9000. EIGRP syntax is documented for this release family. The routed interface must exist and have an IPv4 address before adjacencies form. Verify line-card, image, license, and process support on the exact SKU.",
+    "native": "router eigrp 65010\n address-family ipv4\n  router-id 192.0.2.10\n  interface GigabitEthernet 0/0/0/0\n   bandwidth-percent 50\n"
+  },
+  {
+    "id": "iosxr-eigrp-vrf-v4",
+    "feature": "eigrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html",
+    "assumption": "Cisco IOS XR 26.1.x ASR 9000 EIGRP in a service VRF. LAB-RED and the routed interface must exist. Configure the VRF address-family autonomous-system as shown for the instance to run in the VRF. Verify platform and release support.",
+    "native": "router eigrp 65010\n vrf LAB-RED\n  address-family ipv4\n   router-id 192.0.2.11\n   autonomous-system 65011\n   interface GigabitEthernet 0/0/0/1\n"
+  },
+  {
+    "id": "iosxr-nat44-cgn-pool-map",
+    "feature": "nat44",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html",
+    "assumption": "Cisco IOS XR 7.11.x ASR 9000 CGv6 over VSM. This NAT44 instance fragment depends on a supported VSM service location, ServiceApp interfaces, and existing LAB-IN/LAB-OUT VRFs. The address pool is documentation-only. Confirm VSM availability and service-app topology for the target chassis.",
+    "native": "service cgn LAB-CGN\n service-location preferred-active 0/1/CPU0\n service-type nat44 LAB-NAT44\n  inside-vrf LAB-IN\n   map outside-vrf LAB-OUT outsideServiceApp ServiceApp2 address-pool 198.51.100.0/28\n"
+  },
+  {
+    "id": "iosxr-nat64-stateful-pools",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/cgnat/configuration/guide/b-cgnat-cg-asr9k-711x/cgipv6-over-vsm.html",
+    "assumption": "Cisco IOS XR 7.11.x ASR 9000 stateful CGv6 NAT64. ServiceApp1 and ServiceApp2 and the associated inside/outside routing must be provisioned on supported VSM hardware. This case covers stateful NAT64. It does not claim NPTv6 coverage.",
+    "native": "service cgn LAB-CGN64\n service-type nat64 stateful LAB-NAT64\n  ipv6-prefix 2001:db8:64::/96\n  ipv4 address-pool 192.0.2.32/28\n  address-family ipv4\n   interface ServiceApp2\n  address-family ipv6\n   interface ServiceApp1\n"
+  },
+  {
+    "id": "iosxr-vendor-api-grpc-mtls",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html",
+    "assumption": "Cisco IOS XR 7.11.x 64-bit NCS 5500 gRPC management API. Configure and verify TLS credentials and AAA authorization before enabling API access. Restrict management-plane reachability. Certificate material and user credentials are intentionally omitted.",
+    "native": "grpc\n tls-mutual\n"
+  },
+  {
+    "id": "iosxr-nsr-process-failure-switchover",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/711x/configuration/guide/b-ip-addresses-cg-ncs5500-711x/configuring-transports.pdf#page=2",
+    "assumption": "Cisco IOS XR 7.11.x NCS 5500 transport NSR. This enables RP failover as a recovery action for active NSR-enabled processes. It requires a supported redundant RP/DRP topology. It is not a software-upgrade command and does not itself test failover.",
+    "native": "nsr process-failures switchover\n"
+  },
+  {
+    "id": "iosxr-appmgr-peer-addresses",
+    "feature": "application-hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/app-hosting/b-application-hosting-configuration-guide-ncs5500.pdf#page=72",
+    "assumption": "Cisco IOS XR NCS 5500 Application Manager with active and standby route processors. The two synthetic peer addresses are reserved documentation addresses. Confirm appmgr support and choose unused peer-interface addressing on the exact platform. This does not install or start an application.",
+    "native": "appmgr\n peer active 192.0.2.1/30\n peer standby 192.0.2.2/30\n"
+  },
+  {
+    "id": "iosxr-eem-policy-registration",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/system-monitoring/25xx/b-system-monitoring-cg-25xx-ncs560.pdf#page=68",
+    "assumption": "Cisco IOS XR NCS 560 Releases 25.1.x through 25.4.x EEM Tcl policy registration. The Tcl policy file must be present in the policy directory and the named user must exist with required AAA event-manager authorization. Registration alone does not validate or execute the script.",
+    "native": "event manager policy lab-event.tcl username LAB-EEM type user\n"
   }
 ]

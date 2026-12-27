@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+# Never log the terminal. Keep only closed-set milestones and counters.
+log_user 0
+set timeout 720
+lassign $argv iso work disk size sha
+if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
+    exit 2
+}
+set out [open "$work/progress" {WRONLY CREAT EXCL} 0600]
+fconfigure $out -buffering line
+puts $out "start $sha"
+spawn -noecho qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 2048 \
+    -drive "file=$iso,media=cdrom,readonly=on" -boot order=d \
+    -drive "if=none,id=probe,file=$disk,format=raw,readonly=on" \
+    -device virtio-blk-pci,drive=probe,serial=rosetta-probe \
+    -display none -serial stdio -monitor none -no-reboot \
+    -netdev hubport,id=net0,hubid=0 -device virtio-net-pci,netdev=net0,mac=52:54:00:12:34:56 \
+    -netdev hubport,id=net1,hubid=0 -device virtio-net-pci,netdev=net1,mac=52:54:00:12:34:57
+expect {
+    -re {login: *$} { send -- "vyos\r" }
+    timeout { exit 124 }
+    eof { exit 1 }
+}
+puts $out "login"
+set timeout 120
+expect {
+    -re {Password: *$} {
+        set pw [open "$work/vyos-password" r]
+        send -- "[string trim [read $pw]]\r"
+        close $pw
+    }
+    timeout { exit 124 }
+    eof { exit 1 }
+}
+expect {
+    -re {vyos@[^\r\n]+\$ *$} { puts $out "shell" }
+    timeout { exit 124 }
+    eof { exit 1 }
+}
+# The only additional disk is a read-only copy of the tracked guest probe.
+# Verify a private RAM copy before executing it. No key material crosses serial.
+send -- "sudo -n sh -c 'umask 077 && head -c $size /dev/vda > /run/rosetta.py && echo $sha  /run/rosetta.py | sha256sum -c - >/dev/null && echo ROSETTA_READY && exec timeout 320 python3 -I /run/rosetta.py'\r"
+expect {
+    -re {\nROSETTA_READY\r*\n} { puts $out "verified" }
+    -re {vyos@[^\r\n]+\$ *$} { exit 1 }
+    timeout { exit 124 }
+    eof { exit 1 }
+}
+set timeout 360
+expect {
+    -re {(^|\n)(ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 tx_encrypted_delta=[1-9][0-9]{0,9} rx_decrypted_delta=[1-9][0-9]{0,9} peer_tx_encrypted_delta=[1-9][0-9]{0,9} peer_rx_decrypted_delta=[1-9][0-9]{0,9})\r*\n} {
+        puts $out $expect_out(2,string)
+        exit 0
+    }
+    -re {(^|\n)ROSETTA_MACSEC_PROBE status=FAIL reason=(preflight|namespace|peer_driver|peer_start|config|commit|mka_timeout|counter_read|ping|counter_validation|cleanup|internal)\r*\n} {
+        puts $out "fail $expect_out(2,string)"
+        exit 1
+    }
+    -re {vyos@[^\r\n]+\$ *$} { exit 1 }
+    timeout { exit 124 }
+    eof { exit 1 }
+}

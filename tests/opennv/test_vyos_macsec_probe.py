@@ -1,0 +1,156 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from lab.vyos.macsec import probe
+
+COUNTERS = """macsec0: protect on validate strict sc off sa off encrypt on send_sci on
+TXSC: 0011223344550001 on SA 0
+stats: OutPktsProtected OutPktsEncrypted OutOctetsProtected OutOctetsEncrypted
+       8 7 600 540
+RXSC: 0011223344660001, state on
+stats: InOctetsValidated InOctetsDecrypted InPktsUnchecked InPktsOK
+       500 480 0 5
+"""
+
+
+def test_parse_macsec_packet_and_octet_counters():
+    assert probe.parse_counters(COUNTERS) == probe.Counters(tx_encrypted=7, rx_decrypted=480)
+
+
+def test_parse_counters_fails_closed_on_missing_or_malformed_fields():
+    with pytest.raises(ValueError):
+        probe.parse_counters("macsec0: encrypt on")
+    with pytest.raises(ValueError):
+        probe.parse_counters(COUNTERS.replace("       8 7 600 540", "       8 x 600 540"))
+
+
+def test_parse_counter_accepts_iproute2_dash_for_unavailable_siblings():
+    output = COUNTERS.replace("       8 7 600 540", "       - 7 - 540")
+    assert probe.parse_counters(output) == probe.Counters(tx_encrypted=7, rx_decrypted=480)
+
+
+def test_active_mka_requires_tx_and_rx_secure_channels():
+    assert probe.has_active_mka(COUNTERS)
+    assert not probe.has_active_mka(COUNTERS.replace("RXSC:", "RX:"))
+    assert not probe.has_active_mka(COUNTERS.replace("state on", "state off"))
+
+
+def test_peer_macsec_interface_detection_requires_exactly_one():
+    rows = [
+        {"ifname": "lo", "linkinfo": {"info_kind": "loopback"}},
+        {"ifname": "macsec8", "linkinfo": {"info_kind": "macsec"}},
+    ]
+    assert probe.peer_macsec_name(json.dumps(rows)) == "macsec8"
+    with pytest.raises(ValueError):
+        probe.peer_macsec_name(json.dumps(rows + [rows[1]]))
+    with pytest.raises(ValueError):
+        probe.peer_macsec_name("{}")
+
+
+def test_parse_ping_requires_summary_and_reads_counts():
+    assert probe.parse_ping("3 packets transmitted, 3 received, 0% packet loss, time 2ms") == (3, 3)
+    with pytest.raises(ValueError):
+        probe.parse_ping("ping: connect: Network is unreachable")
+
+
+def test_vyos_cli_script_is_noninteractive_and_never_saves():
+    script = probe._vyos_script("a" * 32, "b" * 64).decode()
+    assert "source /opt/vyatta/etc/functions/script-template" in script
+    assert "configure || exit 20" in script
+    assert "commit || exit 22" in script
+    assert "save" not in script
+    assert "ROSETTA_INTERNAL_COMMIT_OK" in script
+    assert "run show interfaces macsec" not in script
+    assert "a" * 32 in script and "b" * 64 in script
+
+
+def test_peer_supplicant_config_uses_ephemeral_mka_values_without_logging():
+    config = probe._wpa_config("c" * 32, "d" * 64).decode()
+    assert "macsec_policy=1" in config
+    assert "macsec_integ_only=0" in config
+    assert "mka_priority=20" in config
+    assert "mka_cak=" + "c" * 32 in config
+    assert "mka_ckn=" + "d" * 64 in config
+
+
+def test_marker_contract_is_single_allowlisted_line():
+    fields = {
+        "ping_tx": 3,
+        "ping_rx": 3,
+        "tx_encrypted_delta": 9,
+        "rx_decrypted_delta": 768,
+        "peer_tx_encrypted_delta": 8,
+        "peer_rx_decrypted_delta": 740,
+    }
+    assert probe.marker("PASS", fields) == (
+        "ROSETTA_MACSEC_PROBE status=PASS ping_tx=3 ping_rx=3 "
+        "tx_encrypted_delta=9 rx_decrypted_delta=768 "
+        "peer_tx_encrypted_delta=8 peer_rx_decrypted_delta=740"
+    )
+    assert probe.marker("FAIL", "mka_timeout") == (
+        "ROSETTA_MACSEC_PROBE status=FAIL reason=mka_timeout"
+    )
+    assert probe.marker("FAIL", "raw-key-value") == (
+        "ROSETTA_MACSEC_PROBE status=FAIL reason=internal"
+    )
+    assert "\n" not in probe.marker("PASS", fields)
+
+
+def test_failure_enum_is_closed_and_fixed():
+    assert probe.FAILURE_REASONS == {
+        "preflight",
+        "namespace",
+        "peer_driver",
+        "peer_start",
+        "config",
+        "commit",
+        "mka_timeout",
+        "counter_read",
+        "ping",
+        "counter_validation",
+        "cleanup",
+        "internal",
+    }
+
+
+def test_failed_preflight_cannot_remove_existing_peer_files(tmp_path, monkeypatch):
+    existing = tmp_path / "peer.conf"
+    existing.write_text("unrelated")
+    monkeypatch.setattr(probe, "PEER_CONF", existing)
+    assert probe.probe(object()) == ("FAIL", "preflight")
+    assert existing.read_text() == "unrelated"
+
+
+def test_key_free_candidate_matches_guest_commands():
+    from pathlib import Path
+
+    from lab.vyos.macsec.report import FAILURES
+    from opennv_rosetta import parse, translate
+    from opennv_rosetta.vyos_paths import require_valid
+
+    assert probe.FAILURE_REASONS == FAILURES
+    candidate = (
+        Path(__file__).parents[2] / "fixtures/captures/vyos/macsec/candidate.set"
+    ).read_text()
+    script = probe._vyos_script("omit", "omit").decode()
+    statements = [
+        line.split(" ||")[0] for line in script.splitlines() if line.startswith("set interfaces ")
+    ]
+    assert [line for line in statements if "omit" not in line] == candidate.splitlines()
+    assert len(statements) == 7 and len(require_valid(candidate).commands) == 5
+    expected = {
+        "name": "macsec0",
+        "address": ["192.0.2.1/30"],
+        "vyos-macsec": {
+            "source-interface": "eth0",
+            "cipher": "gcm-aes-128",
+            "encrypt": True,
+            "mka-priority": 10,
+        },
+    }
+    model = parse("vyos", candidate)
+    assert model["opennv-rosetta:device"]["interfaces"]["interface"][0]["config"] == expected
+    assert parse("vyos", translate("vyos", model)) == model

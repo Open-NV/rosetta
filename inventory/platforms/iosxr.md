@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **140** have primary examples, **36** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **147** have primary examples, **36** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -43,7 +43,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L138) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Candidate 1](../../fixtures/research/iosxr.json#L66) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | P | — | [Path](../schema/search.md#match-iosxr-event-automation) | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | P | — | [Path](../schema/search.md#match-iosxr-event-automation) | [Inspect 1](../../fixtures/research/iosxr.json#L1298) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | [Path](../schema/search.md#match-iosxr-zero-touch-provisioning) | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-iosxr-licensing) | [Inspect 1](../../fixtures/research/iosxr.json#L1242) | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -54,7 +54,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NETCONF | V | — | [Path](../schema/search.md#match-iosxr-netconf) | [Inspect 1](../../fixtures/research/iosxr.json#L836) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | — | [Path](../schema/search.md#match-iosxr-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | — | [Path](../schema/search.md#match-iosxr-gnmi-and-openconfig) | [Inspect 1](../../fixtures/research/iosxr.json#L843) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
-| Vendor APIs | V | — | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
+| Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1277) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | V | — | [Path](../schema/search.md#match-iosxr-telemetry) | [Inspect 4](../../fixtures/research/iosxr.json#L73) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
@@ -146,8 +146,8 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-vrrp) | [Candidate 2](../../fixtures/research/iosxr.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [platform-limit 100](#source-100) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L990) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | — | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT44 | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1263) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxr.json#L1270) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxr-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | [Path](../schema/search.md#match-iosxr-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxr.json#L997) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | [Path](../schema/search.md#match-iosxr-icmp-and-path-discovery) | [Inspect 1](../../fixtures/research/iosxr.json#L1004) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-iosxr-ecmp-and-hashing) | [Strict 1](../../fixtures/research/iosxr.json#L1018) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxr-bfd) | [Inspect 1](../../fixtures/research/iosxr.json#L143) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | [Path](../schema/search.md#match-iosxr-rip-and-ripng) | [Inspect 1](../../fixtures/research/iosxr.json#L1025) | Versions, default origination, authentication, passive, offset and timers |
-| EIGRP | P | — | [Path](../schema/search.md#match-iosxr-eigrp) | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
+| EIGRP | P | — | [Path](../schema/search.md#match-iosxr-eigrp) | [Inspect 2](../../fixtures/research/iosxr.json#L1249) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | — | [Path](../schema/search.md#match-iosxr-ospfv2) | [Vector 5](../../fixtures/typed/iosxr.json#L790) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxr-ospfv3) | [Vector 5](../../fixtures/typed/iosxr.json#L670) · [Strict 1](../../fixtures/research/iosxr.json#L1032) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-iosxr-ospf-areas) | [Candidate 1](../../fixtures/research/iosxr.json#L38) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
@@ -316,14 +316,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1284) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Voice and SIP | - | — | — | — | Dial peers, codec ordering, SIP registration, media binding and survivability |
-| Application hosting | P | — | — | — | Resource allocation, virtual NICs, start policy and application attachment |
+| Application hosting | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1291) | Resource allocation, virtual NICs, start policy and application attachment |
 | TLS inspection | - | — | — | — | Trustpoint references, profile selection, exceptions and verification of consent |
 
 ## Image and platform evidence

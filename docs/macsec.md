@@ -33,3 +33,5 @@ A VyOS MACsec device is a logical network interface with its own addresses. Rose
 The [offline cases](../fixtures/typed/vyos.json) use a named Ethernet source. The [tests](../tests/opennv/test_vyos_macsec.py) also cover a disabled peer, duplicate peer addresses, conflicting keying modes and attempted input of keys. Rosetta limits source names to the Ethernet naming patterns it recognizes and static peer names to simple identifiers. It requires a source and an explicit unicast MAC for each static peer. These are conservative translator limits.
 
 These fragments are intentionally incomplete. Provision all key material separately through a private lab mechanism. Check peer identity, effective encryption, replay counters, rekey behavior and recovery using two isolated endpoints. A successful readback by itself cannot establish protected forwarding.
+
+The [isolated VyOS software probe](../lab/vyos/macsec/) pairs one VyOS endpoint with a Linux peer in a separate network namespace. Its nonsecret candidate is covered by offline regression tests. The probe checks MKA and protected traffic using in-guest keys. Physical validation remains separate.

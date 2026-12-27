@@ -1,0 +1,22 @@
+{
+  "platform": "nxos",
+  "release": "10.7(1)",
+  "trial": 1,
+  "started_at_utc": "2026-12-27T18:26:34Z",
+  "image": "nexus9300v64-lite.10.7.1.qcow2",
+  "image_sha512": "7de870ef75957b68a73bf14dffa9343cfb25b3af06878e4983f9bd3a5a870cb8853fcdaef7e4f5c17123479adfb166247ad174f94ab23e531874c0dca7fa7d55",
+  "emulator": "QEMU x86_64 TCG with OVMF",
+  "evidence": "incomplete",
+  "sanitized_stages": [
+    "QEMU TCG started with OVMF",
+    "OVMF firmware output detected",
+    "serial console silent while waiting for guest",
+    "Linux startup output detected"
+  ],
+  "failure": "console exited before the NX-OS prompt appeared",
+  "qemu_process_exit": "not recorded",
+  "cli_prompt_reached": false,
+  "synthetic_configuration_started": false,
+  "readback_capture_created": false,
+  "raw_console_retained": false
+}

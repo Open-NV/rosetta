@@ -877,13 +877,13 @@ iosxr,System,File services,V,native example,,,,typed coverage / readback / deplo
 iosxr,System,Redundancy,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxr,System,Boot and upgrade,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,System,Configuration transactions,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxr,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,System,Event automation,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,System,Zero-touch provisioning,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,System,Licensing,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,API,NETCONF,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,API,RESTCONF,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,API,gNMI and OpenConfig,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxr,API,Vendor APIs,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxr,API,Vendor APIs,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,API,Telemetry,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Visibility,Syslog,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Visibility,SNMP,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -951,8 +951,8 @@ iosxr,IP,FHRP HSRP,V,native example,,,,typed coverage / readback / deployment qu
 iosxr,IP,FHRP VRRP,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,IP,FHRP GLBP,?,missing,,,100,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxr,IP,Anycast gateway,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxr,IP,NAT44,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-iosxr,IP,NAT64 and NPTv6,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,IP,NAT44,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,IP,NAT64 and NPTv6,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,IP,Carrier-grade NAT,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxr,IP,Reverse path validation,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,IP,ICMP and path discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -961,7 +961,7 @@ iosxr,Routing,Policy-based routing,P,native example,,,,typed coverage / readback
 iosxr,Routing,ECMP and hashing,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Routing,BFD,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Routing,RIP and RIPng,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
-iosxr,Routing,EIGRP,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,Routing,EIGRP,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Routing,OSPFv2,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Routing,OSPFv3,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,Routing,OSPF areas,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1061,13 +1061,13 @@ iosxr,Platform,SONiC ASIC namespaces,-,missing,,,,,Revisit only if the deploymen
 iosxr,Platform,VyOS configuration tree,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Platform,VyOS VPP,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Scale,Device resource behavior,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-iosxr,Scale,Failure and upgrade behavior,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,Scale,Failure and upgrade behavior,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Interfaces,ATM PVCs,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxr,Interfaces,Frame Relay,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxr,Interfaces,DSL controllers,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Interfaces,Vehicle power management,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,Services,Voice and SIP,-,missing,,,,,Revisit only if the deployment uses this role
-iosxr,Services,Application hosting,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+iosxr,Services,Application hosting,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,Services,TLS inspection,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,SD-WAN,Application optimization,-,missing,,,,,Revisit only if the deployment uses this role
 iosxr,SD-WAN,Service insertion,-,missing,,,,,Revisit only if the deployment uses this role
@@ -1667,7 +1667,7 @@ vyos,Security,Control-plane policing,P,native example,,,,typed coverage / readba
 vyos,Security,Firewall,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,Threat and content policy,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Security,MACsec policy,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-vyos,Security,MACsec forwarding,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+vyos,Security,MACsec forwarding,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 vyos,Security,IPsec and IKE,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,Remote access,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 vyos,Security,WireGuard,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release

@@ -492,6 +492,12 @@
       }
     }
   },
+  "iosxr-appmgr-peer-addresses": {
+    "native_sha256": "7298442682844b7b1dd52a9b1854142537ad3a2300b203f8968626792268726d",
+    "statements": 3,
+    "syntax_sha256": "2d365db6406fa4b9b8d055712f7ae067a301dbfaba2e3981d32c21abdcc6c39f",
+    "typed": null
+  },
   "iosxr-as-path-set-private-asn": {
     "native_sha256": "344912449e075e3b29236d0e7cfcb2c9f22256dc4fd77d13bdbe3e8fc20e8678",
     "statements": 3,
@@ -895,6 +901,24 @@
         }
       }
     }
+  },
+  "iosxr-eem-policy-registration": {
+    "native_sha256": "bd4421ad79d6b57576a47121124fff08467d9ccf50e3895dcf781fe0a862e293",
+    "statements": 1,
+    "syntax_sha256": "8c531e26afa66fbed8b744d755a3e74bdfb69c340df8046fce56f19ddeff2795",
+    "typed": null
+  },
+  "iosxr-eigrp-global-v4": {
+    "native_sha256": "5e379a0a57636554fb9fb7d7ca6e681addd88d3ad66b22cb27948d3ea18fa341",
+    "statements": 5,
+    "syntax_sha256": "bc48be876c9070a407359c9ccd76b5c38c8cedce234f98c2834b41e8513e633c",
+    "typed": null
+  },
+  "iosxr-eigrp-vrf-v4": {
+    "native_sha256": "d8f0a5013d889972162f773b7f96d494d47223293cec530df1aa47e1de404c0e",
+    "statements": 6,
+    "syntax_sha256": "e0da5ceee982a74325b00fd5d5f7268160b282f76472e492a33f41ce60bdc9e6",
+    "typed": null
   },
   "iosxr-erspan-gre-tunnel": {
     "native_sha256": "755b4767387ee5aa1fcff395ace98e85ac11aedcfd2ae64bd955635fa6dd2d58",
@@ -1477,6 +1501,18 @@
     "syntax_sha256": "658e43c733b90d9acfcfd614880586c62fd12a4f9839c3bf06b74cc59e31d805",
     "typed": null
   },
+  "iosxr-nat44-cgn-pool-map": {
+    "native_sha256": "6a759c6a33060cbef4ea08ceaa3164c3c00946801b752f68480df90c96d7f46a",
+    "statements": 5,
+    "syntax_sha256": "ab35da7a7e85cec2a632beea1aa12bdcb208735b4d1d7b667c32306b036a4cc9",
+    "typed": null
+  },
+  "iosxr-nat64-stateful-pools": {
+    "native_sha256": "2841de7652fc8af160d562d66109bda63ac636fe77fb82b0560b3dae78387b87",
+    "statements": 8,
+    "syntax_sha256": "1f4d9d2edd30db5063c9739880a36c303132e6eac593dd817d05f33e009db0ba",
+    "typed": null
+  },
   "iosxr-nd-advertisement-window": {
     "native_sha256": "3aeb2cfa76e14ed3a710027316839531cc57ad42400f3a1553757fa8d5c2584d",
     "statements": 3,
@@ -1578,6 +1614,12 @@
     "native_sha256": "ce1840610507daf808414ebe44cbc521f6802a5230e4c88096be7581ae88f934",
     "statements": 7,
     "syntax_sha256": "8810b9b2b3b9c85422608ea8dea1d7041529a6c0197cca0035c90dce93f0dfac",
+    "typed": null
+  },
+  "iosxr-nsr-process-failure-switchover": {
+    "native_sha256": "f1e9bd34c93e52d70b64f1c67ec120bf544f0381b6e239c4626f6f40f05f822f",
+    "statements": 1,
+    "syntax_sha256": "651eca596eea93413c944a7406bc5c8d4bef04b1916036aa7b30a352fe742378",
     "typed": null
   },
   "iosxr-ntp-server": {
@@ -2393,6 +2435,12 @@
         }
       }
     }
+  },
+  "iosxr-vendor-api-grpc-mtls": {
+    "native_sha256": "aee8f9b8a89243b4eaa6dd09c6992ae2f93de1ef37891e48ac3f98e74b1c9fb8",
+    "statements": 2,
+    "syntax_sha256": "4a8ca315001f06780821fa7e4dbe30e898e8b72dd79c2d48fdfe3b4d3cfef989",
+    "typed": null
   },
   "iosxr-vpn-multicast-mdt-data": {
     "native_sha256": "9fef2f17908c03f0857bc008821159ea6a1d9bc3ab85ab7ed87f264e2678c34a",

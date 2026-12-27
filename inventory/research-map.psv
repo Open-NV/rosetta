@@ -1358,3 +1358,12 @@ sonic-frr-pim-ssm|PIM
 sonic-frr-igmp-v2|IGMP and MLD
 sonic-frr-igmp-v3|IGMP and MLD
 sonic-frr-igmp-disable|IGMP and MLD
+iosxr-eigrp-global-v4|EIGRP
+iosxr-eigrp-vrf-v4|EIGRP
+iosxr-nat44-cgn-pool-map|NAT44
+iosxr-nat64-stateful-pools|NAT64 and NPTv6
+iosxr-vendor-api-grpc-mtls|Vendor APIs
+iosxr-nsr-process-failure-switchover|Failure and upgrade behavior
+iosxr-appmgr-peer-addresses|Application hosting
+iosxr-eem-policy-registration|Event automation
+vyos-macsec-software-traffic|MACsec forwarding
