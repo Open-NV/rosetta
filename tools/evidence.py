@@ -92,6 +92,7 @@ def image_evidence(rows):
                 "platform-limit",
                 "excluded",
                 "local-readback",
+                "local-control-plane",
                 "local-rejection",
                 "local-mismatch",
             }:

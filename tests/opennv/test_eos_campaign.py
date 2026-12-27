@@ -1,0 +1,183 @@
+from __future__ import annotations
+
+import ipaddress
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).parents[2]
+CAMPAIGN_DIR = ROOT / "lab" / "eos" / "campaign"
+sys.path.insert(0, str(CAMPAIGN_DIR))
+
+import run as campaign  # noqa: E402
+
+
+def test_campaign_plan_is_static_unique_and_allowlisted():
+    campaign.validate_cases()
+    ids = [case["id"] for case in campaign.CASES]
+    assert len(ids) >= 8
+    assert len(ids) == len(set(ids))
+    assert {
+        "vlan-trunk",
+        "prefix-route-map",
+        "standalone-acls",
+        "svi-acl-filters",
+        "vrf-isolated-svi",
+        "dhcp-relay-svi",
+        "passive-ospf-svi",
+        "vrrp-svi",
+    } <= set(ids)
+    for case in campaign.CASES:
+        assert case["expected"]
+        assert all(
+            "$" not in step["command"] and ";" not in step["command"] for step in case["steps"]
+        )
+    route_enable = next(case for case in campaign.CASES if case["id"] == "routing-enable")
+    assert route_enable["steps"][1]["retries"] == 6
+    assert route_enable["steps"][1]["retry_delay"] == 15
+    record = campaign.new_case_report(route_enable)
+    assert [step["command"] for step in record["commands"]] == ["configure", "ip routing"]
+    assert record["expected_readback"] == ["ip routing"]
+
+
+def test_plan_rejects_duplicate_ids_and_shell_metacharacters():
+    duplicate = [
+        {
+            "id": "same-case",
+            "steps": [{"command": "configure", "mode": "global"}],
+            "expected": ["safe"],
+        },
+        {
+            "id": "same-case",
+            "steps": [{"command": "configure", "mode": "global"}],
+            "expected": ["safe"],
+        },
+    ]
+    with pytest.raises(ValueError, match="unique"):
+        campaign.validate_cases(duplicate)
+
+    unsafe = [
+        {
+            "id": "unsafe-case",
+            "steps": [{"command": "show running-config | include bgp", "mode": "exec"}],
+            "expected": ["safe"],
+        }
+    ]
+    with pytest.raises(ValueError, match="static-input"):
+        campaign.validate_cases(unsafe)
+
+
+@pytest.mark.parametrize(
+    "mode,prompt,expected",
+    [
+        ("exec", "ROSETTA#", True),
+        ("global", "ROSETTA(config)#", True),
+        ("interface", "ROSETTA(config-if-Vlan110)#", True),
+        ("vlan", "ROSETTA(config-vlan-110)#", True),
+        ("route-map", "ROSETTA(config-route-map-CAMPAIGN-POLICY)#", True),
+        ("vrf", "ROSETTA(config-vrf-CAMPAIGN-VRF)#", True),
+        ("ospf", "ROSETTA(config-router-ospf-25)#", True),
+        ("acl4", "ROSETTA(config-acl-CAMPAIGN-ACL4)#", True),
+        ("acl6", "ROSETTA(config-ipv6-acl-CAMPAIGN-ACL6)#", True),
+        ("ipv6-pfx", "ROSETTA(config-ipv6-pfx)#", True),
+        ("ipv6-pfx", "ROSETTA(config-ipv6-pfx-CAMPAIGN-V6)#", True),
+        ("acl6", "ROSETTA(config-acl-CAMPAIGN-ACL6)#", False),
+        ("acl4", "ROSETTA(config-acl-OTHER)#", False),
+        ("global", "OTHER(config)#", False),
+        ("interface", "ROSETTA(config)#", False),
+    ],
+)
+def test_prompt_mode_guards(mode, prompt, expected):
+    assert campaign.prompt_matches("ROSETTA", prompt, mode) is expected
+
+
+@pytest.mark.parametrize(
+    "config,expected",
+    [
+        ("hostname CEOS\n", None),
+        ("router bgp 64512\n", "pre-existing BGP configuration"),
+        ("vlan 110\n name LAB_CAMPAIGN_110\n", "pre-existing campaign object or VLAN"),
+    ],
+)
+def test_fresh_guest_guard_rejects_bgp_and_campaign_collisions(config, expected):
+    assert campaign.initial_config_conflict(config) == expected
+
+
+def test_readback_returns_only_exact_allowlisted_lines_and_missing_statements():
+    config = """vlan 110
+ name LAB_CAMPAIGN_110
+vlan 120
+ name unrelated
+router bgp 64512
+"""
+    actual, missing = campaign.filter_readback(
+        config,
+        ["vlan 110", "name LAB_CAMPAIGN_110", "vlan 120", "name LAB_CAMPAIGN_120"],
+    )
+    assert actual == ["vlan 110", "name LAB_CAMPAIGN_110", "vlan 120"]
+    assert missing == ["name LAB_CAMPAIGN_120"]
+    assert "router bgp 64512" not in actual
+    assert "name unrelated" not in actual
+
+
+def test_ipv6_prefix_list_is_scoped_under_eos_prefix_list_parent():
+    case = next(case for case in campaign.CASES if case["id"] == "prefix-route-map")
+    assert ("ipv6 prefix-list CAMPAIGN-V6", "ipv6-pfx") in [
+        (step["command"], step["mode"]) for step in case["steps"]
+    ]
+    assert ("seq 10 permit 2001:db8:110::/64", "ipv6-pfx") in [
+        (step["command"], step["mode"]) for step in case["steps"]
+    ]
+    config = "ipv6 prefix-list CAMPAIGN-V6\n seq 10 permit 2001:db8:110::/64\n"
+    expected = case["expected"][1:3]
+    actual, missing = campaign.filter_readback(config, expected)
+    assert actual == expected
+    assert missing == []
+
+
+def test_default_vrf_svi_networks_do_not_overlap():
+    case_ids = ("svi-ipv4-ipv6", "dhcp-relay-svi", "passive-ospf-svi", "vrrp-svi")
+    networks = []
+    for case_id in case_ids:
+        case = next(case for case in campaign.CASES if case["id"] == case_id)
+        header = next(line for line in case["expected"] if line.startswith("interface Vlan"))
+        address = next(line for line in case["expected"] if line.startswith("ip address "))
+        networks.append(
+            (header, ipaddress.ip_interface(address.removeprefix("ip address ")).network)
+        )
+    for i, (left_name, left_network) in enumerate(networks):
+        for right_name, right_network in networks[i + 1 :]:
+            assert not left_network.overlaps(right_network), (left_name, right_name)
+
+
+def test_readback_does_not_match_a_child_under_the_wrong_parent_or_duplicate_it():
+    config = """interface Vlan110
+ description LAB-CAMPAIGN-IP
+interface Vlan120
+ ip address 192.0.2.110/24
+"""
+    actual, missing = campaign.filter_readback(
+        config,
+        ["interface Vlan110", "description LAB-CAMPAIGN-IP", "ip address 192.0.2.110/24"],
+    )
+    assert actual == ["interface Vlan110", "description LAB-CAMPAIGN-IP"]
+    assert missing == ["ip address 192.0.2.110/24"]
+
+    repeated, repeated_missing = campaign.filter_readback(
+        "interface Vlan110\n description LAB-CAMPAIGN-IP\n description LAB-CAMPAIGN-IP\n",
+        ["interface Vlan110", "description LAB-CAMPAIGN-IP"],
+    )
+    assert repeated == ["interface Vlan110", "description LAB-CAMPAIGN-IP"]
+    assert repeated_missing == []
+
+
+def test_campaign_report_is_mode_0600_and_external(tmp_path, monkeypatch):
+    monkeypatch.setenv("ROSETTA_CACHE_DIR", str(tmp_path / "cache"))
+    path = campaign.save_report(
+        {"overall_status": "mismatches", "cases": [], "raw_cli_output_retained": False}
+    )
+    assert path.is_relative_to(tmp_path / "cache")
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert json.loads(path.read_text(encoding="utf-8"))["raw_cli_output_retained"] is False

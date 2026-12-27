@@ -596,6 +596,8 @@ def vectors(platform):
                     **{k: str(v) for k, v in match.items()},
                 }
                 native = {"PREFIX_LIST": {name + "|" + cidr: fields}}
+            elif platform == "eos" and v6:
+                native = f"ipv6 prefix-list {name}\n   seq {seq} {action} {details}"
             else:
                 native = f"{'ipv6' if v6 else 'ip'} prefix-list {name} seq {seq} {action} {details}"
         yield case(f"prefix-{index}", native, **{"routing-policy": policy})

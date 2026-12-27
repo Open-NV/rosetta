@@ -1,0 +1,849 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "routing-enable",
+      "expected_readback": [
+        "ip routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "vlan-trunk",
+      "expected_readback": [
+        "vlan 110",
+        "name LAB_CAMPAIGN_110",
+        "vlan 120",
+        "name LAB_CAMPAIGN_120",
+        "vlan 130",
+        "name LAB_CAMPAIGN_130",
+        "vlan 140",
+        "name LAB_CAMPAIGN_140",
+        "vlan 150",
+        "name LAB_CAMPAIGN_150",
+        "interface Ethernet1",
+        "description LAB-CAMPAIGN-TRUNK",
+        "switchport mode trunk",
+        "switchport trunk native vlan 150",
+        "switchport trunk allowed vlan 110,120,130,140,150"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 110",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_CAMPAIGN_110",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "vlan 120",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "name LAB_CAMPAIGN_120",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "vlan 130",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "name LAB_CAMPAIGN_130",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "vlan 140",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "name LAB_CAMPAIGN_140",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 13,
+          "command": "vlan 150",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 14,
+          "command": "name LAB_CAMPAIGN_150",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 15,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 16,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 17,
+          "command": "description LAB-CAMPAIGN-TRUNK",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 18,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 19,
+          "command": "switchport trunk native vlan 150",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 20,
+          "command": "switchport trunk allowed vlan 110,120,130,140,150",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 21,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 110",
+        "name LAB_CAMPAIGN_110",
+        "vlan 120",
+        "name LAB_CAMPAIGN_120",
+        "vlan 130",
+        "name LAB_CAMPAIGN_130",
+        "vlan 140",
+        "name LAB_CAMPAIGN_140",
+        "vlan 150",
+        "name LAB_CAMPAIGN_150",
+        "interface Ethernet1",
+        "description LAB-CAMPAIGN-TRUNK",
+        "switchport trunk native vlan 150",
+        "switchport trunk allowed vlan 110,120,130,140,150",
+        "switchport mode trunk"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "svi-ipv4-ipv6",
+      "expected_readback": [
+        "interface Vlan110",
+        "description LAB-CAMPAIGN-IPV4-IPV6",
+        "ip address 192.0.2.110/24",
+        "ipv6 address 2001:db8:110::1/64"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan110",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description LAB-CAMPAIGN-IPV4-IPV6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.110/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 address 2001:db8:110::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan110",
+        "description LAB-CAMPAIGN-IPV4-IPV6",
+        "ip address 192.0.2.110/24",
+        "ipv6 address 2001:db8:110::1/64"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "prefix-route-map",
+      "expected_readback": [
+        "ip prefix-list CAMPAIGN-V4 seq 10 permit 203.0.113.0/24",
+        "ipv6 prefix-list CAMPAIGN-V6 seq 10 permit 2001:db8:110::/64",
+        "route-map CAMPAIGN-POLICY permit 10",
+        "match ip address prefix-list CAMPAIGN-V4",
+        "set local-preference 125",
+        "route-map CAMPAIGN-POLICY permit 20",
+        "match ipv6 address prefix-list CAMPAIGN-V6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list CAMPAIGN-V4 seq 10 permit 203.0.113.0/24",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 prefix-list CAMPAIGN-V6 seq 10 permit 2001:db8:110::/64",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "route-map CAMPAIGN-POLICY permit 10",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "match ip address prefix-list CAMPAIGN-V4",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "set local-preference 125",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "route-map CAMPAIGN-POLICY permit 20",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "match ipv6 address prefix-list CAMPAIGN-V6",
+          "mode": "route-map",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "ip prefix-list CAMPAIGN-V4 seq 10 permit 203.0.113.0/24"
+      ],
+      "missing": [
+        "ipv6 prefix-list CAMPAIGN-V6 seq 10 permit 2001:db8:110::/64",
+        "route-map CAMPAIGN-POLICY permit 10",
+        "match ip address prefix-list CAMPAIGN-V4",
+        "set local-preference 125",
+        "route-map CAMPAIGN-POLICY permit 20",
+        "match ipv6 address prefix-list CAMPAIGN-V6"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "ipv6 prefix-list CAMPAIGN-V6 seq 10 permit 2001:db8:110::/64",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "svi-acl-filters",
+      "expected_readback": [
+        "ip access-list CAMPAIGN-ACL4",
+        "10 permit tcp any host 192.0.2.110 eq 443",
+        "ipv6 access-list CAMPAIGN-ACL6",
+        "10 permit tcp any host 2001:db8:110::1 eq 443",
+        "interface Vlan110",
+        "ip access-group CAMPAIGN-ACL4 in",
+        "ipv6 access-group CAMPAIGN-ACL6 in"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip access-list CAMPAIGN-ACL4",
+          "mode": "acl4",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit tcp any host 192.0.2.110 eq 443",
+          "mode": "acl4",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "ipv6 access-list CAMPAIGN-ACL6",
+          "mode": "acl6",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 5,
+          "command": "10 permit tcp any host 2001:db8:110::1 eq 443",
+          "mode": "acl6",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "interface Vlan110",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "ip access-group CAMPAIGN-ACL4 in",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "ipv6 access-group CAMPAIGN-ACL6 in",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Vlan110",
+        "ip access-list CAMPAIGN-ACL4"
+      ],
+      "missing": [
+        "10 permit tcp any host 192.0.2.110 eq 443",
+        "ipv6 access-list CAMPAIGN-ACL6",
+        "10 permit tcp any host 2001:db8:110::1 eq 443",
+        "ip access-group CAMPAIGN-ACL4 in",
+        "ipv6 access-group CAMPAIGN-ACL6 in"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "ip access-list CAMPAIGN-ACL4",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "vrf-isolated-svi",
+      "expected_readback": [
+        "vrf instance CAMPAIGN-VRF",
+        "ip routing vrf CAMPAIGN-VRF",
+        "interface Vlan120",
+        "vrf CAMPAIGN-VRF",
+        "ip address 198.51.100.120/24"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vrf instance CAMPAIGN-VRF",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip routing vrf CAMPAIGN-VRF",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Vlan120",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "vrf CAMPAIGN-VRF",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip address 198.51.100.120/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance CAMPAIGN-VRF",
+        "interface Vlan120",
+        "vrf CAMPAIGN-VRF",
+        "ip address 198.51.100.120/24",
+        "ip routing vrf CAMPAIGN-VRF"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dhcp-relay-svi",
+      "expected_readback": [
+        "vrf instance CAMPAIGN-SERVERS",
+        "ip routing vrf CAMPAIGN-SERVERS",
+        "interface Loopback130",
+        "vrf CAMPAIGN-SERVERS",
+        "ip address 198.51.100.130/32",
+        "interface Vlan130",
+        "ip address 203.0.113.130/24",
+        "ip helper-address 198.51.100.53 vrf CAMPAIGN-SERVERS source-interface Loopback130"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vrf instance CAMPAIGN-SERVERS",
+          "mode": "vrf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip routing vrf CAMPAIGN-SERVERS",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Loopback130",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "vrf CAMPAIGN-SERVERS",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip address 198.51.100.130/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "interface Vlan130",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "ip address 203.0.113.130/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "ip helper-address 198.51.100.53 vrf CAMPAIGN-SERVERS source-interface Loopback130",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vrf instance CAMPAIGN-SERVERS",
+        "interface Loopback130",
+        "vrf CAMPAIGN-SERVERS",
+        "ip address 198.51.100.130/32",
+        "interface Vlan130",
+        "ip address 203.0.113.130/24",
+        "ip helper-address 198.51.100.53 vrf CAMPAIGN-SERVERS source-interface Loopback130",
+        "ip routing vrf CAMPAIGN-SERVERS"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "passive-ospf-svi",
+      "expected_readback": [
+        "router ospf 25",
+        "router-id 192.0.2.140",
+        "passive-interface default",
+        "interface Vlan140",
+        "ip address 203.0.113.140/24",
+        "ip ospf area 0.0.0.0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router ospf 25",
+          "mode": "ospf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router-id 192.0.2.140",
+          "mode": "ospf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "passive-interface default",
+          "mode": "ospf",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "interface Vlan140",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip address 203.0.113.140/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "ip ospf area 0.0.0.0",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan140",
+        "ip ospf area 0.0.0.0",
+        "router ospf 25",
+        "router-id 192.0.2.140",
+        "passive-interface default"
+      ],
+      "missing": [
+        "ip address 203.0.113.140/24"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "vrrp-svi",
+      "expected_readback": [
+        "interface Vlan150",
+        "ip address 192.0.2.150/24",
+        "vrrp 15 ipv4 192.0.2.254"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan150",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip address 192.0.2.150/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "vrrp 15 ipv4 192.0.2.254",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan150"
+      ],
+      "missing": [
+        "ip address 192.0.2.150/24",
+        "vrrp 15 ipv4 192.0.2.254"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-27T18:58:51.804816+00:00"
+}

@@ -133,6 +133,9 @@ class Policy:
             if platform in {"eos", "nxos"} and m[3] is None:
                 self.lists.setdefault((family, m[2]), {})
                 return True
+            if platform == "eos" and family == 6:
+                # EOS 4.35.8M rejected the inline IPv6 rule. Use list mode.
+                return False
             return self.flat(platform, family, m[2], m[3] or "")
         if (
             platform in {"eos", "nxos"}
@@ -221,6 +224,9 @@ def render(platform, policy, db=None):
     for group in policy.get("prefix-list", []):
         name = group["name"]
         version = group["family"][-1]
+        eos_v6 = platform == "eos" and version == "6"
+        if eos_v6:
+            lines.append(f"ipv6 prefix-list {name}")
         for rule in sorted(group["rule"], key=lambda row: row["sequence"]):
             index = seq(platform, str(rule["sequence"]))
             if "eq" in rule and platform != "nxos":
@@ -242,9 +248,8 @@ def render(platform, policy, db=None):
                 kind = "ipv6" if version == "6" else "ip"
                 if "ge" in rule and rule["ge"] <= ip_network(rule["prefix"]).prefixlen:
                     raise ConfigError("CLI ge must be longer than the prefix")
-                lines.append(
-                    f"{kind} prefix-list {name} seq {index} {rule['action']} " + clause(rule)
-                )
+                lead = "   " if eos_v6 else f"{kind} prefix-list {name} "
+                lines.append(f"{lead}seq {index} {rule['action']} " + clause(rule))
             else:
                 raise ConfigError("Target needs distinct prefix matching semantics")
     return lines

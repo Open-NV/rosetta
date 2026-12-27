@@ -33,7 +33,7 @@ The variation column is a set of cases to investigate across the row. A cell doe
 
 Cisco’s image pages report a CML test subset. Image versions and test cases vary between releases. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, the CML NX-OS DHCP server case and [9300v Lite IPsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html). Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.
 
-A one-guest run can prove that a particular build accepted and retained a command. Protocol adjacencies, multi-chassis failover and forwarding at scale each need additional evidence. Use a separate authorized environment for multi-node tests.
+A one-guest run can prove that a particular build accepted and retained a command. The [EOS IPv4 peer trial](../fixtures/captures/eos/peer/) also demonstrates a specific BGP session, route exchange and withdrawal. Multi-chassis failover and forwarding at scale need separate evidence. Use a separate authorized environment for multi-node tests.
 
 ## System
 

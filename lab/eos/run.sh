@@ -21,12 +21,14 @@ Commands:
   load     import the verified archive into the local Docker image store
   start    create/start the isolated cEOS container and capture CLI readback
   routing  run an isolated cEOS routing/BGP configuration readback variant
+  campaign run additional VLAN, routing, ACL and gateway readbacks on a fresh guest
+  peer     run routing mode with one isolated local BGP speaker and withdrawal
   status   inspect only the recorded container after ownership checks
   cleanup  stop/remove only the recorded container after ownership checks
   help     print this help
 
 The archive and checksum remain outside the repository. No command fetches an
-image. Use load and start only after explicit lab approval.
+image. The opt-in peer command starts one isolated cEOS lab container.
 
 Optional environment:
   EOS_ARCHIVE_PATH  Override the local cEOS archive path
@@ -143,18 +145,54 @@ load_image() {
 run_configuration() {
   local cid="$1" mode="${2:-baseline}"
   need_cmd python3
-  if [[ "$mode" == 'routing' ]]; then
+  if [[ "$mode" == 'campaign' ]]; then
+    local campaign_log="$CACHE_ROOT/campaign-session.log"
+    if run_bounded 960 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid"; then
+      echo "EOS campaign readbacks matched the allowlists."
+      return 0
+    else
+      local campaign_status=$?
+      echo "EOS campaign stopped or has unmatched cases. Review private results in the EOS cache." >&2
+      return "$campaign_status"
+    fi
+  fi
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' ]]; then
     local routing_capture_dir="$CAPTURE_DIR/routing"
     mkdir -p "$routing_capture_dir"
     chmod 700 "$routing_capture_dir"
-    if run_bounded 900 "$routing_capture_dir/session.log" python3 \
+    local session_log="$routing_capture_dir/session.log"
+    if [[ "$mode" == 'peer' ]]; then
+      session_log="$routing_capture_dir/peer-routing-session.log"
+    fi
+    if run_bounded 900 "$session_log" python3 \
       "$SCRIPT_DIR/routing_session.py" "$cid" "$routing_capture_dir"; then
-      chmod 600 "$routing_capture_dir/session.log"
+      chmod 600 "$session_log"
+      if [[ "$mode" == 'peer' ]]; then
+        local namespace_log="$routing_capture_dir/peer-namespace-setup.log"
+        local peer_log="$routing_capture_dir/peer-session.log"
+        if run_bounded 40 "$namespace_log" python3 "$SCRIPT_DIR/peer/prepare.py" "$cid"; then
+          chmod 600 "$namespace_log"
+        else
+          local setup_status=$?
+          chmod 600 "$namespace_log" 2>/dev/null || true
+          echo 'cEOS peer namespace setup failed closed; private output is in the external routing cache.' >&2
+          return "$setup_status"
+        fi
+        if run_bounded 240 "$peer_log" python3 "$SCRIPT_DIR/peer/invoke.py" "$cid"; then
+          chmod 600 "$peer_log"
+          echo "Local BGP peer exchange and withdrawal passed; sanitized readback is under $CACHE_ROOT/peer/."
+        else
+          local peer_status=$?
+          chmod 600 "$peer_log" 2>/dev/null || true
+          echo 'Local BGP peer check failed; private milestone output is in the external routing cache.' >&2
+          return "$peer_status"
+        fi
+      fi
       return 0
     else
       local status=$?
-      chmod 600 "$routing_capture_dir/session.log" 2>/dev/null || true
-      echo "cEOS routing CLI check failed; sanitized output is in $routing_capture_dir/session.log" >&2
+      chmod 600 "$session_log" 2>/dev/null || true
+      echo "cEOS routing CLI check failed; sanitized output is in $session_log" >&2
       return "$status"
     fi
   fi
@@ -177,7 +215,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -200,7 +238,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -277,7 +315,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -310,6 +348,8 @@ case "$command_name" in
   load) load_image ;;
   start) start_container baseline ;;
   routing) start_container routing ;;
+  peer) start_container peer ;;
+  campaign) start_container campaign ;;
   status)
     need_cmd docker
     cid="$(owned_container_id)"

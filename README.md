@@ -18,10 +18,12 @@ The eight target profiles have different evidence and implementation coverage.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
+- [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
 - [VyOS path checker](docs/vyos-paths.md) checks 9,489 paths and argument counts, including 618 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.
+- [BGP in VRFs](docs/bgp-vrf.md) covers scoped routing policies and managed service VPNs. The [cEOS peer trial](fixtures/captures/eos/peer/) covers default-VRF eBGP exchange and withdrawal.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 
 ## Try it offline

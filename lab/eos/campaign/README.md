@@ -1,0 +1,23 @@
+# cEOS readback campaign
+
+Run this from the repository root after importing the verified image with the [EOS runner](../README.md).
+
+```sh
+bash lab/eos/run.sh campaign
+```
+
+The shell runner creates and removes one isolated guest. It passes the owned container ID to the Python campaign. The helper requires the exact `opennv-rosetta-lab` name, `lab-eos` owner label, running state and Docker network mode `none`. It rejects pre-existing BGP or campaign objects.
+
+The container must use the existing isolated cEOS routing network setup, including the internal Ethernet1 veth, and must be fresh with no BGP configuration. The campaign does not configure or start a peer. It uses unique synthetic VLANs 110, 120, 130, 140, and 150 and separate SVI/loopback contexts. It adds routing enablement, a trunk, IPv4/IPv6 SVI addresses, IPv4/IPv6 prefix lists and route-map sequences, standalone IPv4/IPv6 ACLs, separate SVI ACL attachment attempts, two VRF/SVI examples, DHCP relay, passive OSPF, and VRRP. The DHCP relay points to a documentation address with no client present. OSPF is passive and VRRP has no peer. No real credentials or outside addresses are used.
+
+Every CLI command is an audited string literal in `run.py`. The helper accepts no user-provided CLI. Each statement gets a prompt check with a 30-second bound and limited retries for an unavailable command. `ip routing` gets seven availability checks, waiting 15 seconds between attempts. The full campaign has a 15-minute deadline. A rejected command or unexpected prompt is recorded per case, followed by an attempt to return to privileged EXEC so independent cases can continue.
+
+The final running configuration is filtered against exact case allowlists and parent contexts. The report records the ordered commands, prompt mode, attempts, failed command index/category, exact matched lines, and each missing line. A child line under the wrong interface or route-map is not accepted as a match. Reports are mode-0600 JSON under `~/Library/Caches/opennv-rosetta/eos/captures/campaign/`, or under `$ROSETTA_CACHE_DIR/captures/campaign/` when set. Raw console output is not saved.
+
+Run the offline checks from the repository root.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_eos_campaign.py tests/opennv/test_eos_live_replay.py
+```
+
+[Four fresh runs](../../../fixtures/captures/eos/campaign/) tested nine cases each. The last two matched eight of nine. Both ACL definitions read back in trial 4. The two IPv4 attachment spellings were rejected on this guest. IPv6 attachment was skipped. The current runner separates the definition and binding into distinct cases to track those results independently on the next run. No live result is claimed for that revised grouping.

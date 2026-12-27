@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from ipaddress import ip_network
 
+from .management import ROUTING_FLAGS
 from .model import ConfigError, ip
 
 HEADERS = {
@@ -61,6 +62,9 @@ def instances(platform, rows):
                     raise ConfigError("Explicit VRF address family requires an IOS XE target")
                 lines.extend([" address-family " + af, " exit-address-family"])
             lines.append("!")
+            for command, field in ROUTING_FLAGS.items():
+                if field in cfg:
+                    lines.append(("" if cfg[field] else "no ") + f"{command} vrf {name}")
         else:
             raise ConfigError("No VRF declaration mapping for this target")
     return lines

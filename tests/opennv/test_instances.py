@@ -88,3 +88,28 @@ def test_vyos_discard_routing_is_never_inferred_from_null0(action):
 def test_reject_ambiguous_discard_spelling(platform, native):
     with pytest.raises(ConfigError):
         parse(platform, native)
+
+
+@pytest.mark.parametrize(
+    "command, field",
+    [("ip routing", "ipv4-routing"), ("ipv6 unicast-routing", "ipv6-unicast-routing")],
+)
+def test_eos_routing_forwards_independently_per_instance(command, field):
+    native = f"""vrf instance RED
+{command} vrf BLUE
+no {command} vrf RED
+vrf instance BLUE
+{command}
+"""
+    model = parse("eos", native)
+    device = model[ROOT]
+    assert device["system"]["config"][field] is True
+    rows = device["network-instances"]["network-instance"]
+    assert {row["name"]: row["config"][field] for row in rows} == {"BLUE": True, "RED": False}
+    assert parse("eos", translate("eos", model)) == model
+    for platform in ("sonic", "ios", "iosxe", "nxos", "vyos", "iosxr", "iosxe_sdwan"):
+        with pytest.raises(ConfigError):
+            translate(platform, model)
+    for bad in (f"{command} vrf ABSENT", native + f"{command} vrf RED"):
+        with pytest.raises(ConfigError):
+            parse("eos", bad)

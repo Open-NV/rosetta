@@ -10,13 +10,21 @@ The cEOS guide says releases from 4.32.0F determine cgroup v1 versus v2 automati
 
 ## Synthetic CLI readback
 
-The baseline runner starts an interactive `Cli -p 15` session through a PTY and checks the prompt after each command. The verified candidate applies a synthetic hostname, loopback address, and NTP server from the documentation range. It reads back `show running-config`. The assertion checks actual output after removing command echo. Readback retains EOS line order and hierarchy indentation. Candidate input and matched running-config lines are stored separately. The candidate includes `no shutdown`, which EOS omitted from running-config output. A separate capture records the actual rejection of `router bgp 64512` on this cEOS 4.35.8M guest as unavailable on the hardware platform. Only relevant synthetic lines are captured. With Docker's `none` network, external peer services remain unreachable. The checks cover CLI acceptance and configuration readback. Protocol operation remains untested. The configuration is not saved and disappears when the container is removed.
+The baseline runner starts an interactive `Cli -p 15` session through a PTY and checks the prompt after each command. The verified candidate applies a synthetic hostname, loopback address, and NTP server from the documentation range. It reads back `show running-config`. The assertion checks actual output after removing command echo. Readback retains EOS line order and hierarchy indentation. Candidate input and matched running-config lines are stored separately. The candidate includes `no shutdown`, which EOS omitted from running-config output. A separate capture records the actual rejection of `router bgp 64512` on this cEOS 4.35.8M guest as unavailable on the hardware platform. Only relevant synthetic lines are captured. With Docker's `none` network, external peer services remain unreachable. The checks cover CLI acceptance and configuration readback. A separate peer mode checks one protocol session. The configuration is not saved and disappears when the container is removed.
 
 ## Optional routing mode
 
 `lab/eos/run.sh routing` runs a separate routing trial. The routing trial passes only the TUN character device for TAP support and allows writes to IPv4 and IPv6 parameters inside the private network namespace. The enclosing /proc/sys remains read-only. The container still uses Docker's `none` network. Before `/sbin/init`, its private network namespace receives two veth pairs: `eth0` is paired with `labmgmt0`, and `eth1` is paired with `labdata0`. Both peers are created inside the container namespace; neither connects to a host interface or external network. The data peer uses only the documentation prefix `192.0.2.100/30`.
 
 The session configures a loopback, `ip routing`, an IPv4 route, and BGP AS 64512 with router ID `192.0.2.101` and synthetic neighbor `192.0.2.102` in AS 64513. It captures only allowlisted candidate and actual running-config lines under the external cache's `captures/routing/` directory. The peer has no BGP process, so this checks command acceptance and configuration readback only. It does not claim an established BGP session or exchanged routes. Readback confirmed all 16 selected statements on Ethernet1 and Loopback101 and in global and BGP configuration. See [the trial record](../../fixtures/captures/eos/routing/) for the earlier startup failures and limitations.
+
+## Optional local BGP peer mode
+
+`lab/eos/run.sh peer` is an opt-in protocol check. It uses the same single ARM64 cEOS container and `--network none` boundary as routing mode. After cEOS is ready and the EOS BGP configuration passes CLI readback, the runner creates `rosetta-peer` inside that guest, moves only the internal veth's `labdata0` end into it, assigns `192.0.2.102/30`, and brings it up. EOS keeps Ethernet1 at `192.0.2.101/30` in its original network namespace. Creating the named namespace after boot avoids relying on `/run/netns` surviving image startup; setup fails closed if `ip netns add` or any link/address check fails. The runner does not add another container or attach a host network.
+
+The helper checks the exact container name, owner label, and network-none mode. It runs the repository worker directly through guest Python inside the peer namespace using `ip netns exec` or `nsenter`. The worker listens for EOS or initiates a connection to the same fixed lab endpoint after a timeout. It uses peer AS 64513 and EOS AS 64512 in the default VRF. It exchanges BGP OPEN and KEEPALIVE messages, advertises only `203.0.113.0/24`, waits for EOS's `198.51.100.0/24` announcement, and withdraws its prefix. The host-side helper queries EOS through `Cli` in the original container namespace and requires the selected peer route to use `192.0.2.102`, the EOS-originated synthetic BGP route to appear, and the peer route to disappear after withdrawal.
+
+Only the targeted synthetic prefix header, peer next-hop, selected-best-path lines, and check metadata are saved in mode-0600 JSON under `~/Library/Caches/opennv-rosetta/eos/peer/`. Raw EOS CLI output is not retained. The [successful trial](../../fixtures/captures/eos/peer/) covers one IPv4 peer and the default VRF. It does not test forwarding, IPv6, policy, multipath, failure convergence, or saved configuration.
 
 The routing-mode investigation is motivated by an [EOS zero-interface BGP report](https://blog.ipspace.net/2025/09/eos-no-interfaces/), which describes routing commands being unavailable when the virtual device has no dataplane interfaces. That report is a hypothesis for this cEOS image, not evidence that this runner will resolve the limitation.
 
@@ -30,8 +38,18 @@ lab/eos/run.sh verify
 lab/eos/run.sh load
 lab/eos/run.sh start
 lab/eos/run.sh routing
+lab/eos/run.sh peer
+lab/eos/run.sh campaign
 lab/eos/run.sh status
 lab/eos/run.sh cleanup
 ```
 
-`verify` reads the local archive and checksum only. `load` imports the archive into Docker with a 20 minute deadline. `start` and `routing` refuse any existing container named `opennv-rosetta-lab`, verify that the imported image reports ARM64 architecture, record the created container ID outside the repository, start cEOS with a private cgroup2 mount, and wait up to six minutes for the CLI. `start` runs the baseline synthetic configuration. `routing` runs the separate veth-backed routing candidate. Each saves its capture outside the repository. The container is automatically removed by verified ID on success, command errors, timeouts, and handled signals. `status` and manual `cleanup` require the recorded ID to match both the `lab-eos` ownership label and exact container name.
+`verify` reads the local archive and checksum only. `load` imports the archive into Docker with a 20 minute deadline. `start`, `routing`, `campaign` and `peer` refuse any existing container named `opennv-rosetta-lab`, verify that the imported image reports ARM64 architecture, record the created container ID outside the repository, start cEOS with a private cgroup2 mount, and wait up to six minutes for the CLI. `start` runs the baseline synthetic configuration. `routing` runs the veth-backed configuration readback only. `peer` runs that same configuration stage, then sets up the peer namespace and performs the BGP exchange/withdrawal check before cleanup. The [configuration campaign](campaign/) runs a separate set of CLI checks. Private session logs and generated results stay in the external cache. Reviewed synthetic evidence is copied into fixtures. The container is automatically removed by verified ID on success, command errors, timeouts, and handled signals. `status` and manual `cleanup` require the recorded ID to match both the `lab-eos` ownership label and exact container name.
+
+For a peer trial, verify the local archive and checksum, import the image if it is not already present, then run:
+
+```sh
+lab/eos/run.sh verify
+lab/eos/run.sh load   # only if the verified ARM64 image is not already loaded
+lab/eos/run.sh peer
+```

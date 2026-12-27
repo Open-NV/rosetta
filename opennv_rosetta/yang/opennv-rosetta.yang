@@ -393,6 +393,8 @@ module opennv-rosetta {
             type enumeration { enum ipv4; enum ipv6; }
             ordered-by user;
           }
+          leaf ipv4-routing { type boolean; }
+          leaf ipv6-unicast-routing { type boolean; }
           leaf vni { type uint32 { range "0..16777215"; } }
           leaf table { type uint32 { range "1..4294967295"; } }
         }

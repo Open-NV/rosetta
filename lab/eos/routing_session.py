@@ -117,13 +117,13 @@ def main() -> int:
         readback_path.write_text("\n".join(readback) + "\n", encoding="utf-8")
         notes_path.write_text(
             "Configuration was accepted and matched the allowlisted running-config lines.\n"
-            "The isolated veth peer has no BGP daemon; session establishment is not asserted.\n",
+            "This CLI readback stage ends before the optional isolated BGP peer starts.\n",
             encoding="utf-8",
         )
         for path in (candidate_path, readback_path, notes_path):
             path.chmod(0o600)
         print("cEOS routing prompt checks and synthetic running-config readback passed.")
-        print("BGP peer state was not tested; the isolated dummy peer has no BGP service.")
+        print("Any opt-in BGP peer exchange runs as a separate stage after this readback.")
         return 0
     except Exception as exc:
         detail = (

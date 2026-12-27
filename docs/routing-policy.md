@@ -22,3 +22,9 @@ In a route map, Rosetta can model an explicit disposition, one named IPv4 or IPv
 ## Verification
 
 [Regression tests](../tests/opennv/test_policy.py) exercise positive and negative cases and cross-profile model preservation. To qualify behavior, advertise a permitted prefix, a denied host, a prefix outside the range, both range boundaries and a route matching no explicit rule. Compare the accepted and advertised paths, attributes and counters with the intended policy before and after each change. Test route refresh and rollback in both directions. These operational checks are outstanding.
+
+## EOS IPv6 list form
+
+The [Arista IPv6 prefix-list command](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2520) selects a list submode. In [trial 1](../fixtures/captures/eos/campaign/trial-1.json) cEOSarm-lab 4.35.8M rejected an inline IPv6 rule. [Trial 3](../fixtures/captures/eos/campaign/trial-3.json) confirmed the same sequence and prefix in list mode. The EOS renderer emits one header followed by the ordered rules. Inline IPv4 rules are still supported.
+
+The same campaign verified per-VRF IPv4 forwarding. The [EOS L3 VPN examples](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) also document per-VRF IPv6 forwarding. Rosetta keeps both switches under each network instance and requires a matching VRF declaration. Per-VRF IPv6 forwarding remains a documentation-based case.

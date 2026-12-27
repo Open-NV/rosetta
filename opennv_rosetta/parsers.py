@@ -60,6 +60,7 @@ class Projection:
     overlay: dict = field(default_factory=dict)
     ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
+    instance_routing: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
     routing_policy: Policy = field(default_factory=Policy)
     filters: filter_native.FilterNative = field(default_factory=filter_native.FilterNative)
@@ -236,6 +237,10 @@ class Projection:
             device["sd-wan"] = {"config": self.wan}
         if self.overlay:
             device.setdefault("sd-wan", {}).update(sdwan.data(self.overlay))
+        for name, values in self.instance_routing.items():
+            if name not in self.instances:
+                raise ConfigError("Per-VRF forwarding requires an explicit VRF declaration")
+            self.instances[name].update(values)
         for key, parent, items, leaf in [
             ("interface", "interfaces", self.interfaces, "name"),
             ("policy", "macsec", self.policies, "name"),
@@ -345,6 +350,14 @@ class Projection:
                 assign(self.system, "hostname", m[1])
             elif name := declaration(os, line):
                 self.instances.setdefault(name, {"name": name})
+            elif os == "eos" and (
+                m := re.fullmatch(r"(no )?(ip routing|ipv6 unicast-routing) vrf (\S+)", line)
+            ):
+                assign(
+                    self.instance_routing.setdefault(m[3], {}),
+                    management.ROUTING_FLAGS[m[2]],
+                    not m[1],
+                )
             elif legacy and (
                 m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
             ):

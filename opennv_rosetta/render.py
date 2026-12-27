@@ -456,6 +456,10 @@ def translate(platform, candidate):
             ],
         }
     vrfs = device.get("network-instances", {}).get("network-instance", [])
+    if platform != "eos" and any(
+        {"ipv4-routing", "ipv6-unicast-routing"} & row["config"].keys() for row in vrfs
+    ):
+        raise ConfigError("Explicit per-VRF forwarding requires an EOS target")
     if platform != "sonic" and any("vni" in row["config"] for row in vrfs):
         raise ConfigError("VRF VNI is supported only by the SONiC renderer")
     if platform == "sonic":

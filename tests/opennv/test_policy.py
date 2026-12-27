@@ -231,3 +231,17 @@ def test_managed_prefix_objects_do_not_become_route_filters():
     assert "routing-policy" not in parsed[ROOT]
     with pytest.raises(ConfigError):
         translate("iosxe", parsed)
+
+
+def test_eos_ipv6_rule_uses_list_submode_for_all_sequences():
+    failed = "ipv6 prefix-list CAMPAIGN-V6 seq 10 permit 2001:db8:110::/64"
+    with pytest.raises(ConfigError):
+        parse("eos", failed)
+    model = parse("iosxe", failed + "\nipv6 prefix-list CAMPAIGN-V6 seq 20 deny ::/0 le 128")
+    native = translate("eos", model)
+    assert native.splitlines() == [
+        "ipv6 prefix-list CAMPAIGN-V6",
+        "   seq 10 permit 2001:db8:110::/64",
+        "   seq 20 deny ::/0 le 128",
+    ]
+    assert parse("eos", native) == model

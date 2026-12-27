@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""Apply an additive, allowlisted cEOS readback campaign to an owned fresh guest."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+from typing import Any
+
+EOS_DIR = Path(__file__).resolve().parents[1]
+if str(EOS_DIR) not in sys.path:
+    sys.path.insert(0, str(EOS_DIR))
+
+from cli_session import CLI_ERROR_RE, CliPty  # noqa: E402
+
+LAB_NAME = "opennv-rosetta-lab"
+OWNER_LABEL = "lab-eos"
+RUN_DEADLINE_SECONDS = 900
+COMMAND_TIMEOUT_SECONDS = 30
+MAX_UNAVAILABLE_RETRIES = 2
+
+
+def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
+    return [{"command": command, "mode": mode} for command, mode in items]
+
+
+CASES: list[dict[str, Any]] = [
+    {
+        "id": "routing-enable",
+        "steps": [
+            {"command": "configure", "mode": "global"},
+            {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        ],
+        "expected": ["ip routing"],
+    },
+    {
+        "id": "vlan-trunk",
+        "steps": _steps(
+            ("configure", "global"),
+            ("vlan 110", "vlan"),
+            ("name LAB_CAMPAIGN_110", "vlan"),
+            ("exit", "global"),
+            ("vlan 120", "vlan"),
+            ("name LAB_CAMPAIGN_120", "vlan"),
+            ("exit", "global"),
+            ("vlan 130", "vlan"),
+            ("name LAB_CAMPAIGN_130", "vlan"),
+            ("exit", "global"),
+            ("vlan 140", "vlan"),
+            ("name LAB_CAMPAIGN_140", "vlan"),
+            ("exit", "global"),
+            ("vlan 150", "vlan"),
+            ("name LAB_CAMPAIGN_150", "vlan"),
+            ("exit", "global"),
+            ("interface Ethernet1", "interface"),
+            ("description LAB-CAMPAIGN-TRUNK", "interface"),
+            ("switchport mode trunk", "interface"),
+            ("switchport trunk native vlan 150", "interface"),
+            ("switchport trunk allowed vlan 110,120,130,140,150", "interface"),
+        ),
+        "expected": [
+            "vlan 110",
+            "name LAB_CAMPAIGN_110",
+            "vlan 120",
+            "name LAB_CAMPAIGN_120",
+            "vlan 130",
+            "name LAB_CAMPAIGN_130",
+            "vlan 140",
+            "name LAB_CAMPAIGN_140",
+            "vlan 150",
+            "name LAB_CAMPAIGN_150",
+            "interface Ethernet1",
+            "description LAB-CAMPAIGN-TRUNK",
+            "switchport mode trunk",
+            "switchport trunk native vlan 150",
+            "switchport trunk allowed vlan 110,120,130,140,150",
+        ],
+    },
+    {
+        "id": "svi-ipv4-ipv6",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Vlan110", "interface"),
+            ("description LAB-CAMPAIGN-IPV4-IPV6", "interface"),
+            ("ip address 192.0.2.110/25", "interface"),
+            ("ipv6 address 2001:db8:110::1/64", "interface"),
+        ),
+        "expected": [
+            "interface Vlan110",
+            "description LAB-CAMPAIGN-IPV4-IPV6",
+            "ip address 192.0.2.110/25",
+            "ipv6 address 2001:db8:110::1/64",
+        ],
+    },
+    {
+        "id": "prefix-route-map",
+        "steps": _steps(
+            ("configure", "global"),
+            ("ip prefix-list CAMPAIGN-V4 seq 10 permit 203.0.113.0/24", "global"),
+            ("ipv6 prefix-list CAMPAIGN-V6", "ipv6-pfx"),
+            ("seq 10 permit 2001:db8:110::/64", "ipv6-pfx"),
+            ("exit", "global"),
+            ("route-map CAMPAIGN-POLICY permit 10", "route-map"),
+            ("match ip address prefix-list CAMPAIGN-V4", "route-map"),
+            ("set local-preference 125", "route-map"),
+            ("exit", "global"),
+            ("route-map CAMPAIGN-POLICY permit 20", "route-map"),
+            ("match ipv6 address prefix-list CAMPAIGN-V6", "route-map"),
+            ("exit", "global"),
+        ),
+        "expected": [
+            "ip prefix-list CAMPAIGN-V4 seq 10 permit 203.0.113.0/24",
+            "ipv6 prefix-list CAMPAIGN-V6",
+            "seq 10 permit 2001:db8:110::/64",
+            "route-map CAMPAIGN-POLICY permit 10",
+            "match ip address prefix-list CAMPAIGN-V4",
+            "set local-preference 125",
+            "route-map CAMPAIGN-POLICY permit 20",
+            "match ipv6 address prefix-list CAMPAIGN-V6",
+        ],
+    },
+    {
+        "id": "standalone-acls",
+        "steps": _steps(
+            ("configure", "global"),
+            ("ip access-list CAMPAIGN-ACL4", "acl4"),
+            ("10 permit ip 198.51.100.0/24 any", "acl4"),
+            ("exit", "global"),
+            ("ipv6 access-list CAMPAIGN-ACL6", "acl6"),
+            ("10 permit ipv6 2001:db8:110::/64 any", "acl6"),
+            ("exit", "global"),
+        ),
+        "expected": [
+            "ip access-list CAMPAIGN-ACL4",
+            "10 permit ip 198.51.100.0/24 any",
+            "ipv6 access-list CAMPAIGN-ACL6",
+            "10 permit ipv6 2001:db8:110::/64 any",
+        ],
+    },
+    {
+        "id": "svi-acl-filters",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Vlan110", "interface"),
+            ("ipv4 access-group CAMPAIGN-ACL4 in", "interface"),
+            ("ipv6 access-group CAMPAIGN-ACL6 in", "interface"),
+        ),
+        "expected": [
+            "interface Vlan110",
+            "ipv4 access-group CAMPAIGN-ACL4 in",
+            "ipv6 access-group CAMPAIGN-ACL6 in",
+        ],
+    },
+    {
+        "id": "vrf-isolated-svi",
+        "steps": _steps(
+            ("configure", "global"),
+            ("vrf instance CAMPAIGN-VRF", "vrf"),
+            ("exit", "global"),
+            ("ip routing vrf CAMPAIGN-VRF", "global"),
+            ("interface Vlan120", "interface"),
+            ("vrf CAMPAIGN-VRF", "interface"),
+            ("ip address 198.51.100.120/24", "interface"),
+        ),
+        "expected": [
+            "vrf instance CAMPAIGN-VRF",
+            "ip routing vrf CAMPAIGN-VRF",
+            "interface Vlan120",
+            "vrf CAMPAIGN-VRF",
+            "ip address 198.51.100.120/24",
+        ],
+    },
+    {
+        "id": "dhcp-relay-svi",
+        "steps": _steps(
+            ("configure", "global"),
+            ("vrf instance CAMPAIGN-SERVERS", "vrf"),
+            ("exit", "global"),
+            ("ip routing vrf CAMPAIGN-SERVERS", "global"),
+            ("interface Loopback130", "interface"),
+            ("vrf CAMPAIGN-SERVERS", "interface"),
+            ("ip address 198.51.100.130/32", "interface"),
+            ("exit", "global"),
+            ("interface Vlan130", "interface"),
+            ("ip address 203.0.113.30/25", "interface"),
+            (
+                "ip helper-address 198.51.100.53 vrf CAMPAIGN-SERVERS source-interface Loopback130",
+                "interface",
+            ),
+        ),
+        "expected": [
+            "vrf instance CAMPAIGN-SERVERS",
+            "ip routing vrf CAMPAIGN-SERVERS",
+            "interface Loopback130",
+            "vrf CAMPAIGN-SERVERS",
+            "ip address 198.51.100.130/32",
+            "interface Vlan130",
+            "ip address 203.0.113.30/25",
+            "ip helper-address 198.51.100.53 vrf CAMPAIGN-SERVERS source-interface Loopback130",
+        ],
+    },
+    {
+        "id": "passive-ospf-svi",
+        "steps": _steps(
+            ("configure", "global"),
+            ("router ospf 25", "ospf"),
+            ("router-id 192.0.2.140", "ospf"),
+            ("passive-interface default", "ospf"),
+            ("exit", "global"),
+            ("interface Vlan140", "interface"),
+            ("ip address 203.0.113.140/25", "interface"),
+            ("ip ospf area 0.0.0.0", "interface"),
+        ),
+        "expected": [
+            "router ospf 25",
+            "router-id 192.0.2.140",
+            "passive-interface default",
+            "interface Vlan140",
+            "ip address 203.0.113.140/25",
+            "ip ospf area 0.0.0.0",
+        ],
+    },
+    {
+        "id": "vrrp-svi",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Vlan150", "interface"),
+            ("ip address 192.0.2.150/25", "interface"),
+            ("vrrp 15 ipv4 192.0.2.254", "interface"),
+        ),
+        "expected": ["interface Vlan150", "ip address 192.0.2.150/25", "vrrp 15 ipv4 192.0.2.254"],
+    },
+]
+
+MODES = {
+    "exec": r"#",
+    "global": r"\(config\)#",
+    "interface": r"\(config-if-[^)]*\)#",
+    "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
+    "route-map": r"\(config-route-map-[^)]*\)#",
+    "vrf": r"\(config-vrf-[^)]*\)#",
+    "ospf": r"\(config-router-ospf[^)]*\)#",
+    "ipv6-pfx": r"\(config-ipv6-pfx(?:-[^)]*)?\)#",
+    "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
+    "acl6": r"\(config-ipv6-acl-CAMPAIGN-ACL6\)#",
+}
+CONFLICT_TOKENS = (
+    "router bgp",
+    "CAMPAIGN-",
+    "CAMPAIGN_",
+    "vlan 110",
+    "vlan 120",
+    "vlan 130",
+    "vlan 140",
+    "vlan 150",
+)
+SHELL_META = re.compile(r"[\n\r;|&<>`$]")
+
+
+class CampaignError(RuntimeError):
+    pass
+
+
+class StepError(CampaignError):
+    def __init__(self, category: str):
+        self.category = category
+        super().__init__(category)
+
+
+def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
+    ids = [case.get("id") for case in cases]
+    if any(not isinstance(value, str) or not re.fullmatch(r"[a-z0-9-]+", value) for value in ids):
+        raise ValueError("campaign case IDs must be unique kebab-case strings")
+    if len(set(ids)) != len(ids):
+        raise ValueError("campaign case IDs must be unique kebab-case strings")
+    for case in cases:
+        if not case.get("steps") or not case.get("expected"):
+            raise ValueError("campaign cases need commands and readback allowlists")
+        if len(set(case["expected"])) != len(case["expected"]):
+            raise ValueError("campaign readback statements must be unique within each case")
+        for step in case["steps"]:
+            command = step.get("command", "")
+            if not isinstance(command, str) or not command.strip() or SHELL_META.search(command):
+                raise ValueError("campaign command failed the static-input check")
+            if step.get("mode") not in MODES:
+                raise ValueError("campaign command has an unsupported prompt mode")
+        if any(not isinstance(line, str) or SHELL_META.search(line) for line in case["expected"]):
+            raise ValueError("campaign readback allowlist failed the static-input check")
+
+
+def initial_config_conflict(config: str) -> str | None:
+    lowered = config.lower()
+    if re.search(r"(?im)^\s*router\s+bgp\b", config):
+        return "pre-existing BGP configuration"
+    if any(token.lower() in lowered for token in CONFLICT_TOKENS[1:]):
+        return "pre-existing campaign object or VLAN"
+    return None
+
+
+def _parent_header(line: str) -> bool:
+    return bool(
+        re.match(
+            r"^(?:interface\s+|vlan\s+\d+\b|vrf\s+instance\s+|route-map\s+|"
+            r"ip access-list\s+|ipv6 access-list\s+|ipv6 prefix-list\s+|router ospf\s+)",
+            line,
+            re.IGNORECASE,
+        )
+    )
+
+
+def _global_statement(line: str) -> bool:
+    return line == "ip routing" or line.startswith(("ip routing vrf ", "ip prefix-list "))
+
+
+def expected_scopes(expected: list[str]) -> list[tuple[str | None, str]]:
+    scope: str | None = None
+    result = []
+    for line in expected:
+        if _parent_header(line):
+            scope = line
+            result.append((None, line))
+        elif _global_statement(line):
+            scope = None
+            result.append((None, line))
+        else:
+            result.append((scope, line))
+    return result
+
+
+def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[str]]:
+    allowed = expected_scopes(expected)
+    present: set[tuple[str | None, str]] = set()
+    actual: list[str] = []
+    scope: str | None = None
+    for raw_line in config.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line == "!":
+            scope = None
+            continue
+        if raw_line[:1].isspace():
+            key = (scope, line)
+        elif _parent_header(line):
+            scope = line
+            key = (None, line)
+        else:
+            scope = None
+            key = (None, line)
+        if key in allowed and key not in present:
+            present.add(key)
+            actual.append(line)
+    missing = [line for key, line in zip(allowed, expected, strict=True) if key not in present]
+    return actual, missing
+
+
+def new_case_report(case: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": case["id"],
+        "expected_readback": list(case["expected"]),
+        "commands": [
+            {
+                "index": index,
+                "command": step["command"],
+                "mode": step["mode"],
+                "status": "not_run",
+                "attempts": 0,
+            }
+            for index, step in enumerate(case["steps"])
+        ],
+        "cli_status": "not_run",
+        "readback": [],
+        "missing": [],
+    }
+
+
+def prompt_matches(hostname: str, prompt: str, mode: str) -> bool:
+    if mode not in MODES:
+        return False
+    return re.fullmatch(re.escape(hostname) + MODES[mode] + r"\s*", prompt) is not None
+
+
+def verify_owned_container(container_id: str) -> None:
+    result = subprocess.run(
+        [
+            "docker",
+            "inspect",
+            "--format",
+            '{{.Name}}|{{.HostConfig.NetworkMode}}|{{ index .Config.Labels "opennv.rosetta.owner" }}|{{.State.Running}}',
+            container_id,
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=12,
+    )
+    if result.returncode or result.stdout.strip() != f"/{LAB_NAME}|none|{OWNER_LABEL}|true":
+        raise CampaignError("container ownership, running state, or network boundary did not match")
+
+
+class CampaignCli:
+    def __init__(self, container_id: str, deadline: float):
+        self.pty = CliPty(container_id)
+        self.deadline = deadline
+        self.last_attempts = 0
+        try:
+            prompt, _ = self.pty.wait_prompt(timeout=90)
+            match = re.fullmatch(r"([A-Za-z0-9_.:-]+)#", prompt)
+            if not match:
+                raise CampaignError("cEOS did not start at privileged EXEC level")
+            self.hostname = match.group(1)
+        except Exception:
+            self.pty.close()
+            raise
+
+    def close(self) -> None:
+        self.pty.close()
+
+    def command(
+        self,
+        command: str,
+        mode: str,
+        retries: int = MAX_UNAVAILABLE_RETRIES,
+        retry_delay: int = 3,
+    ) -> str:
+        if SHELL_META.search(command):
+            self.last_attempts = 0
+            raise StepError("static_guard")
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            self.last_attempts = 0
+            raise StepError("deadline_expired")
+        for attempt in range(retries + 1):
+            self.last_attempts = attempt + 1
+            os.write(self.pty.master, command.encode() + b"\n")
+            remaining = self.deadline - time.monotonic()
+            if remaining <= 0:
+                raise StepError("deadline_expired")
+            try:
+                prompt, response = self.pty.wait_prompt(
+                    timeout=min(COMMAND_TIMEOUT_SECONDS, int(remaining))
+                )
+            except TimeoutError as exc:
+                raise StepError("prompt_timeout") from exc
+            error = CLI_ERROR_RE.search(response)
+            if error:
+                if not prompt_matches(self.hostname, prompt, mode):
+                    raise StepError("unexpected_prompt")
+                if "unavailable command" in error.group(0).lower() and attempt < retries:
+                    wait = min(retry_delay, max(0, self.deadline - time.monotonic()))
+                    if wait <= 0:
+                        raise StepError("deadline_expired")
+                    time.sleep(wait)
+                    continue
+                raise StepError("cli_rejected")
+            if not prompt_matches(self.hostname, prompt, mode):
+                raise StepError("unexpected_prompt")
+            lines = response.splitlines()
+            if lines and lines[0].strip() == command.strip():
+                lines = lines[1:]
+            if lines and lines[-1].strip() == prompt:
+                lines = lines[:-1]
+            return "\n".join(lines)
+        raise StepError("retry_limit")
+
+
+def save_report(report: dict[str, Any]) -> Path:
+    root = Path(
+        os.environ.get(
+            "ROSETTA_CACHE_DIR",
+            str(Path.home() / "Library" / "Caches" / "opennv-rosetta" / "eos"),
+        )
+    )
+    capture_dir = root / "captures" / "campaign"
+    capture_dir.mkdir(parents=True, exist_ok=True)
+    capture_dir.chmod(0o700)
+    now = dt.datetime.now(dt.timezone.utc)
+    report["captured_utc"] = now.isoformat()
+    path = capture_dir / (
+        "campaign-" + now.strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8] + ".json"
+    )
+    temporary = path.with_suffix(".json.part")
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as output:
+        json.dump(report, output, indent=2)
+        output.write("\n")
+    temporary.replace(path)
+    path.chmod(0o600)
+    return path
+
+
+def run_campaign(container_id: str) -> tuple[int, Path | None]:
+    validate_cases()
+    verify_owned_container(container_id)
+    deadline = time.monotonic() + RUN_DEADLINE_SECONDS
+    cli: CampaignCli | None = None
+    results: list[dict[str, Any]] = []
+    report: dict[str, Any] = {
+        "container_name": LAB_NAME,
+        "network_mode": "none",
+        "campaign_deadline_seconds": RUN_DEADLINE_SECONDS,
+        "cases": results,
+        "raw_cli_output_retained": False,
+    }
+    try:
+        cli = CampaignCli(container_id, deadline)
+        cli.command("terminal length 0", "exec", retries=0)
+        initial_config = cli.command("show running-config", "exec", retries=0)
+        conflict = initial_config_conflict(initial_config)
+        if conflict:
+            raise CampaignError(conflict)
+
+        for case in CASES:
+            result = new_case_report(case)
+            results.append(result)
+            failed_step = None
+            try:
+                for index, step in enumerate(case["steps"]):
+                    command_record = result["commands"][index]
+                    try:
+                        cli.command(
+                            step["command"],
+                            step["mode"],
+                            retries=step.get("retries", MAX_UNAVAILABLE_RETRIES),
+                            retry_delay=step.get("retry_delay", 3),
+                        )
+                    except StepError as exc:
+                        failed_step = index
+                        command_record["status"] = exc.category
+                        command_record["attempts"] = cli.last_attempts
+                        result["cli_status"] = exc.category
+                        result["failed_command_index"] = index
+                        result["failed_command"] = step["command"]
+                        result["failure_category"] = exc.category
+                        break
+                    command_record["status"] = "accepted"
+                    command_record["attempts"] = cli.last_attempts
+                if failed_step is None:
+                    result["cli_status"] = "accepted"
+                end_record = {
+                    "index": len(case["steps"]),
+                    "command": "end",
+                    "mode": "exec",
+                    "status": "not_run",
+                    "attempts": 0,
+                }
+                result["commands"].append(end_record)
+                try:
+                    cli.command("end", "exec", retries=0)
+                    end_record["status"] = "accepted"
+                    end_record["attempts"] = cli.last_attempts
+                except StepError as exc:
+                    end_record["status"] = exc.category
+                    end_record["attempts"] = cli.last_attempts
+                    raise CampaignError(
+                        "could not return CLI to privileged EXEC after a case"
+                    ) from exc
+            except CampaignError:
+                raise
+
+        running = cli.command("show running-config", "exec", retries=0)
+        for result, case in zip(results, CASES, strict=True):
+            actual, missing = filter_readback(running, case["expected"])
+            result["readback"] = actual
+            result["missing"] = missing
+            if result["cli_status"] == "accepted" and missing:
+                result["status"] = "readback_mismatch"
+            elif result["cli_status"] == "cli_rejected":
+                result["status"] = "cli_rejected"
+            elif result["cli_status"] == "unexpected_prompt":
+                result["status"] = "prompt_mismatch"
+            elif result["cli_status"] == "prompt_timeout":
+                result["status"] = "prompt_timeout"
+            elif result["cli_status"] not in ("accepted", "not_run"):
+                result["status"] = "command_failure"
+            else:
+                result["status"] = "passed"
+        report["overall_status"] = (
+            "passed" if all(result["status"] == "passed" for result in results) else "mismatches"
+        )
+        path = save_report(report)
+        print(
+            f"campaign_cases={len(results)} passed={sum(r['status'] == 'passed' for r in results)} failed={sum(r['status'] != 'passed' for r in results)}"
+        )
+        print(f"sanitized_campaign_report={path}")
+        return (0 if report["overall_status"] == "passed" else 1), path
+    except (CampaignError, OSError, subprocess.SubprocessError) as exc:
+        report["overall_status"] = "preflight_or_session_failure"
+        report["failure"] = str(exc) if isinstance(exc, CampaignError) else type(exc).__name__
+        if results:
+            for result in results:
+                if result["cli_status"] == "not_run":
+                    result["status"] = "not_run"
+        try:
+            path = save_report(report)
+        except Exception:
+            path = None
+        detail = report["failure"]
+        print(f"EOS campaign stopped: {detail}", file=sys.stderr)
+        if path:
+            print(f"sanitized_campaign_report={path}", file=sys.stderr)
+        return 1, path
+    finally:
+        if cli is not None:
+            cli.close()
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("Usage: python3 lab/eos/campaign/run.py OWNED_CONTAINER_ID", file=sys.stderr)
+        return 2
+    try:
+        return run_campaign(sys.argv[1])[0]
+    except (CampaignError, OSError, subprocess.SubprocessError) as exc:
+        detail = str(exc) if isinstance(exc, CampaignError) else type(exc).__name__
+        print(f"EOS campaign refused: {detail}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

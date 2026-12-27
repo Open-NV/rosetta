@@ -25,3 +25,7 @@ The packet-filters tree retains native table or chain semantics. A standard labe
 ## Outstanding checks
 
 Validate positive and negative traffic against the complete applied ruleset. Include both port bounds, reserved service aliases, overlapping prefixes, fragments, return traffic, TCP flag combinations, IPv6 neighbor discovery, control-plane exceptions and logging. Confirm rule hit counters, resource use, restart behavior and rollback. Object groups, time windows, service ACLs, hardware programming and default-policy equivalence remain outside these tests.
+
+## EOS lab caveat
+
+On [cEOSarm-lab 4.35.8M](../fixtures/captures/eos/campaign/), both prefix-based permit rules appeared under the intended ACLs. The guest rejected the inbound IPv4 binding on Vlan110 with both tested spellings. IPv6 attachment and traffic behavior remain unverified. A typed EOS attachment represents configuration intent. Verify it on the target platform and release before relying on it.
