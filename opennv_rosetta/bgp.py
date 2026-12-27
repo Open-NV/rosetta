@@ -119,6 +119,8 @@ def render_families(platform, bgp):
             lines.extend(bgp_controls.lines(platform, cfg, neighbor + " "))
             if cfg.get("activate"):
                 lines.append(neighbor + " activate")
+            if cfg.get("send-community"):
+                lines.append(neighbor + " send-community " + cfg["send-community"])
             for direction in ("in", "out"):
                 if route_map := cfg.get("route-map-" + direction):
                     lines.append(f"{neighbor} route-map {route_map} {direction}")
@@ -208,6 +210,13 @@ def validate_bgp(bgp):
             if ip(prefix, "network", version) != prefix:
                 raise ConfigError("Invalid BGP address-family prefix")
         for peer in family.get("peer", []):
+            if (
+                "send-community" in peer.get("config", {})
+                and family.get("profile") != "iosxe_sdwan"
+            ):
+                raise ConfigError(
+                    "Default AF community transmission requires the managed XE profile"
+                )
             if peer["address"] not in neighbors or not peer.get("config"):
                 raise ConfigError("Address-family peer has no matching neighbor or settings")
             if (peer["address"], family["name"]) in nested_families:

@@ -1,0 +1,4 @@
+{
+  "path": "cloud-init user-data payload",
+  "content": "#cloud-config\nvyos_config_commands:\n  - set system host-name 'lab-leaf4'\n  - set interfaces ethernet eth0 address '192.0.2.4/24'\n  - set interfaces ethernet eth0 address '2001:db8:ff::4/64'\n"
+}

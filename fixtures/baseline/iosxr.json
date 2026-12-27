@@ -603,6 +603,123 @@
     "syntax_sha256": "2aa94276457ceba47aa5c741e599df95357ee18df1f7bf6345a7ff165e442355",
     "typed": null
   },
+  "iosxr-bgp-ipv4-ibgp-reflector-client-policy": {
+    "native_sha256": "ce9373e493d62a37f67b4237c06491244d5321f753d7a95e1ee5e3717f79c461",
+    "statements": 7,
+    "syntax_sha256": "f18c4011d86bbee08a0894110dc666b2ef56770fb1af38f94c16550268901433",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.103",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "iosxr",
+                        "route-reflector-client": true
+                      },
+                      "route-policy-in": "LAB-XR-IN",
+                      "route-policy-out": "LAB-XR-OUT"
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-ipv4-neighbor-limit-warning-only": {
+    "native_sha256": "75b18a7533f96d9501e8b8df05021523779fd38df94377bee8a435c68ca293a6",
+    "statements": 5,
+    "syntax_sha256": "ab35d591112181b70bf53951e5932a9564e44c87c8c3d26a603828c6dad3bfcf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.102",
+                "config": {
+                  "remote-as": 64602
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 3000,
+                        "profile": "iosxr",
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-bgp-ipv6-neighbor-limit-restart": {
+    "native_sha256": "eb4ad5797d1148b0c8707b47b2b9b3cd1c9804117c56ae871746c551f2fec216",
+    "statements": 5,
+    "syntax_sha256": "e7daa2d4bcb5ab77471e772bb9ee02212c7f0cbfaab607e7612334929050e5fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::101",
+                "config": {
+                  "remote-as": 64601
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 10000,
+                        "profile": "iosxr",
+                        "restart-minutes": 30,
+                        "threshold-percent": 80
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "iosxr"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-bgp-limit-ipv4-warning-only": {
     "native_sha256": "cfb53a225c30f895b01e02b6a7c5680f194260abcfcc1a5724e23ef5c599194f",
     "statements": 5,
@@ -1883,6 +2000,12 @@
         }
       }
     }
+  },
+  "iosxr-neighbor-group-two-members": {
+    "native_sha256": "bde90d4c52cdd1f30b406f835520837f6dacf23bb7b1e8972ad2477b468e2626",
+    "statements": 9,
+    "syntax_sha256": "9c2eb199f3c11c423ceb1c57788ad8d8e13d912b88d29d61d5bea3427683172a",
+    "typed": null
   },
   "iosxr-netconf-ssh-agent": {
     "native_sha256": "f4da7ee047c8b87e955cd1a9c8c79aae40e1ef299026d59d82bcb76bc4265504",

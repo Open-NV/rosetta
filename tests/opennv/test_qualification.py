@@ -47,3 +47,15 @@ def test_observations_do_not_turn_a_native_example_into_typed_support():
     status, strict, _, gaps = classify(row, {"test-case": {"typed": {"example": True}}})
     assert status == "typed fragment" and strict == ["test-case"]
     assert set(gaps) == {"applicability", "review negative evidence", "deployment qualification"}
+
+
+def test_host_examples_are_indexed_separately_from_device_cli_or_config_db():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    files = []
+    for row in rows:
+        for name in row["host_file_examples"].split():
+            path = BASE / name
+            assert path.parent == BASE / "fixtures" / "host" / row["platform"]
+            files.append(path)
+    assert sorted(files) == sorted((BASE / "fixtures/host").glob("*/*.json"))

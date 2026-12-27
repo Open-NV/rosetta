@@ -1,0 +1,4 @@
+{
+  "path": "cloud-init user-data payload",
+  "content": "#cloud-config\nvyos_config_commands:\n  - set service ntp server '192.0.2.125'\n  - delete service ntp server '192.0.2.124'\n"
+}

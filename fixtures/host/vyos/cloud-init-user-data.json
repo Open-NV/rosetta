@@ -1,0 +1,4 @@
+{
+  "path": "cloud-init user-data payload",
+  "content": "#cloud-config\nvyos_config_commands:\n  - set system host-name 'vyos-lab'\n  - set service ntp server '192.0.2.123'\n  - set interfaces ethernet eth0 description 'synthetic lab uplink'\n"
+}

@@ -659,6 +659,47 @@
     "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
     "typed": null
   },
+  "ios-bgp-ipv6-ibgp-reflector-client": {
+    "native_sha256": "8f06aacbce482b9ad3a82f9750de8a9318153ebb7b8c095d31e7f826ff76b4c9",
+    "statements": 6,
+    "syntax_sha256": "fc7a4766450daba06b22c54858f3229ed7f8c54097c1e70313cb01ecc379aecc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8:120::72",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "ios",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::72",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-bgp-limit-ebgp-restart-threshold": {
     "native_sha256": "2e5eaddff1b299116a1a5f9993f189e2dfc6f1b77b0368ec9c8f7dafb9249745",
     "statements": 3,
@@ -830,6 +871,66 @@
                 "address": "192.0.2.2",
                 "config": {
                   "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-bgp-peer-af-limits-v4-v6": {
+    "native_sha256": "a4d7f6bb879a97f3175b3e24ff599342ceee28d9d2f9fba70ac260579e5df688",
+    "statements": 10,
+    "syntax_sha256": "f897513953dd9b54a8e2d1ab4e62ea203dd917d6ab83860d5eaf294ac24a714f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.71",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 1200,
+                        "profile": "ios",
+                        "threshold-percent": 90,
+                        "warning-only": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.71",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 9000,
+                        "profile": "ios",
+                        "restart-minutes": 25,
+                        "threshold-percent": 80
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.71",
+                "config": {
+                  "remote-as": 64571
                 }
               }
             ]

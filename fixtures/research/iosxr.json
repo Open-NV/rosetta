@@ -1349,5 +1349,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l3vpn-cg-ncs5500-26xx/implementing-dci-vxlan-l3gw.html",
     "assumption": "NCS 5500 IOS XR 26.x DCI gateway. Keep separate regular VPNv4 and EVPN stitching route targets for the same VRF. Configure route re-origination, peer policy, RD, transport and loop prevention separately before testing both directions.",
     "native": "vrf LAB-DCI\n address-family ipv4 unicast\n  import route-target\n   64512:170\n   64512:171 stitching\n  !\n  export route-target\n   64512:170\n   64512:171 stitching\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-ipv6-neighbor-limit-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco IOS XR NCS 5500 7.x/26.x BGP IPv6 unicast neighbor AF. This eBGP peer has an AF-specific limit, 80 percent warning threshold, and restart interval in minutes. The neighbor requires a reachable transport path and compatible IPv6 AF policy.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::101\n  remote-as 64601\n  address-family ipv6 unicast\n   maximum-prefix 10000 80 restart 30\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-ipv4-neighbor-limit-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco IOS XR NCS 5500 IPv4 unicast neighbor AF. Warning-only logs an over-limit event while leaving session treatment different from restart-based caps. No default AF context or global neighbor maximum-prefix is intended here. Confirm the NCS release syntax and cap against expected routes.",
+    "native": "router bgp 64512\n neighbor 192.0.2.102\n  remote-as 64602\n  address-family ipv4 unicast\n   maximum-prefix 3000 90 warning-only\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bgp-ipv4-ibgp-reflector-client-policy",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html",
+    "assumption": "IOS XR Cisco 8000 25.x IPv4 unicast neighbor AF. The remote AS equals local AS 64512, making this an iBGP client. Both policies are AF-specific route-policy objects that must already exist. Apply only on a deliberately configured reflector with an appropriate cluster and filtering design.",
+    "native": "router bgp 64512\n neighbor 192.0.2.103\n  remote-as 64512\n  address-family ipv4 unicast\n   route-policy LAB-XR-IN in\n   route-policy LAB-XR-OUT out\n   route-reflector-client\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-neighbor-group-two-members",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "assumption": "Cisco 8000 IOS XR. Two iBGP peers inherit a single IPv4 unicast group with matching remote AS. No other AF, route exchange or update-source behavior is implied. Compare effective neighbor configuration and inheritance on both members.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n !\n neighbor-group LAB-IBGP4\n  remote-as 64512\n  address-family ipv4 unicast\n  !\n !\n neighbor 192.0.2.171\n  use neighbor-group LAB-IBGP4\n !\n neighbor 192.0.2.172\n  use neighbor-group LAB-IBGP4\n !\n!\n"
   }
 ]

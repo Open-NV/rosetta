@@ -169,3 +169,18 @@ def test_different_bgp_scopes_keep_their_own_limit_and_action():
     assert v4["maximum-prefix"] == 500 and v4["warning-only"]
     assert v6["maximum-prefix"] == 250 and v6["restart-minutes"] == 30
     assert parse("iosxe", translate("iosxe", model)) == model
+
+
+def test_managed_default_family_community_transmission_requires_its_profile():
+    header = "router bgp 64512\n neighbor 192.0.2.91 remote-as 64513\n address-family ipv4\n"
+    command = "  neighbor 192.0.2.91 send-community both\n"
+    model = parse("iosxe_sdwan", header + command)
+    assert command in translate("iosxe_sdwan", model)
+    for platform in set(PLATFORMS) - {"iosxe_sdwan"}:
+        with pytest.raises(ConfigError):
+            translate(platform, model)
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", header + command + command)
+    del model[ROOT]["routing"]["bgp"]["afi-safi"][0]["profile"]
+    with pytest.raises(ConfigError):
+        translate("iosxe_sdwan", model)

@@ -29,6 +29,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
+- [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.
 - [SONiC host files](docs/sonic-host.md) covers the RADIUS NSS privilege map and the in-band ZTP setting in their own file formats.
 - [SONiC static routes](docs/sonic-routes.md) covers positional next hops, VRF lookups, tags, distances, BFD and advertisement flags.
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.

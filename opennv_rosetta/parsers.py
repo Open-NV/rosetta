@@ -125,6 +125,16 @@ class Projection:
             if m:
                 af["redistribute-omp-route-map"] = m[1]
             return True
+        if self.platform == "iosxe_sdwan" and (
+            m := re.fullmatch(r"neighbor (\S+) send-community both", line)
+        ):
+            addr = ip(m[1])
+            af["profile"] = self.platform
+            peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
+            if "send-community" in peer["config"]:
+                raise ConfigError("Duplicate community transmission command")
+            peer["config"]["send-community"] = "both"
+            return True
         if self.platform in bgp_controls.IOS and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
             if options := bgp_controls.parse_cli(self.platform, m[2]):
                 addr = ip(m[1])

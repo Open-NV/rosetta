@@ -9,6 +9,16 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
+# Artifacts outside device-native parsing retain their separate evidence scope.
+HOST_EXAMPLES = {
+    ("sonic", "RADIUS"): ("radius-nss",),
+    ("sonic", "Zero-touch provisioning"): ("ztp-service",),
+    ("vyos", "Zero-touch provisioning"): (
+        "cloud-init-user-data",
+        "cloud-init-dual-stack",
+        "cloud-init-ntp-replacement",
+    ),
+}
 PLANS = {
     "C": "Validate controller preview, attachment, readback and rollback",
     "H": "Check SKU, license and physical behavior",
@@ -84,6 +94,7 @@ def build(csv_data, operations=None):
         "open_checks",
         "lab_objective",
         "operational_examples",
+        "host_file_examples",
     ]
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
@@ -112,6 +123,10 @@ def build(csv_data, operations=None):
                 " / ".join(gaps),
                 PLANS[code],
                 " ".join(item["id"] for item in operations.get((platform, row["feature"]), [])),
+                " ".join(
+                    f"fixtures/host/{platform}/{name}.json"
+                    for name in HOST_EXAMPLES.get((platform, row["feature"]), ())
+                ),
             )
         )
         bucket = stats[platform]
@@ -145,7 +160,7 @@ def build(csv_data, operations=None):
     lines.extend(
         [
             "",
-            "Missing, native only and typed example partition the working set. Operational commands are indexed separately and never close a configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "Missing, native only and typed example partition the working set. The CSV indexes [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
             "",
             "Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

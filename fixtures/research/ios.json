@@ -1258,5 +1258,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156",
     "assumption": "IOS 15M&T VPDN virtual template for an L2TP endpoint with a pre-existing pool. Configure the VPDN binding, authentication, local addressing and policy separately. Verify per-user overrides on the NAS.",
     "native": "interface Virtual-Template30\n peer default ip address pool LAB-REMOTE-PPP\n"
+  },
+  {
+    "id": "ios-bgp-peer-af-limits-v4-v6",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html",
+    "assumption": "Cisco IOS 15.x BGP CLI. One eBGP neighbor is activated independently in IPv4 and IPv6 unicast. The IPv4 maximum-prefix action is warning-only. The IPv6 action shuts the session at its cap and retries after 25 minutes. Confirm AF support and policy intent on the exact IOS train.",
+    "native": "router bgp 64512\n neighbor 192.0.2.71 remote-as 64571\n address-family ipv4 unicast\n  neighbor 192.0.2.71 activate\n  neighbor 192.0.2.71 maximum-prefix 1200 90 warning-only\n exit-address-family\n address-family ipv6 unicast\n  neighbor 192.0.2.71 activate\n  neighbor 192.0.2.71 maximum-prefix 9000 80 restart 25\n exit-address-family\n"
+  },
+  {
+    "id": "ios-bgp-ipv6-ibgp-reflector-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html",
+    "assumption": "Cisco IOS 15.x IPv6 unicast address-family scope. The peer's remote AS equals local AS 64512, making it an iBGP client. This marks only the IPv6 AF as a route-reflector client. Ensure this router is intentionally providing reflection and the peer is activated and reachable.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::72 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:120::72 activate\n  neighbor 2001:db8:120::72 route-reflector-client\n exit-address-family\n"
   }
 ]

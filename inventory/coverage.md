@@ -6,11 +6,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [180](../fixtures/research/ios.json) | 85 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [203](../fixtures/research/iosxe.json) | 79 | 0 | 141 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [123](../fixtures/research/iosxe_sdwan.json) | 82 | 0 | 70 |
+| ios | [139](../fixtures/typed/ios.json) | [182](../fixtures/research/ios.json) | 87 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [208](../fixtures/research/iosxe.json) | 82 | 0 | 141 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [127](../fixtures/research/iosxe_sdwan.json) | 85 | 0 | 70 |
 | nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 88 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [193](../fixtures/research/iosxr.json) | 40 | 26 | 126 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 43 | 26 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 60 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [184](../fixtures/research/sonic.json) | 109 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [181](../fixtures/research/vyos.json) | 57 | 0 | 132 |
@@ -199,6 +199,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-limit-ebgp-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
 | ios-bgp-rr-ipv4-af-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
 | ios-vpdn-ppp-client-address-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156) |
+| ios-bgp-peer-af-limits-v4-v6 | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
+| ios-bgp-ipv6-ibgp-reflector-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
 
 ## iosxe
 
@@ -407,6 +409,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1143) |
 | iosxe-prefix-limit-default-af | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-flexvpn-authorization-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
+| iosxe-bgp-vrf-prefix-limit-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
+| iosxe-bgp-ipv6-af-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
+| iosxe-bgp-ipv4-af-ibgp-reflection-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-session-binding-ipv4 | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-policy-inheritance-sequence | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 
 ## iosxe_sdwan
 
@@ -535,6 +542,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-limit-vrf-warning | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=72) |
 | iosxe-sdwan-bgp-limit-global-af-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-limit-vrf-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596) |
+| iosxe-sdwan-bgp-service-vpn-limit-and-omp | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-ipv6-service-vpn-limit | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-bgp-default-ipv4-af-limit-community | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
+| iosxe-sdwan-peer-group-limit-af | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
 
 ## nxos
 
@@ -951,6 +962,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-rr-ipv4-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
 | iosxr-ppp-subscriber-remote-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
 | iosxr-dci-evpn-stitching-rt | dc-interconnect | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l3vpn-cg-ncs5500-26xx/implementing-dci-vxlan-l3gw.html) |
+| iosxr-bgp-ipv6-neighbor-limit-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-ipv4-neighbor-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
+| iosxr-bgp-ipv4-ibgp-reflector-client-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
+| iosxr-neighbor-group-two-members | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
 
 ## eos
 

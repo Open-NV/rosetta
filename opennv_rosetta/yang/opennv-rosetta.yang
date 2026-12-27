@@ -1213,6 +1213,7 @@ module opennv-rosetta {
             key "address";
             leaf address { type leafref { path "../../../neighbor/address"; } }
             container config {
+              leaf send-community { type enumeration { enum both; } }
               uses bgp-peer-controls;
               leaf activate { type boolean; }
               leaf route-map-in { type identifier; }

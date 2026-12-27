@@ -1450,3 +1450,18 @@ iosxr-dci-evpn-stitching-rt|DC interconnect
 nxos-bgp-graceful-restart-issu|Failure and upgrade behavior
 nxos-capture-cpu-physical-rx|Packet capture
 nxos-capture-cpu-filtered-rx|Packet capture
+ios-bgp-peer-af-limits-v4-v6|Prefix limits
+ios-bgp-ipv6-ibgp-reflector-client|Route reflection
+iosxe-bgp-vrf-prefix-limit-restart|Prefix limits
+iosxe-bgp-ipv6-af-limit-warning-only|Prefix limits
+iosxe-bgp-ipv4-af-ibgp-reflection-policy|Route reflection
+iosxe-session-binding-ipv4|Templates
+iosxe-policy-inheritance-sequence|Templates
+iosxr-bgp-ipv6-neighbor-limit-restart|Prefix limits
+iosxr-bgp-ipv4-neighbor-limit-warning-only|Prefix limits
+iosxr-bgp-ipv4-ibgp-reflector-client-policy|Route reflection
+iosxr-neighbor-group-two-members|Templates
+iosxe-sdwan-bgp-service-vpn-limit-and-omp|Prefix limits
+iosxe-sdwan-bgp-ipv6-service-vpn-limit|Prefix limits
+iosxe-sdwan-bgp-default-ipv4-af-limit-community|Prefix limits
+iosxe-sdwan-peer-group-limit-af|Templates

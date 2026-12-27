@@ -1419,5 +1419,40 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html",
     "assumption": "Autonomous IOS XE 17 FlexVPN server, local authorization subset. Bind the authorization policy to the correct IKEv2 profile and supply AAA, address routing and tunnel security separately. Pool allocation and session teardown need a test client.",
     "native": "ip local pool LAB-RA 192.0.2.65 192.0.2.110\ncrypto ikev2 authorization policy LAB-REMOTE\n pool LAB-RA\n"
+  },
+  {
+    "id": "iosxe-bgp-vrf-prefix-limit-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x IPv4 unicast BGP in the existing LAB-RED VRF. The PE-CE peer is explicitly configured and activated in the VRF AF. The 85 threshold is a percentage and restart 45 is minutes. Verify the VRF exists, forwarding reachability works, and the cap fits the peer's expected route table.",
+    "native": "router bgp 64512\n address-family ipv4 vrf LAB-RED\n  neighbor 192.0.2.81 remote-as 64581\n  neighbor 192.0.2.81 activate\n  neighbor 192.0.2.81 maximum-prefix 4000 85 restart 45\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-ipv6-af-limit-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html",
+    "assumption": "Autonomous IOS XE 17.x default IPv6 unicast AF. This is an eBGP neighbor with an AF-specific, warning-only limit and no session restart action. The IPv6 transport, peer policy, and reachability must be supplied separately.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::82 remote-as 64582\n address-family ipv6 unicast\n  neighbor 2001:db8:120::82 activate\n  neighbor 2001:db8:120::82 maximum-prefix 6000 80 warning-only\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-ipv4-af-ibgp-reflection-policy",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x IPv4 unicast. The neighbor is iBGP because its remote AS is 64512, and route-reflector-client plus the inbound policy are scoped to this AF. LAB-REFLECT-IN must already be a route map. Use only on an intended reflector after checking the policy and cluster design.",
+    "native": "router bgp 64512\n neighbor 192.0.2.83 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.83 activate\n  neighbor 192.0.2.83 route-map LAB-REFLECT-IN in\n  neighbor 192.0.2.83 route-reflector-client\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-session-binding-ipv4",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Autonomous IOS XE. Remote AS is inherited from one peer-session template. Explicitly activate just the IPv4 unicast AF here. Do not also assign this neighbor to a peer group. Confirm inherited neighbor attributes before enabling exchanges.",
+    "native": "router bgp 64512\n template peer-session LAB-EXT\n  remote-as 64513\n  timers 30 90\n exit-peer-session\n neighbor 192.0.2.171 inherit peer-session LAB-EXT\n address-family ipv4 unicast\n  neighbor 192.0.2.171 activate\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-policy-inheritance-sequence",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Autonomous IOS XE. LAB-SITE inherits the inbound policy at sequence 20. Its outbound policy is local to the child template. Both route maps must already exist. Verify effective policy and ordering on the intended release. No peer-group membership.",
+    "native": "router bgp 64512\n template peer-policy LAB-BASE\n  route-map LAB-IN in\n exit-peer-policy\n template peer-policy LAB-SITE\n  inherit peer-policy LAB-BASE 20\n  route-map LAB-OUT out\n exit-peer-policy\n neighbor 192.0.2.172 remote-as 64514\n address-family ipv4 unicast\n  neighbor 192.0.2.172 activate\n  neighbor 192.0.2.172 inherit peer-policy LAB-SITE\n exit-address-family\n"
   }
 ]

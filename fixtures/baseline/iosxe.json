@@ -579,6 +579,91 @@
     "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
     "typed": null
   },
+  "iosxe-bgp-ipv4-af-ibgp-reflection-policy": {
+    "native_sha256": "a6f022a5f2be6e1d471c406a7f3db3715430aa75b1db96859679d3bf66595655",
+    "statements": 7,
+    "syntax_sha256": "d28df5efdf7147ebff1f755ac64ad2b1f17bf892543ab1a31b68725060669f87",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.83",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "iosxe",
+                        "route-reflector-client": true
+                      },
+                      "route-map-in": "LAB-REFLECT-IN"
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.83",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-ipv6-af-limit-warning-only": {
+    "native_sha256": "4a14cca9659814749f01d2049da74cc78bfb92b7f08eb561bf0ea8609d7522ac",
+    "statements": 6,
+    "syntax_sha256": "d458a87379e88f9c7d55cd250b1233b700633d788972fb8c20e298da76259a10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8:120::82",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 6000,
+                        "profile": "iosxe",
+                        "threshold-percent": 80,
+                        "warning-only": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::82",
+                "config": {
+                  "remote-as": 64582
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-bgp-limit-ipv6-restart": {
     "native_sha256": "4eac10f9c1b307dda72afb52ee2e72fe73df14458dec889241fb8e9a8d39b117",
     "statements": 6,
@@ -815,6 +900,44 @@
                 ],
                 "network": [
                   "10.20.0.0/16"
+                ],
+                "profile": "iosxe",
+                "vrf": "LAB-RED"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-vrf-prefix-limit-restart": {
+    "native_sha256": "a7d958dd543507c400cba8b9386d9dbc9758d8f6a226ace609ab65b60265c9f2",
+    "statements": 6,
+    "syntax_sha256": "02ff62c23c0727e8fb19d994b8a55489e291feadf77f878831f2d989788659aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.81",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 4000,
+                        "profile": "iosxe",
+                        "restart-minutes": 45,
+                        "threshold-percent": 85
+                      },
+                      "remote-as": 64581
+                    }
+                  }
                 ],
                 "profile": "iosxe",
                 "vrf": "LAB-RED"
@@ -2440,6 +2563,12 @@
     "syntax_sha256": "bbcfa12dd445400d097515cc549267104b06010dcf2004acc066eb565e277a78",
     "typed": null
   },
+  "iosxe-policy-inheritance-sequence": {
+    "native_sha256": "db8cc7c383d6cc5eb87f356cf9ff74530b090ae51689f085212dd680595d8096",
+    "statements": 13,
+    "syntax_sha256": "c6963fd30da6af4ffdacc5d0816001402ab831940d2cd1b88b3610ad554cd6bf",
+    "typed": null
+  },
   "iosxe-port-security-sticky": {
     "native_sha256": "c3da7e7b8bbbf33fddff710f03c11995b10f71f7536c21d8d9bbe6f312f8e28a",
     "statements": 6,
@@ -2635,6 +2764,12 @@
     "native_sha256": "2afa9b0f5ac31ed7c208d7848744b67209695381a375b6e4bc9e41dae976f9fa",
     "statements": 9,
     "syntax_sha256": "a72524137952b774d94f3a28e2bdb727e6f15a6bf35d7731af79119a8eea8853",
+    "typed": null
+  },
+  "iosxe-session-binding-ipv4": {
+    "native_sha256": "efb41442e04ab5387f619acb51aab29112e1495522af2af52c90346e8b6823ba",
+    "statements": 9,
+    "syntax_sha256": "f58ecb3757737afb85877b4fc589601d2e5d36d47aafa7b131c2d818c2284bfb",
     "typed": null
   },
   "iosxe-sip-target-voip": {

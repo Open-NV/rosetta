@@ -752,7 +752,7 @@
     "id": "iosxe-sdwan-peer-group-limit",
     "feature": "templates",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B",
-    "assumption": "The qualified CLI accepts a peer group reference here. A group and its member peers must already exist. Check the service VRF, inheritance and prefix limit restart with an isolated peer. No template creation is implied.",
+    "assumption": "Negative placement test. The named group is allowed in the command grammar, but the qualified mode is address-family configuration. Reject this global form and verify Manager output for the AF-specific variant.",
     "native": "router bgp 64512\n neighbor LAB-TRANSIT maximum-prefix 500 80 restart 10\n"
   },
   {
@@ -859,5 +859,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596",
     "assumption": "Controller-managed IOS XE Catalyst SD-WAN cEdge service-side BGP for service VPN 101. IPv6 unicast max-prefix is AF-scoped and this service-side remote-as is paired inside the VRF AF using the guide's IOS XE CLI model. Threshold is a percentage. Restart 30 is minutes and retries the peer after over-limit disablement. The cap is resource-limited by platform. Confirm IPv6 service and template support in the target release.",
     "native": "router bgp 64512\n address-family ipv6 unicast vrf 101\n  neighbor 2001:db8:101::2 remote-as 64563\n  neighbor 2001:db8:101::2 activate\n  neighbor 2001:db8:101::2 maximum-prefix 9000 75 restart 30\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-service-vpn-limit-and-omp",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Controller-managed IOS XE cEdge CLI qualified for Manager templates beginning 17.2.1v. Service VPN 202 has an IPv4 unicast eBGP peer. The AF-specific maximum-prefix cap warns at 80 percent and restarts the peer after 12 minutes if the hard cap is exceeded. OMP redistribution is limited to this IPv4 service AF. Verify template ownership, VRF existence, route policy, and expected OMP exports.",
+    "native": "router bgp 64512\n address-family ipv4 unicast vrf 202\n  neighbor 192.0.2.91 remote-as 64591\n  neighbor 192.0.2.91 activate\n  neighbor 192.0.2.91 maximum-prefix 2500 80 restart 12\n  redistribute omp route-map LAB-OMP-TO-BGP\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-ipv6-service-vpn-limit",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Controller-managed cEdge syntax qualified for Manager templates from 17.2.1v. Service VPN 203 IPv6 unicast has a synthetic eBGP neighbor. The maximum-prefix threshold is a percentage and restart 30 is minutes. This config does not set transport addressing or advertise an IPv6 network. Confirm the target image and template renderer support the IPv6 service AF.",
+    "native": "router bgp 64512\n address-family ipv6 unicast vrf 203\n  neighbor 2001:db8:203::2 remote-as 64592\n  neighbor 2001:db8:203::2 activate\n  neighbor 2001:db8:203::2 maximum-prefix 8000 75 restart 30\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-default-ipv4-af-limit-community",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Manager-qualified syntax under IPv4 unicast. Send standard and extended communities to this peer. Limit received prefixes with an explicit restart timer. Confirm template version and config preview before attachment.",
+    "native": "router bgp 64512\n neighbor 192.0.2.94 remote-as 64594\n address-family ipv4 unicast\n  neighbor 192.0.2.94 activate\n  neighbor 192.0.2.94 send-community both\n  neighbor 192.0.2.94 maximum-prefix 3500 85 restart 20\n"
+  },
+  {
+    "id": "iosxe-sdwan-peer-group-limit-af",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B",
+    "assumption": "Reference an existing peer group under IPv4 unicast on controller-managed IOS XE. Check Manager qualification, group membership, AF inheritance and restart limits. Group definitions remain outside this fragment.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor LAB-TRANSIT maximum-prefix 500 80 restart 10\n exit-address-family\n"
   }
 ]
