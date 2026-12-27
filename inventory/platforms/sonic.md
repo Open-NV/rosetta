@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **100** have primary examples, **44** have strict offline cases and **72** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **100** have primary examples, **45** have strict offline cases and **72** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -137,7 +137,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1267) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 36](#source-36) | — | [Vector 2](../../fixtures/typed/sonic.json#L1330) · [Strict 1](../../fixtures/research/sonic.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 245](#source-245) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Inspect 1](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | [local-readback 32](#source-32) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 1](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [local-readback 32](#source-32) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 3](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | ? | [local-readback 276](#source-276) · [local-readback 277](#source-277) · [local-readback 278](#source-278) · [local-readback 279](#source-279) · [local-readback 280](#source-280) · [local-readback 281](#source-281) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Inspect 6](../../fixtures/research/sonic.json#L675) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 43](#source-43) | [Path](../schema/search.md#match-sonic-dhcp-relay) | [Vector 1](../../fixtures/typed/sonic.json#L1691) · [Strict 1](../../fixtures/research/sonic.json#L150) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 246](#source-246) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Inspect 1](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -156,10 +156,10 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-readback 35](#source-35) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 5](../../fixtures/typed/sonic.json#L645) · [Strict 1](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [local-readback 35](#source-35) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 5](../../fixtures/typed/sonic.json#L645) · [Strict 8](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 250](#source-250) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Inspect 1](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | — | [Path](../schema/search.md#match-sonic-bfd) | [Inspect 2](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | P | — | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | — | — | — | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | — | — | — | Process, router ID, network wildcard, interface mode, area ID and passive defaults |

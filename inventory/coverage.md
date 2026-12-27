@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [134](../fixtures/typed/nxos.json) | [201](../fixtures/research/nxos.json) | 70 | 0 | 127 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [173](../fixtures/research/iosxr.json) | 30 | 26 | 111 |
 | eos | [113](../fixtures/typed/eos.json) | [155](../fixtures/research/eos.json) | 48 | 0 | 122 |
-| sonic | [87](../fixtures/typed/sonic.json) | [134](../fixtures/research/sonic.json) | 55 | 0 | 90 |
+| sonic | [87](../fixtures/typed/sonic.json) | [144](../fixtures/research/sonic.json) | 67 | 0 | 92 |
 | vyos | [80](../fixtures/typed/vyos.json) | [165](../fixtures/research/vyos.json) | 48 | 0 | 121 |
 
 ## ios
@@ -1175,10 +1175,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-fdb-sync-fpm | bridging-and-fdb | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fdb-sync.yang) |
 | sonic-erspan-capture | packet-capture | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mirror-session.yang) |
 | sonic-fast-linkup-port | link-detection | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang) |
-| sonic-static-route-bfd-v4 | bfd | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
-| sonic-static-route-bfd-v6 | bfd | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-route-bfd-v4 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-route-bfd-v6 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-redistribute-static-bgp | redistribution | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-common.yang) |
 | sonic-mpls-interface-enable | mpls-forwarding | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang) |
+| sonic-static-ecmp4 | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-ecmp6 | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-floating | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-vrf-leak | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-vrf6 | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-explicit-default | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-sink | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-svi-bfd | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-vrf-ecmp | vrf-and-route-leaking | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
+| sonic-static-tagged-uplink | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 
 ## vyos
 

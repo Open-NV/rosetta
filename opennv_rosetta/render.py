@@ -21,6 +21,7 @@ from . import (
     sdwan,
     sonic,
     sonic_qos,
+    sonic_routes,
     sonic_vxlan,
     voice,
     vyos_macsec,
@@ -348,13 +349,8 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, ov
     for row in members:
         key = f"Vlan{row['vlan-id']}|{row['interface']}"
         result.setdefault("VLAN_MEMBER", {})[key] = {"tagging_mode": row["tagging-mode"]}
-    for route in routing.get("static-route", []):
-        routes = result.setdefault("STATIC_ROUTE", {})
-        if route["prefix"] in routes:
-            raise ConfigError("Multipath SONiC routes are outside this profile")
-        routes[route["prefix"]] = {"nexthop": route["next-hop"]}
-        if "outgoing-interface" in route:
-            routes[route["prefix"]]["ifname"] = route["outgoing-interface"]
+    if routes := sonic_routes.render(routing):
+        result["STATIC_ROUTE"] = routes
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
         fields = {"local_asn": str(cfg["local-as"])}
@@ -484,6 +480,12 @@ def translate(platform, candidate):
         device.get("routing", {}),
     )
     voice_cli = voice.render(platform, device["voice"]) if "voice" in device else ""
+    if platform != "sonic" and any(
+        "sonic-options" in route or "outgoing-interface" in route
+        for kind in ("static-route", "vrf-static-route")
+        for route in args[3].get(kind, [])
+    ):
+        raise ConfigError("Cannot drop SONiC route settings or the egress interface")
     monitor = args[3].get("bmp")
     if monitor and monitor["profile"] != platform:
         raise ConfigError("BGP monitoring requires the original profile")

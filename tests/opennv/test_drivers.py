@@ -143,10 +143,18 @@ def test_unrepresentable_targets():
         translate("sonic", parse("ios", "interface Ethernet0\n switchport mode trunk"))
     with pytest.raises(ConfigError):
         translate("iosxe", parse("iosxe_sdwan", "system\n site-id 4"))
+
+
+def test_multipath_to_sonic_retains_both_hops_and_refuses_partial_interface_data():
+    routes = parse("eos", "ip route 0.0.0.0/0 192.0.2.1\nip route 0.0.0.0/0 192.0.2.2")
+    native = translate("sonic", routes)
+    assert decode_json(native) == {
+        "STATIC_ROUTE": {"0.0.0.0/0": {"nexthop": "192.0.2.1,192.0.2.2"}}
+    }
+    assert parse("sonic", native) == routes
+    routes[ROOT]["routing"]["static-route"][0]["outgoing-interface"] = "Ethernet8"
     with pytest.raises(ConfigError):
-        translate(
-            "sonic", parse("eos", "ip route 0.0.0.0/0 192.0.2.1\nip route 0.0.0.0/0 192.0.2.2")
-        )
+        translate("sonic", routes)
 
 
 def test_opaque_banner_does_not_create_commands():

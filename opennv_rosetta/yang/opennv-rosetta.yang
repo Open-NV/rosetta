@@ -43,6 +43,19 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping static-path {
+    leaf outgoing-interface { type identifier; }
+    container sonic-options {
+      presence "Explicit CONFIG_DB attributes";
+      description "BFD and advertise must agree on all paths of one prefix.";
+      leaf distance { type uint8; }
+      leaf tag { type uint32; }
+      leaf next-hop-vrf { type identifier; }
+      leaf blackhole { type boolean; }
+      leaf bfd { type boolean; }
+      leaf advertise { type boolean; }
+    }
+  }
   grouping bgp-session-options {
     leaf description { type string { length "1..80"; } }
     leaf ebgp-multihop { type uint8 { range "1..255"; } }
@@ -824,6 +837,7 @@ module opennv-rosetta {
       }
       list vrf-static-route {
         key "vrf prefix next-hop";
+        uses static-path;
         description "Routes may refer to pre-existing VRFs outside the fragment.";
         leaf vrf { type identifier; }
         leaf prefix { type prefix; }
@@ -842,7 +856,7 @@ module opennv-rosetta {
              interface. VyOS blackhole and reject have different ICMP
              behavior. They are deliberately distinct keys.";
         }
-        leaf outgoing-interface { type identifier; }
+        uses static-path;
       }
       container bgp {
         presence "A single default-instance BGP process.";

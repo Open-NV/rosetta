@@ -936,5 +936,75 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang",
     "assumption": "Pinned SONiC interface YANG has an MPLS enable/disable leaf. This config only enables the interface flag. It does not configure label distribution or prove dataplane forwarding. Verify ASIC/platform support, control-plane prerequisites, and route behavior on the target release.",
     "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8\": {\n      \"mpls\": \"enable\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-ecmp4",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Two IPv4 paths with equal distance and per-hop tags. The BFD and advertisement fields apply to the whole row. Verify both interfaces, BFD peers and ECMP independently.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"nexthop\": \"192.0.2.2,192.0.2.6\",\n      \"ifname\": \"Ethernet0,Ethernet4\",\n      \"distance\": \"10,10\",\n      \"tag\": \"10,20\",\n      \"bfd\": \"true\",\n      \"advertise\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-ecmp6",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "IPv6 equal distance paths with explicit minimum and maximum tags. Verify platform tag range and compare programmed next hops after resolution.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:50::/48\": {\n      \"nexthop\": \"2001:db8:1::2,2001:db8:2::2\",\n      \"ifname\": \"Ethernet8,Ethernet12\",\n      \"distance\": \"15,15\",\n      \"tag\": \"0,4294967295\",\n      \"bfd\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-floating",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Distances differ intentionally. Confirm that the second path becomes active only after losing the first path in an isolated topology.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.0/25\": {\n      \"nexthop\": \"192.0.2.10,192.0.2.14\",\n      \"distance\": \"5,240\",\n      \"advertise\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-vrf-leak",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Assumes isolated LAB and BLUE VRFs with a permitted one-way next-hop lookup. Verify next-hop resolution, return paths and tenant isolation separately.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.128/25\": {\n      \"nexthop\": \"192.0.2.19\",\n      \"ifname\": \"Ethernet16\",\n      \"nexthop-vrf\": \"VrfBLUE\",\n      \"tag\": \"421\",\n      \"advertise\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-vrf6",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "IPv6 prefix within an existing BLUE routing instance. Verify the interface binding and the routing daemon before checking forwarding.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfBLUE|2001:db8:90::/48\": {\n      \"nexthop\": \"2001:db8:8::2\",\n      \"ifname\": \"Ethernet8\",\n      \"distance\": \"20\",\n      \"tag\": \"64000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-explicit-default",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "The explicit default key is distinct from the bare prefix spelling. Never configure both shapes for the same destination.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"default|203.0.113.128/25\": {\n      \"nexthop\": \"192.0.2.53\",\n      \"distance\": \"140\",\n      \"tag\": \"88\",\n      \"blackhole\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-sink",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Single synthetic IPv4 discard host in a closed lab. The all-zero placeholder and discard flag require release-specific forwarding and counter checks.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.66/32\": {\n      \"nexthop\": \"0.0.0.0\",\n      \"blackhole\": \"true\",\n      \"distance\": \"254\",\n      \"tag\": \"90\",\n      \"advertise\": \"false\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-svi-bfd",
+    "feature": "bfd",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Assumes an active routed SVI and a single-hop BFD peer in the correct subnet. Check SVI support and session loss before relying on route removal.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"198.51.100.8/32\": {\n      \"nexthop\": \"192.0.2.5\",\n      \"ifname\": \"Vlan205\",\n      \"bfd\": \"true\",\n      \"distance\": \"90\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-vrf-ecmp",
+    "feature": "vrf-and-route-leaking",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Two named next-hop VRFs and positional interface references. Ensure both lookups are authorized in an isolated lab and check both directions for leakage.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"VrfLAB|198.51.100.0/24\": {\n      \"nexthop\": \"192.0.2.33,192.0.2.37\",\n      \"ifname\": \"Ethernet32,Ethernet36\",\n      \"distance\": \"20,20\",\n      \"tag\": \"55,56\",\n      \"nexthop-vrf\": \"VrfBLUE,VrfGREEN\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-tagged-uplink",
+    "feature": "static-routes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang",
+    "assumption": "Assumes an operational aggregate subinterface with outer VLAN 345. Verify the target interface name, encapsulation and next-hop resolution separately.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.64/26\": {\n      \"nexthop\": \"192.0.2.145\",\n      \"ifname\": \"PortChannel24.345\",\n      \"distance\": \"12\",\n      \"tag\": \"345\"\n    }\n  }\n}\n"
   }
 ]

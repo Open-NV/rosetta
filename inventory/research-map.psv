@@ -1294,3 +1294,13 @@ sonic-redistribute-static-bgp|Redistribution
 sonic-mpls-interface-enable|MPLS forwarding
 iosxe-sdwan-sip-target|Voice and SIP
 iosxe-sdwan-sip-codec-list|Voice and SIP
+sonic-static-ecmp4|Static routes
+sonic-static-ecmp6|Static routes
+sonic-static-floating|Static routes
+sonic-static-vrf-leak|VRF and route leaking
+sonic-static-vrf6|Static routes
+sonic-static-explicit-default|Static routes
+sonic-static-sink|Static routes
+sonic-static-svi-bfd|BFD
+sonic-static-vrf-ecmp|VRF and route leaking
+sonic-static-tagged-uplink|Static routes

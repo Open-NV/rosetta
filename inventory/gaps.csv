@@ -1389,7 +1389,7 @@ sonic,IP,ICMP and path discovery,V,missing,,,,example / typed coverage / readbac
 sonic,Routing,Static routes,V,typed fragment,,local-readback,35,deployment qualification,Run isolated image checks on the target release
 sonic,Routing,Policy-based routing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,ECMP and hashing,P,native example,,local-readback,250,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,Routing,BFD,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,Routing,BFD,P,typed fragment,,,,readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,Routing,RIP and RIPng,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,EIGRP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Routing,OSPFv2,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release

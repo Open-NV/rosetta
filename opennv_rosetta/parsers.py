@@ -20,6 +20,7 @@ from . import (
     sdwan,
     sonic,
     sonic_qos,
+    sonic_routes,
     sonic_vxlan,
     voice,
     vyos_macsec,
@@ -348,6 +349,8 @@ class Projection:
                     }
                     for row in self.vrf_families.values()
                 ]
+        if self.platform == "sonic":
+            sonic_routes.validate(device.get("routing", {}), sonic=True)
         return validate({ROOT: device})
 
     def cli(self, s):
@@ -892,12 +895,10 @@ class Projection:
                 assign(cfg, "name", fields["alias"])
             if "admin_status" in fields:
                 assign(cfg, "enabled", sonic.enabled(fields["admin_status"]))
-        elif (
-            table == "STATIC_ROUTE" and "nexthop" in fields and set(fields) <= {"nexthop", "ifname"}
-        ):
-            self.route(key, fields["nexthop"])
-            if "ifname" in fields:
-                assign(self.routes[-1], "outgoing-interface", fields["ifname"])
+        elif table == "STATIC_ROUTE":
+            for row in sonic_routes.parse_row(key, fields):
+                target = self.scoped_routes if "vrf" in row else self.routes
+                target.append(row)
         elif (
             table == "BGP_GLOBALS"
             and key == "default"

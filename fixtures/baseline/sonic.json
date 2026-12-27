@@ -1637,6 +1637,126 @@
     "syntax_sha256": "3832a8d8b172afbb7e0e1d19267eedbd58505b73059ed03cd1f57a0bc7019307",
     "typed": null
   },
+  "sonic-static-ecmp4": {
+    "native_sha256": "aee2cefefefdac9e9ee7efbf8015de478340b48af7f8bbdfb08f33aba11ca706",
+    "statements": 1,
+    "syntax_sha256": "2ba170e414a1d51c0a49ea19efe4f250cf7e3b875d7a37c46293575f5c2e3f10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "outgoing-interface": "Ethernet0",
+              "prefix": "203.0.113.0/24",
+              "sonic-options": {
+                "advertise": false,
+                "bfd": true,
+                "distance": 10,
+                "tag": 10
+              }
+            },
+            {
+              "next-hop": "192.0.2.6",
+              "outgoing-interface": "Ethernet4",
+              "prefix": "203.0.113.0/24",
+              "sonic-options": {
+                "advertise": false,
+                "bfd": true,
+                "distance": 10,
+                "tag": 20
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-ecmp6": {
+    "native_sha256": "c9b392079ffbfed34dd4edbc0d633c46e7ecbb2addf972394d63ef3a97de4332",
+    "statements": 1,
+    "syntax_sha256": "818c728159ac131335718cc55076dc3feceec253776e6c1dba0c5178b77b15ff",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:1::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 0
+              }
+            },
+            {
+              "next-hop": "2001:db8:2::2",
+              "outgoing-interface": "Ethernet12",
+              "prefix": "2001:db8:50::/48",
+              "sonic-options": {
+                "bfd": false,
+                "distance": 15,
+                "tag": 4294967295
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-explicit-default": {
+    "native_sha256": "38cb17d9221aec5cd523cdad1cd7c49041e196e7870de737bddcb6f4a3287cc5",
+    "statements": 1,
+    "syntax_sha256": "c52581442ff697ea73ddec1f7654edaac11605cddd22fb4fe256516373d85f1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.53",
+              "prefix": "203.0.113.128/25",
+              "sonic-options": {
+                "blackhole": false,
+                "distance": 140,
+                "tag": 88
+              },
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-floating": {
+    "native_sha256": "7db057e3be498f49f38a40fc1d5e6142c88b1e9c5507aca432eb2acc6b6564d1",
+    "statements": 1,
+    "syntax_sha256": "e413184e4bcba349090e30360427e87c4dca656aad04b30af07ffdd44e5db2dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.10",
+              "prefix": "198.51.100.0/25",
+              "sonic-options": {
+                "advertise": false,
+                "distance": 5
+              }
+            },
+            {
+              "next-hop": "192.0.2.14",
+              "prefix": "198.51.100.0/25",
+              "sonic-options": {
+                "advertise": false,
+                "distance": 240
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-static-route": {
     "native_sha256": "6a80fe2261d333bd07f591eb07664fbbdbcd11be3ce2e7aabae5d33f32500159",
     "statements": 1,
@@ -1659,13 +1779,192 @@
     "native_sha256": "53753fa16dba2ef3679cd025ef03f1db49f27ad3e8da3e04b6c0887847e91b84",
     "statements": 1,
     "syntax_sha256": "e209ba5afdd5619bc2915eadf3e09ef06ec96afd05d331fa9880d59fb6730054",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "bfd": true
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-static-route-bfd-v6": {
     "native_sha256": "91730bfa3f857f0078e19baf4eff4ffd6068fe6e523f6b59485a3be7ec335db1",
     "statements": 1,
     "syntax_sha256": "af014fa3970e58e3e116f3afa54fb29a8eb3f7ec262b8860fbd852ca538efa54",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "2001:db8:8::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:100::/48",
+              "sonic-options": {
+                "bfd": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-sink": {
+    "native_sha256": "e65577c970030d81180fe3ecb17c2af5d8e4e1bcf4536827e10172be65990e06",
+    "statements": 1,
+    "syntax_sha256": "d2e3e3a365ae60cb296728b7a4c999c3a514ba3e03028d44cc821636cc562b35",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "0.0.0.0",
+              "prefix": "203.0.113.66/32",
+              "sonic-options": {
+                "advertise": false,
+                "blackhole": true,
+                "distance": 254,
+                "tag": 90
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-svi-bfd": {
+    "native_sha256": "5c56c6731e063555f66115089658e7888b109266a64ad60f3b98047b056ee89e",
+    "statements": 1,
+    "syntax_sha256": "7a6a9f5f50cea1cf42147df42778be5f5b580815cd12073ab25330b27e979933",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.5",
+              "outgoing-interface": "Vlan205",
+              "prefix": "198.51.100.8/32",
+              "sonic-options": {
+                "bfd": true,
+                "distance": 90
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-tagged-uplink": {
+    "native_sha256": "2ecf8af5aee82c4578b683539f048ca3ee942faa8347353607ea38b549965b02",
+    "statements": 1,
+    "syntax_sha256": "6faab37afb171b15bcd0ee45d501433a7122dfb9c4f4ffdcc7af412cb2753b51",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.145",
+              "outgoing-interface": "PortChannel24.345",
+              "prefix": "203.0.113.64/26",
+              "sonic-options": {
+                "distance": 12,
+                "tag": 345
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-vrf-ecmp": {
+    "native_sha256": "3e451550b07365704cd3292512de6a24851bb42325f73e700329d7568252be9f",
+    "statements": 1,
+    "syntax_sha256": "5980398f8afd1e92746110075a8cecf8166346d1bd58ed0b481e6a48aab1bb03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.33",
+              "outgoing-interface": "Ethernet32",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 55
+              },
+              "vrf": "VrfLAB"
+            },
+            {
+              "next-hop": "192.0.2.37",
+              "outgoing-interface": "Ethernet36",
+              "prefix": "198.51.100.0/24",
+              "sonic-options": {
+                "distance": 20,
+                "next-hop-vrf": "VrfGREEN",
+                "tag": 56
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-vrf-leak": {
+    "native_sha256": "b241d5fefa65e3542bceaaa89333f06eb013710a7cbe76980cd170814a5c34ff",
+    "statements": 1,
+    "syntax_sha256": "97022c2a47304c1503825e542694c844fda6ed145280101a0a50dd024d988000",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.19",
+              "outgoing-interface": "Ethernet16",
+              "prefix": "198.51.100.128/25",
+              "sonic-options": {
+                "advertise": false,
+                "next-hop-vrf": "VrfBLUE",
+                "tag": 421
+              },
+              "vrf": "VrfLAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-static-vrf6": {
+    "native_sha256": "1cc0452a12418a89a6108dacb209a944221cdb53faefc85d6070ce325e42bf27",
+    "statements": 1,
+    "syntax_sha256": "3b1364dba1c1e0bad9fc9cd27be373ea808d643edbbb76ca963719b7d47b3ff9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "2001:db8:8::2",
+              "outgoing-interface": "Ethernet8",
+              "prefix": "2001:db8:90::/48",
+              "sonic-options": {
+                "distance": 20,
+                "tag": 64000
+              },
+              "vrf": "VrfBLUE"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-storm-broadcast": {
     "native_sha256": "f13ba11339d73591443b79b2a45df848d62f20f37b5016bcb2602da3fd422538",

@@ -88,6 +88,7 @@ def validate(candidate):
         fhrp,
         neighbor_discovery,
         sonic_qos,
+        sonic_routes,
         voice,
         vyos_macsec,
         xr_gateway,
@@ -194,6 +195,7 @@ def validate(candidate):
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+    sonic_routes.validate(routing)
     xr_gateway.validate(routing.get("xr-gateway", []))
     for process in routing.get("ospfv2-process", []):
         if "router-id" in process:
