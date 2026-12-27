@@ -27,6 +27,7 @@ Commands:
   db-start start local Redis for CONFIG_DB probes
   apply ID clear CONFIG_DB, apply one fixture and compare every provided field
   probe [ID ...] create an isolated container, roundtrip fixtures, always clean up
+  macsec-metadata  check four profile and port variants inside a fresh isolated database
   campaign [SPEC]  run the fixed offline-prepared additional-fixture campaign
   export-campaign  export verified campaign readbacks into a new capture subdirectory
   status   show only the recorded, owned container ID
@@ -470,6 +471,35 @@ PY_SUMMARY
   echo 'Probe complete; EXIT trap will remove the owned container by ID.'
 }
 
+probe_macsec_metadata() {
+  local actual_sha image_ref cid bitmap filename="$CACHE_ROOT/macsec-metadata-result.json"
+  [[ ! -e "$filename" ]] || { echo 'This MACsec database result already exists.' >&2; return 1; }
+  verify_cache >/dev/null
+  actual_sha="$(shasum -a 256 "$ARTIFACT_PATH" | awk '{print $1}')"
+  image_ref="$(cat "$IMAGE_PATH")"
+  python3 - "$actual_sha" "$image_ref" <<'PY_VERIFY'
+import sys, json
+from pathlib import Path
+plan = json.loads(Path('lab/sonic/campaign-nat-4.json').read_text())
+if sys.argv[1:] != [plan["artifact_sha256"],plan["image_config_id"]]:
+    raise SystemExit("Unexpected SONiC artifact or image ID.")
+PY_VERIFY
+  trap probe_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  trap 'exit 131' QUIT
+  start_container
+  db_start
+  cid="$(require_running_container)"
+  verify_container_isolation "$cid" "$RUN_TOKEN"
+  docker_call cp lab/sonic/macsec/probe.py "$cid:/tmp/macsec-probe.py"
+  DOCKER_COMMAND_DEADLINE=160
+  bitmap="$(docker_call exec --env ROSETTA_SONIC_DISPOSABLE=isolated-config-db "$cid" timeout 145s python3 /tmp/macsec-probe.py)"
+  [[ "$bitmap" =~ ^[01]{4}$ ]] || { echo 'Unexpected database probe result.' >&2; return 1; }
+  python3 lab/sonic/macsec/report.py "$filename" "$bitmap" "$actual_sha" "$image_ref"
+}
+
 run_campaign() {
   local spec="${1:-lab/sonic/campaign-extra-20.json}" actual_sha image_ref ids fixture campaign_id
   [[ "$#" -le 1 ]] || { echo 'campaign accepts at most one campaign spec.' >&2; return 2; }
@@ -559,6 +589,7 @@ case "$command_name" in
   db-start) db_start ;;
   apply) shift; apply_fixture "${1:-}" ;;
   probe) shift; probe "$@" ;;
+  macsec-metadata) [[ "$#" == 1 ]] || exit 2; probe_macsec_metadata ;;
   campaign) shift; run_campaign "$@" ;;
   export-campaign) shift; export_campaign "$@" ;;
   status)
