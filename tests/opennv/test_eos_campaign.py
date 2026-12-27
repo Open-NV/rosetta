@@ -181,3 +181,34 @@ def test_campaign_report_is_mode_0600_and_external(tmp_path, monkeypatch):
     assert path.is_relative_to(tmp_path / "cache")
     assert path.stat().st_mode & 0o777 == 0o600
     assert json.loads(path.read_text(encoding="utf-8"))["raw_cli_output_retained"] is False
+
+
+def test_svi_acl_attachment_failures_are_independent():
+    cases = {case["id"]: case for case in campaign.CASES}
+    for key, command in (
+        ("svi-acl-filters", "ip access-group CAMPAIGN-ACL4 in"),
+        ("svi-acl-ipv6", "ipv6 access-group CAMPAIGN-ACL6 in"),
+    ):
+        assert [s["command"] for s in cases[key]["steps"]] == [
+            "configure",
+            "interface Vlan110",
+            command,
+        ]
+        assert cases[key]["expected"] == ["interface Vlan110", command]
+
+
+@pytest.mark.parametrize("case_id", ["community-filter", "as-path-filter"])
+def test_eos_filter_checks_require_both_global_and_route_map_scope(case_id):
+    from opennv_rosetta import parse, translate
+
+    plan = next(c for c in campaign.CASES if c["id"] == case_id)
+    expected = plan["expected"]
+    native = "".join(
+        ("   " if parent else "") + line + "\n"
+        for parent, line in campaign.expected_scopes(expected)
+    )
+    model = parse("eos", native)
+    assert parse("eos", translate("eos", model)) == model
+    assert campaign.filter_readback(native, expected) == (expected, [])
+    wrong = "unrelated\n   " + native.replace(expected[1], "route-map WRONG permit 20")
+    assert campaign.filter_readback(wrong, expected) == ([], expected)

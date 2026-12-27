@@ -25,6 +25,8 @@ def native(lines):
         "ip routing",
         "ipv6 prefix-list ",
         "ip prefix-list ",
+        "ip community-list ",
+        "ip as-path access-list ",
         "route-map ",
         "vlan ",
         "interface ",

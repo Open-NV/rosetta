@@ -149,12 +149,19 @@ CASES: list[dict[str, Any]] = [
         "steps": _steps(
             ("configure", "global"),
             ("interface Vlan110", "interface"),
-            ("ipv4 access-group CAMPAIGN-ACL4 in", "interface"),
+            ("ip access-group CAMPAIGN-ACL4 in", "interface"),
+        ),
+        "expected": ["interface Vlan110", "ip access-group CAMPAIGN-ACL4 in"],
+    },
+    {
+        "id": "svi-acl-ipv6",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Vlan110", "interface"),
             ("ipv6 access-group CAMPAIGN-ACL6 in", "interface"),
         ),
         "expected": [
             "interface Vlan110",
-            "ipv4 access-group CAMPAIGN-ACL4 in",
             "ipv6 access-group CAMPAIGN-ACL6 in",
         ],
     },
@@ -237,6 +244,36 @@ CASES: list[dict[str, Any]] = [
         ),
         "expected": ["interface Vlan150", "ip address 192.0.2.150/25", "vrrp 15 ipv4 192.0.2.254"],
     },
+    {
+        "id": "community-filter",
+        "steps": _steps(
+            ("configure", "global"),
+            ("ip community-list standard CAMPAIGN-COMM permit 64512:150", "global"),
+            ("route-map CAMPAIGN-MATCH-COMM permit 10", "route-map"),
+            ("match community CAMPAIGN-COMM", "route-map"),
+            ("set local-preference 150", "route-map"),
+        ),
+        "expected": [
+            "ip community-list standard CAMPAIGN-COMM permit 64512:150",
+            "route-map CAMPAIGN-MATCH-COMM permit 10",
+            "match community CAMPAIGN-COMM",
+            "set local-preference 150",
+        ],
+    },
+    {
+        "id": "as-path-filter",
+        "steps": _steps(
+            ("configure", "global"),
+            ("ip as-path access-list CAMPAIGN-AS permit _64513_", "global"),
+            ("route-map CAMPAIGN-MATCH-AS permit 10", "route-map"),
+            ("match as-path CAMPAIGN-AS", "route-map"),
+        ),
+        "expected": [
+            "ip as-path access-list CAMPAIGN-AS permit _64513_",
+            "route-map CAMPAIGN-MATCH-AS permit 10",
+            "match as-path CAMPAIGN-AS",
+        ],
+    },
 ]
 
 MODES = {
@@ -316,7 +353,9 @@ def _parent_header(line: str) -> bool:
 
 
 def _global_statement(line: str) -> bool:
-    return line == "ip routing" or line.startswith(("ip routing vrf ", "ip prefix-list "))
+    return line == "ip routing" or line.startswith(
+        ("ip routing vrf ", "ip prefix-list ", "ip community-list ", "ip as-path access-list ")
+    )
 
 
 def expected_scopes(expected: list[str]) -> list[tuple[str | None, str]]:
@@ -347,6 +386,8 @@ def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[s
             scope = None
             continue
         if raw_line[:1].isspace():
+            if scope is None:
+                continue
             key = (scope, line)
         elif _parent_header(line):
             scope = line
@@ -578,7 +619,7 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
                 result["status"] = "prompt_mismatch"
             elif result["cli_status"] == "prompt_timeout":
                 result["status"] = "prompt_timeout"
-            elif result["cli_status"] not in ("accepted", "not_run"):
+            elif result["cli_status"] != "accepted":
                 result["status"] = "command_failure"
             else:
                 result["status"] = "passed"
