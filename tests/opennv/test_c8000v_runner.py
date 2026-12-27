@@ -59,7 +59,8 @@ for n in range(7):
     elif "interface" in command:
         print("interface Loopback101\n description LAB-ROSETTA-LOOPBACK\n ip address 192.0.2.101 255.255.255.255")
     elif "ip route" in command:
-        print("ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0")
+        if scenario != "missing":
+            print("ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0")
     else:
         print("vrf definition LAB-RED\n address-family ipv4")
 print(state, end="", flush=True)
@@ -67,7 +68,15 @@ print(state, end="", flush=True)
 
 
 @pytest.mark.parametrize(
-    "scenario,code", [("setup", 0), ("classic", 0), ("terms", 2), ("password", 2), ("invalid", 1)]
+    "scenario,code",
+    [
+        ("setup", 0),
+        ("classic", 0),
+        ("terms", 2),
+        ("password", 2),
+        ("invalid", 1),
+        ("missing", 1),
+    ],
 )
 def test_fresh_console_responses(tmp_path, scenario, code):
     emulator = tmp_path / "qemu-system-x86_64"
@@ -99,3 +108,5 @@ def test_fresh_console_responses(tmp_path, scenario, code):
         assert len(observed.splitlines()) == 7
         assert "no shutdown" not in observed
         assert observed.count("interface Loopback101") == 1
+        assert " address-family ipv4" in observed
+        assert " description LAB-ROSETTA-LOOPBACK" in observed

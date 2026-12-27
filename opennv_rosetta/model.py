@@ -198,6 +198,7 @@ def validate(candidate):
         if ip(row["address"]) != row["address"]:
             raise ConfigError("Use canonical neighbor addresses")
     from .sdwan import validate_wan
+    from .sonic_vxlan import from_candidate as sonic_vxlan_from_candidate
 
     validate_wan(device.get("sd-wan", {}))
     wan = device.get("sd-wan", {}).get("config", {})
@@ -205,6 +206,21 @@ def validate(candidate):
         ip(wan["system-ip"], family=4)
     if "organization-name" in wan:
         text_value(wan["organization-name"])
+    overlays = device.get("overlays", {})
+    vrf_rows = device.get("network-instances", {}).get("network-instance", [])
+    if overlays and "vxlan" in overlays:
+        vlan_rows = device.get("vlans", {}).get("vlan", [])
+        interface_rows = device.get("interfaces", {}).get("interface", [])
+        sonic_vxlan_from_candidate(
+            overlays["vxlan"],
+            vrfs=tuple((row["config"]["name"], row["config"].get("vni")) for row in vrf_rows),
+            vlans=tuple(row["vlan-id"] for row in vlan_rows),
+            vlan_vrf=tuple(
+                (row["name"], row["config"]["vrf"])
+                for row in interface_rows
+                if row["name"].startswith("Vlan") and "vrf" in row["config"]
+            ),
+        )
     return raw
 
 
@@ -241,6 +257,9 @@ KEYS = {
     "prefix-object": ("kind", "name"),
     "interface": ("name",),
     "network-instance": ("name",),
+    "tunnel": ("name",),
+    "vlan-vni": ("tunnel", "map-name"),
+    "nvo": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "member": ("vlan-id", "interface"),

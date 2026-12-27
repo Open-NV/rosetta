@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
@@ -16,6 +17,7 @@ from . import (
     ospf,
     sdwan,
     sonic,
+    sonic_vxlan,
     xr_gateway,
 )
 from .bgp import PEER_ACTIVATION, family_header, network_prefix, vrf_family_header
@@ -70,6 +72,7 @@ class Projection:
     bgp: dict = field(default_factory=dict)
     peers: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
+    sonic_vxlan_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
 
@@ -243,6 +246,12 @@ class Projection:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
         if self.members:
             device.setdefault("vlans", {})["member"] = self.members
+        if any(
+            table in self.sonic_vxlan_db
+            for table in {"VXLAN_TUNNEL", "VXLAN_TUNNEL_MAP", "VXLAN_EVPN_NVO"}
+        ):
+            profile = sonic_vxlan.parse(json.dumps(self.sonic_vxlan_db))
+            device.setdefault("overlays", {})["vxlan"] = sonic_vxlan.to_candidate(profile)
         if self.routes:
             device["routing"] = {"static-route": self.routes}
         if self.xr_gateways:
@@ -664,12 +673,24 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        vxlan_tables = {
+            "VXLAN_TUNNEL",
+            "VXLAN_TUNNEL_MAP",
+            "VXLAN_EVPN_NVO",
+            "VRF",
+            "VLAN",
+            "VLAN_INTERFACE",
+        }
+        if table in vxlan_tables:
+            self.sonic_vxlan_db.setdefault(table, {})[key] = dict(fields)
         if self.relay_parser and self.relay_parser.sonic_row(table, key, fields):
             return True
         if management.sonic(self.system, table, key, fields):
             return True
         if table in {"ACL_TABLE", "ACL_RULE"}:
             return self.filters.sonic(table, key, fields)
+        if table in {"VXLAN_TUNNEL", "VXLAN_TUNNEL_MAP", "VXLAN_EVPN_NVO"}:
+            return True
         if table == "ROUTE_MAP":
             return self.maps.sonic(key, fields)
         if table == "PREFIX_LIST":

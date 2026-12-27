@@ -436,7 +436,7 @@ iosxe_sdwan,System,Clock,C,cEdge qualified CLI guide (documented),133,,iosxe-sdw
 iosxe_sdwan,System,NTP,C,cEdge qualified CLI guide (documented),174,ntp-4 ntp-6,,,,
 iosxe_sdwan,System,PTP and SyncE,?,,,,,,,
 iosxe_sdwan,System,Management VRF,C,,,,,,,
-iosxe_sdwan,System,Console and VTY,C,cEdge qualified CLI guide (documented),171,,,,,
+iosxe_sdwan,System,Console and VTY,C,cEdge qualified CLI guide (documented),171,,,,,iosxe-sdwan-console-idle
 iosxe_sdwan,System,Local users and RBAC,C,cEdge qualified CLI guide (documented),135,,,,,
 iosxe_sdwan,System,AAA method lists,C,cEdge qualified CLI guide (documented),103,,,,iosxe-sdwan-aaa-named-local-login-list,
 iosxe_sdwan,System,RADIUS,C,cEdge qualified CLI guide (documented),189,,,,iosxe-sdwan-aaa-radius-fallback-list,
@@ -446,10 +446,10 @@ iosxe_sdwan,System,TLS and trust,C,cEdge qualified CLI guide (documented),127,,,
 iosxe_sdwan,System,File services,C,cEdge qualified CLI guide (documented),199,,,,,
 iosxe_sdwan,System,Redundancy,H,cEdge qualified CLI guide (documented),140,,,,,iosxe-sdwan-ha-application-scope
 iosxe_sdwan,System,Boot and upgrade,C,,,,,,,
-iosxe_sdwan,System,Configuration transactions,C,cEdge qualified CLI guide (documented),136,,,,,
-iosxe_sdwan,System,Event automation,C,cEdge qualified CLI guide (documented),130,,,,,
+iosxe_sdwan,System,Configuration transactions,C,cEdge qualified CLI guide (documented),136,,,,,iosxe-sdwan-system-preview
+iosxe_sdwan,System,Event automation,C,cEdge qualified CLI guide (documented),130,,,,,iosxe-sdwan-system-eem-manual
 iosxe_sdwan,System,Zero-touch provisioning,C,,,,,,,
-iosxe_sdwan,System,Licensing,C,cEdge qualified CLI guide (documented),203,,,,,
+iosxe_sdwan,System,Licensing,C,cEdge qualified CLI guide (documented),203,,,,,iosxe-sdwan-system-transport
 iosxe_sdwan,API,NETCONF,C,,,,,,,
 iosxe_sdwan,API,RESTCONF,C,,,,,,,
 iosxe_sdwan,API,gNMI and OpenConfig,C,,,,,,,
@@ -461,7 +461,7 @@ iosxe_sdwan,Visibility,NetFlow and IPFIX,C,,,,,,,
 iosxe_sdwan,Visibility,sFlow,?,,,,,,,
 iosxe_sdwan,Visibility,SPAN and ERSPAN,?,,,,,,,
 iosxe_sdwan,Visibility,Packet capture,C,,,,,,,
-iosxe_sdwan,Visibility,Active probes,C,cEdge qualified CLI guide (documented),180,,,,,
+iosxe_sdwan,Visibility,Active probes,C,cEdge qualified CLI guide (documented),180,,,,,iosxe-sdwan-policy-icmp
 iosxe_sdwan,Visibility,Counters and thresholds,P,cEdge qualified CLI guide (documented),138,,,,,
 iosxe_sdwan,Visibility,Environmental alarms,H,,,,,,,
 iosxe_sdwan,Interfaces,Ethernet identity,C,cEdge qualified CLI guide (documented),143,description-0 description-1 description-2,,,,
@@ -481,22 +481,22 @@ iosxe_sdwan,Interfaces,Routed Ethernet,C,,,,,,,
 iosxe_sdwan,Interfaces,802.1Q subinterfaces,C,Catalyst SD-WAN qualified PPP commands (caveat),92,dot1q-1 dot1q-120 dot1q-4094,,,,
 iosxe_sdwan,Interfaces,QinQ and EVC,C,cEdge qualified CLI guide (documented),124,,,,,
 iosxe_sdwan,Interfaces,Port aggregation,C,cEdge qualified CLI guide (documented),142,,,,,
-iosxe_sdwan,Interfaces,LACP,C,cEdge qualified CLI guide (documented),146,,,,,
+iosxe_sdwan,Interfaces,LACP,C,cEdge qualified CLI guide (documented),146,,,,,iosxe-sdwan-sw-lacp
 iosxe_sdwan,Interfaces,PAgP,?,,,,,,,
 iosxe_sdwan,Interfaces,Serial and WAN,H,cEdge qualified CLI guide (documented),132,,,,iosxe-sdwan-serial-frame-relay-lmi-dlci,
 iosxe_sdwan,Interfaces,Cellular,H,cEdge qualified CLI guide (documented),122,,,,,iosxe-sdwan-sim-qualified-template
 iosxe_sdwan,Interfaces,Wi-Fi,H,cEdge qualified CLI guide (documented),214,,,,iosxe-sdwan-wifi-management-interface iosxe-sdwan-wifi-wlan-enterprise-profile,
-iosxe_sdwan,Switching,VLAN database,C,,,,,,,
-iosxe_sdwan,Switching,Access VLAN,C,cEdge qualified CLI guide (documented),147,,,,,
+iosxe_sdwan,Switching,VLAN database,C,,,,,,,iosxe-sdwan-sw-svi
+iosxe_sdwan,Switching,Access VLAN,C,cEdge qualified CLI guide (documented),147,,,,,iosxe-sdwan-sw-access
 iosxe_sdwan,Switching,Trunk VLANs,C,,,,,,,
 iosxe_sdwan,Switching,SVI and IRB,C,cEdge qualified CLI guide (documented),148,,,,iosxe-sdwan-vrf-interface-svi,
 iosxe_sdwan,Switching,VTP and DTP,?,,,,,,,
 iosxe_sdwan,Switching,Private VLAN,?,,,,,,,
-iosxe_sdwan,Switching,Bridging and FDB,C,cEdge qualified CLI guide (documented),137,,,,,
-iosxe_sdwan,Switching,STP,C,cEdge qualified CLI guide (documented),169,,,,,
-iosxe_sdwan,Switching,STP edge protection,C,cEdge qualified CLI guide (documented),170,,,,,
+iosxe_sdwan,Switching,Bridging and FDB,C,cEdge qualified CLI guide (documented),137,,,,,iosxe-sdwan-sw-age
+iosxe_sdwan,Switching,STP,C,cEdge qualified CLI guide (documented),169,,,,,iosxe-sdwan-sw-rapid-pvst
+iosxe_sdwan,Switching,STP edge protection,C,cEdge qualified CLI guide (documented),170,,,,,iosxe-sdwan-sw-edge
 iosxe_sdwan,Switching,Storm control,?,,,,,,,
-iosxe_sdwan,Switching,CDP,C,cEdge qualified CLI guide (documented),162,,,,,
+iosxe_sdwan,Switching,CDP,C,cEdge qualified CLI guide (documented),162,,,,,iosxe-sdwan-discovery-cdp
 iosxe_sdwan,Switching,LLDP,C,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,iosxe-sdwan-system-lldp,,,
 iosxe_sdwan,Switching,Multichassis aggregation,?,,,,,,,
 iosxe_sdwan,Switching,Fabric extenders,-,,,,,,,
@@ -508,15 +508,15 @@ iosxe_sdwan,Switching,DHCP snooping,?,,,,,,,
 iosxe_sdwan,Switching,ARP inspection and IP source guard,?,,,,,,,
 iosxe_sdwan,Switching,IPv6 first-hop security,?,,,,,,,
 iosxe_sdwan,IP,Global IPv4 routing,?,,,,,,,
-iosxe_sdwan,IP,Global IPv6 unicast routing,C,cEdge qualified CLI guide (documented),191,,,,,
+iosxe_sdwan,IP,Global IPv6 unicast routing,C,cEdge qualified CLI guide (documented),191,,,,,iosxe-sdwan-ip-ipv6
 iosxe_sdwan,IP,IPv4 addressing,C,cEdge qualified CLI guide (documented),152,address-24 address-31 address-32,,,,
 iosxe_sdwan,IP,IPv6 addressing,C,,,address-127 address-64,,,,
-iosxe_sdwan,IP,Neighbor discovery,C,cEdge qualified CLI guide (documented),159,,,,,
+iosxe_sdwan,IP,Neighbor discovery,C,cEdge qualified CLI guide (documented),159,,,,,iosxe-sdwan-ip-nd
 iosxe_sdwan,IP,VRF and route leaking,C,cEdge qualified CLI guide (documented),212,vrf vrf-af-ipv4 vrf-af-ipv4-ipv6 vrf-af-ipv6 vrf-declaration,,,,
 iosxe_sdwan,IP,DHCP server,C,cEdge qualified CLI guide (documented),157,,,,,
 iosxe_sdwan,IP,DHCP relay,C,cEdge qualified CLI guide (documented),155,dhcp-relay-profile,,,iosxe-sdwan-service-dhcp-relay,
-iosxe_sdwan,IP,DHCPv6,C,cEdge qualified CLI guide (documented),156,,,,,
-iosxe_sdwan,IP,DNS proxy and forwarding,C,cEdge qualified CLI guide (documented),158,,,,,
+iosxe_sdwan,IP,DHCPv6,C,cEdge qualified CLI guide (documented),156,,,,,iosxe-sdwan-ip-dhcp6
+iosxe_sdwan,IP,DNS proxy and forwarding,C,cEdge qualified CLI guide (documented),158,,,,,iosxe-sdwan-dns-forward
 iosxe_sdwan,IP,FHRP HSRP,C,Catalyst SD-WAN controller-mode cEdge (caveat) / cEdge Manager CLI 17.7.1a (documented),98 102,hsrp-v1-0 hsrp-v1-255 hsrp-v2-300 hsrp-v2-4095,iosxe-sdwan-cedge-hsrp-group iosxe-sdwan-cedge-hsrp-v2-timers,,,
 iosxe_sdwan,IP,FHRP VRRP,C,Catalyst SD-WAN managed VRRP (documented) / cEdge qualified CLI guide (documented),99 153,vrrp-1 vrrp-255,iosxe-sdwan-cedge-vrrp-ipv4 iosxe-sdwan-cedge-vrrp-ipv6,,,
 iosxe_sdwan,IP,FHRP GLBP,?,Catalyst SD-WAN controller-mode cEdge (caveat),98,,,,,
@@ -525,11 +525,11 @@ iosxe_sdwan,IP,NAT44,C,,,,,,iosxe-sdwan-service-nat,
 iosxe_sdwan,IP,NAT64 and NPTv6,?,,,,,,,
 iosxe_sdwan,IP,Carrier-grade NAT,?,,,,,,,
 iosxe_sdwan,IP,Reverse path validation,C,,,,,,,
-iosxe_sdwan,IP,ICMP and path discovery,C,cEdge qualified CLI guide (documented),160,,,,,
+iosxe_sdwan,IP,ICMP and path discovery,C,cEdge qualified CLI guide (documented),160,,,,,iosxe-sdwan-icmp-throttle
 iosxe_sdwan,Routing,Static routes,C,IOS XE Catalyst SD-WAN command reference (documented) / cEdge qualified CLI guide (documented),65 166,static-0 static-1 static-2 static-3 static-4-null0 static-6-null0 static-vrf-0 static-vrf-1 static-vrf-2,iosxe-sdwan-static-route-service-vrf iosxe-sdwan-transport-static-route,,,
-iosxe_sdwan,Routing,Policy-based routing,C,cEdge qualified CLI guide (documented),151,,,,,
-iosxe_sdwan,Routing,ECMP and hashing,C,cEdge qualified CLI guide (documented),161,,,,,
-iosxe_sdwan,Routing,BFD,C,,,,,,,
+iosxe_sdwan,Routing,Policy-based routing,C,cEdge qualified CLI guide (documented),151,,,,,iosxe-sdwan-l3-pbr
+iosxe_sdwan,Routing,ECMP and hashing,C,cEdge qualified CLI guide (documented),161,,,,,iosxe-sdwan-ip-tuple-hash
+iosxe_sdwan,Routing,BFD,C,,,,,,,iosxe-sdwan-bfd-syslog
 iosxe_sdwan,Routing,RIP and RIPng,C,cEdge qualified CLI guide (documented),190,,,,iosxe-sdwan-rip-v2-interface-policy iosxe-sdwan-rip-v2-service-network,
 iosxe_sdwan,Routing,EIGRP,C,cEdge qualified CLI guide (documented),129,,,,iosxe-sdwan-eigrp-service-vrf-network,
 iosxe_sdwan,Routing,OSPFv2,C,cEdge qualified CLI guide (documented),167,ospf-area-0 ospf-area-1 ospf-area-2 ospf-id-0 ospf-id-1 ospf-passive-exception,iosxe-sdwan-ospf-service-network-and-router-id iosxe-sdwan-service-ospf,,,
@@ -544,16 +544,16 @@ iosxe_sdwan,Routing,Community sets,C,cEdge qualified CLI guide (documented),163,
 iosxe_sdwan,Routing,AS path lists,C,cEdge qualified CLI guide (documented),181,,,,,
 iosxe_sdwan,Routing,Route maps,C,cEdge qualified CLI guide (documented),193,routemap-10 routemap-20 routemap-30 routemap-40 routemap-50 routemap-60 routemap-70,cedge-v4-add-community cedge-v4-local-preference cedge-v6-deny-list,,cedge-set-metric-extension,
 iosxe_sdwan,Routing,Routing Policy Language,-,,,,,,,
-iosxe_sdwan,BGP,Instance and AS,C,cEdge qualified CLI guide (documented),114,,,,,
+iosxe_sdwan,BGP,Instance and AS,C,cEdge qualified CLI guide (documented),114,,,,,iosxe-sdwan-bgp-autonomous-system
 iosxe_sdwan,BGP,Neighbors,C,cEdge qualified CLI guide (documented),113,bgp-0 bgp-1 bgp-2,iosxe-sdwan-bgp-neighbor-ipv4-basic,,iosxe-sdwan-service-bgp,
 iosxe_sdwan,BGP,Templates,C,,,,,,,
 iosxe_sdwan,BGP,Address families,C,cEdge qualified CLI guide (documented),112,,iosxe-sdwan-bgp-service-vrf-address-family,,,
-iosxe_sdwan,BGP,Session protection,C,cEdge qualified CLI guide (documented),115,,,,,
-iosxe_sdwan,BGP,Timers and restart,C,cEdge qualified CLI guide (documented),116,,,,,
+iosxe_sdwan,BGP,Session protection,C,cEdge qualified CLI guide (documented),115,,,,,iosxe-sdwan-bgp-hop-limit
+iosxe_sdwan,BGP,Timers and restart,C,cEdge qualified CLI guide (documented),116,,,,,iosxe-sdwan-bgp-peer-timers iosxe-sdwan-bgp-restart
 iosxe_sdwan,BGP,Policy attachment,C,cEdge qualified CLI guide (documented),118,,iosxe-sdwan-omp-bgp-policy iosxe-sdwan-service-bgp-outbound-policy,,,
-iosxe_sdwan,BGP,Prefix limits,C,cEdge qualified CLI guide (documented),117,,,,,
+iosxe_sdwan,BGP,Prefix limits,C,cEdge qualified CLI guide (documented),117,,,,,iosxe-sdwan-bgp-max
 iosxe_sdwan,BGP,Origination,C,cEdge qualified CLI guide (documented),120,origination-ipv4 origination-ipv6,iosxe-sdwan-service-bgp-network,,,
-iosxe_sdwan,BGP,Path selection,C,cEdge qualified CLI guide (documented),119,,,,,
+iosxe_sdwan,BGP,Path selection,C,cEdge qualified CLI guide (documented),119,,,,,iosxe-sdwan-bgp-med
 iosxe_sdwan,BGP,Route reflection,C,,,,,,,
 iosxe_sdwan,BGP,RPKI,?,,,,,,,
 iosxe_sdwan,BGP,BGP monitoring,?,,,,,,,
@@ -561,13 +561,13 @@ iosxe_sdwan,BGP,FlowSpec,?,,,,,,,
 iosxe_sdwan,BGP,Link state,?,,,,,,,
 iosxe_sdwan,Multicast,IGMP and MLD,C,cEdge qualified CLI guide (documented),165,,,,,
 iosxe_sdwan,Multicast,Snooping,C,,,,,,,
-iosxe_sdwan,Multicast,PIM,C,cEdge qualified CLI guide (documented),164,,,,,
+iosxe_sdwan,Multicast,PIM,C,cEdge qualified CLI guide (documented),164,,,,,iosxe-sdwan-ip-rp
 iosxe_sdwan,Multicast,MSDP and anycast RP,?,,,,,,,
 iosxe_sdwan,Multicast,VPN multicast,?,,,,,,,
 iosxe_sdwan,Transport,MPLS forwarding,?,,,,,,,
 iosxe_sdwan,Transport,LDP,?,,,,,,,
 iosxe_sdwan,Transport,RSVP-TE,?,,,,,,,
-iosxe_sdwan,Transport,L2VPN,C,cEdge qualified CLI guide (documented),168,,,,,
+iosxe_sdwan,Transport,L2VPN,C,cEdge qualified CLI guide (documented),168,,,,,iosxe-sdwan-l2vpn-vpws
 iosxe_sdwan,Transport,VPLS,?,,,,,,,
 iosxe_sdwan,Transport,L3VPN,?,,,,,,,
 iosxe_sdwan,Transport,SR-MPLS,?,,,,,,,
@@ -588,7 +588,7 @@ iosxe_sdwan,Security,Extended IPv4 ACLs,C,cEdge qualified CLI guide (documented)
 iosxe_sdwan,Security,IPv6 ACLs,C,cEdge qualified CLI guide (documented),106,acl6-transport-0 acl6-transport-1 acl6-transport-2 acl6-transport-3,cedge-acl-ipv6-prefix-deny cedge-acl-ipv6-sequence-port,,,
 iosxe_sdwan,Security,MAC ACLs,?,,,,,,,
 iosxe_sdwan,Security,ACL bindings,C,cEdge qualified CLI guide (documented),200,aclbind-ipv4-in aclbind-ipv4-out aclbind-ipv6-in aclbind-ipv6-out,,,,
-iosxe_sdwan,Security,Control-plane policing,C,cEdge qualified CLI guide (documented),188,,,,,
+iosxe_sdwan,Security,Control-plane policing,C,cEdge qualified CLI guide (documented),188,,,,,iosxe-sdwan-qos-control
 iosxe_sdwan,Security,Firewall,C,cEdge qualified CLI guide (documented),215,,,,,
 iosxe_sdwan,Security,Threat and content policy,C,cEdge qualified CLI guide (documented),210,,,,,
 iosxe_sdwan,Security,MACsec policy,C,Manager template and edge port (caveat),53,,,,,iosxe-sdwan-macsec-template-settings
@@ -598,31 +598,31 @@ iosxe_sdwan,Security,Remote access,C,,,,,,,
 iosxe_sdwan,Security,WireGuard,-,,,,,,,
 iosxe_sdwan,Security,OpenVPN and SSTP,-,,,,,,,
 iosxe_sdwan,Security,TrustSec,C,cEdge qualified CLI guide (documented),125,,,,,
-iosxe_sdwan,Access,PPPoE and subscribers,C,cEdge qualified CLI guide (documented),183,,,,,
+iosxe_sdwan,Access,PPPoE and subscribers,C,cEdge qualified CLI guide (documented),183,,,,,iosxe-sdwan-pppoe-access
 iosxe_sdwan,Access,BNG and service policies,?,,,,,,,
 iosxe_sdwan,QoS,Classification,C,cEdge qualified CLI guide (documented),126,,,,iosxe-sdwan-service-qos,
 iosxe_sdwan,QoS,Marking and trust,C,cEdge qualified CLI guide (documented),184,,,,,
-iosxe_sdwan,QoS,Policing,C,cEdge qualified CLI guide (documented),186,,,,,
-iosxe_sdwan,QoS,Shaping and scheduling,C,cEdge qualified CLI guide (documented),185,,,,,
+iosxe_sdwan,QoS,Policing,C,cEdge qualified CLI guide (documented),186,,,,,iosxe-sdwan-sdwan-police
+iosxe_sdwan,QoS,Shaping and scheduling,C,cEdge qualified CLI guide (documented),185,,,,,iosxe-sdwan-qos-scheduling
 iosxe_sdwan,QoS,Buffers and WRED,H,cEdge qualified CLI guide (documented),187,,,,,iosxe-sdwan-class-wred
 iosxe_sdwan,QoS,Lossless Ethernet,?,,,,,,,
 iosxe_sdwan,QoS,TCAM and hardware profiles,?,,,,,,,
 iosxe_sdwan,SD-WAN,Mode and onboarding,C,,,system-identity system-validator-192-0-2-1 system-validator-validator-lab-example,iosxe-sdwan-system-identity,,,iosxe-sdwan-c8200-system-identity
-iosxe_sdwan,SD-WAN,Controller connections,C,cEdge qualified CLI guide (documented),206,,,,,
+iosxe_sdwan,SD-WAN,Controller connections,C,cEdge qualified CLI guide (documented),206,,,,,iosxe-sdwan-system-affinity iosxe-sdwan-tunnel-preference
 iosxe_sdwan,SD-WAN,Transport VPN,C,cEdge qualified CLI guide (documented),196,transport-biz-internet-False transport-biz-internet-True transport-loopback-bind transport-lte-False transport-lte-True transport-mpls-False transport-mpls-True transport-private1-False transport-private1-True transport-public-internet-False transport-public-internet-True transport-red-False transport-red-True transport-service-bgp-False transport-service-bgp-True transport-service-dhcp-False transport-service-dhcp-True transport-service-dns-False transport-service-dns-True transport-service-icmp-False transport-service-icmp-True transport-service-netconf-False transport-service-netconf-True transport-service-ntp-False transport-service-ntp-True transport-service-sshd-False transport-service-sshd-True transport-service-stun-False transport-service-stun-True,iosxe-sdwan-sdwan-allow-service iosxe-sdwan-transport-interface iosxe-sdwan-transport-interface-bind iosxe-sdwan-transport-tunnel-interface,,iosxe-sdwan-interface-tunnel-cli,iosxe-sdwan-c8200-bootstrap-transport
 iosxe_sdwan,SD-WAN,Management VPN,C,,,,,,,
 iosxe_sdwan,SD-WAN,Service VPNs,C,cEdge qualified CLI guide (documented),213,,iosxe-sdwan-service-interface iosxe-sdwan-service-vrf,,,
 iosxe_sdwan,SD-WAN,OMP,C,cEdge qualified CLI guide (documented),175,omp-ipv4-bgp-False omp-ipv4-bgp-True omp-ipv4-connected-False omp-ipv4-connected-True omp-ipv4-static-False omp-ipv4-static-True omp-ipv6-bgp-False omp-ipv6-bgp-True omp-ipv6-connected-False omp-ipv6-connected-True omp-ipv6-static-False omp-ipv6-static-True omp-state-False omp-state-True,iosxe-sdwan-omp-config iosxe-sdwan-omp-route-advertisement,,,
 iosxe_sdwan,SD-WAN,TLOC extension,C,cEdge qualified CLI guide (documented),194,tloc-extension,,,,iosxe-sdwan-c8200-tloc-extension
-iosxe_sdwan,SD-WAN,Overlay BFD,C,cEdge qualified CLI guide (documented),110,,,,,
+iosxe_sdwan,SD-WAN,Overlay BFD,C,cEdge qualified CLI guide (documented),110,,,,,iosxe-sdwan-app-route-bfd
 iosxe_sdwan,SD-WAN,Application-aware routing,C,cEdge qualified CLI guide (documented),111,,,,,iosxe-sdwan-controller-aar-policy
 iosxe_sdwan,SD-WAN,Central control policy,C,,,managedprefix-data-ipv6-prefix-list managedprefix-data-prefix-list managedprefix-ipv6-prefix-list managedprefix-prefix-list,,,,iosxe-sdwan-controller-omp-preference
-iosxe_sdwan,SD-WAN,Central data policy,C,cEdge qualified CLI guide (documented),178,,,,,
-iosxe_sdwan,SD-WAN,Localized policy,C,cEdge qualified CLI guide (documented),179,,,,,
+iosxe_sdwan,SD-WAN,Central data policy,C,cEdge qualified CLI guide (documented),178,,,,,iosxe-sdwan-policy-tag-count
+iosxe_sdwan,SD-WAN,Localized policy,C,cEdge qualified CLI guide (documented),179,,,,,iosxe-sdwan-policy-local-filter
 iosxe_sdwan,SD-WAN,Device and feature templates,C,,,,iosxe-sdwan-cli-addon-description iosxe-sdwan-cli-template-acl iosxe-sdwan-manager-mode-cli-template iosxe-sdwan-syslog-manager-template,,,
 iosxe_sdwan,SD-WAN,Configuration groups,C,,,,,,,
 iosxe_sdwan,SD-WAN,Cloud and security integration,C,cEdge qualified CLI guide (documented),182,,,,,
-iosxe_sdwan,SD-WAN,Redundancy and topology,C,,,,,,,
+iosxe_sdwan,SD-WAN,Redundancy and topology,C,,,,,,,iosxe-sdwan-tunnel-standby
 iosxe_sdwan,Platform,NX-OS feature activation,-,,,,,,,
 iosxe_sdwan,Platform,IOS XR hierarchy,-,,,,,,,
 iosxe_sdwan,Platform,EOS extensions,-,,,,,,,
@@ -636,14 +636,14 @@ iosxe_sdwan,Interfaces,ATM PVCs,H,cEdge qualified CLI guide (documented),109,,,,
 iosxe_sdwan,Interfaces,Frame Relay,H,cEdge qualified CLI guide (documented),131,,,,,iosxe-sdwan-frame-relay-dlci
 iosxe_sdwan,Interfaces,DSL controllers,H,cEdge qualified CLI guide (documented),202,,,,,iosxe-sdwan-vdsl-auto
 iosxe_sdwan,Interfaces,Vehicle power management,H,cEdge qualified CLI guide (documented),141,,,,,iosxe-sdwan-ignition-delay
-iosxe_sdwan,Services,Voice and SIP,C,cEdge qualified CLI guide (documented),211,,,,,
-iosxe_sdwan,Services,Application hosting,C,cEdge qualified CLI guide (documented),108,,,,,
-iosxe_sdwan,Services,TLS inspection,C,cEdge qualified CLI guide (documented),205,,,,,
-iosxe_sdwan,SD-WAN,Application optimization,C,cEdge qualified CLI guide (documented),107,,,,,
-iosxe_sdwan,SD-WAN,Service insertion,C,cEdge qualified CLI guide (documented),201,,,,,
-iosxe_sdwan,SD-WAN,Endpoint tracking,C,cEdge qualified CLI guide (documented),209,,,,,
-iosxe_sdwan,SD-WAN,Underlay transport limits,C,cEdge qualified CLI guide (documented),195,,,,,
-iosxe_sdwan,SD-WAN,Device identity and location,C,cEdge qualified CLI guide (documented),207,,,,,
+iosxe_sdwan,Services,Voice and SIP,C,cEdge qualified CLI guide (documented),211,,,,,iosxe-sdwan-voice-outbound
+iosxe_sdwan,Services,Application hosting,C,cEdge qualified CLI guide (documented),108,,,,,iosxe-sdwan-iox-enable
+iosxe_sdwan,Services,TLS inspection,C,cEdge qualified CLI guide (documented),205,,,,,iosxe-sdwan-tls-proxy-floor
+iosxe_sdwan,SD-WAN,Application optimization,C,cEdge qualified CLI guide (documented),107,,,,,iosxe-sdwan-tcp-optimize
+iosxe_sdwan,SD-WAN,Service insertion,C,cEdge qualified CLI guide (documented),201,,,,,iosxe-sdwan-service-vrf-chain
+iosxe_sdwan,SD-WAN,Endpoint tracking,C,cEdge qualified CLI guide (documented),209,,,,,iosxe-sdwan-tracking-ip iosxe-sdwan-tracking-tcp
+iosxe_sdwan,SD-WAN,Underlay transport limits,C,cEdge qualified CLI guide (documented),195,,,,,iosxe-sdwan-tunnel-cap iosxe-sdwan-tunnel-hello
+iosxe_sdwan,SD-WAN,Device identity and location,C,cEdge qualified CLI guide (documented),207,,,,,iosxe-sdwan-system-location
 nxos,System,Hostname,V,,,hostname-SITE2 hostname-a9 hostname-edge-01,,,,
 nxos,System,Domain and resolver,V,,,resolver-0 resolver-1,nxos-system-domain-resolver,,,
 nxos,System,Banners,V,,,banner-login banner-motd,nxos-system-banner,,,

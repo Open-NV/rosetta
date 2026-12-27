@@ -18,6 +18,7 @@ from . import (
     route_map,
     sdwan,
     sonic,
+    sonic_vxlan,
     xr_gateway,
 )
 from .bgp import PEER_ACTIVATION, network_line, render_families, render_vrf_families
@@ -264,7 +265,7 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters):
+def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays):
     result = {}
     if filters:
         filter_native.render("sonic", filters, result)
@@ -317,6 +318,18 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters):
             result.setdefault("BGP_NEIGHBOR", {})["default|" + peer["address"]] = {
                 "asn": str(peer["config"]["remote-as"])
             }
+    if vxlan := overlays.get("vxlan"):
+        typed = sonic_vxlan.from_candidate(
+            vxlan,
+            vrfs=tuple((row["config"]["name"], row["config"].get("vni")) for row in vrfs),
+            vlans=tuple(row["vlan-id"] for row in vlans),
+            vlan_vrf=tuple(
+                (row["name"], row["config"]["vrf"])
+                for row in interfaces
+                if row["name"].startswith("Vlan") and "vrf" in row["config"]
+            ),
+        )
+        result = sonic_vxlan.render(typed, result)
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -430,6 +443,8 @@ def translate(platform, candidate):
     lists = device.get("access-lists", {}).get("cli-acl", [])
     if lists and platform not in acl.PROFILES:
         raise ConfigError("Access lists require the source platform")
+    if device.get("overlays", {}).get("vxlan") and platform != "sonic":
+        raise ConfigError("VXLAN overlay is supported only by the SONiC renderer")
     rules = device.get("routing-policy", {})
     relay = device.get("dhcp-relay")
     if relay:
@@ -441,8 +456,17 @@ def translate(platform, candidate):
             ],
         }
     vrfs = device.get("network-instances", {}).get("network-instance", [])
+    if platform != "sonic" and any("vni" in row["config"] for row in vrfs):
+        raise ConfigError("VRF VNI is supported only by the SONiC renderer")
     if platform == "sonic":
-        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []), rules, filters)
+        result = _sonic(
+            *args,
+            vrfs,
+            device.get("vlans", {}).get("member", []),
+            rules,
+            filters,
+            device.get("overlays", {}),
+        )
     elif platform == "vyos":
         result = "".join(
             line + "\n"

@@ -185,9 +185,13 @@ proc readback_line {command expected description} {
             exit 1
         }
         -re $expected {
-            set matched [string trim $expect_out(0,string)]
-            regsub -all {\r} $matched {} matched
+            set matched $expect_out(0,string)
+            set matched [string trim $matched "\r\n"]
             lappend matched_lines $matched
+        }
+        -re {ROSETTA-C8000V# *$} {
+            puts stderr "IOS XE omitted the expected running-config line: $description"
+            exit 1
         }
         timeout { puts stderr "TIMED OUT confirming readback: $description"; exit 124 }
         eof { qemu_failure "running-config readback" }

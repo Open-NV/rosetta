@@ -169,5 +169,437 @@
     "native": "ignition off-timer 180",
     "scope": "Ignition-equipped industrial cEdge with a protected power bench",
     "verification": "Check the preview and verify the observed delay from ignition state transition to controlled shutdown under lab power."
+  },
+  {
+    "id": "iosxe-sdwan-system-location",
+    "feature": "Device identity and location",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Synthetic coordinates represent a lab site in the ocean. No actual branch location is included.",
+    "native": "system\n gps-location latitude 0.125000 longitude -0.125000",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, system mode",
+    "verification": "Confirm the signed longitude and six-digit precision in the Manager preview and device configuration."
+  },
+  {
+    "id": "iosxe-sdwan-system-affinity",
+    "feature": "Controller connections",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "Both group IDs must be allocated on reachable Controllers before pushing an affinity change.",
+    "native": "system\n controller-group-list 3 5",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, control affinity",
+    "verification": "Compare the control connections and OMP peers against group membership before and after removing a group."
+  },
+  {
+    "id": "iosxe-sdwan-tunnel-preference",
+    "feature": "Controller connections",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "This transport competes with another active color. A default or equal preference may change tie breaking.",
+    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   vmanage-connection-preference 3",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, dual transport",
+    "verification": "Compare the chosen Manager connection with the preference of the other live tunnel. Test loss and restoration."
+  },
+  {
+    "id": "iosxe-sdwan-tunnel-cap",
+    "feature": "Underlay transport limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Only one transport is shown. Other transports and redundancy settings can affect the total count.",
+    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   max-control-connections 2",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, control connections",
+    "verification": "Verify control sessions per color with three reachable Controllers and a separate management path."
+  },
+  {
+    "id": "iosxe-sdwan-tunnel-standby",
+    "feature": "Redundancy and topology",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "A separately configured primary path is reachable before this setting is added to the backup.",
+    "native": "sdwan\n interface GigabitEthernet3\n  tunnel-interface\n   last-resort-circuit",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, backup transport",
+    "verification": "Interrupt the primary path and observe backup activation and recovery. Record both transition times."
+  },
+  {
+    "id": "iosxe-sdwan-tunnel-hello",
+    "feature": "Underlay transport limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "These are transport control timers. BFD color timers are configured separately.",
+    "native": "sdwan\n interface GigabitEthernet3\n  tunnel-interface\n   hello-interval 1500\n   hello-tolerance 15",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, tunnel timers",
+    "verification": "Compare received control hello intervals and tolerance with the running configuration and Manager preview."
+  },
+  {
+    "id": "iosxe-sdwan-app-route-bfd",
+    "feature": "Overlay BFD",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html",
+    "assumption": "Both TLOCs must advertise reachable tunnel endpoints. Path MTU discovery also depends on the underlay.",
+    "native": "bfd color mpls\n hello-interval 2000\n pmtu-discovery",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, MPLS color",
+    "verification": "Measure actual BFD session intervals and discovered MTU. Repeat after reducing the supported transit MTU."
+  },
+  {
+    "id": "iosxe-sdwan-bfd-syslog",
+    "feature": "BFD",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html",
+    "assumption": "This toggles alarm handling only. A BFD session and reachable logging target are prerequisites.",
+    "native": "system\n alarms alarm bfd-state-change syslog",
+    "scope": "Managed Catalyst IOS XE 17.6.3 qualification, system alarms",
+    "verification": "Trigger a lab-only session change and compare the alarm, syslog and actual peer state."
+  },
+  {
+    "id": "iosxe-sdwan-tracking-ip",
+    "feature": "Endpoint tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html",
+    "assumption": "The target is synthetic. The example defines the probe only and omits the route attachment.",
+    "native": "endpoint-tracker TEST-PATH\n tracker-type static-route\n endpoint-ip 192.0.2.65\n threshold 150\n multiplier 2\n interval 10",
+    "scope": "Managed Catalyst IOS XE 17.7.1a qualification, static-route probe",
+    "verification": "Check the timer, multiplier and state after the target is made reachable and later withdrawn."
+  },
+  {
+    "id": "iosxe-sdwan-tracking-tcp",
+    "feature": "Endpoint tracking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-tracker.html",
+    "assumption": "An isolated listener supplies the transport response. A successful connection does not prove application health.",
+    "native": "endpoint-tracker TEST-HTTPS\n tracker-type static-route\n endpoint-ip 192.0.2.66 tcp 443\n threshold 200\n interval 10\n multiplier 3\ntrack TEST-HTTPS endpoint-tracker",
+    "scope": "Managed Catalyst IOS XE 17.7.1a qualification, TCP endpoint",
+    "verification": "Compare tracker and track-object states for an accepting endpoint, a refused connection and a timeout."
+  },
+  {
+    "id": "iosxe-sdwan-service-vrf-chain",
+    "feature": "Service insertion",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-service-insertion-commands.html",
+    "assumption": "Service VPN 111 is assumed to exist. This defines a chain without any service instance or traffic policy.",
+    "native": "sdwan\n service-chain FILTER-A\n  service-chain-description branch-filter\n  service-chain-vrf 111",
+    "scope": "Managed Catalyst IOS XE 17.13.1a qualification, chain definition",
+    "verification": "Compare the chain name, description and VRF at both ends. Verify service health before any policy attachment."
+  },
+  {
+    "id": "iosxe-sdwan-tls-proxy-floor",
+    "feature": "TLS inspection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ssl-proxy-commands.html",
+    "assumption": "This profile fragment contains no trustpoint, identity or enable command. It is insufficient to intercept traffic.",
+    "native": "sslproxy\n settings minimum-tls-ver tlsv1.2",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, SSL proxy profile",
+    "verification": "Review the minimum version in the policy preview. Use only authorized synthetic traffic if testing the feature."
+  },
+  {
+    "id": "iosxe-sdwan-tcp-optimize",
+    "feature": "Application optimization",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html",
+    "assumption": "The selected release and service nodes must support TCP optimization. The traffic classification is external.",
+    "native": "sdwan\n appqoe tcpopt enable",
+    "scope": "Managed Catalyst IOS XE 17.3.1a qualification, AppQoE TCP",
+    "verification": "Verify the generated CLI and service-node health before checking counters for an eligible synthetic flow."
+  },
+  {
+    "id": "iosxe-sdwan-iox-enable",
+    "feature": "Application hosting",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-appqoe-commands.html",
+    "assumption": "This is an IOx activation prerequisite only. An app package, virtual interfaces and resources are not supplied.",
+    "native": "iox",
+    "scope": "Managed Catalyst IOS XE 17.5.1a qualification, IOx prerequisite",
+    "verification": "Check IOx status and the remaining CPU and memory allocation on a supported test platform."
+  },
+  {
+    "id": "iosxe-sdwan-l2vpn-vpws",
+    "feature": "L2VPN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-l2vpn-sdwan-commands.html",
+    "assumption": "This fragment defines a point-to-point instance. Remote endpoints, local bridges and VC membership are omitted.",
+    "native": "l2vpn sdwan instance 41 point-to-point",
+    "scope": "Managed Catalyst IOS XE 17.16.1a qualification, point-to-point overlay",
+    "verification": "Verify instance mode in the Manager preview and compare VC identifiers before forwarding any lab frames."
+  },
+  {
+    "id": "iosxe-sdwan-pppoe-access",
+    "feature": "PPPoE and subscribers",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html",
+    "assumption": "An independently provisioned dialer and isolated access concentrator are required. No subscriber secrets are included.",
+    "native": "interface GigabitEthernet0/0/1.201\n encapsulation dot1Q 201\n pppoe enable group global\n pppoe-client dial-pool-number 2",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, VLAN access",
+    "verification": "Verify dot1Q tagging, discovery, pool binding and negotiated addressing against a synthetic subscriber."
+  },
+  {
+    "id": "iosxe-sdwan-voice-outbound",
+    "feature": "Voice and SIP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html",
+    "assumption": "The example matches lab digits only and omits any remote session target or public telephone access.",
+    "native": "dial-peer voice 341 voip\n description LAB-SIP-TEST\n destination-pattern 9341",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, VoIP dial peer",
+    "verification": "Inspect the matched dial peer against a synthetic dial plan on a voice-enabled router. Never route real calls."
+  },
+  {
+    "id": "iosxe-sdwan-sdwan-police",
+    "feature": "Policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Definition only. Attaching it requires a supported local policy and a suitable test interface.",
+    "native": "policy\n policer CAMPUS-IN\n  burst 24000\n  rate 25000000\n  exceed drop",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, local policy definition",
+    "verification": "Check the effective rate, burst and exceed behavior in a controlled throughput test with counters."
+  },
+  {
+    "id": "iosxe-sdwan-console-idle",
+    "feature": "Console and VTY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-line-commands.html",
+    "assumption": "The two fields express minutes and seconds. Keep another management path available during a console test.",
+    "native": "line console 0\n exec-timeout 8 15",
+    "scope": "Managed Catalyst IOS XE 17.10.1a qualification, console idle timeout",
+    "verification": "Verify timeout under an idle session and ensure active session input resets the timer."
+  },
+  {
+    "id": "iosxe-sdwan-icmp-throttle",
+    "feature": "ICMP and path discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "The value is a generation interval. This affects diagnostic traffic and depends on existing control-plane safeguards.",
+    "native": "ip icmp rate-limit unreachable 250",
+    "scope": "Managed Catalyst IOS XE 17.3.1a qualification, ICMP unreachable generation",
+    "verification": "Compare the active rate and inter-message timing for a small isolated sequence of unreachable destinations."
+  },
+  {
+    "id": "iosxe-sdwan-sw-rapid-pvst",
+    "feature": "STP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html",
+    "assumption": "A switching-capable platform and a loop-free lab topology are prerequisites. This changes the global spanning-tree mode.",
+    "native": "spanning-tree mode rapid-pvst",
+    "scope": "Managed Catalyst IOS XE 17.4.1a qualification, LAN switching",
+    "verification": "Confirm the selected mode, instance count and port states for two lab VLANs."
+  },
+  {
+    "id": "iosxe-sdwan-sw-edge",
+    "feature": "STP edge protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-lan-switching.html",
+    "assumption": "The interface is a switchport attached to an isolated endpoint. PortFast on transit connections could introduce a loop.",
+    "native": "interface GigabitEthernet0/1/2\n spanning-tree portfast\n spanning-tree bpduguard enable",
+    "scope": "Managed Catalyst IOS XE 17.5.1a qualification, isolated host-facing port",
+    "verification": "Verify edge transitions and the BPDU guard response using a synthetic BPDU and a controlled port recovery."
+  },
+  {
+    "id": "iosxe-sdwan-sw-lacp",
+    "feature": "LACP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "A matching port channel, member speed and peer are required. The qualified command heading spells channel-group with two consecutive n characters.",
+    "native": "interface GigabitEthernet0/1/2\n lacp port-priority 24576\n channel-group 21 mode active",
+    "scope": "Managed Catalyst IOS XE 17.6.1a qualification, physical member",
+    "verification": "Verify the group identifier, actor priority, selected member and forwarding state on both peers."
+  },
+  {
+    "id": "iosxe-sdwan-sw-access",
+    "feature": "Access VLAN",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "VLAN 211 must be active and the port must support Layer 2 operation under the selected Manager device profile.",
+    "native": "interface GigabitEthernet0/1/3\n switchport mode access\n switchport access vlan 211",
+    "scope": "Managed Catalyst IOS XE 17.4.1a qualification, switchport role",
+    "verification": "Verify untagged ingress classification and ensure the test port is outside trunk negotiation."
+  },
+  {
+    "id": "iosxe-sdwan-sw-svi",
+    "feature": "VLAN database",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "This is a VLAN and SVI fragment before service-VPN assignment. The interface name differs from platforms using routed subinterfaces.",
+    "native": "vlan 211\ninterface Vlan211\n ip address 192.0.2.1 255.255.255.0",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, switching-capable edge",
+    "verification": "Confirm VLAN creation and SVI readback. Test line protocol again after adding one active member port."
+  },
+  {
+    "id": "iosxe-sdwan-system-eem-manual",
+    "feature": "Event automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-event-commands.html",
+    "assumption": "Manual invocation is intentionally omitted. The applet contains a single diagnostic action.",
+    "native": "event manager applet LAB-MANUAL\n event none\n action 1.0 syslog msg \"LAB-MANUAL-START\"",
+    "scope": "Managed Catalyst IOS XE 17.7.1a qualification, EEM applet",
+    "verification": "Confirm registration and one message for each authorized manual invocation in the test lab."
+  },
+  {
+    "id": "iosxe-sdwan-system-transport",
+    "feature": "Licensing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-smart-licensing.html",
+    "assumption": "This is a reference fragment only. It may change outbound reporting on a connected router. No tokens or identity data are included.",
+    "native": "license smart transport smart",
+    "scope": "Managed Catalyst IOS XE 17.5.1a qualification, Smart Licensing",
+    "verification": "Compare the selected transport in an offline preview. Leave enrollment and vendor communication disabled for isolated lab tests."
+  },
+  {
+    "id": "iosxe-sdwan-system-preview",
+    "feature": "Configuration transactions",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "This input deliberately ends before commit. Manager control can restrict local changes.",
+    "native": "config-transaction\n ip name-server 192.0.2.53",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, pending changes",
+    "verification": "Confirm the DNS change appears only in the pending candidate, discard the transaction and verify the running state is unchanged."
+  },
+  {
+    "id": "iosxe-sdwan-sw-age",
+    "feature": "Bridging and FDB",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "This is the global dynamic MAC aging interval for a switching-capable router. Static entries have separate behavior.",
+    "native": "mac address-table aging-time 480",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, LAN switching",
+    "verification": "Observe dynamic learning and expiry on an isolated bridge with one silent test endpoint."
+  },
+  {
+    "id": "iosxe-sdwan-discovery-cdp",
+    "feature": "CDP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Scope is global. Actual advertisements depend on interface-level controls. Keep discovery confined to lab links.",
+    "native": "cdp run",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, discovery",
+    "verification": "Compare the global state and two interface overrides before observing the advertised neighbor."
+  },
+  {
+    "id": "iosxe-sdwan-dns-forward",
+    "feature": "DNS proxy and forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Server activation is independent of upstream resolver and client reachability settings. No external clients are authorized.",
+    "native": "ip dns server",
+    "scope": "Managed Catalyst IOS XE 17.2.1r qualification, DNS service",
+    "verification": "Confirm Manager support and verify a synthetic local record and upstream negative response on an isolated link."
+  },
+  {
+    "id": "iosxe-sdwan-ip-tuple-hash",
+    "feature": "ECMP and hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "The example selects the flow key. It does not create equal-cost paths or establish any distribution guarantee.",
+    "native": "sdwan\n ip load-sharing algorithm ip-and-ports",
+    "scope": "Managed Catalyst IOS XE 17.8.1a qualification, SD-WAN hashing",
+    "verification": "Check the algorithm and compare a fixed flow with multiple transport port pairs across equal paths."
+  },
+  {
+    "id": "iosxe-sdwan-ip-nd",
+    "feature": "Neighbor discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "The port is assumed to be IPv6-enabled. A separate DHCPv6 service supplies any additional parameters.",
+    "native": "interface GigabitEthernet0/0/2\n ipv6 nd prefix 2001:db8:34::/64\n ipv6 nd other-config-flag",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, IPv6 LAN",
+    "verification": "Inspect the advertised prefix, other-configuration flag and host behavior in the lab."
+  },
+  {
+    "id": "iosxe-sdwan-ip-dhcp6",
+    "feature": "DHCPv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "A stateless options pool is assumed. The interface attachment and address-assignment policy are outside the fixture.",
+    "native": "ipv6 dhcp pool LAB-V6\n dns-server 2001:db8:53::1\n domain-name branch.example",
+    "scope": "Managed Catalyst IOS XE 17.7.1a qualification, DHCPv6 pool",
+    "verification": "Check pool options in the Manager preview and compare the DNS address and domain received by an attached test client."
+  },
+  {
+    "id": "iosxe-sdwan-ip-ipv6",
+    "feature": "Global IPv6 unicast routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
+    "assumption": "The global prerequisite does not create any RIPng process, tenant network or usable IPv6 path.",
+    "native": "ipv6 unicast-routing",
+    "scope": "Managed Catalyst IOS XE 17.8.1a qualification, forwarding prerequisite",
+    "verification": "Verify the forwarding setting and independent VRF routes before testing IPv6 transit."
+  },
+  {
+    "id": "iosxe-sdwan-ip-rp",
+    "feature": "PIM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "This candidate RP requires PIM and a reachable bootstrap router within the same VPN.",
+    "native": "ip pim vrf 21 rp-candidate GigabitEthernet4 interval 30 priority 7",
+    "scope": "Managed Catalyst IOS XE 17.5.1a qualification, VRF candidate RP",
+    "verification": "Compare the selected RP and advertised priority in VPN 21. Check that unrelated VPNs do not import the mapping."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-autonomous-system",
+    "feature": "Instance and AS",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "This tests the process identity and log switch without creating peers or injecting routes.",
+    "native": "router bgp 64532\n bgp log-neighbor-changes",
+    "scope": "Managed Catalyst IOS XE 17.2.1r qualification, BGP instance",
+    "verification": "Compare the AS number in preview and active state. Verify neighbor logging only after establishing an isolated peer."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-restart",
+    "feature": "Timers and restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Peer capabilities and the independent OMP restart behavior matter during control-plane disruption.",
+    "native": "router bgp 64532\n bgp graceful-restart",
+    "scope": "Managed Catalyst IOS XE 17.2.1r qualification, graceful restart",
+    "verification": "Verify the negotiated capability and stale-route lifecycle during an isolated BGP restart."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-peer-timers",
+    "feature": "Timers and restart",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "The configured peer may negotiate a lower hold time. A separate path must reach the peer.",
+    "native": "router bgp 64532\n neighbor 192.0.2.2 remote-as 64533\n neighbor 192.0.2.2 timers 15 45",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, peer timers",
+    "verification": "Check configured timers and negotiated hold time on each end. Observe expiry with keepalives withheld."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-hop-limit",
+    "feature": "Session protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Requires valid underlay reachability to a loopback peer. Multihop alone provides no session authentication.",
+    "native": "router bgp 64532\n neighbor 192.0.2.9 remote-as 64533\n neighbor 192.0.2.9 ebgp-multihop 2",
+    "scope": "Managed Catalyst IOS XE 17.4.1a qualification, multihop eBGP",
+    "verification": "Check successful peering at the expected distance. Verify that unreachable endpoints fail without installing routes."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-med",
+    "feature": "Path selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "This changes route selection across neighboring autonomous systems. Use otherwise comparable lab advertisements.",
+    "native": "router bgp 64532\n bgp always-compare-med",
+    "scope": "Managed Catalyst IOS XE 17.2.1r qualification, MED comparison",
+    "verification": "Compare the selected path and decision reason with two different neighboring AS numbers and MEDs."
+  },
+  {
+    "id": "iosxe-sdwan-bgp-max",
+    "feature": "Prefix limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "The service VPN must exist. Confirm that this release qualifies the warning-only option independently of the base command.",
+    "native": "router bgp 64532\n address-family ipv4 unicast vrf 41\n  neighbor 192.0.2.10 remote-as 64533\n  neighbor 192.0.2.10 maximum-prefix 200 80 warning-only\n exit-address-family",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, IPv4 peer cap",
+    "verification": "Test counts below, at and above the warning threshold and observe the peer state above the maximum."
+  },
+  {
+    "id": "iosxe-sdwan-policy-local-filter",
+    "feature": "Localized policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "An unattached policy fragment, with the default action left for review. A production default could affect unrelated traffic.",
+    "native": "policy\n access-list LAB-EGRESS\n  sequence 25\n   match\n    destination-ip 198.51.100.50/32\n   action drop\n    log",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, localized ACL",
+    "verification": "Preview the destination match and action. With a complete test policy inspect counters for both a matching and a nonmatching packet."
+  },
+  {
+    "id": "iosxe-sdwan-policy-tag-count",
+    "feature": "Central data policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Tag instances and VPN list membership must be defined in the controller. This is a policy definition without activation.",
+    "native": "policy\n data-policy LAB-EDGE\n  vpn-list BRANCHES\n   sequence 40\n    match\n     source-tag-instance LOW\n     destination-tag-instance HIGH\n    action accept\n     count LAB-LOW-HIGH",
+    "scope": "Managed Catalyst IOS XE 17.9.1a qualification, tagged data policy",
+    "verification": "Check the generated policy sent to each edge and verify the counter increments only for the intended tag combination."
+  },
+  {
+    "id": "iosxe-sdwan-policy-icmp",
+    "feature": "Active probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "No schedule is present. A lab responder and the correct source routing context are required for operation.",
+    "native": "ip sla 71\n icmp-echo 198.51.100.71",
+    "scope": "Managed Catalyst IOS XE 17.4.1a qualification, unscheduled IP SLA",
+    "verification": "Verify that the operation exists but is inactive before scheduling. Confirm source and target in the lab."
+  },
+  {
+    "id": "iosxe-sdwan-l3-pbr",
+    "feature": "Policy-based routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "The referenced route map and subinterface already exist. An ingress binding can change forwarding for the entire subnet.",
+    "native": "interface GigabitEthernet2.210\n ip policy route-map LAB-PBR",
+    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, ingress route map",
+    "verification": "Verify the binding and matched versus unmatched next hops in the correct routing table."
+  },
+  {
+    "id": "iosxe-sdwan-qos-scheduling",
+    "feature": "Shaping and scheduling",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "This defines the class shaper only. A supported egress attachment and appropriate queue structure are prerequisites.",
+    "native": "policy-map LAB-ACCESS\n class class-default\n  shape average 50000000",
+    "scope": "Managed Catalyst IOS XE 17.2.1r qualification, class-default shaper",
+    "verification": "Compare actual egress rate and queue drops under controlled synthetic load in a separate physical lab."
+  },
+  {
+    "id": "iosxe-sdwan-qos-control",
+    "feature": "Control-plane policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html",
+    "assumption": "The named policy and eligible platform must be validated. This is the interface form of the managed command.",
+    "native": "interface GigabitEthernet2\n control-plane input LAB-PUNT",
+    "scope": "Managed Catalyst IOS XE 17.9.1a qualification, interface control input",
+    "verification": "Review the policy attachment and control packet counters. Verify routing traffic still reaches the control plane."
   }
 ]

@@ -398,6 +398,34 @@ module opennv-rosetta {
         }
       }
     }
+    container overlays {
+      container vxlan {
+        description
+          "SONiC VXLAN and EVPN mapping inputs. VLAN/VNI and VRF/VNI
+           relationships are intentionally represented separately.";
+        list tunnel {
+          key "name";
+          max-elements 2;
+          leaf name { type identifier; }
+          leaf source-ip { type ip-literal; mandatory true; }
+          leaf destination-ip { type ip-literal; }
+          leaf ttl-mode { type enumeration { enum uniform; enum pipe; } }
+        }
+        list vlan-vni {
+          key "tunnel map-name";
+          leaf tunnel { type leafref { path "../../tunnel/name"; } }
+          leaf map-name { type identifier; }
+          leaf vlan { type uint16 { range "2..4094"; } mandatory true; }
+          leaf vni { type uint32 { range "1..16777215"; } mandatory true; }
+        }
+        list nvo {
+          key "name";
+          max-elements 1;
+          leaf name { type identifier; }
+          leaf source-vtep { type leafref { path "../../tunnel/name"; } mandatory true; }
+        }
+      }
+    }
     container interfaces {
       list interface {
         key "name";
