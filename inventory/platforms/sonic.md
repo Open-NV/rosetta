@@ -146,7 +146,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | P | [local-readback 356](#source-356) · [local-readback 366](#source-366) · [local-readback 367](#source-367) · [local-readback 368](#source-368) · [local-readback 369](#source-369) | — | [Strict 5](../../fixtures/research/sonic.json#L1207) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | [local-readback 247](#source-247) | — | [Inspect 1](../../fixtures/research/sonic.json#L472) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | [local-readback 248](#source-248) · [local-readback 249](#source-249) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | [local-readback 248](#source-248) · [local-readback 249](#source-249) · [local-readback 382](#source-382) · [local-readback 383](#source-383) · [local-readback 384](#source-384) · [local-readback 385](#source-385) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
@@ -1323,3 +1323,27 @@ sonic-bgp-af-route-reflector-client-ipv4. Exact supplied rows and field types. N
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-gateway-9/sonic-bgp-af-route-reflector-client-ipv6.json)
 
 sonic-bgp-af-route-reflector-client-ipv6. Exact supplied rows and field types. No peer, daemon or forwarding evidence.
+
+### Source 382
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-nat-4/sonic-nat44-two-protocols.json)
+
+sonic-nat44-two-protocols. Exact supplied rows and field types. No service or forwarding evidence.
+
+### Source 383
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-nat-4/sonic-nat44-pool-pat.json)
+
+sonic-nat44-pool-pat. Exact supplied rows and field types. No service or forwarding evidence.
+
+### Source 384
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-nat-4/sonic-nat44-disabled-timeouts.json)
+
+sonic-nat44-disabled-timeouts. Exact supplied rows and field types. No service or forwarding evidence.
+
+### Source 385
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-nat-4/sonic-nat44-twice-id.json)
+
+sonic-nat44-twice-id. Exact supplied rows and field types. No service or forwarding evidence.

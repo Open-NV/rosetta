@@ -97,3 +97,21 @@ The [gateway and BGP campaign](campaign-gateway-9.json) adds four VRRP rows and 
 bash lab/sonic/run.sh campaign lab/sonic/campaign-gateway-9.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-gateway-9.json
 ```
+
+## NAT44
+
+The [four NAT candidates](campaign-nat-4.json) exercise TCP and UDP service
+translations, an address pool with source port overload, explicit disabled
+timeouts, and a source/destination pair with a shared twice NAT ID.
+[All four](../../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json)
+returned the supplied rows with exact values and field types. The isolated
+database does not run the NAT service or exercise packets. The pool has
+no ACL and could select every host if activated. See the [policy checks](../../docs/nat44.md).
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-nat-4.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-nat-4.json
+```
+
+The initial probe and eight subsequent runs total 186 distinct cases.
+184 matched exactly. The original two type mismatches are still recorded.

@@ -25,7 +25,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Hostname | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-hostname) | [Vector 3](../../fixtures/typed/iosxe.json#L1625) | Short name, FQDN, case, escaped labels, replace and default |
+| Hostname | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-hostname) | [Vector 3](../../fixtures/typed/iosxe.json#L1625) | Short name, FQDN, case, escaped labels, replace and default |
 | Domain and resolver | V | — | [Path](../schema/search.md#match-iosxe-domain-and-resolver) | [Vector 2](../../fixtures/typed/iosxe.json#L1664) · [Strict 1](../../fixtures/research/iosxe.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
 | Banners | V | — | [Path](../schema/search.md#match-iosxe-banners) | [Vector 2](../../fixtures/typed/iosxe.json#L1721) · [Strict 1](../../fixtures/research/iosxe.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Path](../schema/search.md#match-iosxe-clock) | [Strict 1](../../fixtures/research/iosxe.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
@@ -76,7 +76,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Ethernet identity | V | — | [Path](../schema/search.md#match-iosxe-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe.json#L2045) | Aliases, slot/port/lane, description, subinterface naming and ranges |
-| Administrative state | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-administrative-state) | [Vector 2](../../fixtures/typed/iosxe.json#L2102) | Shutdown, no shutdown, disable, absence, inherited defaults |
+| Administrative state | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-administrative-state) | [Vector 2](../../fixtures/typed/iosxe.json#L2102) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-iosxe-frame-size) | [Vector 3](../../fixtures/typed/iosxe.json#L1988) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Media type, DOM, laser controls, FEC, polarity and signal loss |
@@ -87,7 +87,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 1](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Inspect 1](../../fixtures/research/iosxe.json#L654) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
-| Loopback | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L976) | Numbered, host routes, secondary addresses, VRF, source use |
+| Loopback | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L976) | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L1081) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | [vendor-pass 12](#source-12) · [caveat 13](#source-13) · [documented 90](#source-90) | [Path](../schema/search.md#match-iosxe-802-1q-subinterfaces) | [Vector 4](../../fixtures/typed/iosxe.json#L1257) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | [documented 91](#source-91) | [Path](../schema/search.md#match-iosxe-qinq-and-evc) | [Vector 1](../../fixtures/typed/iosxe.json#L1345) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
@@ -134,10 +134,10 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | V | [documented 58](#source-58) | [Path](../schema/search.md#match-iosxe-global-ipv4-routing) | [Vector 2](../../fixtures/typed/iosxe.json#L1205) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | V | [documented 59](#source-59) | [Path](../schema/search.md#match-iosxe-global-ipv6-unicast-routing) | [Vector 2](../../fixtures/typed/iosxe.json#L1231) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe.json#L2140) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxe.json#L2140) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | — | [Path](../schema/search.md#match-iosxe-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe.json#L2203) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxe-neighbor-discovery) | [Strict 6](../../fixtures/research/iosxe.json#L1214) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2245) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2245) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-dhcp-server) | [Strict 1](../../fixtures/research/iosxe.json#L633) · [Inspect 1](../../fixtures/research/iosxe.json#L626) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L3219) · [Strict 1](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | [Path](../schema/search.md#match-iosxe-dhcpv6) | [Inspect 1](../../fixtures/research/iosxe.json#L640) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -156,7 +156,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Static routes | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2403) · [Strict 1](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [local-incomplete 229](#source-229) · [local-incomplete 317](#source-317) · [local-incomplete 381](#source-381) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2403) · [Strict 1](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Inspect 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L689) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 1](../../fixtures/research/iosxe.json#L696) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
@@ -381,3 +381,9 @@ All 13 inputs returned expected prompts. The first hostname readback timed out. 
 **local-incomplete** · [Catalyst 8000V 17.18.5 trial 3](../../fixtures/captures/iosxe/c8000v-trial-3/result.json)
 
 All 13 input prompts matched. The running-config response did not contain an exact hostname match. Three later queries did not run.
+
+### Source 381
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 trial 4](../../fixtures/captures/iosxe/c8000v-trial-4/result.json)
+
+All 13 input prompts matched. The first hostname response contained an unexpected line after the command echo. Zero verified lines. Three queries did not run.

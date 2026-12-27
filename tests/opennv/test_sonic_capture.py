@@ -144,7 +144,9 @@ RESEARCH = json.loads((ROOT / "lab/sonic/campaign-research-21.json").read_text()
 FRR = json.loads((ROOT / "lab/sonic/campaign-frr-26.json").read_text())
 PROFILES = json.loads((ROOT / "lab/sonic/campaign-services-5.json").read_text())
 GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
+NAT44 = json.loads((ROOT / "lab/sonic/campaign-nat-4.json").read_text())
 CAMPAIGNS = [
+    (NAT44, 4, 0),
     (GATEWAY, 9, 0),
     (PROFILES, 5, 0),
     (FRR, 26, 0),
@@ -254,6 +256,6 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 182
-    assert sum(row["status"] == "passed" for row in results) == 180
+    assert len(results) == len({row["case_id"] for row in results}) == 186
+    assert sum(row["status"] == "passed" for row in results) == 184
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)

@@ -66,3 +66,26 @@ def test_trial_3_records_hostname_readback_miss_without_raw_serial_output():
     assert "No running-config line" in result["limitations"]
     candidate = parse("iosxe", source)
     assert parse("iosxe", translate("iosxe", candidate)) == candidate
+
+
+def test_trial_4_unexpected_line_is_not_a_verified_readback():
+    trial = TRIAL.with_name("c8000v-trial-4")
+    result = json.loads((trial / "result.json").read_text())
+    prior = json.loads((TRIAL_3 / "result.json").read_text())
+    assert result["image_sha512"] == prior["image_sha512"]
+    assert result["runner_commit"] == "806bd82ee1991cb22cd7096e4b978a7dc888f63a"
+    assert (trial / "input.cfg").read_bytes() == (TRIAL_3 / "input.cfg").read_bytes()
+    assert result["commands"] == prior["commands"]
+    assert result["evidence"] == "incomplete"
+    assert result["readback"] == {
+        "command": "show running-config | include hostname",
+        "outcome": "unexpected-response-line",
+        "timeout_seconds": 300,
+        "serial_response_received": True,
+        "echo_lines": 1,
+        "response_lines": 1,
+        "matched_lines": 0,
+        "required_lines": 1,
+        "verified_lines": [],
+    }
+    assert not (trial / "running-readback.cfg").exists()

@@ -58,3 +58,7 @@ For a complete device, run `require_resolved(candidate)` before rendering.
 This rejects a missing ACL, NAT pool or modeled interface reference.
 For EOS, separately confirm the service profile attachment on the intended
 tunnel. Preserving a profile definition alone provides no attachment.
+
+The isolated image returned [four additional exact database matches](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json).
+These cover a TCP/UDP pair, a pool binding, administrative disable with timeouts,
+and a twice NAT pair. None exercised conntrack, dynamic allocations or forwarding.

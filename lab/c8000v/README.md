@@ -57,3 +57,13 @@ The third trial used a runner designed to issue four queries, one each for hostn
 Trial 3 reached the privileged prompt and all 13 configuration commands returned their expected prompts. The first readback query received a serial response but did not match the required hostname line. No readback lines were verified and the remaining three queries did not run. Its allowlisted result and synthetic input are recorded in [trial 3](../../fixtures/captures/iosxe/c8000v-trial-3/result.json) and [input.cfg](../../fixtures/captures/iosxe/c8000v-trial-3/input.cfg). No raw serial output was exported.
 
 The runner now omits leading `^` anchors from its `include` and `section` filters. Readback matching accepts only harmless ANSI SGR styling and trailing horizontal whitespace; leading indentation and configuration text stay exact. It excludes only an exact command echo, permits the two known running-config preamble forms, then requires every expected config line in order and rejects any other nonempty response line, including console log text. For the VRF section it permits one exact ` !` separator after the VRF parent and requires one ` exit-address-family` footer after the expected IPv4 address-family line. The final privileged prompt is anchored at the start and required before a response is complete. Mismatch diagnostics contain only the static query label, a reason code, and line counts. Synthetic console tests cover styled/padded lines, non-SGR controls, command echo, logs, repetition, missing lines, order, VRF separators/footers, and prompt anchoring. Trial 3 did not establish the cause, and the revised parser still needs a fresh guest run.
+
+## Fourth trial
+
+[Trial 4](../../fixtures/captures/iosxe/c8000v-trial-4/result.json) used the
+unanchored hostname filter on the same verified disk. The console returned
+the expected prompts for all 13 inputs. The query had one recognized echo
+and one unexpected nonempty response line. The runner stopped without
+matching any running configuration. No raw response is in the repository,
+so the counters cannot distinguish a console event from a different CLI
+response. The other three queries did not run. The guest was removed.

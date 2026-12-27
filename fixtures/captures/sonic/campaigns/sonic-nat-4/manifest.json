@@ -1,0 +1,32 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-nat-4",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-nat44-two-protocols",
+      "status": "passed",
+      "input_sha256": "cdc3d24e9946e23bb9c351ce29a9df830801587600fdc56302e34e458eba6299"
+    },
+    {
+      "case_id": "sonic-nat44-pool-pat",
+      "status": "passed",
+      "input_sha256": "74d925cb3d995061bf663b1095b03e1fbce3f28976f74be9a551983ea1eb7542"
+    },
+    {
+      "case_id": "sonic-nat44-disabled-timeouts",
+      "status": "passed",
+      "input_sha256": "93801f91580f34ff7247f4c0a7d940ee26eaa63383c3125b23e8d46e013e71fe"
+    },
+    {
+      "case_id": "sonic-nat44-twice-id",
+      "status": "passed",
+      "input_sha256": "e827f0fb46ef1f9a1682d5f1714d7ccebc850cb7ece98ccb043041dbd9ee3539"
+    }
+  ]
+}
