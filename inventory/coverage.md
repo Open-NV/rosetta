@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [113](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 38 | 0 | 31 |
-| iosxe | [125](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 36 | 0 | 34 |
-| iosxe_sdwan | [135](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
-| nxos | [120](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
-| iosxr | [86](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 20 | 31 |
-| eos | [103](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 35 | 0 | 40 |
+| ios | [117](../fixtures/typed/ios.json) | [54](../fixtures/research/ios.json) | 38 | 0 | 31 |
+| iosxe | [130](../fixtures/typed/iosxe.json) | [54](../fixtures/research/iosxe.json) | 36 | 0 | 34 |
+| iosxe_sdwan | [138](../fixtures/typed/iosxe_sdwan.json) | [52](../fixtures/research/iosxe_sdwan.json) | 42 | 0 | 25 |
+| nxos | [123](../fixtures/typed/nxos.json) | [51](../fixtures/research/nxos.json) | 36 | 0 | 28 |
+| iosxr | [89](../fixtures/typed/iosxr.json) | [52](../fixtures/research/iosxr.json) | 18 | 21 | 31 |
+| eos | [106](../fixtures/typed/eos.json) | [51](../fixtures/research/eos.json) | 36 | 0 | 40 |
 | sonic | [82](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 36 | 0 | 40 |
-| vyos | [63](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 29 | 0 | 38 |
+| vyos | [66](../fixtures/typed/vyos.json) | [52](../fixtures/research/vyos.json) | 30 | 0 | 38 |
 
 ## ios
 
@@ -251,7 +251,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Case | Topic | Typed coverage | Reference |
 |---|---|---|---|
 | iosxr-interface-ipv4 | interfaces | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
-| iosxr-subinterface-dot1q | interfaces-vlan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
+| iosxr-subinterface-dot1q | interfaces-vlan | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=100) |
 | iosxr-prefix-set | routing-policy-prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-route-policy | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-bgp-neighbor-policy | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
@@ -336,7 +336,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-logging | syslog | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-sflow | sflow | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-qos-trust-dscp | qos-dscp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
-| eos-routed-subinterface | routed-subinterface | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-routed-subinterface | routed-subinterface | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-macsec-static-sak-xpn | macsec-static-sak | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-v4-exact-order | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
 | eos-v4-ge-le-range | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
@@ -419,7 +419,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Case | Topic | Typed coverage | Reference |
 |---|---|---|---|
 | vyos-ethernet-ipv4 | ethernet-ipv4 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-vlan-subinterface | vlan-subinterface | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
+| vyos-vlan-subinterface | vlan-subinterface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
 | vyos-bond-lacp | bond-lacp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
 | vyos-bridge-vlan-aware | bridge-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
 | vyos-vrf-interface | vrf-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |

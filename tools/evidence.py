@@ -33,6 +33,8 @@ VECTOR_FEATURE = {
     "fec": "Optics and PHY",
     "lanes": "Breakout and lanes",
     "vrf": "VRF and route leaking",
+    "dot1q": "802.1Q subinterfaces",
+    "qinq": "QinQ and EVC",
     "access": "Access VLAN",
     "vlan": "VLAN database",
     "trunk": "Trunk VLANs",

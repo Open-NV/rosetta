@@ -610,6 +610,52 @@ def vectors(platform):
                     ("" if enabled else "no ") + command,
                     system={"config": {key: enabled}},
                 )
+    if platform != "sonic":
+        for vlan, unit in ((1, 1), (120, 221), (4094, 4094)):
+            tag = {"outer-id": vlan}
+            name = port + "." + str(vlan if platform == "vyos" else unit)
+            desc = "tenant-A"
+            if platform == "vyos":
+                cmd = f"set interfaces ethernet {port} vif {vlan} description {desc}"
+            else:
+                keyword = "encapsulation dot1q vlan" if platform == "eos" else "encapsulation dot1Q"
+                cmd = f"interface {name}\n {keyword} {vlan}\n description {desc}"
+            yield case(
+                f"dot1q-{vlan}",
+                cmd,
+                interfaces={
+                    "interface": [
+                        {"name": name, "config": {"name": name, "dot1q": tag, "description": desc}}
+                    ]
+                },
+            )
+        if platform in ("ios", "iosxe"):
+            name = port + ".23"
+            yield case(
+                "dot1q-native",
+                f"interface {name}\n encapsulation dot1q 120 native",
+                interfaces={
+                    "interface": [
+                        {
+                            "name": name,
+                            "config": {"name": name, "dot1q": {"outer-id": 120, "native": True}},
+                        }
+                    ]
+                },
+            )
+        if platform == "iosxe":
+            yield case(
+                "qinq-specific",
+                f"interface {name}\n encapsulation dot1q 120 second-dot1q 47",
+                interfaces={
+                    "interface": [
+                        {
+                            "name": name,
+                            "config": {"name": name, "dot1q": {"outer-id": 120, "inner-id": 47}},
+                        }
+                    ]
+                },
+            )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

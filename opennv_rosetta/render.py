@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import acl, filter_native, management, ospf, policy, route_map, sdwan, sonic
+from . import acl, encapsulation, filter_native, management, ospf, policy, route_map, sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -80,6 +80,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         lines.append("interface " + row["name"])
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
+        if "dot1q" in cfg:
+            lines.append(encapsulation.render(os, cfg))
         lines.extend(acl.attachments(os, cfg))
         for action in ("transmit", "receive"):
             if "lldp-" + action in cfg:
@@ -204,11 +206,16 @@ def _vyos(system, interfaces, vlans, routing):
         lines.append(f"set service ntp server {server}{suffix}")
     for row in interfaces:
         name = row["name"]
-        if name != "lo" and not re.fullmatch("(eth|lan)[0-9]+", name):
-            raise ConfigError("Unmapped VyOS interface name")
-        kind = "loopback" if name == "lo" else "ethernet"
-        base = f"set interfaces {kind} {name}"
         cfg = row["config"]
+        if "dot1q" in cfg:
+            base = encapsulation.vyos_base(name, cfg)
+            if set(cfg) == {"name", "dot1q"}:
+                lines.append(base)
+        else:
+            if name != "lo" and not re.fullmatch("(eth|lan)[0-9]+", name):
+                raise ConfigError("Unmapped VyOS interface name")
+            kind = "loopback" if name == "lo" else "ethernet"
+            base = f"set interfaces {kind} {name}"
         if "description" in cfg:
             lines.append(f"{base} description '{cfg['description']}'")
         for key in ("vrf", "mtu"):

@@ -839,7 +839,27 @@
     "native_sha256": "607bd9498f94c2937caccf78c6022b7f283b9ba67cf70e94fe32119e7429968c",
     "statements": 2,
     "syntax_sha256": "dfd072f484e79253e6f5938238b8b2a88f18016f5176fbb677fc062f76b18638",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "description": "lab tenant VLAN",
+                "dot1q": {
+                  "outer-id": 120
+                },
+                "name": "eth1.120"
+              },
+              "name": "eth1.120"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-vrf-interface": {
     "native_sha256": "bde7541aa04d99677cc93d0f9b834daf43edd48021a614d1bcc7a39a65e8b982",

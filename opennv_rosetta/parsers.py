@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import acl, filter_native, management, ospf, sdwan, sonic
+from . import acl, encapsulation, filter_native, management, ospf, sdwan, sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -288,6 +288,8 @@ class Projection:
                 lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
             ):
                 assign(cfg, "lldp-" + lldp[2], not lldp[1])
+            elif tags := encapsulation.cli(os, line):
+                assign(cfg, "dot1q", tags)
             elif binding := acl.attachment(os, line):
                 append(cfg, "access-group", binding)
             elif attachment := ospf.attachment(os, line):
@@ -516,6 +518,14 @@ class Projection:
                     and name != "lo"
                 ):
                     return False
+                if len(tail) >= 2 and tail[0] == "vif":
+                    if kind != "ethernet" or not re.fullmatch("[1-9][0-9]{0,3}", tail[1]):
+                        return False
+                    name += "." + tail[1]
+                    assign(self.interface(name), "dot1q", {"outer-id": number(tail[1])})
+                    tail = tail[2:]
+                    if not tail:
+                        return True
                 if len(tail) == 1 and tail[0] == "disable":
                     assign(self.interface(name), "enabled", False)
                 elif len(tail) == 2 and tail[0] in {"description", "mtu", "vrf", "address"}:

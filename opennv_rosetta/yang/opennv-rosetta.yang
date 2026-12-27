@@ -347,6 +347,14 @@ module opennv-rosetta {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
           leaf enabled { type boolean; }
+          container dot1q {
+            presence "Explicit layer-3 subinterface encapsulation.";
+            description "Outer and optional inner wire tags, independent of the subinterface number.";
+            leaf outer-id { type uint16 { range "1..4094"; } mandatory true; }
+            leaf inner-id { type uint16 { range "1..4094"; } }
+            leaf native { type boolean; }
+            leaf xr-legacy { type boolean; description "Preserve explicit dot1q vlan spelling on XR."; }
+          }
           leaf lldp-transmit { type boolean; }
           leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }

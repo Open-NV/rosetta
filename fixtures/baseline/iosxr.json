@@ -962,7 +962,32 @@
     "native_sha256": "fff1178ccfd570ea81fb065d7c132fa3bf6dd66448b93668b62a85dfc37ce002",
     "statements": 5,
     "syntax_sha256": "e4e2dd445ff5a595cd4cf92c39f27e8fb81d7cb9f4f715f573326499eddbd56c",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": " commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "address": [
+                    "10.120.0.1/24"
+                  ],
+                  "description": "LAB-VLAN120",
+                  "dot1q": {
+                    "outer-id": 120,
+                    "xr-legacy": true
+                  },
+                  "name": "GigabitEthernet0/0/0/1.120"
+                },
+                "name": "GigabitEthernet0/0/0/1.120"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-system-banner": {
     "native_sha256": "f909a1082b70094bf9fa512e19df4439d0b3a51f3b9525baf484b0b676503be2",

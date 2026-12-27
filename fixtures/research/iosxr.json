@@ -9,8 +9,8 @@
   {
     "id": "iosxr-subinterface-dot1q",
     "feature": "interfaces-vlan",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
-    "assumption": "XR subinterface encapsulation syntax. interface must support VLAN tagging.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=100",
+    "assumption": "NCS 6000 XR 7.0 dot1q vlan command form. Check support on the exact XR hardware and release.",
     "native": "interface GigabitEthernet0/0/0/1.120\n description LAB-VLAN120\n dot1q vlan 120\n ipv4 address 10.120.0.1 255.255.255.0\n commit\n"
   },
   {

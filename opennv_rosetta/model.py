@@ -84,6 +84,7 @@ def validate(candidate):
             raise ConfigError("NTP options require an associated server and attributes")
     from .acl import validate_lists
     from .bgp import validate_bgp
+    from .encapsulation import validate as validate_tags
     from .filter_native import validate_filters
     from .instances import validate_rd
     from .management import validate as validate_management
@@ -115,6 +116,7 @@ def validate(candidate):
             untagged.add(member["interface"])
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
+        validate_tags(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
         if "." in row["name"] and "access-control" in cfg.get("managed-macsec", {}):

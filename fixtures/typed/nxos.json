@@ -1062,6 +1062,72 @@
     }
   },
   {
+    "id": "dot1q-1",
+    "native": "interface Ethernet1/1.1\n encapsulation dot1Q 1\n description tenant-A\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1.1",
+              "config": {
+                "name": "Ethernet1/1.1",
+                "dot1q": {
+                  "outer-id": 1
+                },
+                "description": "tenant-A"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dot1q-120",
+    "native": "interface Ethernet1/1.221\n encapsulation dot1Q 120\n description tenant-A\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1.221",
+              "config": {
+                "name": "Ethernet1/1.221",
+                "dot1q": {
+                  "outer-id": 120
+                },
+                "description": "tenant-A"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dot1q-4094",
+    "native": "interface Ethernet1/1.4094\n encapsulation dot1Q 4094\n description tenant-A\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1.4094",
+              "config": {
+                "name": "Ethernet1/1.4094",
+                "dot1q": {
+                  "outer-id": 4094
+                },
+                "description": "tenant-A"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

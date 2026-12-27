@@ -963,7 +963,33 @@
     "native_sha256": "53fd3aa730be1ad2336ce759e3cf0b15e553e20af1e966371b5c7178c6a4dd96",
     "statements": 5,
     "syntax_sha256": "92868a12d57f8f94c5ec7ec9bd32bacd6fad6736311bfcafc768d34459eecc77",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet14",
+                "routed": true
+              },
+              "name": "Ethernet14"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.5/30"
+                ],
+                "dot1q": {
+                  "outer-id": 120
+                },
+                "name": "Ethernet14.120"
+              },
+              "name": "Ethernet14.120"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-sflow": {
     "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",

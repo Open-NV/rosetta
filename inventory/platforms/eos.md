@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 203 feature families, **56** have primary examples, **36** have strict offline cases and **11** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **56** have primary examples, **37** have strict offline cases and **11** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -22,11 +22,11 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| Hostname | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L963) | Short name, FQDN, case, escaped labels, replace and default |
-| Domain and resolver | V | — | [Vector 2](../../fixtures/typed/eos.json#L1002) · [Strict 1](../../fixtures/research/eos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
-| Banners | V | — | [Vector 2](../../fixtures/typed/eos.json#L1059) · [Strict 1](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
+| Hostname | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L1029) | Short name, FQDN, case, escaped labels, replace and default |
+| Domain and resolver | V | — | [Vector 2](../../fixtures/typed/eos.json#L1068) · [Strict 1](../../fixtures/research/eos.json#L318) | Domain suffix, search order, VRF, v4/v6, source interface |
+| Banners | V | — | [Vector 2](../../fixtures/typed/eos.json#L1125) · [Strict 1](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
-| NTP | V | [local-readback 51](#source-51) | [Vector 3](../../fixtures/typed/eos.json#L1174) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
+| NTP | V | [local-readback 51](#source-51) | [Vector 3](../../fixtures/typed/eos.json#L1240) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | [Plan 1](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | Line ranges, timeout, access-class, transport and terminal settings |
@@ -59,7 +59,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
 | Syslog | V | — | [Strict 1](../../fixtures/research/eos.json#L332) · [Inspect 1](../../fixtures/research/eos.json#L185) | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
-| SNMP | V | — | [Vector 2](../../fixtures/typed/eos.json#L1033) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
+| SNMP | V | — | [Vector 2](../../fixtures/typed/eos.json#L1099) · [Strict 1](../../fixtures/research/eos.json#L353) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | — | — | Records, exporters, caches, sampling, templates and direction |
 | sFlow | P | — | [Inspect 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | Local, remote, tunnel session ID, filtering, truncation and replication |
@@ -72,9 +72,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| Ethernet identity | V | — | [Vector 3](../../fixtures/typed/eos.json#L1284) | Aliases, slot/port/lane, description, subinterface naming and ranges |
-| Administrative state | V | — | [Vector 2](../../fixtures/typed/eos.json#L1341) | Shutdown, no shutdown, disable, absence, inherited defaults |
-| Frame size | P | — | [Vector 3](../../fixtures/typed/eos.json#L1227) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
+| Ethernet identity | V | — | [Vector 3](../../fixtures/typed/eos.json#L1350) | Aliases, slot/port/lane, description, subinterface naming and ranges |
+| Administrative state | V | — | [Vector 2](../../fixtures/typed/eos.json#L1407) | Shutdown, no shutdown, disable, absence, inherited defaults |
+| Frame size | P | — | [Vector 3](../../fixtures/typed/eos.json#L1293) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
 | Port speed and duplex | H | — | [Plan 1](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Plan 1](../../fixtures/hardware/eos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | [Plan 1](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
@@ -86,10 +86,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Link detection | P | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | — | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | [local-readback 88](#source-88) | [Strict 1](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
-| 802.1Q subinterfaces | V | — | [Inspect 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
+| 802.1Q subinterfaces | V | [documented 96](#source-96) | [Vector 3](../../fixtures/typed/eos.json#L963) · [Strict 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
-| Port aggregation | V | — | [Vector 1](../../fixtures/typed/eos.json#L1869) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | [Vector 2](../../fixtures/typed/eos.json#L1825) · [Strict 1](../../fixtures/research/eos.json#L31) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| Port aggregation | V | — | [Vector 1](../../fixtures/typed/eos.json#L1935) | Static bundle, min-links, fallback, member inheritance, hashing |
+| LACP | V | — | [Vector 2](../../fixtures/typed/eos.json#L1891) · [Strict 1](../../fixtures/research/eos.json#L31) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 | PAgP | - | — | — | Desirable, auto, non-silent and negotiated suspension |
 | Serial and WAN | ? | — | — | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | LTE/5G, APN, SIM profile, signal and failover |
@@ -99,9 +99,9 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| VLAN database | V | — | [Vector 3](../../fixtures/typed/eos.json#L1521) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | — | [Vector 3](../../fixtures/typed/eos.json#L1540) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | — | [Vector 9](../../fixtures/typed/eos.json#L1638) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| VLAN database | V | — | [Vector 3](../../fixtures/typed/eos.json#L1587) | Single, list, range, name, suspension and reserved IDs |
+| Access VLAN | V | — | [Vector 3](../../fixtures/typed/eos.json#L1606) · [Strict 1](../../fixtures/research/eos.json#L3) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | — | [Vector 9](../../fixtures/typed/eos.json#L1704) · [Strict 1](../../fixtures/research/eos.json#L10) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | V | — | [Strict 2](../../fixtures/research/eos.json#L17) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | — | Isolated, community, promiscuous, associations and trunk mapping |
@@ -110,7 +110,7 @@ Example links open the first case in each group. Vector includes independent exp
 | STP edge protection | V | — | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | — | — | Version, timers, holdtime, global and per-interface overrides |
-| LLDP | V | — | [Vector 5](../../fixtures/typed/eos.json#L1085) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
+| LLDP | V | — | [Vector 5](../../fixtures/typed/eos.json#L1151) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | — | [Inspect 1](../../fixtures/research/eos.json#L38) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | ? | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
@@ -127,10 +127,10 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|
 | Global IPv4 routing | V | [documented 60](#source-60) · [local-rejection 67](#source-67) · [local-readback 88](#source-88) | [Vector 2](../../fixtures/typed/eos.json#L911) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | V | [documented 61](#source-61) | [Vector 2](../../fixtures/typed/eos.json#L937) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L1379) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
-| IPv6 addressing | V | — | [Vector 2](../../fixtures/typed/eos.json#L1442) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
+| IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L1445) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv6 addressing | V | — | [Vector 2](../../fixtures/typed/eos.json#L1508) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | — | [Vector 2](../../fixtures/typed/eos.json#L1484) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | — | [Vector 2](../../fixtures/typed/eos.json#L1550) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | — | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -149,7 +149,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
-| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) | [Vector 6](../../fixtures/typed/eos.json#L1891) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
+| Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) | [Vector 6](../../fixtures/typed/eos.json#L1957) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | — | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
@@ -173,14 +173,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Examples | Variations to investigate |
 |---|---|---|---|---|
 | Instance and AS | V | [local-rejection 52](#source-52) · [local-readback 88](#source-88) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L1987) · [Strict 2](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Neighbors | V | [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L2053) · [Strict 2](../../fixtures/research/eos.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Inspect 1](../../fixtures/research/eos.json#L122) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | [local-readback 88](#source-88) | — | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | — | [Vector 1](../../fixtures/typed/eos.json#L2105) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Policy attachment | V | — | [Vector 1](../../fixtures/typed/eos.json#L2171) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
 | Prefix limits | V | — | — | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
-| Origination | V | [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L2059) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
+| Origination | V | [local-readback 88](#source-88) | [Vector 3](../../fixtures/typed/eos.json#L2125) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
@@ -349,3 +349,9 @@ Ethernet1 detected. ip routing unavailable on seven attempts. Ira and Etba start
 **local-readback** · [cEOSarm-lab 4.35.8M with isolated veth pairs and TUN](../../fixtures/captures/eos/routing/running-readback.cfg)
 
 Running-config confirmed a routed Ethernet port, loopback, Null0 route, BGP AS and router ID, remote AS, IPv4 activation and network statement. No remote speaker or forwarding test.
+
+### Source 96
+
+**documented** · [EOS Ethernet Ports](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+The routed subinterface form uses encapsulation dot1q vlan. VLAN translation on a physical interface is a distinct case.
