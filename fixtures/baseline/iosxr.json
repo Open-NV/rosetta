@@ -531,10 +531,26 @@
     "typed": null
   },
   "iosxr-bgp-bmp-server": {
-    "native_sha256": "87fb211d1cc07859c22d3b526535f2ebbad3565f88f7321e09d44e0e2f98197e",
-    "statements": 4,
-    "syntax_sha256": "fd09801c1782254b30586f91957e28f00b5cc01d5f3142d6f3c2091ea2be38d1",
-    "typed": null
+    "native_sha256": "ee7495a17b91b969c633b92cd43b62d4170dfa37a77cd3ba3f2dc85d2007d1ba",
+    "statements": 2,
+    "syntax_sha256": "2b4040491bb81226bdc588e14e50a555f8828b3f266512456e7b7b4ea6380171",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "192.0.2.60",
+                "initial-delay": 60,
+                "name": "1",
+                "port": 5000
+              }
+            ],
+            "profile": "iosxr"
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-community-policy": {
     "native_sha256": "a12507bf887686539af79f7e018c27a75b76f1a8bec9c98ff6b033f64d7787f2",
@@ -651,6 +667,28 @@
     "statements": 5,
     "syntax_sha256": "d3c886bb27dccc9e7aff2ceb4d6f0a2a09736f21b1eefaed67481ddac303bfd9",
     "typed": null
+  },
+  "iosxr-bmp-ipv6-server": {
+    "native_sha256": "57fe98c2a761e63294f075856fbed38d1e2a99a7c4fa05aa043bf5d311a57296",
+    "statements": 2,
+    "syntax_sha256": "d1c31324554a7ba00ee9cd4b6a25b7359d845679482802b6b18a9451fd56a52b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8:7::25",
+                "name": "8",
+                "port": 5001,
+                "stats-reporting-period": 120
+              }
+            ],
+            "profile": "iosxr"
+          }
+        }
+      }
+    }
   },
   "iosxr-bng-service-policy": {
     "native_sha256": "b4c8f4c7947911b35dcb93c006eefa1159e6516c522bb9e7f37f9c376792ec55",

@@ -451,8 +451,8 @@
     "id": "vyos-bgp-bmp-monitor-target",
     "feature": "bgp-monitoring",
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
-    "assumption": "VyOS rolling documentation. BMP monitor endpoint is documentation-only at 192.0.2.30:5000. System FRR BMP enablement and a reboot/service restart are documented prerequisites. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
-    "native": "set protocols bgp bmp target 'collector-a' address '192.0.2.30'\nset protocols bgp bmp target 'collector-a' port '5000'\nset protocols bgp bmp target 'collector-a' monitor ipv4-unicast pre-policy\n"
+    "assumption": "VyOS rolling requires explicit FRR BMP enablement. The IPv4 pre-policy monitor references a synthetic test collector. Verify the required daemon restart, route visibility and collector reachability in isolation.",
+    "native": "set system frr bmp\nset protocols bgp bmp target 'collector-a' address '192.0.2.30'\nset protocols bgp bmp target 'collector-a' port '5000'\nset protocols bgp bmp target 'collector-a' monitor ipv4-unicast pre-policy\n"
   },
   {
     "id": "vyos-bgp-graceful-restart-stale-path",
@@ -1118,5 +1118,40 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
     "assumption": "VyOS Node Exporter exposes host and interface metrics on loopback only. It supplies counters, not local threshold evaluation. Configure alert thresholds in the external monitoring system and verify that scraping is restricted to approved clients.",
     "native": "set service monitoring prometheus node-exporter listen-address 127.0.0.1\nset service monitoring prometheus node-exporter port 9100"
+  },
+  {
+    "id": "vyos-bmp-ipv4-unicast-post-policy",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Rolling FRR BMP target for ipv4-unicast post-policy visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB-1 address 2001:db8::61\nset protocols bgp bmp target LAB-1 port 5000\nset protocols bgp bmp target LAB-1 monitor ipv4-unicast post-policy\n"
+  },
+  {
+    "id": "vyos-bmp-ipv4-unicast-local-rib",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Rolling FRR BMP target for ipv4-unicast local-rib visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB-2 address 2001:db8::62\nset protocols bgp bmp target LAB-2 port 5000\nset protocols bgp bmp target LAB-2 monitor ipv4-unicast local-rib\n"
+  },
+  {
+    "id": "vyos-bmp-ipv6-unicast-pre-policy",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Rolling FRR BMP target for ipv6-unicast pre-policy visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB-3 address 2001:db8::63\nset protocols bgp bmp target LAB-3 port 5000\nset protocols bgp bmp target LAB-3 monitor ipv6-unicast pre-policy\n"
+  },
+  {
+    "id": "vyos-bmp-ipv6-unicast-post-policy",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Rolling FRR BMP target for ipv6-unicast post-policy visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB-4 address 2001:db8::64\nset protocols bgp bmp target LAB-4 port 5000\nset protocols bgp bmp target LAB-4 monitor ipv6-unicast post-policy\n"
+  },
+  {
+    "id": "vyos-bmp-ipv6-unicast-local-rib",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Rolling FRR BMP target for ipv6-unicast local-rib visibility. The collector transport uses IPv6. Provision a separate isolated collector and check update and withdrawal visibility for the requested view.",
+    "native": "set system frr bmp\nset protocols bgp bmp target LAB-5 address 2001:db8::65\nset protocols bgp bmp target LAB-5 port 5000\nset protocols bgp bmp target LAB-5 monitor ipv6-unicast local-rib\n"
   }
 ]

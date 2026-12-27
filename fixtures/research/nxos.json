@@ -1122,7 +1122,7 @@
   {
     "id": "nxos-netflow-monitor-attach",
     "feature": "netflow-and-ipfix",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m_configuring-netflow-104x.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-netflow-104x.html",
     "assumption": "NX-OS NetFlow monitor attachment candidate. Flow record/exporter/monitor must be defined and platform must support NetFlow on the interface.",
     "native": "flow monitor LAB-MONITOR\n record LAB-IPV4\n exporter LAB-EXPORT\ninterface ethernet 1/32\n ip flow monitor LAB-MONITOR input"
   },
@@ -1272,5 +1272,138 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html",
     "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
     "native": "interface Ethernet1/19\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
+  },
+  {
+    "id": "nxos-tls-nxapi-sudi-policy",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-nx-api-cli.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 NX-API HTTPS example. SUDI certificate availability is hardware identity dependent. TLS 1.3 support starts in 10.2(4)M, while 10.6 F releases use TLS 1.2/1.3. Verify client compatibility and FIPS restrictions before use.",
+    "native": "feature nxapi\nnxapi certificate sudi\nnxapi ssl-protocols TLSv1.2 TLSv1.3\n"
+  },
+  {
+    "id": "nxos-boot-secondary-supervisor-variable",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/high-availability/cisco-nexus-9000-series-nx-os-high-availability-and-redundancy-guide-106x/m-system-level-ha.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 standby-supervisor boot variable example. The illustrative bootflash filename must already exist and match the target platform. This only sets a boot variable. It does not install or reload an image.",
+    "native": "boot nxos bootflash:nxos.10.6.1.bin sup-2\n"
+  },
+  {
+    "id": "nxos-checkpoint-create",
+    "feature": "configuration-transactions",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html",
+    "assumption": "NX-OS 10.6 EXEC-mode checkpoint operation. This transcript is for offline inspection only. A successful checkpoint requires sufficient storage. It does not roll back or change any running settings.",
+    "native": "checkpoint rosetta-lab description synthetic-baseline\n"
+  },
+  {
+    "id": "nxos-rmon-interface-counter-alarm",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=326",
+    "assumption": "Nexus 9000 NX-OS 10.6 RMON alarm example using the ifInOctets object. The interface index in the OID must resolve to the intended local interface. Thresholds and sampling interval are synthetic. SNMP notification requires separately configured SNMP notification support.",
+    "native": "rmon alarm 20 1.3.6.1.2.1.2.2.1.10.1 60 delta rising-threshold 1000000 1 falling-threshold 0 owner rosetta-lab\n"
+  },
+  {
+    "id": "nxos-glbp-ipv4-gateway",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html",
+    "assumption": "Nexus 7000 NX-OS 8.x GLBP interface submode. The feature and SVI require release and hardware support. The Nexus 9300v does not establish support on a physical 7000.",
+    "native": "feature glbp\ninterface Vlan220\n ip address 192.0.2.1/24\n glbp 20\n  ip 192.0.2.254\n"
+  },
+  {
+    "id": "nxos-evpn-anycast-gateway",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/m_configuring_vxlan_bgp_evpn.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 VXLAN BGP EVPN distributed anycast-gateway example. Requires the documented VXLAN/EVPN and VRF setup on a supported SKU. The 0200.0000.00aa anycast MAC and RFC 5737 subnet are synthetic and must be consistent across participating VTEPs.",
+    "native": "fabric forwarding anycast-gateway-mac 0200.0000.00aa\nvlan 220\n vn-segment 10220\ninterface vlan 220\n vrf member LAB\n ip address 192.0.2.1/24\n fabric forwarding mode anycast-gateway\n"
+  },
+  {
+    "id": "nxos-rpki-inbound-invalid-policy",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 RPKI cache and inbound route-map policy syntax. The cache address is a documentation-only endpoint and must be replaced by an authorized reachable RTR cache. Apply the route map only to an intended inbound BGP neighbor. Match-rpki is for inbound policy.",
+    "native": "router bgp 64512\n rpki cache 192.0.2.32\n  description rosetta-synthetic-rtr-cache\nroute-map ROSETTA-RPKI deny 10\n match rpki invalid\nroute-map ROSETTA-RPKI permit 20\n"
+  },
+  {
+    "id": "nxos-bmp-peer-monitoring",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "Nexus 9000 NX-OS 10.4 BGP Monitoring Protocol example. BMP sends monitoring data to an external BMP collector and does not accept configuration from it. Server 1 and peer addresses are synthetic. Configure reachability/VRF and a real BGP session separately. The step uses bmp server while its example uses bmp-server. The fixture follows the step and needs a release-matched readback.",
+    "native": "router bgp 64512\n bmp server 1\n  address 192.0.2.40 port-number 5000\n neighbor 192.0.2.41\n  remote-as 64513\n  bmp-activate-server 1\n"
+  },
+  {
+    "id": "nxos-bgp-link-state-peer-af",
+    "feature": "link-state",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-with-bgp-egress-peer-engineering/configure-the-bgp-link-state-address-family.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 BGP Link-State address family for a controller-facing BGP session. This advertises link-state data/SIDs. It is not an IGP configuration. The peer and AS are synthetic and controller interoperability must be qualified.",
+    "native": "router bgp 64512\n address-family link-state\n neighbor 192.0.2.50\n  remote-as 64513\n  address-family link-state\n"
+  },
+  {
+    "id": "nxos-gre-tunnel-interface",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/interfaces/configuration/guide/b-Cisco-Nexus-7000-Series-NX-OS-Interfaces-Configuration-Guide-Book/configuring-ip-unnels.html",
+    "assumption": "Nexus 7000 NX-OS 7.x GRE tunnel configuration. Cisco documents tunnel support only on M/F3 modules, GRE support on M3 beginning 7.3(0)DX(1), no GRE keepalives, no tunnel keys, and no IPv6 carrier/passenger support. Addresses and tunnel ID are synthetic.",
+    "native": "feature tunnel\ninterface tunnel 10\n tunnel mode gre ip\n tunnel source 192.0.2.1\n tunnel destination 198.51.100.1\n ip address 203.0.113.1/30\n no shutdown\n"
+  },
+  {
+    "id": "nxos-otv-basic-overlay",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/OTV/config_guide/b_Cisco_Nexus_7000_Series_NX-OS_OTV_Configuration_Guide-RI/basic-otv.html",
+    "assumption": "Nexus 7000 NX-OS OTV example. Requires supported hardware, Transport Services licensing, site VLAN connectivity and multicast transport. Ensure the VLAN is not also an SVI in the same OTV VDC. The synthetic multicast group and VLAN are documentation-only.",
+    "native": "feature otv\notv site-vlan 100\notv site-identifier 0x1234\ninterface overlay 1\n otv join-interface ethernet 2/1\n otv control-group 239.1.1.1\n otv extend-vlan 220\n no shutdown\n"
+  },
+  {
+    "id": "nxos-l2vpn-vpws-access-circuit",
+    "feature": "l2vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/command/reference/mpls_cr/mpls_cmds_m.html",
+    "assumption": "Nexus 7000 NX-OS MPLS L2VPN xconnect fragment. Cisco documents Ethernet attachment circuits and pseudowire members. A complete service requires the second endpoint, MPLS transport, matching service-instance and supported platform/license. Port and VLAN are synthetic.",
+    "native": "interface ethernet 2/1.100\n encapsulation dot1q 220\nl2vpn xconnect context rosetta-vpws\n internetworking ethernet\n member ethernet 2/1.100 service-instance 220\n"
+  },
+  {
+    "id": "nxos-ipv4-tcp-path-mtu-discovery",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.7 global TCP path MTU discovery setting. Cisco documents it as enabling TCP PMTUD. It does not configure a ping or prove end-to-end ICMP reachability.",
+    "native": "ip tcp path-mtu-discovery\n"
+  },
+  {
+    "id": "nxos-srv6-locator",
+    "feature": "srv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/srv6/cisco-nexus-9000-series-nx-os-srv6-configuration-guide-106x.pdf",
+    "assumption": "Nexus 9000 NX-OS 10.6 SRv6 locator fragment. Check the guide’s supported platform/release matrix before use. All nodes in a fabric must coordinate locator prefixes. This configures only the synthetic locator, not an SRv6 service or advertisement.",
+    "native": "segment-routing\n srv6\n  locators\n   locator rosetta-lab\n    prefix 2001:db8:100::/64\n"
+  },
+  {
+    "id": "nxos-ospfv3-ipsec-keychain-reference",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x.pdf#page=3734",
+    "assumption": "Nexus 9000 NX-OS 10.4 OSPFv3 ESP IPsec command-reference form, with references to separately provisioned private keychains and no key material in this fixture. This protects OSPFv3 only. It is not a generic IKE/site-to-site tunnel configuration. Cisco documents transport mode only and no non-disruptive rekey.",
+    "native": "interface ethernet 2/1\n ospfv3 encryption ipsec spi 256 esp key-chain ROSETTA-ESP authentication key-chain ROSETTA-AUTH\n"
+  },
+  {
+    "id": "nxos-bmp-server-timers",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "Nexus 9000 10.4 guide limits each timer to 30 through 720 seconds. Confirm the server mode spelling, IPv6 route and receiver behavior on the exact release.",
+    "native": "router bgp 64512\n bmp server 2\n  address 2001:db8::60 port-number 5000\n  initial-delay 30\n  stats-reporting-period 720\n"
+  },
+  {
+    "id": "nxos-glbp-weighted",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html",
+    "native": "feature glbp\ninterface Vlan221\n glbp 21\n  priority 120\n  preempt delay minimum 30\n  load-balancing weighted\n  ip 192.0.2.251\n",
+    "assumption": "Nexus 7000 NX-OS 8.x. An existing routed SVI and a second gateway on the same segment are required. Check virtual forwarder selection, host ARP responses and failover before qualification."
+  },
+  {
+    "id": "nxos-glbp-host-dependent",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html",
+    "native": "feature glbp\ninterface Vlan222\n glbp 22\n  priority 120\n  preempt delay minimum 30\n  load-balancing host-dependent\n  ip 192.0.2.252\n",
+    "assumption": "Nexus 7000 NX-OS 8.x. An existing routed SVI and a second gateway on the same segment are required. Check virtual forwarder selection, host ARP responses and failover before qualification."
+  },
+  {
+    "id": "nxos-glbp-round-robin",
+    "feature": "fhrp-glbp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/unicast/config/cisco_nexus7000_unicast_routing_config_guide_8x/configuring_glbp.html",
+    "native": "feature glbp\ninterface Vlan223\n glbp 23\n  priority 120\n  preempt delay minimum 30\n  load-balancing round-robin\n  ip 192.0.2.253\n",
+    "assumption": "Nexus 7000 NX-OS 8.x. An existing routed SVI and a second gateway on the same segment are required. Check virtual forwarder selection, host ARP responses and failover before qualification."
   }
 ]

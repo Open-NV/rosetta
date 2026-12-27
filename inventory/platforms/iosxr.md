@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **135** have primary examples, **33** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **135** have primary examples, **34** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -191,7 +191,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L745) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxr-route-reflection) | [Inspect 1](../../fixtures/research/iosxr.json#L759) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | [Path](../schema/search.md#match-iosxr-rpki) | [Inspect 1](../../fixtures/research/iosxr.json#L1081) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-iosxr-bgp-monitoring) | [Inspect 1](../../fixtures/research/iosxr.json#L1088) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| BGP monitoring | V | — | [Path](../schema/search.md#match-iosxr-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxr.json#L1088) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | [Path](../schema/search.md#match-iosxr-flowspec) | [Inspect 1](../../fixtures/research/iosxr.json#L780) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1095) | BGP-LS, topology export, traffic engineering attributes and policy |
 

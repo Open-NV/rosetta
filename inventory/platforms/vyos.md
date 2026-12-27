@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 215 feature families, **128** have primary examples, **38** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **128** have primary examples, **39** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -191,7 +191,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | — | [Path](../schema/search.md#match-vyos-path-selection) | [Inspect 1](../../fixtures/research/vyos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-vyos-route-reflection) | [Inspect 1](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | [Path](../schema/search.md#match-vyos-rpki) | [Inspect 1](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Inspect 1](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | [documented 227](#source-227) | — | [Inspect 1](../../fixtures/research/vyos.json#L1074) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | [documented 227](#source-227) | — | [Inspect 1](../../fixtures/research/vyos.json#L1081) | BGP-LS, topology export, traffic engineering attributes and policy |
 

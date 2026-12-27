@@ -1245,3 +1245,29 @@ nxos-nd-advertisement-window|Neighbor discovery
 nxos-nd-default-withdrawal|Neighbor discovery
 nxos-nd-dhcp-flags|Neighbor discovery
 nxos-nd-reachability-and-retries|Neighbor discovery
+nxos-tls-nxapi-sudi-policy|TLS and trust
+nxos-boot-secondary-supervisor-variable|Boot and upgrade
+nxos-checkpoint-create|Configuration transactions
+nxos-rmon-interface-counter-alarm|Counters and thresholds
+nxos-glbp-ipv4-gateway|FHRP GLBP
+nxos-evpn-anycast-gateway|Anycast gateway
+nxos-rpki-inbound-invalid-policy|RPKI
+nxos-bmp-peer-monitoring|BGP monitoring
+nxos-bgp-link-state-peer-af|Link state
+nxos-gre-tunnel-interface|GRE and IP tunnels
+nxos-otv-basic-overlay|OTV
+nxos-l2vpn-vpws-access-circuit|L2VPN
+nxos-ipv4-tcp-path-mtu-discovery|ICMP and path discovery
+nxos-srv6-locator|SRv6
+nxos-ospfv3-ipsec-keychain-reference|IPsec and IKE
+nxos-bmp-server-timers|BGP monitoring
+sonic-bmp-rib-snapshot|BGP monitoring
+vyos-bmp-ipv4-unicast-post-policy|BGP monitoring
+vyos-bmp-ipv4-unicast-local-rib|BGP monitoring
+vyos-bmp-ipv6-unicast-pre-policy|BGP monitoring
+vyos-bmp-ipv6-unicast-post-policy|BGP monitoring
+vyos-bmp-ipv6-unicast-local-rib|BGP monitoring
+iosxr-bmp-ipv6-server|BGP monitoring
+nxos-glbp-weighted|FHRP GLBP
+nxos-glbp-host-dependent|FHRP GLBP
+nxos-glbp-round-robin|FHRP GLBP

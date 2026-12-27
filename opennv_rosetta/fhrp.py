@@ -58,6 +58,8 @@ def group(cfg, platform, protocol, number, family, af=False):
 
 
 def nested(platform, cfg, header):
+    if platform == "nxos" and (m := re.fullmatch(r"glbp ([0-9]+)", header)):
+        return group(cfg, platform, "glbp", m[1], "ipv4")
     if platform == "nxos" and (m := re.fullmatch(r"hsrp ([0-9]+)( ipv6)?", header)):
         return group(cfg, platform, "hsrp", m[1], "ipv6" if m[2] else "ipv4")
     command = "vrrpv3" if platform == "nxos" else "vrrp"
@@ -251,7 +253,12 @@ def validate_interface(cfg):
             if family == "ipv6" and (p != "nxos" or cfg.get("hsrp-version") != 2):
                 raise ConfigError("Expected NX-OS HSRPv2")
         elif proto == "glbp":
-            if p not in IOS or n > 1023 or af or family != "ipv4":
+            if (
+                p not in IOS | {"nxos"}
+                or n > (1024 if p == "nxos" else 1023)
+                or af
+                or family != "ipv4"
+            ):
                 raise ConfigError("Invalid GLBP profile")
         else:
             if not 1 <= n <= 255 or not 1 <= row.get("priority", 100) <= 254:
@@ -342,7 +349,7 @@ def interface_lines(platform, cfg):
             out.append(f" {start} {n} address-family {family}")
             lead = "  "
         elif platform == "nxos":
-            out.append(f" hsrp {n}" + (" ipv6" if family == "ipv6" else ""))
+            out.append(f" {proto} {n}" + (" ipv6" if family == "ipv6" else ""))
             lead = "  "
         else:
             lead = f" {'standby' if proto == 'hsrp' else proto} {n} "

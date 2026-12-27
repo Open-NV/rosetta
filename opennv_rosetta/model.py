@@ -82,7 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import dhcp_relay, fhrp, neighbor_discovery, sonic_qos, vyos_macsec, xr_gateway
+    from . import bmp, dhcp_relay, fhrp, neighbor_discovery, sonic_qos, vyos_macsec, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -195,6 +195,7 @@ def validate(candidate):
                 raise ConfigError("Reserved name for the global OSPF passive default")
     bgp = routing.get("bgp", {})
     validate_bgp(bgp)
+    bmp.validate(routing)
     if "router-id" in bgp.get("config", {}):
         ip(bgp["config"]["router-id"], family=4)
     for row in bgp.get("neighbor", []):
@@ -245,6 +246,9 @@ KEYS = {
     "statement": ("sequence",),
     "route-policy": ("name",),
     "bgp-filter": ("kind", "name"),
+    "bmp-target": ("name",),
+    "monitored-peer": ("address",),
+    "monitor": ("family", "stage"),
     "prefix-list": ("family", "name"),
     "rule": ("sequence",),
     "prefix-set": ("name",),
@@ -288,6 +292,8 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member == "bmp" and old.get("profile") != new.get("profile"):
+            raise ConfigError("Cannot merge different monitoring profiles")
         if member in {"pfc-priority", "watchdog-priority"}:
             return new
         if member == "access-list":

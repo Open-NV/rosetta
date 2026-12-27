@@ -137,3 +137,26 @@ def test_xr_gateway_group_identity_and_commit_boundary():
             parse("iosxr", bad)
     with pytest.raises(ConfigError):
         translate("iosxe", session.candidate)
+
+
+@pytest.mark.parametrize("number", [0, 1, 1023, 1024])
+def test_nexus_7000_uses_glbp_group_submode(number):
+    native = f"feature glbp\ninterface Vlan220\n glbp {number}\n  load-balancing weighted\n  ip 192.0.2.254\n"
+    model = parse("nxos", native)
+    group = groups(model)[0]
+    assert (group["protocol"], group["profile"], group["group-id"]) == ("glbp", "nxos", number)
+    assert group["ipv4-address"] == "192.0.2.254"
+    result = translate("nxos", model)
+    assert f" glbp {number}\n  load-balancing weighted" in result
+    assert "hsrp" not in result
+    for other in ["ios", "iosxe", "iosxe_sdwan", "eos"]:
+        with pytest.raises(ConfigError):
+            translate(other, model)
+
+
+@pytest.mark.parametrize(
+    "command", ["glbp 1 ip 192.0.2.1", "glbp 1025\n  ip 192.0.2.1", "glbp 1 ipv6"]
+)
+def test_nxos_rejects_flat_out_of_range_or_wrong_family_glbp(command):
+    with pytest.raises(ConfigError):
+        parse("nxos", "interface Vlan220\n " + command)

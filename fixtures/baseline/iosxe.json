@@ -666,13 +666,74 @@
     "native_sha256": "bdb61cd3409365e051db6e6f7b35363cd1a633efda1df7eb920f5d363879ce37",
     "statements": 8,
     "syntax_sha256": "aff2ab9bdbdaa010d3bd259958c73c068b461fdb8ba170141c770d537c24bc86",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "activate": true,
+                "address": "192.0.2.50",
+                "name": "1",
+                "port": 5000,
+                "stats-reporting-period": 30
+              }
+            ],
+            "monitored-peer": [
+              {
+                "address": "192.0.2.2",
+                "target": "1"
+              }
+            ],
+            "profile": "iosxe"
+          }
+        }
+      }
+    }
   },
   "iosxe-bmp-collector-restart": {
     "native_sha256": "0a4b7297126c419babb7d6dc645e74592d5dceb330e9b15e8e9f1a79a7969e2c",
     "statements": 9,
     "syntax_sha256": "4dafa404df56d652c4566a2173b8ff215d278ab1aee1c522755a3350ef10c614",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "activate": true,
+                "address": "198.51.100.7",
+                "failure-retry-delay": 40,
+                "flapping-delay": 120,
+                "initial-delay": 20,
+                "name": "2",
+                "port": 5001
+              }
+            ],
+            "profile": "iosxe",
+            "refresh-delay": 30
+          }
+        }
+      }
+    }
   },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",

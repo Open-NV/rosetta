@@ -309,7 +309,7 @@ module opennv-rosetta {
           type enumeration {
             enum bgp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum vpc; enum interface-vlan; enum dhcp; enum macsec;
-            enum hsrp; enum vrrpv3;
+            enum hsrp; enum vrrpv3; enum glbp;
             enum telemetry; enum nxapi; enum lldp; enum bfd;
           }
           ordered-by user;
@@ -703,6 +703,42 @@ module opennv-rosetta {
       }
     }
     container routing {
+      container bmp {
+        presence "Explicit monitoring settings";
+        description
+          "BGP Monitoring Protocol. Collector configuration, peer activation
+           and local table selection have different native meanings.";
+        leaf profile {
+          type enumeration { enum iosxe; enum iosxr; enum nxos; enum vyos; enum sonic; }
+          mandatory true;
+        }
+        leaf frr-enabled { type boolean; }
+        leaf refresh-delay { type uint16 { range "1..3600"; } units "seconds"; }
+        leaf neighbors { type boolean; }
+        leaf rib-in { type boolean; }
+        leaf rib-out { type boolean; }
+        list bmp-target {
+          key "name";
+          leaf name { type identifier; }
+          leaf address { type ip-literal; mandatory true; }
+          leaf port { type uint16 { range "1..65535"; } }
+          leaf activate { type boolean; }
+          leaf initial-delay { type uint16 { range "1..3600"; } units "seconds"; }
+          leaf stats-reporting-period { type uint16 { range "1..3600"; } units "seconds"; }
+          leaf failure-retry-delay { type uint16 { range "1..3600"; } units "seconds"; }
+          leaf flapping-delay { type uint16 { range "1..3600"; } units "seconds"; }
+          list monitor {
+            key "family stage";
+            leaf family { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+            leaf stage { type enumeration { enum pre-policy; enum post-policy; enum local-rib; } }
+          }
+        }
+        list monitored-peer {
+          key "address";
+          leaf address { type ip-literal; }
+          leaf target { type identifier; mandatory true; }
+        }
+      }
       list ospfv2-process {
         key "id";
         leaf id { type identifier; }

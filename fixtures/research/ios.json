@@ -961,7 +961,7 @@
   {
     "id": "ios-static-bridge-fdb",
     "feature": "bridging-and-fdb",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/15-0_2_se/configuration/guide/scg2960/swtrafc.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html",
     "assumption": "IOS 15 Catalyst static MAC forwarding entry uses a locally administered synthetic address and lab VLAN. Confirm command support and the interface's Layer 2 state on the exact switch family.",
     "native": "mac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet0/1\n"
   },
@@ -1024,7 +1024,7 @@
   {
     "id": "ios-l2vpn-static-ethernet-pseudowire",
     "feature": "l2vpn",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-1s/mp-any-transport.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf#page=27",
     "assumption": "Classic IOS 15S Any Transport over MPLS Ethernet pseudowire example uses a documentation-only peer and VC ID. Both PE ends and the MPLS transport must be compatible. Do not use on a production attachment circuit.",
     "native": "interface GigabitEthernet0/1.100\n encapsulation dot1q 100\n xconnect 192.0.2.2 100 encapsulation mpls\n"
   },
@@ -1038,14 +1038,14 @@
   {
     "id": "ios-dmvpn-nhrp-mgre-base",
     "feature": "dmvpn-and-nhrp",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-1mt/sec-conn-dmvpn-dmvpn.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-mt/sec-conn-dmvpn-15-mt-book/sec-conn-dmvpn-dmvpn.html",
     "assumption": "Classic IOS 15.1M&T DMVPN tunnel base includes mGRE and NHRP network identification only. It is not a complete secure overlay: underlay reachability, hub/spoke roles, routing, and an approved IPsec profile are intentionally absent.",
     "native": "interface Tunnel100\n ip address 192.0.2.10 255.255.255.0\n ip nhrp network-id 100\n tunnel source GigabitEthernet0/0\n tunnel mode gre multipoint\n"
   },
   {
     "id": "ios-zbf-lab-zone-policy",
     "feature": "firewall",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
     "assumption": "IOS 15.1S zone-based policy firewall object configuration uses a narrow synthetic TCP class and inspect action. No interface is assigned to a zone, so this creates policy objects without changing forwarding on a live interface.",
     "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-TCP\n match protocol tcp\npolicy-map type inspect LAB-INSPECT\n class type inspect LAB-TCP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-INSPECT\n"
   },
@@ -1059,7 +1059,7 @@
   {
     "id": "ios-management-aaa-session-auth",
     "feature": "aaa-method-lists",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-sy/sec-usr-aaa-15-sy-book.pdf#page=27",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html",
     "assumption": "IOS 15SY uses an explicit named login authentication list. The example is intentionally not applied to console or VTY lines, avoiding a lockout-prone service change.",
     "native": "aaa authentication login LAB-CONSOLE local\n"
   },

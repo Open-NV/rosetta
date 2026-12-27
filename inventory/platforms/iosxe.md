@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **166** have primary examples, **59** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **166** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -191,7 +191,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | [Inspect 2](../../fixtures/research/iosxe.json#L1137) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Inspect 1](../../fixtures/research/iosxe.json#L752) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | [Path](../schema/search.md#match-iosxe-rpki) | [Inspect 1](../../fixtures/research/iosxe.json#L759) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Inspect 2](../../fixtures/research/iosxe.json#L1228) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1228) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Inspect 1](../../fixtures/research/iosxe.json#L766) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1158) | BGP-LS, topology export, traffic engineering attributes and policy |
 

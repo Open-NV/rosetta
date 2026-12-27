@@ -9,6 +9,7 @@ from ipaddress import ip_interface
 
 from . import (
     acl,
+    bmp,
     dhcp_relay,
     encapsulation,
     fhrp,
@@ -74,6 +75,7 @@ class Projection:
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
+    monitoring: bmp.Projection = field(default_factory=bmp.Projection)
     peers: dict = field(default_factory=dict)
     peer_families: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
@@ -299,6 +301,8 @@ class Projection:
             device.setdefault("overlays", {})["vxlan"] = sonic_vxlan.to_candidate(profile)
         if self.routes:
             device["routing"] = {"static-route": self.routes}
+        if monitor := self.monitoring.data(self.platform):
+            device.setdefault("routing", {})["bmp"] = monitor
         if self.xr_gateways:
             device.setdefault("routing", {})["xr-gateway"] = list(self.xr_gateways.values())
         if self.ospf_processes:
@@ -355,6 +359,8 @@ class Projection:
             return self.maps.filters.xr(s)
         if self.maps.active is not None:
             return self.maps.iosxr(s)
+        if self.monitoring.cli(os, s):
+            return True
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
             self.open_family = None
             return True
@@ -669,6 +675,8 @@ class Projection:
     def vyos(self, s):
         if self.relay_parser and self.relay_parser.cli(s):
             return True
+        if self.monitoring.vyos(s.fields):
+            return True
         if fhrp.vyos(self.system, s.fields):
             return True
         if management.vyos(self.system, s.fields):
@@ -793,6 +801,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table == "BMP":
+            return self.monitoring.sonic(key, fields)
         if sonic_qos.consume(self.qos, table, key, fields):
             return True
         vxlan_tables = {

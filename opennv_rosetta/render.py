@@ -8,6 +8,7 @@ from ipaddress import ip_interface, ip_network
 
 from . import (
     acl,
+    bmp,
     dhcp_relay,
     encapsulation,
     fhrp,
@@ -203,9 +204,16 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f"ip route {prefix} {hop}")
     if xr and routes:
         lines.append("!")
+    monitoring = routing.get("bmp")
+    if monitoring and xr:
+        lines.extend(bmp.render(monitoring))
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
         lines.append(f"router bgp {cfg['local-as']}")
+        monitored = {}
+        if monitoring and not xr:
+            lines.extend(bmp.render(monitoring))
+            monitored = {r["address"]: r["target"] for r in monitoring.get("monitored-peer", [])}
         if "router-id" in cfg:
             command = "bgp router-id" if legacy or xr else "router-id"
             lines.append(f" {command} {cfg['router-id']}")
@@ -223,6 +231,9 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f" neighbor {name} remote-as {asn}")
             lead = "  " if xr or os == "nxos" else f" neighbor {name} "
             lines.extend(session_lines(peer["config"], lead))
+            if name in monitored:
+                command = "bmp-activate-server" if os == "nxos" else "bmp-activate server"
+                lines.append(f"{lead}{command} {monitored[name]}")
             lines.extend(render_peer_families(os, peer))
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
@@ -300,6 +311,8 @@ def _vyos(system, interfaces, vlans, routing):
 
 def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos):
     result = sonic_qos.render(qos)
+    if "bmp" in routing:
+        result.update(bmp.render(routing["bmp"]))
     if filters:
         filter_native.render("sonic", filters, result)
     policy.render("sonic", rules, result)
@@ -469,6 +482,9 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    monitor = args[3].get("bmp")
+    if monitor and monitor["profile"] != platform:
+        raise ConfigError("BGP monitoring requires the original profile")
     for route in device.get("routing", {}).get("static-route", []):
         hop = route["next-hop"]
         if (hop in {"blackhole", "reject"} and platform != "vyos") or (
@@ -525,6 +541,7 @@ def translate(platform, candidate):
             for line in instances("vyos", vrfs)
             + policy.render("vyos", rules)
             + route_map.render("vyos", rules)
+            + (bmp.render(monitor) if monitor else [])
             + (filter_native.render("vyos", filters) if filters else [])
         ) + _vyos(*args)
     else:

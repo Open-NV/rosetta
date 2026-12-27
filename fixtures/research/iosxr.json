@@ -1087,9 +1087,9 @@
   {
     "id": "iosxr-bgp-bmp-server",
     "feature": "bgp-monitoring",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-monitoring-debugging/c-bgp-monitoring-protocol-concepts.html",
-    "assumption": "IOS XR BMP collector target is a documentation address. Exported routing data is sensitive. Collector access controls and release support require review.",
-    "native": "bmp server 1\n host 192.0.2.60\n port 5000\n initial-delay 60"
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "assumption": "Cisco 8000 IOS XR uses global numbered commands. This example only identifies the collector and delay. Check local policy, update source, peer selection and routing to the isolated collector.",
+    "native": "bmp server 1 host 192.0.2.60 port 5000\nbmp server 1 initial-delay 60\n"
   },
   {
     "id": "iosxr-bgp-link-state-af",
@@ -1202,5 +1202,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
     "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
     "native": "interface HundredGigE0/0/0/19\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
+  },
+  {
+    "id": "iosxr-bmp-ipv6-server",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "assumption": "Global IPv6 collector with a statistics interval. This is a separate target from any individual BGP peer. Confirm transport reachability and peer activation before evaluating statistics.",
+    "native": "bmp server 8 host 2001:db8:7::25 port 5001\nbmp server 8 stats-reporting-period 120\n"
   }
 ]

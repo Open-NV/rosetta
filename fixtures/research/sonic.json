@@ -859,5 +859,12 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ssh-server.yang",
     "assumption": "SSH server port, inactivity timeout and session cap. Verify endpoint activation and authentication independently.",
     "native": "{\n  \"SSH_SERVER\": {\n    \"POLICIES\": {\n      \"inactivity_timeout\": \"600\",\n      \"max_sessions\": \"4\",\n      \"ports\": \"22\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-bmp-rib-snapshot",
+    "feature": "bgp-monitoring",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bmp.yang",
+    "assumption": "SONiC local outbound table selection using serialized booleans. Confirm the running feature and table contents independently. No external BMP connection is configured.",
+    "native": "{\"BMP\":{\"table\":{\"bgp_neighbor_table\":\"false\",\"bgp_rib_in_table\":\"false\",\"bgp_rib_out_table\":\"true\"}}}\n"
   }
 ]

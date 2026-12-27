@@ -441,11 +441,39 @@
       }
     }
   },
+  "sonic-bmp-rib-snapshot": {
+    "native_sha256": "3ef666ccdf2c6721c74dac65943c3d5ea7eb4123c1822f198c4e9c609c50efcc",
+    "statements": 1,
+    "syntax_sha256": "569a41af2e63052422a1df492a69d6e8580172f6907aea3ca0e17a237ae5d9ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "neighbors": false,
+            "profile": "sonic",
+            "rib-in": false,
+            "rib-out": true
+          }
+        }
+      }
+    }
+  },
   "sonic-bmp-table-switch": {
     "native_sha256": "343c2d891b7980991a935c5365a3807c6c8f1dbd83130d8ae2820c900848cd99",
     "statements": 1,
     "syntax_sha256": "d6f2426c757c7f7346b5eeacd3d844e0aeac6c869af2c2da1a385d1c076144d0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "neighbors": true,
+            "profile": "sonic",
+            "rib-in": true,
+            "rib-out": false
+          }
+        }
+      }
+    }
   },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",

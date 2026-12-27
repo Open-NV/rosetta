@@ -258,10 +258,32 @@
     "typed": null
   },
   "vyos-bgp-bmp-monitor-target": {
-    "native_sha256": "38bc583d87f651feaeee5db110b88ee63c48d220cfcff4ab7552a0f5bd9abc50",
-    "statements": 3,
-    "syntax_sha256": "e33432f511c0ca4498926fd7fcbe218005516d70338e205a22e2a9f9d719d555",
-    "typed": null
+    "native_sha256": "10897b7c9e7b09f235fd6c956880f75b2e8ce91352fa85ad64f39a524c73f688",
+    "statements": 4,
+    "syntax_sha256": "162563ce01c9b9253e3ad331c0c8f534f1a89e1328e88f24e2cad8e11dd828bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "192.0.2.30",
+                "monitor": [
+                  {
+                    "family": "ipv4-unicast",
+                    "stage": "pre-policy"
+                  }
+                ],
+                "name": "collector-a",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
   },
   "vyos-bgp-ebgp-multipath": {
     "native_sha256": "d7e974db246b8f1bd4307ba1e948742d8b155ad3a385085d1a5b7f4dacf0b2b4",
@@ -442,6 +464,146 @@
     "statements": 3,
     "syntax_sha256": "cb6689221593c5541d55e081dd23381b74f32149304aecff06f113d8b55ec709",
     "typed": null
+  },
+  "vyos-bmp-ipv4-unicast-local-rib": {
+    "native_sha256": "1b3a9c49a6ceddd81e65ce8c36c948ee1f6013d04223855743380a5da630e98f",
+    "statements": 4,
+    "syntax_sha256": "99805b9041d3b3ce24a72148534b31dab433e08c421c28143e72a69192176f5d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::62",
+                "monitor": [
+                  {
+                    "family": "ipv4-unicast",
+                    "stage": "local-rib"
+                  }
+                ],
+                "name": "LAB-2",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
+  },
+  "vyos-bmp-ipv4-unicast-post-policy": {
+    "native_sha256": "e7426f3c9b7ba5dda7bb31aec415ae07dae601b74fed56f1b6df55f98db2ca14",
+    "statements": 4,
+    "syntax_sha256": "a40524c26c1b5a28c8eeec7b0d2664918c15f8f72fa424a2f79a89244215454f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::61",
+                "monitor": [
+                  {
+                    "family": "ipv4-unicast",
+                    "stage": "post-policy"
+                  }
+                ],
+                "name": "LAB-1",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
+  },
+  "vyos-bmp-ipv6-unicast-local-rib": {
+    "native_sha256": "4e14693d02aba7e5f5ad661e8cc7a0ae81e5b76b419bcb0c7c8d0886a8763771",
+    "statements": 4,
+    "syntax_sha256": "ab6d0e620e4c1efb6ea466ee65a6846f5f7f59ae013f89e57eef412d4835e17a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::65",
+                "monitor": [
+                  {
+                    "family": "ipv6-unicast",
+                    "stage": "local-rib"
+                  }
+                ],
+                "name": "LAB-5",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
+  },
+  "vyos-bmp-ipv6-unicast-post-policy": {
+    "native_sha256": "3693936d3240e407ab60b1f9f4f08c6115edf1263edf77bac26f4e7d46b4a52f",
+    "statements": 4,
+    "syntax_sha256": "c4ab8316d53df009ce2727017c1dc1abcb2e1ec73e14f718ddfe9c5cf608d95a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::64",
+                "monitor": [
+                  {
+                    "family": "ipv6-unicast",
+                    "stage": "post-policy"
+                  }
+                ],
+                "name": "LAB-4",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
+  },
+  "vyos-bmp-ipv6-unicast-pre-policy": {
+    "native_sha256": "30afdc9a860133727d646e868771c5e783ddb73b80f8b8bc9ffc338d47b9b739",
+    "statements": 4,
+    "syntax_sha256": "ceee374633bbb5a09351d08c578a7e053288445f7161c464ebbdb5e609a1c8d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::63",
+                "monitor": [
+                  {
+                    "family": "ipv6-unicast",
+                    "stage": "pre-policy"
+                  }
+                ],
+                "name": "LAB-3",
+                "port": 5000
+              }
+            ],
+            "frr-enabled": true,
+            "profile": "vyos"
+          }
+        }
+      }
+    }
   },
   "vyos-bond-lacp": {
     "native_sha256": "ad5bc6d77aaa58d4866558ea3d0430e4e9302ec299a52054b7ff87a1561b56c1",
