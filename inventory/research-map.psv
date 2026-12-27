@@ -306,3 +306,57 @@ vyos-v4-local-preference|Route maps
 vyos-v6-add-community|Route maps
 vyos-explicit-deny-sequence|Route maps
 vyos-on-match-next-extension|Route maps
+eos-acl-standard-subnet-host|Standard IPv4 ACLs
+eos-acl-standard-resequence-remark|Standard IPv4 ACLs
+eos-acl-extended-tcp-range|Extended IPv4 ACLs
+eos-acl-extended-icmp-dscp|Extended IPv4 ACLs
+eos-acl-ipv6-prefix-icmpv6|IPv6 ACLs
+eos-acl-ipv6-destination-tcp|IPv6 ACLs
+sonic-acl-standard-subnet-permit|Standard IPv4 ACLs
+sonic-acl-standard-host-deny|Standard IPv4 ACLs
+sonic-acl-extended-tcp-destination-port|Extended IPv4 ACLs
+sonic-acl-extended-udp-range-drop|Extended IPv4 ACLs
+sonic-acl-ipv6-source-drop|IPv6 ACLs
+sonic-acl-ipv6-icmpv6-allow|IPv6 ACLs
+vyos-acl-standard-subnet-permit|Standard IPv4 ACLs
+vyos-acl-standard-host-deny|Standard IPv4 ACLs
+vyos-acl-extended-tcp-https|Extended IPv4 ACLs
+vyos-acl-extended-icmp-filter|Extended IPv4 ACLs
+vyos-acl-extended-tcp-syn-match|Extended IPv4 ACLs
+vyos-acl-ipv6-source-prefix-drop|IPv6 ACLs
+vyos-acl-ipv6-icmpv6-nd|IPv6 ACLs
+ios-acl-standard-sequenced-wildcard|Standard IPv4 ACLs
+ios-acl-standard-numbered-negative|Standard IPv4 ACLs
+ios-acl-extended-tcp-https|Extended IPv4 ACLs
+ios-acl-extended-udp-port-range|Extended IPv4 ACLs
+ios-acl-extended-icmp-echo|Extended IPv4 ACLs
+ios-acl-ipv6-tcp-service|IPv6 ACLs
+ios-acl-ipv6-prefix-deny|IPv6 ACLs
+iosxe-acl-standard-sequenced-wildcard|Standard IPv4 ACLs
+iosxe-acl-standard-numbered-negative|Standard IPv4 ACLs
+iosxe-acl-extended-tcp-https|Extended IPv4 ACLs
+iosxe-acl-extended-udp-port-range|Extended IPv4 ACLs
+iosxe-acl-extended-icmp-echo|Extended IPv4 ACLs
+iosxe-acl-ipv6-tcp-service|IPv6 ACLs
+iosxe-acl-ipv6-prefix-deny|IPv6 ACLs
+cedge-acl-standard-sources|Standard IPv4 ACLs
+cedge-acl-standard-negative|Standard IPv4 ACLs
+cedge-acl-extended-tcp-web|Extended IPv4 ACLs
+cedge-acl-extended-udp-range|Extended IPv4 ACLs
+cedge-acl-extended-icmp|Extended IPv4 ACLs
+cedge-acl-ipv6-sequence-port|IPv6 ACLs
+cedge-acl-ipv6-prefix-deny|IPv6 ACLs
+iosxr-acl-standard-source-wildcard|Standard IPv4 ACLs
+iosxr-acl-standard-numbered-order|Standard IPv4 ACLs
+iosxr-acl-extended-tcp-port|Extended IPv4 ACLs
+iosxr-acl-extended-udp-range|Extended IPv4 ACLs
+iosxr-acl-extended-icmp-dscp|Extended IPv4 ACLs
+iosxr-acl-ipv6-tcp-service|IPv6 ACLs
+iosxr-acl-ipv6-prefix-deny|IPv6 ACLs
+nxos-acl-source-only-filter|Extended IPv4 ACLs
+nxos-acl-wildcard-source|Extended IPv4 ACLs
+nxos-acl-tcp-https|Extended IPv4 ACLs
+nxos-acl-udp-range|Extended IPv4 ACLs
+nxos-acl-icmp-subnet|Extended IPv4 ACLs
+nxos-acl-ipv6-tcp-service|IPv6 ACLs
+nxos-acl-ipv6-prefix-deny|IPv6 ACLs

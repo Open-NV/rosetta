@@ -264,5 +264,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
     "assumption": "Cisco IOS XE 17.x route-map continue clause. Sequence 10 continues at 30 after its match. Verify BGP policy direction and interactions between set actions.",
     "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
+  },
+  {
+    "id": "iosxe-acl-standard-sequenced-wildcard",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x Catalyst 9300 named standard ACL. Source-only wildcard matching with sequence order. Verify target switch ACL resources and interface binding.",
+    "native": "ip access-list standard LAB-ACL-OPS\n 5 remark lab operations sources\n 10 deny host 10.32.1.99 log\n 20 permit 10.32.0.0 0.0.31.255\n 30 permit 198.51.100.0 0.0.0.255\n"
+  },
+  {
+    "id": "iosxe-acl-standard-numbered-negative",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x numbered standard ACL 25. It matches source addresses only and ends with the implicit deny. Apply it on the intended interface or line.",
+    "native": "access-list 25 deny host 203.0.113.77 log\naccess-list 25 permit 203.0.113.0 0.0.0.127\naccess-list 25 permit host 198.51.100.9\n"
+  },
+  {
+    "id": "iosxe-acl-extended-tcp-https",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x named extended ACL with sequence order and TCP destination port matching. Verify feature support and attachment direction.",
+    "native": "ip access-list extended LAB-ACL-WEB\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.80 eq 443\n 20 deny tcp any host 198.51.100.80 eq 23 log\n 30 deny ip any any\n"
+  },
+  {
+    "id": "iosxe-acl-extended-udp-port-range",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x extended ACL. Deny a UDP destination port range for a synthetic source subnet and permit DNS to a lab resolver.",
+    "native": "ip access-list extended LAB-ACL-UDP\n 10 deny udp 203.0.113.0 0.0.0.255 any range 5000 5010 log\n 20 permit udp any host 192.0.2.53 eq 53\n 30 deny ip any any\n"
+  },
+  {
+    "id": "iosxe-acl-extended-icmp-echo",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x extended ACL using an ICMP echo match and explicit deny. Verify the ICMP keyword support on the device family.",
+    "native": "ip access-list extended LAB-ACL-ICMP\n 10 permit icmp 198.51.100.0 0.0.0.255 192.0.2.0 0.0.0.255 echo\n 20 deny icmp any any log\n 30 permit ip any any\n"
+  },
+  {
+    "id": "iosxe-acl-ipv6-tcp-service",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html",
+    "assumption": "Cisco IOS XE 17.18.x Catalyst 9300 IPv6 ACL with sequence-ordered TCP port match. Verify interface type, ACL support, and logging behavior.",
+    "native": "ipv6 access-list LAB-ACL-V6-SERVICE\n permit tcp 2001:db8:120::/64 any eq 8443 sequence 10\n deny tcp any any eq 23 log sequence 20\n permit ipv6 any any sequence 30\n"
+  },
+  {
+    "id": "iosxe-acl-ipv6-prefix-deny",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html",
+    "assumption": "Cisco IOS XE 17.18.x IPv6 ACL with explicit source-prefix deny and permit entries. Confirm ICMPv6 neighbor-discovery behavior for the target interface and release.",
+    "native": "ipv6 access-list LAB-ACL-V6-SOURCES\n deny ipv6 2001:db8:bad::/48 any log sequence 10\n permit ipv6 2001:db8:120::/64 any sequence 20\n permit ipv6 any any sequence 30\n"
   }
 ]

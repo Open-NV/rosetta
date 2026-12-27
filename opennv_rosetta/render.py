@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import ospf, policy, route_map, sdwan, sonic
+from . import acl, filter_native, ospf, policy, route_map, sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -20,7 +20,7 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules):
+def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules, lists):
     wan = overlay.get("config", {})
     lines = []
     xr = os == "iosxr"
@@ -42,6 +42,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules)
         if os != "nxos":
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
+    lines.extend(acl.render(os, lists))
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
     lines.extend(route_map.render(os, rules))
@@ -76,6 +77,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules)
         lines.append("interface " + row["name"])
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
+        lines.extend(acl.attachments(os, cfg))
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "macsec" in cfg:
@@ -217,8 +219,10 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing, vrfs, members, rules):
+def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters):
     result = {}
+    if filters:
+        filter_native.render("sonic", filters, result)
     policy.render("sonic", rules, result)
     route_map.render("sonic", rules, result)
     for row in vrfs:
@@ -293,19 +297,26 @@ def translate(platform, candidate):
     policies = device.get("macsec", {}).get("policy", [])
     if policies and platform in {"vyos", "sonic"}:
         raise ConfigError("Target requires separate MACsec key provisioning")
+    filters = device.get("packet-filters")
+    if filters and platform not in {"sonic", "vyos"}:
+        raise ConfigError("Native packet filters require their source platform")
+    lists = device.get("access-lists", {}).get("cli-acl", [])
+    if lists and platform not in acl.PROFILES:
+        raise ConfigError("Access lists require the source platform")
     rules = device.get("routing-policy", {})
     vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
-        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []), rules)
+        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []), rules, filters)
     elif platform == "vyos":
         result = "".join(
             line + "\n"
             for line in instances("vyos", vrfs)
             + policy.render("vyos", rules)
             + route_map.render("vyos", rules)
+            + (filter_native.render("vyos", filters) if filters else [])
         ) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules)
+        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

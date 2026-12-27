@@ -41,7 +41,116 @@ module opennv-rosetta {
     leaf local-preference { type uint32; }
     leaf add-community { type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; } }
   }
+  typedef cli-family {
+    type enumeration { enum ipv4; enum ipv6; }
+  }
+  typedef cli-profile {
+    type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; }
+  }
+  grouping endpoint {
+    choice selector {
+      mandatory true;
+      leaf any { type boolean; }
+      leaf host { type ip-literal; }
+      leaf prefix { type prefix; }
+      case wildcard-pair {
+        leaf address { type ip-literal; mandatory true; }
+        leaf wildcard { type ip-literal; mandatory true; }
+      }
+    }
+  }
+  grouping layer-four {
+    leaf operator {
+      type enumeration { enum eq; enum neq; enum gt; enum lt; enum range; }
+      mandatory true;
+    }
+    leaf first { type uint16; mandatory true; }
+    leaf last { type uint16; }
+  }
   container device {
+    container packet-filters {
+      list access-list {
+        key "name";
+        leaf name { type identifier; }
+        leaf native-platform {
+          type enumeration { enum sonic; enum vyos; }
+          mandatory true;
+          description "Preserves the parser's native platform semantics.";
+        }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+        leaf style { type enumeration { enum standard; enum extended; enum ipv6; } mandatory true; }
+        leaf stage { type enumeration { enum INGRESS; enum EGRESS; } }
+        leaf-list ports { type identifier; ordered-by user; }
+        leaf description { type string { length "1..255"; } }
+        leaf default-action { type enumeration { enum accept; enum drop; } }
+        list rule {
+          key "sequence";
+          ordered-by user;
+          leaf sequence { type uint32 { range "1..999999"; } }
+          leaf native-key {
+            type string { length "1..128"; }
+            description "Exact SONiC ACL_RULE key, including ACL table name.";
+          }
+          leaf priority { type uint16 { range "1..65535"; } }
+          leaf action { type enumeration { enum accept; enum drop; } mandatory true; }
+          list match {
+            key "kind";
+            ordered-by user;
+            leaf kind {
+              type enumeration {
+                enum source-prefix;
+                enum destination-prefix;
+                enum protocol;
+                enum source-port;
+                enum destination-port;
+                enum source-port-range;
+                enum destination-port-range;
+                enum tcp-flag;
+                enum tcp-flag-not;
+                enum icmp-type;
+                enum icmpv6-type;
+                enum ip-type;
+              }
+            }
+            leaf value { type string { length "1..128"; } mandatory true; }
+          }
+        }
+      }
+    }
+    container access-lists {
+      list cli-acl {
+        key "family name";
+        description "Same-platform packet filtering. Rule order and implicit actions are sensitive to the target.";
+        leaf name { type identifier; }
+        leaf family { type cli-family; }
+        leaf type { type enumeration { enum standard; enum extended; } mandatory true; }
+        leaf platform { type cli-profile; mandatory true; }
+        leaf numbered { type boolean; }
+        list access-entry {
+          key "position";
+          ordered-by user;
+          min-elements 1;
+          leaf position { type uint32 { range "1..4294967295"; } }
+          leaf sequence { type uint32 { range "1..4294967295"; } }
+          choice operation {
+            mandatory true;
+            leaf remark { type string { length "1..240"; } }
+            case rule {
+              leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+              leaf protocol { type identifier; }
+              container source { presence "Source selector."; uses endpoint; }
+              container destination { presence "Destination selector."; uses endpoint; }
+              container source-port { presence "Source port restriction."; uses layer-four; }
+              container destination-port { presence "Destination port restriction."; uses layer-four; }
+              leaf log { type boolean; }
+              leaf established { type boolean; }
+              leaf dscp { type uint8 { range "0..63"; } }
+              leaf icmp-type { type identifier; }
+            }
+          }
+        }
+      }
+    }
     container routing-policy {
       list route-map {
         key "name";
@@ -179,6 +288,13 @@ module opennv-rosetta {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
             leaf process { type identifier; }
             leaf area { type uint32; mandatory true; }
+          }
+          list access-group {
+            key "family direction";
+            leaf family { type cli-family; }
+            leaf direction { type enumeration { enum in; enum out; } }
+            leaf platform { type cli-profile; mandatory true; }
+            leaf name { type identifier; mandatory true; }
           }
           leaf routed { type boolean; }
           leaf-list address { type prefix; ordered-by user; }

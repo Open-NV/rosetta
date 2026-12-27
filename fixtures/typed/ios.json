@@ -1,5 +1,399 @@
 [
   {
+    "id": "acl4-transport-0",
+    "native": "ip access-list extended LAB4\n 10 permit tcp any host 192.0.2.80 eq 443\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "LAB4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "tcp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "192.0.2.80"
+                  },
+                  "destination-port": {
+                    "operator": "eq",
+                    "first": 443
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl4-transport-1",
+    "native": "ip access-list extended LAB4\n 10 deny udp any host 192.0.2.80 range 5000 5100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "LAB4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "deny",
+                  "protocol": "udp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "192.0.2.80"
+                  },
+                  "destination-port": {
+                    "operator": "range",
+                    "first": 5000,
+                    "last": 5100
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl4-transport-2",
+    "native": "ip access-list extended LAB4\n 10 deny tcp any host 192.0.2.80 gt 1023\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "LAB4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "deny",
+                  "protocol": "tcp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "192.0.2.80"
+                  },
+                  "destination-port": {
+                    "operator": "gt",
+                    "first": 1023
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl4-transport-3",
+    "native": "ip access-list extended LAB4\n 10 permit udp any host 192.0.2.80 lt 512\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "LAB4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "udp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "192.0.2.80"
+                  },
+                  "destination-port": {
+                    "operator": "lt",
+                    "first": 512
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "aclbind-ipv4-in",
+    "native": "interface GigabitEthernet0/1\n ip access-group LAB4 in\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "access-group": [
+                  {
+                    "family": "ipv4",
+                    "direction": "in",
+                    "name": "LAB4",
+                    "platform": "ios"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "aclbind-ipv4-out",
+    "native": "interface GigabitEthernet0/1\n ip access-group LAB4 out\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "access-group": [
+                  {
+                    "family": "ipv4",
+                    "direction": "out",
+                    "name": "LAB4",
+                    "platform": "ios"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-0",
+    "native": "ipv6 access-list LAB6\n permit tcp any host 2001:db8::80 eq 443 sequence 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "LAB6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "tcp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "operator": "eq",
+                    "first": 443
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-1",
+    "native": "ipv6 access-list LAB6\n deny udp any host 2001:db8::80 range 5000 5100 sequence 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "LAB6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "deny",
+                  "protocol": "udp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "operator": "range",
+                    "first": 5000,
+                    "last": 5100
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-2",
+    "native": "ipv6 access-list LAB6\n deny tcp any host 2001:db8::80 gt 1023 sequence 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "LAB6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "deny",
+                  "protocol": "tcp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "operator": "gt",
+                    "first": 1023
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-3",
+    "native": "ipv6 access-list LAB6\n permit udp any host 2001:db8::80 lt 512 sequence 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "ios",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "LAB6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "udp",
+                  "source": {
+                    "any": true
+                  },
+                  "destination": {
+                    "host": "2001:db8::80"
+                  },
+                  "destination-port": {
+                    "operator": "lt",
+                    "first": 512
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "aclbind-ipv6-in",
+    "native": "interface GigabitEthernet0/1\n ipv6 traffic-filter LAB6 in\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "access-group": [
+                  {
+                    "family": "ipv6",
+                    "direction": "in",
+                    "name": "LAB6",
+                    "platform": "ios"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "aclbind-ipv6-out",
+    "native": "interface GigabitEthernet0/1\n ipv6 traffic-filter LAB6 out\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "access-group": [
+                  {
+                    "family": "ipv6",
+                    "direction": "out",
+                    "name": "LAB6",
+                    "platform": "ios"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "router ospf 25\n router-id 192.0.2.1\n",
     "expected": {

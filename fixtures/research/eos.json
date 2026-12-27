@@ -149,9 +149,9 @@
   {
     "id": "eos-ipv6-acl",
     "feature": "ipv6-acl",
-    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
-    "assumption": "EOS 4.x; confirm IPv6 ACL attachment semantics and intended rule ordering on target release.",
-    "native": "ipv6 access-list LAB-V6\n   10 permit tcp 2001:db8:120::/64 any eq 443\n   20 permit icmpv6 any any\n   30 deny ipv6 any any\ninterface Ethernet8\n   ipv6 traffic-filter LAB-V6 in\n"
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS interface binding follows the ACL guide. Confirm IPv6 neighbor discovery permissions, direction and support on the intended SKU.",
+    "native": "ipv6 access-list LAB-V6\n   10 permit tcp 2001:db8:120::/64 any eq 443\n   20 permit icmpv6 any any\n   30 deny ipv6 any any\ninterface Ethernet8\n   ipv6 access-group LAB-V6 in\n"
   },
   {
     "id": "eos-port-security",
@@ -271,5 +271,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
     "assumption": "Arista EOS supports route-map continue evaluation. This action is outside the parser subset. Sequence 10 continues to sequence 30 for matching routes.",
     "native": "route-map LAB-CONTINUE permit 10\n   match ip address prefix-list LAB-V4\n   set community 64512:10 additive\n   continue 30\n!\nroute-map LAB-CONTINUE permit 30\n   match ip address prefix-list LAB-PREFERRED\n   set local-preference 210\n"
+  },
+  {
+    "id": "eos-acl-standard-subnet-host",
+    "feature": "acl-standard",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. Standard IPv4 ACL. Source-only ordered rules include subnet permit and host deny. ACL is attached inbound on Ethernet8. Verify interface/platform support.",
+    "native": "ip access-list standard LAB-STD-SOURCE\n   10 permit 192.0.2.0/24\n   20 deny host 198.51.100.25\n   30 permit any\ninterface Ethernet8\n   ip access-group LAB-STD-SOURCE in\n"
+  },
+  {
+    "id": "eos-acl-standard-resequence-remark",
+    "feature": "acl-standard",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. EOS standard IPv4 ACL uses sequence numbers and a remark. Sequence order is explicit. Attachment is inbound on Ethernet12.",
+    "native": "ip access-list standard LAB-STD-MGMT\n   5 remark lab management source allowlist\n   15 permit 203.0.113.0/25\n   25 deny any\ninterface Ethernet12\n   ip access-group LAB-STD-MGMT in\n"
+  },
+  {
+    "id": "eos-acl-extended-tcp-range",
+    "feature": "acl-extended",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. EOS IPv4 ACL matches source prefix and TCP destination port range then denies unmatched traffic. Confirm TCAM and interface feature support.",
+    "native": "ip access-list LAB-EXT-WEB\n   10 permit tcp 192.0.2.0/24 any range 8000 8010\n   20 deny ip any any\ninterface Ethernet8\n   ip access-group LAB-EXT-WEB in\n"
+  },
+  {
+    "id": "eos-acl-extended-icmp-dscp",
+    "feature": "acl-extended",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. EOS IPv4 ACL uses protocol and DSCP match syntax. DSCP 46 is synthetic. Hardware resources and ACL support depend on platform.",
+    "native": "ip access-list LAB-EXT-ICMP\n   10 permit icmp 198.51.100.0/24 any dscp 46\n   20 deny ip any any\ninterface Ethernet12\n   ip access-group LAB-EXT-ICMP in\n"
+  },
+  {
+    "id": "eos-acl-ipv6-prefix-icmpv6",
+    "feature": "acl-ipv6",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. EOS IPv6 ACL with source prefix, ICMPv6 and terminal deny. IPv6 ACLs consume platform resources and include implementation-specific neighbor discovery handling.",
+    "native": "ipv6 access-list LAB-V6-SERVICE\n   10 permit icmpv6 2001:db8:120::/64 any\n   20 deny ipv6 any any\ninterface Ethernet8\n   ipv6 access-group LAB-V6-SERVICE in\n"
+  },
+  {
+    "id": "eos-acl-ipv6-destination-tcp",
+    "feature": "acl-ipv6",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS 4.37 ACL syntax. EOS IPv6 extended match uses TCP and a destination host prefix. Verify IPv6 ACL support and resource availability on the exact switch family.",
+    "native": "ipv6 access-list LAB-V6-HTTPS\n   10 permit tcp 2001:db8:10::/64 host 2001:db8:20::80\n   20 permit ipv6 any any\ninterface Ethernet12\n   ipv6 access-group LAB-V6-HTTPS in\n"
   }
 ]

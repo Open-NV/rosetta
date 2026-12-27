@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import ospf, sdwan, sonic
+from . import acl, filter_native, ospf, sdwan, sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -48,6 +48,8 @@ class Projection:
     instances: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
     routing_policy: Policy = field(default_factory=Policy)
+    filters: filter_native.FilterNative = field(default_factory=filter_native.FilterNative)
+    access_lists: acl.Lists = field(default_factory=acl.Lists)
     maps: RouteMaps = field(default_factory=RouteMaps)
     open_family: tuple[str, ...] | None = None
     scoped_routes: list = field(default_factory=list)
@@ -124,6 +126,10 @@ class Projection:
 
     def data(self):
         device = {}
+        if filters := self.filters.data():
+            device["packet-filters"] = filters
+        if self.access_lists.groups:
+            device["access-lists"] = {"cli-acl": list(self.access_lists.groups.values())}
         if policy := self.routing_policy.data():
             device["routing-policy"] = policy
         if maps := self.maps.data():
@@ -171,6 +177,9 @@ class Projection:
         if self.maps.active is not None:
             return self.maps.iosxr(s)
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
+            self.open_family = None
+            return True
+        if self.access_lists.cli(os, s):
             self.open_family = None
             return True
         if line == "exit-address-family":
@@ -250,7 +259,9 @@ class Projection:
             and parent[10:] in self.interfaces
         ):
             cfg = self.interfaces[parent[10:]]
-            if attachment := ospf.attachment(os, line):
+            if binding := acl.attachment(os, line):
+                append(cfg, "access-group", binding)
+            elif attachment := ospf.attachment(os, line):
                 assign(cfg, "ospfv2", attachment)
             elif binding := parse_binding(os, line):
                 for k, v in binding.items():
@@ -394,6 +405,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.filters.vyos(s.fields):
+            return True
         if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
             return True
         match s.fields:
@@ -469,6 +482,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table in {"ACL_TABLE", "ACL_RULE"}:
+            return self.filters.sonic(table, key, fields)
         if table == "ROUTE_MAP":
             return self.maps.sonic(key, fields)
         if table == "PREFIX_LIST":

@@ -1,0 +1,378 @@
+"""Platform-bound CLI access lists. No implicit policy defaults or cross-vendor mapping."""
+
+import re
+from collections import deque
+from dataclasses import dataclass, field
+
+from .model import ConfigError, ip, text_value
+from .policy import decimal, store
+
+IOS = {"ios", "iosxe", "iosxe_sdwan"}
+PROFILES = IOS | {"nxos", "iosxr", "eos"}
+OPERATORS = {"eq", "lt", "gt", "neq", "range"}
+PROTOCOLS = {
+    "tcp",
+    "udp",
+    "icmp",
+    "gre",
+    "esp",
+    "ahp",
+    "ospf",
+    "igmp",
+    "icmpv6",
+    "ipv6",
+    "ipv4",
+    "ip",
+}
+
+
+def pop(words):
+    if not words:
+        raise ConfigError("Incomplete access list entry")
+    return words.popleft()
+
+
+def number_class(name):
+    value = decimal(name, 2699)
+    if 1 <= value <= 99 or 1300 <= value <= 1999:
+        return "standard"
+    if 100 <= value <= 199 or 2000 <= value <= 2699:
+        return "extended"
+    raise ConfigError("Unrecognized IPv4 access list range")
+
+
+def address(words, family, platform):
+    first = pop(words)
+    if first == "any":
+        return {"any": True}
+    if first == "host":
+        return {"host": ip(pop(words), family=family)}
+    if "/" in first and (family == 6 or platform not in IOS):
+        return {"prefix": ip(first, "network", family)}
+    if family == 4:
+        value = ip(first, family=4)
+        if words and re.fullmatch(r"[0-9.]+", words[0]):
+            return {"address": value, "wildcard": ip(pop(words), family=4)}
+        if platform in IOS:
+            return {"host": value}
+    raise ConfigError("Unsupported access list address")
+
+
+def port_match(words):
+    if not words or words[0] not in OPERATORS:
+        return None
+    op = pop(words)
+    data = {"operator": op, "first": decimal(pop(words), 65535)}
+    if op == "range":
+        data["last"] = decimal(pop(words), 65535)
+        if data["last"] < data["first"]:
+            raise ConfigError("Descending access list port range")
+    return data
+
+
+def ace(platform, group, line):
+    family = 4 if group["family"] == "ipv4" else 6
+    suffix = platform in IOS and family == 6
+    number = None
+    if suffix:
+        if m := re.fullmatch(r"sequence ([0-9]+) (.+)", line):
+            number, line = m.groups()
+        elif m := re.fullmatch(r"(.+) sequence ([0-9]+)", line):
+            line, number = m.groups()
+    elif m := re.fullmatch(r"([0-9]+) (.+)", line):
+        number, line = m.groups()
+    entry = {"position": len(group["access-entry"]) + 1}
+    if number is not None:
+        if group.get("numbered"):
+            raise ConfigError("Unexpected sequence on a numbered access-list command")
+        entry["sequence"] = decimal(number, 4294967295)
+    if line.startswith("remark "):
+        entry["remark"] = text_value(line[7:])
+        return entry
+    words = deque(line.split())
+    action = pop(words)
+    if action not in {"permit", "deny"}:
+        raise ConfigError("Unsupported access list disposition")
+    entry["action"] = action
+    extended = group["type"] == "extended"
+    proto = None
+    if extended:
+        proto = pop(words)
+        if proto not in PROTOCOLS:
+            raise ConfigError("Unsupported ACL protocol")
+        if (
+            family == 4
+            and proto in {"ipv6", "icmpv6"}
+            or family == 6
+            and proto in {"ip", "ipv4", "igmp"}
+        ):
+            raise ConfigError("Wrong ACL protocol family")
+        if proto in {"ip", "ipv4"} and (proto == "ipv4") != (platform == "iosxr"):
+            raise ConfigError("Wrong target IPv4 protocol spelling")
+        if proto == "icmpv6" and platform != "eos":
+            raise ConfigError("Unsupported ICMPv6 spelling for this target")
+        entry["protocol"] = proto
+    entry["source"] = address(words, family, platform)
+    if extended:
+        transport = proto in {"tcp", "udp"}
+        if transport and (match := port_match(words)):
+            entry["source-port"] = match
+        entry["destination"] = address(words, family, platform)
+        if transport and (match := port_match(words)):
+            entry["destination-port"] = match
+    while words:
+        flag = pop(words)
+        if flag == "log" or (flag == "established" and proto == "tcp"):
+            store(entry, flag, True)
+        elif flag == "dscp" and extended:
+            store(entry, flag, decimal(pop(words), 63))
+        elif proto in {"icmp", "icmpv6"} and flag in {
+            "echo",
+            "echo-reply",
+            "unreachable",
+            "time-exceeded",
+            "nd-na",
+            "nd-ns",
+        }:
+            if flag.startswith("nd-") and family != 6:
+                raise ConfigError("ND requires IPv6")
+            store(entry, "icmp-type", flag)
+        else:
+            raise ConfigError("Unsupported access list option")
+    return entry
+
+
+def header(platform, line):
+    if platform in IOS:
+        if m := re.fullmatch(r"ip access-list (standard|extended) (\S+)", line):
+            if m[2].isdigit() and number_class(m[2]) != m[1]:
+                raise ConfigError("Incorrect access list number range")
+            return "ipv4", m[1], m[2]
+    if platform == "eos" and (m := re.fullmatch(r"ip access-list standard (\S+)", line)):
+        return "ipv4", "standard", m[1]
+    if m := re.fullmatch(r"(ipv4|ipv6|ip) access-list (\S+)", line):
+        if m[1] == "ipv6":
+            return "ipv6", "extended", m[2]
+        if (m[1] == "ip" and platform in {"eos", "nxos"}) or (
+            m[1] == "ipv4" and platform == "iosxr"
+        ):
+            return "ipv4", "extended", m[2]
+    return None
+
+
+@dataclass
+class Lists:
+    groups: dict = field(default_factory=dict)
+
+    def cli(self, platform, statement):
+        if platform not in PROFILES:
+            return False
+        line, parents = statement.command, statement.parents
+        if (
+            not parents
+            and platform in IOS
+            and (m := re.fullmatch(r"access-list ([0-9]+) (.+)", line))
+        ):
+            group = self.groups.setdefault(
+                ("ipv4", m[1]),
+                {
+                    "family": "ipv4",
+                    "name": m[1],
+                    "type": number_class(m[1]),
+                    "platform": platform,
+                    "numbered": True,
+                    "access-entry": [],
+                },
+            )
+            if not group.get("numbered"):
+                raise ConfigError("Mixed access list forms")
+            group["access-entry"].append(ace(platform, group, m[2]))
+            return True
+        if len(parents) > 1:
+            return False
+        definition = header(platform, parents[0] if parents else line)
+        if not definition:
+            return False
+        family, kind, name = definition
+        key = family, name
+        if not parents:
+            store(
+                self.groups,
+                key,
+                {
+                    "family": family,
+                    "name": name,
+                    "type": kind,
+                    "platform": platform,
+                    "access-entry": [],
+                },
+            )
+        else:
+            group = self.groups[key]
+            if (
+                platform == "iosxr"
+                and family == "ipv4"
+                and all("remark" in x for x in group["access-entry"])
+            ):
+                if re.match(r"^(?:[0-9]+ )?(?:permit|deny) (?:[0-9]+[.]|host |any(?: |$))", line):
+                    group["type"] = "standard"
+            group["access-entry"].append(ace(platform, group, line))
+        return True
+
+
+def address_line(row):
+    if set(row) == {"any"} and row["any"] is True:
+        return "any"
+    if set(row) == {"host"}:
+        return "host " + row["host"]
+    if set(row) == {"prefix"}:
+        return row["prefix"]
+    if set(row) == {"address", "wildcard"}:
+        return row["address"] + " " + row["wildcard"]
+    raise ConfigError("Expected exactly one access list address form")
+
+
+def port_line(row):
+    fields = [row["operator"], str(row["first"])]
+    if "last" in row:
+        fields.append(str(row["last"]))
+    return " ".join(fields)
+
+
+def body(entry, platform, family):
+    parts = []
+    if "remark" in entry:
+        parts.extend(["remark", entry["remark"]])
+    else:
+        parts.append(entry["action"])
+        if "protocol" in entry:
+            parts.append(entry["protocol"])
+        for key in ["source", "destination"]:
+            if key in entry:
+                parts.append(address_line(entry[key]))
+            if key + "-port" in entry:
+                parts.append(port_line(entry[key + "-port"]))
+        if "icmp-type" in entry:
+            parts.append(entry["icmp-type"])
+        if entry.get("established"):
+            parts.append("established")
+        if "dscp" in entry:
+            parts.extend(["dscp", str(entry["dscp"])])
+        if entry.get("log"):
+            parts.append("log")
+    if "sequence" in entry:
+        if platform in IOS and family == "ipv6":
+            if platform == "iosxe_sdwan":
+                parts[:0] = ["sequence", str(entry["sequence"])]
+            else:
+                parts.extend(["sequence", str(entry["sequence"])])
+        else:
+            parts.insert(0, str(entry["sequence"]))
+    return " ".join(parts)
+
+
+def title(group):
+    platform = group["platform"]
+    if group.get("numbered"):
+        return "access-list " + group["name"]
+    if group["family"] == "ipv6":
+        return "ipv6 access-list " + group["name"]
+    head = "ipv4" if platform == "iosxr" else "ip"
+    kind = (
+        group["type"] + " "
+        if platform in IOS or (platform == "eos" and group["type"] == "standard")
+        else ""
+    )
+    return head + " access-list " + kind + group["name"]
+
+
+def validate_lists(groups):
+    for group in groups:
+        p, af = group["platform"], group["family"]
+        if "numbered" in group:
+            if (
+                not group["numbered"]
+                or p not in IOS
+                or af != "ipv4"
+                or number_class(group["name"]) != group["type"]
+            ):
+                raise ConfigError("Unsupported numbered access list")
+        elif p == "iosxr" and af == "ipv4" and group["type"] == "standard":
+            if not any("action" in item for item in group["access-entry"]):
+                raise ConfigError("XR standard ACL requires a source rule")
+        elif header(p, title(group)) != (af, group["type"], group["name"]):
+            raise ConfigError("Unsupported access list header")
+        previous = 0
+        numbered = None
+        reference = {**group, "access-entry": []}
+        for item in group["access-entry"]:
+            has_seq = "sequence" in item
+            if numbered is not None and has_seq != numbered:
+                raise ConfigError("Mixed implicit and explicit access list sequences")
+            numbered = has_seq
+            if has_seq:
+                if item["sequence"] <= previous:
+                    raise ConfigError("Access list sequences must increase strictly")
+                previous = item["sequence"]
+            try:
+                check = ace(p, reference, body(item, p, af))
+            except (KeyError, TypeError):
+                raise ConfigError("Incomplete access list entry") from None
+            if check != item:
+                raise ConfigError("Inconsistent access list entry")
+            reference["access-entry"].append(check)
+
+
+def render(platform, groups):
+    result = []
+    for group in groups:
+        if platform != group["platform"]:
+            raise ConfigError("Review target ACL semantics before changing platforms")
+        numbered = group.get("numbered")
+        if not numbered:
+            result.append(title(group))
+        for item in group["access-entry"]:
+            prefix = title(group) + " " if numbered else " "
+            result.append(prefix + body(item, platform, group["family"]))
+        result.append("!")
+    return result
+
+
+def bind_cmd(platform, family):
+    if platform == "iosxr":
+        return family + " access-group"
+    if family == "ipv4":
+        return "ip access-group"
+    return "ipv6 access-group" if platform == "eos" else "ipv6 traffic-filter"
+
+
+def attachment(platform, line):
+    for family in ("ipv4", "ipv6"):
+        prefix = bind_cmd(platform, family)
+        if m := re.fullmatch(prefix + r" (\S+) (\S+)", line):
+            directions = (
+                {"ingress": "in", "egress": "out"}
+                if platform == "iosxr"
+                else {"in": "in", "out": "out"}
+            )
+            if m[2] not in directions:
+                raise ConfigError("Unsupported ACL direction")
+            return {
+                "family": family,
+                "platform": platform,
+                "name": m[1],
+                "direction": directions[m[2]],
+            }
+    return None
+
+
+def attachments(platform, cfg):
+    lines = []
+    for group in cfg.get("access-group", []):
+        if platform != group["platform"]:
+            raise ConfigError("ACL attachments require the original target")
+        direction = group["direction"]
+        if platform == "iosxr":
+            direction = {"in": "ingress", "out": "egress"}[direction]
+        lines.append(f" {bind_cmd(platform, group['family'])} {group['name']} {direction}")
+    return lines

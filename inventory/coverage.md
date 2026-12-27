@@ -6,22 +6,22 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [80](../fixtures/typed/ios.json) | [40](../fixtures/research/ios.json) | 18 | 0 | 21 |
-| iosxe | [92](../fixtures/typed/iosxe.json) | [38](../fixtures/research/iosxe.json) | 17 | 0 | 22 |
-| iosxe_sdwan | [106](../fixtures/typed/iosxe_sdwan.json) | [38](../fixtures/research/iosxe_sdwan.json) | 24 | 0 | 15 |
-| nxos | [100](../fixtures/typed/nxos.json) | [38](../fixtures/research/nxos.json) | 21 | 0 | 20 |
-| iosxr | [64](../fixtures/typed/iosxr.json) | [38](../fixtures/research/iosxr.json) | 9 | 13 | 21 |
-| eos | [74](../fixtures/typed/eos.json) | [39](../fixtures/research/eos.json) | 20 | 0 | 33 |
-| sonic | [76](../fixtures/typed/sonic.json) | [38](../fixtures/research/sonic.json) | 22 | 0 | 32 |
-| vyos | [49](../fixtures/typed/vyos.json) | [38](../fixtures/research/vyos.json) | 13 | 0 | 31 |
+| ios | [92](../fixtures/typed/ios.json) | [47](../fixtures/research/ios.json) | 28 | 0 | 24 |
+| iosxe | [104](../fixtures/typed/iosxe.json) | [45](../fixtures/research/iosxe.json) | 25 | 0 | 25 |
+| iosxe_sdwan | [118](../fixtures/typed/iosxe_sdwan.json) | [45](../fixtures/research/iosxe_sdwan.json) | 32 | 0 | 18 |
+| nxos | [112](../fixtures/typed/nxos.json) | [45](../fixtures/research/nxos.json) | 29 | 0 | 22 |
+| iosxr | [76](../fixtures/typed/iosxr.json) | [45](../fixtures/research/iosxr.json) | 16 | 14 | 24 |
+| eos | [86](../fixtures/typed/eos.json) | [45](../fixtures/research/eos.json) | 28 | 0 | 36 |
+| sonic | [76](../fixtures/typed/sonic.json) | [44](../fixtures/research/sonic.json) | 30 | 0 | 34 |
+| vyos | [53](../fixtures/typed/vyos.json) | [45](../fixtures/research/vyos.json) | 20 | 0 | 34 |
 
 ## ios
 
 | Case | Topic | Typed coverage | Reference |
 |---|---|---|---|
 | ios-static-route | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf#page=1048) |
-| ios-named-standard-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
-| ios-named-extended-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
+| ios-named-standard-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
+| ios-named-extended-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
 | ios-route-map-prefix-match | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-bgp-peer-af | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-basic-net.pdf#page=57) |
 | ios-ospf-area | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
@@ -34,7 +34,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-bgp-route-map-in | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-ospf-passive-interface | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
 | ios-ipv6-interface | routing-ipv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1537) |
-| ios-ipv6-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960x_cg.pdf#page=191) |
+| ios-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960x_cg.pdf#page=191) |
 | ios-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_sec_1525ex_dhcp_cg.html) |
 | ios-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swadmin.html) |
 | ios-syslog-host | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_011100.html) |
@@ -59,6 +59,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 | ios-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 | ios-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-acl-standard-sequenced-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
+| ios-acl-standard-numbered-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
+| ios-acl-extended-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
+| ios-acl-extended-udp-port-range | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
+| ios-acl-extended-icmp-echo | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html) |
+| ios-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
+| ios-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
 
 ## iosxe
 
@@ -88,7 +95,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/snmp-configuration.html) |
 | iosxe-syslog-source | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-ipv6-svi | routing-ipv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
-| iosxe-ipv6-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) |
+| iosxe-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) |
 | iosxe-vrf-static-route | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25) |
 | iosxe-ospf-network-type | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
 | iosxe-route-map-local-pref | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/unicast_routing_commands.pdf#page=90) |
@@ -102,6 +109,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 | iosxe-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 | iosxe-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-acl-standard-sequenced-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-acl-standard-numbered-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-acl-extended-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-acl-extended-udp-port-range | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-acl-extended-icmp-echo | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/security_commands.html) |
+| iosxe-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html) |
+| iosxe-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv6_acls.html) |
 
 ## iosxe_sdwan
 
@@ -118,7 +132,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-omp-bgp-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-omp-route-advertisement | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 | iosxe-sdwan-system-logging | sdwan-system-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
-| iosxe-sdwan-cli-template-acl | sdwan-cli-template | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
+| iosxe-sdwan-cli-template-acl | sdwan-cli-template | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-cli-addon-description | sdwan-cli-template | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-add-on-feature-templates.html) |
 | iosxe-sdwan-service-ospf | sdwan-routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospf.html) |
 | iosxe-sdwan-static-route-service-vrf | sdwan-service-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
@@ -145,6 +159,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | cedge-v4-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | cedge-v6-deny-list | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 | cedge-set-metric-extension | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| cedge-acl-standard-sources | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-standard-negative | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-extended-tcp-web | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-extended-udp-range | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-extended-icmp | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-ipv6-sequence-port | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
+| cedge-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html) |
 
 ## nxos
 
@@ -157,7 +178,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-vpc-domain | switching-vpc | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html) |
 | nxos-bgp-feature | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-ospf-feature | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
-| nxos-vlan-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
+| nxos-vlan-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-macsec-enable | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-macsec-interface | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-dhcp-snooping | security-dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
@@ -188,6 +209,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 | nxos-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-acl-source-only-filter | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-wildcard-source | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-tcp-https | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-udp-range | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-icmp-subnet | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
+| nxos-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html) |
 
 ## iosxr
 
@@ -199,7 +227,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-route-policy | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-bgp-neighbor-policy | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-ospf-area-interface | routing-ospf | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
-| iosxr-acl-definition | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-definition | security-acl | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html) |
 | iosxr-bundle-ether | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
 | iosxr-vrf-bgp | routing-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-replace-delimiters | configuration-commit | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
@@ -231,6 +259,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-v6-destination-community | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-unconditional-local-preference | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-destination-set-med-extension | routing-policy-language | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-acl-standard-source-wildcard | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-standard-numbered-order | acl-standard | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-extended-tcp-port | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-extended-udp-range | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-extended-icmp-dscp | acl-extended | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-ipv6-tcp-service | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
+| iosxr-acl-ipv6-prefix-deny | acl-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html) |
 
 ## eos
 
@@ -245,7 +280,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-ipv4-neighbor | bgp-ipv4 | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-ipv6-neighbor | bgp-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-prefix-list-route-map | bgp-policy | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-ipv4-acl | ipv4-acl | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-ipv4-acl | ipv4-acl | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-vrf-interface | vrf-interface | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
 | eos-vxlan-vtep | vxlan-vtep | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vxlan) |
 | eos-macsec-mka-profile | macsec-mka | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
@@ -257,7 +292,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bgp-evpn | bgp-evpn | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vxlan) |
 | eos-ospf-passive-interface | ospf-passive | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2) |
 | eos-ospf-authentication | ospf-auth | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ospf) |
-| eos-ipv6-acl | ipv6-acl | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
+| eos-ipv6-acl | ipv6-acl | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-port-security | port-security | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-spanning-tree | spanning-tree | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vlans) |
 | eos-lldp | lldp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-routing-and-forwarding) |
@@ -275,6 +310,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-v6-add-community | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-explicit-deny-sequence | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-continue-clause | route-map | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-standard-subnet-host | acl-standard | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-standard-resequence-remark | acl-standard | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-extended-tcp-range | acl-extended | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-extended-icmp-dscp | acl-extended | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-ipv6-prefix-icmpv6 | acl-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-acl-ipv6-destination-tcp | acl-ipv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 
 ## sonic
 
@@ -288,7 +329,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-loopback-addresses | loopback | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-portchannel-address | portchannel-l3 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-bgp-neighbor | bgp-neighbor | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
-| sonic-acl-table-rule | acl-rule | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
+| sonic-acl-table-rule | acl-rule | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
 | sonic-vrf | vrf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-vlan-subinterface | vlan-subinterface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-vxlan-tunnel | vxlan-tunnel | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
@@ -297,7 +338,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-interface-ipv6 | interface-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-vlan-ipv6 | vlan-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-portchannel-l3-v6 | portchannel-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-acl-ipv6 | acl-ipv6 | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
+| sonic-acl-ipv6 | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
 | sonic-mirror-session | port-mirroring | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-v6 | loopback-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-stp-global | spanning-tree | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
@@ -318,6 +359,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-route-map-deny-statement | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-route-map-set-med | route-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 | sonic-route-map-set-community | route-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-acl-standard-subnet-permit | acl-standard | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
+| sonic-acl-standard-host-deny | acl-standard | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
+| sonic-acl-extended-tcp-destination-port | acl-extended | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
+| sonic-acl-extended-udp-range-drop | acl-extended | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/ACL-High-Level-Design.md) |
+| sonic-acl-ipv6-source-drop | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md) |
+| sonic-acl-ipv6-icmpv6-allow | acl-ipv6 | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md) |
 
 ## vyos
 
@@ -361,3 +408,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-v6-add-community | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
 | vyos-explicit-deny-sequence | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
 | vyos-on-match-next-extension | route-map | Inspect only | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-acl-standard-subnet-permit | acl-standard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-acl-standard-host-deny | acl-standard | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-acl-extended-tcp-https | acl-extended | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-acl-extended-icmp-filter | acl-extended | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-acl-extended-tcp-syn-match | acl-extended | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-acl-ipv6-source-prefix-drop | acl-ipv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-acl-ipv6-icmpv6-nd | acl-ipv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |

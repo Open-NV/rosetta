@@ -264,5 +264,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) route-map continue. Matching sequence 10 continues evaluation at sequence 30. Verify route-map consumer and set-action precedence.",
     "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
+  },
+  {
+    "id": "nxos-acl-source-only-filter",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) ACL using source-only match semantics with `ip` and destination `any`. NX-OS uses a unified IPv4 ACL command form rather than IOS standard ACL mode. Verify target line-card ACL resources and binding.",
+    "native": "ip access-list LAB-ACL-SOURCE\n 10 remark source-only lab policy\n 20 permit ip 192.0.2.0/24 any\n 30 deny ip any any log\n"
+  },
+  {
+    "id": "nxos-acl-wildcard-source",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) IPv4 ACL accepts an address plus wildcard mask. This rule matches the /25 source range and permits it to any destination.",
+    "native": "ip access-list LAB-ACL-WILDCARD\n 10 permit ip 203.0.113.0 0.0.0.127 any\n 20 deny ip any any\n"
+  },
+  {
+    "id": "nxos-acl-tcp-https",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) extended IPv4 ACL with TCP destination port match and explicit deny. Verify hardware and interface support.",
+    "native": "ip access-list LAB-ACL-WEB\n 10 permit tcp 192.0.2.0/24 host 198.51.100.80 eq 443\n 20 deny tcp any host 198.51.100.80 eq 23 log\n 30 deny ip any any\n"
+  },
+  {
+    "id": "nxos-acl-udp-range",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) ACL with UDP destination port range. Verify port-range syntax and ACL resource availability for the target Nexus model.",
+    "native": "ip access-list LAB-ACL-UDP\n 10 deny udp 203.0.113.0/24 any range 5000 5010 log\n 20 permit udp any host 192.0.2.53 eq 53\n 30 deny ip any any\n"
+  },
+  {
+    "id": "nxos-acl-icmp-subnet",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) ICMP ACL with a destination subnet and explicit terminal deny. Verify the relevant interface ACL binding.",
+    "native": "ip access-list LAB-ACL-ICMP\n 10 permit icmp 198.51.100.0/24 192.0.2.0/24 echo\n 20 deny icmp any any log\n 30 permit ip any any\n"
+  },
+  {
+    "id": "nxos-acl-ipv6-tcp-service",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) IPv6 ACL with TCP destination port matching. Availability and scale vary across Nexus hardware families.",
+    "native": "ipv6 access-list LAB-ACL-V6-WEB\n 10 permit tcp 2001:db8:120::/64 any eq 8443\n 20 deny tcp any any eq 23 log\n 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "nxos-acl-ipv6-prefix-deny",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-105x/m-configuring-ip-acls.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) IPv6 ACL with source-prefix deny and permit. Verify line-card and TCAM support on the exact model.",
+    "native": "ipv6 access-list LAB-ACL-V6-SOURCE\n 10 deny ipv6 2001:db8:bad::/48 any log\n 20 permit ipv6 2001:db8:120::/64 any\n 30 permit ipv6 any any\n"
   }
 ]

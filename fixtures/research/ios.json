@@ -278,5 +278,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
     "assumption": "Cisco IOS BGP Command Reference updated 2019 documents continue. Continue 30 evaluates sequence 30 after sequence 10 matches. Verify installed-release behavior.",
     "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
+  },
+  {
+    "id": "ios-acl-standard-sequenced-wildcard",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html",
+    "assumption": "Cisco IOS 15.2(3)E Catalyst 3750-X/3560-X named standard ACL. It matches source addresses only. Verify router ACL support for the LAN Base or IP Base feature set.",
+    "native": "ip access-list standard LAB-ACL-OPS\n 5 remark lab operations sources\n 10 deny host 10.32.1.99 log\n 20 permit 10.32.0.0 0.0.31.255\n 30 permit 198.51.100.0 0.0.0.255\n"
+  },
+  {
+    "id": "ios-acl-standard-numbered-negative",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html",
+    "assumption": "Cisco IOS 15.2(3)E numbered standard ACL 25. Standard ACLs match source only and include an implicit deny at the end. Attach the ACL in the intended direction.",
+    "native": "access-list 25 deny host 203.0.113.77 log\naccess-list 25 permit 203.0.113.0 0.0.0.127\naccess-list 25 permit host 198.51.100.9\n"
+  },
+  {
+    "id": "ios-acl-extended-tcp-https",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html",
+    "assumption": "Cisco IOS 15.2(3)E named extended ACL. TCP destination port 443 is matched after the destination host. Verify feature-set support and attachment.",
+    "native": "ip access-list extended LAB-ACL-WEB\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.80 eq 443\n 20 deny tcp any host 198.51.100.80 eq 23 log\n 30 deny ip any any\n"
+  },
+  {
+    "id": "ios-acl-extended-udp-port-range",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html",
+    "assumption": "Cisco IOS 15.2(3)E extended ACL. UDP destination ports 5000 through 5010 are denied for the stated source network, then DNS is permitted to a lab server.",
+    "native": "ip access-list extended LAB-ACL-UDP\n 10 deny udp 203.0.113.0 0.0.0.255 any range 5000 5010 log\n 20 permit udp any host 192.0.2.53 eq 53\n 30 deny ip any any\n"
+  },
+  {
+    "id": "ios-acl-extended-icmp-echo",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/information_about_network_security_with_acls.html",
+    "assumption": "Cisco IOS 15.2(3)E extended ACL using an ICMP echo type match and an explicit negative action. Confirm the target platform supports the selected ICMP keywords.",
+    "native": "ip access-list extended LAB-ACL-ICMP\n 10 permit icmp 198.51.100.0 0.0.0.255 192.0.2.0 0.0.0.255 echo\n 20 deny icmp any any log\n 30 permit ip any any\n"
+  },
+  {
+    "id": "ios-acl-ipv6-tcp-service",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
+    "assumption": "Cisco IOS IPv6 ACL command reference. Named IPv6 ACL entries are ordered by sequence and can match TCP port 8443. Verify ACL attachment and release support.",
+    "native": "ipv6 access-list LAB-ACL-V6-SERVICE\n permit tcp 2001:db8:120::/64 any eq 8443 sequence 10\n deny tcp any any eq 23 log sequence 20\n permit ipv6 any any sequence 30\n"
+  },
+  {
+    "id": "ios-acl-ipv6-prefix-deny",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
+    "assumption": "Cisco IOS IPv6 ACL with explicit sequence numbers and source-prefix deny. The final permit makes the remaining policy explicit. Verify required ICMPv6 neighbor-discovery handling on the target release.",
+    "native": "ipv6 access-list LAB-ACL-V6-SOURCES\n deny ipv6 2001:db8:bad::/48 any log sequence 10\n permit ipv6 2001:db8:120::/64 any sequence 20\n permit ipv6 any any sequence 30\n"
   }
 ]

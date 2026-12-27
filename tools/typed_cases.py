@@ -43,6 +43,120 @@ def vectors(platform):
             interfaces={"interface": [{"name": port, "config": {"name": port, **cfg}}]},
         )
 
+    if platform != "sonic":
+        for version in (4, 6):
+            family = f"ipv{version}"
+            name = "LAB" + str(version)
+            address = "192.0.2.80" if version == 4 else "2001:db8::80"
+            for index, (protocol, selector, op, low, high) in enumerate(
+                [
+                    ("tcp", "permit", "eq", 443, None),
+                    ("udp", "deny", "range", 5000, 5100),
+                    ("tcp", "deny", "gt", 1023, None),
+                    ("udp", "permit", "lt", 512, None),
+                ]
+            ):
+                if platform == "vyos":
+                    if op not in {"eq", "range"}:
+                        continue
+                    base = f"set firewall {family} name {name} rule 10 "
+                    action = "accept" if selector == "permit" else "drop"
+                    network = address + ("/32" if version == 4 else "/128")
+                    service = str(low) if not high else f"{low}-{high}"
+                    native = "\n".join(
+                        [
+                            base + c
+                            for c in [
+                                f"action {action}",
+                                f"protocol {protocol}",
+                                f"destination address {network}",
+                                f"destination port {service}",
+                            ]
+                        ]
+                    )
+                    match = [
+                        {"kind": "protocol", "value": protocol},
+                        {"kind": "destination-prefix", "value": network},
+                        {
+                            "kind": "destination-port-range" if high else "destination-port",
+                            "value": service,
+                        },
+                    ]
+                    item = {
+                        "family": family,
+                        "name": name,
+                        "native-platform": "vyos",
+                        "style": "extended" if version == 4 else "ipv6",
+                        "rule": [{"action": action, "sequence": 10, "match": match}],
+                    }
+                    expected = {"packet-filters": {"access-list": [item]}}
+                else:
+                    header = (
+                        "ipv6 access-list"
+                        if version == 6
+                        else "ipv4 access-list"
+                        if xr
+                        else "ip access-list extended"
+                        if ios
+                        else "ip access-list"
+                    )
+                    service = f"{op} {low}" + (f" {high}" if high else "")
+                    cmd = f"{selector} {protocol} any host {address} {service}"
+                    numbered = (
+                        ("sequence 10 " + cmd if managed else cmd + " sequence 10")
+                        if version == 6 and ios
+                        else "10 " + cmd
+                    )
+                    native = f"{header} {name}\n {numbered}"
+                    port_match = {"operator": op, "first": low}
+                    if high:
+                        port_match["last"] = high
+                    entry = {
+                        "position": 1,
+                        "sequence": 10,
+                        "action": selector,
+                        "protocol": protocol,
+                        "source": {"any": True},
+                        "destination": {"host": address},
+                        "destination-port": port_match,
+                    }
+                    group = {
+                        "platform": platform,
+                        "type": "extended",
+                        "family": family,
+                        "name": name,
+                        "access-entry": [entry],
+                    }
+                    expected = {"access-lists": {"cli-acl": [group]}}
+                yield case(f"acl{version}-transport-{index}", native, **expected)
+            if platform != "vyos":
+                for direction in ("in", "out"):
+                    native_dir = {"in": "ingress", "out": "egress"}[direction] if xr else direction
+                    head = (
+                        f"{family} access-group"
+                        if xr
+                        else "ip access-group"
+                        if version == 4
+                        else "ipv6 access-group"
+                        if platform == "eos"
+                        else "ipv6 traffic-filter"
+                    )
+                    yield iface(
+                        f"aclbind-{family}-{direction}",
+                        f"{head} {name} {native_dir}",
+                        "",
+                        {},
+                        **{
+                            "access-group": [
+                                {
+                                    "family": family,
+                                    "direction": direction,
+                                    "name": name,
+                                    "platform": platform,
+                                }
+                            ]
+                        },
+                    )
     if platform in {"iosxe", "iosxr", "nxos", "sonic", "eos"}:
         binding = {"policy": "LAB-MACSEC"}
         if platform in {"iosxe", "iosxr", "nxos"}:

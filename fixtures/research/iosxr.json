@@ -264,5 +264,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
     "assumption": "Cisco IOS XR 7.11.x. Destination match and set med are valid routing-policy constructs, with set med outside this parser's current modeled subset.",
     "native": "route-policy LAB-MED\n if destination in LAB-V4 then\n  set med 70\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-acl-standard-source-wildcard",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x ASR 9000 standard IPv4 ACL uses source-only matching with a source wildcard. The native snippet is candidate configuration. Commit it through the normal XR workflow after review.",
+    "native": "ipv4 access-list LAB-ACL-STD\n 10 remark lab operations sources\n 20 deny 10.32.1.99 0.0.0.0 log\n 30 permit 10.32.0.0 0.0.31.255\n 40 permit 198.51.100.0 0.0.0.255\n"
+  },
+  {
+    "id": "iosxr-acl-standard-numbered-order",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x standard IPv4 ACL has sequence-numbered source-only entries and an implicit deny. The candidate config needs a separate commit.",
+    "native": "ipv4 access-list LAB-ACL-MGMT\n 5 remark lab management source range\n 10 deny 203.0.113.77 0.0.0.0 log\n 20 permit 203.0.113.0 0.0.0.127\n 30 deny any\n"
+  },
+  {
+    "id": "iosxr-acl-extended-tcp-port",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x extended IPv4 ACL uses source and destination wildcards with TCP destination-port matching. Verify hardware ACL support and attachment.",
+    "native": "ipv4 access-list LAB-ACL-WEB\n 10 permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.80 eq 443\n 20 deny tcp any host 198.51.100.80 eq 23 log\n 30 deny ipv4 any any\n"
+  },
+  {
+    "id": "iosxr-acl-extended-udp-range",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x extended IPv4 ACL with UDP destination-port range. Validate the target forwarding platform's ACL feature support.",
+    "native": "ipv4 access-list LAB-ACL-UDP\n 10 deny udp 203.0.113.0 0.0.0.255 any range 5000 5010 log\n 20 permit udp any host 192.0.2.53 eq 53\n 30 deny ipv4 any any\n"
+  },
+  {
+    "id": "iosxr-acl-extended-icmp-dscp",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x IPv4 ACL supports protocol, source/destination, DSCP, and logging criteria. DSCP 46 is a synthetic match value.",
+    "native": "ipv4 access-list LAB-ACL-ICMP\n 10 permit icmp 198.51.100.0 0.0.0.255 192.0.2.0 0.0.0.255 echo dscp 46\n 20 deny ipv4 any any log\n"
+  },
+  {
+    "id": "iosxr-acl-ipv6-tcp-service",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x IPv6 ACL supports prefix, protocol, port, and log criteria. This is candidate configuration and must be committed separately.",
+    "native": "ipv6 access-list LAB-ACL-V6-WEB\n 10 permit tcp 2001:db8:120::/64 any eq 8443\n 20 deny tcp any any eq 23 log\n 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "iosxr-acl-ipv6-prefix-deny",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-711x/Implementing-access-lists-and-prefix-lists.html",
+    "assumption": "Cisco IOS XR 7.11.x IPv6 ACL with sequence-ordered deny and permit entries. Implicit deny remains after the configured ACEs. Commit separately after checking required ICMPv6 control traffic.",
+    "native": "ipv6 access-list LAB-ACL-V6-SOURCE\n 10 remark block synthetic lab source range\n 20 deny ipv6 2001:db8:bad::/48 any log\n 30 permit ipv6 2001:db8:120::/64 any\n"
   }
 ]

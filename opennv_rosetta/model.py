@@ -82,12 +82,17 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
+    from .acl import validate_lists
     from .bgp import validate_bgp
+    from .filter_native import validate_filters
     from .instances import validate_rd
     from .policy import validate_policy
     from .route_map import validate_maps
     from .switching import allowed_vlans
 
+    if "packet-filters" in device:
+        validate_filters(device["packet-filters"])
+    validate_lists(device.get("access-lists", {}).get("cli-acl", []))
     validate_policy(device.get("routing-policy", {}))
     validate_maps(device.get("routing-policy", {}))
     tables = set()
@@ -173,6 +178,10 @@ def validate(candidate):
 
 
 KEYS = {
+    "access-list": ("name",),
+    "match": ("kind",),
+    "cli-acl": ("family", "name"),
+    "access-group": ("family", "direction"),
     "route-map": ("name",),
     "statement": ("sequence",),
     "route-policy": ("name",),
@@ -207,6 +216,12 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member == "access-list":
+            existing = {row["name"]: row for row in old}
+            if any(row["name"] in existing and row != existing[row["name"]] for row in new):
+                raise ConfigError("Review replacement of native packet filters separately")
+        if member == "access-entry" and new != old:
+            raise ConfigError("Review a complete replacement of ordered access entries separately")
         if isinstance(new, dict):
             result = old.copy()
             for field, value in new.items():

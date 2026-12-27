@@ -23,6 +23,419 @@
       }
     }
   },
+  "nxos-acl-icmp-subnet": {
+    "native_sha256": "386d5604127b232057f6d8872a41a355b17478699efc9533e87a72cddd2e57d7",
+    "statements": 4,
+    "syntax_sha256": "fa0cd9c9b62908238e6cf4658cf574494b5d759f09ca6145ef3b9bdac16f4074",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "prefix": "192.0.2.0/24"
+                  },
+                  "icmp-type": "echo",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-ICMP",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-ipv6-prefix-deny": {
+    "native_sha256": "2bb9f9c76313f26f42759aa5cd884b773e0924c661a848b39a99d43e420cf125",
+    "statements": 4,
+    "syntax_sha256": "e42e98fd98490267eb4b0c303c7e18b9b9a1941f950c32edb6d11d79f9998ec1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:bad::/48"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-ACL-V6-SOURCE",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-ipv6-tcp-service": {
+    "native_sha256": "5e1541b5419be716f7ece7911ea4b324b942e794245188c00155453e720f3ff3",
+    "statements": 4,
+    "syntax_sha256": "2fd5d7589d361da163dce689b64a0b540006c6470b556e66effc7c02e9beaa34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 8443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-ACL-V6-WEB",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-source-only-filter": {
+    "native_sha256": "ebbd6772467809d99c737dc9a8aada6f273317ba2f55cc04ab6de34bd215c7eb",
+    "statements": 4,
+    "syntax_sha256": "98e48752cd16f96d3b70e532b18f62a1961c20903d753d468ebc98519f887113",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "source-only lab policy",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-SOURCE",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-tcp-https": {
+    "native_sha256": "1810e223649d40271048dba49aed03cc1cb19451075414ca946c5c8998b161a1",
+    "statements": 4,
+    "syntax_sha256": "dc8d992794c26bca40792a8561db47344971493f60f7ecfced8db5eaad348d5c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.80"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "198.51.100.80"
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-WEB",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-udp-range": {
+    "native_sha256": "aa5f55e2b8d5270e402509b155c622999b4f5ea9b32888b11f0041016cd6fe8e",
+    "statements": 4,
+    "syntax_sha256": "cfc6369c1c1618d78377fd97167b8726024fefdd8e74ae2f667adad836cc22ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5010,
+                    "operator": "range"
+                  },
+                  "log": true,
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "203.0.113.0/24"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.53"
+                  },
+                  "destination-port": {
+                    "first": 53,
+                    "operator": "eq"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-UDP",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-acl-wildcard-source": {
+    "native_sha256": "98895dc65adb94a3a994675a99855d34e66ca633218d7e2df6250e55dab14a18",
+    "statements": 3,
+    "syntax_sha256": "1290aecd6ac27fc6b7383484eff45cdb4ffca837a2ea6ff8ef29c90a0e275f14",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.127"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-WILDCARD",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
     "statements": 7,
@@ -562,7 +975,69 @@
     "native_sha256": "b6abde89bb93e69ea3aa024c4172b764dd1e5558a910272ea7763428fd4d0da8",
     "statements": 5,
     "syntax_sha256": "da5ce929f4c1409e05479e643c3a31dad279eef9d2af2951daa73418b12166ef",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-WEB",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-WEB",
+                    "platform": "nxos"
+                  }
+                ],
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-vlan-interface-feature": {
     "native_sha256": "e77f47546a75fb7127885d13d084569d2bfbf9647811f075f8aff289fa1c4541",

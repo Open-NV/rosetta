@@ -264,5 +264,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
     "assumption": "Cisco IOS XE Catalyst SD-WAN route-map extension outside the current parser subset. Set metric changes the route metric or BGP MED according to its application context.",
     "native": "route-map LAB-CE-MED permit 10\n match ip address prefix-list LAB-V4\n set metric 70\n"
+  },
+  {
+    "id": "cedge-acl-standard-sources",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Controller-managed Cisco IOS XE Catalyst SD-WAN cEdge ACL CLI. Standard ACL syntax is qualified for Manager templates from 17.3.1a. This is native IOS XE CLI, not vEdge policy syntax. Bind it only to an appropriate cEdge interface or feature.",
+    "native": "ip access-list standard LAB-CE-STD\n 10 deny host 10.44.3.19 log\n 20 permit 10.44.0.0 0.0.15.255\n 30 permit 192.0.2.0 0.0.0.255\n"
+  },
+  {
+    "id": "cedge-acl-standard-negative",
+    "feature": "acl-standard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Controller-managed cEdge named standard ACL. Source-only filter and explicit deny followed by a permit. Validate the target SD-WAN release and attachment point.",
+    "native": "ip access-list standard LAB-CE-MGMT\n 5 remark lab admin source allowlist\n 10 permit 198.51.100.0 0.0.0.127\n 20 deny any log\n"
+  },
+  {
+    "id": "cedge-acl-extended-tcp-web",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Controller-managed Cisco IOS XE Catalyst SD-WAN ACL command qualified from 17.2.1v. TCP port matching uses native cEdge wildcard syntax. Verify template qualification and interface binding.",
+    "native": "ip access-list extended LAB-CE-WEB\n 10 permit tcp 192.0.2.0 0.0.0.255 any eq 443\n 20 deny tcp any any eq 23 log\n 30 deny ip any any\n"
+  },
+  {
+    "id": "cedge-acl-extended-udp-range",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN 17.3.1a or later command qualification includes UDP and range operators. Confirm exact target release and ACL attachment.",
+    "native": "ip access-list extended LAB-CE-UDP\n 10 deny udp 203.0.113.0 0.0.0.255 any range 5000 5010 log\n 20 permit udp any host 192.0.2.53 eq 53\n 30 deny ip any any\n"
+  },
+  {
+    "id": "cedge-acl-extended-icmp",
+    "feature": "acl-extended",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Controller-managed cEdge named extended ACL. ICMP and logging parameters are qualified in the Cisco IOS XE Catalyst SD-WAN ACL reference. Verify release qualification.",
+    "native": "ip access-list extended LAB-CE-ICMP\n 10 permit icmp 198.51.100.0 0.0.0.255 any echo\n 20 deny icmp any any log\n 30 permit ip any any\n"
+  },
+  {
+    "id": "cedge-acl-ipv6-sequence-port",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN IPv6 ACL command qualified from 17.4.1a. Entries use the `sequence` keyword in ACL configuration mode. Verify service or interface ACL binding.",
+    "native": "ipv6 access-list LAB-CE-V6-WEB\n sequence 10 permit tcp 2001:db8:120::/64 any eq 8443\n sequence 20 deny tcp any any eq 23 log\n sequence 30 permit ipv6 any any\n"
+  },
+  {
+    "id": "cedge-acl-ipv6-prefix-deny",
+    "feature": "acl-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-acl-commands.html",
+    "assumption": "Controller-managed cEdge IPv6 ACL with explicit sequence and prefix filtering. Verify 17.4.1a-or-later template qualification and ICMPv6 handling.",
+    "native": "ipv6 access-list LAB-CE-V6-SOURCE\n sequence 10 deny ipv6 2001:db8:bad::/48 any log\n sequence 20 permit ipv6 2001:db8:120::/64 any\n sequence 30 permit ipv6 any any\n"
   }
 ]

@@ -1,4 +1,415 @@
 {
+  "cedge-acl-extended-icmp": {
+    "native_sha256": "577159136d76b520d49cd8dcf6e2d1f718c557dd03af1cd6c346b4f7d571e036",
+    "statements": 4,
+    "syntax_sha256": "7fd04ef80fac141e19b4e340ca3183d35a2a16c67cd38c03f67972b90084a545",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "icmp-type": "echo",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-CE-ICMP",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-extended-tcp-web": {
+    "native_sha256": "0638bb21716ceabb9092f3715b2e995ba46730e219b2cec5f55306613c93cc06",
+    "statements": 4,
+    "syntax_sha256": "ac4336e09312fa4f97004b3145c92b75deca86b81a6b7d5b584c13d41830247a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-CE-WEB",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-extended-udp-range": {
+    "native_sha256": "0b1371055f9236dc83d94d7139b83239afb1409a2889d78e84bcdb64bcd0c1bf",
+    "statements": 4,
+    "syntax_sha256": "edef495b2cf095c9566f768d55f4135d3eb58ed83a5e01af3b1f42e1420afa6f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5010,
+                    "operator": "range"
+                  },
+                  "log": true,
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.53"
+                  },
+                  "destination-port": {
+                    "first": 53,
+                    "operator": "eq"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-CE-UDP",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-ipv6-prefix-deny": {
+    "native_sha256": "beaf72d0fc733f3730ae4bb52f247fc12739a0fa0c76e21b2b6d359cfd8afc48",
+    "statements": 4,
+    "syntax_sha256": "7c45346791429320ea999c18fb9df39dd45a4835e73f395d0c2827f887e07bb5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:bad::/48"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-CE-V6-SOURCE",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-ipv6-sequence-port": {
+    "native_sha256": "22376368c38cbbc5350a674c625128fefe2d3b4c1f2788169e44f0714ff4fa2e",
+    "statements": 4,
+    "syntax_sha256": "29811ee64d51a86661fc64a1f34e11f5183a96a188bccb65e9b4b4425331ed48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 8443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-CE-V6-WEB",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-standard-negative": {
+    "native_sha256": "5d92868590c76982e1c99e378af8749159eafa76f08271ff88ae62c75c025a4e",
+    "statements": 4,
+    "syntax_sha256": "157ea0e291b07255d0a2b80e95784a22a17a8cadf1ed009e41e5fef74c21000c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "lab admin source allowlist",
+                  "sequence": 5
+                },
+                {
+                  "action": "permit",
+                  "position": 2,
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.127"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "log": true,
+                  "position": 3,
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-CE-MGMT",
+              "platform": "iosxe_sdwan",
+              "type": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-acl-standard-sources": {
+    "native_sha256": "4dbbefc0153fcc5547637bd4254f6fc2ddb22d933c619bf2aad3e5206cbc82da",
+    "statements": 4,
+    "syntax_sha256": "e78ec70723e7cf3334a1519f4898771eeda8f332f01d9a8b6d6dca88efa92823",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "log": true,
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "host": "10.44.3.19"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "10.44.0.0",
+                    "wildcard": "0.0.15.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 3,
+                  "sequence": 30,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-CE-STD",
+              "platform": "iosxe_sdwan",
+              "type": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
   "cedge-data-v4-exact-only": {
     "native_sha256": "e5bbb86a79462742e3dfd7b73bb37aebebac90efc29ac7c777ab37b4ab5eb68f",
     "statements": 5,
@@ -209,7 +620,52 @@
     "native_sha256": "989704a4c8df61bfa8027220e0ea6f7ceb4379c4ecbfbecb915edba9178b6cc5",
     "statements": 3,
     "syntax_sha256": "7d6dda2a6d701161b94085a185b8de6ab260e4025b0b6f201d80bacd75d269bc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "10.10.0.0",
+                    "wildcard": "0.0.255.255"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-EDGE-IN",
+              "platform": "iosxe_sdwan",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-interface-tunnel-cli": {
     "native_sha256": "554b582d8b3f15565428a3ae3af3df162b9941daddcb5aed4dbc3bb6fc5788af",

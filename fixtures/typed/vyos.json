@@ -1,5 +1,157 @@
 [
   {
+    "id": "acl4-transport-0",
+    "native": "set firewall ipv4 name LAB4 rule 10 action accept\nset firewall ipv4 name LAB4 rule 10 protocol tcp\nset firewall ipv4 name LAB4 rule 10 destination address 192.0.2.80/32\nset firewall ipv4 name LAB4 rule 10 destination port 443\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB4",
+              "native-platform": "vyos",
+              "style": "extended",
+              "rule": [
+                {
+                  "action": "accept",
+                  "sequence": 10,
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "192.0.2.80/32"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl4-transport-1",
+    "native": "set firewall ipv4 name LAB4 rule 10 action drop\nset firewall ipv4 name LAB4 rule 10 protocol udp\nset firewall ipv4 name LAB4 rule 10 destination address 192.0.2.80/32\nset firewall ipv4 name LAB4 rule 10 destination port 5000-5100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB4",
+              "native-platform": "vyos",
+              "style": "extended",
+              "rule": [
+                {
+                  "action": "drop",
+                  "sequence": 10,
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "192.0.2.80/32"
+                    },
+                    {
+                      "kind": "destination-port-range",
+                      "value": "5000-5100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-0",
+    "native": "set firewall ipv6 name LAB6 rule 10 action accept\nset firewall ipv6 name LAB6 rule 10 protocol tcp\nset firewall ipv6 name LAB6 rule 10 destination address 2001:db8::80/128\nset firewall ipv6 name LAB6 rule 10 destination port 443\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB6",
+              "native-platform": "vyos",
+              "style": "ipv6",
+              "rule": [
+                {
+                  "action": "accept",
+                  "sequence": 10,
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8::80/128"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "acl6-transport-1",
+    "native": "set firewall ipv6 name LAB6 rule 10 action drop\nset firewall ipv6 name LAB6 rule 10 protocol udp\nset firewall ipv6 name LAB6 rule 10 destination address 2001:db8::80/128\nset firewall ipv6 name LAB6 rule 10 destination port 5000-5100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB6",
+              "native-platform": "vyos",
+              "style": "ipv6",
+              "rule": [
+                {
+                  "action": "drop",
+                  "sequence": 10,
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "2001:db8::80/128"
+                    },
+                    {
+                      "kind": "destination-port-range",
+                      "value": "5000-5100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "ospf-id-0",
     "native": "set protocols ospf parameters router-id 192.0.2.1\n",
     "expected": {

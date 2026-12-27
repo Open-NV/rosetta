@@ -264,5 +264,54 @@
     "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
     "assumption": "VyOS 1.5.x circinus route-map on-match next is a valid policy-control extension outside this parser subset. The rule continues at the next rule after match.",
     "native": "set policy route-map LAB-NEXT rule 10 action permit\nset policy route-map LAB-NEXT rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-NEXT rule 10 set local-preference 190\nset policy route-map LAB-NEXT rule 10 on-match next\n"
+  },
+  {
+    "id": "vyos-acl-standard-subnet-permit",
+    "feature": "acl-standard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS rolling firewall custom IPv4 rule set. A source-only match is classified as standard-ACL behavior. Named rule set requires an explicit default action and attachment to a base chain or zone to take effect.",
+    "native": "set firewall ipv4 name LAB-STD default-action drop\nset firewall ipv4 name LAB-STD rule 10 source address 192.0.2.0/24\nset firewall ipv4 name LAB-STD rule 10 action accept\n"
+  },
+  {
+    "id": "vyos-acl-standard-host-deny",
+    "feature": "acl-standard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS rolling source-only IPv4 filter; /32 is one host. The named rule set is inert until referenced by a base rule set or zone policy.",
+    "native": "set firewall ipv4 name LAB-HOST default-action accept\nset firewall ipv4 name LAB-HOST rule 20 source address 198.51.100.25/32\nset firewall ipv4 name LAB-HOST rule 20 action drop\n"
+  },
+  {
+    "id": "vyos-acl-extended-tcp-https",
+    "feature": "acl-extended",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS rolling IPv4 named rules support source, destination, protocol and L4 port matching. TCP protocol is required for destination port. Named set needs attachment to become active.",
+    "native": "set firewall ipv4 name LAB-WEB default-action drop\nset firewall ipv4 name LAB-WEB rule 10 source address 192.0.2.0/24\nset firewall ipv4 name LAB-WEB rule 10 destination address 203.0.113.80/32\nset firewall ipv4 name LAB-WEB rule 10 protocol tcp\nset firewall ipv4 name LAB-WEB rule 10 destination port 443\nset firewall ipv4 name LAB-WEB rule 10 action accept\n"
+  },
+  {
+    "id": "vyos-acl-extended-icmp-filter",
+    "feature": "acl-extended",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS rolling IPv4 named rule with protocol and ICMP type criteria. Verify rule attachment and intended ICMP handling.",
+    "native": "set firewall ipv4 name LAB-ICMP default-action drop\nset firewall ipv4 name LAB-ICMP rule 15 protocol icmp\nset firewall ipv4 name LAB-ICMP rule 15 icmp type-name echo-request\nset firewall ipv4 name LAB-ICMP rule 15 action accept\n"
+  },
+  {
+    "id": "vyos-acl-extended-tcp-syn-match",
+    "feature": "acl-extended",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS rolling IPv4 rule matches TCP SYN flag plus source prefix. TCP flags require protocol tcp. No rate limiter is configured.",
+    "native": "set firewall ipv4 name LAB-SYN default-action drop\nset firewall ipv4 name LAB-SYN rule 30 source address 198.51.100.0/24\nset firewall ipv4 name LAB-SYN rule 30 protocol tcp\nset firewall ipv4 name LAB-SYN rule 30 tcp flags syn\nset firewall ipv4 name LAB-SYN rule 30 action accept\n"
+  },
+  {
+    "id": "vyos-acl-ipv6-source-prefix-drop",
+    "feature": "acl-ipv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "VyOS rolling IPv6 named firewall rule set. Source-prefix rule has no effect until the custom set is reached from a base rule set or zone policy.",
+    "native": "set firewall ipv6 name LAB-V6-SOURCE default-action accept\nset firewall ipv6 name LAB-V6-SOURCE rule 10 source address 2001:db8:bad::/48\nset firewall ipv6 name LAB-V6-SOURCE rule 10 action drop\n"
+  },
+  {
+    "id": "vyos-acl-ipv6-icmpv6-nd",
+    "feature": "acl-ipv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "VyOS rolling IPv6 ICMPv6 criteria. Permits router solicitation packets in the named set. Attach it in the intended direction and preserve required neighbor discovery traffic.",
+    "native": "set firewall ipv6 name LAB-V6-ND default-action drop\nset firewall ipv6 name LAB-V6-ND rule 10 protocol icmpv6\nset firewall ipv6 name LAB-V6-ND rule 10 icmpv6 type-name router-solicitation\nset firewall ipv6 name LAB-V6-ND rule 10 action accept\n"
   }
 ]

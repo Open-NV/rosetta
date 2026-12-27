@@ -264,5 +264,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
     "assumption": "Pinned SONiC YANG schema supports set_community_inline as an ordered community list. Community modification is outside this parser's current SONiC subset.",
     "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-COMMUNITY|10\": {\n      \"route_operation\": \"permit\",\n      \"set_community_inline\": [\n        \"64512:120\"\n      ]\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-standard-subnet-permit",
+    "feature": "acl-standard",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. Source-only match models a standard IPv4 ACL. Default disposition is not implied by this single rule. FORWARD and numeric protocol fields follow the pinned SWSS ACL orchestrator.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_STD_ALLOW\": {\n      \"policy_desc\": \"synthetic standard ipv4 acls lab rule\",\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_STD_ALLOW|RULE_10\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IP\": \"192.0.2.0/24\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-standard-host-deny",
+    "feature": "acl-standard",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. A /32 source-only match models a host-specific standard rule. Order/priority must be checked against target implementation.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_STD_DENY\": {\n      \"policy_desc\": \"synthetic standard ipv4 acls lab rule\",\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_STD_DENY|RULE_20\": {\n      \"priority\": \"200\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IP\": \"198.51.100.25/32\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-extended-tcp-destination-port",
+    "feature": "acl-extended",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. FORWARD and numeric protocol fields follow the pinned SWSS ACL orchestrator.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_EXT_HTTPS\": {\n      \"policy_desc\": \"synthetic extended ipv4 acls lab rule\",\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_EXT_HTTPS|RULE_10\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"SRC_IP\": \"192.0.2.0/24\",\n      \"DST_IP\": \"203.0.113.80/32\",\n      \"IP_PROTOCOL\": \"6\",\n      \"L4_DST_PORT\": \"443\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-extended-udp-range-drop",
+    "feature": "acl-extended",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/ACL-High-Level-Design.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. Range qualifier field and ACL capability are platform/release specific. Verify support before loading.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_EXT_UDP\": {\n      \"policy_desc\": \"synthetic extended ipv4 acls lab rule\",\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_EXT_UDP|RULE_20\": {\n      \"priority\": \"200\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IP\": \"198.51.100.0/24\",\n      \"IP_PROTOCOL\": \"17\",\n      \"L4_DST_PORT_RANGE\": \"10000-10010\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-ipv6-source-drop",
+    "feature": "acl-ipv6",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. Uses documented L3V6 table type. IPv6 qualifiers require supported ASIC/SAI capabilities.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_V6_SRC\": {\n      \"policy_desc\": \"synthetic ipv6 acls lab rule\",\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_V6_SRC|RULE_10\": {\n      \"priority\": \"100\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:bad::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-ipv6-icmpv6-allow",
+    "feature": "acl-ipv6",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/Extend-L3V6ACLs.md",
+    "assumption": "Upstream SONiC CONFIG_DB ACL row shape. Requires ACL support and an ASIC/platform that supports the selected table type and qualifiers. Ethernet8 must exist. CONFIG_DB legacy ACL support and field spelling vary by release. Verify capabilities and bind-point behavior. ICMPv6 type matching and protocol representation vary across SONiC/SAI releases. Confirm qualifier fields are supported in this table. FORWARD and numeric protocol fields follow the pinned SWSS ACL orchestrator.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_V6_ND\": {\n      \"policy_desc\": \"synthetic ipv6 acls lab rule\",\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_V6_ND|RULE_20\": {\n      \"priority\": \"200\",\n      \"PACKET_ACTION\": \"FORWARD\",\n      \"IP_TYPE\": \"IPV6ANY\",\n      \"IP_PROTOCOL\": \"58\",\n      \"ICMPV6_TYPE\": \"128\"\n    }\n  }\n}\n"
   }
 ]

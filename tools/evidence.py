@@ -13,6 +13,9 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "aclbind": "ACL bindings",
+    "acl4": "Extended IPv4 ACLs",
+    "acl6": "IPv6 ACLs",
     "hostname": "Hostname",
     "ntp": "NTP",
     "description": "Ethernet identity",

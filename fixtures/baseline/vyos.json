@@ -1,4 +1,256 @@
 {
+  "vyos-acl-extended-icmp-filter": {
+    "native_sha256": "10158dd9705d3236bbc6d51df26e587742a91b42d9c40e82dccd5365ef148734",
+    "statements": 4,
+    "syntax_sha256": "4b0c7936e9919a5bd9e37236db59a33001845e97653eb81c203919640d6da492",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "drop",
+              "family": "ipv4",
+              "name": "LAB-ICMP",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "icmp"
+                    },
+                    {
+                      "kind": "icmp-type",
+                      "value": "echo-request"
+                    }
+                  ],
+                  "sequence": 15
+                }
+              ],
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-extended-tcp-https": {
+    "native_sha256": "d9ecfc9313d9131eae64460971c0f6fa41ae5b0f997a6105d13dd484a3ebcc42",
+    "statements": 6,
+    "syntax_sha256": "7bdbbaada75b1e08a9dc63e3a377c27bebbca097612ebd27b07b68d17a93003a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "drop",
+              "family": "ipv4",
+              "name": "LAB-WEB",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.80/32"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ],
+                  "sequence": 10
+                }
+              ],
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-extended-tcp-syn-match": {
+    "native_sha256": "b5b9afc13c1b8de93b593d3935f1eb754a22772991f11caf41370421b5b76da3",
+    "statements": 5,
+    "syntax_sha256": "906e4ed7e1c5fd4872d82051d892b822db58e91f72943ad6779340abcebace05",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "drop",
+              "family": "ipv4",
+              "name": "LAB-SYN",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "tcp-flag",
+                      "value": "syn"
+                    }
+                  ],
+                  "sequence": 30
+                }
+              ],
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-ipv6-icmpv6-nd": {
+    "native_sha256": "0266845fe8f1c536ba1c78898fa0eaf905ff284dda4cdb97c4c7ae05acd2159f",
+    "statements": 4,
+    "syntax_sha256": "4348ccc00408a90f4681f82b20dc720062cf042e6e65c5ce0ce4f69173872445",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "drop",
+              "family": "ipv6",
+              "name": "LAB-V6-ND",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "icmpv6"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "router-solicitation"
+                    }
+                  ],
+                  "sequence": 10
+                }
+              ],
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-ipv6-source-prefix-drop": {
+    "native_sha256": "95cb7d3ede0612c6b0722d61f44dca15c7c30b834200c38fc38e8b560e7cfcfe",
+    "statements": 3,
+    "syntax_sha256": "654ab99f55212dd5a706fba61277282074726aa87ea212fa1b29021f4863778c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "accept",
+              "family": "ipv6",
+              "name": "LAB-V6-SOURCE",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:bad::/48"
+                    }
+                  ],
+                  "sequence": 10
+                }
+              ],
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-standard-host-deny": {
+    "native_sha256": "a2a39279b0b07839004b77fcbe93e9354985104e6a565b6a4c6392e1e83ff83b",
+    "statements": 3,
+    "syntax_sha256": "50f3fc5a9b976c2273223ba0f989665e49d17382b54919539469004b575d20b3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "accept",
+              "family": "ipv4",
+              "name": "LAB-HOST",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.25/32"
+                    }
+                  ],
+                  "sequence": 20
+                }
+              ],
+              "style": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-acl-standard-subnet-permit": {
+    "native_sha256": "2e09596872c5e42d4ccf966bebecb43a8eb3e48cc3b3934c6b0ce2e53e6cfd36",
+    "statements": 3,
+    "syntax_sha256": "c0ca7222a3dc01c13c00007cf84ffc3b73e7058e09ee4ca5f183eb4f53cd7012",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "default-action": "drop",
+              "family": "ipv4",
+              "name": "LAB-STD",
+              "native-platform": "vyos",
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    }
+                  ],
+                  "sequence": 10
+                }
+              ],
+              "style": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-bfd": {
     "native_sha256": "e0c9afc6bbdfb726059531702d68df5e315210d686f39cde6c885fd9d5ad46f6",
     "statements": 3,

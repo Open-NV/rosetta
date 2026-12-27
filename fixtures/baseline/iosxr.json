@@ -3,7 +3,482 @@
     "native_sha256": "90c4a5bb509a02a9c414b5f0c21952b2d348ac912fc8b48c323c0a5b1cea060a",
     "statements": 6,
     "syntax_sha256": "1b1740c169e5b3acdd3ce12df9f405d354b0888dc853066ea205978cea508e15",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "access-lists": {
+            "cli-acl": [
+              {
+                "access-entry": [
+                  {
+                    "action": "permit",
+                    "destination": {
+                      "any": true
+                    },
+                    "destination-port": {
+                      "first": 443,
+                      "operator": "eq"
+                    },
+                    "position": 1,
+                    "protocol": "tcp",
+                    "sequence": 10,
+                    "source": {
+                      "address": "192.0.2.0",
+                      "wildcard": "0.0.0.255"
+                    }
+                  },
+                  {
+                    "action": "deny",
+                    "destination": {
+                      "any": true
+                    },
+                    "position": 2,
+                    "protocol": "ipv4",
+                    "sequence": 20,
+                    "source": {
+                      "any": true
+                    }
+                  }
+                ],
+                "family": "ipv4",
+                "name": "LAB-IN",
+                "platform": "iosxr",
+                "type": "extended"
+              }
+            ]
+          },
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "access-group": [
+                    {
+                      "direction": "in",
+                      "family": "ipv4",
+                      "name": "LAB-IN",
+                      "platform": "iosxr"
+                    }
+                  ],
+                  "name": "GigabitEthernet0/0/0/0"
+                },
+                "name": "GigabitEthernet0/0/0/0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-acl-extended-icmp-dscp": {
+    "native_sha256": "82bfdf4edda3708d58f86850d8047ce229efe46d09e99f9c79d1e3770f8b57a6",
+    "statements": 3,
+    "syntax_sha256": "b376749e2809dfc3bd9a0b57edcbe7e4e33fe2f309f2c5c67f7a466e8022a4f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  },
+                  "dscp": 46,
+                  "icmp-type": "echo",
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "ipv4",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-ICMP",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-extended-tcp-port": {
+    "native_sha256": "691d4b9880853c3e61df7e797d77d67dec40dacd9d77d90b7a02ebd22e9e4c19",
+    "statements": 4,
+    "syntax_sha256": "8b383e86c0f99ebd50688ff8c8f69bda495fca781f00802bd344a498a55d30e0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "198.51.100.80"
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "host": "198.51.100.80"
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv4",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-WEB",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-extended-udp-range": {
+    "native_sha256": "e56f7d3f7fae1a5df1e7d69c010332a485613c4c3c6bb6789c64e1d5ad32826f",
+    "statements": 4,
+    "syntax_sha256": "2027d2798568e049c7c4e6e0837f718c2b725aa30dfe2855374603b8ccfa422f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 5000,
+                    "last": 5010,
+                    "operator": "range"
+                  },
+                  "log": true,
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.53"
+                  },
+                  "destination-port": {
+                    "first": 53,
+                    "operator": "eq"
+                  },
+                  "position": 2,
+                  "protocol": "udp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv4",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-UDP",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-ipv6-prefix-deny": {
+    "native_sha256": "4e5ff7a538b8cc5ed3e39bb194b9197a3aa2e840690dfc69043384edcbe58c01",
+    "statements": 4,
+    "syntax_sha256": "8e0a818abb721623b1b2976898b7fce021cf348b2830b83c2b77200aaae1c3eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "block synthetic lab source range",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "prefix": "2001:db8:bad::/48"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-ACL-V6-SOURCE",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-ipv6-tcp-service": {
+    "native_sha256": "5e1541b5419be716f7ece7911ea4b324b942e794245188c00155453e720f3ff3",
+    "statements": 4,
+    "syntax_sha256": "2fd5d7589d361da163dce689b64a0b540006c6470b556e66effc7c02e9beaa34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 8443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 23,
+                    "operator": "eq"
+                  },
+                  "log": true,
+                  "position": 2,
+                  "protocol": "tcp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-ACL-V6-WEB",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-standard-numbered-order": {
+    "native_sha256": "f25cdd8de3a1af7ca2f2a20131a35d815c7dbdca83f43d64d64625c7696838e1",
+    "statements": 5,
+    "syntax_sha256": "0b3d6764541c47e9a1770c6081a5c1e47f3fc3541a84882701534d257f28320a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "lab management source range",
+                  "sequence": 5
+                },
+                {
+                  "action": "deny",
+                  "log": true,
+                  "position": 2,
+                  "sequence": 10,
+                  "source": {
+                    "address": "203.0.113.77",
+                    "wildcard": "0.0.0.0"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 3,
+                  "sequence": 20,
+                  "source": {
+                    "address": "203.0.113.0",
+                    "wildcard": "0.0.0.127"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 4,
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-MGMT",
+              "platform": "iosxr",
+              "type": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-acl-standard-source-wildcard": {
+    "native_sha256": "eba092987e45b43f8b4b51d4a123fc00575ca2f2d483c6370347dd8193e0ba06",
+    "statements": 5,
+    "syntax_sha256": "31a8fa7ca0fd1d82d2df86001d41cf331c7276f91945f7525dab99fdd49e7dbf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "lab operations sources",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "log": true,
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "address": "10.32.1.99",
+                    "wildcard": "0.0.0.0"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 3,
+                  "sequence": 30,
+                  "source": {
+                    "address": "10.32.0.0",
+                    "wildcard": "0.0.31.255"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 4,
+                  "sequence": 40,
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-ACL-STD",
+              "platform": "iosxr",
+              "type": "standard"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-bfd-interface": {
     "native_sha256": "a91f78057e91e31eddde7e3e40e76cbb23fde3be2170d9e0301b2bdd393c8782",

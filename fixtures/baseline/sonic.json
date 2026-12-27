@@ -1,15 +1,339 @@
 {
+  "sonic-acl-extended-tcp-destination-port": {
+    "native_sha256": "cf44c8f903e791fdc352bc05ad75bf68715e34e1cc857b502551dbcefd7ed8a4",
+    "statements": 2,
+    "syntax_sha256": "a889e39417535b59ce20101084e0e1fd76420c3b92a23705bf1a4ea087632701",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic extended ipv4 acls lab rule",
+              "family": "ipv4",
+              "name": "LAB_EXT_HTTPS",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    },
+                    {
+                      "kind": "destination-prefix",
+                      "value": "203.0.113.80/32"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    },
+                    {
+                      "kind": "destination-port",
+                      "value": "443"
+                    }
+                  ],
+                  "native-key": "LAB_EXT_HTTPS|RULE_10",
+                  "priority": 100,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-acl-extended-udp-range-drop": {
+    "native_sha256": "2b437e2ae24331696ac5c4217d067e42208b3d02f0862a59fc3ffb8f8dd9004d",
+    "statements": 2,
+    "syntax_sha256": "39332c3de52164d501f625018be515be43f85a5299d56485467f4d070a11b797",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic extended ipv4 acls lab rule",
+              "family": "ipv4",
+              "name": "LAB_EXT_UDP",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.0/24"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "udp"
+                    },
+                    {
+                      "kind": "destination-port-range",
+                      "value": "10000-10010"
+                    }
+                  ],
+                  "native-key": "LAB_EXT_UDP|RULE_20",
+                  "priority": 200,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-acl-ipv6": {
     "native_sha256": "192fcd72780621f1862e4cb550848491004ef0d9719889150b81e5fcdbfc0c90",
     "statements": 2,
     "syntax_sha256": "38014ff5cf4d37cd85a8e5c27b1a491e96d109b2a51f68d1093b6ca49aeaccaf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "lab IPv6 filter",
+              "family": "ipv6",
+              "name": "LAB_V6",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:bad::/48"
+                    }
+                  ],
+                  "native-key": "LAB_V6|RULE_10",
+                  "priority": 10,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-acl-ipv6-icmpv6-allow": {
+    "native_sha256": "a9afe8d367d873d3d65e7ceb87a301ed0521d7b6e1d402b4a88ffc209a5dd15b",
+    "statements": 2,
+    "syntax_sha256": "efd1cd7bb004872b5e4feac2e8a5e59826cf6ff83c80286e617d7d5464e424d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic ipv6 acls lab rule",
+              "family": "ipv6",
+              "name": "LAB_V6_ND",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "protocol",
+                      "value": "icmpv6"
+                    },
+                    {
+                      "kind": "ip-type",
+                      "value": "IPV6ANY"
+                    },
+                    {
+                      "kind": "icmpv6-type",
+                      "value": "128"
+                    }
+                  ],
+                  "native-key": "LAB_V6_ND|RULE_20",
+                  "priority": 200,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-acl-ipv6-source-drop": {
+    "native_sha256": "b9961082896b023e5df1299718f5a9cc8bc932e09dc2adf53024147994025b55",
+    "statements": 2,
+    "syntax_sha256": "da75b950ee80895673f3d25a1ead74c8692c1e588e12b6983a615e3f635aab6c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic ipv6 acls lab rule",
+              "family": "ipv6",
+              "name": "LAB_V6_SRC",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "2001:db8:bad::/48"
+                    }
+                  ],
+                  "native-key": "LAB_V6_SRC|RULE_10",
+                  "priority": 100,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "ipv6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-acl-standard-host-deny": {
+    "native_sha256": "bafe11ffaf1a3350a814f4435af945c8d1e13c2f5c0173cba360469e3f3e9f76",
+    "statements": 2,
+    "syntax_sha256": "35e527ed6e291daa5ba06fec293c4a1a1337d8834bd60b77d9cbca736fe8916e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic standard ipv4 acls lab rule",
+              "family": "ipv4",
+              "name": "LAB_STD_DENY",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "198.51.100.25/32"
+                    }
+                  ],
+                  "native-key": "LAB_STD_DENY|RULE_20",
+                  "priority": 200,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "standard"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-acl-standard-subnet-permit": {
+    "native_sha256": "1b79e1d4c7f219aad38469fe367c81f9ddedfa8a2a9f31d03857e2f430c50bf1",
+    "statements": 2,
+    "syntax_sha256": "5914f6841dbe58e42d1304bf4b25e1d565343d7e975b1b9f56070d0616167cab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "synthetic standard ipv4 acls lab rule",
+              "family": "ipv4",
+              "name": "LAB_STD_ALLOW",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "accept",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    }
+                  ],
+                  "native-key": "LAB_STD_ALLOW|RULE_10",
+                  "priority": 100,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "standard"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-acl-table-rule": {
     "native_sha256": "356b1a073ee1757118c8cc096d211ce8351b1c241424a8c38c43e4ea1b36dbd9",
     "statements": 2,
     "syntax_sha256": "415d0fc257b0f63f3c3f6b0e3f7a0fa4955084738c599e6260406cd18bbd52c1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "packet-filters": {
+          "access-list": [
+            {
+              "description": "lab IPv4 filter",
+              "family": "ipv4",
+              "name": "LAB_V4",
+              "native-platform": "sonic",
+              "ports": [
+                "Ethernet8"
+              ],
+              "rule": [
+                {
+                  "action": "drop",
+                  "match": [
+                    {
+                      "kind": "source-prefix",
+                      "value": "192.0.2.0/24"
+                    },
+                    {
+                      "kind": "protocol",
+                      "value": "tcp"
+                    }
+                  ],
+                  "native-key": "LAB_V4|RULE_10",
+                  "priority": 10,
+                  "sequence": 1
+                }
+              ],
+              "stage": "INGRESS",
+              "style": "extended"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-bgp-ipv6-neighbor": {
     "native_sha256": "4c2147fa6e8cd7746b83ee7c0c726462b1bfe573eb824f265deb0404ac14fd89",

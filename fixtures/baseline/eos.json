@@ -32,6 +32,387 @@
       }
     }
   },
+  "eos-acl-extended-icmp-dscp": {
+    "native_sha256": "e4161ce049c062ff799c00443b00d56ee24dc895ce022f21d299a671db2195a8",
+    "statements": 5,
+    "syntax_sha256": "aef5b22fc7384784d74073b27923b8d11bd26272a03fd0011fede8f14b234160",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "dscp": 46,
+                  "position": 1,
+                  "protocol": "icmp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-EXT-ICMP",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-EXT-ICMP",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-extended-tcp-range": {
+    "native_sha256": "ee647c8ed3a45d9f0247136ce47898bc77b4921bf4e1bae9a6193cd4389e59ca",
+    "statements": 5,
+    "syntax_sha256": "87aaad93824bb245dbeef5b2f7cd4387d8a8ed714f4ff01cfb0e3527812ce842",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 8000,
+                    "last": 8010,
+                    "operator": "range"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ip",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-EXT-WEB",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-EXT-WEB",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-ipv6-destination-tcp": {
+    "native_sha256": "15a5b0ebac3be55084c23c6354039343bd3f27b02e99dc31d4744ceed3b7846b",
+    "statements": 5,
+    "syntax_sha256": "f0484a07b633ffd5232486de931b647a870205d172ed40d02cf1b91e3d073aaf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "2001:db8:20::80"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:10::/64"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-V6-HTTPS",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "LAB-V6-HTTPS",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-ipv6-prefix-icmpv6": {
+    "native_sha256": "320db7dd763636048294527101354a8bc78d179d19ed543b676aa54dc83cf8eb",
+    "statements": 5,
+    "syntax_sha256": "61713aadd40a9af96cb462d40767404278571349bded8f468df8691c9795f89c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "icmpv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "ipv6",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-V6-SERVICE",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "LAB-V6-SERVICE",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-standard-resequence-remark": {
+    "native_sha256": "baac6386c3c4ba6e10b7d191fec1d89f8d078cd9f9e069269bfebd07a116cbc0",
+    "statements": 6,
+    "syntax_sha256": "811b13912b2a091599d7943f52744128692201640645eba7d8fa6360c0656700",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "position": 1,
+                  "remark": "lab management source allowlist",
+                  "sequence": 5
+                },
+                {
+                  "action": "permit",
+                  "position": 2,
+                  "sequence": 15,
+                  "source": {
+                    "prefix": "203.0.113.0/25"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 3,
+                  "sequence": 25,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-STD-MGMT",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-STD-MGMT",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet12"
+              },
+              "name": "Ethernet12"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-acl-standard-subnet-host": {
+    "native_sha256": "3a76cb5218c36d2c3b732204e5ac90d221b63cc066aafe3bf7cf8e50bd743e29",
+    "statements": 6,
+    "syntax_sha256": "a61e9762b71601f647d94b4eb6d0bef7899bb3ef8992a9746310815085b7d2b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "deny",
+                  "position": 2,
+                  "sequence": 20,
+                  "source": {
+                    "host": "198.51.100.25"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "position": 3,
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-STD-SOURCE",
+              "platform": "eos",
+              "type": "standard"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-STD-SOURCE",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-bgp-evpn": {
     "native_sha256": "da695dc7f06cfda6334dc3eff2dc8a36ef00c4e1cbc47a64fedeba19b84ddb48",
     "statements": 8,
@@ -162,13 +543,159 @@
     "native_sha256": "e1b2e086feb598ef6a4a8a15aaaa5a2ec29694cf4e02218341db44143f2746a5",
     "statements": 6,
     "syntax_sha256": "d946b1bb95732b5b397ba4256c7363fe5053f1fd4a026bda22aadaa6c9c48051",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "icmp",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ip",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-EDGE",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv4",
+                    "name": "LAB-EDGE",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ipv6-acl": {
-    "native_sha256": "58413f73bac14c7fd2911a26e39907c379374e91515ab92c77a8fd8b70d77678",
+    "native_sha256": "7ed3d5fa7e1acf3a85c63a83778f402e3489fb5dffef3c308e09a79045124aa8",
     "statements": 6,
-    "syntax_sha256": "560ccdc4591670e1b2639d68fd6fa3c36d8dc61ccaf155c67938cfd8d7464c19",
-    "typed": null
+    "syntax_sha256": "25ed6327331c8f9617cfe2f3a11722780fde566831880ab8f75d0d476cbc3012",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 443,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "tcp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                },
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 2,
+                  "protocol": "icmpv6",
+                  "sequence": 20,
+                  "source": {
+                    "any": true
+                  }
+                },
+                {
+                  "action": "deny",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 3,
+                  "protocol": "ipv6",
+                  "sequence": 30,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-group": [
+                  {
+                    "direction": "in",
+                    "family": "ipv6",
+                    "name": "LAB-V6",
+                    "platform": "eos"
+                  }
+                ],
+                "name": "Ethernet8"
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ipv6-svi": {
     "native_sha256": "ccc9bdcfab9cf5e10e9f6d4780a3d99e82a868f738121d6bb23658e6916869bd",
