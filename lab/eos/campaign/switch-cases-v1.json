@@ -1,0 +1,361 @@
+{
+  "case_set_id": "eos-l2-services-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "EOS_SWITCH_DHCP",
+    "EOS_SWITCH_DAI",
+    "EOS_SWITCH_DHCPV6",
+    "EOS_SWITCH_FDB",
+    "vlan 210",
+    "vlan 211",
+    "vlan 213",
+    "EOS_SWITCH_IPSG",
+    "vlan 215"
+  ],
+  "cases": [
+    {
+      "id": "switch-dhcp-snooping",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "EOS 4.37 documented global, Option 82, and VLAN snooping commands. No DHCP client or server is present. Config readback does not establish relay or binding operation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping information option",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping vlan 210",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 210",
+          "mode": "vlan"
+        },
+        {
+          "command": "name EOS_SWITCH_DHCP",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_DHCP",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode access",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 210",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 210",
+        "vlan 210",
+        "name EOS_SWITCH_DHCP",
+        "interface Ethernet3",
+        "description EOS_SWITCH_DHCP",
+        "switchport mode access",
+        "switchport access vlan 210"
+      ]
+    },
+    {
+      "id": "switch-dai",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "EOS 4.37 DAI VLAN and interface trust/rate syntax. Snooping VLAN bindings are configured as the documented source. No DHCP traffic or ARP data-plane effect is tested.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping information option",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping vlan 211",
+          "mode": "global"
+        },
+        {
+          "command": "ip arp inspection vlan 211",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 211",
+          "mode": "vlan"
+        },
+        {
+          "command": "name EOS_SWITCH_DAI",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_DAI_UPLINK",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 211",
+          "mode": "interface"
+        },
+        {
+          "command": "ip arp inspection trust",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_DAI_CLIENT",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode access",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 211",
+          "mode": "interface"
+        },
+        {
+          "command": "ip arp inspection limit rate 20 burst interval 5",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 211",
+        "ip arp inspection vlan 211",
+        "vlan 211",
+        "name EOS_SWITCH_DAI",
+        "interface Ethernet2",
+        "description EOS_SWITCH_DAI_UPLINK",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 211",
+        "ip arp inspection trust",
+        "interface Ethernet4",
+        "description EOS_SWITCH_DAI_CLIENT",
+        "switchport mode access",
+        "switchport access vlan 211",
+        "ip arp inspection limit rate 20 burst interval 5"
+      ]
+    },
+    {
+      "id": "switch-dhcpv6-relay",
+      "source": "https://www.arista.com/en/um-eos/eos-configuring-dhcp",
+      "assumption": "EOS 4.36/4.37 interface-scoped DHCPv6 relay destination with an explicitly configured source address. Documentation-prefix addresses are inert without a real server; readback is not packet validation.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet5",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_DHCPV6",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:210::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:210::1",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet5",
+        "description EOS_SWITCH_DHCPV6",
+        "no switchport",
+        "ipv6 address 2001:db8:210::1/64",
+        "ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:210::1"
+      ]
+    },
+    {
+      "id": "switch-static-fdb",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "EOS 4.37 static unicast FDB syntax on one explicitly configured access port and VLAN. The synthetic entry can override a learned entry for the same VLAN/MAC; no frames are sent.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 213",
+          "mode": "vlan"
+        },
+        {
+          "command": "name EOS_SWITCH_FDB",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet6",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_FDB",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode access",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 213",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vlan 213",
+        "name EOS_SWITCH_FDB",
+        "interface Ethernet6",
+        "description EOS_SWITCH_FDB",
+        "switchport mode access",
+        "switchport access vlan 213",
+        "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6"
+      ]
+    },
+    {
+      "id": "switch-source-guard",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Test source filtering on an untrusted Layer 2 access port. CLI acceptance does not prove a working relay, binding or filter.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping information option",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping vlan 215",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 215",
+          "mode": "vlan"
+        },
+        {
+          "command": "name EOS_SWITCH_IPSG",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet7",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS_SWITCH_IPSG",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode access",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 215",
+          "mode": "interface"
+        },
+        {
+          "command": "ip verify source",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 215",
+        "vlan 215",
+        "name EOS_SWITCH_IPSG",
+        "interface Ethernet7",
+        "description EOS_SWITCH_IPSG",
+        "switchport mode access",
+        "switchport access vlan 215",
+        "ip verify source"
+      ]
+    }
+  ]
+}

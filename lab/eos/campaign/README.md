@@ -37,3 +37,20 @@ The BFD values are configuration readback only. The test creates no BFD session.
 ### NAT profile retry behavior
 
 Arista's [Data Plane Security guide](https://www.arista.com/en/um-eos/eos-data-plane-security) documents `ip nat profile <name>` followed by an `ip nat source dynamic access-list <name> overload` child. It does not document the exact interactive prompt string. The runner therefore accepts only two narrowly enumerated EOS profile-key forms when the prompt includes the exact synthetic profile name. If entering the profile leaves EOS at global configuration with a recognized CLI error, the report records the fixed rejection reason and `global_config`; it does not send the overload child. Other unexpected prompts remain failures. This improves diagnosis for the same cEOS image without claiming the profile works there. Rerun the existing `campaign-routing` mode on a fresh guest to retry only this fixed manifest; the NAT case ID and old reports remain unchanged.
+
+## Separate switching-services readback set
+
+`bash lab/eos/run.sh campaign-switch` runs the fixed `eos-l2-services-v1` set in a fresh network-isolated guest. The five cases cover DHCP snooping on a synthetic VLAN, DAI with its snooping and Option 82 prerequisites plus a trusted uplink, a routed-port DHCPv6 relay with a documentation-only server address, a static unicast FDB entry and an IP source guard access port. Each case has its own command/readback allowlist, so a command rejection is recorded while later feature cases continue.
+
+The campaign sends no DHCP, ARP, or IPv6 relay traffic and does not validate bindings or forwarding. Static FDB state can override a dynamically learned MAC/VLAN entry. Release scopes and assumptions are in [switch-cases-v1.json](switch-cases-v1.json). The report uses `case_set_id=eos-l2-services-v1` and the existing report validator checks it.
+
+
+The switch runner creates Ethernet2 through Ethernet7 inside the isolated
+guest. No physical or host link participates. Each case reads the running
+configuration before the next case can coalesce VLAN ranges. The five cases
+share a guest and global state. They are separate checks of selected lines,
+with no claim that all five configurations coexist unchanged at the end.
+The CLI explicitly selects switchport mode where required. The readback
+selection omits the default `switchport` command. A missing prerequisite
+in the selected lines can leave the projected fragment outside the strict
+model even when the full command sequence round-trips offline.

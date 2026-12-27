@@ -27,6 +27,7 @@ COMMAND_TIMEOUT_SECONDS = 30
 MAX_UNAVAILABLE_RETRIES = 2
 DEFAULT_CASE_SET_ID = "eos-campaign-default-v1"
 ROUTING_CASE_SET_PATH = Path(__file__).with_name("routing-cases-v1.json")
+SWITCH_CASE_SET_PATH = Path(__file__).with_name("switch-cases-v1.json")
 
 
 def _steps(*items: tuple[str, str]) -> list[dict[str, str]]:
@@ -409,10 +410,14 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
     if case_set_id == DEFAULT_CASE_SET_ID:
         validate_cases(CASES)
         return DEFAULT_CASE_SET_ID, CASES, ()
-    if case_set_id != "eos-routing-native-v1":
+    if case_set_id == "eos-routing-native-v1":
+        manifest_path = ROUTING_CASE_SET_PATH
+    elif case_set_id == "eos-l2-services-v1":
+        manifest_path = SWITCH_CASE_SET_PATH
+    else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
-        manifest = json.loads(ROUTING_CASE_SET_PATH.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         raise ValueError("fixed EOS campaign manifest is unavailable") from None
     if (
@@ -465,8 +470,20 @@ def _parent_header(line: str) -> bool:
 
 
 def _global_statement(line: str) -> bool:
-    return line == "ip routing" or line.startswith(
-        ("ip routing vrf ", "ip prefix-list ", "ip community-list ", "ip as-path access-list ")
+    return line in {
+        "ip routing",
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+    } or line.startswith(
+        (
+            "ip routing vrf ",
+            "ip prefix-list ",
+            "ip community-list ",
+            "ip as-path access-list ",
+            "ip dhcp snooping vlan ",
+            "ip arp inspection vlan ",
+            "mac address-table static ",
+        )
     )
 
 
@@ -706,6 +723,10 @@ def run_campaign(
         if conflict:
             raise CampaignError(conflict)
 
+        # EOS can coalesce snooping VLAN selections across cases. Match
+        # each target immediately after its own CLI session and discard
+        # the rest of the response before moving to the next case.
+        per_case = case_set_id == "eos-l2-services-v1"
         for case in cases:
             result = new_case_report(case)
             results.append(result)
@@ -759,9 +780,18 @@ def run_campaign(
             except CampaignError:
                 raise
 
-        running = cli.command("show running-config", "exec", retries=0)
+            if per_case:
+                result["readback"], result["missing"] = filter_readback(
+                    cli.command("show running-config", "exec", retries=0), case["expected"]
+                )
+
+        if not per_case:
+            running = cli.command("show running-config", "exec", retries=0)
         for result, case in zip(results, cases, strict=True):
-            actual, missing = filter_readback(running, case["expected"])
+            if per_case:
+                actual, missing = result["readback"], result["missing"]
+            else:
+                actual, missing = filter_readback(running, case["expected"])
             result["readback"] = actual
             result["missing"] = missing
             if result["cli_status"] == "accepted" and missing:
