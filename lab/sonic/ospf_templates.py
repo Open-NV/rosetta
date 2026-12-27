@@ -72,6 +72,49 @@ def check_render(case, output):
     return {"status": "match" if match else "mismatch", "lines": lines}
 
 
+def scope_render(expected, output):
+    """Allow reviewed examples only. Canonicalize independent router blocks, never their bodies."""
+    lines = [
+        " ".join(row.split())
+        for row in output.splitlines()
+        if row.strip() and not row.lstrip().startswith("!")
+    ]
+    routers = expected["routers"]
+    boundary = 2 * len(routers)
+    actual = [lines[i : i + 2] for i in range(0, boundary, 2)]
+    if sorted(actual) != sorted(routers) or lines[boundary:] != expected["interface"]:
+        return {"status": "unrecognized", "line_count": len(lines)}
+    return {"status": "recognized", "routers": actual, "interface": lines[boundary:]}
+
+
+def compare_scope(cache):
+    """Treat identical output for distinct inputs as a qualification failure."""
+    pairs = {}
+    for kind, cases in SPEC["scope_pairs"].items():
+        if len(cases) != 2:
+            raise ValueError("Expected a pair of inputs")
+        results = {}
+        for case, expected in cases.items():
+            path = cache / f"{case}.ospf"
+            if not path.is_file() or (cache / f"{case}.error").exists():
+                results[case] = {"status": "render-failed"}
+            else:
+                results[case] = scope_render(expected, path.read_text())
+        status = "unverified"
+        if all(r["status"] == "recognized" for r in results.values()):
+            left, right = results.values()
+            if sorted(left["routers"]) == sorted(right["routers"]):
+                status = (
+                    "indistinguishable" if left["interface"] == right["interface"] else "distinct"
+                )
+        pairs[kind] = {"status": status, "cases": results}
+    return {
+        "revision": SPEC["revision"],
+        "command": "sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2",
+        "pairs": pairs,
+    }
+
+
 def summarize(cache):
     results = {}
     for case in SPEC["cases"]:
@@ -97,9 +140,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("prepare", "summarize"))
     parser.add_argument("cache", type=Path)
+    parser.add_argument("--scope", action="store_true")
     args = parser.parse_args()
     if args.mode == "prepare":
         prepare(args.cache)
-        (args.cache / "ospf-ids").write_text("\n".join(SPEC["cases"]) + "\n")
+        ids = (
+            [case for pair in SPEC["scope_pairs"].values() for case in pair]
+            if args.scope
+            else SPEC["cases"]
+        )
+        (args.cache / "ospf-ids").write_text("\n".join(ids) + "\n")
+    elif args.scope:
+        result = compare_scope(args.cache)
+        with (args.cache / "ospf-scope.json").open("x") as handle:
+            json.dump(result, handle, indent=2)
+            handle.write("\n")
+        for kind, pair in result["pairs"].items():
+            print(kind, pair["status"])
+        raise SystemExit(
+            int(any(pair["status"] != "distinct" for pair in result["pairs"].values()))
+        )
     else:
         raise SystemExit(summarize(args.cache))

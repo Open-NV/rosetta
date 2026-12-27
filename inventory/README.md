@@ -65,7 +65,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NETCONF | ? | T | C | V | V | V | P | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | T | C | V | V | V | P | ? | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | ? | T | C | V | P | V | P | - | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | V | C | V | V | V | V | ? | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | - | P | C | V | V | V | V | V | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -181,7 +181,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | OSPF areas | V | V | C | V | V | V | P | V | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | V | C | V | V | V | P | V | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | V | ? | V | V | V | P | V | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | ? | P | ? | P | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | P | ? | P | P | P | ? | P | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | V | C | V | V | V | V | V | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | V | C | V | V | V | V | V | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | V | C | V | V | V | V | V | Standard, expanded, extended, large, regex, exact and additive |

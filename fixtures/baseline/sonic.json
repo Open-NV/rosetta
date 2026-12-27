@@ -2402,6 +2402,260 @@
       }
     }
   },
+  "sonic-ospf-scope-area-1": {
+    "native_sha256": "0b0f4bc8a6dfb23cbeaeb0fd62b309ea86fbcd5ac8635965cfb455026a20f238",
+    "statements": 2,
+    "syntax_sha256": "774780b7c5d85a9165c51134aab32cfd40660e91e4c201d35726bf856dd1701c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.1",
+                "config": {
+                  "area-id": "0.0.0.1"
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-area-2": {
+    "native_sha256": "9f988d172668908167359dcacf5b4fba60b33f2e3b9c41366a13d80161a3f3ee",
+    "statements": 2,
+    "syntax_sha256": "6ebc3fca6db7a53416d09f162d0ca5936011e33f7daa2e12e30ec6cc46398a18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "area-id": "0.0.0.1"
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-bfd-1": {
+    "native_sha256": "fcd9d7997b7bf7a64c97c637b69dcbb53708fcbb0102cba5ca9419d1efec9df0",
+    "statements": 2,
+    "syntax_sha256": "e443364fe94c23bd72d8491e5a629d4568f201ad9f562330c274fac23ff55f44",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.1",
+                "config": {
+                  "bfd-enable": true
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-bfd-2": {
+    "native_sha256": "2d5f50e743d1044f71fd2d4bd2406c75ad1fbbbb242e96c5b070c336ede0aab7",
+    "statements": 2,
+    "syntax_sha256": "fc3c027a3691adbd3f6a786bf296f0a751c1dddb949fc8fc50f2eec364d2de38",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "bfd-enable": true
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-cost-1": {
+    "native_sha256": "f1509d74e1e6149467fc8e0f74082ae36f5c261cbdc6ff6677c5b1c9378990b2",
+    "statements": 2,
+    "syntax_sha256": "d2c5ef012c6306a5bc61741b33ebc3ca1db61d45deeff9ddaf1b2e68ebf1774a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.1",
+                "config": {
+                  "metric": 50
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-cost-2": {
+    "native_sha256": "0fc872b77fcd3e15e8a772d1e72a0f38f06b409082ea818f3356e6196a530299",
+    "statements": 2,
+    "syntax_sha256": "e91149465ea77503abf0a1a9e02b1bf4cbe81690e026bcea5fef90d46a24e1f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "metric": 50
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-vrf-1": {
+    "native_sha256": "f2f52720011605dd507e160b5f8917877c6246a4d549d84d68722b3da72c5772",
+    "statements": 3,
+    "syntax_sha256": "3353174188cc43488a189c5787a81658a277dd2c928111825629df8e9d99c2a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "0.0.0.0",
+                "config": {
+                  "metric": 60,
+                  "vrf-name": "default"
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              },
+              {
+                "config": {
+                  "router-id": "192.0.2.18"
+                },
+                "vrf": "VrfBlue"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ospf-scope-vrf-2": {
+    "native_sha256": "de01f9e21466c8087511dcedb0783a9c07a5ae869070ecce7b81056c30638acf",
+    "statements": 3,
+    "syntax_sha256": "9fd807ab4b91dc3f19f01958f7d9db9e534e36de28e48ad90d0f4127c7768037",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "sonic-frr": {
+            "sonic-ospf-link": [
+              {
+                "address": "0.0.0.0",
+                "config": {
+                  "metric": 60,
+                  "vrf-name": "VrfBlue"
+                },
+                "interface": "Ethernet8"
+              }
+            ],
+            "sonic-ospf-router": [
+              {
+                "config": {
+                  "router-id": "192.0.2.17"
+                },
+                "vrf": "default"
+              },
+              {
+                "config": {
+                  "router-id": "192.0.2.18"
+                },
+                "vrf": "VrfBlue"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-pac-db-example": {
     "native_sha256": "c2b690656ae7ef2ef8d561aca96a6bb56e203793eec1011ea90fa9b0c3cb411d",
     "statements": 2,

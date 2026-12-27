@@ -1613,6 +1613,41 @@ def vectors(platform):
     if platform != "iosxr":
         yield case("dhcp-relay-profile", relay_native, **relay_expected)
 
+    if platform == "ios":
+        for suffix, options in [
+            ("ssh", {}),
+            ("limits", {"lock-time": 300, "max-sessions": 16, "max-message": 2147483}),
+        ]:
+            limits = "".join(f"\nnetconf {k} {v}" for k, v in options.items())
+            yield case(
+                "netconf-" + suffix,
+                "ip ssh version 2\nnetconf ssh" + limits,
+                system={"config": {"ssh-version": 2, "ios-netconf": options}},
+            )
+        for role in ("candidate", "protection"):
+            for enabled in (True, False):
+                yield iface(
+                    f"lfa-{role}-{int(enabled)}",
+                    f"ip ospf fast-reroute per-prefix {role}" + ("" if enabled else " disable"),
+                    "",
+                    {},
+                    **{"ios-ospf-lfa": {role: enabled}},
+                )
+        for priority in ("high", "low"):
+            for area in (None, 0, 4294967295):
+                options = {"prefix-priority": priority, "remote-tunnel": "mpls-ldp"}
+                scope = "" if area is None else f" area {area}"
+                settings = (
+                    options if area is None else {"ios-lfa-area": [{"area-id": area, **options}]}
+                )
+                yield case(
+                    f"lfa-{priority}-{area if area is not None else 'all'}",
+                    "router ospf 33\n"
+                    f" fast-reroute per-prefix enable{scope} prefix-priority {priority}\n"
+                    f" fast-reroute per-prefix remote-lfa{scope} tunnel mpls-ldp\n!",
+                    routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
+                )
+
 
 def write():
     folder = ROOT / "fixtures" / "typed"

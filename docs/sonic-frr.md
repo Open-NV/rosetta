@@ -36,3 +36,20 @@ On VS `master.1318746-cbd805516`, all [26 CONFIG_DB cases](../fixtures/captures/
 | One network each for VrfRed and VrfBlue | Both networks appeared under both router instances | The rendered VRF scopes diverge from the input. Neither route installation nor a forwarding leak was observed |
 
 Run `rosetta check-sonic-ospf config_db.json` before using this template. Exit 1 blocks the two known hazards and flags an unresolved SPF ordering difference, missing process references and unrepresented interface VRFs. Exit 2 indicates malformed or unsupported OSPF input. Exit 0 means the modeled OSPF subset passed these specific checks. The JSON result excludes device values and counts unrelated tables separately. The ordinary SONiC translator remains a CONFIG_DB converter. It reproduces the original database values, including the inputs that expose these template defects.
+
+## Interface scope comparisons
+
+The [second VS campaign](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) changed one item per pair while keeping the port and router definitions fixed. All eight CONFIG_DB comparisons passed. The [pinned template output](../fixtures/captures/sonic/templates/ospf-scope.json) preserved two of the four distinctions.
+
+| Change in the input pair | Observed on Ethernet8 |
+|---|---|
+| Cost row address | The address suffix changed |
+| Area row address | The address suffix changed |
+| BFD row address | Both produced the same interface-wide BFD command |
+| Interface VRF attribute | Both produced the same interface header and cost command |
+
+The [interface template](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) has no address suffix on the BFD line and does not consume the VRF attribute. The interface itself might already belong to the correct VRF. Confirm the real interface, per-address support, FRR mode and BFD peer state. Neither indistinguishable rendering proves loss of isolation on a running switch.
+
+After verifying the image as described in the [lab instructions](../lab/sonic/README.md), use a fresh campaign directory and run `bash lab/sonic/run.sh campaign lab/sonic/campaign-ospf-scope-8.json`. The runner checks the exact reviewed command shapes and treats missing, unfamiliar or indistinguishable results as failures. The two indistinguishable pairs currently cause exit 1. Only the order of independent router blocks is immaterial.
+
+The template checker and whole-input audit flag address-specific BFD, interface rows without a corresponding router and interface scope involving a named or multiple VRFs. A merge that changes OSPF rows checks the combined scope, including children inherited from the previous configuration. Unchanged rows remain representable for analysis. Always check the final file. No static check verifies effective behavior or resolves external filter contents.

@@ -1356,5 +1356,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html",
     "assumption": "Two VLAN-scoped entries reference the same synthetic MAC on a tagged trunk. Validate the VLAN allow list, peer configuration and FDB hardware capacity.",
     "native": "vlan 120\n!\nvlan 130\n!\ninterface GigabitEthernet0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface GigabitEthernet0/1\nmac address-table static 0200.0000.00a1 vlan 130 interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-netconf-sshv2-enable",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html",
+    "assumption": "Classic IOS 15S legacy NETCONF over SSHv2. Verify the feature set, host keys, AAA and sufficient VTY lines. The example has no NETCONF ACL.",
+    "native": "ip ssh version 2\nnetconf ssh\n"
+  },
+  {
+    "id": "ios-netconf-sshv2-acl-session-bounds",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html",
+    "assumption": "Require the illustrated numbered standard ACL before service activation. Check that the operator can reach the service and that VTY capacity matches the eight-session limit.",
+    "native": "ip ssh version 2\naccess-list 90 permit 192.0.2.0 0.0.0.255\nnetconf ssh acl 90\nnetconf lock-time 60\nnetconf max-sessions 8\nnetconf max-message 65536\n"
+  },
+  {
+    "id": "ios-ospf-lfa-per-prefix-high-priority",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html",
+    "assumption": "IOS 15.1(3)S or a supported later train. A high priority setting does not prove there is a usable alternate for any particular prefix.",
+    "native": "router ospf 10\n fast-reroute per-prefix enable prefix-priority high\n"
+  },
+  {
+    "id": "ios-ospf-lfa-per-prefix-area-low-priority",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html",
+    "assumption": "Area zero with low prefix priority. Confirm topology, target release and installed repair paths independently.",
+    "native": "router ospf 10\n fast-reroute per-prefix enable area 0 prefix-priority low\n"
+  },
+  {
+    "id": "ios-ospf-lfa-protecting-interface-exclusion",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html",
+    "assumption": "An IOS 15.1(3)S or later candidate exclusion affects whether a customer-facing port can carry repair traffic. Verify interface type and platform.",
+    "native": "interface Ethernet0/0\n ip ospf fast-reroute per-prefix candidate disable\n"
+  },
+  {
+    "id": "ios-ospf-remote-lfa-mpls-ldp",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html",
+    "assumption": "Remote LFA on supporting IOS 15.2(2)S images. The area must have eligible endpoints with MPLS forwarding, LDP and appropriate targeted sessions.",
+    "native": "router ospf 10\n fast-reroute per-prefix remote-lfa area 0 tunnel mpls-ldp\n"
+  },
+  {
+    "id": "ios-ospf-lfa-roles",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html",
+    "assumption": "An interface may still provide an alternate even when protection of that interface is disabled. Explicit defaults can disappear from running configuration.",
+    "native": "interface GigabitEthernet0/2\n ip ospf fast-reroute per-prefix candidate\n ip ospf fast-reroute per-prefix protection disable\n"
+  },
+  {
+    "id": "ios-ospf-lfa-area-remote",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html",
+    "assumption": "Pair area-specific priority with remote LFA using equivalent dotted and decimal area identifiers. Confirm targeted LDP and actual repair coverage on the intended release.",
+    "native": "router ospf 23\n fast-reroute per-prefix enable area 0.0.0.7 prefix-priority high\n fast-reroute per-prefix remote-lfa area 7 tunnel mpls-ldp\n"
+  },
+  {
+    "id": "ios-netconf-sshv2-minimum",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html",
+    "assumption": "Lower limits from the IOS 15S command guide. This deliberately tiny message limit is a boundary test and could prevent real requests from succeeding.",
+    "native": "ip ssh version 2\nnetconf ssh\nnetconf lock-time 1\nnetconf max-sessions 4\nnetconf max-message 1\n"
   }
 ]

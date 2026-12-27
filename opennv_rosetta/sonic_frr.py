@@ -198,7 +198,22 @@ def check_ospf_template(text: str) -> dict:
     chosen = {name: value for name, value in source.items() if "OSPF" in name.upper()}
     if not chosen or not all(name in TABLES and name.startswith("OSPFV2_") for name in chosen):
         raise ConfigError("Expected only modeled OSPFv2 tables in the OSPF subset")
-    projection = parse("sonic", json.dumps(chosen))[ROOT]["routing"]["sonic-frr"]
+    projection = parse("sonic", json.dumps(chosen))[ROOT].get("routing", {}).get("sonic-frr")
+    if not projection:
+        raise ConfigError("Expected populated OSPFv2 tables")
+    issues = ospf_template_issues(projection)
+    return {
+        "template_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+        "checked_ospf_tables": len(chosen),
+        "unchecked_other_tables": len(source) - len(chosen),
+        "issues": sorted(issues),
+        "passed_known_checks": not issues,
+        "effective_behavior_verified": False,
+    }
+
+
+def ospf_template_issues(projection: dict) -> set[str]:
+    """Inspect validated SONiC FRR rows together, including after a model overlay."""
     routers = projection.get("sonic-ospf-router", [])
     instances = {r["vrf"] for r in routers}
     issues = set()
@@ -218,12 +233,12 @@ def check_ospf_template(text: str) -> dict:
             if instances - {row["vrf"]}:
                 issues.add("child-repeated-across-vrfs")
     for row in projection.get("sonic-ospf-link", []):
-        if row["config"].get("vrf-name", "default") != "default":
+        cfg = row["config"]
+        instance = cfg.get("vrf-name", "default")
+        if instance not in instances:
+            issues.add("unresolved-interface-router")
+        if instance != "default" or len(instances) > 1:
             issues.add("interface-vrf-not-in-template")
-    return {
-        "template_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
-        "checked_ospf_tables": len(chosen),
-        "unchecked_other_tables": len(source) - len(chosen),
-        "issues": sorted(issues),
-        "passed_known_checks": not issues,
-    }
+        if row["address"] != "0.0.0.0" and "bfd-enable" in cfg:
+            issues.add("interface-bfd-address-not-in-template")
+    return issues

@@ -137,7 +137,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv4 addressing | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1395) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 36](#source-36) | — | [Vector 2](../../fixtures/typed/sonic.json#L1458) · [Strict 1](../../fixtures/research/sonic.json#L101) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | [local-readback 245](#source-245) | [Path](../schema/search.md#match-sonic-neighbor-discovery) | [Inspect 1](../../fixtures/research/sonic.json#L458) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
-| VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 321](#source-321) · [local-mismatch 353](#source-353) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 3](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
+| VRF and route leaking | V | [local-readback 32](#source-32) · [local-readback 321](#source-321) · [local-mismatch 353](#source-353) · [local-mismatch 421](#source-421) | [Path](../schema/search.md#match-sonic-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/sonic.json#L236) · [Strict 3](../../fixtures/research/sonic.json#L66) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | ? | [local-readback 276](#source-276) · [local-readback 277](#source-277) · [local-readback 278](#source-278) · [local-readback 279](#source-279) · [local-readback 280](#source-280) · [local-readback 281](#source-281) | [Path](../schema/search.md#match-sonic-dhcp-server) | [Inspect 6](../../fixtures/research/sonic.json#L675) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 43](#source-43) | [Path](../schema/search.md#match-sonic-dhcp-relay) | [Vector 1](../../fixtures/typed/sonic.json#L1819) · [Strict 1](../../fixtures/research/sonic.json#L150) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | [local-readback 246](#source-246) · [local-readback 408](#source-408) | [Path](../schema/search.md#match-sonic-dhcpv6) | [Strict 3](../../fixtures/research/sonic.json#L465) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
@@ -159,13 +159,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 8](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 250](#source-250) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Inspect 1](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | P | [local-readback 321](#source-321) · [local-mismatch 420](#source-420) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | — | — | — | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
-| OSPFv2 | V | [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 333](#source-333) · [local-readback 334](#source-334) · [local-readback 343](#source-343) · [local-readback 344](#source-344) · [local-mismatch 352](#source-352) | — | [Strict 7](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
+| OSPFv2 | V | [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 333](#source-333) · [local-readback 334](#source-334) · [local-readback 343](#source-343) · [local-readback 344](#source-344) · [local-mismatch 352](#source-352) · [local-readback 412](#source-412) · [local-readback 413](#source-413) · [local-readback 414](#source-414) · [local-readback 415](#source-415) · [local-readback 416](#source-416) · [local-readback 417](#source-417) · [local-readback 418](#source-418) · [local-readback 419](#source-419) · [local-mismatch 421](#source-421) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | P | [local-readback 335](#source-335) · [local-readback 336](#source-336) · [local-readback 337](#source-337) · [local-readback 338](#source-338) · [local-readback 339](#source-339) · [local-readback 340](#source-340) · [local-readback 341](#source-341) · [local-readback 342](#source-342) · [local-mismatch 353](#source-353) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
-| OSPF convergence | P | [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-readback 332](#source-332) · [local-readback 345](#source-345) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
+| OSPF convergence | P | [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-readback 332](#source-332) · [local-readback 345](#source-345) · [local-mismatch 420](#source-420) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | P | — | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 321](#source-321) | — | [Inspect 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
@@ -1377,3 +1377,63 @@ Two PAC variants returned string values for both numeric fields. No authenticati
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB relay and PAC](../../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json)
 
 Both conflicting PAC spellings matched when the timer and client limit were encoded as strings. Database storage cannot resolve service semantics.
+
+### Source 412
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-cost-1.json)
+
+sonic-ospf-scope-cost-1. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 413
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-cost-2.json)
+
+sonic-ospf-scope-cost-2. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 414
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-area-1.json)
+
+sonic-ospf-scope-area-1. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 415
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-area-2.json)
+
+sonic-ospf-scope-area-2. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 416
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-bfd-1.json)
+
+sonic-ospf-scope-bfd-1. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 417
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-bfd-2.json)
+
+sonic-ospf-scope-bfd-2. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 418
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-vrf-1.json)
+
+sonic-ospf-scope-vrf-1. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 419
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/sonic-ospf-scope-vrf-2.json)
+
+sonic-ospf-scope-vrf-2. Exact OSPF router and interface rows before static template rendering. No daemon test.
+
+### Source 420
+
+**local-mismatch** · [Docker VS master.1318746-cbd805516 static ospfd template](../../fixtures/captures/sonic/templates/ospf-scope.json)
+
+Changing the local address on a BFD row left the interface command unchanged. Cost and area controls retained their address. No BFD peer tested.
+
+### Source 421
+
+**local-mismatch** · [Docker VS master.1318746-cbd805516 static ospfd template](../../fixtures/captures/sonic/templates/ospf-scope.json)
+
+Changing only the OSPF interface VRF produced identical commands. Verify actual interface ownership and runtime scope separately.

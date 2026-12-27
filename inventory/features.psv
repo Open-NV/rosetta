@@ -20,7 +20,7 @@ System|Configuration transactions|Archive, checkpoint, rollback, commit confirme
 System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|C|V|P|V|P|V
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
 System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|P|-
-API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|?|T|C|V|V|V|P|?
+API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|P|T|C|V|V|V|P|?
 API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|C|V|P|V|P|-
 API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|C|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
@@ -107,7 +107,7 @@ Routing|OSPFv3|AF IPv4/IPv6, instances, per-link enablement and IPsec authentica
 Routing|OSPF areas|Stub/NSSA, no-summary, translation, virtual links, range cost and filters|V|V|C|V|V|V|P|V
 Routing|OSPF convergence|Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD|V|V|C|V|V|V|P|V
 Routing|IS-IS|NET, levels, topology, circuit type, wide metrics, authentication and overload|V|V|?|V|V|V|P|V
-Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|?|P|?|P|P|P|?|P
+Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|P|P|?|P|P|P|?|P
 Routing|Redistribution|Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention|V|V|C|V|V|V|V|V
 Routing|Prefix sets|Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny|V|V|C|V|V|V|V|V
 Routing|Community sets|Standard, expanded, extended, large, regex, exact and additive|V|V|C|V|V|V|V|V

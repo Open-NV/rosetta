@@ -80,6 +80,13 @@ def test_composite_keys_and_types_are_independent_of_input_order():
     patch = parse(
         "sonic", json.dumps({"OSPFV2_INTERFACE": {"Ethernet8|192.0.2.2": {"metric": "43"}}})
     )
+    # The original rows have inconsistent VRF scope. They can be preserved,
+    # but a changed overlay needs independent review.
+    with pytest.raises(ConfigError, match="OSPF template"):
+        merge(patch, typed)
+    raw["OSPFV2_INTERFACE"]["Ethernet8|0.0.0.0"]["vrf_name"] = "default"
+    raw["OSPFV2_ROUTER"] = {"default": {"router-id": "192.0.2.8"}}
+    typed = parse("sonic", json.dumps(raw))
     raw["OSPFV2_INTERFACE"]["Ethernet8|192.0.2.2"]["metric"] = "43"
     assert json.loads(translate("sonic", merge(patch, typed))) == raw
 

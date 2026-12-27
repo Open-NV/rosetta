@@ -4,16 +4,16 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **150** have primary examples, **73** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **152** have primary examples, **75** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 77 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 37 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 39 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 19 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 29 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 27 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -52,7 +52,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | ? | — | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | [caveat 422](#source-422) | — | [Vector 2](../../fixtures/typed/ios.json#L2987) · [Strict 3](../../fixtures/research/ios.json#L1361) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | ? | — | — | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | - | — | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -168,7 +168,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF areas | V | — | — | [Strict 2](../../fixtures/research/ios.json#L535) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/ios.json#L94) · [Inspect 1](../../fixtures/research/ios.json#L542) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [documented 4](#source-4) · [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L570) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
-| IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
+| IGP fast reroute | P | [caveat 423](#source-423) | — | [Vector 10](../../fixtures/typed/ios.json#L3019) · [Strict 6](../../fixtures/research/ios.json#L1375) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L577) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/ios.json#L860) · [Strict 7](../../fixtures/research/ios.json#L73) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | — | [Strict 1](../../fixtures/research/ios.json#L1004) | Standard, expanded, extended, large, regex, exact and additive |
@@ -412,3 +412,15 @@ Read-only observation. Use show interfaces transceiver detail with a compatible 
 **documented** · [IOS 15.2S VLAN routing](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-2s/lsw-vlan-cfg-rtg.html)
 
 An explicit tag selects VLAN traffic on a routed subinterface. Check native and bridge-group semantics on the actual platform.
+
+### Source 422
+
+**caveat** · [Classic IOS 15S candidate](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html)
+
+Legacy SSHv2 service documented in 15S. Check target feature set, VTY lines, ACL and AAA. IOSv image acceptance remains open.
+
+### Source 423
+
+**caveat** · [Classic IOS 15S candidate](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html)
+
+Per-prefix OSPF LFA and MPLS-LDP remote LFA are release dependent. Check repair installation and failure timing on the target topology. IOSv support unverified.

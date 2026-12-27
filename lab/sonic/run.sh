@@ -13,6 +13,7 @@ CASE_ROOT="$CACHE_ROOT"
 DOCKER_COMMAND_DEADLINE="${DOCKER_COMMAND_DEADLINE:-30}"
 OWNED_CONTAINER_ID=''
 OSPF_RENDER=0
+OSPF_ARGS=()
 RUN_TOKEN="$(date +%s)-$$-${RANDOM}"
 
 usage() {
@@ -465,7 +466,7 @@ report = {'cases': cases, 'passed': sum(c['status'] == 'passed' for c in cases),
 print(f"Saved per-case reports and sonic-probe-summary.json ({report['passed']} passed, {report['failed']} failed).")
 PY_SUMMARY
   if [[ "$OSPF_RENDER" == 1 ]]; then
-    python3 lab/sonic/ospf_templates.py summarize "$CASE_ROOT" || return 1
+    python3 lab/sonic/ospf_templates.py summarize "$CASE_ROOT" ${OSPF_ARGS[@]+"${OSPF_ARGS[@]}"} || return 1
   fi
   [[ "$failures" -eq 0 ]] || return 1
   echo 'Probe complete; EXIT trap will remove the owned container by ID.'
@@ -555,9 +556,10 @@ PY_CAMPAIGN_PLAN
   )" || return 1
   [[ -n "$ids" ]] || { echo 'Campaign has no fixture IDs.' >&2; return 1; }
   mkdir -p "$CASE_ROOT"
-  if [[ "$campaign_id" == sonic-frr-26 ]]; then
+  if [[ "$campaign_id" == sonic-frr-26 || "$campaign_id" == sonic-ospf-scope-8 ]]; then
+    if [[ "$campaign_id" == sonic-ospf-scope-8 ]]; then OSPF_ARGS=(--scope); fi
     OSPF_RENDER=1
-    python3 lab/sonic/ospf_templates.py prepare "$CASE_ROOT"
+    python3 lab/sonic/ospf_templates.py prepare "$CASE_ROOT" ${OSPF_ARGS[@]+"${OSPF_ARGS[@]}"}
   fi
   local -a campaign_ids=()
   while IFS= read -r fixture; do [[ -n "$fixture" ]] && campaign_ids+=("$fixture"); done <<< "$ids"

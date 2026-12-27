@@ -128,12 +128,12 @@ bash lab/sonic/run.sh campaign lab/sonic/campaign-relay-pac-8.json
 bash lab/sonic/run.sh export-campaign lab/sonic/campaign-relay-pac-8.json
 ```
 
-The [ten isolated runs](../../docs/sonic-readbacks.md) total 194 distinct
-cases. 190 matched exactly. All four original differences are retained.
+The [eleven isolated runs](../../docs/sonic-readbacks.md) total 202 distinct
+cases. 198 matched exactly. See the [OSPF scope comparisons](../../docs/sonic-frr.md#interface-scope-comparisons) for the additional render checks. All four original differences are retained.
 
 ## Separate MACsec storage check
 
 All four [profile and port comparisons](macsec/) passed using disposable
-fields created in the guest. These checks are separate from the 194 general
+fields created in the guest. These checks are separate from the 202 general
 database comparisons. The original placeholder fixtures remain excluded.
 No MKA daemon or forwarding plane was tested.

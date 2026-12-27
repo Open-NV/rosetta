@@ -40,9 +40,10 @@ passed.
 | [Gateway](../fixtures/captures/sonic/campaigns/sonic-gateway-9/manifest.json) | 9 of 9 | None |
 | [NAT](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json) | 4 of 4 | None |
 | [DHCPv6, PAC and scalar retries](../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json) | 6 of 8 | Two PAC cases returned strings for both numeric fields |
-| Total | 190 of 194 | Four distinct input cases with type changes |
+| [OSPF interface scope](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) | 8 of 8 | Two of four [input pairs](sonic-frr.md#interface-scope-comparisons) produced indistinguishable static commands |
+| Total | 198 of 202 | Four distinct input cases with type changes |
 
-These 194 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+These 202 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 
 ## Database test ledger
 

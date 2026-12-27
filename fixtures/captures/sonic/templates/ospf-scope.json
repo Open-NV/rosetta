@@ -1,0 +1,138 @@
+{
+  "revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "command": "sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2",
+  "pairs": {
+    "cost": {
+      "status": "distinct",
+      "cases": {
+        "sonic-ospf-scope-cost-1": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf cost 50 192.0.2.1"
+          ]
+        },
+        "sonic-ospf-scope-cost-2": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf cost 50 192.0.2.2"
+          ]
+        }
+      }
+    },
+    "area": {
+      "status": "distinct",
+      "cases": {
+        "sonic-ospf-scope-area-1": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf area 0.0.0.1 192.0.2.1"
+          ]
+        },
+        "sonic-ospf-scope-area-2": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf area 0.0.0.1 192.0.2.2"
+          ]
+        }
+      }
+    },
+    "bfd": {
+      "status": "indistinguishable",
+      "cases": {
+        "sonic-ospf-scope-bfd-1": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf bfd"
+          ]
+        },
+        "sonic-ospf-scope-bfd-2": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf bfd"
+          ]
+        }
+      }
+    },
+    "vrf": {
+      "status": "indistinguishable",
+      "cases": {
+        "sonic-ospf-scope-vrf-1": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf VrfBlue",
+              "ospf router-id 192.0.2.18"
+            ],
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf cost 60"
+          ]
+        },
+        "sonic-ospf-scope-vrf-2": {
+          "status": "recognized",
+          "routers": [
+            [
+              "router ospf vrf VrfBlue",
+              "ospf router-id 192.0.2.18"
+            ],
+            [
+              "router ospf vrf default",
+              "ospf router-id 192.0.2.17"
+            ]
+          ],
+          "interface": [
+            "interface Ethernet8",
+            "ip ospf cost 60"
+          ]
+        }
+      }
+    }
+  }
+}

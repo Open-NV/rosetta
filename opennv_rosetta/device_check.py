@@ -57,6 +57,8 @@ def _check(profile, text, implicit_vrfs):
             cfg = row["config"]
             if row["name"] in ports and (cfg.get("routed") is not False or "mode" not in cfg):
                 issues.add("eos-fdb-port-state-unverified")
+    if "ios-netconf" in device.get("system", {}).get("config", {}):
+        issues.add("ios-netconf-access-review-required")
     aaa = device.get("aaa-servers", {})
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.

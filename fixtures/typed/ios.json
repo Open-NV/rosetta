@@ -2982,5 +2982,255 @@
         }
       }
     }
+  },
+  {
+    "id": "netconf-ssh",
+    "native": "ip ssh version 2\nnetconf ssh\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-version": 2,
+            "ios-netconf": {}
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "netconf-limits",
+    "native": "ip ssh version 2\nnetconf ssh\nnetconf lock-time 300\nnetconf max-sessions 16\nnetconf max-message 2147483\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ssh-version": 2,
+            "ios-netconf": {
+              "lock-time": 300,
+              "max-sessions": 16,
+              "max-message": 2147483
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-candidate-1",
+    "native": "interface GigabitEthernet0/1\n ip ospf fast-reroute per-prefix candidate\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ios-ospf-lfa": {
+                  "candidate": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-candidate-0",
+    "native": "interface GigabitEthernet0/1\n ip ospf fast-reroute per-prefix candidate disable\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ios-ospf-lfa": {
+                  "candidate": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-protection-1",
+    "native": "interface GigabitEthernet0/1\n ip ospf fast-reroute per-prefix protection\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ios-ospf-lfa": {
+                  "protection": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-protection-0",
+    "native": "interface GigabitEthernet0/1\n ip ospf fast-reroute per-prefix protection disable\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "ios-ospf-lfa": {
+                  "protection": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-high-all",
+    "native": "router ospf 33\n fast-reroute per-prefix enable prefix-priority high\n fast-reroute per-prefix remote-lfa tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "prefix-priority": "high",
+                "remote-tunnel": "mpls-ldp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-high-0",
+    "native": "router ospf 33\n fast-reroute per-prefix enable area 0 prefix-priority high\n fast-reroute per-prefix remote-lfa area 0 tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 0,
+                    "prefix-priority": "high",
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-high-4294967295",
+    "native": "router ospf 33\n fast-reroute per-prefix enable area 4294967295 prefix-priority high\n fast-reroute per-prefix remote-lfa area 4294967295 tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 4294967295,
+                    "prefix-priority": "high",
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-low-all",
+    "native": "router ospf 33\n fast-reroute per-prefix enable prefix-priority low\n fast-reroute per-prefix remote-lfa tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "prefix-priority": "low",
+                "remote-tunnel": "mpls-ldp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-low-0",
+    "native": "router ospf 33\n fast-reroute per-prefix enable area 0 prefix-priority low\n fast-reroute per-prefix remote-lfa area 0 tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 0,
+                    "prefix-priority": "low",
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lfa-low-4294967295",
+    "native": "router ospf 33\n fast-reroute per-prefix enable area 4294967295 prefix-priority low\n fast-reroute per-prefix remote-lfa area 4294967295 tunnel mpls-ldp\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "33",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 4294967295,
+                    "prefix-priority": "low",
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

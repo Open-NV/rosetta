@@ -27,6 +27,8 @@ VECTOR_FEATURE = {
     "discovery": "LLDP",
     "log": "Syslog",
     "ssh": "SSH",
+    "netconf": "NETCONF",
+    "lfa": "IGP fast reroute",
     "hostname": "Hostname",
     "ntp": "NTP",
     "description": "Ethernet identity",

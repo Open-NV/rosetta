@@ -2797,6 +2797,81 @@
       }
     }
   },
+  "ios-netconf-sshv2-acl-session-bounds": {
+    "native_sha256": "b3422802b50b7094bcfa85768241b97bfd4c8e44c8236677edf8e205022d5590",
+    "statements": 6,
+    "syntax_sha256": "3d21bf5b3d658d2b55867b89bcfcba4cbce1a0dcfc6a584a22eba0c173e3d331",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "90",
+              "numbered": true,
+              "platform": "ios",
+              "type": "standard"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ios-netconf": {
+              "access-list": 90,
+              "lock-time": 60,
+              "max-message": 65536,
+              "max-sessions": 8
+            },
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
+  "ios-netconf-sshv2-enable": {
+    "native_sha256": "c029e5b288c366f0186e23b9460e7f043ed9baf44d9fbaf02d43ab43b7e2a65f",
+    "statements": 2,
+    "syntax_sha256": "8402566637ec7d9ed1c50e1f1ea3c7c67745edaef45a4d43caf8d3001e0067f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ios-netconf": {},
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
+  "ios-netconf-sshv2-minimum": {
+    "native_sha256": "7b73492e6dace28cbecfab41d47d2d457b274652499e8504ec24357098b5170d",
+    "statements": 5,
+    "syntax_sha256": "633f68beff561c7b16aae81f372f365d7815f4c051881671211cd008473d6c7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ios-netconf": {
+              "lock-time": 1,
+              "max-message": 1,
+              "max-sessions": 4
+            },
+            "ssh-version": 2
+          }
+        }
+      }
+    }
+  },
   "ios-netflow-export": {
     "native_sha256": "4e789f7225849461e8932262a6f01effdb8824afb7613aec0280c1fce8cdce3e",
     "statements": 11,
@@ -2881,6 +2956,119 @@
       }
     }
   },
+  "ios-ospf-lfa-area-remote": {
+    "native_sha256": "ef1dc5b7ea90cc66c0f6fff847e199245a93ce93284922056eee86a09ff5632b",
+    "statements": 3,
+    "syntax_sha256": "e40411e7ea21fac5bad5a6d207e7e383c6e78ee5977143498cb0ee007a58b625",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "23",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 7,
+                    "prefix-priority": "high",
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-lfa-per-prefix-area-low-priority": {
+    "native_sha256": "c84310f1b1649a0bf826e366b0abeb941cff6286db191a67f7b00e402e6297ba",
+    "statements": 2,
+    "syntax_sha256": "bc50fba95a436d5bcaafd40e1bc56b9b7b6f942f7e14e92913d974a9abe73d05",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 0,
+                    "prefix-priority": "low"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-lfa-per-prefix-high-priority": {
+    "native_sha256": "7e4d5f0dee281f7c394cbd7351e07feb017e9816a7d08d9081bf6cd3f7915acd",
+    "statements": 2,
+    "syntax_sha256": "9349d0ea1c3837bb344f8a93dff5f40ef1a9605e6e865d03b0a7738343de48e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-lfa": {
+                "prefix-priority": "high"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-lfa-protecting-interface-exclusion": {
+    "native_sha256": "831a860cb2e3b2006a473ddceebeee001ad7870a2ad1245f872230ddf09c99e5",
+    "statements": 2,
+    "syntax_sha256": "960e9e0d77b19509460116e66d73ce84a70ce37601cae8a5219cf20621d63e7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-ospf-lfa": {
+                  "candidate": false
+                },
+                "name": "Ethernet0/0"
+              },
+              "name": "Ethernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-lfa-roles": {
+    "native_sha256": "4df92a0989ec220b7ea12f7f3c3c70b4a93fe784ab922938945396ce8d19e0b8",
+    "statements": 3,
+    "syntax_sha256": "4ce475a58c8782b14cbf886a9e81a726b585e627eb3e485b61fe5f1491e6d9a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ios-ospf-lfa": {
+                  "candidate": true,
+                  "protection": false
+                },
+                "name": "GigabitEthernet0/2"
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-ospf-network": {
     "native_sha256": "8334126f6ef98374401c85662aa24717bba34b1c96b512d5db056145b34b6b22",
     "statements": 3,
@@ -2950,6 +3138,30 @@
                   "passive": false
                 }
               ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-ospf-remote-lfa-mpls-ldp": {
+    "native_sha256": "bd50c1e468956652e7d14361cd396d8d90dab58d73d6826e7db6cbbe146a6e73",
+    "statements": 2,
+    "syntax_sha256": "dc0d2f8c960eacd53581186a528b0482aa8e8e311a14eb92ea7f698a1b034346",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "ios-lfa": {
+                "ios-lfa-area": [
+                  {
+                    "area-id": 0,
+                    "remote-tunnel": "mpls-ldp"
+                  }
+                ]
+              }
             }
           ]
         }

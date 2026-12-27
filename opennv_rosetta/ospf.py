@@ -51,6 +51,39 @@ def passive(process, name, enabled):
         process.setdefault("passive-interface", []).append({"name": name, "passive": enabled})
 
 
+def lfa_command(process, line):
+    match = re.fullmatch(
+        r"fast-reroute per-prefix (enable|remote-lfa)(?: area (\S+))? (prefix-priority (high|low)|tunnel mpls-ldp)",
+        line,
+    )
+    if not match or (match[1] == "enable") != (match[4] is not None):
+        return False
+    row = process.setdefault("ios-lfa", {})
+    if match[2]:
+        number = area(match[2])
+        areas = row.setdefault("ios-lfa-area", [])
+        row = next((r for r in areas if r["area-id"] == number), None)
+        if row is None:
+            row = {"area-id": number}
+            areas.append(row)
+    if match[4]:
+        insert(row, "prefix-priority", match[4])
+    else:
+        insert(row, "remote-tunnel", "mpls-ldp")
+    return True
+
+
+def lfa_lines(platform, cfg):
+    if platform != "ios":
+        raise ConfigError("Classic OSPF LFA requires IOS")
+    for row in [cfg, *cfg.get("ios-lfa-area", [])]:
+        scope = f" area {row['area-id']}" if "area-id" in row else ""
+        if "prefix-priority" in row:
+            yield f" fast-reroute per-prefix enable{scope} prefix-priority {row['prefix-priority']}"
+        if "remote-tunnel" in row:
+            yield f" fast-reroute per-prefix remote-lfa{scope} tunnel {row['remote-tunnel']}"
+
+
 def cli(platform, processes, statement):
     head, *tail = (*statement.parents, statement.command)
     match = re.fullmatch(r"router ospf (\S+)(?: vrf (\S+))?", head)
@@ -65,6 +98,8 @@ def cli(platform, processes, statement):
             process["vrf"] = match[2]
         return True
     if len(tail) == 1:
+        if platform == "ios" and lfa_command(process, tail[0]):
+            return True
         if m := re.fullmatch(r"router-id (\S+)", tail[0]):
             insert(process, "router-id", ip(m[1], family=4))
             return True
@@ -185,6 +220,8 @@ def settings(platform, processes):
                 )
             else:
                 raise ConfigError("Target requires different OSPF selection syntax")
+        if "ios-lfa" in process:
+            lines.extend(lfa_lines(platform, process["ios-lfa"]))
         for block in process.get("area", []):
             if platform != "iosxr":
                 raise ConfigError("Explicit area-interface hierarchy requires IOS XR")

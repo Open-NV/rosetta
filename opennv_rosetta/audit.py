@@ -9,6 +9,7 @@ from .model import PLATFORMS, ConfigError
 from .native import Snapshot, inspect
 from .parsers import parse
 from .render import translate
+from .sonic_frr import check_ospf_template
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,7 @@ class AuditResult:
     unsupported_stanzas: int
     invalid_stanzas: int
     stanzas: tuple[StanzaAudit, ...]
+    issues: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -182,9 +184,23 @@ def audit(platform: str, text: str) -> AuditResult:
             "invalid",
         }
     }
-    accepted = input_round_tripped and all(status == "accepted" for status in statuses)
-    if accepted:
+    issues = ()
+    if not units:
+        issues = ("empty-configuration",)
+    elif platform == "sonic" and any("OSPF" in s.parents[0].upper() for s in snapshot.statements):
+        try:
+            issues = tuple(check_ospf_template(text)["issues"])
+        except (ConfigError, KeyError, TypeError, IndexError):
+            issues = ("sonic-ospf-unverified",)
+    accepted = (
+        input_round_tripped and not issues and all(status == "accepted" for status in statuses)
+    )
+    if not units:
+        input_status = "empty"
+    elif accepted:
         input_status = "accepted"
+    elif input_round_tripped and issues:
+        input_status = "review-required"
     elif input_round_tripped and counts["context-dependent"]:
         input_status = "context-dependent"
     else:
@@ -202,4 +218,5 @@ def audit(platform: str, text: str) -> AuditResult:
         unsupported_stanzas=counts["unsupported"],
         invalid_stanzas=counts["invalid"],
         stanzas=stanzas,
+        issues=issues,
     )

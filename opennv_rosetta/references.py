@@ -56,6 +56,23 @@ def check_references(
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
 
+    system = device.get("system", {}).get("config", {})
+    if "ios-netconf" in system:
+        ref("ios-netconf-ssh-version", 1, system.get("ssh-version") == 2)
+        service = system["ios-netconf"]
+        if "access-list" in service:
+            ref(
+                "ios-netconf-acl",
+                1,
+                any(
+                    row["platform"] == "ios"
+                    and row["type"] == "standard"
+                    and row.get("numbered")
+                    and row["name"] == str(service["access-list"])
+                    for row in device.get("access-lists", {}).get("cli-acl", [])
+                ),
+            )
+
     access = device.get("local-access", {})
     groups = {r["name"] for r in access.get("operator-group", [])}
     for index, user in enumerate(access.get("operator-membership", []), 1):

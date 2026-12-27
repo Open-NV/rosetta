@@ -139,7 +139,16 @@ def test_asdict_result_has_no_source_or_configuration_value_fields():
         "unsupported_stanzas",
         "invalid_stanzas",
         "stanzas",
+        "issues",
     }
     assert "confidential-name" not in repr(result)
     with pytest.raises(FrozenInstanceError):
         audited.accepted = False
+
+
+@pytest.mark.parametrize("platform,text", [("ios", "!\n"), ("vyos", ""), ("sonic", "{}")])
+def test_empty_audit_does_not_pass_by_vacuous_truth(platform, text):
+    report = audit(platform, text)
+    assert not report.accepted
+    assert report.input_status == "empty"
+    assert report.issues == ("empty-configuration",)

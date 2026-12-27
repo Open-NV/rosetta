@@ -659,6 +659,12 @@ class Projection:
                 assign(cfg, "dot1q", tags)
             elif binding := acl.attachment(os, line):
                 append(cfg, "access-group", binding)
+            elif os == "ios" and (
+                m := re.fullmatch(
+                    r"ip ospf fast-reroute per-prefix (candidate|protection)( disable)?", line
+                )
+            ):
+                assign(cfg.setdefault("ios-ospf-lfa", {}), m[1], not m[2])
             elif attachment := ospf.attachment(os, line):
                 assign(cfg, "ospfv2", attachment)
             elif os == "ios" and (

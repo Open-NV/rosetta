@@ -1,0 +1,52 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-ospf-scope-8",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-ospf-scope-cost-1",
+      "status": "passed",
+      "input_sha256": "f1509d74e1e6149467fc8e0f74082ae36f5c261cbdc6ff6677c5b1c9378990b2"
+    },
+    {
+      "case_id": "sonic-ospf-scope-cost-2",
+      "status": "passed",
+      "input_sha256": "0fc872b77fcd3e15e8a772d1e72a0f38f06b409082ea818f3356e6196a530299"
+    },
+    {
+      "case_id": "sonic-ospf-scope-area-1",
+      "status": "passed",
+      "input_sha256": "0b0f4bc8a6dfb23cbeaeb0fd62b309ea86fbcd5ac8635965cfb455026a20f238"
+    },
+    {
+      "case_id": "sonic-ospf-scope-area-2",
+      "status": "passed",
+      "input_sha256": "9f988d172668908167359dcacf5b4fba60b33f2e3b9c41366a13d80161a3f3ee"
+    },
+    {
+      "case_id": "sonic-ospf-scope-bfd-1",
+      "status": "passed",
+      "input_sha256": "fcd9d7997b7bf7a64c97c637b69dcbb53708fcbb0102cba5ca9419d1efec9df0"
+    },
+    {
+      "case_id": "sonic-ospf-scope-bfd-2",
+      "status": "passed",
+      "input_sha256": "2d5f50e743d1044f71fd2d4bd2406c75ad1fbbbb242e96c5b070c336ede0aab7"
+    },
+    {
+      "case_id": "sonic-ospf-scope-vrf-1",
+      "status": "passed",
+      "input_sha256": "f2f52720011605dd507e160b5f8917877c6246a4d549d84d68722b3da72c5772"
+    },
+    {
+      "case_id": "sonic-ospf-scope-vrf-2",
+      "status": "passed",
+      "input_sha256": "de01f9e21466c8087511dcedb0783a9c07a5ae869070ecce7b81056c30638acf"
+    }
+  ]
+}

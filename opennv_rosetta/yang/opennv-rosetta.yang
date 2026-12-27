@@ -159,6 +159,11 @@ module opennv-rosetta {
     leaf first { type uint16; mandatory true; }
     leaf last { type uint16; }
   }
+  grouping ios-ospf-repair {
+    leaf prefix-priority { type enumeration { enum high; enum low; } }
+    leaf remote-tunnel { type enumeration { enum mpls-ldp; } }
+  }
+
   container device {
     container static-fdb {
       presence "Explicit static unicast forwarding database entries.";
@@ -638,6 +643,14 @@ module opennv-rosetta {
         leaf ssh-version { type uint8 { range "2"; } }
         leaf ssh-port { type uint16 { range "1..65535"; } }
         leaf netconf { type boolean; }
+        container ios-netconf {
+          presence "Classic IOS NETCONF over SSHv2";
+          description "Legacy NETCONF service, independent of the IOS XE YANG service.";
+          leaf access-list { type uint8 { range "1..99"; } }
+          leaf lock-time { type uint16 { range "1..300"; } units seconds; }
+          leaf max-sessions { type uint8 { range "4..16"; } }
+          leaf max-message { type uint32 { range "1..2147483"; } }
+        }
         leaf restconf { type boolean; }
         leaf https-server { type boolean; }
         leaf ipv4-routing {
@@ -959,6 +972,11 @@ module opennv-rosetta {
             leaf process { type identifier; mandatory true; }
             leaf participate { type boolean; }
             leaf passive { type boolean; }
+          }
+          container ios-ospf-lfa {
+            presence "Selected classic IOS per-prefix LFA interface controls";
+            leaf candidate { type boolean; description "May serve as a repair next hop."; }
+            leaf protection { type boolean; description "Request protection for this interface."; }
           }
           container ospfv2 {
             presence "Explicit interface attachment. Process selection can be implicit on EOS.";
@@ -1495,6 +1513,15 @@ module opennv-rosetta {
           key "name";
           leaf name { type identifier; }
           leaf passive { type boolean; mandatory true; }
+        }
+        container ios-lfa {
+          presence "Classic IOS per-prefix OSPF LFA settings";
+          uses ios-ospf-repair;
+          list ios-lfa-area {
+            key "area-id";
+            leaf area-id { type uint32; }
+            uses ios-ospf-repair;
+          }
         }
         list network-match {
           key "prefix";

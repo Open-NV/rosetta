@@ -6,13 +6,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [194](../fixtures/research/ios.json) | 112 | 0 | 129 |
+| ios | [151](../fixtures/typed/ios.json) | [203](../fixtures/research/ios.json) | 121 | 0 | 131 |
 | iosxe | [152](../fixtures/typed/iosxe.json) | [221](../fixtures/research/iosxe.json) | 109 | 0 | 142 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [140](../fixtures/research/iosxe_sdwan.json) | 102 | 0 | 74 |
 | nxos | [139](../fixtures/typed/nxos.json) | [227](../fixtures/research/nxos.json) | 115 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [182](../fixtures/research/eos.json) | 81 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [197](../fixtures/research/sonic.json) | 127 | 0 | 102 |
+| sonic | [91](../fixtures/typed/sonic.json) | [205](../fixtures/research/sonic.json) | 135 | 0 | 102 |
 | vyos | [85](../fixtures/typed/vyos.json) | [192](../fixtures/research/vyos.json) | 75 | 0 | 135 |
 
 ## ios
@@ -213,6 +213,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-relay6-link-local | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/12-2sy/dhcp-15-0sy-book.pdf#page=130) |
 | ios-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
 | ios-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/command/reference/cr2960/cli1.html) |
+| ios-netconf-sshv2-enable | netconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html) |
+| ios-netconf-sshv2-acl-session-bounds | netconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html) |
+| ios-ospf-lfa-per-prefix-high-priority | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) |
+| ios-ospf-lfa-per-prefix-area-low-priority | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) |
+| ios-ospf-lfa-protecting-interface-exclusion | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html) |
+| ios-ospf-remote-lfa-mpls-ldp | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) |
+| ios-ospf-lfa-roles | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-i1.html) |
+| ios-ospf-lfa-area-remote | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html) |
+| ios-netconf-sshv2-minimum | netconf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html) |
 
 ## iosxe
 
@@ -1411,6 +1420,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-system-lldp-observed-strings | lldp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-lldp.yang) |
 | sonic-pac-db-example-strings | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
 | sonic-pac-db-fields-strings | 802-1x-and-mab | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md) |
+| sonic-ospf-scope-cost-1 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-cost-2 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-area-1 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-area-2 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-bfd-1 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-bfd-2 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-vrf-1 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
+| sonic-ospf-scope-vrf-2 | ospfv2 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2) |
 
 ## vyos
 

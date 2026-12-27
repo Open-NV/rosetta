@@ -1377,5 +1377,61 @@
     "source": "https://github.com/sonic-net/SONiC/blob/e0636b3e288bbea7d84c264ca0e178d6de445d49/doc/pac/Port%20Access%20Control.md",
     "assumption": "Variant of sonic-pac-db-fields with decimal fields encoded as strings. Test serialization independently of conflicting PAC field definitions, authentication services and actual authorization.",
     "native": "{\n  \"HOSTAPD_GLOBAL_CONFIG\": {\n    \"global\": {\n      \"dot1x_system_auth_control\": \"true\"\n    }\n  },\n  \"PAC_PORT_CONFIG\": {\n    \"Ethernet4\": {\n      \"method_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"priority_list\": [\n        \"dot1x\",\n        \"mab\"\n      ],\n      \"port_pae_role\": \"authenticator\",\n      \"port_control_mode\": \"auto\",\n      \"host_control_mode\": \"multi-auth\",\n      \"reauth_period\": \"900\",\n      \"reauth_enable\": \"true\",\n      \"max_users_per_port\": \"4\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-cost-1",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two cost inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.1\": {\n      \"metric\": \"50\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-cost-2",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two cost inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.2\": {\n      \"metric\": \"50\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-area-1",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two area inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.1\": {\n      \"area-id\": \"0.0.0.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-area-2",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two area inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.2\": {\n      \"area-id\": \"0.0.0.1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-bfd-1",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two bfd inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.1\": {\n      \"bfd-enable\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-bfd-2",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the local interface IPv4 address in this pair. Check whether the static OSPF template distinguishes the two bfd inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|192.0.2.2\": {\n      \"bfd-enable\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-vrf-1",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the interface VRF attribute in this pair. Check whether the static OSPF template distinguishes the two vrf inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    },\n    \"VrfBlue\": {\n      \"router-id\": \"192.0.2.18\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|0.0.0.0\": {\n      \"metric\": \"60\",\n      \"vrf_name\": \"default\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ospf-scope-vrf-2",
+    "feature": "ospfv2",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
+    "assumption": "Change only the interface VRF attribute in this pair. Check whether the static OSPF template distinguishes the two vrf inputs. Port ownership, daemon acceptance and operational state need separate checks.",
+    "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    },\n    \"VrfBlue\": {\n      \"router-id\": \"192.0.2.18\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|0.0.0.0\": {\n      \"metric\": \"60\",\n      \"vrf_name\": \"VrfBlue\"\n    }\n  }\n}\n"
   }
 ]

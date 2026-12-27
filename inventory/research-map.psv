@@ -1553,3 +1553,20 @@ sonic-system-syslog-observed-strings|Syslog
 sonic-system-lldp-observed-strings|LLDP
 sonic-pac-db-example-strings|802.1X and MAB
 sonic-pac-db-fields-strings|802.1X and MAB
+sonic-ospf-scope-cost-1|OSPFv2
+sonic-ospf-scope-cost-2|OSPFv2
+sonic-ospf-scope-area-1|OSPFv2
+sonic-ospf-scope-area-2|OSPFv2
+sonic-ospf-scope-bfd-1|OSPFv2
+sonic-ospf-scope-bfd-2|OSPFv2
+sonic-ospf-scope-vrf-1|OSPFv2
+sonic-ospf-scope-vrf-2|OSPFv2
+ios-netconf-sshv2-enable|NETCONF
+ios-netconf-sshv2-acl-session-bounds|NETCONF
+ios-ospf-lfa-per-prefix-high-priority|IGP fast reroute
+ios-ospf-lfa-per-prefix-area-low-priority|IGP fast reroute
+ios-ospf-lfa-protecting-interface-exclusion|IGP fast reroute
+ios-ospf-remote-lfa-mpls-ldp|IGP fast reroute
+ios-ospf-lfa-roles|IGP fast reroute
+ios-ospf-lfa-area-remote|IGP fast reroute
+ios-netconf-sshv2-minimum|NETCONF

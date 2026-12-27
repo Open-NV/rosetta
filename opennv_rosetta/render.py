@@ -105,6 +105,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     lines.extend(management.lines(os, system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
+    lines.extend(management.classic_netconf_lines(os, system))
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
     lines.extend(route_map.render(os, rules))
@@ -160,6 +161,13 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         lines.extend(eigrp.interface_lines(cfg))
         if "ospfv2" in cfg:
             lines.append(ospf.interface_line(os, cfg["ospfv2"]))
+        if "ios-ospf-lfa" in cfg:
+            if os != "ios":
+                raise ConfigError("Classic OSPF LFA interface settings require IOS")
+            for role in ("candidate", "protection"):
+                if role in cfg["ios-ospf-lfa"]:
+                    suffix = "" if cfg["ios-ospf-lfa"][role] else " disable"
+                    lines.append(f" ip ospf fast-reroute per-prefix {role}{suffix}")
         if "linksec-policy" in cfg:
             if os != "ios":
                 raise ConfigError("No matching classic IOS LinkSec policy")

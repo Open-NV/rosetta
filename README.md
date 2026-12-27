@@ -34,6 +34,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [GRE and NVGRE](docs/gre-tunnels.md) cover native encapsulation, outer endpoints, identifiers and VLAN mappings.
 - [Routing policy](docs/routing-policy.md) describes prefix lists, route maps, XR prefix sets and managed policy objects.
 - [Voice and SIP](docs/voice.md) covers dial peers, ranked codec classes and profile-specific SIP targets.
+- [Classic IOS NETCONF and OSPF repair](docs/classic-ios.md) covers legacy SSHv2 access, area overrides, remote LFA and independent interface roles.
 - [Management services](docs/management.md) covers DNS, time, banners, SNMP metadata, syslog and LLDP.
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [Local authorization](docs/local-access.md) covers offline privilege, role, task and operator-group fragments.

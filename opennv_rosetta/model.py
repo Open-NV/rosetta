@@ -268,6 +268,8 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        if cfg.get("ios-ospf-lfa") == {}:
+            raise ConfigError("Expected an explicit LFA interface role")
         if "ospfv3" in cfg:
             ospfv3.validate_attachment(cfg["ospfv3"])
         neighbor_discovery.validate(cfg)
@@ -300,6 +302,7 @@ def validate(candidate):
             or "address" in cfg
             or "vrf" in cfg
             or "ospfv2" in cfg
+            or "ios-ospf-lfa" in cfg
             or "ospfv3" in cfg
         ) and (
             cfg.get("routed") is False
@@ -352,6 +355,13 @@ def validate(candidate):
         ):
             raise ConfigError("OSPFv3 process and interface dialects do not agree")
     for process in routing.get("ospfv2-process", []):
+        if "ios-lfa" in process:
+            roles = process["ios-lfa"]
+            if not roles or any(
+                not (r.keys() & {"prefix-priority", "remote-tunnel"})
+                for r in roles.get("ios-lfa-area", [])
+            ):
+                raise ConfigError("Expected an explicit LFA setting")
         if "router-id" in process:
             ip(process["router-id"], family=4)
         for rule in process.get("network-match", []):
@@ -478,6 +488,7 @@ KEYS = {
     "vrf-afi-safi": ("profile", "vrf", "name"),
     "peer": ("address",),
     "nvgre-endpoint": ("name",),
+    "ios-lfa-area": ("area-id",),
     "nvgre-map": ("endpoint", "name"),
     "ntp-options": ("address",),
     "static-route": ("prefix", "next-hop"),
@@ -527,6 +538,8 @@ def merge(candidate, running):
             raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:
             raise ConfigError("Replace Layer 2 protection as a reviewed unit")
+        if member == "ios-netconf" and old != new:
+            raise ConfigError("Review changes to classic NETCONF access separately")
         if member == "local-access" and old != new:
             raise ConfigError("Review replacement of local access metadata separately")
         if member == "path-selection" and old != new:
@@ -558,7 +571,9 @@ def merge(candidate, running):
             raise ConfigError("Cannot merge different monitoring profiles")
         if member in {"pfc-priority", "watchdog-priority"}:
             return new
-        if member in {"access-list", "sonic-table-type"}:
+        # An access-list reference on NETCONF or NAT is a scalar. Only
+        # inspect entries on the keyed packet-filter definition list.
+        if member in {"access-list", "sonic-table-type"} and isinstance(new, list):
             existing = {row["name"]: row for row in old}
             if any(row["name"] in existing and row != existing[row["name"]] for row in new):
                 raise ConfigError("Review replacement of native packet filters separately")
@@ -594,4 +609,19 @@ def merge(candidate, running):
             return list(index.values())
         return new
 
-    return validate(overlay(validate(running), validate(candidate)))
+    previous = validate(running)
+    result = validate(overlay(previous, validate(candidate)))
+
+    # Combining individually representable fragments can make a previously
+    # scoped network apply to every router in the static SONiC template.
+    def ospf_rows(tree):
+        frr = tree[ROOT].get("routing", {}).get("sonic-frr", {})
+        return {key: rows for key, rows in frr.items() if key.startswith("sonic-ospf-")}
+
+    combined = ospf_rows(result)
+    if combined and combined != ospf_rows(previous):
+        from .sonic_frr import ospf_template_issues
+
+        if ospf_template_issues(combined):
+            raise ConfigError("Review SONiC OSPF template scope and dependencies before merging")
+    return result

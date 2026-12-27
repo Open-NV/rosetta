@@ -16,11 +16,13 @@ The frozen `AuditResult` and `StanzaAudit` dataclasses are directly usable with 
 
 ## Command line
 
-Run `rosetta audit ios lab.cfg` for the same JSON report. Exit status 0 means the file and every independent unit passed. Exit status 1 indicates a coverage gap. Exit status 2 covers argument and read errors. The command never applies configuration.
+Run `rosetta audit ios lab.cfg` for the same JSON report. Exit status 0 means the nonempty file and every independent unit passed and the applicable template checks found no issue. Exit status 1 indicates a coverage gap. Exit status 2 covers argument and read errors. The command never applies configuration.
 
 ## Result meaning
 
-`input_round_tripped` is true when the complete input parses and `translate` accepts the resulting candidate with its strict representation check. `accepted` also requires every independently checked unit to pass. The overall status is `accepted`, `context-dependent`, `unsupported`, or `invalid`.
+`input_round_tripped` is true when the complete input parses and `translate` accepts the resulting candidate with its strict representation check. `accepted` also requires every independently checked unit to pass. The overall status is `empty`, `accepted`, `context-dependent`, `review-required`, `unsupported`, or `invalid`.
+
+The `issues` field contains static codes only. Empty inputs require review. For SONiC OSPF, a whole-file [template hazard](sonic-frr.md) also prevents acceptance, even when all tables round-trip. The table counts continue to measure representation separately. A successful check does not verify a daemon or its template selection.
 
 The possible outcomes for each section are listed below.
 

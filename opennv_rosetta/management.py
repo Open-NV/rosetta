@@ -46,6 +46,10 @@ def append_unique(cfg, field, value):
 def validate(cfg):
     if cfg.get("spanning-tree-mode") == "mst" and cfg.get("vlan-priority"):
         raise ConfigError("MST instances and per-VLAN priorities must be reviewed separately")
+    if "ios-netconf" in cfg and (
+        cfg.keys() & {"netconf", "nxos-feature", "restconf", "https-server"}
+    ):
+        raise ConfigError("Cannot combine classic NETCONF with NX-OS or IOS XE management settings")
     if "ntp-source-interface" in cfg and "ntp-source-interfaces" in cfg:
         raise ConfigError("Ambiguous NTP source formats")
     for row in cfg.get("scoped-resolver", []):
@@ -129,6 +133,15 @@ def cli(platform, cfg, line):
         store(cfg, "ssh-version", 2)
     elif platform in ROUTING_PLATFORMS and line.removeprefix("no ") in ROUTING_FLAGS:
         store(cfg, ROUTING_FLAGS[line.removeprefix("no ")], not line.startswith("no "))
+    elif platform == "ios" and (m := re.fullmatch(r"netconf ssh(?: acl ([0-9]+))?", line)):
+        service = {"access-list": decimal(m[1], 99)} if m[1] else {}
+        store(cfg, "ios-netconf", service)
+    elif platform == "ios" and (
+        m := re.fullmatch(r"netconf (lock-time|max-sessions|max-message) ([0-9]+)", line)
+    ):
+        if "ios-netconf" not in cfg:
+            raise ConfigError("Expected the legacy NETCONF SSH service before limits")
+        store(cfg["ios-netconf"], m[1], decimal(m[2], 2147483))
     elif line in TOGGLES and platform == "iosxe":
         store(cfg, TOGGLES[line], True)
     elif line == ("lldp" if platform == "iosxr" else "lldp run") and platform != "nxos":
@@ -466,3 +479,18 @@ def sonic_db(cfg, db):
     ):
         if key in cfg:
             db.setdefault("NTP", {}).setdefault("global", {})[native] = cfg[key]
+
+
+def classic_netconf_lines(platform, cfg):
+    """Render after ACL definitions. Do not enable the YANG service by inference."""
+    if "ios-netconf" not in cfg:
+        return []
+    if platform != "ios":
+        raise ConfigError("Classic NETCONF requires the IOS profile")
+    service = cfg["ios-netconf"]
+    suffix = f" acl {service['access-list']}" if "access-list" in service else ""
+    return ["netconf ssh" + suffix] + [
+        f"netconf {name} {service[name]}"
+        for name in ("lock-time", "max-sessions", "max-message")
+        if name in service
+    ]

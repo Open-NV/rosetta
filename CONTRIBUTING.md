@@ -10,6 +10,8 @@ NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTI
 4. Review the observed native structure, then run `python tools/syntax_baseline.py` and `python tools/inventory.py`. Review every digest, expected model and coverage change. Fingerprints only catch future changes in behavior. They cannot demonstrate correctness of the initial assumptions. Never refresh them automatically on test failure.
 5. For a new build, follow the [lab procedure](lab/README.md) and store only sanitized fixtures. Keep documentation, virtual readback, peer/traffic results and hardware evidence separate. The test suite must run offline on a clean checkout.
 
+The [fixture regression tests](tests/opennv/test_fixture_invariants.py) include every modeled example and IOS XR session candidate. Merging a model with itself must preserve both inputs. An unfamiliar final command or table must trigger rejection. IOS XR sessions also reject content after the transaction boundary.
+
 Use `fixtures/hardware/<platform>.json` for hardware and controller examples. Each case needs a stable ID, an exact feature label from the inventory, a reference, a target scope, assumptions, a native snippet and a verification procedure. State which management plane owns the syntax. Review the generated `hardware-baseline` diff and `inventory/hardware.md`. Record evidence of a real run separately.
 
 Keep the licensing notice and original authorship. External contributions must be redistributable under the project license. Do not bundle vendor sources or firmware. Use documented YANG structures where possible, keep extensions in an OpenNV namespace, declare keys and data types, retain absence versus explicit values and document nonportable mappings.
