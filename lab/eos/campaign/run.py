@@ -166,6 +166,44 @@ CASES: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "routed-port-setup",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Ethernet2", "interface"),
+            ("description LAB-CAMPAIGN-ROUTED-ACL", "interface"),
+            ("no switchport", "interface"),
+            ("ip address 198.51.100.0/31", "interface"),
+            ("ipv6 address 2001:db8:220::1/127", "interface"),
+            ("no shutdown", "interface"),
+        ),
+        "expected": [
+            "interface Ethernet2",
+            "description LAB-CAMPAIGN-ROUTED-ACL",
+            "no switchport",
+            "ip address 198.51.100.0/31",
+            "ipv6 address 2001:db8:220::1/127",
+            "no shutdown",
+        ],
+    },
+    {
+        "id": "routed-port-acl-ipv4",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Ethernet2", "interface"),
+            ("ip access-group CAMPAIGN-ACL4 in", "interface"),
+        ),
+        "expected": ["interface Ethernet2", "ip access-group CAMPAIGN-ACL4 in"],
+    },
+    {
+        "id": "routed-port-acl-ipv6",
+        "steps": _steps(
+            ("configure", "global"),
+            ("interface Ethernet2", "interface"),
+            ("ipv6 access-group CAMPAIGN-ACL6 in", "interface"),
+        ),
+        "expected": ["interface Ethernet2", "ipv6 access-group CAMPAIGN-ACL6 in"],
+    },
+    {
         "id": "vrf-isolated-svi",
         "steps": _steps(
             ("configure", "global"),
@@ -306,9 +344,30 @@ class CampaignError(RuntimeError):
 
 
 class StepError(CampaignError):
-    def __init__(self, category: str):
+    def __init__(self, category: str, reason: str | None = None):
         self.category = category
+        self.reason = reason
         super().__init__(category)
+
+
+CLI_REASONS = {
+    "invalid input": "invalid_input",
+    "incomplete command": "incomplete_command",
+    "ambiguous command": "ambiguous_command",
+    "unavailable command": "unavailable_command",
+    "error": "error",
+}
+
+
+def cli_error_reason(response: str) -> str | None:
+    error = CLI_ERROR_RE.search(response)
+    if error is None:
+        return None
+    message = error.group(0).strip().lower().removeprefix("%").strip()
+    for phrase, reason in CLI_REASONS.items():
+        if message.startswith(phrase):
+            return reason
+    return "error"
 
 
 def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
@@ -492,15 +551,16 @@ class CampaignCli:
                 raise StepError("prompt_timeout") from exc
             error = CLI_ERROR_RE.search(response)
             if error:
+                reason = cli_error_reason(response)
                 if not prompt_matches(self.hostname, prompt, mode):
                     raise StepError("unexpected_prompt")
-                if "unavailable command" in error.group(0).lower() and attempt < retries:
+                if reason == "unavailable_command" and attempt < retries:
                     wait = min(retry_delay, max(0, self.deadline - time.monotonic()))
                     if wait <= 0:
                         raise StepError("deadline_expired")
                     time.sleep(wait)
                     continue
-                raise StepError("cli_rejected")
+                raise StepError("cli_rejected", reason)
             if not prompt_matches(self.hostname, prompt, mode):
                 raise StepError("unexpected_prompt")
             lines = response.splitlines()
@@ -580,6 +640,8 @@ def run_campaign(container_id: str) -> tuple[int, Path | None]:
                         result["failed_command_index"] = index
                         result["failed_command"] = step["command"]
                         result["failure_category"] = exc.category
+                        if exc.reason is not None:
+                            command_record["cli_reason"] = exc.reason
                         break
                     command_record["status"] = "accepted"
                     command_record["attempts"] = cli.last_attempts

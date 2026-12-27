@@ -255,8 +255,17 @@ ip link add eth1 type veth peer name labdata0 || exit 1
 ip link set eth1 up || exit 1
 ip addr add 192.0.2.102/30 dev labdata0 || exit 1
 ip link set labdata0 up || exit 1
+if [ "${ROSETTA_EOS_CAMPAIGN:-0}" = 1 ]; then
+  ip link add eth2 type veth peer name labacl0 || exit 1
+  ip link set eth2 up || exit 1
+  ip link set labacl0 up || exit 1
+fi
 mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1
 exec /sbin/init "$@"'
+  fi
+  local campaign_env=()
+  if [[ "$mode" == 'campaign' ]]; then
+    campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
   fi
   OWNED_CID="$(docker create \
     --name "$LAB_NAME" \
@@ -280,6 +289,7 @@ exec /sbin/init "$@"'
     --env container=docker \
     --env MAPETH0=1 \
     --env MGMT_INTF=eth0 \
+    ${campaign_env[@]+"${campaign_env[@]}"} \
     --entrypoint /bin/sh \
     "$IMAGE_TAG" \
     -c "$init_script" \

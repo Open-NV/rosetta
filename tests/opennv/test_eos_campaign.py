@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -24,6 +26,9 @@ def test_campaign_plan_is_static_unique_and_allowlisted():
         "prefix-route-map",
         "standalone-acls",
         "svi-acl-filters",
+        "routed-port-setup",
+        "routed-port-acl-ipv4",
+        "routed-port-acl-ipv6",
         "vrf-isolated-svi",
         "dhcp-relay-svi",
         "passive-ospf-svi",
@@ -195,6 +200,66 @@ def test_svi_acl_attachment_failures_are_independent():
             command,
         ]
         assert cases[key]["expected"] == ["interface Vlan110", command]
+
+
+def test_routed_port_acl_probe_is_additive_and_independent():
+    cases = {case["id"]: case for case in campaign.CASES}
+    setup = cases["routed-port-setup"]
+    setup_commands = [step["command"] for step in setup["steps"]]
+    assert setup_commands == [
+        "configure",
+        "interface Ethernet2",
+        "description LAB-CAMPAIGN-ROUTED-ACL",
+        "no switchport",
+        "ip address 198.51.100.0/31",
+        "ipv6 address 2001:db8:220::1/127",
+        "no shutdown",
+    ]
+    for case_id, command in (
+        ("routed-port-acl-ipv4", "ip access-group CAMPAIGN-ACL4 in"),
+        ("routed-port-acl-ipv6", "ipv6 access-group CAMPAIGN-ACL6 in"),
+    ):
+        case = cases[case_id]
+        assert [step["command"] for step in case["steps"]] == [
+            "configure",
+            "interface Ethernet2",
+            command,
+        ]
+        assert case["expected"] == ["interface Ethernet2", command]
+
+
+@pytest.mark.parametrize(
+    "message,reason,attempts",
+    [
+        ("% Invalid input", "invalid_input", 1),
+        ("% Incomplete command", "incomplete_command", 1),
+        ("% Ambiguous command", "ambiguous_command", 1),
+        ("% Unavailable command", "unavailable_command", 3),
+        ("\n\t %   Unavailable command", "unavailable_command", 3),
+        ("% Error", "error", 1),
+    ],
+)
+def test_cli_rejection_reason_is_allowlisted_and_bounded(monkeypatch, message, reason, attempts):
+    class FakePty:
+        master = os.open(os.devnull, os.O_WRONLY)
+
+        def wait_prompt(self, timeout):
+            return "ROSETTA(config-if-Et2)#", f"ip access-group LAB in\n{message}"
+
+    cli = campaign.CampaignCli.__new__(campaign.CampaignCli)
+    cli.pty = FakePty()
+    cli.deadline = time.monotonic() + 20
+    cli.last_attempts = 0
+    cli.hostname = "ROSETTA"
+    monkeypatch.setattr(campaign.time, "sleep", lambda _: None)
+    try:
+        with pytest.raises(campaign.StepError) as caught:
+            cli.command("ip access-group LAB in", "interface")
+    finally:
+        os.close(cli.pty.master)
+    assert caught.value.category == "cli_rejected"
+    assert caught.value.reason == reason
+    assert cli.last_attempts == attempts
 
 
 @pytest.mark.parametrize("case_id", ["community-filter", "as-path-filter"])
