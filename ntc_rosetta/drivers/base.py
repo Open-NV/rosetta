@@ -1,9 +1,10 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Any, Dict, List, Optional
 
 from ntc_rosetta.yang import get_data_model
 
-from yangify.parser import RootParser
-from yangify.translator import RootTranslator
+from ntc_rosetta._vendor.yangify.parser import RootParser
+from ntc_rosetta._vendor.yangify.translator import RootTranslator
 
 from yangson.datamodel import DataModel
 from yangson.instance import RootNode

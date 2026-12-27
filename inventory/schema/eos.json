@@ -1,0 +1,8 @@
+{
+  "platform": "eos",
+  "source": "https://github.com/aristanetworks/yang/tree/86a18e7a72a3250c9052a4c7be641b27906e3a30/EOS-4.35.0F",
+  "branches": 114,
+  "paths": 1257,
+  "source_files_contributing": 1,
+  "pyang_error_counts": {}
+}

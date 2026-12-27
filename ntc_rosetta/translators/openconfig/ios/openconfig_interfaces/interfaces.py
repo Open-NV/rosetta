@@ -1,10 +1,11 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 import re
 from typing import Any, Dict, Optional
 
 from ntc_rosetta.helpers import json_helpers as jh
 from ntc_rosetta.translators.openconfig.ios.openconfig_if_ethernet import ethernet
 
-from yangify.translator import Translator, TranslatorData, unneeded
+from ntc_rosetta._vendor.yangify.translator import Translator, TranslatorData, unneeded
 
 
 class SubinterfaceConfig(Translator):

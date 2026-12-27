@@ -1,6 +1,7 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Any, Dict, Iterator, Tuple, Optional
 
-from yangify.parser import Parser, ParserData, unneeded
+from ntc_rosetta._vendor.yangify.parser import Parser, ParserData, unneeded
 
 
 class ClockConfig(Parser):

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "iosxe-sdwan-system-identity",
+    "feature": "sdwan-system",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html",
+    "assumption": "IOS XE Catalyst SD-WAN system identity fragment. System IP and site ID must be unique/authorized in a real overlay. organization and controller onboarding are external prerequisites.",
+    "native": "system\n host-name lab-edge-01\n system-ip 10.255.0.11\n site-id 101\n organization-name LAB-OVERLAY\n vbond 192.0.2.11 local\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-interface",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "IOS XE cEdge native `sdwan interface` transport block. WAN interface, underlay address and controller reachability must be provisioned.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n   allow-service icmp\n   allow-service sshd\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-interface-bind",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "cEdge tunnel transport interface configuration. Physical WAN interface and transport color must align with underlay and site policy.",
+    "native": "sdwan\n interface GigabitEthernet2\n  tunnel-interface\n   encapsulation ipsec\n   color mpls\n   restrict\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-vrf",
+    "feature": "sdwan-service-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "cEdge service VPN is represented as a numbered IOS XE VRF. SD-WAN releases require numeric VRF IDs for service VPNs.",
+    "native": "vrf definition 10\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-interface",
+    "feature": "sdwan-service-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "IOS XE cEdge service-side interface in VRF 10. interface name and LAN assignment are device-specific.",
+    "native": "interface GigabitEthernet3\n description LAB-SERVICE-LAN\n vrf forwarding 10\n ip address 10.10.10.1 255.255.255.0\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-config",
+    "feature": "sdwan-omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "OMP config mode is under IOS XE `sdwan`. OMP is enabled by default. Do not remove OMP configuration on an operational edge.",
+    "native": "sdwan\n omp\n  no shutdown\n  graceful-restart\n  address-family ipv4\n   advertise connected\n   advertise static\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-bgp",
+    "feature": "sdwan-routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "cEdge service-side BGP uses IOS XE router BGP with a VRF address family. This sample uses pre-17.14.1a-compatible neighbor placement. verify release syntax.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 10\n  neighbor 10.10.10.2 remote-as 64513\n  neighbor 10.10.10.2 activate\n  redistribute connected\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-prefix-policy",
+    "feature": "sdwan-routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "IOS XE prefix-list and route-map syntax for local cEdge routing policy. route-map application is shown separately.",
+    "native": "ip prefix-list LAB-OMP-EXPORT seq 10 permit 10.10.0.0/16 le 24\nroute-map LAB-OMP-EXPORT permit 10\n match ip address prefix-list LAB-OMP-EXPORT\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-bgp-policy",
+    "feature": "sdwan-routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73",
+    "assumption": "IOS XE SD-WAN OMP-to-BGP policy fragment. ensure the policy is attached to a BGP neighbor and command compatibility matches device release.",
+    "native": "route-map LAB-OMP-BGP permit 10\n match ip address prefix-list LAB-OMP-EXPORT\n set community 64512:10 additive\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-route-advertisement",
+    "feature": "sdwan-omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "cEdge OMP route advertisement under SD-WAN global config. local route sources must exist in the RIB.",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise connected\n   advertise static\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-logging",
+    "feature": "sdwan-system-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "IOS XE system logging fragment. controller template ownership and supported CLI-template commands depend on manager/device release.",
+    "native": "logging host 192.0.2.200\nlogging trap informational\nlogging source-interface Loopback0\n"
+  },
+  {
+    "id": "iosxe-sdwan-cli-template-acl",
+    "feature": "sdwan-cli-template",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "Native IOS XE ACL text suitable as a CLI-template payload where command is qualified. manager attachment/reconciliation is external.",
+    "native": "ip access-list extended LAB-EDGE-IN\n 10 permit tcp 10.10.0.0 0.0.255.255 any eq 443\n 20 deny ip any any log\n"
+  },
+  {
+    "id": "iosxe-sdwan-cli-addon-description",
+    "feature": "sdwan-cli-template",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/cc-device-mgmt/ctrl-comp-device-mgmt/cli-add-on-feature-templates.html",
+    "assumption": "CLI add-on feature templates are for IOS XE Catalyst SD-WAN release 17.2.1r+ with compatible Manager. payload is ordinary native IOS XE CLI.",
+    "native": "interface Loopback100\n description LAB-CLI-ADDON\n ip address 192.0.2.100 255.255.255.255\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-ospf",
+    "feature": "sdwan-routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/ospf-ospfv3-protocol-ref/configure-ospf.html",
+    "assumption": "cEdge service-side OSPF runs in numbered VRF. verify IOS XE SD-WAN feature support and interface association.",
+    "native": "router ospf 10 vrf 10\n router-id 10.255.0.11\n passive-interface default\n no passive-interface GigabitEthernet3\n"
+  },
+  {
+    "id": "iosxe-sdwan-static-route-service-vrf",
+    "feature": "sdwan-service-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html",
+    "assumption": "Static route in a numbered cEdge service VRF. next hop must be reachable through a member interface.",
+    "native": "ip route vrf 10 10.20.0.0 255.255.0.0 10.10.10.2\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-static-route",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "IOS XE transport-side default route in global routing table. underlay addressing and routing are provider-specific.",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-dhcp-relay",
+    "feature": "sdwan-service-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html",
+    "assumption": "DHCP relay on cEdge service-side interface. DHCP server must be reachable from VRF 10.",
+    "native": "interface GigabitEthernet3\n ip helper-address 10.10.10.53\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-nat",
+    "feature": "sdwan-service-nat",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-zscaler-deploy-guide.html",
+    "assumption": "Native IOS XE NAT fragment in cEdge. ensure NAT roles and access-list semantics suit intended service/transport topology.",
+    "native": "ip access-list standard LAB-NAT\n permit 10.10.10.0 0.0.0.255\nip nat inside source list LAB-NAT interface GigabitEthernet1 overload\ninterface GigabitEthernet3\n ip nat inside\ninterface GigabitEthernet1\n ip nat outside\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-qos",
+    "feature": "sdwan-service-qos",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/qos/ios-xe-17/qos-book-xe/forwarding-qos.html",
+    "assumption": "cEdge IOS XE QoS policy fragment. Apply only on supported physical interfaces with the required forwarding-class and queue policy configuration.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-SERVICE-QOS\n class LAB-VOICE\n  priority percent 20\ninterface GigabitEthernet3\n service-policy output LAB-SERVICE-QOS\n"
+  },
+  {
+    "id": "iosxe-sdwan-system-dns",
+    "feature": "sdwan-system-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "IOS XE name-server config. transport/management VRF reachability must be established.",
+    "native": "ip name-server 192.0.2.53\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-tunnel-interface",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "IOS XE Catalyst SD-WAN transport interface configuration. Tunnel is bound to a physical transport interface.",
+    "native": "sdwan\n interface GigabitEthernet4\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n   bind GigabitEthernet4\n"
+  },
+  {
+    "id": "iosxe-sdwan-sdwan-allow-service",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Allow-service controls services on an IOS XE SD-WAN transport tunnel. Validate supported service names and security posture.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color biz-internet\n   allow-service dhcp\n   allow-service dns\n   allow-service icmp\n   no allow-service sshd\n"
+  },
+  {
+    "id": "iosxe-sdwan-vrf-interface-svi",
+    "feature": "sdwan-service-interface",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html",
+    "assumption": "Service SVI in a numbered cEdge VRF. platform must expose VLAN/SVI support and VLAN must be created.",
+    "native": "vlan 120\n name LAB-USERS\ninterface Vlan120\n vrf forwarding 10\n ip address 10.120.0.1 255.255.255.0\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-bgp-network",
+    "feature": "sdwan-routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "Service VRF BGP network statement. prefix must be present in the VRF RIB and release-specific CLI syntax verified.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 10\n  network 10.10.10.0 mask 255.255.255.0\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-bgp-redistribute-omp",
+    "feature": "sdwan-routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "IOS XE SD-WAN route redistribution example. route-map/policy may be required by deployment.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 10\n  redistribute omp\n"
+  },
+  {
+    "id": "iosxe-sdwan-route-policy-prefix-filter",
+    "feature": "sdwan-routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73",
+    "assumption": "IOS XE cEdge route-map filter syntax for BGP/OMP local routing. attach to supported neighbor direction.",
+    "native": "ip prefix-list LAB-SERVICE seq 5 permit 10.10.0.0/16 le 24\nroute-map LAB-SERVICE-OUT permit 10\n match ip address prefix-list LAB-SERVICE\n"
+  },
+  {
+    "id": "iosxe-sdwan-manager-mode-cli-template",
+    "feature": "sdwan-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/configure-devices1.html",
+    "assumption": "Applies to IOS XE cEdge in Cisco SD-WAN Manager mode. Local CLI changes can be locked/reconciled by attached templates. provision through the supported manager workflow.",
+    "native": "interface Loopback101\n description LAB-MANAGED-TEMPLATE\n ip address 192.0.2.101 255.255.255.255\n"
+  },
+  {
+    "id": "iosxe-sdwan-interface-tunnel-cli",
+    "feature": "sdwan-transport",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Native IOS XE Tunnel interface syntax is distinct from SD-WAN fabric transport `sdwan interface` tunnel-interface configuration. This is a service/overlay tunnel fragment only.",
+    "native": "interface Tunnel100\n ip address 198.51.100.1 255.255.255.252\n tunnel source GigabitEthernet3\n tunnel destination 198.51.100.2\n tunnel mode gre ip\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-sdwan-syslog-manager-template",
+    "feature": "sdwan-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html",
+    "assumption": "Native IOS XE syslog lines in cEdge CLI template. command qualification varies by device/software release.",
+    "native": "logging host 192.0.2.200 transport udp port 514\nlogging trap warnings\n"
+  },
+  {
+    "id": "iosxe-sdwan-service-bgp-outbound-policy",
+    "feature": "sdwan-routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
+    "assumption": "IOS XE cEdge service-side BGP outbound route-map for VRF 10. Neighbor reachability, policy intent and supported SD-WAN release require verification.",
+    "native": "ip prefix-list LAB-SERVICE-OUT seq 10 permit 10.10.10.0/24\nroute-map LAB-SERVICE-OUT permit 10\n match ip address prefix-list LAB-SERVICE-OUT\nrouter bgp 64512\n address-family ipv4 vrf 10\n  neighbor 10.10.10.2 remote-as 64513\n  neighbor 10.10.10.2 route-map LAB-SERVICE-OUT out\n"
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "nxos-vlan-svi",
+    "feature": "switching-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html",
+    "assumption": "Nexus routed SVI. VLAN feature is inherent but exact SVI/routing support depends on model and license.",
+    "native": "feature interface-vlan\nvlan 120\n name LAB-USERS\ninterface Vlan120\n description Lab gateway\n ip address 192.0.2.1/24\n no shutdown\n"
+  },
+  {
+    "id": "nxos-access-port",
+    "feature": "switching-access-port",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_2_interfaces_9x.html",
+    "assumption": "NX-OS edge-port syntax. confirm platform spanning-tree defaults and interface support.",
+    "native": "interface Ethernet1/10\n description Lab endpoint\n switchport\n switchport mode access\n switchport access vlan 120\n spanning-tree port type edge\n"
+  },
+  {
+    "id": "nxos-trunk-port",
+    "feature": "switching-trunk-port",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_2_interfaces_9x.html",
+    "assumption": "Allowed VLAN behavior and default native VLAN must be verified on peer.",
+    "native": "interface Ethernet1/11\n description Lab trunk\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "nxos-lacp-port-channel",
+    "feature": "switching-etherchannel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html",
+    "assumption": "NX-OS LACP feature and compatible member configuration required.",
+    "native": "feature lacp\ninterface Ethernet1/12\n channel-group 7 mode active\ninterface port-channel7\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "nxos-vpc-domain",
+    "feature": "switching-vpc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html",
+    "assumption": "vPC requires a two-switch supported Nexus topology, peer link and reachable keepalive. this is a syntax fixture, not a standalone lab.",
+    "native": "feature vpc\nvpc domain 10\n peer-keepalive destination 192.0.2.22 source 192.0.2.21 vrf management\ninterface port-channel10\n switchport\n switchport mode trunk\n vpc peer-link\n"
+  },
+  {
+    "id": "nxos-bgp-feature",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "NX-OS BGP AF syntax. route origin and interface reachability are separate configuration.",
+    "native": "feature bgp\nrouter bgp 64512\n router-id 192.0.2.10\n neighbor 192.0.2.2\n  remote-as 64513\n  address-family ipv4 unicast\n   send-community\n"
+  },
+  {
+    "id": "nxos-ospf-feature",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html",
+    "assumption": "OSPF interface activation form. model/license and VRF-specific syntax may differ.",
+    "native": "feature ospf\nrouter ospf LAB\n router-id 192.0.2.10\ninterface Vlan120\n ip router ospf LAB area 0.0.0.0\n"
+  },
+  {
+    "id": "nxos-vlan-acl",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html",
+    "assumption": "NX-OS IPv4 ACL syntax and attachment support. validate ordering and direction in selected release.",
+    "native": "ip access-list LAB-WEB\n 10 permit tcp 192.0.2.0/24 any eq 443\n 20 deny ip any any log\ninterface Vlan120\n ip access-group LAB-WEB in\n"
+  },
+  {
+    "id": "nxos-macsec-enable",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "NX-OS 10.7 MKA/MACsec syntax. Replace the placeholder with a synthetic 32-byte key encoded as 64 hex characters. MACsec requires the applicable Security license and supported Nexus interface/model. keychain must match the peer.",
+    "native": "feature macsec\nkey chain LAB-MKA macsec\n key 1000\n  key-octet-string <LAB-PSK-HEX> cryptographic-algorithm AES_128_CMAC\nmacsec policy LAB-MACSEC\n cipher-suite GCM-AES-128\n security-policy must-secure\n"
+  },
+  {
+    "id": "nxos-macsec-interface",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "NX-OS 10.7 MKA/MACsec syntax. Replace the placeholder with a synthetic 32-byte key encoded as 64 hex characters. MACsec requires the applicable Security license and supported Nexus interface/model. keychain must match the peer.",
+    "native": "interface Ethernet1/20\n macsec keychain LAB-MKA policy LAB-MACSEC\n"
+  },
+  {
+    "id": "nxos-dhcp-snooping",
+    "feature": "security-dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "NX-OS 10.7 DHCP feature, snooping enabled globally and per VLAN. trusted port must face a legitimate server.",
+    "native": "feature dhcp\nip dhcp snooping\nip dhcp snooping vlan 120\ninterface Ethernet1/48\n ip dhcp snooping trust\n"
+  },
+  {
+    "id": "nxos-dhcp-relay",
+    "feature": "services-dhcp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html",
+    "assumption": "DHCP relay configuration depends on VLAN SVI and reachable server. NX-OS feature dhcp required.",
+    "native": "feature dhcp\ninterface Vlan120\n ip dhcp relay address 192.0.2.53\n"
+  },
+  {
+    "id": "nxos-dot1x-authenticator",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html",
+    "assumption": "Requires configured RADIUS server/group and AAA authentication method. physical supported Nexus access port required.",
+    "native": "dot1x system-auth-control\ninterface Ethernet1/10\n dot1x port-control auto\n dot1x pae authenticator\n"
+  },
+  {
+    "id": "nxos-dot1x-host-mode",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html",
+    "assumption": "NX-OS authentication host mode is platform/release-specific. voice/data multi-domain support is not universal.",
+    "native": "interface Ethernet1/10\n dot1x host-mode multi-auth\n"
+  },
+  {
+    "id": "nxos-snmp-community",
+    "feature": "services-snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html",
+    "assumption": "Use a synthetic read-only community placeholder in a lab. apply source ACL and choose SNMPv3 for managed environments.",
+    "native": "snmp-server community <LAB-SNMP-RO> group network-operator\n"
+  },
+  {
+    "id": "nxos-snmpv3-user",
+    "feature": "services-snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html",
+    "assumption": "SNMPv3 user credentials are placeholders. authorization role and crypto algorithms vary by NX-OS release.",
+    "native": "snmp-server user LAB-MON network-operator auth sha <LAB-SNMP-AUTH> priv aes-128 <LAB-SNMP-PRIV>\n"
+  },
+  {
+    "id": "nxos-ntp-server",
+    "feature": "services-time",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-ntp-10x.html",
+    "assumption": "NTP server is synthetic. source VRF is explicitly management and must have reachability.",
+    "native": "ntp server 192.0.2.123 use-vrf management\n"
+  },
+  {
+    "id": "nxos-syslog-server",
+    "feature": "services-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x.html",
+    "assumption": "Remote syslog uses documentation-only address and management VRF. facility/severity policy is deployment-specific.",
+    "native": "logging server 192.0.2.200 6 use-vrf management\n"
+  },
+  {
+    "id": "nxos-telemetry-destination",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
+    "assumption": "NX-OS 10.7 model-driven telemetry. Collector protocol and encoding must match the receiver.",
+    "native": "feature telemetry\ntelemetry\n destination-group 33\n  ip address 192.0.2.250 port 50051 protocol gRPC encoding GPB\n"
+  },
+  {
+    "id": "nxos-telemetry-sensor",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
+    "assumption": "NX-OS 10.7 documented YANG syslog telemetry path. Sensor-group IDs are numeric and the path is release/model dependent.",
+    "native": "telemetry\n sensor-group 6\n  data source YANG\n  path Cisco-NX-OS-Syslog-oper:syslog/messages\n"
+  },
+  {
+    "id": "nxos-telemetry-subscription",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/chapter-3.html",
+    "assumption": "References destination group 33 and sensor group 6. Validate telemetry support on the NX-OS hardware and image.",
+    "native": "telemetry\n subscription 33\n  snsr-grp 6 sample-interval 10000\n  dst-grp 33\n"
+  },
+  {
+    "id": "nxos-macsec-policy-should-secure",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "NX-OS 10.7 MACsec policy. supported port/platform, license and matched peer configuration are prerequisites.",
+    "native": "feature macsec\nmacsec policy LAB-SHOULD\n cipher-suite GCM-AES-128\n security-policy should-secure\n"
+  },
+  {
+    "id": "nxos-macsec-policy-must-secure",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "`must-secure` drops unsecured data. use only after peer key/policy agreement and on supported physical hardware.",
+    "native": "macsec policy LAB-MUST\n cipher-suite GCM-AES-256\n security-policy must-secure\n"
+  },
+  {
+    "id": "nxos-macsec-port-channel-member",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "Cisco NX-OS 10.7 documents MACsec on port-channel member interfaces. do not apply policy directly to port-channel.",
+    "native": "interface Ethernet1/20\n channel-group 20 mode active\n macsec keychain LAB-MKA policy LAB-MACSEC\n"
+  },
+  {
+    "id": "nxos-macsec-keychain-rotation",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html",
+    "assumption": "Key IDs and placeholder PSKs must be identical on peers. configure lifetime overlap only after verifying release-specific syntax.",
+    "native": "key chain LAB-MKA macsec\n key 1000\n  key-octet-string <LAB-PSK-HEX-1> cryptographic-algorithm AES_128_CMAC\n key 2000\n  key-octet-string <LAB-PSK-HEX-2> cryptographic-algorithm AES_128_CMAC\n"
+  },
+  {
+    "id": "nxos-vlan-trunk-allowed",
+    "feature": "switching-trunk-port",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x.html",
+    "assumption": "Physical Nexus trunk port. VLAN existence and peer native/allowed VLAN policy must align.",
+    "native": "interface Ethernet1/11\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130,140\n"
+  },
+  {
+    "id": "nxos-routed-port",
+    "feature": "switching-routed-port",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html",
+    "assumption": "Nexus physical port must support Layer 3 mode. verify model and license.",
+    "native": "interface Ethernet1/30\n no switchport\n ip address 192.0.2.9/30\n no shutdown\n"
+  },
+  {
+    "id": "nxos-vlan-interface-feature",
+    "feature": "switching-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html",
+    "assumption": "NX-OS SVI requires interface-vlan feature and supported platform. routing behavior requires L3 capability.",
+    "native": "feature interface-vlan\nvlan 130\n name LAB-TRANSIT\ninterface Vlan130\n ip address 198.51.100.1/24\n no shutdown\n"
+  },
+  {
+    "id": "nxos-vrf-definition",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html",
+    "assumption": "NX-OS VRF and route distinguisher support depend on enabled routing features.",
+    "native": "vrf context LAB-RED\n rd 64512:120\n"
+  },
+  {
+    "id": "nxos-bgp-vrf-neighbor",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html",
+    "assumption": "VRF must exist, BGP feature enabled and neighbor reachable in specified VRF.",
+    "native": "feature bgp\nrouter bgp 64512\n vrf LAB-RED\n  address-family ipv4 unicast\n  neighbor 192.0.2.2\n   remote-as 64513\n   address-family ipv4 unicast\n"
+  }
+]

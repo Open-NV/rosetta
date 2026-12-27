@@ -1,0 +1,212 @@
+[
+  {
+    "id": "iosxr-interface-ipv4",
+    "feature": "interfaces",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
+    "assumption": "XR hardware path format. XRv interface names differ. Commit applies candidate configuration.",
+    "native": "interface GigabitEthernet0/0/0/0\n description LAB-PEER\n ipv4 address 192.0.2.1 255.255.255.252\n no shutdown\n commit\n"
+  },
+  {
+    "id": "iosxr-subinterface-dot1q",
+    "feature": "interfaces-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
+    "assumption": "XR subinterface encapsulation syntax. interface must support VLAN tagging.",
+    "native": "interface GigabitEthernet0/0/0/1.120\n description LAB-VLAN120\n dot1q vlan 120\n ipv4 address 10.120.0.1 255.255.255.0\n commit\n"
+  },
+  {
+    "id": "iosxr-prefix-set",
+    "feature": "routing-policy-prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "XR RPL prefix-set delimiters and comma-separated entries. exact route-policy semantics are release-specific.",
+    "native": "prefix-set LAB-EXPORT\n 10.20.0.0/16 le 24,\n 192.0.2.0/24\nend-set\n"
+  },
+  {
+    "id": "iosxr-route-policy",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "XR policy language with explicit pass/drop. verify supported community syntax and referenced set existence.",
+    "native": "route-policy LAB-OUT\n if destination in LAB-EXPORT then\n  set community (64512:20) additive\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-bgp-neighbor-policy",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html",
+    "assumption": "XR nested BGP AF and route-policy attachment. network origination and peer reachability require matching RIB.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.10\n address-family ipv4 unicast\n  network 10.20.0.0/16\n !\n neighbor 192.0.2.2\n  remote-as 64513\n  address-family ipv4 unicast\n   route-policy LAB-OUT out\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-ospf-area-interface",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html",
+    "assumption": "XR OSPF hierarchy. `network point-to-point` should match actual link type.",
+    "native": "router ospf LAB\n router-id 192.0.2.10\n area 0\n  interface GigabitEthernet0/0/0/0\n   cost 10\n   network point-to-point\ncommit\n"
+  },
+  {
+    "id": "iosxr-acl-definition",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html",
+    "assumption": "XR ACL syntax and attachment direction. target platform must support the intended ACL scale/features.",
+    "native": "ipv4 access-list LAB-IN\n 10 permit tcp 192.0.2.0 0.0.0.255 any eq 443\n 20 deny ipv4 any any\n!\ninterface GigabitEthernet0/0/0/0\n ipv4 access-group LAB-IN ingress\ncommit\n"
+  },
+  {
+    "id": "iosxr-bundle-ether",
+    "feature": "interfaces-bundle",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
+    "assumption": "LACP bundle. supported member type, speed and platform constraints apply.",
+    "native": "interface Bundle-Ether10\n description LAB-LAG\n ipv4 address 198.51.100.1 255.255.255.252\n!\ninterface GigabitEthernet0/0/0/2\n bundle id 10 mode active\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrf-bgp",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html",
+    "assumption": "XR VRF and BGP hierarchy. route-target and interface binding need complete surrounding config.",
+    "native": "vrf LAB-RED\n address-family ipv4 unicast\n  import route-target\n   64512:120\n  !\n  export route-target\n   64512:120\n  !\n !\n!\nrouter bgp 64512\n vrf LAB-RED\n  address-family ipv4 unicast\n  !\n !\ncommit\n"
+  },
+  {
+    "id": "iosxr-replace-delimiters",
+    "feature": "configuration-commit",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "Fixture emphasizes XR `end-set`/`end-policy` delimiters and `commit`. policy names must be unique in device config.",
+    "native": "prefix-set LAB-EXAMPLE\n 10.30.0.0/16 le 24,\n 198.51.100.0/24\nend-set\nroute-policy LAB-CHECK\n if destination in LAB-EXAMPLE then\n  pass\n else\n  drop\n endif\nend-policy\ncommit\n"
+  },
+  {
+    "id": "iosxr-telemetry-destination",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html",
+    "assumption": "IOS XR 7.10 NCS 5500 dial-out example. collector encoding, port and VRF must agree.",
+    "native": "telemetry model-driven\n destination-group LAB-COLLECTOR\n  address-family ipv4 192.0.2.250 port 50051\n   encoding self-describing-gpb\n   protocol grpc\ncommit\n"
+  },
+  {
+    "id": "iosxr-telemetry-sensor-cpu",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html",
+    "assumption": "Sensor path is documented for IOS XR. validate model path in the exact platform release.",
+    "native": "telemetry model-driven\n sensor-group LAB-CPU\n  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization\ncommit\n"
+  },
+  {
+    "id": "iosxr-telemetry-subscription",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html",
+    "assumption": "Requires destination and sensor groups. source interface must belong to destination VRF if one is set.",
+    "native": "telemetry model-driven\n subscription LAB-CPU-STREAM\n  sensor-group-id LAB-CPU sample-interval 30000\n  destination-id LAB-COLLECTOR\n  source-interface MgmtEth0/RP0/CPU0/0\ncommit\n"
+  },
+  {
+    "id": "iosxr-telemetry-event-driven",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html",
+    "assumption": "Sample interval zero is event-driven in cited NCS 5500 guide. event support depends on sensor path.",
+    "native": "telemetry model-driven\n subscription LAB-CPU-EVENTS\n  sensor-group-id LAB-CPU sample-interval 0\n  destination-id LAB-COLLECTOR\ncommit\n"
+  },
+  {
+    "id": "iosxr-macsec-policy",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58",
+    "assumption": "IOS XR Cisco 8000 MACsec syntax. hardware support, PSK provisioning and peer matching required.",
+    "native": "macsec-policy LAB-MACSEC\n security-policy must-secure\ncommit\n"
+  },
+  {
+    "id": "iosxr-macsec-psk-interface",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58",
+    "assumption": "Cisco 8000 IOS XR only. keychains are preconfigured, PSK placeholders are not literal credentials.",
+    "native": "interface HundredGigE0/1/0/0\n macsec psk-keychain LAB-MKA policy LAB-MACSEC\ncommit\n"
+  },
+  {
+    "id": "iosxr-macsec-fallback-chain",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=58",
+    "assumption": "Cisco 8000 hardware/release dependent. primary and fallback keychains must be provisioned consistently on both peers.",
+    "native": "interface HundredGigE0/1/0/0\n macsec psk-keychain LAB-MKA fallback-key-chain LAB-MKA-BACKUP policy LAB-MACSEC\ncommit\n"
+  },
+  {
+    "id": "iosxr-ntp-server",
+    "feature": "services-time",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-ntp.html",
+    "assumption": "IOS XR NCS 5500 NTP server example with synthetic address. Routing to the server is a prerequisite.",
+    "native": "ntp\n server 192.0.2.123 prefer\ncommit\n"
+  },
+  {
+    "id": "iosxr-logging-host",
+    "feature": "services-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-monitoring/26xx/configuration/guide/b-system-monitoring-cg-ncs5500-26xx/implementing-system-logging.html",
+    "assumption": "IOS XR NCS 5500 remote syslog example. Router must have connectivity with the server and required CLI privileges.",
+    "native": "logging 192.0.2.200 vrf default\ncommit\n"
+  },
+  {
+    "id": "iosxr-snmp-server-community",
+    "feature": "services-snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/26xx/configuration/guide/b-system-management-cg-ncs5500-26xx/configuring-snmp.html",
+    "assumption": "Community uses placeholder and should be restricted by ACL. target release may recommend SNMPv3.",
+    "native": "snmp-server community <LAB-SNMP-RO> RO\ncommit\n"
+  },
+  {
+    "id": "iosxr-bfd-interface",
+    "feature": "routing-bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/70x/b-routing-cg-cisco8000-70x.pdf#page=195",
+    "assumption": "IOS XR BFD over bundle IETF mode example. Bundle and member interface support and timer constraints vary by platform.",
+    "native": "interface Bundle-Ether10\n bfd mode ietf\n bfd address-family ipv4 fast-detect\ncommit\n"
+  },
+  {
+    "id": "iosxr-isis-process",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/710x/configuration/guide/b-routing-cg-ncs5500-710x/implementing-isis.html",
+    "assumption": "IOS XR IS-IS process and interface syntax. NET and topology must be valid for lab.",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0010.00\n address-family ipv4 unicast\n  metric-style wide\n !\n interface GigabitEthernet0/0/0/0\n  circuit-type level-2-only\ncommit\n"
+  },
+  {
+    "id": "iosxr-route-policy-local-pref",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "XR RPL `pass`/`drop` and set local preference. attach policy to a BGP neighbor separately.",
+    "native": "route-policy LAB-PREFER\n set local-preference 150\n pass\nend-policy\ncommit\n"
+  },
+  {
+    "id": "iosxr-ipv6-prefix-set",
+    "feature": "routing-policy-prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "IOS XR prefix-set grammar. values are synthetic IPv6 documentation prefixes.",
+    "native": "prefix-set LAB-V6\n 2001:db8:120::/48 le 64,\n 2001:db8:200::/48\nend-set\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-community-policy",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html",
+    "assumption": "BGP community action applied through RPL. platform and community syntax may vary by release.",
+    "native": "route-policy LAB-COMMUNITY\n set community (64512:120) additive\n pass\nend-policy\ncommit\n"
+  },
+  {
+    "id": "iosxr-bgp-max-prefix",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html",
+    "assumption": "Set a finite lab prefix limit appropriate to address-family and platform release.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2\n  address-family ipv4 unicast\n   maximum-prefix 100 80 restart 5\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrf-interface-bind",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177",
+    "assumption": "VRF must be defined before interface assignment. changing VRF can affect existing interface addresses.",
+    "native": "vrf LAB-RED\n address-family ipv4 unicast\n  import route-target\n   64512:120\n  !\n  export route-target\n   64512:120\n  !\n !\n!\ninterface GigabitEthernet0/0/0/1\n vrf LAB-RED\n ipv4 address 192.0.2.1 255.255.255.252\ncommit\n"
+  },
+  {
+    "id": "iosxr-bundle-member",
+    "feature": "interfaces-bundle",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
+    "assumption": "IOS XR bundle member needs compatible physical interfaces on supported hardware.",
+    "native": "interface HundredGigE0/0/0/0\n bundle id 10 mode active\ncommit\n"
+  },
+  {
+    "id": "iosxr-qos-policy-map",
+    "feature": "qos-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x/config-mod-qos-service-packet-classification.html",
+    "assumption": "QoS syntax and hardware queue/profile availability vary substantially by platform.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\nend-class-map\npolicy-map LAB-EDGE\n class LAB-VOICE\n  priority level 1\n end-class\nend-policy-map\ncommit\n"
+  },
+  {
+    "id": "iosxr-loopback-interface",
+    "feature": "interfaces-loopback",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
+    "assumption": "IOS XR loopback interface syntax. address is a documentation prefix and route advertisement is separate.",
+    "native": "interface Loopback100\n ipv4 address 192.0.2.100 255.255.255.255\ncommit\n"
+  }
+]

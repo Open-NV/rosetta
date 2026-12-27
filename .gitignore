@@ -6,3 +6,27 @@ __pycache__
 _build
 .ipynb_checkpoints
 pip-wheel-metadata/
+
+.venv/
+.lab-cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.iso
+*.qcow2
+*.img
+*.vmdk
+*.ova
+*.tar.gz
+*.tar.xz
+.env
+.hypothesis/
+# Raw sessions are never regression fixtures.
+**/*-live-session.txt
+*.log
+*.pcap*
+*.pem
+*.key
+*.gz
+candidate.json

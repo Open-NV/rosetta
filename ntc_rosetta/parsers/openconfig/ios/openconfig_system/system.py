@@ -1,8 +1,9 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Any, Dict, Iterator, Optional, Tuple
 
 from ntc_rosetta.helpers import json_helpers as jh
 
-from yangify.parser import Parser, ParserData
+from ntc_rosetta._vendor.yangify.parser import Parser, ParserData
 
 
 import re
@@ -132,8 +133,8 @@ class NtpKeyConfig(Parser):
     class Yangify(ParserData):
         path = "/openconfig-system:system/ntp/ntp-keys/ntp-key/config"
 
-    def key_id(self) -> str:
-        return str(self.yy.key)
+    def key_id(self) -> int:
+        return int(self.yy.key)
 
     def key_type(self) -> str:
         # md5 is the only type declared in the model and the only type in the cisco docs
@@ -161,8 +162,8 @@ class NtpKey(Parser):
                     continue
                 yield k, v
 
-    def key_id(self) -> str:
-        return str(self.yy.key)
+    def key_id(self) -> int:
+        return int(self.yy.key)
 
 
 class NtpKeys(Parser):
@@ -201,7 +202,7 @@ class SshServerConfig(Parser):
     def timeout(self) -> int:
         timeout = jh.query('ip.ssh."time-out"."#text"', self.yy.native)
         if timeout:
-            return timeout
+            return int(timeout)
         return None
 
 

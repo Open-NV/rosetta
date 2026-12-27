@@ -1,0 +1,8 @@
+{
+  "platform": "nxos",
+  "source": "https://github.com/YangModels/yang/tree/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/nx/10.4-4",
+  "branches": 184,
+  "paths": 10121,
+  "source_files_contributing": 1,
+  "pyang_error_counts": {}
+}

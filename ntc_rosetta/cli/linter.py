@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 import json
 import pathlib
 import sys
@@ -7,7 +8,7 @@ import click
 
 from ntc_rosetta.yang import get_data_model
 
-from yangify import linter
+from ntc_rosetta._vendor.yangify import linter
 
 
 ERROR_CODE_HELP = "\n".join(

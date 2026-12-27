@@ -1,0 +1,503 @@
+[
+  {
+    "id": "hostname-edge-01",
+    "native": "system\n host-name edge-01\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "edge-01"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-SITE2",
+    "native": "system\n host-name SITE2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "SITE2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-a9",
+    "native": "system\n host-name a9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "a9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-4",
+    "native": "ntp server 192.0.2.123\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-6",
+    "native": "ntp server 2001:db8::123\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-1500",
+    "native": "interface GigabitEthernet2\n mtu 1500\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "mtu": 1500
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9000",
+    "native": "interface GigabitEthernet2\n mtu 9000\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "mtu": 9000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9216",
+    "native": "interface GigabitEthernet2\n mtu 9216\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "mtu": 9216
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-0",
+    "native": "interface GigabitEthernet2\n description Lab transit uplink\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "description": "Lab transit uplink"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-1",
+    "native": "interface GigabitEthernet2\n description EDGE_to_CORE-02\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "description": "EDGE_to_CORE-02"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-2",
+    "native": "interface GigabitEthernet2\n description Transit: rack A / patch 7\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "description": "Transit: rack A / patch 7"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "enabled-false",
+    "native": "interface GigabitEthernet2\n shutdown\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "enabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "enabled-true",
+    "native": "interface GigabitEthernet2\n no shutdown\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "enabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-24",
+    "native": "interface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.0\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-31",
+    "native": "interface GigabitEthernet2\n ip address 198.51.100.0 255.255.255.254\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "address": [
+                  "198.51.100.0/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-32",
+    "native": "interface GigabitEthernet2\n ip address 203.0.113.8 255.255.255.255\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "address": [
+                  "203.0.113.8/32"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-64",
+    "native": "interface GigabitEthernet2\n ipv6 address 2001:db8:1::1/64\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "address": [
+                  "2001:db8:1::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-127",
+    "native": "interface GigabitEthernet2\n ipv6 address 2001:db8::/127\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "address": [
+                  "2001:db8::/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf",
+    "native": "interface GigabitEthernet2\n vrf forwarding 10\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "vrf": "10"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-0",
+    "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "next-hop": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-1",
+    "native": "ip route 203.0.113.0 255.255.255.0 198.51.100.254\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "198.51.100.254"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-2",
+    "native": "ipv6 route ::/0 2001:db8::1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "::/0",
+              "next-hop": "2001:db8::1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-3",
+    "native": "ipv6 route 2001:db8:1::/64 2001:db8::2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "2001:db8::2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-0",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.10\n neighbor 192.0.2.2 remote-as 64513\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-1",
+    "native": "router bgp 4200000000\n bgp router-id 192.0.2.10\n neighbor 2001:db8::2 remote-as 4200000001\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 4200000000,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 4200000001
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-2",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.10\n neighbor 203.0.113.99 remote-as 64512\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "system-identity",
+    "native": "system\n host-name edge1\n system-ip 192.0.2.5\n site-id 202\n organization-name LAB-NET\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "edge1"
+          }
+        },
+        "sd-wan": {
+          "config": {
+            "system-ip": "192.0.2.5",
+            "site-id": 202,
+            "organization-name": "LAB-NET"
+          }
+        }
+      }
+    }
+  }
+]

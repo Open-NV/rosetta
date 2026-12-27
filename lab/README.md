@@ -1,0 +1,28 @@
+# Isolated image qualification
+
+Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
+
+| Profile | Image or service | Current evidence |
+|---|---|---|
+| IOS | [CML IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) | External CML tests only |
+| IOS XE | [Catalyst 8000V 17.18.5](https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5) | 8 GB serial QCOW2 verified against Cisco SHA-512 |
+| Managed IOS XE | [Catalyst SD-WAN](https://software.cisco.com/download/home/286327102/type) | Needs cEdge identity, Manager, controller, validator and a compatible lab |
+| NX-OS | [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/) | External CML tests only |
+| IOS XR | [XRv 9000](https://developer.cisco.com/docs/modeling-labs/ios-xrv-9000/) or separately licensed XRd | External CML tests only |
+| EOS | [cEOSarm Lab 4.35.8M](https://www.arista.com/en/support/software-download) | Archive verified against Arista SHA-512 |
+| SONiC | [Upstream Docker VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) | Downloaded, local SHA-256 recorded. No independent checksum established |
+| VyOS | [2026.12.24 rolling generic amd64](https://vyos.io/vyos-rolling-release) | Signed ISO verified, booted to configuration mode under QEMU TCG |
+
+These facts describe one local campaign. They are not software support statements. A reference platform supplied by Cisco Modeling Labs is [restricted to its licensed environment](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless independent rights are available. Keep all images and credentials outside this repository. Local lab runs are opt-in and separate from CI.
+
+## Capture requirements
+
+1. Record the source, exact build, architecture, artifact digest, resource limits, mode and interface map. Boot an isolated disposable instance and establish a clean baseline.
+2. Send each synthetic line separately. Check CLI errors, commit status and canonical readback. Verify the feature behavior with a separate operational assertion when possible. Record every skipped dependency and rejected line.
+3. Keep raw console logs outside the repository. Export only allowlisted lab commands, synthetic addressing, expected model and observed outcome. Exclude password material, usernames, certificates, image download tokens, serial numbers, identifiers and account details. Review the staged diff.
+4. Confirm shutdown and container removal by the owned ID before allocating the next guest. If cleanup fails, resolve the leftover container before proceeding.
+5. Keep virtual acceptance, control-plane convergence, traffic forwarding and physical testing distinct. A successful commit cannot establish interoperability, scale, hitless upgrade or behavior under faults.
+
+## Hardware qualification
+
+For MACsec record SKU, line card, port, license, peer, supported cipher, key-chain references, SCI, replay policy, MKA role and failure policy. Check encrypted packet counters on both ends, wrong-key behavior, rollover, link recovery and traffic under load in an isolated hardware lab. Never publish CAKs, SAKs or usable secrets. Run similar hardware-specific checks for optics, FEC, speed, PFC, queue scheduling, TCAM, line-card failure, power and timestamp precision.

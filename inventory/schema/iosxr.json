@@ -1,0 +1,10 @@
+{
+  "platform": "iosxr",
+  "source": "https://github.com/YangModels/yang/tree/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xr/2421",
+  "branches": 826,
+  "paths": 50881,
+  "source_files_contributing": 592,
+  "pyang_error_counts": {
+    "MODULE_NOT_FOUND": 1
+  }
+}

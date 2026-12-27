@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.translators.openconfig.junos.openconfig_interfaces import interfaces
 from ntc_rosetta.translators.openconfig.junos.openconfig_network_instance import (
     network_instances,
@@ -6,7 +7,7 @@ from ntc_rosetta.translators.openconfig.junos.openconfig_system.system import Sy
 
 from lxml import etree
 
-from yangify import translator
+from ntc_rosetta._vendor.yangify import translator
 
 
 class JunosTranslator(translator.RootTranslator):

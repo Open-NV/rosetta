@@ -1,10 +1,11 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import List, Optional
 
 from ntc_rosetta.helpers import xml_helpers as xh
 
 from lxml import etree
 
-from yangify.translator import Translator, TranslatorData
+from ntc_rosetta._vendor.yangify.translator import Translator, TranslatorData
 
 from yangson.instance import NonexistentInstance
 

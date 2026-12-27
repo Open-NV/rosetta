@@ -1,253 +1,70 @@
-# ntc_rosetta
+# OpenNV Rosetta
 
-ntc_rosetta leverages [yangify](https://github.com/networktocode/yangify) to implement a set of "drivers" that can:
+OpenNV Rosetta is an independent fork of [NTC Rosetta](https://github.com/networktocode/ntc-rosetta)
+by **Network to Code, LLC**. It retains the original Git history, [Apache 2.0 license](LICENSE),
+[credits](NOTICE), [original overview](docs/NTC-README.md) and IOS/Junos regression suite.
 
-1. Transform network devices' native configuration/state into structured data that conform to YANG models
-2. Transform data structures that conform to YANG models into network device's native configuration/data structures
-3. Merge configurations
+**Pre-alpha.** Use this repository for offline modeling and isolated lab evaluation.
+The eight target profiles have different evidence and implementation coverage.
 
-## Installing NTC Rosetta
+## Coverage
 
-### Pip Install
+- [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
+- [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
+- [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 
-`pip install ntc-rosetta`
+## Try it offline
 
-### Install From Source
+Use Python 3.11 or newer in an isolated environment. From the repository root run
 
-- Clone ntc-rosetta (`git clone https://github.com/networktocode/ntc-rosetta.git`)
-- cd into project root (`cd ntc-rosetta`)
-- `pip install poetry`
-- `poetry install`
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+make check
+```
 
-## Ways to get started with NTC Rosetta
+This example translates a small routed interface between CLI dialects. The interface name is carried across verbatim. Check the target port map before use.
 
-- Start Executing Jupyter Notebooks
-- [Read the Docs](https://ntc-rosetta.readthedocs.io/en/latest/index.html)
+```python
+from opennv_rosetta import parse, translate
 
-### Start Executing Jupyter Notebooks
+model = parse("iosxe", """interface Loopback10
+ description Lab router ID
+ ip address 192.0.2.10 255.255.255.255
+!
+""")
+print(translate("iosxr", model))
+```
 
-#### Step 1
+```text
+interface Loopback10
+ description Lab router ID
+ ipv4 address 192.0.2.10 255.255.255.255
+!
+```
 
-Clone the repository:
-`$ git clone https://github.com/networktocode/ntc-rosetta.git`
+The `rosetta` CLI accepts UTF-8 files. Both inspection and parsing may expose private configuration in stdout. Use synthetic inputs.
 
-#### Step 2
+```sh
+rosetta inspect eos examples/leaf.cfg
+rosetta parse eos examples/leaf.cfg > candidate.json
+rosetta validate candidate.json
+rosetta translate nxos candidate.json
+rosetta merge candidate.json examples/running.json
+```
 
-Change directory into `ntc-rosetta`:
-`$ cd ntc-rosetta`
+### What the API guarantees
 
-#### Step 3
+- `inspect(platform, text)` returns ordered CLI contexts, VyOS tokens or SONiC CONFIG_DB rows. The snapshot keeps the exact input, including formatting. Inspection cannot certify device syntax.
+- `parse(platform, text)` accepts a bounded native subset and returns RFC 7951-style JSON for the [OpenNV YANG module](opennv_rosetta/yang/opennv-rosetta.yang). Unknown commands and ambiguous values raise `ConfigError`. Input should be a configuration fragment without prompts, interactive commands or operational output.
+- `translate(platform, model)` validates the candidate and reparses its output to detect loss. The result is an offline configuration fragment. It does not apply, commit, roll back, negotiate features, allocate addresses or rename ports.
+- `merge(candidate, running)` is an offline keyed overlay. Omitted keys remain, supplied leaf lists replace whole leaf lists and object lists merge by YANG keys. It returns a new model. It does not compute destructive CLI deltas.
+- Use `ntc_rosetta.get_driver("nxos", "opennv")()` for the same extension through NTC’s factory. Its merge method renders the complete overlay, with no destructive replace mode. The original `ntc_rosetta.get_driver` retains the NTC OpenConfig and NTC model interfaces for IOS and Junos. The new module is a separate, explicitly named extension. Existing legacy parsers may ignore unmodeled fields.
 
-Build the containers:
-`$ make build_test_containers`
+The typed profile covers selected hostname and NTP forms, interface description, administrative state, MTU, VRF, addressing, switching, VLANs, MACsec policy references, static routes, basic BGP peers and cEdge identity. Exact cases are listed in the coverage report. VyOS uses `set` commands. SONiC uses CONFIG_DB JSON fragments, which may require base tables and other dependencies. Controller-managed XE output needs Manager validation. A model that passes an offline round trip can still be rejected by the target image.
 
-#### Step 4
+## Release boundary
 
-Start a container so you can run the Jupyter notebooks:
-`$ make jupyter`
-
-#### Step 5
-
-Launch a browser and navigate to the following URL:
-`http://127.0.0.1:8888/tree/docs/tutorials`
-
-The same notebooks can be viewed without being interactive in the NTC Rosetta Read the Docs.
-
-## Parsing
-
-    >>> from ntc_rosetta import get_driver
-    >>>
-    >>> ios = get_driver("ios", "openconfig")
-    >>> ios_driver = ios()
-    >>> with open("data/ios/config.txt", "r") as f:
-    >>>     config = f.read()
-    >>> print(config)
-    interface FastEthernet1
-       description This is Fa1
-       shutdown
-       exit
-    !
-    vlan 10
-       name prod
-       no shutdown
-       exit
-    !
-    vlan 20
-       name dev
-       shutdown
-       exit
-    !
-    >>> parsed = ios_driver.parse(native={"dev_conf": config})
-    >>> import json
-    >>> print(json.dumps(parsed.raw_value(), indent=4))
-    {
-        "openconfig-interfaces:interfaces": {
-            "interface": [
-                {
-                    "name": "FastEthernet1",
-                    "config": {
-                        "name": "FastEthernet1",
-                        "type": "iana-if-type:ethernetCsmacd",
-                        "description": "This is Fa1",
-                        "enabled": false
-                    },
-                    "subinterfaces": {
-                        "subinterface": [
-                            {
-                                "index": 1,
-                                "config": {
-                                    "index": 1,
-                                    "description": "This is Fa1.1"
-                                }
-                            },
-                            {
-                                "index": 2,
-                                "config": {
-                                    "index": 2,
-                                    "description": "This is Fa1.2"
-                                }
-                            }
-                        ]
-                    }
-                },
-            ]
-        },
-        "openconfig-network-instance:network-instances": {
-            "network-instance": [
-                {
-                    "name": "default",
-                    "config": {
-                        "name": "default"
-                    },
-                    "vlans": {
-                        "vlan": [
-                            {
-                                "vlan-id": 10,
-                                "config": {
-                                    "vlan-id": 10,
-                                    "name": "prod",
-                                    "status": "ACTIVE"
-                                }
-                            },
-                            {
-                                "vlan-id": 20,
-                                "config": {
-                                    "vlan-id": 20,
-                                    "name": "dev",
-                                    "status": "SUSPENDED"
-                                }
-                            }
-                        ]
-                    }
-                }
-            ]
-        }
-    }
-
-## Translating
-
-    >>> from ntc_rosetta import get_driver
-    >>> 
-    >>> ios = get_driver("ios", "openconfig")
-    >>> ios_processor = ios()
-    >>> data = {
-    >>>     "openconfig-interfaces:interfaces": {
-    >>>         "interface": [
-    >>>             {
-    >>>                 "name": "FastEthernet1",
-    >>>                 "config": {
-    >>>                     "name": "FastEthernet1",
-    >>>                     "type": "iana-if-type:ethernetCsmacd",
-    >>>                     "description": "This is Fa1",
-    >>>                     "enabled": False
-    >>>                 },
-    >>>                 "subinterfaces": {
-    >>>                     "subinterface": [
-    >>>                         {
-    >>>                             "index": 1,
-    >>>                             "config": {
-    >>>                                 "index": 1,
-    >>>                                 "description": "This is Fa1.1"
-    >>>                             }
-    >>>                         },
-    >>>                         {
-    >>>                             "index": 2,
-    >>>                             "config": {
-    >>>                                 "index": 2,
-    >>>                                 "description": "This is Fa1.2"
-    >>>                             }
-    >>>                         }
-    >>>                     ]
-    >>>                 }
-    >>>             },
-    >>>         ]
-    >>>     },
-    >>>     "openconfig-network-instance:network-instances": {
-    >>>         "network-instance": [
-    >>>             {
-    >>>                 "name": "default",
-    >>>                 "config": {
-    >>>                     "name": "default"
-    >>>                 },
-    >>>                 "vlans": {
-    >>>                     "vlan": [
-    >>>                         {
-    >>>                             "vlan-id": 10,
-    >>>                             "config": {
-    >>>                                 "vlan-id": 10,
-    >>>                                 "name": "prod",
-    >>>                                 "status": "ACTIVE"
-    >>>                             }
-    >>>                         },
-    >>>                         {
-    >>>                             "vlan-id": 20,
-    >>>                             "config": {
-    >>>                                 "vlan-id": 20,
-    >>>                                 "name": "dev",
-    >>>                                 "status": "SUSPENDED"
-    >>>                             }
-    >>>                         }
-    >>>                     ]
-    >>>                 }
-    >>>             }
-    >>>         ]
-    >>>     }
-    >>> }
-    >>> native = ios_processor.translate(candidate=data)
-    >>> print(native)
-    interface FastEthernet1
-       description This is Fa1
-       shutdown
-       exit
-    !
-    interface FastEthernet1.1
-       description This is Fa1.1
-       exit
-    !
-    interface FastEthernet1.2
-       description This is Fa1.2
-       exit
-    !
-    interface FastEthernet3
-       description This is Fa3
-       no shutdown
-       switchport mode access
-       switchport access vlan 10
-       exit
-    !
-    interface FastEthernet4
-       shutdown
-       switchport mode trunk
-       switchport trunk allowed vlan 10,20
-       exit
-    !
-    vlan 10
-       name prod
-       no shutdown
-       exit
-    !
-    vlan 20
-       name dev
-       shutdown
-       exit
-    !
+This fork has no device write path. Broad production rollout requires release and SKU-specific compatibility tests, sanitized field samples, operational and forwarding checks, negative cases, rollback drills, scale tests and review of every unmodeled feature. CI runs offline tests only. There is no automated publishing step.

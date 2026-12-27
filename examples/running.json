@@ -1,0 +1,10 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "hostname": "old-leaf",
+        "ntp-server": ["198.51.100.123"]
+      }
+    }
+  }
+}

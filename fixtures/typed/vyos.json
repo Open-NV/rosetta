@@ -1,0 +1,464 @@
+[
+  {
+    "id": "hostname-edge-01",
+    "native": "set system host-name 'edge-01'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "edge-01"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-SITE2",
+    "native": "set system host-name 'SITE2'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "SITE2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-a9",
+    "native": "set system host-name 'a9'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "a9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-4",
+    "native": "set service ntp server '192.0.2.123'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-6",
+    "native": "set service ntp server '2001:db8::123'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-1500",
+    "native": "set interfaces ethernet eth0 mtu '1500'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "mtu": 1500
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9000",
+    "native": "set interfaces ethernet eth0 mtu '9000'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "mtu": 9000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9216",
+    "native": "set interfaces ethernet eth0 mtu '9216'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "mtu": 9216
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-0",
+    "native": "set interfaces ethernet eth0 description 'Lab transit uplink'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "description": "Lab transit uplink"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-1",
+    "native": "set interfaces ethernet eth0 description 'EDGE_to_CORE-02'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "description": "EDGE_to_CORE-02"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-2",
+    "native": "set interfaces ethernet eth0 description 'Transit: rack A / patch 7'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "description": "Transit: rack A / patch 7"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "enabled-false",
+    "native": "set interfaces ethernet eth0 disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "enabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-24",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-31",
+    "native": "set interfaces ethernet eth0 address '198.51.100.0/31'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "address": [
+                  "198.51.100.0/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-32",
+    "native": "set interfaces ethernet eth0 address '203.0.113.8/32'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "address": [
+                  "203.0.113.8/32"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-64",
+    "native": "set interfaces ethernet eth0 address '2001:db8:1::1/64'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "address": [
+                  "2001:db8:1::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-127",
+    "native": "set interfaces ethernet eth0 address '2001:db8::/127'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "address": [
+                  "2001:db8::/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf",
+    "native": "set interfaces ethernet eth0 vrf VrfBlue\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "eth0",
+              "config": {
+                "name": "eth0",
+                "vrf": "VrfBlue"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-0",
+    "native": "set protocols static route 0.0.0.0/0 next-hop 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "next-hop": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-1",
+    "native": "set protocols static route 203.0.113.0/24 next-hop 198.51.100.254\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "198.51.100.254"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-2",
+    "native": "set protocols static route6 ::/0 next-hop 2001:db8::1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "::/0",
+              "next-hop": "2001:db8::1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-3",
+    "native": "set protocols static route6 2001:db8:1::/64 next-hop 2001:db8::2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "2001:db8::2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-0",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id '192.0.2.10'\nset protocols bgp neighbor 192.0.2.2 remote-as '64513'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-1",
+    "native": "set protocols bgp system-as 4200000000\nset protocols bgp parameters router-id '192.0.2.10'\nset protocols bgp neighbor 2001:db8::2 remote-as '4200000001'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 4200000000,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 4200000001
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-2",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id '192.0.2.10'\nset protocols bgp neighbor 203.0.113.99 remote-as '64512'\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from lxml import etree
 
 from ntc_rosetta.parsers.openconfig.junos.openconfig_interfaces.interfaces import (
@@ -8,7 +9,7 @@ from ntc_rosetta.parsers.openconfig.junos.openconfig_network_instance.network_in
 )
 from ntc_rosetta.parsers.openconfig.junos.openconfig_system.system import System
 
-from yangify import parser
+from ntc_rosetta._vendor.yangify import parser
 
 
 class JunosParser(parser.RootParser):

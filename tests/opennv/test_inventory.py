@@ -1,0 +1,76 @@
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+
+from opennv_rosetta import PLATFORMS, inspect, parse, translate
+from tools.inventory import generate, read_features
+from tools.syntax_baseline import fingerprint
+
+FIXTURES = Path(__file__).parents[2] / "fixtures"
+RESEARCH = {p: json.loads((FIXTURES / "research" / f"{p}.json").read_text()) for p in PLATFORMS}
+BASELINE = {p: json.loads((FIXTURES / "baseline" / f"{p}.json").read_text()) for p in PLATFORMS}
+
+
+@pytest.mark.parametrize(
+    ("platform", "case"),
+    [pytest.param(p, row, id=row["id"]) for p in PLATFORMS for row in RESEARCH[p]],
+)
+def test_research_regression(platform, case):
+    assert set(case) == {"id", "feature", "source", "assumption", "native"}
+    for key in ("id", "feature"):
+        assert re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", case[key])
+    source = urlsplit(case["source"])
+    assert source.scheme == "https" and source.hostname in {
+        "www.cisco.com",
+        "www.arista.com",
+        "docs.vyos.io",
+        "github.com",
+        "arista.com",
+        "sonic-net.github.io",
+        "developer.cisco.com",
+    }
+    assert not source.username and not source.password
+    assert len(case["assumption"]) > 25
+    text = case["native"]
+    snap = inspect(platform, text)
+    assert snap.statements and snap.native() == text
+    expected = BASELINE[platform][case["id"]]
+    assert fingerprint(platform, text) == expected
+    if expected["typed"] is not None:
+        assert parse(platform, translate(platform, expected["typed"])) == expected["typed"]
+
+
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_no_missing_fixtures(platform):
+    rows = RESEARCH[platform]
+    assert set(BASELINE[platform]) == {row["id"] for row in rows}
+    assert len(rows) == len(BASELINE[platform])
+    assert len(rows) == len({row["native"].strip() for row in rows})
+
+
+def test_inventory_is_current():
+    assert len(read_features()) >= 198
+    for path, content in generate():
+        assert path.read_text() == content
+
+
+def test_sensitive_material_and_images_are_not_in_new_fixtures():
+    for path in FIXTURES.rglob("*"):
+        if not path.is_file():
+            continue
+        assert path.suffix in {".json", ".md", ".cfg", ".txt", ".sha256", ".set"}
+        assert path.stat().st_size < 2_000_000
+        text = path.read_text()
+        assert not re.search("-----BEGIN [A-Z ]*PRIVATE KEY-----", text)
+        assert not re.search(
+            r"(?i)\b(?:bearer|api[_-]?key|password|secret)\s+[A-Za-z0-9+/_=-]{12,}", text
+        )
+        assert "/Users/" not in text
+
+
+def test_sdwan_has_no_vedge_vpn_blocks():
+    for row in RESEARCH["iosxe_sdwan"]:
+        assert not re.search(r"(?m)^vpn \d+", row["native"])

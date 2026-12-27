@@ -1,6 +1,7 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.parsers.openconfig.junos.openconfig_vlan import switched_vlan
 
-from yangify.parser import Parser, ParserData
+from ntc_rosetta._vendor.yangify.parser import Parser, ParserData
 
 
 class Ethernet(Parser):

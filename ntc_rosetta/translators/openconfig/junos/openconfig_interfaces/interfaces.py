@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Optional
 
 from lxml import etree
@@ -7,7 +8,7 @@ from ntc_rosetta.translators.openconfig.junos.openconfig_if_ethernet import ethe
 from ntc_rosetta.translators.openconfig.junos.openconfig_if_ip.ipv4 import Ipv4
 from ntc_rosetta.translators.openconfig.junos.openconfig_if_ip.ipv6 import Ipv6
 
-from yangify.translator import Translator, TranslatorData, unneeded
+from ntc_rosetta._vendor.yangify.translator import Translator, TranslatorData, unneeded
 
 
 class SubinterfaceConfig(Translator):

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "vyos-ethernet-ipv4",
+    "feature": "ethernet-ipv4",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS rolling syntax; eth0 must exist on the image and 192.0.2.0/24 is documentation space. Verify tree against intended LTS/release.",
+    "native": "set interfaces ethernet eth0 description \"lab transit\"\nset interfaces ethernet eth0 address 192.0.2.1/24\n"
+  },
+  {
+    "id": "vyos-vlan-subinterface",
+    "feature": "vlan-subinterface",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/",
+    "assumption": "Requires existing parent eth1 and VLAN 120 peer tagging; interface names can vary by image/hypervisor.",
+    "native": "set interfaces ethernet eth1 vif 120 description \"lab tenant VLAN\"\nset interfaces ethernet eth1 vif 120 address 198.51.100.1/24\n"
+  },
+  {
+    "id": "vyos-bond-lacp",
+    "feature": "bond-lacp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/",
+    "assumption": "Requires both physical NICs and matching peer; LACP mode and bond options are release/driver dependent.",
+    "native": "set interfaces bonding bond0 description \"lab LACP\"\nset interfaces bonding bond0 mode 802.3ad\nset interfaces bonding bond0 member interface eth2\nset interfaces bonding bond0 member interface eth3\nset interfaces bonding bond0 address 192.0.2.5/30\n"
+  },
+  {
+    "id": "vyos-bridge-vlan-aware",
+    "feature": "bridge-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/",
+    "assumption": "Bridge VLAN filtering and member interface support depend on kernel/image; configure peer tagging and bridge VLAN membership consistently.",
+    "native": "set interfaces bridge br0 member interface eth4\nset interfaces bridge br0 member interface eth5\nset interfaces bridge br0 address 192.0.2.9/24\n"
+  },
+  {
+    "id": "vyos-vrf-interface",
+    "feature": "vrf-interface",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "VRF device and interface support required; route leaking and service binding are not configured by this fragment.",
+    "native": "set vrf name TENANT-A table 1001\nset interfaces ethernet eth6 vrf TENANT-A\nset interfaces ethernet eth6 address 198.51.100.1/30\n"
+  },
+  {
+    "id": "vyos-static-route",
+    "feature": "static-route",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "Next-hop must be reachable; rolling tree syntax should be verified against the target release.",
+    "native": "set protocols static route 203.0.113.0/24 next-hop 198.51.100.2\nset protocols static route 203.0.113.128/25 next-hop 198.51.100.3\n"
+  },
+  {
+    "id": "vyos-ospf",
+    "feature": "ospf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "FRR/OSPF support required; router ID and network area are lab values and interface adjacency must be intended.",
+    "native": "set protocols ospf parameters router-id 192.0.2.10\nset protocols ospf area 0 network 192.0.2.0/24\n"
+  },
+  {
+    "id": "vyos-bgp-ipv4",
+    "feature": "bgp-ipv4",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "FRR BGP support required; neighbor must be reachable and remote AS must match. Network statement behavior depends on network-import-check.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp parameters router-id 192.0.2.10\nset protocols bgp neighbor 198.51.100.2 remote-as 64513\nset protocols bgp address-family ipv4-unicast network 192.0.2.0/24\n"
+  },
+  {
+    "id": "vyos-bgp-policy",
+    "feature": "bgp-policy",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "Policy example is release-current syntax; route-map must be applied to a peer AFI direction to affect updates.",
+    "native": "set policy prefix-list LAB-IN rule 10 action permit\nset policy prefix-list LAB-IN rule 10 prefix 203.0.113.0/24\nset policy route-map LAB-IN rule 10 action permit\nset policy route-map LAB-IN rule 10 match ip address prefix-list LAB-IN\nset policy route-map LAB-IN rule 10 set local-preference 150\nset protocols bgp neighbor 198.51.100.2 address-family ipv4-unicast route-map import LAB-IN\n"
+  },
+  {
+    "id": "vyos-firewall-input",
+    "feature": "firewall-input",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/",
+    "assumption": "Uses the current rolling nftables-backed firewall input tree. This applies to local IPv4 traffic; verify ordering and exact release tree before commit.",
+    "native": "set firewall ipv4 input filter default-action drop\nset firewall ipv4 input filter rule 10 action accept\nset firewall ipv4 input filter rule 10 state established\nset firewall ipv4 input filter rule 20 action accept\nset firewall ipv4 input filter rule 20 protocol icmp\n"
+  },
+  {
+    "id": "vyos-source-nat",
+    "feature": "source-nat",
+    "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
+    "assumption": "Current rolling NAT tree; eth0 must be egress WAN, and rule scope should be narrowed for the real topology.",
+    "native": "set nat source rule 100 outbound-interface name eth0\nset nat source rule 100 source address 192.0.2.0/24\nset nat source rule 100 translation address masquerade\n"
+  },
+  {
+    "id": "vyos-dhcp-server",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "DHCP service tree and lease syntax depend on release; server interface must be in the subnet and not conflict with another DHCP server.",
+    "native": "set service dhcp-server shared-network-name LAB subnet 192.0.2.0/24 subnet-id 10\nset service dhcp-server shared-network-name LAB subnet 192.0.2.0/24 range 0 start 192.0.2.100\nset service dhcp-server shared-network-name LAB subnet 192.0.2.0/24 range 0 stop 192.0.2.150\nset service dhcp-server shared-network-name LAB subnet 192.0.2.0/24 option default-router 192.0.2.1\n"
+  },
+  {
+    "id": "vyos-macsec-mka",
+    "feature": "macsec-mka",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "assumption": "Rolling docs MACsec MKA example; compatible kernel/driver and peer required. CAK/CKN values are synthetic documentation-shaped lab material only.",
+    "native": "set interfaces macsec macsec0 source-interface eth1\nset interfaces macsec macsec0 address 192.0.2.1/24\nset interfaces macsec macsec0 security cipher gcm-aes-128\nset interfaces macsec macsec0 security encrypt\nset interfaces macsec macsec0 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec0 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec0 security mka priority 10\nset interfaces macsec macsec0 security replay-window 128\n"
+  },
+  {
+    "id": "vyos-macsec-static-sak",
+    "feature": "macsec-static-sak",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "assumption": "Rolling docs static SAK mode requires matching reciprocal peer key/MAC configuration; must not be combined with MKA. Synthetic lab key only.",
+    "native": "set interfaces macsec macsec1 source-interface eth1\nset interfaces macsec macsec1 address 198.51.100.1/30\nset interfaces macsec macsec1 security cipher gcm-aes-128\nset interfaces macsec macsec1 security encrypt\nset interfaces macsec macsec1 security static key ${LAB_CAK_128_HEX}\nset interfaces macsec macsec1 security static peer LAB-PEER mac 02:00:00:00:00:02\nset interfaces macsec macsec1 security static peer LAB-PEER key ${LAB_PEER_CAK_128_HEX}\n"
+  },
+  {
+    "id": "vyos-ospfv3",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vrf/",
+    "assumption": "VyOS rolling VRF documentation identifies OSPFv3 support; use the exact release interface syntax and IPv6 adjacency; validate the area and router ID on the target image.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.10\nset protocols ospfv3 interface eth6 area 0\n"
+  },
+  {
+    "id": "vyos-isis",
+    "feature": "isis",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/isis.html",
+    "assumption": "FRR IS-IS support and interface type required; NET must contain a valid area, system ID and N-selector. Interface must participate in the intended level.",
+    "native": "set protocols isis net 49.0001.1920.0200.2010.00\nset protocols isis interface eth6 network point-to-point\n"
+  },
+  {
+    "id": "vyos-bfd",
+    "feature": "bfd",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html",
+    "assumption": "BFD support and peer negotiation required; attach/use with a supported routing protocol and ensure timers fit the link.",
+    "native": "set protocols bfd profile LAB interval transmit 300\nset protocols bfd profile LAB interval receive 300\nset protocols bfd profile LAB interval multiplier 3\n"
+  },
+  {
+    "id": "vyos-vrrp",
+    "feature": "vrrp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/highavailability/index.html",
+    "assumption": "VRRP support and matching peer group required; virtual address must be in the interface subnet.",
+    "native": "set high-availability vrrp group LAB vrid 10\nset high-availability vrrp group LAB interface eth0\nset high-availability vrrp group LAB address 192.0.2.254/24\nset high-availability vrrp group LAB priority 110\n"
+  },
+  {
+    "id": "vyos-vxlan",
+    "feature": "vxlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html",
+    "assumption": "VXLAN is kernel/interface dependent and rolling docs may be ahead of LTS; remote endpoint must be routed and VNI must match.",
+    "native": "set interfaces vxlan vxlan10 vni 10120\nset interfaces vxlan vxlan10 source-address 192.0.2.20\nset interfaces vxlan vxlan10 remote 198.51.100.20\nset interfaces vxlan vxlan10 address 203.0.113.1/24\n"
+  },
+  {
+    "id": "vyos-wireguard",
+    "feature": "wireguard",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireguard.html",
+    "assumption": "WireGuard requires kernel support and genuine peer key material; placeholders are intentionally not directly deployable.",
+    "native": "set interfaces wireguard wg0 address 10.10.0.1/24\nset interfaces wireguard wg0 port 51820\nset interfaces wireguard wg0 private-key ${LAB_WG_PRIVATE_KEY}\nset interfaces wireguard wg0 peer LAB address 198.51.100.20\nset interfaces wireguard wg0 peer LAB port 51820\nset interfaces wireguard wg0 peer LAB public-key ${LAB_WG_PEER_PUBLIC_KEY}\nset interfaces wireguard wg0 peer LAB allowed-ips 10.10.0.2/32\n"
+  },
+  {
+    "id": "vyos-dhcp-relay",
+    "feature": "dhcp-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "Relay service must have reachability to server and client broadcast domain; interface names and source policy are topology specific.",
+    "native": "set service dhcp-relay interface eth1\nset service dhcp-relay server 192.0.2.53\nset service dhcp-relay relay-options hop-count 10\n"
+  },
+  {
+    "id": "vyos-dhcpv6-relay",
+    "feature": "dhcpv6-relay",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
+    "assumption": "DHCPv6 relay requires IPv6 connectivity to server and client interface support; validate options against release.",
+    "native": "set interfaces ethernet eth1 address 2001:db8:1::1/64\nset interfaces ethernet eth2 address 2001:db8:2::1/64\nset service dhcpv6-relay listen-interface eth1\nset service dhcpv6-relay upstream-interface eth2 address 2001:db8:2::53\n"
+  },
+  {
+    "id": "vyos-dns-forwarding",
+    "feature": "dns-forwarding",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dns.html",
+    "assumption": "DNS forwarding service and listener interface must be reachable; specify upstream resolvers appropriate for the lab.",
+    "native": "set service dns forwarding listen-address 192.0.2.1\nset service dns forwarding allow-from 192.0.2.0/24\nset service dns forwarding name-server 192.0.2.53\n"
+  },
+  {
+    "id": "vyos-ntp",
+    "feature": "ntp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ntp.html",
+    "assumption": "NTP client service requires route and policy allowing server access.",
+    "native": "set service ntp server 192.0.2.123\nset service ntp server 192.0.2.124\n"
+  },
+  {
+    "id": "vyos-snmp",
+    "feature": "snmp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/snmp.html",
+    "assumption": "SNMP service syntax/version support varies; use SNMPv3 for real environments and do not expose management broadly.",
+    "native": "set service snmp listen-address 192.0.2.1\nset service snmp community LAB-READONLY authorization ro\nset service snmp community LAB-READONLY network 192.0.2.0/24\n"
+  },
+  {
+    "id": "vyos-lldp",
+    "feature": "lldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "LLDP daemon and interface support required; ensure advertisements are permitted by policy.",
+    "native": "set service lldp interface eth0\nset service lldp interface eth1\n"
+  },
+  {
+    "id": "vyos-syslog",
+    "feature": "syslog",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/syslog.html",
+    "assumption": "Remote syslog destination must be reachable and any transport/security requirements configured for deployment.",
+    "native": "set system syslog remote 192.0.2.200 facility all level info\nset system syslog remote 192.0.2.201 facility all level warning\n"
+  },
+  {
+    "id": "vyos-policy-route",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Policy route must be attached to ingress interface and match intended traffic; next hop is lab-only.",
+    "native": "set policy route LAB rule 10 source address 192.0.2.0/24\nset policy route LAB rule 10 set table 1001\nset policy route LAB interface eth1\n"
+  },
+  {
+    "id": "vyos-bridge-vlan-tagged",
+    "feature": "bridge-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "Bridge VLAN filtering is kernel and release dependent; member and PVID/tagging behavior must match attached peers.",
+    "native": "set interfaces bridge br1 enable-vlan\nset interfaces bridge br1 member interface eth4 native-vlan 120\nset interfaces bridge br1 member interface eth4 allowed-vlan 130-131\nset interfaces bridge br1 member interface eth5 allowed-vlan 120-131\n"
+  },
+  {
+    "id": "vyos-macsec-mka-replay-window",
+    "feature": "macsec-mka-replay-window",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
+    "assumption": "Rolling MACsec MKA configuration with an explicit key-server priority and replay window; a compatible kernel/driver and peer are required. Replace placeholders before commit. A 128-frame replay window allows limited frame reordering.",
+    "native": "set interfaces macsec macsec2 source-interface eth2\nset interfaces macsec macsec2 address 198.51.100.5/30\nset interfaces macsec macsec2 security cipher gcm-aes-128\nset interfaces macsec macsec2 security encrypt\nset interfaces macsec macsec2 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec2 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec2 security mka priority 10\nset interfaces macsec macsec2 security replay-window 128\n"
+  }
+]

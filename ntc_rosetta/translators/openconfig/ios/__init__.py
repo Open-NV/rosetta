@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.translators.openconfig.ios.openconfig_interfaces.interfaces import (
     Interfaces,
 )
@@ -6,8 +7,8 @@ from ntc_rosetta.translators.openconfig.ios.openconfig_network_instance.network_
 )
 from ntc_rosetta.translators.openconfig.ios.openconfig_system.system import System
 
-from yangify import translator
-from yangify.translator.config_tree import ConfigTree
+from ntc_rosetta._vendor.yangify import translator
+from ntc_rosetta._vendor.yangify.translator.config_tree import ConfigTree
 
 
 class IOSTranslator(translator.RootTranslator):

@@ -1,10 +1,11 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 import re
 from typing import Any, Dict, Iterator, Optional, Tuple, cast
 
 from ntc_rosetta.helpers import json_helpers as jh
 from ntc_rosetta.parsers.openconfig.ios.openconfig_if_ethernet import ethernet
 
-from yangify.parser import Parser, ParserData
+from ntc_rosetta._vendor.yangify.parser import Parser, ParserData
 
 
 class SubinterfaceConfig(Parser):
@@ -74,7 +75,8 @@ class InterfaceConfig(Parser):
         return str(self.yy.key)
 
     def mtu(self) -> Optional[int]:
-        return cast(Optional[int], jh.query('mtu."#text"', self.yy.native))
+        value = jh.query('mtu."#text"', self.yy.native)
+        return int(value) if value is not None else None
 
     def type(self) -> Optional[str]:
         if "Ethernet" in self.yy.key:

@@ -1,0 +1,10 @@
+{
+  "platform": "sonic",
+  "source": "https://github.com/sonic-net/sonic-buildimage/tree/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models",
+  "branches": 249,
+  "paths": 1841,
+  "source_files_contributing": 144,
+  "pyang_error_counts": {
+    "MODULE_NOT_FOUND": 5
+  }
+}

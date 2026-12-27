@@ -1,8 +1,9 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Any, Dict, Iterator, Optional, Tuple, cast
 
 from ntc_rosetta.parsers.openconfig.junos.openconfig_if_ethernet import ethernet
 
-from yangify.parser import Parser, ParserData
+from ntc_rosetta._vendor.yangify.parser import Parser, ParserData
 
 
 class SubinterfaceConfig(Parser):

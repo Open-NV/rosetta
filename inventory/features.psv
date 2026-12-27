@@ -1,0 +1,199 @@
+domain|feature|variations and evidence to collect|ios|iosxe|iosxe_sdwan|nxos|iosxr|eos|sonic|vyos
+System|Hostname|Short name, FQDN, case, escaped labels, replace and default|V|V|C|V|V|V|V|V
+System|Domain and resolver|Domain suffix, search order, VRF, v4/v6, source interface|V|V|C|V|V|V|V|V
+System|Banners|Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode|V|V|C|V|V|V|P|V
+System|Clock|Time zone, DST recurrence, UTC offset and local logging|V|V|C|V|V|V|V|V
+System|NTP|Server, peer, prefer, polling, version, source VRF and authentication|V|V|C|V|V|V|V|V
+System|PTP and SyncE|Boundary and transparent clocks, profiles, timestamping, DPLL lock|H|H|?|H|H|H|H|?
+System|Management VRF|Out-of-band address, IPv6, gateway, source selection and leakage|P|V|C|V|V|V|V|V
+System|Console and VTY|Line ranges, timeout, access-class, transport and terminal settings|V|V|C|V|V|V|?|P
+System|Local users and RBAC|Privilege, groups, command roles, password references and SSH keys|V|V|C|V|V|V|P|V
+System|AAA method lists|Login, exec, commands, accounting, named/default and fallback|V|V|C|V|V|V|P|P
+System|RADIUS|Servers, groups, ports, retransmit, source, VRF and failover|V|V|C|V|V|V|V|V
+System|TACACS+|Legacy hosts, named groups, deadtime and command authorization|V|V|C|V|V|V|V|P
+System|SSH|Version, source filtering, idle timeout, host key references and algorithms|V|V|C|V|V|V|V|V
+System|TLS and trust|Trustpoint, enrollment, CA chain, expiry and rotation without key material|P|P|C|P|P|P|P|P
+System|File services|SCP, SFTP and TFTP source, VRF and permissions|V|V|C|V|V|V|P|P
+System|Redundancy|Standby supervisor, SSO, NSF and switchover on redundant hardware|H|H|H|H|H|H|H|-
+System|Boot and upgrade|Image variables, install/boot modes, rollback, ISSU, warm restart|P|P|C|P|P|P|P|P
+System|Configuration transactions|Archive, checkpoint, rollback, commit confirmed and persistence|P|V|C|V|V|V|V|V
+System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|?|V|P|V|P|V
+System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
+System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|P|-
+API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|?|T|C|V|V|V|?|?
+API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|C|V|P|V|P|-
+API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|C|V|V|V|V|?
+API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
+API|Telemetry|Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals|?|V|C|V|V|V|V|P
+Visibility|Syslog|Buffer, severity, facility, remote transport, VRF, timestamps and rate limit|V|V|C|V|V|V|V|V
+Visibility|SNMP|v2c/v3, views, groups, contexts, trap targets, informs and source|V|V|C|V|V|V|V|V
+Visibility|NetFlow and IPFIX|Records, exporters, caches, sampling, templates and direction|P|P|C|P|P|P|?|V
+Visibility|sFlow|Collectors, polling, agent ID, ingress/egress and sample rates|?|?|?|P|P|P|P|V
+Visibility|SPAN and ERSPAN|Local, remote, tunnel session ID, filtering, truncation and replication|X|P|?|P|P|P|P|P
+Visibility|Packet capture|Embedded capture, direction, circular buffer, ACL and export|P|V|C|P|P|P|P|V
+Visibility|Active probes|IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds|V|V|C|P|V|P|?|P
+Visibility|Counters and thresholds|Counter width, refresh, clear, link transitions, rates and storms|P|P|P|P|P|P|P|P
+Visibility|Environmental alarms|Power budget, sensors, fan thresholds and failure notifications|H|H|H|H|H|H|H|?
+Interfaces|Ethernet identity|Aliases, slot/port/lane, description, subinterface naming and ranges|V|V|C|V|V|V|V|V
+Interfaces|Administrative state|Shutdown, no shutdown, disable, absence, inherited defaults|V|V|C|V|V|V|V|V
+Interfaces|Frame size|System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead|P|P|C|P|P|P|P|V
+Interfaces|Port speed and duplex|Autonegotiation, advertise sets, forced mode and partner mismatch|H|H|H|H|H|H|H|H
+Interfaces|Optics and PHY|Media type, DOM, laser controls, FEC, polarity and signal loss|H|H|H|H|H|H|H|H
+Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|?|H|H|H|H|?
+Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|?|?|?|H|?|-
+Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|?|H|H|H|H|-
+Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
+Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
+Interfaces|Routed Ethernet|No switchport, unnumbered, v4/v6, VRF, secondary address|T|V|C|T|V|V|V|V
+Interfaces|802.1Q subinterfaces|Native, tagged, VLAN ID, TPID, parent MTU and VRF|T|T|C|V|V|V|V|V
+Interfaces|QinQ and EVC|Inner/outer tags, service instance, match ranges, rewrite, bridge domain|P|P|?|P|P|P|?|V
+Interfaces|Port aggregation|Static bundle, min-links, fallback, member inheritance, hashing|T|P|C|T|V|V|V|V
+Interfaces|LACP|Active/passive, fast/slow, priority, max bundle, suspend and bypass|V|P|C|V|V|V|V|V
+Interfaces|PAgP|Desirable, auto, non-silent and negotiated suspension|V|P|?|?|?|-|-|-
+Interfaces|Serial and WAN|Clocking, HDLC, PPP, multilink, Frame Relay and line coding|H|H|H|?|H|?|-|?
+Interfaces|Cellular|LTE/5G, APN, SIM profile, signal and failover|-|H|H|-|-|-|-|H
+Interfaces|Wi-Fi|SSID mapping, radios, channel, encryption references and client isolation|H|H|H|-|-|-|-|H
+Switching|VLAN database|Single, list, range, name, suspension and reserved IDs|V|P|C|V|P|V|V|V
+Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|?|V|V|V
+Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
+Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
+Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|?|?|-|-|-
+Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|?
+Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unknown unicast|P|P|C|V|V|V|V|V
+Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|?|V|P|V
+Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|?|V|?|V|P|P
+Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
+Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|P|?|?
+Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
+Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks|?|P|?|T|P|V|P|?
+Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|-|?|-|H|?|?|-|-
+Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
+Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
+Switching|Port security|Sticky/static secure MAC, aging, violation actions and recovery|T|P|?|T|?|P|P|?
+Switching|802.1X and MAB|Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL|P|P|C|P|?|P|P|P
+Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
+Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|?|P|P|?
+Switching|IPv6 first-hop security|RA guard, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|?|P|?|P
+IP|IPv4 addressing|Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission|V|V|C|V|V|V|V|V
+IP|IPv6 addressing|Link-local, global, /127, /128, EUI-64, SLAAC and DAD|V|V|C|V|V|V|V|V
+IP|Neighbor discovery|Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes|V|V|C|V|V|V|V|V
+IP|VRF and route leaking|RD, import/export RTs, address families, shared services, default VRF|V|V|C|V|V|V|V|V
+IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options and conflicts|T|T|C|X|P|P|?|V
+IP|DHCP relay|Multiple helpers, VRF select, giaddr, Option 82 and source address|V|V|C|V|V|V|V|V
+IP|DHCPv6|Stateful/stateless server, relay, prefix delegation, IAID and DUID|V|V|C|P|P|P|V|V
+IP|DNS proxy and forwarding|Listen addresses, conditional forwarding, cache and static mappings|V|V|C|?|?|?|?|V
+IP|FHRP HSRP|v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking|T|T|C|T|V|?|?|-
+IP|FHRP VRRP|v2/v3, VRID, owner, sync group, authentication and preemption|P|V|C|V|V|V|P|V
+IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P|P|?|P|?|?|-|-
+IP|Anycast gateway|VARP, distributed gateway, virtual MAC, local route and peer synchronization|?|P|?|V|V|V|P|P
+IP|NAT44|Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload|T|T|C|P|P|P|P|V
+IP|NAT64 and NPTv6|Stateful/stateless translation, prefix, DNS64 and route interactions|P|P|?|?|P|?|?|V
+IP|Carrier-grade NAT|Port blocks, deterministic mappings, HA, session logging and scale|?|H|?|?|H|?|?|P
+IP|Reverse path validation|Strict/loose, default exception, VRF and asymmetric path tests|V|V|C|P|V|P|P|V
+IP|ICMP and path discovery|Redirects, unreachables, rate limits, fragmentation and PMTUD|V|V|C|V|V|V|V|V
+Routing|Static routes|v4/v6, default, recursive, discard, distance, tag, name, track and VRF|V|V|C|V|V|V|V|V
+Routing|Policy-based routing|Source, destination, marks, next-hop groups, tracking and local traffic|V|V|C|P|P|P|P|V
+Routing|ECMP and hashing|Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys|P|P|C|P|P|P|P|P
+Routing|BFD|Single/multihop, echo, timers, demand mode, profiles and protocol binding|X|V|C|P|V|V|P|V
+Routing|RIP and RIPng|Versions, default origination, authentication, passive, offset and timers|V|V|?|?|V|V|?|V
+Routing|EIGRP|Classic/named, AS, stub, variance, metrics, passive, summary and authentication|V|V|C|V|P|?|?|-
+Routing|OSPFv2|Process, router ID, network wildcard, interface mode, area ID and passive defaults|T|T|C|V|V|V|V|V
+Routing|OSPFv3|AF IPv4/IPv6, instances, per-link enablement and IPsec authentication|V|V|C|V|V|V|P|V
+Routing|OSPF areas|Stub/NSSA, no-summary, translation, virtual links, range cost and filters|V|V|C|V|V|V|P|V
+Routing|OSPF convergence|Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD|V|V|C|V|V|V|P|V
+Routing|IS-IS|NET, levels, topology, circuit type, wide metrics, authentication and overload|V|V|?|V|V|V|P|V
+Routing|IGP fast reroute|LFA, remote LFA, TI-LFA, repair paths and link/node protection|?|P|?|P|P|P|?|P
+Routing|Redistribution|Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention|V|V|C|V|V|V|V|V
+Routing|Prefix sets|Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny|V|V|C|V|V|V|V|V
+Routing|Community sets|Standard, expanded, extended, large, regex, exact and additive|V|V|C|V|V|V|V|V
+Routing|AS path lists|Regex, AS sets, dotted notation, private AS and ordering|V|V|C|V|V|V|V|V
+Routing|Route maps|Sequence, match groups, set actions, continue, call, permit and deny|V|V|C|V|-|V|V|V
+Routing|Routing Policy Language|Parameter sets, nested apply, pass/drop/done, elseif and end-policy|-|-|-|-|V|?|?|-
+BGP|Instance and AS|16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults|V|V|C|V|V|V|V|V
+BGP|Neighbors|iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family|V|V|C|V|V|V|V|V
+BGP|Templates|Peer groups, session/policy templates, inheritance order and overrides|V|V|C|V|V|V|V|V
+BGP|Address families|IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown|V|V|C|V|V|V|P|V
+BGP|Session protection|TTL security, multihop, password reference, update source and allowed AS|V|V|C|V|V|V|V|V
+BGP|Timers and restart|Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown|V|V|C|V|V|V|V|V
+BGP|Policy attachment|In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh|V|V|C|V|V|V|V|V
+BGP|Prefix limits|Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer|V|V|C|V|V|V|V|V
+BGP|Origination|Network mask, aggregate, summary-only, suppress and unsuppress, default originate|V|V|C|V|V|V|V|V
+BGP|Path selection|Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath|V|V|C|V|V|V|V|V
+BGP|Route reflection|Client, cluster ID, advertise additional paths, route server and next hop|V|V|C|V|V|V|V|V
+BGP|RPKI|Validator endpoints, polling, source VRF, failure modes and origin validation policy|?|P|?|P|V|V|?|V
+BGP|BGP monitoring|BMP targets, pre/post policy, initial dump, VRF and timestamps|?|V|?|P|V|V|V|V
+BGP|FlowSpec|Match components, address families, validation, actions and TCAM distribution|?|P|?|P|P|P|?|P
+BGP|Link state|BGP-LS, topology export, traffic engineering attributes and policy|?|V|?|P|V|V|?|?
+Multicast|IGMP and MLD|Version, source filters, joins, querier, timers, last member and groups|V|V|C|V|V|V|P|V
+Multicast|Snooping|VLAN overrides, static router ports, fast leave, querier and flooding|P|P|C|P|P|P|P|P
+Multicast|PIM|Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF|V|V|C|V|V|V|P|V
+Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|?|V|V|V|?|P
+Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|?
+Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|?|P|V|P|P|V
+Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V
+Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|?|V|P|?|?
+Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|?|P|T|P|?|P
+Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|?|V|P|?|?
+Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|?|P|T|V|P|P
+Transport|SR-MPLS|SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD|?|P|?|P|V|V|P|V
+Transport|SRv6|Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU|?|P|?|P|V|V|P|V
+Transport|SR policy and PCEP|Color, binding SID, preference, segment lists, dynamic path and failover|?|P|?|P|V|V|?|P
+Transport|Ethernet OAM|CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults|H|H|?|H|H|H|H|?
+Overlay|GRE and IP tunnels|Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD|V|V|C|P|V|V|P|V
+Overlay|DMVPN and NHRP|Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection|P|V|?|?|-|-|-|P
+Overlay|VXLAN|VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists|?|P|?|V|P|V|V|V
+Overlay|EVPN|Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression|?|P|?|V|V|V|P|V
+Overlay|EVPN multihoming|ESI, DF election, aliasing, mass withdrawal and split horizon|?|P|?|P|V|P|P|P
+Overlay|DC interconnect|Multisite, border gateway, split horizon, VNI translation and storm control|?|?|?|P|P|P|?|?
+Overlay|LISP and fabric access|EID, RLOC, map resolver/server, instance IDs and policy groups|P|P|C|?|?|?|-|-
+Overlay|OTV|Join interface, internal VLAN, adjacency server and AED election|X|P|?|P|-|-|-|-
+Overlay|GENEVE and GRETAP|Encapsulation, bridge membership, UDP, learning, MTU and mappings|?|?|?|?|?|?|P|V
+Security|Standard IPv4 ACLs|Numbered, named, wildcard, host, remark, sequence and ordered actions|V|V|C|V|V|V|V|V
+Security|Extended IPv4 ACLs|Protocols, object groups, ranges, fragments, flags, logging and time windows|V|V|C|V|V|V|V|V
+Security|IPv6 ACLs|Prefix, extension headers, ND/ICMPv6, ports, fragments and direction|V|V|C|V|V|V|V|V
+Security|MAC ACLs|EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources|P|P|?|P|P|P|P|P
+Security|ACL bindings|Routed, bridged, management, control plane, ingress/egress and detach order|P|P|C|P|P|P|P|V
+Security|Control-plane policing|Class maps, system policies, ACL match, exception rates and punt paths|P|P|C|P|P|P|P|P
+Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs and session timeouts|P|V|C|?|?|?|?|V
+Security|Threat and content policy|IDS/IPS, URL filtering, app classification, update feeds and inspection|X|P|C|-|-|-|-|P
+Security|MACsec policy|MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay|P|P|?|P|P|P|P|V
+Security|MACsec forwarding|Key rollover, peer fallback, encrypted packet counters, replay drops and line rate|H|H|?|H|H|H|H|P
+Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|?|P|P|?|V
+Security|Remote access|PPP, L2TP, SSL, user pools, split routing, accounting and policy|P|P|C|-|P|-|-|V
+Security|WireGuard|Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive|-|-|-|-|-|-|?|V
+Security|OpenVPN and SSTP|Client/server, pool, PKI references, transport and tunnel options|-|-|-|-|-|-|-|V
+Security|TrustSec|SGT classification, exchange, inline tagging, SGACL and counters|H|H|C|H|?|?|-|-
+Access|PPPoE and subscribers|Server/client, discovery, session limits, virtual template, RADIUS and accounting|V|P|C|?|P|?|?|V
+Access|BNG and service policies|Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting|P|P|?|?|P|?|-|P
+QoS|Classification|Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata|P|P|C|P|P|P|P|V
+QoS|Marking and trust|DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation|P|P|C|P|P|P|P|V
+QoS|Policing|Single/two rate, burst, units, color actions, counters and service hierarchy|P|P|C|P|P|P|P|V
+QoS|Shaping and scheduling|Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness|P|P|C|P|P|P|P|V
+QoS|Buffers and WRED|Pool allocation, headroom, thresholds, ECN, color profiles and microbursts|H|H|H|H|H|H|H|P
+QoS|Lossless Ethernet|PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss|?|H|?|H|H|H|H|?
+QoS|TCAM and hardware profiles|Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion|H|H|?|H|H|H|H|-
+SD-WAN|Mode and onboarding|Controller mode, bootstrap, identity, system IP, site, organization and certificates|-|-|C|-|-|-|-|-
+SD-WAN|Controller connections|Manager, Controller, Validator, preferences, affinity and control connection state|-|-|C|-|-|-|-|-
+SD-WAN|Transport VPN|VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict|-|-|C|-|-|-|-|-
+SD-WAN|Management VPN|VPN 512, management VRF, DNS, default route, SSH source and reachability|-|-|C|-|-|-|-|-
+SD-WAN|Service VPNs|Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export|-|-|C|-|-|-|-|-
+SD-WAN|OMP|vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution|-|-|C|-|-|-|-|-
+SD-WAN|TLOC extension|Physical and virtual extension, loopback transport, redundancy and path selection|-|-|C|-|-|-|-|-
+SD-WAN|Overlay BFD|Color timers, app route probes, loss, jitter, latency and tunnel failure|-|-|C|-|-|-|-|-
+SD-WAN|Application-aware routing|SLA classes, app lists, preferred colors, fallback, loss and restoration|-|-|C|-|-|-|-|-
+SD-WAN|Central control policy|Site/TLOC/prefix/VPN lists, sequence, direction, default action and activation|-|-|C|-|-|-|-|-
+SD-WAN|Central data policy|Service chaining, DIA, next-hop, DSCP, cflowd, topology and policy counters|-|-|C|-|-|-|-|-
+SD-WAN|Localized policy|Route policy, local ACL, QoS, object references and attachment|-|-|C|-|-|-|-|-
+SD-WAN|Device and feature templates|Variables, defaults, CLI add-on, preview, attach, rollback and drift|-|-|C|-|-|-|-|-
+SD-WAN|Configuration groups|Feature profiles, variable precedence, associated devices and deploy validation|-|-|C|-|-|-|-|-
+SD-WAN|Cloud and security integration|SIG, cloud on-ramp, tunnel services, tracker failover and entitlement|-|-|C|-|-|-|-|-
+SD-WAN|Redundancy and topology|Hub/spoke, regional, multitenant, service insertion, site failover and isolation|-|-|C|-|-|-|-|-
+Platform|NX-OS feature activation|Feature dependencies, licensing, feature-set, VDC scope and removal ordering|-|-|-|V|-|-|-|-
+Platform|IOS XR hierarchy|Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model|-|-|-|-|V|-|-|-
+Platform|EOS extensions|Daemon config, aliases, extensions, management API transport and config sessions|-|-|-|-|-|V|-|-
+Platform|SONiC persistence|CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified|-|-|-|-|-|-|V|-
+Platform|SONiC ASIC namespaces|Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization|-|-|-|-|-|-|H|-
+Platform|VyOS configuration tree|Set/delete, show commands, config.boot, groups, commit-confirm and rollback|-|-|-|-|-|-|-|V
+Platform|VyOS VPP|Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation|-|-|-|-|-|-|-|P
+Scale|Device resource behavior|TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion|H|H|H|H|H|H|H|P
+Scale|Failure and upgrade behavior|Boot order, concurrent management, failover, restart, rollback and route convergence|P|P|C|P|P|P|P|P

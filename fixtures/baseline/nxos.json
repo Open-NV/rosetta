@@ -1,0 +1,217 @@
+{
+  "nxos-access-port": {
+    "native_sha256": "964f29f4f575afa260956f2e13a35ec84941441911f1c7d168d6c5979ac4ea92",
+    "statements": 6,
+    "syntax_sha256": "43bfdfb550b4bdbcb33d6ae7df83d7c8ba4123c12a5d099bc3cb272282bb4b2e",
+    "typed": null
+  },
+  "nxos-bgp-feature": {
+    "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
+    "statements": 7,
+    "syntax_sha256": "e5c0cf76821e5f58bca16fe613ba7b5ca7852087691892550d3dd5c8bbda0518",
+    "typed": null
+  },
+  "nxos-bgp-vrf-neighbor": {
+    "native_sha256": "1da07ee780e51a70b01e59da78f101c734eec9a135604619959bfff79b279576",
+    "statements": 7,
+    "syntax_sha256": "309e9985191d90b031c6f2efaf445608df52eac93986eb55907d3980e54ae91d",
+    "typed": null
+  },
+  "nxos-dhcp-relay": {
+    "native_sha256": "3336ab93f819edef2cf576282688ff50d1d813195933a66488c1c4fa8b27ff0f",
+    "statements": 3,
+    "syntax_sha256": "da50769c2e22dc97020840281f8bd77df0d5975f14e85382d1335ec5f6ed95ae",
+    "typed": null
+  },
+  "nxos-dhcp-snooping": {
+    "native_sha256": "d068b4eb0860d3b6c4be118b1a0f68d56b6e2a2ea75b41b72e5e03b1b0ec2f3e",
+    "statements": 5,
+    "syntax_sha256": "b5b6fc3ab5040ba98ade6dec45953e50e026b96988740710a3d6c6da3763099d",
+    "typed": null
+  },
+  "nxos-dot1x-authenticator": {
+    "native_sha256": "37db0e8bd00288c01eb8250f7cf96ce83c29e8dbc0a223631530eecc3f0dc842",
+    "statements": 4,
+    "syntax_sha256": "6ad740fc194a351a8b978070e0d633ec07bb217853190beeddbb1f707afa3e0c",
+    "typed": null
+  },
+  "nxos-dot1x-host-mode": {
+    "native_sha256": "264d407f51f70951bcbe3dd037ee3753f4b92dd9767201031fc626003f3ed851",
+    "statements": 2,
+    "syntax_sha256": "7e491ffb6e9586ab545aa6ffa4d494cb9464113eb527bf9475125b8fc6682a80",
+    "typed": null
+  },
+  "nxos-lacp-port-channel": {
+    "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
+    "statements": 7,
+    "syntax_sha256": "fbfde294a0b2a36f971359cd04f60018578cd92155fcf476ec4f550d81873b19",
+    "typed": null
+  },
+  "nxos-macsec-enable": {
+    "native_sha256": "003b8768b0b20b1e67dd20fbdb3cba7686ab92b0cae826fa4aab57dc01e02240",
+    "statements": 7,
+    "syntax_sha256": "0b2aabd36efb235ad53b157e665eb86d5dc45faf6304829775c7026cddb5a1ed",
+    "typed": null
+  },
+  "nxos-macsec-interface": {
+    "native_sha256": "0bc78c5631eb096f2d2f465f2744c78be357360308f4d8ddbde0a2b4693813cf",
+    "statements": 2,
+    "syntax_sha256": "8266411fe7ef2923371d17d6a53a020e517234a5b920f9cdc12678006f0ec5c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-MACSEC"
+                },
+                "name": "Ethernet1/20"
+              },
+              "name": "Ethernet1/20"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-macsec-keychain-rotation": {
+    "native_sha256": "16fd4daac936d8236943e9878bf82cc9331dde92cfd9340caf4889b48e7c0822",
+    "statements": 5,
+    "syntax_sha256": "83c4be273d22f6632ad1fc84dd7a55de9bc866d118770e0e6818076c10f34054",
+    "typed": null
+  },
+  "nxos-macsec-policy-must-secure": {
+    "native_sha256": "50c0f017047a5a2d32b13e03ff176bd960c8a981e359005ad9232e11e9c69c99",
+    "statements": 3,
+    "syntax_sha256": "de868d28a59d8995018df18992f575782ba74289b5fbb4c319ad68ebe138a25c",
+    "typed": null
+  },
+  "nxos-macsec-policy-should-secure": {
+    "native_sha256": "bae39515dc71398311e2eb28596c6fd6ec22f31aa9a76aecb7edac07e53bcb44",
+    "statements": 4,
+    "syntax_sha256": "8a4eb7d2a0ca689b92d668d25b6a19515dd17e0d569be6f0228c69f852b52f79",
+    "typed": null
+  },
+  "nxos-macsec-port-channel-member": {
+    "native_sha256": "6c45d775b8fc78d4318c44685f138e5a7edfd470e9a0bfd3383e2165919b85a9",
+    "statements": 3,
+    "syntax_sha256": "cf8589044e0aeb5026fe2656e8c05aaf80b22b3c223dd6c06baa3029f6f653e9",
+    "typed": null
+  },
+  "nxos-ntp-server": {
+    "native_sha256": "1576ccc4af42b86a0767adc91b3357bb9a9400beb5bae16e4ac953c29490c9b4",
+    "statements": 1,
+    "syntax_sha256": "0f851e9b7144cf11315045422bbef42dfdb42903bcd61f8b58d56a5fa5f9e174",
+    "typed": null
+  },
+  "nxos-ospf-feature": {
+    "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
+    "statements": 5,
+    "syntax_sha256": "f0672528692884c922c2dec95b0c6d0edb0ce50b05587efc131c29ea158c582c",
+    "typed": null
+  },
+  "nxos-routed-port": {
+    "native_sha256": "ccc375d5e8e016b3aae50986926a68b8d611fceaf7321cef882e0733368f51b7",
+    "statements": 4,
+    "syntax_sha256": "a0b2e51414267d5893767378675f93ea276ab0ce0be84ed84a0d0b07572371da",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-snmp-community": {
+    "native_sha256": "b44b429e64004872c4c263942f76118c78a23bca5f833652264ee22ea1cd986f",
+    "statements": 1,
+    "syntax_sha256": "93494d187e74fb721839bf99204dff39fbe17395c7515b0ef3cd17edbd5d9f8a",
+    "typed": null
+  },
+  "nxos-snmpv3-user": {
+    "native_sha256": "c0145c6b775c0a3315b88f00ebf0312ae174e0f0f3f92766d62fea49b6895381",
+    "statements": 1,
+    "syntax_sha256": "e1874b6faf2e3fa8797f42b59e7b095e1816138ce940ca1f5aa0c21dd1e31da9",
+    "typed": null
+  },
+  "nxos-syslog-server": {
+    "native_sha256": "2248cc97b3a811f990a223ac9ed5a306fdf28e530f6f35bf344089d4d0031330",
+    "statements": 1,
+    "syntax_sha256": "cd0725206fd5405b4eff3290a45b80b8ced408682eba80b9afdf64553c942ad4",
+    "typed": null
+  },
+  "nxos-telemetry-destination": {
+    "native_sha256": "7847b7dc4f2da4ca6ff8ddad4d6d0c7736c3c0f21aaa531bf3b541ac17f49912",
+    "statements": 4,
+    "syntax_sha256": "c5cb0b3feedcf8550ff537a5f41064949e3e4e435551f89233cae783b685c2b2",
+    "typed": null
+  },
+  "nxos-telemetry-sensor": {
+    "native_sha256": "755391d8f061ba099799e0938e7592705622eef4e72b8504e4ff0ae4636aade9",
+    "statements": 4,
+    "syntax_sha256": "72147303b47ba86c6a908ccbc753a634c73600c6275d2cfa9e4dd791682b9ff7",
+    "typed": null
+  },
+  "nxos-telemetry-subscription": {
+    "native_sha256": "689e761c3c39aba21e386a3d82eca1dbc3194037eeb57649ff8ea1311aa38f07",
+    "statements": 4,
+    "syntax_sha256": "f7198391f967c0e10961f1586d774339dff0807252015d645bf78c956601c1c2",
+    "typed": null
+  },
+  "nxos-trunk-port": {
+    "native_sha256": "bb8428365415a6a8c0e4f5592ba9ff37ac5b98b9255de3cbba0b4b50ad82fdf5",
+    "statements": 5,
+    "syntax_sha256": "6806b122a3f513a3048046713b7199a24d218787115c880ffa8655b106c1bd26",
+    "typed": null
+  },
+  "nxos-vlan-acl": {
+    "native_sha256": "b6abde89bb93e69ea3aa024c4172b764dd1e5558a910272ea7763428fd4d0da8",
+    "statements": 5,
+    "syntax_sha256": "da5ce929f4c1409e05479e643c3a31dad279eef9d2af2951daa73418b12166ef",
+    "typed": null
+  },
+  "nxos-vlan-interface-feature": {
+    "native_sha256": "e77f47546a75fb7127885d13d084569d2bfbf9647811f075f8aff289fa1c4541",
+    "statements": 6,
+    "syntax_sha256": "58dd60594dd081447dcece37da49fc141684e7ecdf06202b5111ebb5ae080398",
+    "typed": null
+  },
+  "nxos-vlan-svi": {
+    "native_sha256": "ef6f0e6872c1dd0f286bb25566f34fa45a7edfd40102be3956757f8e612de89e",
+    "statements": 7,
+    "syntax_sha256": "58fba7c76c0e094206ad35b4c90155814db4d438892e1f0a99feddad1aa893b9",
+    "typed": null
+  },
+  "nxos-vlan-trunk-allowed": {
+    "native_sha256": "fb8305517e5f4f5f1f3a3f5d735467a4c645902adb3a5baa0b25917e42fb8e6f",
+    "statements": 4,
+    "syntax_sha256": "5ccc44c64c2b3b30b815ebfa94da05aaba62382ff758de8aed6671d479719dee",
+    "typed": null
+  },
+  "nxos-vpc-domain": {
+    "native_sha256": "5ee7c68bec00b26e4eb939dfca64a5843c7c0714bb283b121a148690cfecb689",
+    "statements": 7,
+    "syntax_sha256": "d08d774ad3e3539fd6f89a20c8a3674b020c704c668aa43eeb824c35e122ea8e",
+    "typed": null
+  },
+  "nxos-vrf-definition": {
+    "native_sha256": "8ac6401caa31e6cb40513c82de0b56dd8ff933d76dbd6735a18d288a27546683",
+    "statements": 2,
+    "syntax_sha256": "1e828385691a4aa3034792f5848d6f1dcc9d119b5caa8957e8c54268cde78ad8",
+    "typed": null
+  }
+}

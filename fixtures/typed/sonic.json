@@ -1,0 +1,561 @@
+[
+  {
+    "id": "macsec-binding",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB-MACSEC\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "macsec": {
+                  "policy": "LAB-MACSEC"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-edge-01",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"edge-01\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "edge-01"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-SITE2",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"SITE2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "SITE2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "hostname-a9",
+    "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"a9\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "hostname": "a9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-4",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "192.0.2.123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ntp-6",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"2001:db8::123\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-server": [
+              "2001:db8::123"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-1500",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"mtu\": \"1500\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "mtu": 1500
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"mtu\": \"9000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "mtu": 9000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "mtu-9216",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"mtu\": \"9216\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "mtu": 9216
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-0",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Lab transit uplink\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "description": "Lab transit uplink"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-1",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"EDGE_to_CORE-02\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "description": "EDGE_to_CORE-02"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "description-2",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"description\": \"Transit: rack A / patch 7\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "description": "Transit: rack A / patch 7"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "enabled-false",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"down\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "enabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "enabled-true",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "enabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-24",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|192.0.2.1/24\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "address": [
+                  "192.0.2.1/24"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-31",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|198.51.100.0/31\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "address": [
+                  "198.51.100.0/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-32",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|203.0.113.8/32\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "address": [
+                  "203.0.113.8/32"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-64",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|2001:db8:1::1/64\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "address": [
+                  "2001:db8:1::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "address-127",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {},\n    \"Ethernet0|2001:db8::/127\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "address": [
+                  "2001:db8::/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet0\": {\n      \"vrf_name\": \"VrfBlue\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "vrf": "VrfBlue"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vlan-10",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan10\": {\n      \"alias\": \"LAB_10\",\n      \"vlanid\": \"10\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 10,
+              "config": {
+                "vlan-id": 10,
+                "name": "LAB_10"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vlan-110",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan110\": {\n      \"alias\": \"LAB_110\",\n      \"vlanid\": \"110\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 110,
+              "config": {
+                "vlan-id": 110,
+                "name": "LAB_110"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vlan-4094",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan4094\": {\n      \"alias\": \"LAB_4094\",\n      \"vlanid\": \"4094\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 4094,
+              "config": {
+                "vlan-id": 4094,
+                "name": "LAB_4094"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-0",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"0.0.0.0/0\": {\n      \"nexthop\": \"192.0.2.1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "0.0.0.0/0",
+              "next-hop": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-1",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"nexthop\": \"198.51.100.254\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "198.51.100.254"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-2",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"::/0\": {\n      \"nexthop\": \"2001:db8::1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "::/0",
+              "next-hop": "2001:db8::1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-3",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"2001:db8:1::/64\": {\n      \"nexthop\": \"2001:db8::2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "2001:db8:1::/64",
+              "next-hop": "2001:db8::2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-0",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.10\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|192.0.2.2\": {\n      \"asn\": \"64513\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-1",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"4200000000\",\n      \"router_id\": \"192.0.2.10\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8::2\": {\n      \"asn\": \"4200000001\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 4200000000,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8::2",
+                "config": {
+                  "remote-as": 4200000001
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "bgp-2",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.10\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|203.0.113.99\": {\n      \"asn\": \"64512\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.10"
+            },
+            "neighbor": [
+              {
+                "address": "203.0.113.99",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+]

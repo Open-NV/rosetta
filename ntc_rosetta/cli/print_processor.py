@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 import json
 
 import click
@@ -5,7 +6,7 @@ import click
 from ntc_rosetta import get_driver
 from ntc_rosetta.yang import get_data_model
 
-from yangify import linter
+from ntc_rosetta._vendor.yangify import linter
 
 
 @click.command("print-parser")

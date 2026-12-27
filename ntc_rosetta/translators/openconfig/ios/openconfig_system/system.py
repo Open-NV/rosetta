@@ -1,8 +1,9 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 import re
 
 from ntc_rosetta.helpers.ios import HASH_MAP
 
-from yangify.translator import Translator, TranslatorData
+from ntc_rosetta._vendor.yangify.translator import Translator, TranslatorData
 
 from yangson.exceptions import InstanceValueError, UnexpectedInput
 

@@ -1,0 +1,222 @@
+{
+  "ios-aaa-radius-server": {
+    "native_sha256": "552837d34b4c7b8646ea3e0c5ddc73e530b6f4046733edc7bc126daf60f4fd49",
+    "statements": 4,
+    "syntax_sha256": "ab71ca04e0f078bfe503f07c0316080d324e9c9eb9fafaf235515c8db52d3e8c",
+    "typed": null
+  },
+  "ios-access-port": {
+    "native_sha256": "3b4340644039c31b63bfa5e9ae43a85be26a41a36b0ef9108ce702560824adb5",
+    "statements": 5,
+    "syntax_sha256": "4a71e10fbb7f62f49571a7638ae39687718a1a5e6513215088710ec1f14ab0ee",
+    "typed": null
+  },
+  "ios-archive-config": {
+    "native_sha256": "d8ec03d13ae8c0272c0a67f8f03daaa2e964ba9dc877a80a175f98ab855b55f5",
+    "statements": 4,
+    "syntax_sha256": "c89b537a0cc0aa07538535a77608ff17026c470efb27e4be1d23eae4cf3fd3ea",
+    "typed": null
+  },
+  "ios-bgp-default-originate": {
+    "native_sha256": "836e7309bfae382aeccfb989187f302add65870d8275b2c3663302f6aad284ec",
+    "statements": 3,
+    "syntax_sha256": "94df767ceaae9299512147d70a269c63d4f336e03b524c0c6ce0e5621477709b",
+    "typed": null
+  },
+  "ios-bgp-peer-af": {
+    "native_sha256": "235e63c0ec91a8119d90c4b9a8c353bd0aa91dfdc9709ff84b979b7b129bc786",
+    "statements": 8,
+    "syntax_sha256": "44d716ae64e954ca15bc315b33dfb3d5034e896741a586b37465cd666661911e",
+    "typed": null
+  },
+  "ios-bgp-route-map-in": {
+    "native_sha256": "2297f392c8da8bdae7cef3a4868edc742b7077245029476ec219037011545a40",
+    "statements": 2,
+    "syntax_sha256": "2b7c666855bc72812b2af9b79811449a15ebd838662127f49767e0e8958136bd",
+    "typed": null
+  },
+  "ios-dhcp-pool": {
+    "native_sha256": "345335c558cfcff7505a779c7ebe5f26019fa75be69f35c2985b64e87d7da470",
+    "statements": 5,
+    "syntax_sha256": "7bc5895b0bb6fc50db229d324ab74db24631c67bf07ab2d8e2d896dbd5cc2e1e",
+    "typed": null
+  },
+  "ios-dhcp-pool-option": {
+    "native_sha256": "c38035cf87ecb1028af3a24d9eed8493a6a020a4748c6ca0f235a05c21b855e9",
+    "statements": 4,
+    "syntax_sha256": "f3d4b5d72747717d6009f9cbc22d63de9a7d625084b07ee2f50bcfae16b3bcff",
+    "typed": null
+  },
+  "ios-dhcp-relay": {
+    "native_sha256": "f42db2f38037617bca1006d89bbe592d4dee4599feaa8efacc2d576a7c148e1d",
+    "statements": 2,
+    "syntax_sha256": "4add3d71e0d1757e89dbfe90cee5548adab41b964f7c2b406d7d9d4a9ab0ddce",
+    "typed": null
+  },
+  "ios-dot1x-authenticator": {
+    "native_sha256": "c19fd762792ee9c1a16f10fe4400376945d5124d519467ae9331102806eda15b",
+    "statements": 4,
+    "syntax_sha256": "24b5347713d8d43ecc065e870a9aa86ae3e0ef945baaa3eeab178e02c5afd49e",
+    "typed": null
+  },
+  "ios-interface-logging": {
+    "native_sha256": "396854334339402197cd78e9c42b6938d60aa6d83976d4c483854d745b5e4cbd",
+    "statements": 2,
+    "syntax_sha256": "e42482d4215c1faaa3aeb96309fc645fd6cfc0253a63e4e8c455089c3f0729ed",
+    "typed": null
+  },
+  "ios-ip-sla-icmp": {
+    "native_sha256": "925f30c85daf13c3dd98a67b7342e4313d22f879434b9da867db3faf0d7827a3",
+    "statements": 3,
+    "syntax_sha256": "fb8a1ae1b111be2be5c8a9533ba46a2148f5bd1ba9d0bff2d93b072eade2589d",
+    "typed": null
+  },
+  "ios-ipv4-prefix-list": {
+    "native_sha256": "684ff67fa99bf3e45764331ebf93c9320f3abb4bb4b6987db408391f6c79ca00",
+    "statements": 1,
+    "syntax_sha256": "efd7c3a48dd3e493a185072cebce28567b5f326c22bfc6dd151376af16d8a4a0",
+    "typed": null
+  },
+  "ios-ipv6-acl": {
+    "native_sha256": "26219c81a917a6d8b62c9f35b2e288ff787cf053a218049d4c702052484b18a7",
+    "statements": 3,
+    "syntax_sha256": "27139e66ede1eacdfd3d627f5995e14da7b74d67ae25c10d933cc7b0c067af8b",
+    "typed": null
+  },
+  "ios-ipv6-interface": {
+    "native_sha256": "c3b907cf30d479e2688a00dddea7a254d9ba888f798731834c9eb0d77c1b3d3c",
+    "statements": 4,
+    "syntax_sha256": "6ac03de6cd54414ae72ad2275de8e7076cc30513dfe2d5999043016c8af21331",
+    "typed": null
+  },
+  "ios-lacp-port-channel": {
+    "native_sha256": "6a541f3f457fa4469d8703cc922e736fca068568611e8d76e9c456001062f220",
+    "statements": 6,
+    "syntax_sha256": "f9760ca5f034901e89b1aa5a02a1fe9c278184d767b00ffd598666b279c3ebaf",
+    "typed": null
+  },
+  "ios-mab-access-port": {
+    "native_sha256": "481c739a6fc3ee6ddc987efda33f9b391a199a9fce68f9753d36b094ac4e63b1",
+    "statements": 3,
+    "syntax_sha256": "c2b6e920873ca3dc5218ff20fbfb3b3a754e2d14b6eadfb36ed561b3613d4390",
+    "typed": null
+  },
+  "ios-named-extended-acl": {
+    "native_sha256": "fbf1967baaf72672f3a63d2e2553a6a8fcaa6e2a2c84e0357fc1793ecc96f2cd",
+    "statements": 3,
+    "syntax_sha256": "2fe95b341263041397426e87d687982f5afc37c4920b288f9ef7becee6375f4d",
+    "typed": null
+  },
+  "ios-named-standard-acl": {
+    "native_sha256": "a33193df6a03849fa3d1b4ac2e39dd0ac894642a6e4c7b7f04f2092169854540",
+    "statements": 3,
+    "syntax_sha256": "1732cf52d6384650f7c0ca91028e60f1b662be5ba5563cacdf732b44058ae242",
+    "typed": null
+  },
+  "ios-netflow-interface-attach": {
+    "native_sha256": "b2a7e2b0f58f070370fd2e808c6bd64afb449e01a2242537f73152c110ef5b86",
+    "statements": 2,
+    "syntax_sha256": "a569402582387cc97b43d40fec9653b61df416d0855a95925a59684786e1ac24",
+    "typed": null
+  },
+  "ios-netflow-record-monitor": {
+    "native_sha256": "7cf36dfb7d0d8be0d869d49693f1b8633c91c7bc71efb325ed5020254e26fe81",
+    "statements": 8,
+    "syntax_sha256": "e0fb53450541233075da86c30030fd4571ea4fcae2fbbe5c7323ac6b1f7be104",
+    "typed": null
+  },
+  "ios-netflow-v9-exporter": {
+    "native_sha256": "50135ba11f4627f598791f637f6000fc752667cb3f856d04c4558d9e45686051",
+    "statements": 5,
+    "syntax_sha256": "21d62a618dd9dcaaa199a2690a2adb876661f20efd70715661fcae889022b7af",
+    "typed": null
+  },
+  "ios-ntp-server": {
+    "native_sha256": "7a5646572f0d1e7a946e511f45009839ddfb44c8aa0bfe159653fea986f7481a",
+    "statements": 1,
+    "syntax_sha256": "9df52085032e5fd8451974b92d89b2f7a68cc1205f0a97b6c858a2aa40b45895",
+    "typed": null
+  },
+  "ios-ospf-area": {
+    "native_sha256": "f975df1847895c21ef096147f77c8cb8f8ebd2160d2af2cfac1347684a0dc9fd",
+    "statements": 5,
+    "syntax_sha256": "f3f6836687d667d965899aaabde3dbe2fc06695e728e6629b99409df0c11d2a0",
+    "typed": null
+  },
+  "ios-ospf-passive-interface": {
+    "native_sha256": "e07721c95e533d52d0cdb72b175c44100b3fc3e68ac918cf0b8ce8f541e7017e",
+    "statements": 3,
+    "syntax_sha256": "dc00c45491bb4fd8883d171d512c6dcc24ea712b6ea10acb6d1504ec53ea1a54",
+    "typed": null
+  },
+  "ios-route-map-prefix-match": {
+    "native_sha256": "92a0a1b30a861776372101fba9d73256021dedfc125e8d6c7aa7fb350592159d",
+    "statements": 4,
+    "syntax_sha256": "39933829e3451dac36f1a4ea22a774d58e722f36cf6107f2c7da58c88920726d",
+    "typed": null
+  },
+  "ios-snmp-location-contact": {
+    "native_sha256": "3512ee8e2138cc5eefc8a75c44e04afad04b62093056464bdfca2869445e448e",
+    "statements": 2,
+    "syntax_sha256": "456cffc399973163cb1c9770cf6e4e0b747581b791e39ff0c407019db1c4b626",
+    "typed": null
+  },
+  "ios-static-route": {
+    "native_sha256": "9bb4936ad13fb152263db1ac1d27baae25aa59226f4f6c2ea214092e4c9a24df",
+    "statements": 1,
+    "syntax_sha256": "caaf16cbd3199f6c024bbc0ce6248bebdb9e7bb2ca75b627742279f249ba41b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "10.20.0.0/16"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-syslog-host": {
+    "native_sha256": "080088465caba51d46be9d56f222cd676bfae94ab3b1ea7d7ab335b572696bbb",
+    "statements": 3,
+    "syntax_sha256": "55cc9b700a1bec8f4449fb4bda7b0a29862306b7c917f166ba890f3512fdf821",
+    "typed": null
+  },
+  "ios-vlan-svi": {
+    "native_sha256": "0daff26928b7df01cafb83dd3cc7bc7a316db381cdd0d55e5718a969228f8337",
+    "statements": 6,
+    "syntax_sha256": "5fac3cd5fe7c1a25ef4f8c05a3996353efd5297d413acc9f381868a08f26d26c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "Lab user gateway",
+                "enabled": true,
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-USERS",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,341 @@
+"""Strict, conservative projection of native statements onto the OpenNV model."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from ipaddress import ip_interface
+
+from .macsec import parse_binding
+from .model import ROOT, ConfigError, ip, validate
+from .native import inspect
+
+
+def number(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,10}", value):
+        raise ConfigError("Expected an unsigned decimal number")
+    return int(value)
+
+
+def assign(mapping, key, value):
+    if key in mapping and mapping[key] != value:
+        raise ConfigError(f"Conflicting values for {key}")
+    mapping[key] = value
+
+
+def append(mapping, key, value):
+    rows = mapping.setdefault(key, [])
+    if value in rows:
+        raise ConfigError(f"Duplicate {key}")
+    rows.append(value)
+
+
+@dataclass
+class Projection:
+    platform: str
+    system: dict = field(default_factory=dict)
+    interfaces: dict = field(default_factory=dict)
+    vlans: dict = field(default_factory=dict)
+    wan: dict = field(default_factory=dict)
+    routes: list = field(default_factory=list)
+    bgp: dict = field(default_factory=dict)
+    peers: dict = field(default_factory=dict)
+
+    def interface(self, name):
+        return self.interfaces.setdefault(name, {"name": name})
+
+    def vlan(self, vid):
+        key = number(vid)
+        return self.vlans.setdefault(key, {"vlan-id": key})
+
+    def route(self, prefix, hop):
+        self.routes.append({"prefix": ip(prefix, "network"), "next-hop": ip(hop)})
+
+    def data(self):
+        device = {}
+        if self.system:
+            device["system"] = {"config": self.system}
+        if self.wan:
+            device["sd-wan"] = {"config": self.wan}
+        for key, parent, items, leaf in [
+            ("interface", "interfaces", self.interfaces, "name"),
+            ("vlan", "vlans", self.vlans, "vlan-id"),
+        ]:
+            if items:
+                device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
+        if self.routes:
+            device["routing"] = {"static-route": self.routes}
+        if self.bgp or self.peers:
+            bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.peers:
+                bgp["neighbor"] = [
+                    {"address": n, "config": {"remote-as": a}} for n, a in self.peers.items()
+                ]
+        return validate({ROOT: device})
+
+    def cli(self, s):
+        line = s.command
+        os = self.platform
+        xr = os == "iosxr"
+        legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if not s.parents:
+            if m := re.fullmatch(r"hostname (\S+)", line):
+                if os == "iosxe_sdwan":
+                    return False
+                assign(self.system, "hostname", m[1])
+            elif m := re.fullmatch(r"interface (\S+)", line):
+                self.interface(m[1])
+            elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
+                self.vlan(m[1])
+            elif (m := re.fullmatch(r"ntp server (\S+)", line)) and not xr:
+                append(self.system, "ntp-server", ip(m[1]))
+            elif m := re.fullmatch(r"router bgp (\d+)", line):
+                assign(self.bgp, "local-as", number(m[1]))
+            elif legacy and (m := re.fullmatch(r"ip route (\S+) (\S+) (\S+)", line)):
+                self.route(f"{m[1]}/{m[2]}", m[3])
+            elif not xr and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line)):
+                if legacy and m[1] == "ip":
+                    return False
+                self.route(ip(m[2], "network", 6 if m[1] == "ipv6" else 4), m[3])
+            elif os == "iosxe_sdwan" and line == "system":
+                return True
+            elif xr and line in {"ntp", "router static"}:
+                return True
+            else:
+                return False
+            return True
+        parent = s.parents[0]
+        if (
+            len(s.parents) == 1
+            and parent.startswith("interface ")
+            and parent[10:] in self.interfaces
+        ):
+            cfg = self.interfaces[parent[10:]]
+            if binding := parse_binding(os, line):
+                for k, v in binding.items():
+                    assign(cfg.setdefault("macsec", {}), k, v)
+            elif line.startswith("description "):
+                assign(cfg, "description", line[12:])
+            elif line in {"shutdown", "no shutdown"}:
+                assign(cfg, "enabled", line == "no shutdown")
+            elif m := re.fullmatch(r"mtu (\d+)", line):
+                assign(cfg, "mtu", number(m[1]))
+            elif line in {"switchport", "no switchport"} and not xr:
+                assign(cfg, "routed", line == "no switchport")
+            elif not xr and (m := re.fullmatch(r"switchport mode (access|trunk)", line)):
+                assign(cfg, "mode", m[1])
+            elif not xr and (m := re.fullmatch(r"switchport access vlan (\d+)", line)):
+                assign(cfg, "access-vlan", number(m[1]))
+            elif m := re.fullmatch(
+                r"(ip vrf forwarding|vrf forwarding|vrf member|vrf) (\S+)", line
+            ):
+                valid = {
+                    "ios": ("ip vrf forwarding", "vrf forwarding"),
+                    "iosxe": ("ip vrf forwarding", "vrf forwarding"),
+                    "iosxe_sdwan": ("vrf forwarding",),
+                    "nxos": ("vrf member",),
+                }.get(os, ("vrf",))
+                if m[1] not in valid:
+                    return False
+                assign(cfg, "vrf", m[2])
+            elif m := re.fullmatch(
+                r"(ip|ipv4|ipv6) address (\S+)(?: (\d+\.\d+\.\d+\.\d+))?( secondary)?", line
+            ):
+                family = 6 if m[1] == "ipv6" else 4
+                if family == 4:
+                    if (
+                        (m[1] == "ipv4") != xr
+                        or (legacy and not m[3])
+                        or (not legacy and not xr and m[3])
+                    ):
+                        return False
+                    prior = any(ip_interface(a).version == 4 for a in cfg.get("address", []))
+                    if prior != bool(m[4]):
+                        raise ConfigError("Missing or ambiguous primary IPv4 address")
+                elif m[3] or m[4]:
+                    return False
+                addr = m[2] if not m[3] else f"{m[2]}/{m[3]}"
+                if "/" not in addr:
+                    return False
+                append(cfg, "address", ip(addr, "interface", family))
+            else:
+                return False
+            return True
+        if (
+            len(s.parents) == 1
+            and (m := re.fullmatch(r"vlan (\d+)", parent))
+            and number(m[1]) in self.vlans
+            and line.startswith("name ")
+        ):
+            assign(self.vlan(m[1]), "name", line[5:])
+            return True
+        if os == "iosxe_sdwan" and s.parents == ("system",):
+            if m := re.fullmatch(r"(host-name|system-ip|site-id|organization-name) (.+)", line):
+                key, val = m.groups()
+                if key == "host-name":
+                    assign(self.system, "hostname", val)
+                else:
+                    assign(self.wan, key, number(val) if key == "site-id" else val)
+                return True
+        if xr and s.parents == ("ntp",) and (m := re.fullmatch(r"server (\S+)", line)):
+            append(self.system, "ntp-server", ip(m[1]))
+            return True
+        if xr and parent == "router static":
+            if len(s.parents) == 1 and line in {
+                "address-family ipv4 unicast",
+                "address-family ipv6 unicast",
+            }:
+                return True
+            if len(s.parents) == 2 and (m := re.fullmatch(r"([a-fA-F0-9:.]+/\d+) (\S+)", line)):
+                af = s.parents[1]
+                if af not in {"address-family ipv4 unicast", "address-family ipv6 unicast"}:
+                    return False
+                self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
+                return True
+        if re.fullmatch(r"router bgp \d+", parent):
+            if len(s.parents) == 1:
+                if m := re.fullmatch(r"(bgp )?router-id (\S+)", line):
+                    if bool(m[1]) != (legacy or xr):
+                        return False
+                    assign(self.bgp, "router-id", ip(m[2], family=4))
+                    return True
+                if not xr and (m := re.fullmatch(r"neighbor (\S+) remote-as (\d+)", line)):
+                    assign(self.peers, ip(m[1]), number(m[2]))
+                    return True
+                if os in {"iosxr", "nxos"} and re.fullmatch(r"neighbor \S+", line):
+                    peer = ip(line.split()[1])
+                    if peer not in self.peers:
+                        self.peers[peer] = None
+                    return True
+            if (
+                len(s.parents) == 2
+                and os in {"iosxr", "nxos"}
+                and (m := re.fullmatch(r"neighbor (\S+)", s.parents[1]))
+                and (a := re.fullmatch(r"remote-as (\d+)", line))
+            ):
+                peer = ip(m[1])
+                if self.peers.get(peer) is None:
+                    self.peers.pop(peer, None)
+                assign(self.peers, peer, number(a[1]))
+                return True
+        return False
+
+    def vyos(self, s):
+        match s.fields:
+            case ("set", "system", "host-name", name):
+                assign(self.system, "hostname", name)
+            case ("set", "service", "ntp", "server", server):
+                append(self.system, "ntp-server", ip(server))
+            case (
+                "set",
+                "protocols",
+                "static",
+                ("route" | "route6") as kind,
+                prefix,
+                "next-hop",
+                hop,
+            ):
+                self.route(ip(prefix, "network", 4 if kind == "route" else 6), hop)
+            case ("set", "protocols", "bgp", "system-as", asn):
+                assign(self.bgp, "local-as", number(asn))
+            case ("set", "protocols", "bgp", "parameters", "router-id", addr):
+                assign(self.bgp, "router-id", ip(addr, family=4))
+            case ("set", "protocols", "bgp", "neighbor", peer, "remote-as", asn):
+                assign(self.peers, ip(peer), number(asn))
+            case ("set", "interfaces", ("ethernet" | "loopback") as kind, name, *tail):
+                if (
+                    kind == "ethernet"
+                    and not re.fullmatch(r"(eth|lan)\d+", name)
+                    or kind == "loopback"
+                    and name != "lo"
+                ):
+                    return False
+                if len(tail) == 1 and tail[0] == "disable":
+                    assign(self.interface(name), "enabled", False)
+                elif len(tail) == 2 and tail[0] in {"description", "mtu", "vrf", "address"}:
+                    key, val = tail
+                    if key == "address":
+                        if "/" not in val:
+                            return False
+                        append(self.interface(name), key, ip(val, "interface"))
+                    else:
+                        assign(self.interface(name), key, number(val) if key == "mtu" else val)
+                else:
+                    return False
+            case _:
+                return False
+        return True
+
+    def sonic(self, s):
+        table = s.parents[0]
+        key = s.command
+        fields = s.fields
+        if not key:
+            return False
+        if table == "DEVICE_METADATA" and key == "localhost" and set(fields) == {"hostname"}:
+            assign(self.system, "hostname", fields["hostname"])
+        elif table == "NTP_SERVER" and not fields:
+            append(self.system, "ntp-server", ip(key))
+        elif (
+            table == "PORT"
+            and re.fullmatch("Ethernet[0-9]+", key)
+            and set(fields) <= {"description", "mtu", "admin_status", "macsec"}
+        ):
+            cfg = self.interface(key)
+            for name, val in fields.items():
+                if name == "macsec":
+                    assign(cfg, "macsec", {"policy": val})
+                elif name == "admin_status":
+                    if val not in ("up", "down"):
+                        raise ConfigError("Invalid port state")
+                    assign(cfg, "enabled", val == "up")
+                else:
+                    assign(cfg, name, number(val) if name == "mtu" else val)
+        elif table in {"INTERFACE", "LOOPBACK_INTERFACE"}:
+            name, sep, addr = key.partition("|")
+            if not re.fullmatch(
+                "Ethernet[0-9]+" if table == "INTERFACE" else "Loopback[0-9]+", name
+            ):
+                return False
+            if sep and not fields and "/" in addr:
+                append(self.interface(name), "address", ip(addr, "interface"))
+            elif not sep and set(fields) == {"vrf_name"}:
+                assign(self.interface(name), "vrf", fields["vrf_name"])
+            elif not sep and not fields:
+                self.interface(name)
+            else:
+                return False
+        elif table == "VLAN" and set(fields) in ({"vlanid"}, {"vlanid", "alias"}):
+            vid = fields["vlanid"]
+            if key != f"Vlan{number(vid)}":
+                raise ConfigError("Mismatched SONiC VLAN key")
+            cfg = self.vlan(vid)
+            if "alias" in fields:
+                assign(cfg, "name", fields["alias"])
+        elif table == "STATIC_ROUTE" and set(fields) == {"nexthop"}:
+            self.route(key, fields["nexthop"])
+        elif (
+            table == "BGP_GLOBALS"
+            and key == "default"
+            and "local_asn" in fields
+            and set(fields) <= {"local_asn", "router_id"}
+        ):
+            assign(self.bgp, "local-as", number(fields["local_asn"]))
+            if "router_id" in fields:
+                assign(self.bgp, "router-id", ip(fields["router_id"], family=4))
+        elif table == "BGP_NEIGHBOR" and set(fields) == {"asn"} and key.startswith("default|"):
+            assign(self.peers, ip(key[8:]), number(fields["asn"]))
+        else:
+            return False
+        return True
+
+
+def parse(platform, text):
+    snapshot = inspect(platform, text)
+    project = Projection(platform)
+    process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
+    for stmt in snapshot.statements:
+        if not process(stmt):
+            unit = "row" if platform == "sonic" else "line"
+            raise ConfigError(f"{platform} {unit} {stmt.index} is outside the typed profile")
+    return project.data()

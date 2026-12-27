@@ -1,0 +1,304 @@
+{
+  "eos-access-vlan": {
+    "native_sha256": "c62a78fd43d8b8d0e924b6361e6108edfb22839f13beab3fe212f4f655262bb1",
+    "statements": 6,
+    "syntax_sha256": "b76448939ae383124ffca872bf192301c0bfec71d17e37e0bf4cdd1d094fd1db",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "lab access port",
+                "mode": "access",
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-USERS",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-bgp-evpn": {
+    "native_sha256": "da695dc7f06cfda6334dc3eff2dc8a36ef00c4e1cbc47a64fedeba19b84ddb48",
+    "statements": 8,
+    "syntax_sha256": "1593ed47d27bf55152a3effa3ac546c8547bfd575d0daf325388d2872918d7b9",
+    "typed": null
+  },
+  "eos-bgp-ipv4-neighbor": {
+    "native_sha256": "a280ec6e9434e3f435f5631c28845aa7338720e8b00c942e2a0a6685b7457c40",
+    "statements": 6,
+    "syntax_sha256": "a21ab0adc634ba479178dcf566a908d03a958ec163686106b1d80ee5b8a2fdbd",
+    "typed": null
+  },
+  "eos-bgp-ipv6-neighbor": {
+    "native_sha256": "7cd86872b5727408cb8546b682059f3ff1bd060b7bccc4ef0bd832b5b5270821",
+    "statements": 5,
+    "syntax_sha256": "f6e1fcf9d8561000bf06069c2187546ad81abb623a9f7427876232a446af81af",
+    "typed": null
+  },
+  "eos-bgp-peer-group": {
+    "native_sha256": "64f8bfcf13cf1dd8316ba7329fac6bd5e091fe28fcaad0e72c831f52d1462a0e",
+    "statements": 7,
+    "syntax_sha256": "042a6a84a7b72f424d41ebe1f3e4da27cd6525237faae5553cd49e432d84b616",
+    "typed": null
+  },
+  "eos-ipv4-acl": {
+    "native_sha256": "e1b2e086feb598ef6a4a8a15aaaa5a2ec29694cf4e02218341db44143f2746a5",
+    "statements": 6,
+    "syntax_sha256": "d946b1bb95732b5b397ba4256c7363fe5053f1fd4a026bda22aadaa6c9c48051",
+    "typed": null
+  },
+  "eos-ipv6-acl": {
+    "native_sha256": "58413f73bac14c7fd2911a26e39907c379374e91515ab92c77a8fd8b70d77678",
+    "statements": 6,
+    "syntax_sha256": "560ccdc4591670e1b2639d68fd6fa3c36d8dc61ccaf155c67938cfd8d7464c19",
+    "typed": null
+  },
+  "eos-ipv6-svi": {
+    "native_sha256": "ccc9bdcfab9cf5e10e9f6d4780a3d99e82a868f738121d6bb23658e6916869bd",
+    "statements": 4,
+    "syntax_sha256": "f2873261423eb9b327c8a88b1c94de6a5f6b0eab51be4d2b1ad1326d181d2cc9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:130::1/64"
+                ],
+                "enabled": true,
+                "name": "Vlan130"
+              },
+              "name": "Vlan130"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-lldp": {
+    "native_sha256": "a067eeb2434e089d3c73546faafbc28a0caa87ce472a7b70489ecf8ae15d72d7",
+    "statements": 4,
+    "syntax_sha256": "a0449b8893ba17cafcda0fe733dc9984746162d4622964208161b22cdd4c3150",
+    "typed": null
+  },
+  "eos-logging": {
+    "native_sha256": "ae13f7945554184ee790b9586cf6c141b3c9ccac3e008b991c1fcd7e1751fda0",
+    "statements": 2,
+    "syntax_sha256": "b0dfc3ea04e7041597b75a2dbc3d418d14a7c7b602b2480d8d626111daa54f4c",
+    "typed": null
+  },
+  "eos-macsec-mka-profile": {
+    "native_sha256": "3c9525a23faca423e24964d5e08ac84c79eaa9ee37f0e92f283f0446979938c4",
+    "statements": 7,
+    "syntax_sha256": "e96f732abd625ac563e26cdaab657953af2641211b0d967e1d1d84177ec96c81",
+    "typed": null
+  },
+  "eos-macsec-static-sak-xpn": {
+    "native_sha256": "e08a183d8321a1173f101a640056a36555e5f77473de3b005e5d7beb53d3f902",
+    "statements": 9,
+    "syntax_sha256": "256bd26c3a77d0f269eba8ade7c2b45d3a1dce4482cbf14a1f2d85590a3549bb",
+    "typed": null
+  },
+  "eos-mlag-peer-link": {
+    "native_sha256": "a626f03454355fa6f94c2bd2b163bbee1c03096761cc0be759aef7b2889cf713",
+    "statements": 17,
+    "syntax_sha256": "99625606815f709349d8ace72a35022760a12efcdc10a4d35a6ac20065d1e4e8",
+    "typed": null
+  },
+  "eos-ntp": {
+    "native_sha256": "e1ef9a9d7fcc2e9b9aa2462a64bfe454bf104ec81645ca14c282ea8c681417d0",
+    "statements": 2,
+    "syntax_sha256": "1c082e59e1231c7efd1f6dd62ca1f34db2c7bf41f71eb63b2e92b4516d772af8",
+    "typed": null
+  },
+  "eos-ospf-authentication": {
+    "native_sha256": "f397377d157808205cb8d70c8de2a3b69f74bb53601b6425325be87fcbf27783",
+    "statements": 3,
+    "syntax_sha256": "2e37945af1256b512238a485e7e158c8c9968e574c6f454baad300d95208887a",
+    "typed": null
+  },
+  "eos-ospf-interface": {
+    "native_sha256": "383f6232f5e265ea0aaa63fc0b997b54e344ffbc4e46ab9afb21af286bd2a894",
+    "statements": 4,
+    "syntax_sha256": "68a5c7d41e77b3beb5e4c5e9d9228e24dcab75395952dd8512548870601a6156",
+    "typed": null
+  },
+  "eos-ospf-passive-interface": {
+    "native_sha256": "057d72e5a4d7f19f3c4e5ffb4ec7e6873223df0667d23dd6342f3aecdc5b2dad",
+    "statements": 6,
+    "syntax_sha256": "8c93ca5efe521d92a7d1baabef49a61ec4e1d52a4529fedc98d2021268e6ff37",
+    "typed": null
+  },
+  "eos-port-channel-lacp": {
+    "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",
+    "statements": 8,
+    "syntax_sha256": "98b82695b923fb2690c25df0f5f946d55aeb72d54669e892ea1467a50d3d5c85",
+    "typed": null
+  },
+  "eos-port-security": {
+    "native_sha256": "7e7a217780b935702ebdc8c700a30788e33dc7dba2c2f7a6456c1438f3fe6290",
+    "statements": 5,
+    "syntax_sha256": "5ba8b1bcf3a4c4b6f6f0c2ab7c2596d922f23166b2e5b8be15d6e300a2858bc8",
+    "typed": null
+  },
+  "eos-prefix-list-route-map": {
+    "native_sha256": "16ced57cdd30571e9bf2242d105fb79c597c9432d0948068d326795be797edd1",
+    "statements": 6,
+    "syntax_sha256": "f27353da45c95a410476061382519f405e00ebef3a13734874c895177a3d7c94",
+    "typed": null
+  },
+  "eos-qos-trust-dscp": {
+    "native_sha256": "fa6bafd1453b8cd25ae7bf6149156ca30b75dfc0b320190647f2f075a0c81fb9",
+    "statements": 2,
+    "syntax_sha256": "102c1ea843aa31eeaba03bc7ca205f068ddae7d0ab4c3f07ee495552f40aac72",
+    "typed": null
+  },
+  "eos-routed-port": {
+    "native_sha256": "acd8c39ffb29bb074a39c597e4656671c64393aa481eaba5d4b14e5efd8b7566",
+    "statements": 5,
+    "syntax_sha256": "7ba48c9b43bb44cb5b23a2d04add8d4a29a649261a2449460a38a9f83451d8a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.0/31"
+                ],
+                "description": "routed point-to-point lab link",
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-routed-subinterface": {
+    "native_sha256": "53fd3aa730be1ad2336ce759e3cf0b15e553e20af1e966371b5c7178c6a4dd96",
+    "statements": 5,
+    "syntax_sha256": "92868a12d57f8f94c5ec7ec9bd32bacd6fad6736311bfcafc768d34459eecc77",
+    "typed": null
+  },
+  "eos-sflow": {
+    "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",
+    "statements": 4,
+    "syntax_sha256": "d09037755d894d3448bd2324ab7f6cb327ae7f20b52ddde15086f97b3e166230",
+    "typed": null
+  },
+  "eos-spanning-tree": {
+    "native_sha256": "7f6fd0378a841a251c4584c20b74f1357a1f41767ce9ca8c7e68f70003da2555",
+    "statements": 2,
+    "syntax_sha256": "4929399de1f377b87e1b2ecfc42ff3ebb8c72295aaeee4607f55cef563a9396d",
+    "typed": null
+  },
+  "eos-static-route": {
+    "native_sha256": "2f3c56df2bf14a8878bd1832d4e2d7dd0151a22f065915483cd09bb3b5fd203e",
+    "statements": 2,
+    "syntax_sha256": "34395345f0053b551c0578e93b9a4a6adb3eb099348635c6edcc7a07e8ff3c97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "198.51.100.1",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "next-hop": "198.51.100.2",
+              "prefix": "203.0.113.128/25"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-svi-ipv4": {
+    "native_sha256": "25c9978c7599b2cfa5b633e9f4c71b8f5db8f530a8b149dea3e83ef5c373854a",
+    "statements": 5,
+    "syntax_sha256": "67195628f91d6d7276dd259b932d391cb33dba284c9b0d66428fd5a8c202a1ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "lab gateway",
+                "enabled": true,
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-trunk-native-vlan": {
+    "native_sha256": "44e57a4246b7d89354df72cdad4f28c3c82a8215770528f046edfd92b1ca0d86",
+    "statements": 4,
+    "syntax_sha256": "e0e196d9d7c1f2c3f0b6a1c67f82b670c5e3323a7d69208e08c86ba0d170c33b",
+    "typed": null
+  },
+  "eos-vrf-interface": {
+    "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",
+    "statements": 5,
+    "syntax_sha256": "6bb7c9c5ce245122fc515bb833657bb0c0d26426f8e6a7761e2f4c4dd4075945",
+    "typed": null
+  },
+  "eos-vrrp": {
+    "native_sha256": "48934f535941de03cef171064eb8131c0cf6236c614a1b9a023ba7ac0bc40713",
+    "statements": 4,
+    "syntax_sha256": "57a22b73e157f50acef2a6e24777dcdb27c0161c0ac7449b6e6fda10b1fc23d7",
+    "typed": null
+  },
+  "eos-vxlan-vtep": {
+    "native_sha256": "5e8d78de195b7b9e24657ee51d02cc4edd1fbe64b5e120eb0c10e865c16c5c11",
+    "statements": 5,
+    "syntax_sha256": "69f56a3e6efb51423d0b3a26d34de01b2d52fbc1007811f019b063ecc5dec482",
+    "typed": null
+  }
+}

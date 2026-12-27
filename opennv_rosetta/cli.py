@@ -1,0 +1,39 @@
+"""Offline commands. Files are read as UTF-8, output goes only to stdout."""
+
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+from . import PLATFORMS, ConfigError, inspect, merge, parse, translate, validate
+from .native import decode_json
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="action", required=True)
+    for name in ("parse", "translate", "inspect", "validate", "merge"):
+        cmd = commands.add_parser(name)
+        if name in {"parse", "translate", "inspect"}:
+            cmd.add_argument("platform", choices=PLATFORMS)
+        cmd.add_argument("input", type=Path)
+        if name == "merge":
+            cmd.add_argument("running", type=Path)
+    args = cli.parse_args()
+    try:
+        text = args.input.read_bytes().decode()
+        if args.action == "inspect":
+            result = [asdict(s) for s in inspect(args.platform, text).statements]
+        elif args.action == "parse":
+            result = parse(args.platform, text)
+        elif args.action == "translate":
+            sys.stdout.write(translate(args.platform, decode_json(text)))
+            return
+        elif args.action == "merge":
+            result = merge(decode_json(text), decode_json(args.running.read_text(encoding="utf-8")))
+        else:
+            result = validate(decode_json(text))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    except (ConfigError, OSError, UnicodeError) as exc:
+        cli.error(str(exc))

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "sonic-port-basic",
+    "feature": "port-admin",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md",
+    "assumption": "Upstream CONFIG_DB fragment; PORT row must match platform port inventory and supported speed; alias/lanes vary by SKU.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"admin_status\": \"up\",\n      \"description\": \"lab uplink\",\n      \"mtu\": \"9100\",\n      \"speed\": \"100000\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vlan-members",
+    "feature": "vlan-members",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "VLAN 120 and physical ports must exist; member keys use VLAN|port and tagging mode is tagged or untagged.",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan120\": {\n      \"vlanid\": \"120\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"VLAN_MEMBER\": {\n    \"Vlan120|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    },\n    \"Vlan120|Ethernet4\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-portchannel-lacp",
+    "feature": "portchannel-lacp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Requires supported SONiC release, existing Ethernet0/Ethernet4 ports and a compatible LACP peer.",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"admin_status\": \"up\",\n      \"mtu\": \"9100\",\n      \"min_links\": \"1\"\n    }\n  },\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel10|Ethernet0\": {},\n    \"PortChannel10|Ethernet4\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vlan-interface-ipv4",
+    "feature": "vlan-interface",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Vlan120 must exist; address is represented as an interface|prefix key in VLAN_INTERFACE.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan120|192.0.2.1/24\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-routed-interface-ipv4",
+    "feature": "routed-interface",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Ethernet8 must be a valid platform port and not an L2 member; IP prefix is an interface|prefix key.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8|198.51.100.0/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-loopback-addresses",
+    "feature": "loopback",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Loopback0 and addresses are valid CONFIG_DB examples; release defaults for advertising loopback host routes can vary.",
+    "native": "{\n  \"LOOPBACK_INTERFACE\": {\n    \"Loopback0|192.0.2.10/32\": {},\n    \"Loopback0|2001:db8::10/128\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-portchannel-address",
+    "feature": "portchannel-l3",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "PortChannel10 must exist and be configured for L3 use; do not simultaneously make it a VLAN member in incompatible topology.",
+    "native": "{\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel10|198.51.100.2/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-neighbor",
+    "feature": "bgp-neighbor",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md",
+    "assumption": "Classic BGP CONFIG_DB schema is release dependent; ASNs and addresses must match the peer and BGP global row.",
+    "native": "{\n  \"BGP_GLOBALS\": {\n    \"default\": {\n      \"local_asn\": \"64512\",\n      \"router_id\": \"192.0.2.10\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.1\": {\n      \"asn\": \"64513\",\n      \"name\": \"lab-peer\",\n      \"local_addr\": \"198.51.100.0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-table-rule",
+    "feature": "acl-rule",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md",
+    "assumption": "ACL_TABLE/ACL_RULE schema and ASIC-supported qualifiers/actions vary; bind the table only to an existing supported port. The current upstream sonic-paths YANG index does not expose ACL_TABLE/ACL_RULE rows; this is the legacy ACL ConfigDB shape documented by the upstream ACL design, and runtime support must be checked in the target build.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_V4\": {\n      \"policy_desc\": \"lab IPv4 filter\",\n      \"type\": \"L3\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_V4|RULE_10\": {\n      \"priority\": \"10\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IP\": \"192.0.2.0/24\",\n      \"IP_PROTOCOL\": \"6\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vrf",
+    "feature": "vrf",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "VRF schema support varies by release/platform; bind interfaces using supported *_INTERFACE vrf_name field after VRF creation.",
+    "native": "{\n  \"VRF\": {\n    \"VrfTenantA\": {\n      \"vni\": \"10010\"\n    }\n  },\n  \"VLAN_INTERFACE\": {\n    \"Vlan120\": {\n      \"vrf_name\": \"VrfTenantA\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vlan-subinterface",
+    "feature": "vlan-subinterface",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Requires a supported release/platform and parent Ethernet8 port; subinterface key uses dot plus VLAN ID.",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.120|192.0.2.5/30\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-tunnel",
+    "feature": "vxlan-tunnel",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md",
+    "assumption": "Uses upstream VXLAN tunnel and map tables; VXLAN support depends on the release/ASIC, and underlay reachability and VLAN120 must exist. UDP destination port uses the implementation default.",
+    "native": "{\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-macsec-profile",
+    "feature": "macsec-profile",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
+    "assumption": "Upstream MACsec CONFIG_DB design; MACsec daemon and compatible MACsec SAI/ASIC or VS Linux driver are required. Use only synthetic keys; verify exact release schema/cipher and hardware support.",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"priority\": \"64\",\n      \"cipher_suite\": \"GCM-AES-128\",\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"policy\": \"security\",\n      \"enable_replay_protect\": \"true\",\n      \"send_sci\": \"true\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-static-route",
+    "feature": "static-route",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Static route CONFIG_DB keys and fields vary across releases; next-hop must be reachable in the selected VRF.",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"192.0.2.0/24\": {\n      \"nexthop\": \"198.51.100.1\",\n      \"ifname\": \"Ethernet8\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-interface-ipv6",
+    "feature": "interface-ipv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Valid CONFIG_DB fragment; port must exist and IPv6 routing must be supported/enabled.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet8|2001:db8:8::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vlan-ipv6",
+    "feature": "vlan-ipv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Vlan120 must exist and be routed; verify IPv6 VLAN-interface support on target release.",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan120|2001:db8:120::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-portchannel-l3-v6",
+    "feature": "portchannel-ipv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "PortChannel10 must exist and be configured as an L3 interface; exact support varies by platform/release.",
+    "native": "{\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel10|2001:db8:10::1/64\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-acl-ipv6",
+    "feature": "acl-ipv6",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md",
+    "assumption": "IPv6 ACL qualifiers and ASIC support vary; the table must bind to an existing supported port. The current upstream sonic-paths YANG index does not expose ACL_TABLE/ACL_RULE rows; this is the legacy ACL ConfigDB shape documented by the upstream ACL design, and runtime support must be checked in the target build.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"LAB_V6\": {\n      \"policy_desc\": \"lab IPv6 filter\",\n      \"type\": \"L3V6\",\n      \"stage\": \"INGRESS\",\n      \"ports\": [\n        \"Ethernet8\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"LAB_V6|RULE_10\": {\n      \"priority\": \"10\",\n      \"PACKET_ACTION\": \"DROP\",\n      \"SRC_IPV6\": \"2001:db8:bad::/48\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mirror-session",
+    "feature": "port-mirroring",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Mirror session fields are in the upstream YANG path index; platform/ASIC must support SPAN and the two referenced ports must exist. Resource limits and allowed direction values vary by build.",
+    "native": "{\n  \"MIRROR_SESSION\": {\n    \"LAB_SPAN\": {\n      \"type\": \"SPAN\",\n      \"src_port\": \"Ethernet8\",\n      \"dst_port\": \"Ethernet12\",\n      \"direction\": \"BOTH\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-loopback-v6",
+    "feature": "loopback-ipv6",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "Loopback0 must be configured as a valid device; route advertisement defaults differ by release.",
+    "native": "{\n  \"LOOPBACK_INTERFACE\": {\n    \"Loopback0|2001:db8::20/128\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-stp-global",
+    "feature": "spanning-tree",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md",
+    "assumption": "Uses upstream sonic-spanning-tree YANG CONFIG_DB tables. STP must be supported by the image/platform, and Ethernet0 must be an existing L2 port.",
+    "native": "{\n  \"STP\": {\n    \"GLOBAL\": {\n      \"mode\": \"pvst\"\n    }\n  },\n  \"STP_PORT\": {\n    \"Ethernet0\": {\n      \"enabled\": \"true\",\n      \"bpdu_guard\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp-relay",
+    "feature": "dhcpv4-relay",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang",
+    "assumption": "Uses upstream DHCPv4 relay YANG table/field names; Vlan120 must exist and be eligible for relay, and the server must be reachable in the selected VRF.",
+    "native": "{\n  \"DHCPV4_RELAY\": {\n    \"Vlan120\": {\n      \"dhcpv4_servers\": \"192.0.2.53\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-ntp",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md",
+    "assumption": "Uses current upstream NTP YANG leaf names. Verify Management0 exists and NTP server reachability; target release may differ in DNS or management-interface handling.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"192.0.2.123\": {\n      \"server_address\": \"192.0.2.123\",\n      \"admin_state\": \"up\"\n    }\n  },\n  \"NTP\": {\n    \"global\": {\n      \"src_intf\": \"Management0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-telemetry",
+    "feature": "telemetry",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-telemetry.yang",
+    "assumption": "Uses the upstream sonic-telemetry YANG table path TELEMETRY/gnmi. gNMI service availability and TLS/client authentication behavior vary by release; port 50051 is a lab value.",
+    "native": "{\n  \"TELEMETRY\": {\n    \"gnmi\": {\n      \"client_auth\": \"true\",\n      \"port\": \"50051\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-peer-group",
+    "feature": "bgp-peer-group",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md",
+    "assumption": "Current generic BGP YANG models use the default VRF key; peer-group and neighbor tables must be enabled in the target FRR/CONFIG_DB build. Verify exact keyed-row serialization in the installed release.",
+    "native": "{\n  \"BGP_PEER_GROUP\": {\n    \"default|LAB-PEERS\": {\n      \"asn\": \"64513\",\n      \"admin_status\": \"up\"\n    }\n  },\n  \"BGP_NEIGHBOR\": {\n    \"default|198.51.100.1\": {\n      \"peer_group_name\": \"LAB-PEERS\",\n      \"asn\": \"64513\",\n      \"local_addr\": \"198.51.100.0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-bgp-ipv6-neighbor",
+    "feature": "bgp-ipv6-neighbor",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md",
+    "assumption": "Classic BGP CONFIG_DB schema is release dependent; IPv6 transport must be reachable and the global BGP instance must be configured.",
+    "native": "{\n  \"BGP_NEIGHBOR\": {\n    \"default|2001:db8:1::2\": {\n      \"asn\": \"64513\",\n      \"name\": \"lab-peer-v6\",\n      \"local_addr\": \"2001:db8:1::1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-vxlan-evpn-vlan",
+    "feature": "vxlan-evpn-vlan",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md",
+    "assumption": "Requires supported VXLAN and BGP EVPN services, an existing VLAN120, working underlay reachability and the expected NVO/VNI integration for this release and ASIC.",
+    "native": "{\n  \"VXLAN_TUNNEL\": {\n    \"vtep1\": {\n      \"src_ip\": \"192.0.2.20\"\n    }\n  },\n  \"VXLAN_TUNNEL_MAP\": {\n    \"vtep1|Vlan120\": {\n      \"vni\": \"10120\"\n    }\n  },\n  \"VXLAN_EVPN_NVO\": {\n    \"nvo1\": {\n      \"source_vtep\": \"vtep1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-port-breakout-doc-shape",
+    "feature": "port-breakout",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/dynamic-port-breakout/sonic-dynamic-port-breakout-HLD.md",
+    "assumption": "Breakout changes are destructive to dependent port configuration and specific to hardware lane maps and supported modes; fragment shows only a representative PORT row.",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"lanes\": \"0,1\",\n      \"speed\": \"50000\",\n      \"index\": \"1\",\n      \"admin_status\": \"up\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-qos-queue-map",
+    "feature": "qos-queue-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
+    "assumption": "The map and port QoS tables appear in upstream YANG; the queue count and map fields must match the target ASIC profile. This shape still needs runtime check against the image\u2019s CONFIG_DB serializer.",
+    "native": "{\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC\": {\n      \"0\": \"0\",\n      \"1\": \"1\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_queue_map\": \"LAB_TC\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-macsec-port-binding",
+    "feature": "macsec-port-binding",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
+    "assumption": "MACsec profile binding requires installed MACsec services and SAI/ASIC or virtual driver support; replace explicit CAK/CKN placeholders before lab application.",
+    "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"priority\": \"64\",\n      \"cipher_suite\": \"GCM-AES-128\",\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"policy\": \"security\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n"
+  }
+]

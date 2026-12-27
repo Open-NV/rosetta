@@ -1,0 +1,212 @@
+[
+  {
+    "id": "iosxe-vrf-definition",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "IOS XE VRF definition syntax. platform may use legacy `ip vrf` or require feature/license support.",
+    "native": "vrf definition LAB-RED\n rd 64512:120\n address-family ipv4\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-vrf-interface",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "VRF assignment may clear an existing IP address. interface type and forwarding support vary.",
+    "native": "interface GigabitEthernet0/0/0\n description LAB-RED access\n vrf forwarding LAB-RED\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-ospf-process",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "VRF-aware OSPF syntax for supported IOS XE platforms. verify exact feature syntax.",
+    "native": "router ospf 120 vrf LAB-RED\n router-id 192.0.2.10\n network 192.0.2.0 0.0.0.3 area 0\n"
+  },
+  {
+    "id": "iosxe-bgp-vrf",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "BGP VRF AF and network route assumptions. some platforms prefer neighbor definition in AF.",
+    "native": "router bgp 64512\n address-family ipv4 vrf LAB-RED\n  neighbor 192.0.2.2 remote-as 64513\n  neighbor 192.0.2.2 activate\n  network 10.20.0.0 mask 255.255.0.0\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-qos-class-map",
+    "feature": "qos-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "Hierarchical and priority syntax varies by platform. attach/service policy and hardware queue support not implied.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-EDGE\n class LAB-VOICE\n  priority level 1\n"
+  },
+  {
+    "id": "iosxe-nat-overload",
+    "feature": "services-nat",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "NAT support depends on platform and license. inside/outside interface roles omitted.",
+    "native": "ip access-list standard LAB-NAT\n permit 10.20.0.0 0.0.255.255\nip nat inside source list LAB-NAT interface GigabitEthernet0/0/1 overload\n"
+  },
+  {
+    "id": "iosxe-route-map-pbr",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "assumption": "Policy routing next-hop behavior depends on route-map and platform support.",
+    "native": "route-map LAB-PBR permit 10\n match ip address LAB-PBR-SOURCES\n set ip next-hop 198.51.100.1\nip access-list extended LAB-PBR-SOURCES\n permit ip 10.20.0.0 0.0.255.255 any\n"
+  },
+  {
+    "id": "iosxe-switch-vlan",
+    "feature": "switching-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "assumption": "Catalyst switch syntax. C8000V is a router and does not represent physical Catalyst L2 feature support.",
+    "native": "vlan 120\n name LAB-USERS\ninterface Vlan120\n description Lab gateway\n ip address 192.0.2.1 255.255.255.0\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-etherchannel-lacp",
+    "feature": "switching-etherchannel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html",
+    "assumption": "EtherChannel guide documents channel-group configuration. physical port support and LACP limits vary.",
+    "native": "interface range TenGigabitEthernet1/0/1-2\n channel-group 12 mode active\ninterface Port-channel12\n description LAB-LACP\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "iosxe-macsec-policy",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "assumption": "Catalyst 9500 IOS XE 17.18 PSK/MKA example family. replace placeholder with synthetic lab key of required length, and validate target model, peer match, interface support, and MKA policy syntax. No physical MACsec capability is implied for virtual IOS XE.",
+    "native": "key chain LAB-MKA macsec\n key 01\n  cryptographic-algorithm aes-128-cmac\n  key-string <LAB-PSK-HEX>\nmka policy LAB-MKA-POLICY\n macsec-cipher-suite gcm-aes-128\ninterface TenGigabitEthernet1/0/1\n mka policy LAB-MKA-POLICY\n mka pre-shared-key key-chain LAB-MKA\n macsec network-link\n"
+  },
+  {
+    "id": "iosxe-netflow-record",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/fnf-avc/flexible-netflow-configuration-guide.html",
+    "assumption": "Catalyst IOS XE 17 Flexible NetFlow. record must be attached to a monitor.",
+    "native": "flow record LAB-IPV4\n match ipv4 source address\n match ipv4 destination address\n match transport source-port\n collect counter bytes\n"
+  },
+  {
+    "id": "iosxe-netflow-exporter",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/fnf-avc/flexible-netflow-configuration-guide.html",
+    "assumption": "Flow exporter has one destination. confirm interface and protocol support on exact Catalyst model.",
+    "native": "flow exporter LAB-EXPORT\n destination 192.0.2.250\n source Loopback0\n transport udp 2055\n export-protocol netflow-v9\n"
+  },
+  {
+    "id": "iosxe-netflow-monitor",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/fnf-avc/flexible-netflow-configuration-guide.html",
+    "assumption": "Record and exporter must exist before monitor references. flow support varies across Catalyst ASICs.",
+    "native": "flow monitor LAB-MONITOR\n record LAB-IPV4\n exporter LAB-EXPORT\n cache timeout active 60\n"
+  },
+  {
+    "id": "iosxe-netflow-interface-attach",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/fnf-avc/flexible-netflow-configuration-guide.html",
+    "assumption": "Flexible NetFlow input attachment. support and direction vary by switch model and interface type.",
+    "native": "interface GigabitEthernet1/0/10\n ip flow monitor LAB-MONITOR input\n"
+  },
+  {
+    "id": "iosxe-radius-server",
+    "feature": "security-aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst 9300 IOS XE 17.8 AAA/RADIUS pattern. placeholder key only, with lab server IP.",
+    "native": "aaa new-model\nradius server LAB-RADIUS\n address ipv4 192.0.2.60 auth-port 1812 acct-port 1813\n key <LAB-RADIUS-KEY>\n"
+  },
+  {
+    "id": "iosxe-dot1x-access-port",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst 9300 physical access switch. requires RADIUS and access-port configuration.",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/10\n switchport mode access\n authentication port-control auto\n dot1x pae authenticator\n"
+  },
+  {
+    "id": "iosxe-mab-fallback",
+    "feature": "security-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "MAB requires AAA/RADIUS authorization policy. Catalyst switchport feature required.",
+    "native": "interface GigabitEthernet1/0/11\n switchport mode access\n authentication port-control auto\n mab\n"
+  },
+  {
+    "id": "iosxe-auth-method-order",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "IOS XE flexible authentication ordering. use only where all configured methods and AAA policies exist.",
+    "native": "interface GigabitEthernet1/0/12\n authentication order mab dot1x webauth\n"
+  },
+  {
+    "id": "iosxe-dhcp-relay",
+    "feature": "services-dhcp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190",
+    "assumption": "Configure helper on a routed interface/SVI. DHCP server reachability is assumed.",
+    "native": "interface Vlan120\n ip helper-address 192.0.2.53\n"
+  },
+  {
+    "id": "iosxe-dhcp-snooping",
+    "feature": "security-dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html",
+    "assumption": "Switching hardware and VLAN must support DHCP snooping. mark only trusted DHCP-server-facing interfaces trusted.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 120\ninterface GigabitEthernet1/0/48\n ip dhcp snooping trust\n"
+  },
+  {
+    "id": "iosxe-ntp-server",
+    "feature": "services-time",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190",
+    "assumption": "NTP server is synthetic. VRF and reachability depend on platform.",
+    "native": "ntp server 192.0.2.123 prefer\n"
+  },
+  {
+    "id": "iosxe-snmpv3-user",
+    "feature": "services-snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/snmp-configuration.html",
+    "assumption": "SNMPv3 user requires matching engine/security context. use placeholders for credentials.",
+    "native": "snmp-server group LAB-RO v3 priv\nsnmp-server user LAB-MON LAB-RO v3 auth sha <LAB-SNMP-AUTH> priv aes 128 <LAB-SNMP-PRIV>\n"
+  },
+  {
+    "id": "iosxe-syslog-source",
+    "feature": "services-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190",
+    "assumption": "Synthetic syslog collector and source interface. reachability and logging transport vary.",
+    "native": "logging host 192.0.2.200\nlogging trap informational\nlogging source-interface Loopback0\n"
+  },
+  {
+    "id": "iosxe-ipv6-svi",
+    "feature": "routing-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "assumption": "Catalyst L3 switch/SVI and IPv6 routing support are model/license-specific.",
+    "native": "ipv6 unicast-routing\ninterface Vlan120\n ipv6 address 2001:db8:120::1/64\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-ipv6-acl",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html",
+    "assumption": "Catalyst IOS XE ACL syntax. hardware resource limits and attachment semantics vary.",
+    "native": "ipv6 access-list LAB-V6-IN\n permit tcp 2001:db8:120::/64 any eq 443\n deny ipv6 any any log\n"
+  },
+  {
+    "id": "iosxe-vrf-static-route",
+    "feature": "routing-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "assumption": "VRF must exist. route is a synthetic example and next hop must be reachable in VRF.",
+    "native": "ip route vrf LAB-RED 10.30.0.0 255.255.0.0 192.0.2.2\n"
+  },
+  {
+    "id": "iosxe-ospf-network-type",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "IOS XE OSPF syntax. platform and license must support OSPF.",
+    "native": "router ospf 120 vrf LAB-RED\n router-id 192.0.2.10\n passive-interface default\n no passive-interface GigabitEthernet0/0/0\n"
+  },
+  {
+    "id": "iosxe-route-map-local-pref",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "Classic IOS-style route map on IOS XE. attachment and address family are configured separately.",
+    "native": "route-map LAB-PREF permit 10\n match ip address prefix-list LAB-ROUTES\n set local-preference 150\n"
+  },
+  {
+    "id": "iosxe-macsec-should-secure",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "assumption": "Catalyst 9500 IOS XE 17.18 MKA policy example. interface/ASIC support and peer settings must match.",
+    "native": "mka policy LAB-MKA-POLICY\n macsec-cipher-suite gcm-aes-128\n key-server priority 100\ninterface TenGigabitEthernet1/0/1\n mka policy LAB-MKA-POLICY\n mka pre-shared-key key-chain LAB-MKA\n macsec access-control should-secure\n"
+  },
+  {
+    "id": "iosxe-macsec-physical-link",
+    "feature": "security-macsec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
+    "assumption": "MACsec requires a physical supported Catalyst MACsec port and peer. no virtual image parity is implied.",
+    "native": "interface TenGigabitEthernet1/0/2\n mka policy LAB-MKA-POLICY\n mka pre-shared-key key-chain LAB-MKA\n macsec network-link\n"
+  }
+]

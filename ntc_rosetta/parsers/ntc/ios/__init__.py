@@ -1,7 +1,8 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.parsers.ntc.ios.ntc_vlan.vlan import Vlan
 
-from yangify import parser
-from yangify.parser.text_tree import parse_indented_config
+from ntc_rosetta._vendor.yangify import parser
+from ntc_rosetta._vendor.yangify.parser.text_tree import parse_indented_config
 
 
 class NTCParser(parser.RootParser):

@@ -1,6 +1,7 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from typing import Optional
 
-from yangify.translator import Translator, TranslatorData, unneeded
+from ntc_rosetta._vendor.yangify.translator import Translator, TranslatorData, unneeded
 
 
 class VlanConfigVlans(Translator):

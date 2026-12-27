@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ios-static-route",
+    "feature": "routing-static",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "IOS 15-era syntax. routed interface and next-hop reachability are assumed.",
+    "native": "ip route 10.20.0.0 255.255.0.0 192.0.2.1\n"
+  },
+  {
+    "id": "ios-named-standard-acl",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "Classic IOS named ACL mode. logging syntax and limits vary by platform/release.",
+    "native": "ip access-list standard LAB-MGMT\n permit 192.0.2.0 0.0.0.255\n deny any log\n"
+  },
+  {
+    "id": "ios-named-extended-acl",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "Extended IPv4 ACL. apply direction and interface are intentionally omitted.",
+    "native": "ip access-list extended LAB-WEB\n permit tcp 192.0.2.0 0.0.0.255 host 198.51.100.20 eq 443\n deny ip any any log\n"
+  },
+  {
+    "id": "ios-route-map-prefix-match",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-bgp4.html",
+    "assumption": "Prefix-list/route-map policy. verify community support and BGP attachment semantics.",
+    "native": "ip prefix-list LAB-EXPORT seq 10 permit 10.20.0.0/16 le 24\nroute-map LAB-OUT permit 10\n match ip address prefix-list LAB-EXPORT\n set community 64512:20 additive\n"
+  },
+  {
+    "id": "ios-bgp-peer-af",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "IOS 15M&T address-family BGP. network must exist in the local RIB and peer be reachable.",
+    "native": "router bgp 64512\n bgp log-neighbor-changes\n neighbor 192.0.2.2 remote-as 64513\n address-family ipv4\n  network 10.20.0.0 mask 255.255.0.0\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-map LAB-OUT out\n exit-address-family\n"
+  },
+  {
+    "id": "ios-ospf-area",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "Interface spelling and OSPF feature support depend on image and platform.",
+    "native": "router ospf 20\n router-id 192.0.2.10\n passive-interface default\n no passive-interface GigabitEthernet0/0\n network 192.0.2.0 0.0.0.3 area 0\n"
+  },
+  {
+    "id": "ios-vlan-svi",
+    "feature": "switching-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Requires a switch image/platform supporting VLAN database and SVIs. IOSv router alone does not model Catalyst L2 ASIC behavior.",
+    "native": "vlan 120\n name LAB-USERS\ninterface Vlan120\n description Lab user gateway\n ip address 192.0.2.1 255.255.255.0\n no shutdown\n"
+  },
+  {
+    "id": "ios-access-port",
+    "feature": "switching-access-port",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Catalyst-style switchport commands. interface numbering and edge-port policy vary by model.",
+    "native": "interface GigabitEthernet1/0/10\n description Lab endpoint\n switchport mode access\n switchport access vlan 120\n spanning-tree portfast\n"
+  },
+  {
+    "id": "ios-lacp-port-channel",
+    "feature": "switching-etherchannel",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "LACP members must have compatible settings. Catalyst support varies by hardware and release.",
+    "native": "interface range GigabitEthernet1/0/11-12\n channel-group 7 mode active\ninterface Port-channel7\n description Lab LACP uplink\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "ios-dhcp-pool",
+    "feature": "services-dhcp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Basic IOS DHCP server syntax. service/licensing and platform-specific option support need verification.",
+    "native": "ip dhcp excluded-address 192.0.2.1 192.0.2.20\nip dhcp pool LAB-USERS\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n dns-server 198.51.100.53\n"
+  },
+  {
+    "id": "ios-ipv4-prefix-list",
+    "feature": "routing-policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "IOS 15M&T prefix-list syntax. entries are synthetic and policy attachment is separate.",
+    "native": "ip prefix-list LAB-ROUTES seq 10 permit 10.20.0.0/16 le 24\n"
+  },
+  {
+    "id": "ios-bgp-default-originate",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "IOS BGP neighbor command. advertise a default only when the lab topology intends it.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate\n"
+  },
+  {
+    "id": "ios-bgp-route-map-in",
+    "feature": "routing-bgp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "assumption": "IOS 15M&T BGP policy attachment. referenced route-map must exist.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 route-map LAB-IN in\n"
+  },
+  {
+    "id": "ios-ospf-passive-interface",
+    "feature": "routing-ospf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Classic IOS OSPF interface policy. process and interface must exist.",
+    "native": "router ospf 20\n passive-interface default\n no passive-interface GigabitEthernet0/0\n"
+  },
+  {
+    "id": "ios-ipv6-interface",
+    "feature": "routing-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "IOS IPv6 routing must be enabled where required. physical interface type is platform-specific.",
+    "native": "ipv6 unicast-routing\ninterface GigabitEthernet0/1\n ipv6 address 2001:db8:120::1/64\n no shutdown\n"
+  },
+  {
+    "id": "ios-ipv6-acl",
+    "feature": "security-acl",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Named IPv6 ACL grammar and feature support vary by IOS image.",
+    "native": "ipv6 access-list LAB-V6-IN\n permit tcp 2001:db8:120::/64 any eq 443\n deny ipv6 any any log\n"
+  },
+  {
+    "id": "ios-dhcp-relay",
+    "feature": "services-dhcp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "IOS relay syntax. relay is configured on a client-facing L3 interface.",
+    "native": "interface Vlan120\n ip helper-address 192.0.2.53\n"
+  },
+  {
+    "id": "ios-ntp-server",
+    "feature": "services-time",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "NTP server address and routing are lab-specific. authentication deliberately omitted.",
+    "native": "ntp server 192.0.2.123 prefer\n"
+  },
+  {
+    "id": "ios-syslog-host",
+    "feature": "services-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Remote syslog destination uses documentation-only address. facility and transport support vary.",
+    "native": "logging host 192.0.2.200\nlogging trap informational\nlogging source-interface Loopback0\n"
+  },
+  {
+    "id": "ios-snmp-location-contact",
+    "feature": "services-snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Basic SNMP metadata only. production community strings/users should be managed separately.",
+    "native": "snmp-server location LAB-RACK-A\nsnmp-server contact netops@example.invalid\n"
+  },
+  {
+    "id": "ios-aaa-radius-server",
+    "feature": "security-aaa",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "IOS-style RADIUS server definition. replace key placeholder with lab-managed secret and configure reachable AAA server.",
+    "native": "aaa new-model\nradius server LAB-RADIUS\n address ipv4 192.0.2.60 auth-port 1812 acct-port 1813\n key <LAB-RADIUS-KEY>\n"
+  },
+  {
+    "id": "ios-dot1x-authenticator",
+    "feature": "security-dot1x",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst IOS-family access switch required. IOSv router cannot emulate 802.1X access-port hardware.",
+    "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/10\n authentication port-control auto\n dot1x pae authenticator\n"
+  },
+  {
+    "id": "ios-mab-access-port",
+    "feature": "security-mab",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
+    "assumption": "Catalyst access port and AAA/MAB server policy are required.",
+    "native": "interface GigabitEthernet1/0/10\n authentication port-control auto\n mab\n"
+  },
+  {
+    "id": "ios-netflow-v9-exporter",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-16-12/fnf-xe-17-book.pdf#page=68",
+    "assumption": "Flexible NetFlow feature support depends on image/platform. collector is synthetic.",
+    "native": "flow exporter LAB-EXPORT\n destination 192.0.2.250\n source Loopback0\n transport udp 2055\n export-protocol netflow-v9\n"
+  },
+  {
+    "id": "ios-netflow-record-monitor",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-16-12/fnf-xe-17-book.pdf#page=68",
+    "assumption": "Create record before monitor and apply monitor to a supported interface to export data.",
+    "native": "flow record LAB-IPV4\n match ipv4 source address\n match ipv4 destination address\n match transport source-port\n collect counter bytes\nflow monitor LAB-MONITOR\n record LAB-IPV4\n exporter LAB-EXPORT\n"
+  },
+  {
+    "id": "ios-netflow-interface-attach",
+    "feature": "flow-telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-16-12/fnf-xe-17-book.pdf#page=68",
+    "assumption": "Flexible NetFlow interface attachment. monitor and direction must be supported by platform.",
+    "native": "interface GigabitEthernet0/0\n ip flow monitor LAB-MONITOR input\n"
+  },
+  {
+    "id": "ios-dhcp-pool-option",
+    "feature": "services-dhcp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "DHCP server pool syntax. address scope is reserved documentation space.",
+    "native": "ip dhcp pool LAB-VOICE\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n option 150 ip 198.51.100.10\n"
+  },
+  {
+    "id": "ios-archive-config",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Archive path must be writable on the target platform. no automatic archive timer is set.",
+    "native": "archive\n path flash:/config-archive/$h-$t\n maximum 10\n write-memory\n"
+  },
+  {
+    "id": "ios-interface-logging",
+    "feature": "services-logging",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "Interface state logging is supported on many IOS releases. verify model/release.",
+    "native": "interface GigabitEthernet0/0\n logging event link-status\n"
+  },
+  {
+    "id": "ios-ip-sla-icmp",
+    "feature": "operations-ip-sla",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf",
+    "assumption": "IP SLA operation is an example measurement. scheduling is separate and should be deliberate.",
+    "native": "ip sla 10\n icmp-echo 192.0.2.10 source-interface Loopback0\n frequency 30\n"
+  }
+]

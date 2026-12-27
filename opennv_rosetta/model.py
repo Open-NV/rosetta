@@ -1,0 +1,135 @@
+"""Validated YANG candidate, independent of a source device or a live connection."""
+
+from __future__ import annotations
+
+import re
+from copy import deepcopy
+from functools import lru_cache
+from ipaddress import ip_address, ip_interface, ip_network
+from pathlib import Path
+
+from yangson.datamodel import DataModel
+from yangson.enumerations import ContentType
+from yangson.exceptions import YangsonException
+
+ROOT = "opennv-rosetta:device"
+PLATFORMS = ("ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "sonic", "vyos")
+
+
+class ConfigError(ValueError):
+    """Invalid, ambiguous or unsupported data. Diagnostics omit raw configuration."""
+
+
+@lru_cache(maxsize=1)
+def datamodel():
+    folder = Path(__file__).with_name("yang")
+    return DataModel.from_file(str(folder / "library.json"), [str(folder)])
+
+
+def ip(value, kind="host", family=None):
+    try:
+        if "%" in value:
+            raise ValueError
+        obj = {"host": ip_address, "interface": ip_interface, "network": ip_network}[kind](value)
+        if family and obj.version != family:
+            raise ValueError
+        return str(obj)
+    except (ValueError, TypeError):
+        raise ConfigError(f"Invalid {kind} IP value") from None
+
+
+def text_value(value):
+    if not isinstance(value, str) or not value or value.strip() != value or not value.isprintable():
+        raise ConfigError("Expected single-line text without surrounding whitespace")
+    if any(c in value for c in [";", "|", "\\", "\x00", "`", "$", '"', "'"]):
+        raise ConfigError("Unsupported control or quoting syntax")
+    return value
+
+
+def validate(candidate):
+    """Reject unknown leaves, invalid keys and unrepresentable native values before rendering."""
+    if (
+        not isinstance(candidate, dict)
+        or set(candidate) != {ROOT}
+        or not isinstance(candidate[ROOT], dict)
+    ):
+        raise ConfigError(f"Expected one {ROOT} object")
+    try:
+        node = datamodel().from_raw(deepcopy(candidate))
+        node.validate(ctype=ContentType.config)
+        raw = node.raw_value()
+    except (YangsonException, TypeError, AttributeError, KeyError, ValueError, IndexError):
+        raise ConfigError("Invalid opennv-rosetta YANG data") from None
+    if raw != candidate:
+        raise ConfigError("Candidate changed during YANG decoding")
+    device = raw[ROOT]
+    system = device.get("system", {}).get("config", {})
+    if "hostname" in system and not re.fullmatch(
+        r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,61}[A-Za-z0-9])?", system["hostname"]
+    ):
+        raise ConfigError("Invalid hostname")
+    for server in system.get("ntp-server", []):
+        if ip(server) != server:
+            raise ConfigError("Use canonical NTP addresses")
+    for row in device.get("interfaces", {}).get("interface", []):
+        cfg = row["config"]
+        if "description" in cfg:
+            text_value(cfg["description"])
+        for addr in cfg.get("address", []):
+            if ip(addr, "interface") != addr:
+                raise ConfigError("Use canonical interface addresses")
+        if (cfg.get("routed") is True or "address" in cfg or "vrf" in cfg) and (
+            cfg.get("routed") is False or "mode" in cfg or "access-vlan" in cfg
+        ):
+            raise ConfigError("Conflicting switched and routed interface attributes")
+        if "access-vlan" in cfg and cfg.get("mode") == "trunk":
+            raise ConfigError("Access VLAN on a trunk is outside the profile")
+    routing = device.get("routing", {})
+    for row in routing.get("static-route", []):
+        prefix, hop = row["prefix"], row["next-hop"]
+        if ip(prefix, "network") != prefix or ip(hop, family=ip_network(prefix).version) != hop:
+            raise ConfigError("Use canonical route keys")
+    bgp = routing.get("bgp", {})
+    if "router-id" in bgp.get("config", {}):
+        ip(bgp["config"]["router-id"], family=4)
+    for row in bgp.get("neighbor", []):
+        if ip(row["address"]) != row["address"]:
+            raise ConfigError("Use canonical neighbor addresses")
+    wan = device.get("sd-wan", {}).get("config", {})
+    if "system-ip" in wan:
+        ip(wan["system-ip"], family=4)
+    if "organization-name" in wan:
+        text_value(wan["organization-name"])
+    return raw
+
+
+KEYS = {
+    "interface": ("name",),
+    "vlan": ("vlan-id",),
+    "neighbor": ("address",),
+    "static-route": ("prefix", "next-hop"),
+}
+
+
+def merge(candidate, running):
+    """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
+
+    def overlay(old, new, member=None):
+        if isinstance(new, dict):
+            result = old.copy()
+            for field, value in new.items():
+                result[field] = overlay(old[field], value, field) if field in old else value
+            return result
+        if member in KEYS:
+
+            def key(row):
+                return tuple(row[k] for k in KEYS[member])
+
+            index = {key(row): row for row in old}
+            for row in new:
+                k = key(row)
+                index[k] = overlay(index.get(k, {}), row)
+            return list(index.values())
+        return new
+
+    return validate(overlay(validate(running), validate(candidate)))

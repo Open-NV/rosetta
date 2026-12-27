@@ -1,3 +1,4 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.parsers.openconfig.ios.openconfig_interfaces.interfaces import (
     Interfaces,
 )
@@ -6,8 +7,8 @@ from ntc_rosetta.parsers.openconfig.ios.openconfig_network_instance.network_inst
 )
 from ntc_rosetta.parsers.openconfig.ios.openconfig_system.system import System
 
-from yangify import parser
-from yangify.parser.text_tree import parse_indented_config
+from ntc_rosetta._vendor.yangify import parser
+from ntc_rosetta._vendor.yangify.parser.text_tree import parse_indented_config
 
 
 class IOSParser(parser.RootParser):

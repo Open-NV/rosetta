@@ -1,7 +1,8 @@
+# OpenNV modified imports for vendored Yangify and Yangson compatibility.
 from ntc_rosetta.translators.ntc.ios.ntc_vlan.vlan import Vlan
 
-from yangify import translator
-from yangify.translator.config_tree import ConfigTree
+from ntc_rosetta._vendor.yangify import translator
+from ntc_rosetta._vendor.yangify.translator.config_tree import ConfigTree
 
 
 class NTCTranslator(translator.RootTranslator):

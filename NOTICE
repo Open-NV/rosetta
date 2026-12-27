@@ -1,0 +1,19 @@
+OpenNV Rosetta
+https://github.com/Open-NV/rosetta
+
+This is an independent fork of NTC Rosetta by Network to Code, LLC.
+Upstream https://github.com/networktocode/ntc-rosetta
+Fork point 35fb3f55fb273703e5dd975ed8f3b2d1fdc51d9a (develop, version 0.2.2).
+OpenNV contributors maintain this fork. Network to Code and the referenced
+network vendors have not certified these changes.
+
+The ntc_rosetta package includes the upstream OpenConfig and NTC models
+and their licenses, plus IETF modules with individual copyright notices.
+The internal compatibility copy of Yangify 0.1.3 by David Barroso
+(https://github.com/networktocode/yangify, Apache License 2.0) is under
+ntc_rosetta/_vendor/yangify. OpenNV changed imports, instance route
+construction and root filtering for modern Yangson. The NTC IOS parser
+also normalizes numeric values and VLAN ranges.
+
+The inventory refers to separately licensed specifications and product names.
+No vendor OS images, vendor licenses to operate them or credentials are supplied.

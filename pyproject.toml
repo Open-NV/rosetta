@@ -1,35 +1,46 @@
-[tool.poetry]
-name = "ntc_rosetta"
-version = "0.2.2"
-description = "The missing bridge between industry standard CLIs and YANG"
-authors = ["Network to Code, LLC <opensource@networktocode.com>"]
-license = "Apache-2.0"
-readme = "README.md"
-repository = "https://github.com/networktocode/ntc-rosetta"
-
-[tool.poetry.scripts]
-ntc_rosetta = 'ntc_rosetta.cli:run'
-
-[tool.poetry.dependencies]
-python = "^3.8"
-jmespath = "^0.9.3"
-lxml = "^4.3"
-click = "^7.0"
-yangify = "^0.1.2"
-
-[tool.poetry.dev-dependencies]
-pytest = "^4.2"
-black = { version = "19.3b0", allow-prereleases = true }
-pylama = "^7.7"
-flake8-import-order = "^0.18.0"
-mypy = "^1.0.0"
-pytest-pythonpath = "^0.7.3"
-pytest-cov = "^2.6"
-jupyter = "^1.0"
-nbval = "^0.9.1"
-# https://github.com/PyCQA/pyflakes/issues/721
-pyflakes = "~2.4.0"
-
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opennv-rosetta"
+version = "0.3.0a1"
+description = "OpenNV network configuration modeling and translation, forked from NTC Rosetta"
+requires-python = ">=3.11"
+authors = [{name = "OpenNV contributors"}, {name = "Network to Code, LLC"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "ntc_rosetta/_vendor/yangify/LICENSE", "ntc_rosetta/yang/*/LICENSE"]
+readme = "README.md"
+dependencies = ["jmespath>=1,<2", "lxml>=5,<7", "click>=8,<9", "yangson>=1.7.9,<1.8"]
+classifiers = ["Development Status :: 2 - Pre-Alpha", "Topic :: System :: Networking"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pyang==2.7.1", "ruff>=0.12,<1", "build>=1.2,<2", "hypothesis>=6,<7"]
+
+[project.urls]
+Repository = "https://github.com/Open-NV/rosetta"
+Upstream = "https://github.com/networktocode/ntc-rosetta"
+
+[project.scripts]
+ntc_rosetta = "ntc_rosetta.cli:run"
+rosetta = "opennv_rosetta.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ntc_rosetta*", "opennv_rosetta*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ntc_rosetta = ["yang/**/*.yang", "yang/openconfig.json", "yang/ntc-yang-models/models/*.json"]
+opennv_rosetta = ["yang/*.yang", "yang/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+include = ["opennv_rosetta/**/*.py", "tests/opennv/**/*.py", "tools/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

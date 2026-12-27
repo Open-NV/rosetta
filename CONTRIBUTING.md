@@ -1,0 +1,13 @@
+# Contributing to OpenNV Rosetta
+
+NTC's original contribution notes are preserved in [CONTRIBUTING.rst](CONTRIBUTING.rst) for historical context. For this fork use the Python environment in the [README](README.md). Run `make check` and `python -m build` before proposing a change.
+
+## Evidence workflow
+
+1. Add the family and per-platform lab tiers in [features.psv](inventory/features.psv). Unknown is a valid entry. Include the exact release, applicable role and source link in the corresponding platform notes. Keep autonomous XE and cEdge tests separate.
+2. Add a small synthetic native example to `fixtures/research/<platform>.json`. Use a stable kebab-case ID, feature, direct upstream HTTPS source, explicit assumption and native text. Keep command order, quoting and delimiters. Mask secret material with obvious placeholders. Never commit full device dumps, vendor images or private inventory.
+3. Record independent input and expected data in `tools/typed_cases.py` when a typed mapping exists. Run `python tools/typed_cases.py`. Add negative tests that prove unknown statements and invalid values are rejected.
+4. Review the observed native structure, then run `python tools/syntax_baseline.py` and `python tools/inventory.py`. Review every digest, expected model and coverage change. Fingerprints only catch future changes in behavior. They cannot demonstrate correctness of the initial assumptions. Never refresh them automatically on test failure.
+5. For a new build, follow the [lab procedure](lab/README.md) and store only sanitized fixtures. Keep documentation, virtual readback, peer/traffic results and hardware evidence separate. The test suite must run offline on a clean checkout.
+
+Keep the licensing notice and original authorship. External contributions must be redistributable under the project license. Do not bundle vendor sources or firmware. Use documented YANG structures where possible, keep extensions in an OpenNV namespace, declare keys and data types, retain absence versus explicit values and document nonportable mappings.

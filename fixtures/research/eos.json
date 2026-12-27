@@ -1,0 +1,219 @@
+[
+  {
+    "id": "eos-access-vlan",
+    "feature": "access-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "assumption": "EOS 4.x CLI fragment; Ethernet1 must exist and VLAN 120 must be available on target hardware. Verify syntax on the exact EOS release.",
+    "native": "vlan 120\n   name LAB-USERS\ninterface Ethernet1\n   description lab access port\n   switchport mode access\n   switchport access vlan 120\n"
+  },
+  {
+    "id": "eos-trunk-native-vlan",
+    "feature": "trunk-native-vlan",
+    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "assumption": "EOS 4.x; intended for a trunk carrying VLANs 120 and 130 with VLAN 120 native. Confirm platform trunk support and peer tagging agreement.",
+    "native": "interface Ethernet2\n   switchport mode trunk\n   switchport trunk native vlan 120\n   switchport trunk allowed vlan 120,130\n"
+  },
+  {
+    "id": "eos-svi-ipv4",
+    "feature": "svi-ipv4",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; VLAN 120 and routed SVI support required; IP is RFC 5737 lab space.",
+    "native": "vlan 120\ninterface Vlan120\n   description lab gateway\n   ip address 192.0.2.1/24\n   no shutdown\n"
+  },
+  {
+    "id": "eos-routed-port",
+    "feature": "routed-port",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; standalone routed Ethernet interface, not a switchport or port-channel member.",
+    "native": "interface Ethernet3\n   description routed point-to-point lab link\n   no switchport\n   ip address 198.51.100.0/31\n   no shutdown\n"
+  },
+  {
+    "id": "eos-port-channel-lacp",
+    "feature": "lacp-port-channel",
+    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "assumption": "EOS 4.x; member ports must be compatible and connected to a matching LACP peer.",
+    "native": "interface Port-Channel10\n   description lab LACP bundle\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130\ninterface Ethernet4\n   channel-group 10 mode active\ninterface Ethernet5\n   channel-group 10 mode active\n"
+  },
+  {
+    "id": "eos-mlag-peer-link",
+    "feature": "mlag-peer-link",
+    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "assumption": "EOS 4.x MLAG example only; requires a two-switch MLAG domain, peer-link LAG, out-of-band or routed peer address reachability, and matching peer settings.",
+    "native": "vlan 4094\n   name MLAG-PEER\ninterface Vlan4094\n   ip address 192.0.2.10/30\ninterface Port-Channel100\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130,4094\n   mlag 100\ninterface Ethernet6\n   channel-group 100 mode active\ninterface Ethernet7\n   channel-group 100 mode active\nmlag configuration\n   domain-id LAB\n   local-interface Vlan4094\n   peer-address 192.0.2.9\n   peer-link Port-Channel100\n"
+  },
+  {
+    "id": "eos-bgp-ipv4-neighbor",
+    "feature": "bgp-ipv4",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.x; neighbor must be reachable in the default VRF and remote AS 64513 must match the peer.",
+    "native": "router bgp 64512\n   router-id 192.0.2.1\n   neighbor 198.51.100.1 remote-as 64513\n   address-family ipv4\n      neighbor 198.51.100.1 activate\n      network 192.0.2.0/24\n"
+  },
+  {
+    "id": "eos-bgp-ipv6-neighbor",
+    "feature": "bgp-ipv6",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.x; IPv6 transport must be reachable and peer must support IPv6 unicast.",
+    "native": "router bgp 64512\n   neighbor 2001:db8:0:1::2 remote-as 64513\n   address-family ipv6\n      neighbor 2001:db8:0:1::2 activate\n      network 2001:db8:120::/48\n"
+  },
+  {
+    "id": "eos-prefix-list-route-map",
+    "feature": "bgp-policy",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.x; policy is illustrative and must be attached to an intended neighbor direction before it filters traffic.",
+    "native": "ip prefix-list LAB-IN seq 10 permit 203.0.113.0/24\nroute-map LAB-IN permit 10\n   match ip address prefix-list LAB-IN\n   set local-preference 150\nrouter bgp 64512\n   neighbor 198.51.100.1 route-map LAB-IN in\n"
+  },
+  {
+    "id": "eos-ipv4-acl",
+    "feature": "ipv4-acl",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; ACL is applied inbound on Ethernet8; confirm intended ordering and reachability effect.",
+    "native": "ip access-list LAB-EDGE\n   10 permit tcp 192.0.2.0/24 any eq 443\n   20 permit icmp any any\n   30 deny ip any any\ninterface Ethernet8\n   ip access-group LAB-EDGE in\n"
+  },
+  {
+    "id": "eos-vrf-interface",
+    "feature": "vrf-interface",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
+    "assumption": "EOS 4.x; VRF must be created before interface assignment; route leaking is not implied.",
+    "native": "vrf instance TENANT-A\ninterface Ethernet9\n   no switchport\n   vrf TENANT-A\n   ip address 192.0.2.5/30\n"
+  },
+  {
+    "id": "eos-vxlan-vtep",
+    "feature": "vxlan-vtep",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan",
+    "assumption": "EOS 4.x; VXLAN and underlay reachability requirements vary by platform/release; VLAN 120 and source loopback must exist.",
+    "native": "interface Loopback0\n   ip address 192.0.2.20/32\ninterface Vxlan1\n   vxlan source-interface Loopback0\n   vxlan vlan 120 vni 10120\n"
+  },
+  {
+    "id": "eos-macsec-mka-profile",
+    "feature": "macsec-mka",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS release, platform and valid per-switch MACsec license required; point-to-point peer must use matching CAK/CKN and cipher. Keys below are synthetic lab placeholders and must never be reused.",
+    "native": "mac security\n   profile LAB-MACSEC\n      cipher aes256-gcm-xpn\n      key ${LAB_CKN_HEX} 0 ${LAB_CAK_128_HEX}\n      mka key-server priority 10\ninterface Ethernet10\n   mac security profile LAB-MACSEC\n"
+  },
+  {
+    "id": "eos-ipv6-svi",
+    "feature": "ipv6-svi",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; VLAN 130 and IPv6 routing support required.",
+    "native": "vlan 130\ninterface Vlan130\n   ipv6 address 2001:db8:130::1/64\n   no shutdown\n"
+  },
+  {
+    "id": "eos-ospf-interface",
+    "feature": "ospf",
+    "source": "https://www.arista.com/en/um-eos/eos-ospf",
+    "assumption": "EOS 4.x; OSPF must be supported and the interface should be in the intended area/topology.",
+    "native": "interface Ethernet11\n   no switchport\n   ip address 198.51.100.2/31\n   ip ospf area 0.0.0.0\n"
+  },
+  {
+    "id": "eos-static-route",
+    "feature": "static-route",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; next hop must be reachable in the selected VRF.",
+    "native": "ip route 203.0.113.0/24 198.51.100.1\nip route 203.0.113.128/25 198.51.100.2\n"
+  },
+  {
+    "id": "eos-vrrp",
+    "feature": "vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS release and platform must support VRRP; configure a shared virtual address consistently on peers.",
+    "native": "interface Vlan120\n   ip address 192.0.2.1/24\n   vrrp 120 priority 110\n   vrrp 120 ipv4 192.0.2.254\n"
+  },
+  {
+    "id": "eos-bgp-peer-group",
+    "feature": "bgp-peer-group",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.x; peer group members must be reachable and compatible with the declared remote AS.",
+    "native": "router bgp 64512\n   neighbor LAB-PEERS peer group\n   neighbor LAB-PEERS remote-as 64513\n   neighbor LAB-PEERS send-community\n   neighbor 198.51.100.1 peer group LAB-PEERS\n   address-family ipv4\n      neighbor LAB-PEERS activate\n"
+  },
+  {
+    "id": "eos-bgp-evpn",
+    "feature": "bgp-evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan",
+    "assumption": "EVPN requires platform and release support, VXLAN VTEP and underlay reachability, and compatible peer configuration.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.21 remote-as 64513\n   address-family evpn\n      neighbor 192.0.2.21 activate\n   vlan 120\n      rd 192.0.2.20:120\n      route-target both 64512:10120\n      redistribute learned\n"
+  },
+  {
+    "id": "eos-ospf-passive-interface",
+    "feature": "ospf-passive",
+    "source": "https://www.arista.com/en/um-eos/eos-ospf",
+    "assumption": "EOS 4.x; OSPF process and area must match the intended routing design.",
+    "native": "router ospf 10\n   router-id 192.0.2.20\n   passive-interface default\n   no passive-interface Ethernet11\ninterface Ethernet11\n   ip ospf area 0.0.0.0\n"
+  },
+  {
+    "id": "eos-ospf-authentication",
+    "feature": "ospf-auth",
+    "source": "https://www.arista.com/en/um-eos/eos-ospf",
+    "assumption": "Authentication support/algorithm is release dependent; use a controlled lab key and coordinate both ends.",
+    "native": "interface Ethernet11\n   ip ospf authentication message-digest\n   ip ospf message-digest-key 1 md5 LAB-ONLY-KEY\n"
+  },
+  {
+    "id": "eos-ipv6-acl",
+    "feature": "ipv6-acl",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "EOS 4.x; confirm IPv6 ACL attachment semantics and intended rule ordering on target release.",
+    "native": "ipv6 access-list LAB-V6\n   10 permit tcp 2001:db8:120::/64 any eq 443\n   20 permit icmpv6 any any\n   30 deny ipv6 any any\ninterface Ethernet8\n   ipv6 traffic-filter LAB-V6 in\n"
+  },
+  {
+    "id": "eos-port-security",
+    "feature": "port-security",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "Port-security commands and limits vary by platform; validate hardware support and use a lab-only learned-MAC policy.",
+    "native": "interface Ethernet12\n   switchport mode access\n   switchport access vlan 120\n   switchport port-security\n   switchport port-security maximum 2\n"
+  },
+  {
+    "id": "eos-spanning-tree",
+    "feature": "spanning-tree",
+    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "assumption": "STP mode and feature support vary by release/platform; align region and VLAN design across the L2 domain.",
+    "native": "spanning-tree mode mstp\nspanning-tree mst 0 priority 4096\n"
+  },
+  {
+    "id": "eos-lldp",
+    "feature": "lldp",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
+    "assumption": "EOS 4.x; global LLDP and interface support required.",
+    "native": "lldp run\ninterface Ethernet1\n   lldp transmit\n   lldp receive\n"
+  },
+  {
+    "id": "eos-ntp",
+    "feature": "ntp",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
+    "assumption": "EOS 4.x; UDP reachability and time-source policy required; address is documentation space.",
+    "native": "ntp server 192.0.2.123 prefer\nntp server 192.0.2.124\n"
+  },
+  {
+    "id": "eos-logging",
+    "feature": "syslog",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
+    "assumption": "EOS 4.x; management-plane reachability to the collector is required.",
+    "native": "logging host 192.0.2.200\nlogging buffered 4096 informational\n"
+  },
+  {
+    "id": "eos-sflow",
+    "feature": "sflow",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-and-forwarding",
+    "assumption": "sFlow availability and sampling behavior depend on platform/ASIC; this is a hardware-sensitive monitoring example.",
+    "native": "sflow destination 192.0.2.200\nsflow polling-interval 30\nsflow sample 4096\nsflow run\n"
+  },
+  {
+    "id": "eos-qos-trust-dscp",
+    "feature": "qos-dscp",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "QoS classifier/queue behavior is ASIC/platform dependent; verify mappings and counters on the target switch.",
+    "native": "interface Ethernet13\n   qos trust dscp\n"
+  },
+  {
+    "id": "eos-routed-subinterface",
+    "feature": "routed-subinterface",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+    "assumption": "Parent interface must be routed; subinterface limitations and per-platform support apply.",
+    "native": "interface Ethernet14\n   no switchport\ninterface Ethernet14.120\n   encapsulation dot1q vlan 120\n   ip address 198.51.100.5/30\n"
+  },
+  {
+    "id": "eos-macsec-static-sak-xpn",
+    "feature": "macsec-static-sak",
+    "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
+    "assumption": "EOS static SAK requires MACsec-capable licensed hardware and XPN cipher suites. Rx and Tx secure-channel identifiers and keys must be reciprocal on both link peers. Replace lab placeholders with coordinated test values; never put production secrets in fixtures.",
+    "native": "mac security\n   profile LAB-STATIC\n      cipher aes128gcm-xpn\n      key source sak static\n      secure channel tx\n         identifier 02:00:00:00:00:01::10\n         an 0 key 0 ${LAB_SAK_128_HEX}\ninterface Ethernet10\n   mac security profile LAB-STATIC\n"
+  }
+]
