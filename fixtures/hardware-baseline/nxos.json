@@ -123,6 +123,24 @@
     "syntax_sha256": "8c1975e5b7a6a65aa4bd25603ae5994a159cefa8af785a0874afa8e16a9f3928",
     "typed": null
   },
+  "nxos-n7k-rsvp-te-dynamic-tunnel": {
+    "native_sha256": "de91c3b322d5f03d985bd4bdf7c9cd44fa29254cc719a337723c5c9c095be5a8",
+    "statements": 14,
+    "syntax_sha256": "655c5d40f0e337d8256be530aa680fe2a87a30eddb36ccfeac3f466d780f3e5d",
+    "typed": null
+  },
+  "nxos-n7k-vpls-static-pseudowire": {
+    "native_sha256": "90d14219bac211b434dff3e3206c932840b6dfaf74bee323324d060a06465b3d",
+    "statements": 9,
+    "syntax_sha256": "ede439bdf3118652f90bba9396b63a5f124239c80daf56fe05d0038a4274a7ff",
+    "typed": null
+  },
+  "nxos-n93108tc-fx3p-poe-port-mode": {
+    "native_sha256": "35fbe1481d3dff31aee172f7f13dc02ca5e8b3ea4aa530caac5874526506e742",
+    "statements": 3,
+    "syntax_sha256": "bcd1c5918fe0677c75ed4433b8578d51569266ecb9704cb5b5758b382c7577eb",
+    "typed": null
+  },
   "nxos-n9k-25g-cu-negotiation": {
     "native_sha256": "1d0aab89b96106a39970d663f1bffc865e1ae710ef4342a30cf928c36bed4d5b",
     "statements": 2,

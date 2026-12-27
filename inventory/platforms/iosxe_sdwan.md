@@ -92,7 +92,7 @@ Example links open the first case in each group. Vector includes independent exp
 | QinQ and EVC | C | [documented 124](#source-124) | [Path](../schema/search.md#match-iosxe_sdwan-qinq-and-evc) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L507) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | C | [documented 142](#source-142) | [Path](../schema/search.md#match-iosxe_sdwan-port-aggregation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L542) | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | C | [documented 146](#source-146) | [Path](../schema/search.md#match-iosxe_sdwan-lacp) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L372) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
-| PAgP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-pagp) | — | Desirable, auto, non-silent and negotiated suspension |
+| PAgP | ? | [caveat 311](#source-311) | [Path](../schema/search.md#match-iosxe_sdwan-pagp) | — | Desirable, auto, non-silent and negotiated suspension |
 | Serial and WAN | H | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-serial-and-wan) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L500) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | H | [documented 122](#source-122) | [Path](../schema/search.md#match-iosxe_sdwan-cellular) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L84) | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | [documented 214](#source-214) | [Path](../schema/search.md#match-iosxe_sdwan-wi-fi) | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L486) | SSID mapping, radios, channel, encryption references and client isolation |
@@ -1046,3 +1046,9 @@ Command reference for zone security. Check release history, device role and Mana
 **documented** · [Catalyst SD-WAN Manager API 26.1](https://developer.cisco.com/docs/sdwan/get-config-group-device-configuration-preview/)
 
 Configuration group preview response fields. Synthetic envelope regression tests are offline. No controller or cEdge was attached.
+
+### Source 311
+
+**caveat** · [C8375-E-G2 with C-SM-16P4M2X](https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/8000-series-secure-routers-faq.html)
+
+The hardware FAQ describes PAgP on Layer 2 switch-module ports. It does not establish Manager support. Leave managed-mode applicability unresolved.

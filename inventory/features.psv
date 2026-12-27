@@ -20,7 +20,7 @@ System|Configuration transactions|Archive, checkpoint, rollback, commit confirme
 System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|C|V|P|V|P|V
 System|Zero-touch provisioning|DHCP options, identity, bootstrap, template assignment, image drift|P|P|C|P|P|P|P|P
 System|Licensing|Entitlements, evaluation tags, feature gates and offline registration|P|P|C|P|P|P|P|-
-API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|?|T|C|V|V|V|?|?
+API|NETCONF|Capabilities, candidate, edit-config, locks, error handling and rollback|?|T|C|V|V|V|P|?
 API|RESTCONF|Data paths, media types, PATCH, DELETE and errors|?|T|C|V|P|V|P|-
 API|gNMI and OpenConfig|Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE|?|V|C|V|V|V|V|?
 API|Vendor APIs|NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework|-|P|C|V|V|V|V|V
@@ -43,7 +43,7 @@ Interfaces|Ethernet pause|Transmit and receive control, advertisement, peer resp
 Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capability and packet captures|?|?|?|?|?|?|?|H
 Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|H|H|H|H|H|?
-Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|?|?|?|H|?|-
+Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|?|H|?|H|?|-
 Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|?|H|H|H|H|-
 Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
 Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
@@ -52,7 +52,7 @@ Interfaces|802.1Q subinterfaces|Native, tagged, VLAN ID, TPID, parent MTU and VR
 Interfaces|QinQ and EVC|Inner/outer tags, service instance, match ranges, rewrite, bridge domain|P|P|C|P|P|P|?|V
 Interfaces|Port aggregation|Static bundle, min-links, fallback, member inheritance, hashing|T|P|C|T|V|V|V|V
 Interfaces|LACP|Active/passive, fast/slow, priority, max bundle, suspend and bypass|V|P|C|V|V|V|V|V
-Interfaces|PAgP|Desirable, auto, non-silent and negotiated suspension|V|P|?|?|?|-|-|-
+Interfaces|PAgP|Desirable, auto, non-silent and negotiated suspension|V|P|?|N|?|-|-|-
 Interfaces|Serial and WAN|Clocking, HDLC, PPP, multilink, Frame Relay and line coding|H|H|H|?|H|?|-|?
 Interfaces|Cellular|LTE/5G, APN, SIM profile, signal and failover|-|H|H|-|-|-|-|H
 Interfaces|Wi-Fi|SSID mapping, radios, channel, encryption references and client isolation|H|H|H|-|-|-|-|H
@@ -60,7 +60,7 @@ Switching|VLAN database|Single, list, range, name, suspension and reserved IDs|V
 Switching|Access VLAN|Untagged PVID, voice, auxiliary, access fallback and default VLAN|V|P|C|V|?|V|V|V
 Switching|Trunk VLANs|Native, allowed all/none, add/remove/except, disjoint ranges and tagging|V|P|C|V|P|V|V|V
 Switching|SVI and IRB|Autostate, bridge virtual interface, VLAN interface, anycast and VRF|T|P|C|T|P|V|V|V
-Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|?|?|-|-|-
+Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and negotiation|V|P|?|P|?|-|-|-
 Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|?
 Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unknown unicast|P|P|C|V|V|V|V|V
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|?|V|P|V
@@ -136,9 +136,9 @@ Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and 
 Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|N
 Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|?|P|V|P|P|V
 Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V
-Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|?|V|P|?|N
+Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|H|V|P|?|N
 Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|C|P|T|P|?|N
-Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|?|V|P|?|?
+Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|H|V|P|?|?
 Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|?|P|T|V|P|P
 Transport|SR-MPLS|SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD|?|P|?|P|V|V|P|V
 Transport|SRv6|Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU|?|P|?|P|V|V|P|V

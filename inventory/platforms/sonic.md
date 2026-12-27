@@ -9,10 +9,10 @@ Of 215 feature families, **93** have primary examples, **44** have strict offlin
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 56 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 57 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 14 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 39 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 38 | Unresolved applicability or lab path. Do not assume support. |
 | - | 48 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | ? | — | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | P | [caveat 312](#source-312) | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | P | — | — | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | V | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-gnmi-and-openconfig) | [Inspect 1](../../fixtures/research/sonic.json#L388) | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | [local-readback 237](#source-237) | — | [Inspect 1](../../fixtures/research/sonic.json#L402) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -1059,3 +1059,9 @@ sonic-more-copp-meter-drop-profile. Exact supplied rows and field types. No serv
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-access-36/sonic-more-console-ssh-hardening.json)
 
 sonic-more-console-ssh-hardening. Exact supplied rows and field types. No service or forwarding evidence.
+
+### Source 312
+
+**caveat** · [SONiC Management Framework design](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/Management%20Framework.md)
+
+The architecture lists NETCONF as a northbound service. Release packaging, an enabled server and actual model capabilities must be verified separately.

@@ -884,8 +884,8 @@
   {
     "id": "iosxr-qinq-efp-subinterface",
     "feature": "qinq-and-evc",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
-    "assumption": "ASR 9000 EVC/QinQ example with outer and inner VLAN identifiers. Check NPU and EFP feature support for the exact interface.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.1.x–26.4.x QinQ Layer 2 attachment circuit form. Verify interface/NPU EFP capacity and service interoperability on the target chassis.",
     "native": "interface TenGigE0/0/0/0.100 l2transport\n encapsulation dot1q 100 second-dot1q 200\n rewrite ingress tag pop 2 symmetric"
   },
   {
@@ -927,8 +927,8 @@
     "id": "iosxr-stp-bridge-domain-protection",
     "feature": "stp",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html",
-    "assumption": "IOS XR 8000 MSTP uses a configured MST region and explicit per-interface enablement. Confirm supported release, physical/bundle interface requirements, and VLAN-to-instance mappings.",
-    "native": "spanning-tree mst LAB-MST\n name LAB-REGION\n revision 1\n instance 1 vlan 100\ninterface HundredGigE0/0/0/0\n spanning-tree mst LAB-MST"
+    "assumption": "Cisco 8000 MSTP example follows the documented spanning-tree mst region submode and main-interface binding. Configure identical region name, revision, and VLAN mapping across the region. verify release and interface support.",
+    "native": "spanning-tree mst LAB-MST\n name LAB-REGION\n revision 1\n instance 1\n  vlan-ids 100\n !\n interface TenGigE0/0/0/0\n !\n"
   },
   {
     "id": "iosxr-storm-control-broadcast",
@@ -948,8 +948,8 @@
     "id": "iosxr-iccp-multichassis-bundle",
     "feature": "multichassis-aggregation",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
-    "assumption": "Cisco ASR 9000 ICCP and mLACP configuration shape. Requires a second supported POA, matching group and bundle configuration, peer connectivity, and a topology-specific multichassis design. The documentation address is a placeholder.",
-    "native": "redundancy iccp group 10\n member neighbor 192.0.2.2\ninterface Bundle-Ether10\n mac-address 0200.0000.0010\n mlacp iccp-group 10\n mlacp port-priority 10"
+    "assumption": "Cisco ASR 9000 IOS XR 26.x ICCP and mLACP forms. Requires a matching second POA, unique node IDs, consistent group and system MAC, peer connectivity, and topology-specific design. The peer address is documentation-only.",
+    "native": "redundancy iccp group 10\n member neighbor 192.0.2.2\n mlacp system mac 0200.0000.0010\n mlacp system priority 10\n mlacp node 1\ninterface Bundle-Ether10\n mac-address 0200.0000.0010\n mlacp iccp-group 10\n mlacp port-priority 10\n"
   },
   {
     "id": "iosxr-dhcp-snooping-bridge-domain",
@@ -968,8 +968,8 @@
   {
     "id": "iosxr-dhcpv4-server-profile",
     "feature": "dhcp-server",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview.html",
-    "assumption": "IOS XR DHCPv4 server profile with documentation-only pool values. Server service requires platform support and a deliberate interface binding.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/ip-addresses/configuration/guide/b-ip-addresses-cg-asr9000-26xx/implementing-the-dynamic-host-configuration-protocol.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.x DHCPv4 server profile syntax, using only TEST-NET pool values. Confirm the pool and interface/service binding behavior on the target release and hardware before use.",
     "native": "dhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n   network 192.0.2.0/24\n   default-router 192.0.2.1"
   },
   {
@@ -1150,15 +1150,15 @@
   {
     "id": "iosxr-bng-service-policy",
     "feature": "bng-and-service-policies",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf",
-    "assumption": "ASR 9000 BNG service policy attachment point varies by subscriber profile and release. This references an independently defined policy and must be validated on target hardware.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/deploying-qos.html",
+    "assumption": "Cisco ASR 9000 BNG dynamic-template service-policy attachment, documented for IOS XR 26.1.x through 26.4.x. LAB-SUBSCRIBER-IN and OUT must exist. subscriber activation, QoS support, and target hardware behavior remain to be checked.",
     "native": "dynamic-template type ppp LAB-BNG-SERVICE\n service-policy input LAB-SUBSCRIBER-IN\n service-policy output LAB-SUBSCRIBER-OUT"
   },
   {
     "id": "iosxr-qos-marking-class-policy",
     "feature": "marking-and-trust",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-mqc-overview/mqc-overview.html",
-    "assumption": "IOS XR modular QoS class-based marking skeleton. Class-map and policy-map syntax, marking support, and attachment direction depend on platform ASIC.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-classify-packets/configure-packet-classification-and-specify-qos-actions.html",
+    "assumption": "Cisco 8000 IOS XR modular QoS classification and marking syntax. Match/action support and interface direction depend on the target ASIC and release. attach only after checking the intended traffic class.",
     "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-MARKING\n class LAB-VOICE\n  set dscp ef"
   },
   {

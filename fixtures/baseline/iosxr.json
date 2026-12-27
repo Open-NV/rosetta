@@ -988,9 +988,9 @@
     }
   },
   "iosxr-iccp-multichassis-bundle": {
-    "native_sha256": "19db217d733afde6b10122eb6446939d39d848976617f4bd16a4a55283141e52",
-    "statements": 6,
-    "syntax_sha256": "896540eec10646b605575459eedfbfac22ac647bfceb560a501480f356706fac",
+    "native_sha256": "5da9833d416d46c35c919dba84be78d5f8dbe5ee457afaf1ab0f8bd62a114e53",
+    "statements": 9,
+    "syntax_sha256": "1f407644d5717201d8e0ba9a0bbbcdb631c713b955e22a54def7591c4762005c",
     "typed": null
   },
   "iosxr-icmp-rate-limit": {
@@ -1914,9 +1914,9 @@
     "typed": null
   },
   "iosxr-stp-bridge-domain-protection": {
-    "native_sha256": "7d6b5bcecc343d7ff2abebb37ce09c07dc7cce6c8016d0ade19afbca0f0bf902",
+    "native_sha256": "48b938997ff1492c67cfc815a188a303b5be03d59d179b2dadb36cf78be0cead",
     "statements": 6,
-    "syntax_sha256": "f0db98d99e1a1fd5a75b8e0228c38b838d4ec4cbc658e043cd6d754c1cfe28b3",
+    "syntax_sha256": "d3550eec316b7bc380e618225e71cffb1526e9c3b39d04c33bb6bf0a2521361c",
     "typed": null
   },
   "iosxr-subinterface-dot1q": {

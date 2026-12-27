@@ -482,7 +482,7 @@ iosxe_sdwan,Interfaces,802.1Q subinterfaces,C,typed fragment,,,92,readback / dep
 iosxe_sdwan,Interfaces,QinQ and EVC,C,native example,,,124,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Interfaces,Port aggregation,C,native example,,,142,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
 iosxe_sdwan,Interfaces,LACP,C,native example,,,146,typed coverage / readback / deployment qualification,"Validate controller preview, attachment, readback and rollback"
-iosxe_sdwan,Interfaces,PAgP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+iosxe_sdwan,Interfaces,PAgP,?,missing,,,311,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxe_sdwan,Interfaces,Serial and WAN,H,native example,,,132,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe_sdwan,Interfaces,Cellular,H,native example,,,122,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 iosxe_sdwan,Interfaces,Wi-Fi,H,native example,,,214,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
@@ -688,7 +688,7 @@ nxos,Interfaces,Ethernet pause,H,native example,,,,typed coverage / readback / d
 nxos,Interfaces,NIC offload,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,Interfaces,Hardware flow offload,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,Interfaces,Breakout and lanes,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-nxos,Interfaces,PoE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+nxos,Interfaces,PoE,H,native example,,,308,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 nxos,Interfaces,Chassis and stacking,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 nxos,Interfaces,Link detection,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Interfaces,Loopback,T,typed fragment,,,14,readback / deployment qualification,Repeat the specific vendor test on the target release
@@ -697,7 +697,7 @@ nxos,Interfaces,802.1Q subinterfaces,V,typed fragment,,,17 93,readback / deploym
 nxos,Interfaces,QinQ and EVC,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Interfaces,Port aggregation,T,typed fragment,,,14 16,readback / deployment qualification,Repeat the specific vendor test on the target release
 nxos,Interfaces,LACP,V,typed fragment,,,16,readback / deployment qualification,Run isolated image checks on the target release
-nxos,Interfaces,PAgP,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+nxos,Interfaces,PAgP,N,missing,,,304 305,,Recheck the documented platform limitation when releases change
 nxos,Interfaces,Serial and WAN,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,Interfaces,Cellular,-,missing,,,,,Revisit only if the deployment uses this role
 nxos,Interfaces,Wi-Fi,-,missing,,,,,Revisit only if the deployment uses this role
@@ -705,7 +705,7 @@ nxos,Switching,VLAN database,V,typed fragment,,,16,readback / deployment qualifi
 nxos,Switching,Access VLAN,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 nxos,Switching,Trunk VLANs,V,typed fragment,,,16,readback / deployment qualification,Run isolated image checks on the target release
 nxos,Switching,SVI and IRB,T,typed fragment,,,14 17,readback / deployment qualification,Repeat the specific vendor test on the target release
-nxos,Switching,VTP and DTP,?,native example,,,,applicability / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+nxos,Switching,VTP and DTP,P,native example,,,306 307,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Switching,Private VLAN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Switching,Bridging and FDB,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
 nxos,Switching,STP,T,typed fragment,,,14 16,readback / deployment qualification,Repeat the specific vendor test on the target release
@@ -781,9 +781,9 @@ nxos,Multicast,MSDP and anycast RP,V,native example,,,,typed coverage / readback
 nxos,Multicast,VPN multicast,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Transport,MPLS forwarding,P,native example,,,17,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Transport,LDP,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-nxos,Transport,RSVP-TE,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+nxos,Transport,RSVP-TE,H,native example,,,310,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 nxos,Transport,L2VPN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-nxos,Transport,VPLS,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+nxos,Transport,VPLS,H,native example,,,309,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 nxos,Transport,L3VPN,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Transport,SR-MPLS,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 nxos,Transport,SRv6,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
@@ -1310,7 +1310,7 @@ sonic,System,Configuration transactions,V,missing,,,,example / typed coverage / 
 sonic,System,Event automation,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Zero-touch provisioning,P,native example,,local-readback,270 271 272,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,System,Licensing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,API,NETCONF,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
+sonic,API,NETCONF,P,missing,,,312,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,API,RESTCONF,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,API,gNMI and OpenConfig,V,native example,,local-readback,235,typed coverage / deployment qualification,Run isolated image checks on the target release
 sonic,API,Vendor APIs,V,native example,,local-readback,237,typed coverage / deployment qualification,Run isolated image checks on the target release

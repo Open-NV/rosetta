@@ -482,7 +482,7 @@ iosxe_sdwan,Interfaces,802.1Q subinterfaces,C,Catalyst SD-WAN qualified PPP comm
 iosxe_sdwan,Interfaces,QinQ and EVC,C,cEdge qualified CLI guide (documented),124,,,,iosxe-sdwan-evc-name,
 iosxe_sdwan,Interfaces,Port aggregation,C,cEdge qualified CLI guide (documented),142,,,,iosxe-sdwan-lacp-passive,
 iosxe_sdwan,Interfaces,LACP,C,cEdge qualified CLI guide (documented),146,,,,,iosxe-sdwan-sw-lacp
-iosxe_sdwan,Interfaces,PAgP,?,,,,,,,
+iosxe_sdwan,Interfaces,PAgP,?,C8375-E-G2 with C-SM-16P4M2X (caveat),311,,,,,
 iosxe_sdwan,Interfaces,Serial and WAN,H,cEdge qualified CLI guide (documented),132,,,,iosxe-sdwan-serial-frame-relay-lmi-dlci,
 iosxe_sdwan,Interfaces,Cellular,H,cEdge qualified CLI guide (documented),122,,,,,iosxe-sdwan-sim-qualified-template
 iosxe_sdwan,Interfaces,Wi-Fi,H,cEdge qualified CLI guide (documented),214,,,,iosxe-sdwan-wifi-management-interface iosxe-sdwan-wifi-wlan-enterprise-profile,
@@ -688,7 +688,7 @@ nxos,Interfaces,Ethernet pause,H,,,,,,,nxos-n9k-hardware-link-level-pause-receiv
 nxos,Interfaces,NIC offload,?,,,,,,,
 nxos,Interfaces,Hardware flow offload,?,,,,,,,
 nxos,Interfaces,Breakout and lanes,H,,,,,,,nxos-n9k-breakout-4x10
-nxos,Interfaces,PoE,?,,,,,,,
+nxos,Interfaces,PoE,H,N9K-C93108TC-FX3P (documented),308,,,,,nxos-n93108tc-fx3p-poe-port-mode
 nxos,Interfaces,Chassis and stacking,H,,,,,,,nxos-n7k-linecard-power
 nxos,Interfaces,Link detection,P,,,,,,nxos-udld-aggressive-interface,
 nxos,Interfaces,Loopback,T,CML 9500v (vendor-pass),14,,nxos-loopback-host-route,,,
@@ -697,7 +697,7 @@ nxos,Interfaces,802.1Q subinterfaces,V,9300v Lite 10.7(x) (documented) / NX-OS 1
 nxos,Interfaces,QinQ and EVC,P,,,,,,nxos-qinq-dot1q-tunnel nxos-qinq-vlan-mapping,
 nxos,Interfaces,Port aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,bundle-on,,,,
 nxos,Interfaces,LACP,V,9300v Lite 10.7(x) (documented),16,bundle-active bundle-passive,nxos-lacp-port-channel,,,
-nxos,Interfaces,PAgP,?,,,,,,,
+nxos,Interfaces,PAgP,N,Nexus 9000 10.5(x) (platform-limit) / Nexus 7000 8.x (platform-limit),304 305,,,,,
 nxos,Interfaces,Serial and WAN,?,,,,,,,
 nxos,Interfaces,Cellular,-,,,,,,,
 nxos,Interfaces,Wi-Fi,-,,,,,,,
@@ -705,7 +705,7 @@ nxos,Switching,VLAN database,V,9300v Lite 10.7(x) (documented),16,vlan-10 vlan-1
 nxos,Switching,Access VLAN,V,,,access-10 access-110 access-4094,nxos-access-port,,,
 nxos,Switching,Trunk VLANs,V,9300v Lite 10.7(x) (documented),16,trunk trunk-all trunk-all-remove trunk-edits trunk-empty-add trunk-except trunk-none trunk-range trunk-sort,nxos-trunk-port nxos-vlan-trunk-allowed,,,
 nxos,Switching,SVI and IRB,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,nxos-vlan-interface-feature nxos-vlan-svi,,,
-nxos,Switching,VTP and DTP,?,,,,,,nxos-vtp-transparent-domain,
+nxos,Switching,VTP and DTP,P,Nexus 9000 10.4(x) (documented) / Catalyst to Nexus 7000 migration (platform-limit),306 307,,,,nxos-vtp-transparent-domain,
 nxos,Switching,Private VLAN,P,,,,,,nxos-pvlan-isolated-and-promiscuous,
 nxos,Switching,Bridging and FDB,V,,,,,,nxos-static-mac-entry,
 nxos,Switching,STP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,nxos-mst-mode nxos-rapid-pvst-priority,,,
@@ -781,9 +781,9 @@ nxos,Multicast,MSDP and anycast RP,V,,,,,,nxos-msdp-peer,
 nxos,Multicast,VPN multicast,P,,,,,,nxos-mvpn-enable,
 nxos,Transport,MPLS forwarding,P,9300v Lite 10.7(x) (documented),17,,,,nxos-mpls-forwarding,
 nxos,Transport,LDP,P,,,,,,nxos-ldp-router-id,
-nxos,Transport,RSVP-TE,?,,,,,,,
+nxos,Transport,RSVP-TE,H,Nexus 7000 8.x (documented),310,,,,,nxos-n7k-rsvp-te-dynamic-tunnel
 nxos,Transport,L2VPN,P,,,,,,nxos-l2vpn-vpws-access-circuit,
-nxos,Transport,VPLS,?,,,,,,,
+nxos,Transport,VPLS,H,Nexus 7000 8.x (documented),309,,,,,nxos-n7k-vpls-static-pseudowire
 nxos,Transport,L3VPN,P,,,,,,nxos-l3vpn-vrf,
 nxos,Transport,SR-MPLS,P,,,,,,nxos-sr-mpls-feature,
 nxos,Transport,SRv6,P,,,,,,nxos-srv6-locator,
@@ -1310,7 +1310,7 @@ sonic,System,Configuration transactions,V,,,,,,,
 sonic,System,Event automation,P,,,,,,,
 sonic,System,Zero-touch provisioning,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),270 271 272,,,,sonic-more-ztp-inband-v4 sonic-more-ztp-outofband-v6 sonic-more-ztp-profile-default,
 sonic,System,Licensing,P,,,,,,,
-sonic,API,NETCONF,?,,,,,,,
+sonic,API,NETCONF,P,SONiC Management Framework design (caveat),312,,,,,
 sonic,API,RESTCONF,P,,,,,,,
 sonic,API,gNMI and OpenConfig,V,SONiC VS 70edc086 CONFIG_DB (local-readback),235,,,,sonic-gnmi-vrf,
 sonic,API,Vendor APIs,V,SONiC VS 70edc086 CONFIG_DB (local-readback),237,,,,sonic-rest-client-auth,

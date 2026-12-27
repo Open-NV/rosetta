@@ -1148,6 +1148,30 @@ Manual link authentication and key material are external prerequisites. Keep the
 
 **Verification required**  Confirm static SGT 33 on the intended link and compare observed tagging and enforcement at the peer.
 
+### nxos-n93108tc-fx3p-poe-port-mode
+
+**PoE** · Physical Nexus N9K-C93108TC-FX3P NX-OS ports 1–48. Verify model-specific commands against the release. See the separate hardware guide in the image and scope register. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/power-over-ethernet/configuration/configuring-power-over-ethernet.pdf#page=11)
+
+Hardware and command references have different release scopes. Verify the port, available PSU budget and the supported inline mode using an isolated powered endpoint.
+
+**Verification required**  On the specified physical SKU, inspect `show power inline ethernet 1/48` for supported/capable port state and configured auto mode. In a controlled bench setup, attach a compatible powered device and confirm detection and delivered power. remove the device and verify power returns to idle. Do not infer successful power delivery from config readback alone.
+
+### nxos-n7k-vpls-static-pseudowire
+
+**VPLS** · Nexus 7000 NX-OS 8.x with MPLS Services licensing. The static VFI needs a separate PE and a working MPLS/LDP underlay. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_l2vpn_vpls.html)
+
+The procedure uses vpn 100 while the guide's assembled examples use vpn id 100. Confirm the accepted command, peer label, MTU and local bridge-domain attachment. This fragment includes only VFI and pseudowire configuration.
+
+**Verification required**  On a licensed Nexus 7000 lab pair, confirm the candidate appears in `show running-config`, inspect `show l2vpn vfi lab-vpls` and the documented VFI service output, then verify the pseudowire becomes operational after matching peer, MPLS/LDP underlay and access-circuit configuration are present. Manually test L2 frame forwarding between isolated test endpoints on the two PE access circuits and check MAC learning in the bridge domain. A one-sided configuration or CLI acceptance does not establish VPLS forwarding.
+
+### nxos-n7k-rsvp-te-dynamic-tunnel
+
+**RSVP-TE** · Nexus 7000 NX-OS 8.x headend with MPLS TE licensing and an OSPF or IS-IS underlay supporting traffic engineering end to end. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_te_basic.html)
+
+Loopback0 and the peer router ID must already be reachable. Enable compatible TE attributes on intermediate links. Verify actual reservable bandwidth and admission separately.
+
+**Verification required**  On an isolated licensed Nexus 7000 multi-node lab, verify the tunnel configuration with `show running-config interface tunnel-te 100`. after configuring a matching TE-capable peer and underlay, use `show mpls traffic-eng tunnels tunnel-te 100` and confirm the operational status is up and signaling is connected. Inspect RSVP neighbor/state on each participating link and manually verify test traffic follows the signaled LSP. Config acceptance on a single node is not proof of RSVP signaling or forwarding.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
