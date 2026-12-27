@@ -47,6 +47,11 @@ FAILURE_REASONS = frozenset(
         "peer_start",
         "config",
         "commit",
+        "warm_no_tx",
+        "warm_no_peer_rx",
+        "warm_no_peer_tx",
+        "warm_no_rx",
+        "warm_no_reply",
         "mka_timeout",
         "counter_read",
         "ping",
@@ -455,6 +460,47 @@ def _cleanup(runtime, peer_processes: list, namespace_created: bool) -> bool:
     return ok
 
 
+def _warm_path(runtime, peer_name: str) -> None:
+    """Bound link and ARP readiness separately from the lossless sample."""
+    local = _macsec_stats(runtime, LOCAL_IF)[1]
+    peer = _macsec_stats(runtime, peer_name, PEER_NS)[1]
+    for attempt in range(6):
+        result = runtime.run(
+            [
+                "ping",
+                "-n",
+                "-I",
+                LOCAL_IF,
+                "-s",
+                "56",
+                "-c",
+                "1",
+                "-W",
+                "1",
+                "-w",
+                "2",
+                PEER_ADDR.split("/")[0],
+            ],
+            timeout=4.0,
+        )
+        if result.returncode == 0:
+            return
+        if attempt < 5:
+            time.sleep(0.5)
+    # These codes describe observed progress only, not a diagnosed cause.
+    local_after = _macsec_stats(runtime, LOCAL_IF)[1]
+    peer_after = _macsec_stats(runtime, peer_name, PEER_NS)[1]
+    if local_after.tx_encrypted <= local.tx_encrypted:
+        raise ProbeFailure("warm_no_tx")
+    if peer_after.rx_decrypted <= peer.rx_decrypted:
+        raise ProbeFailure("warm_no_peer_rx")
+    if peer_after.tx_encrypted <= peer.tx_encrypted:
+        raise ProbeFailure("warm_no_peer_tx")
+    if local_after.rx_decrypted <= local.rx_decrypted:
+        raise ProbeFailure("warm_no_rx")
+    raise ProbeFailure("warm_no_reply")
+
+
 def probe(runtime=None) -> tuple[str, dict[str, int] | str]:
     runtime = runtime or GuestRuntime()
     peer_processes = []
@@ -470,26 +516,7 @@ def probe(runtime=None) -> tuple[str, dict[str, int] | str]:
         peer_name = _setup_peer(runtime, cak, ckn, peer_processes)
         _config_vyos(runtime, cak, ckn)
         _wait_for_mka(runtime, peer_name)
-        warm = runtime.run(
-            [
-                "ping",
-                "-n",
-                "-I",
-                LOCAL_IF,
-                "-s",
-                "56",
-                "-c",
-                "1",
-                "-W",
-                "1",
-                "-w",
-                "3",
-                "192.0.2.2",
-            ],
-            timeout=4.0,
-        )
-        if warm.returncode != 0:
-            raise ProbeFailure("ping")
+        _warm_path(runtime, peer_name)
         local_before = _macsec_stats(runtime, LOCAL_IF)[1]
         peer_before = _macsec_stats(runtime, peer_name, PEER_NS)[1]
         ping_result = runtime.run(

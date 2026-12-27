@@ -120,6 +120,11 @@ def test_failure_enum_is_closed_and_fixed():
         "peer_start",
         "config",
         "commit",
+        "warm_no_tx",
+        "warm_no_peer_rx",
+        "warm_no_peer_tx",
+        "warm_no_rx",
+        "warm_no_reply",
         "mka_timeout",
         "counter_read",
         "ping",
@@ -203,3 +208,36 @@ def test_sixth_observation_stopped_at_link_inventory():
         and trial["status"] == "fail"
         and "counters" not in trial
     )
+
+
+@pytest.mark.parametrize(
+    ("codes", "local", "peer", "expected"),
+    [
+        ([1, 1, 0], (0, 0), (0, 0), None),
+        ([1] * 6, (0, 0), (0, 0), "warm_no_tx"),
+        ([1] * 6, (1, 0), (0, 0), "warm_no_peer_rx"),
+        ([1] * 6, (1, 0), (0, 1), "warm_no_peer_tx"),
+        ([1] * 6, (1, 0), (1, 1), "warm_no_rx"),
+        ([1] * 6, (1, 1), (1, 1), "warm_no_reply"),
+    ],
+)
+def test_warmup_separate_from_three_packet_sample(monkeypatch, codes, local, peer, expected):
+    from types import SimpleNamespace
+
+    calls = []
+
+    def ping(args, timeout):
+        calls.append(args)
+        assert args[args.index("-c") + 1] == "1"
+        return SimpleNamespace(returncode=codes[len(calls) - 1])
+
+    samples = iter([(0, 0), (0, 0), local, peer])
+    monkeypatch.setattr(probe.time, "sleep", lambda delay: None)
+    monkeypatch.setattr(probe, "_macsec_stats", lambda *a: ("", probe.Counters(*next(samples))))
+    runtime = SimpleNamespace(run=ping)
+    if expected:
+        with pytest.raises(probe.ProbeFailure, match=expected):
+            probe._warm_path(runtime, "macsec1")
+    else:
+        probe._warm_path(runtime, "macsec1")
+    assert len(calls) == len(codes)

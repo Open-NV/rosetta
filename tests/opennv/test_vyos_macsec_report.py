@@ -189,3 +189,12 @@ def test_fifth_trial_failed_before_any_config_or_key_material():
     record = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-5.json").read_text())
     assert record["last_step"] == "started" and record["reason"] == "preflight"
     assert record["status"] == "fail" and "counters" not in record
+
+
+def test_seventh_trial_did_not_establish_encrypted_traffic():
+    import json
+
+    record = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-7.json").read_text())
+    assert record["reason"] == "ping"
+    assert record["last_step"] == "started" and record["status"] == "fail"
+    assert "counters" not in record
