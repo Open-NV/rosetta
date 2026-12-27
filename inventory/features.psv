@@ -87,9 +87,9 @@ IP|DHCP server|Pools, exclusions, leases, relay classes, reservations, options a
 IP|DHCP relay|Multiple helpers, VRF select, giaddr, Option 82 and source address|V|V|C|V|V|V|V|V
 IP|DHCPv6|Stateful/stateless server, relay, prefix delegation, IAID and DUID|V|V|C|P|P|P|V|V
 IP|DNS proxy and forwarding|Listen addresses, conditional forwarding, cache and static mappings|V|V|C|?|?|?|?|V
-IP|FHRP HSRP|v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking|T|T|N|T|V|?|?|-
+IP|FHRP HSRP|v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking|T|T|C|T|V|?|?|-
 IP|FHRP VRRP|v2/v3, VRID, owner, sync group, authentication and preemption|P|V|C|V|V|V|P|V
-IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P|P|N|P|?|?|-|-
+IP|FHRP GLBP|Weighting, forwarder preempt, load balancing, timers and tracking|P|P|?|P|?|?|-|-
 IP|Anycast gateway|VARP, distributed gateway, virtual MAC, local route and peer synchronization|?|P|?|V|V|V|P|P
 IP|NAT44|Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload|T|T|C|P|P|P|P|V
 IP|NAT64 and NPTv6|Stateful/stateless translation, prefix, DNS64 and route interactions|P|P|?|?|P|?|?|V

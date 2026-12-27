@@ -6,7 +6,18 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import acl, encapsulation, fhrp, filter_native, management, ospf, sdwan, sonic, xr_gateway
+from . import (
+    acl,
+    dhcp_relay,
+    encapsulation,
+    fhrp,
+    filter_native,
+    management,
+    ospf,
+    sdwan,
+    sonic,
+    xr_gateway,
+)
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -39,6 +50,7 @@ def append(mapping, key, value):
 @dataclass
 class Projection:
     platform: str
+    relay_parser: dhcp_relay.RelayParser = field(init=False)
     system: dict = field(default_factory=dict)
     interfaces: dict = field(default_factory=dict)
     vlans: dict = field(default_factory=dict)
@@ -59,6 +71,11 @@ class Projection:
     peers: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
     families: dict = field(default_factory=dict)
+
+    def __post_init__(self):
+        self.relay_parser = (
+            dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
+        )
 
     def family(self, name):
         return self.families.setdefault(name, {"name": name})
@@ -141,6 +158,11 @@ class Projection:
 
     def data(self):
         device = {}
+        relay = self.relay_parser.data() if self.relay_parser else {}
+        if relay.get("relay") or relay.get("global"):
+            for row in relay.get("relay", []):
+                row["family"] = "ipv4" if row["family"] == 4 else "ipv6"
+            device["dhcp-relay"] = relay
         if filters := self.filters.data():
             device["packet-filters"] = filters
         if self.access_lists.groups:
@@ -191,6 +213,10 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.relay_parser:
+            relay_statement = self.relay_parser.cli(s)
+            if relay_statement:
+                return True
         if self.maps.active is not None:
             return self.maps.iosxr(s)
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
@@ -454,6 +480,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.relay_parser and self.relay_parser.cli(s):
+            return True
         if fhrp.vyos(self.system, s.fields):
             return True
         if management.vyos(self.system, s.fields):
@@ -557,6 +585,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if self.relay_parser and self.relay_parser.sonic_row(table, key, fields):
+            return True
         if management.sonic(self.system, table, key, fields):
             return True
         if table in {"ACL_TABLE", "ACL_RULE"}:

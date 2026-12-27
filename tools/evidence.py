@@ -58,6 +58,7 @@ VECTOR_FEATURE = {
     "edge": "STP edge protection",
     "feature": "NX-OS feature activation",
     "bundle": "LACP",
+    "dhcp": "DHCP relay",
 }
 
 

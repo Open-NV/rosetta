@@ -2275,5 +2275,39 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "interface Ethernet1\n ip helper-address 192.0.2.53 vrf SERVERS source-interface Loopback0\n ip helper-address 192.0.2.54 vrf SERVERS source-interface Loopback0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "eos",
+              "kind": "dhcpv4-relay",
+              "interface": "Ethernet1",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "server-vrf": "SERVERS",
+              "source-interface": "Loopback0"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1"
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

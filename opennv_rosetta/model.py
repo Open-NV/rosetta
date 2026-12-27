@@ -82,7 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import fhrp, xr_gateway
+    from . import dhcp_relay, fhrp, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -94,6 +94,20 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     validate_management(system)
+    relay = device.get("dhcp-relay")
+    if relay:
+        relay_model = {
+            **relay,
+            "relay": [
+                {**row, "family": 4 if row["family"] == "ipv4" else 6}
+                for row in relay.get("relay", [])
+            ],
+        }
+        dhcp_relay.validate(relay_model)
+        if any(
+            row.get("profile") == "nxos" for row in relay.get("relay", [])
+        ) and "dhcp" not in system.get("nxos-feature", []):
+            raise ConfigError("NX-OS DHCP relay requires the explicit dhcp feature")
     fhrp.validate_system(system)
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])

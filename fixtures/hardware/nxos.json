@@ -97,5 +97,104 @@
     "native": "install feature-set fex\nfeature-set fex\nfex 101\n pinning max-links 1\ninterface port-channel101\n switchport\n switchport mode fex-fabric\n fex associate 101",
     "scope": "Physical Cisco Nexus 9000 parent and supported Nexus 2000 FEX. NX-OS 10.5(x)",
     "verification": "show fex and show interface port-channel101 fex-intf display association and fabric-interface status after a supported FEX is cabled."
+  },
+  {
+    "id": "nxos-n9k-25g-cu-negotiation",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "Both ends must support 25G negotiation. Exclude breakout and optical links.",
+    "native": "interface Ethernet1/11\n negotiate auto 25000",
+    "scope": "Nexus 9000, NX-OS 10.5(x), native 25G copper port",
+    "verification": "Check the link at both ends for 25 Gbit/s, duplex, FEC agreement and rising error counters after traffic."
+  },
+  {
+    "id": "nxos-n9k-grid-redundancy",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html",
+    "assumption": "Verify supply grouping, spare capacity and independent feeds before evaluating grid loss in a dedicated chassis lab.",
+    "native": "power redundancy-mode insrc-redundant",
+    "scope": "Modular Nexus 9500, NX-OS 10.5(x), independent input grids",
+    "verification": "Compare requested and operational redundancy modes and power headroom in show environment power."
+  },
+  {
+    "id": "nxos-n9k-psu-redundancy",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html",
+    "assumption": "N+1 capacity depends on the installed supplies and load. This fixture does not assume separated source grids.",
+    "native": "power redundancy-mode ps-redundant",
+    "scope": "Nexus 9000, NX-OS 10.5(x), redundant supply bank",
+    "verification": "Check the reported PSU redundancy mode and remaining power capacity against installed line cards."
+  },
+  {
+    "id": "nxos-n7k-linecard-power",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/hw/nexus7000/installation/guide/b_n7710_hardware_install_guide/b_n7710_hardware_install_guide_chapter_0101.pdf#page=21",
+    "assumption": "Use a lab chassis with an intentionally powered-off supported line card and enough power budget. Slot 3 is synthetic.",
+    "native": "no poweroff module 3",
+    "scope": "Cisco Nexus 7710, populated line card slot 3",
+    "verification": "Observe slot 3 entering the operational state and validate power budget and module health after initialization."
+  },
+  {
+    "id": "nxos-n9k-entity-alerts",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/system-management/b-cisco-nexus-9000-series-nx-os-system-management-configuration-guide-92x.pdf#page=198",
+    "assumption": "Existing SNMP destination and access policy are prerequisites. Entity notifications include fan and power changes.",
+    "native": "snmp-server enable traps entity",
+    "scope": "Nexus 9000, NX-OS 9.2(x), external trap collector",
+    "verification": "Correlate synthetic or maintenance-window fan and supply events with received entity traps and hardware inventory."
+  },
+  {
+    "id": "nxos-n9k-dual-host-scale",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21",
+    "assumption": "Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit.",
+    "native": "system routing template-dual-stack-host-scale",
+    "scope": "Nexus 9000, NX-OS 10.7(x), eligible forwarding ASIC",
+    "verification": "Check active forwarding mode after activation and measure concurrent IPv4 ARP and IPv6 ND occupancy against the SKU scale guide."
+  },
+  {
+    "id": "nxos-n7k-eoam-active",
+    "feature": "Ethernet OAM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/command/cisco_nexus7000_interfaces_command_ref.pdf#page=156",
+    "assumption": "EOAM prerequisites and compatible peer are preconfigured. The local port initiates discovery.",
+    "native": "interface Ethernet2/15\n ethernet oam\n  mode active",
+    "scope": "Nexus 7000 Ethernet OAM capable module, routed link",
+    "verification": "Verify both discovery state and peer information from show ethernet oam interfaces and observe OAM counters."
+  },
+  {
+    "id": "nxos-n7k-eoam-passive",
+    "feature": "Ethernet OAM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/command/cisco_nexus7000_interfaces_command_ref.pdf#page=156",
+    "assumption": "The far end must be active. A passive pair cannot initiate discovery.",
+    "native": "interface Ethernet2/16\n ethernet oam\n  mode passive",
+    "scope": "Nexus 7000 Ethernet OAM capable module, passive endpoint",
+    "verification": "Confirm passive mode and completed discovery against the active peer. Test a passive pair separately as a negative control."
+  },
+  {
+    "id": "nxos-n7k-fabricpath-core",
+    "feature": "TRILL and FabricPath",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/fabricpath/config/cisco_nexus7000_fabricpath_config_guide_8x.pdf#page=72",
+    "assumption": "FabricPath is installed, enabled and licensed in this legacy lab. This port example makes no TRILL interoperation claim.",
+    "native": "interface Ethernet2/10\n switchport mode fabricpath",
+    "scope": "Nexus 7000 NX-OS 8.x, FabricPath-capable module and VDC",
+    "verification": "Verify peer adjacency, switch ID reachability and delivery on an explicitly provisioned FabricPath VLAN."
+  },
+  {
+    "id": "nxos-n5k-fcoe-map",
+    "feature": "Storage Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus5000/sw/configuration/nxos/413/b_Cisco_Nexus_5000_Series_NX-OS_Software_Configuration_Guide__Rel_413_n1_1/b_Cisco_Nexus_5000_Series_NX-OS_Software_Configuration_Guide__Rel_413_n1_1_chapter_0100000.pdf#page=3",
+    "assumption": "VSAN 20 exists and the FCoE feature and lossless transport are provisioned. Use a dedicated VLAN without a competing VSAN binding.",
+    "native": "vlan 1020\n fcoe vsan 20",
+    "scope": "Nexus 5000 NX-OS 4.1(3)N1(1), FCoE access switch",
+    "verification": "Check the VLAN to VSAN association, virtual FC interface state and login on a separate CNA test port."
+  },
+  {
+    "id": "nxos-n7k-cts-policy-tag",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63",
+    "assumption": "Manual link authentication and key material are external prerequisites. Keep the static tag distinct from learned identity.",
+    "native": "interface Ethernet2/7\n cts manual\n  policy static sgt 0x21",
+    "scope": "Nexus 7000 with TrustSec-capable module and trusted lab link",
+    "verification": "Confirm static SGT 33 on the intended link and compare observed tagging and enforcement at the peer."
   }
 ]

@@ -152,9 +152,9 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | DHCP relay | V | V | C | V | V | V | V | V | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | V | C | P | P | P | V | V | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | V | C | ? | ? | ? | ? | V | Listen addresses, conditional forwarding, cache and static mappings |
-| FHRP HSRP | T | T | N | T | V | ? | ? | - | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
+| FHRP HSRP | T | T | C | T | V | ? | ? | - | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | P | V | C | V | V | V | P | V | v2/v3, VRID, owner, sync group, authentication and preemption |
-| FHRP GLBP | P | P | N | P | ? | ? | - | - | Weighting, forwarder preempt, load balancing, timers and tracking |
+| FHRP GLBP | P | P | ? | P | ? | ? | - | - | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | P | ? | V | V | V | P | P | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | T | C | P | P | P | P | V | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | P | ? | ? | P | ? | ? | V | Stateful/stateless translation, prefix, DNS64 and route interactions |

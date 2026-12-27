@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 203 feature families, **50** have primary examples, **36** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 203 feature families, **59** have primary examples, **37** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,7 +41,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | — | Version, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | — | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | — | — | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | — | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
@@ -70,7 +70,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-nxos-active-probes) | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | — | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -79,14 +79,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | [Path](../schema/search.md#match-nxos-ethernet-identity) | [Vector 3](../../fixtures/typed/nxos.json#L1609) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | — | [Path](../schema/search.md#match-nxos-administrative-state) | [Vector 2](../../fixtures/typed/nxos.json#L1666) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-nxos-frame-size) | [Vector 3](../../fixtures/typed/nxos.json#L1552) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-nxos-port-speed-and-duplex) | — | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | — | [Path](../schema/search.md#match-nxos-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/nxos.json#L102) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L84) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-nxos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | [Path](../schema/search.md#match-nxos-poe) | — | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | — | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L129) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | T | [vendor-pass 14](#source-14) | — | — | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | T | [vendor-pass 14](#source-14) | — | [Strict 1](../../fixtures/research/nxos.json#L185) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -117,8 +117,8 @@ Example links open the first case in each group. Vector includes independent exp
 | LLDP | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-lldp) | [Strict 1](../../fixtures/research/nxos.json#L346) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-multichassis-aggregation) | [Inspect 1](../../fixtures/research/nxos.json#L31) · [Plan 1](../../fixtures/hardware/nxos.json#L39) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | H | — | [Path](../schema/search.md#match-nxos-fabric-extenders) | [Plan 1](../../fixtures/hardware/nxos.json#L93) | FEX IDs, pinning, parent fabric, host ports, dual homing |
-| TRILL and FabricPath | H | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
-| Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
+| TRILL and FabricPath | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L174) | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
+| Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | T | [vendor-pass 14](#source-14) | [Path](../schema/search.md#match-nxos-port-security) | — | Sticky/static secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | — | [Path](../schema/search.md#match-nxos-802-1x-and-mab) | [Inspect 2](../../fixtures/research/nxos.json#L87) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L73) | Trust, rate limits, Option 82, bindings and persistence |
@@ -136,7 +136,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | — | — | — | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1809) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2701) · [Strict 1](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | — | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-fhrp-hsrp) | [Vector 4](../../fixtures/typed/nxos.json#L1131) · [Strict 3](../../fixtures/research/nxos.json#L360) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -215,7 +215,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SR-MPLS | P | — | — | — | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | — | [Path](../schema/search.md#match-nxos-srv6) | — | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | P | — | [Path](../schema/search.md#match-nxos-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
-| Ethernet OAM | H | — | — | — | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
+| Ethernet OAM | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L156) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay
 
@@ -249,7 +249,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Remote access | - | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | H | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L192) | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 
@@ -307,7 +307,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Device resource behavior | H | — | — | — | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
+| Device resource behavior | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L147) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
 | Failure and upgrade behavior | P | — | — | — | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Image and platform evidence

@@ -87,10 +87,70 @@
       }
     }
   },
+  "nxos-n5k-fcoe-map": {
+    "native_sha256": "61641771060e3219da3c26107712721ff3c9e9d9c62023a13bf3b6f7d16ba459",
+    "statements": 2,
+    "syntax_sha256": "2a2a3d798f94d0c395e2f04807faec3ecde4f9e5e3746f9ae31f38dd4e0e8439",
+    "typed": null
+  },
+  "nxos-n7k-cts-policy-tag": {
+    "native_sha256": "6c58f1c6bff9402dd3c5bd30686cd1e0f264d9235d059e402975826528e0f7a5",
+    "statements": 3,
+    "syntax_sha256": "74b0eacf45bcb73a7329b4e92e38f737e4aa8616fe59f4e1b53b103ca380777f",
+    "typed": null
+  },
+  "nxos-n7k-eoam-active": {
+    "native_sha256": "9496c6693a670e988d47d65f9bec927386ec7d511942ed9b2bb4e30ab1c990c2",
+    "statements": 3,
+    "syntax_sha256": "1d7bb21b265b7dabfcaf8e7edd61d85ffce124b9331518508d4a3df8c17bb47c",
+    "typed": null
+  },
+  "nxos-n7k-eoam-passive": {
+    "native_sha256": "96806ff55fa99e5b62622fe3ae90a9a851b27cbc05da457100ceda1b8c603831",
+    "statements": 3,
+    "syntax_sha256": "6b6b9a7d8a434c1c7eb18891a017270e057ab9705f381ec2588c56637b075957",
+    "typed": null
+  },
+  "nxos-n7k-fabricpath-core": {
+    "native_sha256": "ce42cf8241aade595c2de68d4ac4999ae339327c629cd03a03b8c5a102d97af2",
+    "statements": 2,
+    "syntax_sha256": "c98922e14937ae00b1a5d7709846efd7dc3751c09abf72c22dc951e28e349aba",
+    "typed": null
+  },
+  "nxos-n7k-linecard-power": {
+    "native_sha256": "2a24c87f0df2f47551ff5e7d338143cf3f7150d690548910286af3821a2bac59",
+    "statements": 1,
+    "syntax_sha256": "8c1975e5b7a6a65aa4bd25603ae5994a159cefa8af785a0874afa8e16a9f3928",
+    "typed": null
+  },
+  "nxos-n9k-25g-cu-negotiation": {
+    "native_sha256": "1d0aab89b96106a39970d663f1bffc865e1ae710ef4342a30cf928c36bed4d5b",
+    "statements": 2,
+    "syntax_sha256": "a490ceb185d55c7f85485efb1de3597e2c86acfa3b830cf4e0b0cd226eba3f0f",
+    "typed": null
+  },
   "nxos-n9k-breakout-4x10": {
     "native_sha256": "299a469fc4ac9c4893ce291160e8d6384937bf617efae8ff73a52631b644abd8",
     "statements": 1,
     "syntax_sha256": "683c4d9950957f7abb09e6472bcbfd295b63a219f944f49a569dce4dd00ab13e",
+    "typed": null
+  },
+  "nxos-n9k-dual-host-scale": {
+    "native_sha256": "e7a8bc3484dd087cf7bb33842b833612cf4e08d67e5f831199443be5fe346f0a",
+    "statements": 1,
+    "syntax_sha256": "b4c1c73f6a1dc758118da7f95e561622facdf797cc3926414c8ed4fec9b4a111",
+    "typed": null
+  },
+  "nxos-n9k-entity-alerts": {
+    "native_sha256": "cc0bc956a2266d7eafed649108f2fd4ff61198512a951f3fdfcbe82d96072018",
+    "statements": 1,
+    "syntax_sha256": "abfbc51472508ecec22cf26408ab83c8837d379aeb3c78bea5e3656177d9c6d2",
+    "typed": null
+  },
+  "nxos-n9k-grid-redundancy": {
+    "native_sha256": "944252e0ae5ebba15c249e618cb9b55e6fc4c88f4617b3876d7a0acfb1aead7d",
+    "statements": 1,
+    "syntax_sha256": "09472868ae3d071cce4fd2294beb3f716742c56e1c74afad35610d3dba4724c3",
     "typed": null
   },
   "nxos-n9k-hardware-fex-uplink": {
@@ -121,6 +181,12 @@
     "native_sha256": "a3d23974ee3479efb70ad5184c756bdcd874d4fa863c8808147216711e2afd39",
     "statements": 2,
     "syntax_sha256": "4b9ad6b1250a28beca594eeee4f9879ae04d10592f80ef91b5c83a06fb62d9df",
+    "typed": null
+  },
+  "nxos-n9k-psu-redundancy": {
+    "native_sha256": "14c9aace8dc8fc73146977eb9225c59d6e834e3d17b34ab021ce64c393377a73",
+    "statements": 1,
+    "syntax_sha256": "8d91beadb8f20031849cf3c2e022b41b60da906d466fc2006c8f8c393daae092",
     "typed": null
   },
   "nxos-n9k-tcam-egress-racl": {

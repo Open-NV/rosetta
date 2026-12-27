@@ -2675,5 +2675,37 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "interface GigabitEthernet0/1\n ip helper-address 192.0.2.53\n ip helper-address 192.0.2.54\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "ios",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet0/1",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1"
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]

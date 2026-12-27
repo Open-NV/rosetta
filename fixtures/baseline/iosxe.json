@@ -468,7 +468,33 @@
     "native_sha256": "f42db2f38037617bca1006d89bbe592d4dee4599feaa8efacc2d576a7c148e1d",
     "statements": 2,
     "syntax_sha256": "4add3d71e0d1757e89dbfe90cee5548adab41b964f7c2b406d7d9d4a9ab0ddce",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan120",
+              "kind": "udp-broadcast-helper",
+              "profile": "iosxe",
+              "servers": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-dhcp-snooping": {
     "native_sha256": "7d4cc90a2d113c17a4be03877cbda817b754917f632ee04864f68b288c777587",

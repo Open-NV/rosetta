@@ -209,7 +209,9 @@ iosxe_sdwan,VRF and route leaking,vrf/definition,Cisco-IOS-XE-ip.yang,native/vrf
 iosxe_sdwan,DHCP server,dhcp/pool,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/pool/id,string,c8f95401daa6f7e9067bdb55a21670761fa739ba693771ecb85d91a7ad39e7d3
 iosxe_sdwan,DHCP relay,dhcp/relay,Cisco-IOS-XE-dhcp.yang,native/ip/dhcp/relay/information/trust-all,empty,c8f95401daa6f7e9067bdb55a21670761fa739ba693771ecb85d91a7ad39e7d3
 iosxe_sdwan,DHCPv6,ipv6/dhcp,Cisco-IOS-XE-dhcp.yang,native/ipv6/dhcp/pool/vrf,string,cd81c19966a28b7fed4325d25f8a6aaba45bf7527722fdabc3740c500da0a328
+iosxe_sdwan,FHRP HSRP,standby/standby-list,Cisco-IOS-XE-interfaces.yang,native/interface/SM/standby/standby-list/ipv6,union,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
 iosxe_sdwan,FHRP VRRP,vrrp,Cisco-IOS-XE-native.yang,native/fhrp/version/vrrp,enumeration,aa0115898ce5437f6a3d89b5a4ecd0e9501e19ee44c36330f553952680a77e20
+iosxe_sdwan,FHRP GLBP,glbp,Cisco-IOS-XE-vlan.yang,native/interface/Vlan/glbp/range/name,string,28421708f6e73054ca0cab86c97890f8df855111dbbc66ed94bc2a67fc6106d1
 iosxe_sdwan,NAT44,nat/outside,Cisco-IOS-XE-nat.yang,native/ip/nat/outside/list/id,union,542ee57c33ffff8a4216deab051e4b21015c5d24377746684962f87bb2efa7b0
 iosxe_sdwan,NAT64 and NPTv6,nat64,Cisco-IOS-XE-nat.yang,native/nat64/route/vrf,string,6e85163c334d3a06020359a534427ff429fbfb4e2e857b580eee1ee4e03c3c27
 iosxe_sdwan,Carrier-grade NAT,cgn,Cisco-IOS-XE-nat.yang,native/ip/nat/settings/mode/cgn,empty,542ee57c33ffff8a4216deab051e4b21015c5d24377746684962f87bb2efa7b0

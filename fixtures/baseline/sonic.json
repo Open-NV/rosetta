@@ -357,7 +357,23 @@
     "native_sha256": "6c42a5ce5afe552bf5d3e5b1cf9749057f7fafc6d48dbcd437ff925510df2aba",
     "statements": 1,
     "syntax_sha256": "794685b2045de1291643b90104c81b362e208e5325b54ee05df93d4e1b622ddc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan120",
+              "kind": "dhcpv4-relay",
+              "profile": "sonic",
+              "servers": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-interface-ipv6": {
     "native_sha256": "113871c6e26c89d6f3f029bcc213fb30a13f3f56132ccf7dd203758cf0b5ea0b",

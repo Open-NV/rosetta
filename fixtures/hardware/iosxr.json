@@ -97,5 +97,68 @@
     "native": "service cgn LAB-CGN\n service-type nat44 LAB-NAT\n  inside-vrf LAB-IN\n   map outside-vrf LAB-OUT address-pool 198.51.100.0/24",
     "scope": "Physical Cisco ASR 9000 CGv6/CGN deployment with supported ISM service card. IOS XR 7.9.x",
     "verification": "show running-config service cgn confirms the instance and VRF mapping. Use the release-specific CGv6 show commands to verify translations after configuring service interfaces and traffic."
+  },
+  {
+    "id": "iosxr-asr9k-dscp-thresholds",
+    "feature": "Buffers and WRED",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=123",
+    "assumption": "Definition only. The line card, queue policy and traffic type determine effective thresholds and units.",
+    "native": "policy-map LAB-DROP\n class class-default\n  random-detect dscp 1 1000 packets 2000 packets\n !\nend-policy-map",
+    "scope": "ASR 9000 IOS XR 7.9.x, WRED capable output queue",
+    "verification": "Read the installed policy and queue counters, verify units and measure early drops for marked and unmarked traffic."
+  },
+  {
+    "id": "iosxr-ncs5500-tcam-ipv4-qualifiers",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.html",
+    "assumption": "Line card location is illustrative. Selecting qualifiers changes which rules can be installed and may require a reload.",
+    "native": "hw-module profile tcam format access-list ipv4 src-addr dst-addr src-port dst-port proto tcp-flags frag-bit common-acl location 0/7/CPU0",
+    "scope": "NCS 5500, compatible line card and ACL format profile",
+    "verification": "Check the active key format and test ACL programming with one matching and one absent qualifier."
+  },
+  {
+    "id": "iosxr-asr9k-ingress-pause",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html",
+    "assumption": "Confirm ingress pause support and negotiation at both endpoints. The fixture makes no PFC assertion.",
+    "native": "interface TenGigE0/0/0/2\n flow-control ingress",
+    "scope": "ASR 9000, eligible Ethernet interface and supported optic",
+    "verification": "Inspect negotiated settings and compare observed pause frames and transmitter response against an isolated traffic generator."
+  },
+  {
+    "id": "iosxr-asr9k-unused-slice",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/system-management/configuration/guide/b-system-management-cg-asr9000-74x.pdf#page=95",
+    "assumption": "Only on a dedicated unused slice. Validate the mapping from slice to ports. Do not use the normal routing configuration context.",
+    "native": "hw-module power saving location 0/1/CPU0 slice 3",
+    "scope": "ASR 9000 IOS XR 7.4.x, admin configuration of a supported line card",
+    "verification": "On a spare card compare slice state, affected port inventory and measured power with the baseline and after restoration."
+  },
+  {
+    "id": "iosxr-ncs5500-bgp-nsr-disabled",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x.pdf#page=152",
+    "assumption": "Negative control only. Disabling BGP NSR changes switchover behavior. Do not infer graceful restart or a system-wide redundancy change.",
+    "native": "router bgp 64512\n nsr disable",
+    "scope": "NCS 5500 dual RP lab with IOS XR 7.10.x",
+    "verification": "Compare BGP state synchronization on the standby against the NSR-enabled baseline before a controlled switchover drill."
+  },
+  {
+    "id": "iosxr-8k-lpm-banks",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25",
+    "assumption": "Use the command syntax table for this option. The guide also names a stats command in its summary. Confirm the exact parser on hardware and plan for reload.",
+    "native": "hw-module profile route scale lpm tcam-banks",
+    "scope": "Cisco 8000, release and ASIC supporting LPM TCAM bank allocation",
+    "verification": "Inspect installed forwarding profile and compare hardware IPv4 and IPv6 prefix occupancy under staged load."
+  },
+  {
+    "id": "iosxr-entity-sensor-notifications",
+    "feature": "Environmental alarms",
+    "source": "https://community.cisco.com/t5/xr-os-and-platforms/cisco-ios-xr-device-entity-sensor-mib-response-is-not-coming/td-p/2539687",
+    "assumption": "Forum-derived candidate pending vendor and release confirmation. The relevant sensors, trap destination and SNMP policy must exist.",
+    "native": "snmp-server traps sensor",
+    "scope": "IOS XR platform with monitored sensor thresholds, community report",
+    "verification": "Verify notification enablement and correlate a safe test event on a lab sensor with the received sensor threshold notification."
   }
 ]

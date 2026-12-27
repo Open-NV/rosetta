@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [126](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 43 | 0 | 34 |
-| iosxe | [139](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 42 | 0 | 37 |
-| iosxe_sdwan | [140](../fixtures/typed/iosxe_sdwan.json) | [54](../fixtures/research/iosxe_sdwan.json) | 44 | 0 | 26 |
-| nxos | [129](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 42 | 0 | 30 |
+| ios | [127](../fixtures/typed/ios.json) | [59](../fixtures/research/ios.json) | 44 | 0 | 34 |
+| iosxe | [140](../fixtures/typed/iosxe.json) | [60](../fixtures/research/iosxe.json) | 43 | 0 | 37 |
+| iosxe_sdwan | [145](../fixtures/typed/iosxe_sdwan.json) | [56](../fixtures/research/iosxe_sdwan.json) | 46 | 0 | 27 |
+| nxos | [130](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 43 | 0 | 30 |
 | iosxr | [89](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
-| eos | [108](../fixtures/typed/eos.json) | [53](../fixtures/research/eos.json) | 38 | 0 | 41 |
-| sonic | [82](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 36 | 0 | 40 |
-| vyos | [68](../fixtures/typed/vyos.json) | [54](../fixtures/research/vyos.json) | 33 | 0 | 39 |
+| eos | [109](../fixtures/typed/eos.json) | [53](../fixtures/research/eos.json) | 38 | 0 | 41 |
+| sonic | [83](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 37 | 0 | 40 |
+| vyos | [69](../fixtures/typed/vyos.json) | [54](../fixtures/research/vyos.json) | 33 | 0 | 39 |
 
 ## ios
 
@@ -35,7 +35,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ospf-passive-interface | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
 | ios-ipv6-interface | routing-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1537) |
 | ios-ipv6-acl | security-acl | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960x_cg.pdf#page=191) |
-| ios-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_sec_1525ex_dhcp_cg.html) |
+| ios-dhcp-relay | services-dhcp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/software/15-2_6_e/configuration_guide/b_1526e_consolidated_cdb_cg/m_sec_1525ex_dhcp_cg.html) |
 | ios-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_1_e/configuration/guide/2960_scg/swadmin.html) |
 | ios-syslog-host | services-logging | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_011100.html) |
 | ios-snmp-location-contact | services-snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_0100011.pdf#page=25) |
@@ -101,7 +101,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dot1x-access-port | security-dot1x | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112) |
 | iosxe-mab-fallback | security-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112) |
 | iosxe-auth-method-order | security-dot1x | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112) |
-| iosxe-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
+| iosxe-dhcp-relay | services-dhcp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-dhcp-snooping | security-dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html) |
 | iosxe-ntp-server | services-time | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services.pdf#page=190) |
 | iosxe-snmpv3-user | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/snmp-configuration.html) |
@@ -202,6 +202,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-system-syslog | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-logging-commands.html) |
 | iosxe-sdwan-cedge-vrrp-ipv4 | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-cedge-vrrp-ipv6 | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
+| iosxe-sdwan-cedge-hsrp-group | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html) |
+| iosxe-sdwan-cedge-hsrp-v2-timers | fhrp-hsrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html) |
 
 ## nxos
 
@@ -218,7 +220,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-macsec-enable | security-macsec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-macsec-interface | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html) |
 | nxos-dhcp-snooping | security-dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
-| nxos-dhcp-relay | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+| nxos-dhcp-relay | services-dhcp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 | nxos-dot1x-authenticator | security-dot1x | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html) |
 | nxos-dot1x-host-mode | security-dot1x | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html) |
 | nxos-snmp-community | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-simple_network_management_protocol.html) |
@@ -409,7 +411,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-mirror-session | port-mirroring | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-v6 | loopback-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-stp-global | spanning-tree | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
-| sonic-dhcp-relay | dhcpv4-relay | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang) |
+| sonic-dhcp-relay | dhcpv4-relay | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-dhcpv4-relay.yang) |
 | sonic-ntp | ntp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
 | sonic-telemetry | telemetry | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/yang-models/sonic-telemetry.yang) |
 | sonic-bgp-peer-group | bgp-peer-group | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |

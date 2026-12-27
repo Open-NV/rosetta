@@ -442,3 +442,5 @@ nxos-vrrpv3-tracked-uplink|FHRP VRRP
 nxos-vrrpv3-ipv6-virtual-gateway|FHRP VRRP
 vyos-vrrp-tracked-delayed-preempt|FHRP VRRP
 vyos-vrrp-unicast-peers|FHRP VRRP
+iosxe-sdwan-cedge-hsrp-group|FHRP HSRP
+iosxe-sdwan-cedge-hsrp-v2-timers|FHRP HSRP

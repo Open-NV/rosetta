@@ -1,4 +1,16 @@
 {
+  "iosxr-8k-lpm-banks": {
+    "native_sha256": "14723793c9339e15ca7ac893a1d0c32ea0a4fba5ed1added19dbb1d7e524d109",
+    "statements": 1,
+    "syntax_sha256": "6676ceaf8330889bc7289cc2cdce13b8daad0429c60e0192ff5e4da3089c6941",
+    "typed": null
+  },
+  "iosxr-asr9k-dscp-thresholds": {
+    "native_sha256": "5ab15967dcdfe33de141fdae52583f62011f17833c07c3e1a7033ffeb289bfb0",
+    "statements": 4,
+    "syntax_sha256": "f4090132ec6cdc70655c48bcc940d399e48ae95559d41332021923884daeea0c",
+    "typed": null
+  },
   "iosxr-asr9k-hardware-cgnat-nat44-vrf-map": {
     "native_sha256": "45bb3a10c3548b3c232bb1ca5f030205b533c5712dc1b8066e541ba2c54eaf7b",
     "statements": 4,
@@ -11,6 +23,18 @@
     "syntax_sha256": "8c609c5de257089abec0848e491885d932177cdb6584870bbe80164da782199f",
     "typed": null
   },
+  "iosxr-asr9k-ingress-pause": {
+    "native_sha256": "57aa210b8ba2f7b51c824d9cda24454ea702036015419c009fe863bb0307a78b",
+    "statements": 2,
+    "syntax_sha256": "c62fa1c0f57e3ff4264394f3b17eeb41d9f3874bb6a65160c6cbb2cc1c0c1405",
+    "typed": null
+  },
+  "iosxr-asr9k-unused-slice": {
+    "native_sha256": "964b063afdc5b12b706729f5be40905797a9271223803c695f59c65a0d350c84",
+    "statements": 1,
+    "syntax_sha256": "a2bdbfc4e77d40cc3063bc3cacbd3f799f5d7390884896afa2b4d803e9c0af89",
+    "typed": null
+  },
   "iosxr-c8000-carrier-delay": {
     "native_sha256": "ba4569080a90d4a46db6ad69c0ec092dda5247630ee6574f27463169632dd6ec",
     "statements": 2,
@@ -21,6 +45,12 @@
     "native_sha256": "4c09dd6c7d5e5ba55b4bdd29696f51786db97f295065d4acfb445be2239d5fb8",
     "statements": 2,
     "syntax_sha256": "7b0478b2fd8ffcca7650830e3d18859f6d3af7a1a7157465143bbf634747b6d2",
+    "typed": null
+  },
+  "iosxr-entity-sensor-notifications": {
+    "native_sha256": "004b0da433e8764ff4b1ba793d9ad487ec9945d002728a115aa6b762dc349003",
+    "statements": 1,
+    "syntax_sha256": "c05b313cb08838a249ec203beb63be559aba9531a1ae162a72a7c0710f51d46a",
     "typed": null
   },
   "iosxr-macsec-link-a": {
@@ -99,6 +129,12 @@
       }
     }
   },
+  "iosxr-ncs5500-bgp-nsr-disabled": {
+    "native_sha256": "9731e0ea9743c7f00bb529fa0e6940f3e2f718d166b5884804813ffc72e06c85",
+    "statements": 2,
+    "syntax_sha256": "9e9154b5a5f4f3027e5e23e134b13bf793f5a69d2720ff5da4b7dcb7c49982bc",
+    "typed": null
+  },
   "iosxr-ncs5500-breakout-4x25": {
     "native_sha256": "5917467508535cd9c0e23f3bece47b14b4d09adc2101dcd3834cf1c147e2a5d3",
     "statements": 1,
@@ -121,6 +157,12 @@
     "native_sha256": "86c250c2e47a96d34047e4207790ad12ea1f137c5e68526d531611f69af45875",
     "statements": 3,
     "syntax_sha256": "d9c315c98717a88356131691efdb812df11ef6f44439cf9de5e51d856f6b35db",
+    "typed": null
+  },
+  "iosxr-ncs5500-tcam-ipv4-qualifiers": {
+    "native_sha256": "5c69e4e7f618c6961d9c3885a117248efdd9775cfb3480520b0dce77fa99e8fa",
+    "statements": 1,
+    "syntax_sha256": "7060572a5f23f1b2cd8053a09bd19ccc3668031b8a1e2b0f180cc6eaf09d457b",
     "typed": null
   },
   "iosxr-ncs6000-standard-fec": {

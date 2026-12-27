@@ -79,5 +79,14 @@
     "assumption": "Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.",
     "native": "interface TenGigabitEthernet0/0/5\n mka pre-shared-key key-chain LAB-MKA fallback-key-chain LAB-MKA-BACKUP\n macsec access-control should-secure\n macsec replay-protection window-size 10\n",
     "verification": "Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext."
+  },
+  {
+    "id": "iosxe-sdwan-sim-qualified-template",
+    "feature": "Cellular",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cellular-commands.html",
+    "assumption": "Use Manager validation and preserve the controller-specific attach and data profile order. Modem, carrier authorization and valid SIM profiles are prerequisites.",
+    "native": "controller Cellular 0/2/0\n lte sim attach-profile 1 data-profile 2 slot 0",
+    "scope": "Catalyst SD-WAN IOS XE 17.6.1a or later qualified CLI template, LTE PIM",
+    "verification": "Check the device preview, attached configuration, selected modem profile and test SIM registration in an isolated controller lab."
   }
 ]

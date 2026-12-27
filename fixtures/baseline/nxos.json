@@ -458,7 +458,40 @@
     "native_sha256": "3336ab93f819edef2cf576282688ff50d1d813195933a66488c1c4fa8b27ff0f",
     "statements": 3,
     "syntax_sha256": "da50769c2e22dc97020840281f8bd77df0d5975f14e85382d1335ec5f6ed95ae",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "interface": "Vlan120",
+              "kind": "dhcpv4-relay",
+              "profile": "nxos",
+              "servers": [
+                "192.0.2.53"
+              ]
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-dhcp-snooping": {
     "native_sha256": "d068b4eb0860d3b6c4be118b1a0f68d56b6e2a2ea75b41b72e5e03b1b0ec2f3e",

@@ -133,5 +133,59 @@
     "native": "class-map match-any LAB-WRED\n match dscp af11\npolicy-map LAB-WRED\n class LAB-WRED\n  random-detect dscp-based\n  random-detect dscp af11 percent 10 20\ninterface GigabitEthernet1/0/5\n service-policy output LAB-WRED",
     "scope": "Physical Catalyst 9300 wired port QoS, IOS XE 17.18.x",
     "verification": "show policy-map interface GigabitEthernet1/0/5 reports the policy attachment and WRED counters. Confirm queue and threshold programming against the specific hardware."
+  },
+  {
+    "id": "iosxe-c9300-monitor-interval",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68",
+    "assumption": "Sensor availability and range depend on the module and cage. This command sets polling for the entire transceiver type.",
+    "native": "transceiver type all\n monitoring interval 1200",
+    "scope": "Catalyst 9300, IOS XE 17.13, DOM-capable transceivers",
+    "verification": "Check running configuration and compare actual optical monitoring timestamps against the configured cadence."
+  },
+  {
+    "id": "iosxe-c9800-disabled-wlan",
+    "feature": "Wi-Fi",
+    "source": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-13/config-guide/b_wl_17_13_cg.pdf#page=361",
+    "assumption": "Use an unused profile name and WLAN ID. Keep the lab WLAN administratively disabled and unbound from production AP tags.",
+    "native": "wlan LAB-DISABLED 25 LAB-SSID\n shutdown",
+    "scope": "Catalyst 9800 wireless controller, IOS XE 17.13.x",
+    "verification": "Verify that the controller lists ID 25 with the intended SSID and disabled state. No RF behavior is inferred."
+  },
+  {
+    "id": "iosxe-lte-profile-pair",
+    "feature": "Cellular",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/iot-antennas/cellular-pluggable-modules/b-cellular-pluggable-interface-module-configuration-guide.pdf#page=68",
+    "assumption": "Modem data and attach profiles are pre-provisioned by a lab provider. Slot and profile ranges must be checked for each PIM.",
+    "native": "controller Cellular 0/2/0\n lte sim data-profile 2 attach-profile 1 slot 0",
+    "scope": "IOS XE router with eligible LTE pluggable module in slot 0/2/0",
+    "verification": "Inspect active SIM selection, registration and attached profile on a shielded test network with an approved test SIM."
+  },
+  {
+    "id": "iosxe-asr-cgn-mode",
+    "feature": "Carrier-grade NAT",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html",
+    "assumption": "Global mode fragment only. Pools, inside subscribers, logging and translations are separate prerequisites. Treat changes of NAT mode as disruptive.",
+    "native": "ip nat settings mode cgn",
+    "scope": "Cisco ASR 1000, IOS XE 16, CGN-enabled platform",
+    "verification": "Verify the CGN setting and observe address and port allocations for multiple test subscribers sharing one public pool."
+  },
+  {
+    "id": "iosxe-c9500-sdm-core",
+    "feature": "TCAM and hardware profiles",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158",
+    "assumption": "Only select the core template on the listed SKUs. Verify activation and reload requirements before resource testing.",
+    "native": "sdm prefer core",
+    "scope": "Supported Catalyst 9500 variant, IOS XE 17.13.x",
+    "verification": "Compare the active template and allocated route and ACL entries against the model-specific core profile."
+  },
+  {
+    "id": "iosxe-c9500-sdm-nat",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158",
+    "assumption": "This is an alternative to the core template. Hardware allocation changes and activation may require a reload.",
+    "native": "sdm prefer nat",
+    "scope": "NAT template capable Catalyst 9500, IOS XE 17.13.x",
+    "verification": "Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits."
   }
 ]

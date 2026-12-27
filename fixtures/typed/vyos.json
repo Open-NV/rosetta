@@ -1399,5 +1399,35 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "set service dhcp-relay listen-interface eth1\nset service dhcp-relay upstream-interface eth2\nset service dhcp-relay server 192.0.2.53\nset service dhcp-relay server 192.0.2.54\nset service dhcp-relay relay-options hop-count 8\nset service dhcp-relay relay-options relay-agents-packets discard\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "vyos",
+              "kind": "dhcp-relay-service",
+              "interface": "service",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "listen-interface": [
+                "eth1"
+              ],
+              "upstream-interface": [
+                "eth2"
+              ],
+              "hop-count": 8,
+              "relay-agents-packets": "discard"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

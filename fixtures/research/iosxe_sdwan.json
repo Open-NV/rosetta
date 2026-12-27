@@ -367,7 +367,7 @@
     "id": "iosxe-sdwan-cedge-vrrp-ipv4",
     "feature": "fhrp-vrrp",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
-    "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge in controller mode, with VRRP commands qualified for Manager CLI templates from release 17.2.1v. VRRP is the only FHRP supported in this mode. Configure the same group/VIP on the peer cEdge and confirm the LAN interface/VRF is template-managed.",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge in controller mode, with VRRP commands qualified for Manager CLI templates from release 17.2.1v. Configure the same group/VIP on the peer cEdge and confirm the LAN interface/VRF is template-managed.",
     "native": "interface GigabitEthernet0/0/2\n vrf forwarding LAB-VRF\n ip address 192.0.2.2 255.255.255.0\n vrrp 10 address-family ipv4\n  address 192.0.2.1 primary\n  priority 120\n  preempt delay minimum 30\n  timers advertise 1000\n"
   },
   {
@@ -376,5 +376,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
     "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge controller mode using the qualified VRRP interface address-family CLI introduced for Manager templates in 17.2.1v. This record is IPv6-specific. Validate the target release's qualified ipv6 address and primary link-local requirements, then apply consistent configuration to all peers.",
     "native": "interface GigabitEthernet0/0/3\n vrf forwarding LAB-VRF\n ipv6 address 2001:db8:40::2/64\n vrrp 40 address-family ipv6\n  address FE80::40 primary\n  address 2001:db8:40::1/64\n  priority 110\n  preempt delay minimum 20\n"
+  },
+  {
+    "id": "iosxe-sdwan-cedge-hsrp-group",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html",
+    "assumption": "Catalyst SD-WAN 17.7.1a command history documents standby syntax. Confirm Manager preview, eligible service-side interface, version, timer support and peer state on the selected release. The VRRP chapter has a conflicting exclusivity statement.",
+    "native": "interface GigabitEthernet0/0/2\n vrf forwarding 10\n ip address 192.0.2.2 255.255.255.0\n standby 15 ip 192.0.2.1\n standby 15 priority 110\n standby 15 preempt\n"
+  },
+  {
+    "id": "iosxe-sdwan-cedge-hsrp-v2-timers",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-hsrp-commands.html",
+    "assumption": "Catalyst SD-WAN 17.7.1a command history documents standby syntax. Confirm Manager preview, eligible service-side interface, version, timer support and peer state on the selected release. The VRRP chapter has a conflicting exclusivity statement.",
+    "native": "interface GigabitEthernet0/0/2\n vrf forwarding 10\n ip address 192.0.2.2 255.255.255.0\n standby version 2\n standby 301 ip 192.0.2.1\n standby 301 timers 3 10\n standby 301 preempt delay minimum 30\n"
   }
 ]

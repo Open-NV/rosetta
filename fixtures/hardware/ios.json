@@ -133,5 +133,95 @@
     "native": "interface Overlay1\n no shutdown\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/24\n otv join-interface GigabitEthernet0/0/0",
     "scope": "IOSv CML 2.4 virtual exclusion. Negative parser/configuration case",
     "verification": "IOSv is documented as not supporting OTV. A rejected command is the expected virtual-image result. Use ASR 1000 IOS XE hardware for an OTV implementation."
+  },
+  {
+    "id": "ios-ie4000-peer-clock",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie4000/software/release/15-2_4_e/b_ptp_ie4k.pdf#page=34",
+    "assumption": "Select a hardware timestamping platform and a peer-delay domain. SyncE is a separate test.",
+    "native": "ptp mode boundary pdelay-req",
+    "scope": "Cisco IE 4000, IOS 15.2(4)E, PTP-capable Ethernet ports",
+    "verification": "Observe port roles and peer-delay exchanges, then compare measured offset with a reference clock."
+  },
+  {
+    "id": "ios-vss-supervisor-standby",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Education/CCVE_DepGd/CCVE_DepGD/CCVEdg_Ch3.html",
+    "assumption": "Both supervisor images must be compatible. Configured stateful switchover alone does not prove standby readiness.",
+    "native": "redundancy\n mode sso",
+    "scope": "Legacy Catalyst VSS campus core, matching redundant supervisors",
+    "verification": "Confirm the operating mode, active and standby state and synchronization using show switch virtual redundancy."
+  },
+  {
+    "id": "ios-cgs2520-dom-polling",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/connectedgrid/cgs2520/software/release/15-2-3-ea/tempwrdom.html",
+    "assumption": "Use supported digital optical monitoring modules with sensor telemetry. A CLI interval cannot provide a missing sensor.",
+    "native": "transceiver type all\n monitoring interval 180",
+    "scope": "Cisco CGS 2520, IOS 15.2(3)EA, DOM capable SFP",
+    "verification": "Compare the observed sensor update cadence for temperature and optical power with the requested interval."
+  },
+  {
+    "id": "ios-ap-local-ssid",
+    "feature": "Wi-Fi",
+    "source": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/service-set-identifier-ssid/210516-SSIDs-and-VLANs-configuration-on-Autonom.html",
+    "assumption": "This is an SSID reference only. Keep the radio isolated and disabled until separate authentication, security and country profiles have been reviewed.",
+    "native": "dot11 ssid ROSETTA-LAB\n!\ninterface Dot11Radio0\n ssid ROSETTA-LAB",
+    "scope": "Aironet autonomous IOS AP, available Dot11Radio0",
+    "verification": "Check the SSID to radio binding in the running configuration. Association and encryption need an independently reviewed test plan."
+  },
+  {
+    "id": "ios-ethernet-link-discovery",
+    "feature": "Ethernet OAM",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/15-mt/ce-15-mt-book/ce-oam.pdf#page=14",
+    "assumption": "Assume the interface supports link OAM and the far end accepts discovery. This is separate from CFM.",
+    "native": "interface GigabitEthernet0/1\n ethernet oam\n ethernet oam mode active",
+    "scope": "IOS 15M&T, Ethernet OAM capable point-to-point link",
+    "verification": "Read local and remote Ethernet OAM state, check the peer identity and compare received and sent OAMPDUs."
+  },
+  {
+    "id": "ios-manual-trustsec-tag",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57",
+    "assumption": "Provision link credentials separately. A configured static SGT does not establish peer trust.",
+    "native": "interface GigabitEthernet2/20\n cts manual\n  policy static sgt 42",
+    "scope": "IOS 15SY, TrustSec-enabled Catalyst interface",
+    "verification": "Compare configured and operational SGT for the test link and validate tag receipt on a compatible peer."
+  },
+  {
+    "id": "ios-egress-dscp-wred",
+    "feature": "Buffers and WRED",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33",
+    "assumption": "Policy definition only. Verify weighted queueing prerequisites before any lab attachment.",
+    "native": "policy-map LAB-WRED\n class class-default\n  random-detect dscp-based",
+    "scope": "IOS 15M&T, WRED-capable output queue",
+    "verification": "Check scheduler admission and compare per-DSCP early-drop counters under controlled congestion."
+  },
+  {
+    "id": "ios-c3750-routing-sdm",
+    "feature": "Device resource behavior",
+    "source": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-3750-series-switches/68461-high-cpu-utilization-cat3750.html",
+    "assumption": "The routing template changes the division of hardware resources. Activation may require a restart on this platform.",
+    "native": "sdm prefer routing",
+    "scope": "Catalyst 3750 classic IOS with switch database management",
+    "verification": "Compare active SDM template and route, host and MAC table capacities before and after a lab activation."
+  },
+  {
+    "id": "ios-6500-manual-vfi",
+    "feature": "VPLS",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T/vpls.pdf#page=12",
+    "assumption": "Manual VFI definition only. An MPLS core, eligible hardware and attachment circuit are prerequisites. IOSv excludes VPLS.",
+    "native": "l2 vfi LAB-VPLS manual\n vpn id 320",
+    "scope": "Catalyst 6500 Supervisor 6T, IOS 15.5SY with VPLS support",
+    "verification": "On the specified hardware check the VFI identity, then validate a separately configured pseudowire and attachment circuit."
+  },
+  {
+    "id": "ios-nbar-discovery",
+    "feature": "Threat and content policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/qos/command/reference/qos_book/qos_i1.html",
+    "assumption": "Classify applications only. This subset is not full AVC, intrusion prevention or content filtering. The IOSv AVC exclusion still applies.",
+    "native": "interface GigabitEthernet0/2\n ip nbar protocol-discovery",
+    "scope": "NBAR-enabled classic IOS router on a supported interface",
+    "verification": "Use controlled traffic for known protocols and compare discovery packet counts with the test generator."
   }
 ]

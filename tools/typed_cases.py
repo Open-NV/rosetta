@@ -656,7 +656,7 @@ def vectors(platform):
                     ]
                 },
             )
-    if platform in {"ios", "iosxe", "nxos"}:
+    if platform in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
         for version, n in ((1, 0), (1, 255), (2, 300), (2, 4095)):
             name = "Vlan20" if platform == "nxos" else port
             if platform == "nxos":
@@ -1235,6 +1235,105 @@ def vectors(platform):
                 }
             },
         )
+    relay_row = {
+        "profile": platform,
+        "kind": "udp-broadcast-helper"
+        if ios
+        else ("dhcp-relay-service" if platform == "vyos" else "dhcpv4-relay"),
+        "interface": "service"
+        if platform == "vyos"
+        else ("Vlan120" if platform == "sonic" else port),
+        "family": "ipv4",
+        "servers": ["192.0.2.53", "192.0.2.54"],
+    }
+    if managed:
+        relay_row["interface-vrf"] = "10"
+    if platform == "iosxe":
+        relay_row.update({"interface-vrf": "CLIENTS", "server-vrf": "SERVERS"})
+    if platform == "eos":
+        relay_row.update({"server-vrf": "SERVERS", "source-interface": "Loopback0"})
+    if platform == "nxos":
+        relay_row.update({"server-vrf": "SERVERS", "source-interface": "loopback0"})
+    if platform == "vyos":
+        relay_row.update(
+            {
+                "listen-interface": ["eth1"],
+                "upstream-interface": ["eth2"],
+                "hop-count": 8,
+                "relay-agents-packets": "discard",
+            }
+        )
+    if platform == "sonic":
+        relay_row.update({"max-hop-count": 8, "agent-relay-mode": "discard"})
+    relay_expected = {"dhcp-relay": {"relay": [relay_row]}}
+    relay_native = ""
+    if platform == "iosxe":
+        relay_expected["dhcp-relay"]["global"] = {
+            "profile": platform,
+            "source-interface": "loopback 0",
+        }
+        relay_native = "ip dhcp-relay source-interface loopback 0\n"
+    if platform == "nxos":
+        relay_expected["system"] = {"config": {"nxos-feature": ["dhcp"]}}
+        relay_native = "feature dhcp\n"
+    if platform == "sonic":
+        relay_native = {
+            "DHCPV4_RELAY": {
+                "Vlan120": {
+                    "dhcpv4_servers": "192.0.2.53,192.0.2.54",
+                    "max_hop_count": 8,
+                    "agent_relay_mode": "discard",
+                }
+            }
+        }
+    elif platform == "vyos":
+        relay_native = "\n".join(
+            [
+                "set service dhcp-relay listen-interface eth1",
+                "set service dhcp-relay upstream-interface eth2",
+                "set service dhcp-relay server 192.0.2.53",
+                "set service dhcp-relay server 192.0.2.54",
+                "set service dhcp-relay relay-options hop-count 8",
+                "set service dhcp-relay relay-options relay-agents-packets discard",
+            ]
+        )
+    else:
+        interface = relay_row["interface"]
+        vrf = (
+            " vrf forwarding 10\n"
+            if managed
+            else (" vrf forwarding CLIENTS\n" if platform == "iosxe" else "")
+        )
+        if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+            server_vrf = "vrf SERVERS " if platform == "iosxe" else ""
+            commands = [
+                f" ip helper-address {server_vrf}{server}" for server in relay_row["servers"]
+            ]
+        elif platform == "eos":
+            commands = [
+                f" ip helper-address {server} vrf SERVERS source-interface Loopback0"
+                for server in relay_row["servers"]
+            ]
+            vrf = ""
+        else:
+            commands = [
+                f" ip dhcp relay address {server} use-vrf SERVERS"
+                for server in relay_row["servers"]
+            ]
+            vrf = ""
+            if platform == "nxos":
+                commands.insert(0, " ip dhcp relay source-interface loopback0")
+        relay_native += f"interface {interface}\n" + vrf + "\n".join(commands)
+        interface_config = {"name": interface}
+        if managed:
+            interface_config["vrf"] = "10"
+        elif platform == "iosxe":
+            interface_config["vrf"] = "CLIENTS"
+        relay_expected["interfaces"] = {
+            "interface": [{"name": interface, "config": interface_config}]
+        }
+    if platform != "iosxr":
+        yield case("dhcp-relay-profile", relay_native, **relay_expected)
 
 
 def write():

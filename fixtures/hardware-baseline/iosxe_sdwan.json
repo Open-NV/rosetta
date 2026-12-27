@@ -130,5 +130,11 @@
         }
       }
     }
+  },
+  "iosxe-sdwan-sim-qualified-template": {
+    "native_sha256": "450c5e0a992eb535e24bd0268c3710e8391800873386fa0c00d3e357eda35a72",
+    "statements": 2,
+    "syntax_sha256": "30f1a804544e2d7fc9ab2bd858efd98d73cba71b1cd7beffc06d2e36429f7e6e",
+    "typed": null
   }
 }

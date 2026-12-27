@@ -1579,5 +1579,29 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "{\n  \"DHCPV4_RELAY\": {\n    \"Vlan120\": {\n      \"agent_relay_mode\": \"discard\",\n      \"dhcpv4_servers\": \"192.0.2.53,192.0.2.54\",\n      \"max_hop_count\": 8\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "sonic",
+              "kind": "dhcpv4-relay",
+              "interface": "Vlan120",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "max-hop-count": 8,
+              "agent-relay-mode": "discard"
+            }
+          ]
+        }
+      }
+    }
   }
 ]

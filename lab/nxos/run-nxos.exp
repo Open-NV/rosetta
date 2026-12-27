@@ -1,0 +1,264 @@
+#!/usr/bin/expect -f
+set timeout 2400
+log_user 0
+exp_internal 0
+set image [lindex $argv 0]
+set status_file [lindex $argv 1]
+set ovmf_code /usr/share/OVMF/OVMF_CODE.fd
+set ovmf_vars_source /usr/share/OVMF/OVMF_VARS.fd
+set ovmf_vars_file /run/nxos/OVMF_VARS.fd
+if {[info exists env(NXOS_OVMF_CODE)]} { set ovmf_code $env(NXOS_OVMF_CODE) }
+if {[info exists env(NXOS_OVMF_VARS_SOURCE)]} { set ovmf_vars_source $env(NXOS_OVMF_VARS_SOURCE) }
+if {[info exists env(NXOS_OVMF_VARS_FILE)]} { set ovmf_vars_file $env(NXOS_OVMF_VARS_FILE) }
+set current_stage "serial console start"
+set silent_console_logged 0
+set firmware_menu_logged 0
+set admin_password "Aa1![exec openssl rand -hex 18]"
+set sent_password 0
+set confirmed_password 0
+set login_attempts 0
+set poap_answered 0
+set password_policy_answered 0
+set basic_dialog_answered 0
+set cli_ready 0
+set cli_input {}
+set readback {}
+set terms_prompt_re {(?:^|[\r\n])[ \t]*[^\r\n]*(?:license|terms of use|terms and conditions)[^\r\n]*\?[ \t]*(?:\((?:yes/no|y/n)\)|\[(?:yes/no|y/n)\])[^\r\n]*(?:\r?\n|$)}
+file mkdir [file dirname $ovmf_vars_file]
+if {[catch {exec cp $ovmf_vars_source $ovmf_vars_file}]} {
+  puts stderr "NX-OS lab stopped: could not prepare private OVMF variables"
+  exit 1
+}
+
+proc milestone {label} {
+  global status_file current_stage
+  set current_stage $label
+  if {[catch {set channel [open $status_file a]; puts $channel "stage: $label"; close $channel}]} {
+    puts stderr "NX-OS lab stopped: could not write private status marker"
+    exit 1
+  }
+}
+
+proc fail {message} {
+  global status_file current_stage
+  catch {set channel [open $status_file a]; puts $channel "failure: $message (stage: $current_stage)"; close $channel}
+  puts stderr "NX-OS lab stopped: $message"
+  exit 1
+}
+
+proc sendline {value} {
+  if {[catch {send -- "$value\r"}]} {
+    fail_after_console_exit "while sending synthetic input"
+  }
+}
+
+proc fail_after_console_exit {context} {
+  set outcome "QEMU process status unavailable"
+  if {![catch {set result [wait -i $::spawn_id]}] && [llength $result] >= 4} {
+    set os_error [lindex $result 2]
+    set exit_status [lindex $result 3]
+    if {$os_error != 0} {
+      set outcome "QEMU process ended with an operating-system error"
+    } elseif {$exit_status == 0} {
+      set outcome "QEMU process exited normally"
+    } else {
+      set outcome "QEMU process exited unsuccessfully or was signaled"
+    }
+  }
+  fail "serial console ended $context ($outcome)"
+}
+
+spawn qemu-system-x86_64 \
+  -no-user-config -nic none \
+  -machine q35,accel=tcg -cpu max -smp 2 -m 5120 \
+  -drive if=pflash,format=raw,readonly=on,file=$ovmf_code \
+  -drive if=pflash,format=raw,file=$ovmf_vars_file \
+  -drive "file=$image,format=qcow2,if=none,id=nxosdisk,snapshot=on" \
+  -device ide-hd,bus=ide.0,drive=nxosdisk,id=nxosdisk-device \
+  -display none -monitor none -serial stdio -no-reboot \
+  -netdev socket,id=mgmt,listen=127.0.0.1:22001 -device e1000,netdev=mgmt \
+  -netdev socket,id=eth1,listen=127.0.0.1:22002 -device e1000,netdev=eth1
+
+milestone "QEMU TCG started with OVMF"
+set deadline [expr {[clock seconds] + 2400}]
+puts "NX-OS trial started; waiting for serial milestones"
+set timeout 60
+while {!$cli_ready && [clock seconds] < $deadline} {
+  expect {
+    -nocase -re $terms_prompt_re {fail "interactive license or terms prompt detected"}
+    -nocase -re {(qemu-system-x86_64:|no bootable device|could not open drive)} {fail "QEMU disk or firmware error"}
+    -nocase -re {(kernel panic|unable to mount root fs|no init found)} {fail "Linux kernel or root filesystem startup failure detected"}
+    -nocase -re {(reboot: Power down|Reached target Power-Off|systemd-shutdown)} {fail "guest powered off before the NX-OS prompt appeared"}
+    -nocase -re {(BdsDxe:|UEFI Interactive Shell|BootOrder:)} {
+      milestone "OVMF firmware output detected"
+      exp_continue -continue_timer
+    }
+    -nocase -re {(loader>|grub>|\(grub\))\s*$} {
+      milestone "boot loader prompt detected; no boot command sent"
+      fail "guest stopped at a boot loader prompt"
+    }
+    -nocase -re {(Loading system software|Booting nxos|Booting from)} {
+      milestone "NX-OS boot loader output detected"
+      exp_continue -continue_timer
+    }
+    -nocase -re {Press ESC[^\r\n]*boot manager|Press any key[^\r\n]*boot menu} {
+      if {!$firmware_menu_logged} {
+        milestone "firmware boot-menu text observed; no key sent"
+        set firmware_menu_logged 1
+      }
+      exp_continue -continue_timer
+    }
+    -nocase -re {(Linux version|Starting Linux|INIT: version)} {
+      milestone "Linux startup output detected"
+      exp_continue -continue_timer
+    }
+    -nocase -re {(PXE-E[0-9]+|Start PXE over|No bootable option)} {
+      milestone "firmware network-boot fallback detected"
+      fail "firmware did not boot the local NX-OS disk"
+    }
+    -nocase -re {(?:^|[\r\n])\s*Abort Power On Auto Provisioning\??\s*\(yes/skip/no\)(?:\s*\[[^\r\n\]]+\])?\s*:?\s*(?:\r?\n|$)} {
+      if {$poap_answered} { fail "unexpected repeated POAP prompt" }
+      set poap_answered 1
+      sendline "yes"
+      exp_continue
+    }
+    -nocase -re {(?:^|[\r\n])\s*(?:Would you like to )?enforce secure password standard\??\s*\(yes/no\)(?:\s*\[[^\r\n\]]+\])?\s*:?\s*(?:\r?\n|$)} {
+      if {$password_policy_answered} { fail "unexpected repeated password-policy prompt" }
+      set password_policy_answered 1
+      sendline "yes"
+      exp_continue -continue_timer
+    }
+    -nocase -re {(?:^|[\r\n])\s*(?:Confirm|Re-enter|Verify)(?: the)? (?:new )?password for ["']?admin["']?\s*:?\s*(?:\r?\n|$)} {
+      if {$sent_password && !$confirmed_password} {
+        set confirmed_password 1
+        sendline $admin_password
+        exp_continue
+      }
+      fail "unexpected password confirmation prompt"
+    }
+    -nocase -re {(?:^|[\r\n])\s*(?:Enter|Please enter) (?:the )?(?:new )?password for ["']?admin["']?\s*:?\s*(?:\r?\n|$)} {
+      if {!$sent_password} {
+        sendline $admin_password
+        set sent_password 1
+        exp_continue
+      }
+      fail "unexpected repeated admin password prompt"
+    }
+    -nocase -re {(?:^|[\r\n])\s*(?:login|username)\s*:\s*(?:\r?\n|$)} {
+      if {$login_attempts >= 1} { fail "unexpected repeated login prompt" }
+      set login_attempts [expr {$login_attempts + 1}]
+      sendline "admin"
+      exp_continue
+    }
+    -nocase -re {(?:^|[\r\n])\s*password\s*:\s*(?:\r?\n|$)} {
+      if {$password_policy_answered && !$sent_password} {
+        sendline $admin_password
+        set sent_password 1
+        exp_continue
+      }
+      fail "unexpected password prompt"
+    }
+    -nocase -re {(?:^|[\r\n])\s*Continue with basic configuration\??\s*\(yes/no\)(?:\s*\[[^\r\n\]]+\])?\s*:?\s*(?:\r?\n|$)} {
+      if {$basic_dialog_answered} { fail "unexpected repeated basic-configuration prompt" }
+      set basic_dialog_answered 1
+      milestone "basic configuration dialog skipped"
+      sendline "no"
+      exp_continue
+    }
+    -nocase -re {(?:^|[\r\n])\s*Would you like to enter the basic configuration dialog\??\s*\(yes/no\)(?:\s*\[[^\r\n\]]+\])?\s*:?\s*(?:\r?\n|$)} {
+      if {$basic_dialog_answered} { fail "unexpected repeated basic-configuration prompt" }
+      set basic_dialog_answered 1
+      milestone "basic configuration dialog skipped"
+      sendline "no"
+      exp_continue
+    }
+    -nocase -re {switch(?:\([^)]+\))?#\s*$} {
+      set cli_ready 1
+      milestone "NX-OS CLI prompt reached"
+    }
+    timeout {
+      if {!$silent_console_logged} {
+        milestone "serial console silent while waiting for guest"
+        set silent_console_logged 1
+      }
+    }
+    eof { fail_after_console_exit "before the NX-OS prompt appeared" }
+  }
+}
+if {!$cli_ready} { fail "startup deadline expired before the NX-OS prompt" }
+milestone "synthetic CLI configuration started"
+
+# Send one line at a time and require the expected mode prompt before continuing.
+set timeout 90
+proc command {line prompt_pattern} {
+  global cli_input terms_prompt_re
+  lappend cli_input $line
+  sendline $line
+  expect {
+    -nocase -re $prompt_pattern { }
+    -nocase -re {(invalid command|syntax error|% error|incomplete command)} { fail "NX-OS rejected a synthetic configuration line" }
+    -nocase -re $terms_prompt_re {fail "interactive license or terms prompt detected"}
+    timeout { fail "command prompt timed out" }
+    eof { fail_after_console_exit "during configuration" }
+  }
+}
+
+command "terminal length 0" {switch(?:\([^)]+\))?#\s*$}
+command "configure terminal" {switch\(config\)#\s*$}
+milestone "NX-OS configuration mode entered"
+command "feature interface-vlan" {switch\(config\)#\s*$}
+command "vlan 101" {switch\(config-vlan\)#\s*$}
+command "name LAB-ROSETTA" {switch\(config-vlan\)#\s*$}
+command "exit" {switch\(config\)#\s*$}
+command "interface Vlan101" {switch\(config-if\)#\s*$}
+command "ip address 192.0.2.101/24" {switch\(config-if\)#\s*$}
+command "no shutdown" {switch\(config-if\)#\s*$}
+command "exit" {switch\(config\)#\s*$}
+command "interface Ethernet1/1" {switch\(config-if\)#\s*$}
+command "switchport" {switch\(config-if\)#\s*$}
+command "switchport mode trunk" {switch\(config-if\)#\s*$}
+command "switchport trunk allowed vlan 101" {switch\(config-if\)#\s*$}
+command "no shutdown" {switch\(config-if\)#\s*$}
+command "exit" {switch\(config\)#\s*$}
+command "feature bgp" {switch\(config\)#\s*$}
+command "router bgp 64512" {switch\(config-router\)#\s*$}
+command "router-id 192.0.2.101" {switch\(config-router\)#\s*$}
+command "neighbor 198.51.100.2 remote-as 64513" {switch\(config-router\)#\s*$}
+command "address-family ipv4 unicast" {switch\(config-router-af\)#\s*$}
+command "network 192.0.2.0/24" {switch\(config-router-af\)#\s*$}
+command "end" {switch#\s*$}
+milestone "configuration sent; readback started"
+lappend cli_input "show running-config"
+sendline "show running-config"
+
+# Match actual running-config readback. Do not count command echoes as evidence.
+set timeout 90
+set read_deadline [expr {[clock seconds] + 90}]
+while {[clock seconds] < $read_deadline} {
+  expect {
+    -nocase -re {(?:^|[\r\n])[ \t]*(feature interface-vlan|feature bgp|vlan 101|name LAB-ROSETTA|interface Vlan101|ip address 192\.0\.2\.101/24|interface Ethernet1/1|switchport mode trunk|switchport trunk allowed vlan 101|router bgp 64512|router-id 192\.0\.2\.101|neighbor 198\.51\.100\.2 remote-as 64513|network 192\.0\.2\.0/24)[ \t]*(?:\r?\n|$)} {
+      lappend readback [string trim $expect_out(0,string)]
+      exp_continue
+    }
+    -nocase -re {switch#\s*$} { break }
+    timeout { fail "running-config readback timed out" }
+    eof { fail_after_console_exit "during readback" }
+  }
+}
+set required {
+  "feature interface-vlan" "feature bgp" "vlan 101" "name LAB-ROSETTA"
+  "interface Vlan101" "ip address 192.0.2.101/24" "interface Ethernet1/1"
+  "switchport mode trunk" "switchport trunk allowed vlan 101"
+  "router bgp 64512" "router-id 192.0.2.101"
+  "neighbor 198.51.100.2 remote-as 64513" "network 192.0.2.0/24"
+}
+foreach line $required {
+  if {[lsearch -exact $readback $line] < 0} { fail "synthetic configuration readback was incomplete" }
+}
+puts "NX-OS synthetic CLI readback verified"
+milestone "synthetic CLI readback verified"
+puts "CLI input:"
+foreach line $cli_input { puts "  $line" }
+puts "Matched running-config readback:"
+foreach line $required { puts $line }
+exit 0

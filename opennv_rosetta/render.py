@@ -8,6 +8,7 @@ from ipaddress import ip_interface, ip_network
 
 from . import (
     acl,
+    dhcp_relay,
     encapsulation,
     fhrp,
     filter_native,
@@ -318,6 +319,81 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters):
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
+def _merge_relay_cli(base, fragment):
+    """Merge relay commands into rendered interface sections without resetting VRFs."""
+    global_lines = []
+    sections = {}
+    active = None
+    for line in fragment.splitlines():
+        if line.startswith("interface "):
+            active = line.split(maxsplit=1)[1]
+            sections.setdefault(active, [])
+        elif active is None:
+            if line:
+                global_lines.append(line)
+        elif line == "!":
+            active = None
+        else:
+            sections[active].append(line)
+
+    lines = base.splitlines()
+    if global_lines:
+        lines = global_lines + lines
+    rendered = []
+    cursor = 0
+    emitted = set()
+    while cursor < len(lines):
+        line = lines[cursor]
+        rendered.append(line)
+        cursor += 1
+        if not line.startswith("interface "):
+            continue
+        name = line.split(maxsplit=1)[1]
+        body = []
+        while (
+            cursor < len(lines)
+            and lines[cursor] != "!"
+            and not lines[cursor].startswith("interface ")
+        ):
+            body.append(lines[cursor])
+            cursor += 1
+        additions = sections.get(name)
+        if additions:
+            emitted.add(name)
+            base_vrfs = [
+                row.strip()
+                for row in body
+                if row.strip().startswith(("vrf forwarding ", "ip vrf forwarding ", "vrf member "))
+            ]
+            relay_vrfs = [
+                row.strip()
+                for row in additions
+                if row.strip().startswith(("vrf forwarding ", "ip vrf forwarding ", "vrf member "))
+            ]
+            if base_vrfs and relay_vrfs and base_vrfs != relay_vrfs:
+                raise ConfigError("DHCP relay interface VRF conflicts with rendered interface VRF")
+            vrf_additions = [
+                row
+                for row in additions
+                if row.strip().startswith(("vrf forwarding ", "ip vrf forwarding ", "vrf member "))
+                and not base_vrfs
+            ]
+            command_additions = [
+                row
+                for row in additions
+                if row not in vrf_additions and row.strip() not in {item.strip() for item in body}
+            ]
+            body = vrf_additions + body + command_additions
+        rendered.extend(body)
+        if cursor < len(lines) and lines[cursor] == "!":
+            rendered.append("!")
+            cursor += 1
+    for name, body in sections.items():
+        if name not in emitted:
+            rendered.extend(["interface " + name, *body, "!"])
+    return "\n".join(rendered).rstrip() + "\n"
+
+
 def normalized(data, field=None):
     if isinstance(data, dict):
         return {k: normalized(v, k) for k, v in data.items()}
@@ -354,6 +430,15 @@ def translate(platform, candidate):
     if lists and platform not in acl.PROFILES:
         raise ConfigError("Access lists require the source platform")
     rules = device.get("routing-policy", {})
+    relay = device.get("dhcp-relay")
+    if relay:
+        relay = {
+            **relay,
+            "relay": [
+                {**row, "family": 4 if row["family"] == "ipv4" else 6}
+                for row in relay.get("relay", [])
+            ],
+        }
     vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
         result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []), rules, filters)
@@ -367,6 +452,24 @@ def translate(platform, candidate):
         ) + _vyos(*args)
     else:
         result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists)
+    if relay:
+        relay_native = dhcp_relay.render(platform, relay)
+        if platform == "nxos" and "dhcp" in args[0].get("nxos-feature", []):
+            relay_native = relay_native.replace("feature dhcp\n", "", 1)
+        if platform == "sonic":
+            current = json.loads(result)
+            relay_db = json.loads(relay_native)
+            for table, rows in relay_db.items():
+                if table in current:
+                    overlap = set(current[table]) & set(rows)
+                    if overlap:
+                        raise ConfigError("SONiC DHCP relay row conflicts with existing table data")
+                    current[table].update(rows)
+                else:
+                    current[table] = rows
+            result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
+        elif relay_native:
+            result = _merge_relay_cli(result, relay_native)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

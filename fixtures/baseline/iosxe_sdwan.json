@@ -593,6 +593,77 @@
       }
     }
   },
+  "iosxe-sdwan-cedge-hsrp-group": {
+    "native_sha256": "8cfbb08b5b5560880fa7e24d304652e3710ef06d1f79a29757cb9f1d71df7f6b",
+    "statements": 6,
+    "syntax_sha256": "5847a749a642ba0d1f5051a9117def3ef43e47533f1674ccbbafa562910f64c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 15,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "priority": 110,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "name": "GigabitEthernet0/0/2",
+                "vrf": "10"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-cedge-hsrp-v2-timers": {
+    "native_sha256": "f868305f139298cbe67cf28bfd759727ef9e2cf730de408606b7da344d2569c4",
+    "statements": 7,
+    "syntax_sha256": "57a421ba305dc0f355fe7d248fe7abaad254c8eca01190550fa77094a6e48cc2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "ipv4",
+                    "group-id": 301,
+                    "hello": 3,
+                    "hold": 10,
+                    "ipv4-address": "192.0.2.1",
+                    "preempt": true,
+                    "preempt-delay": 30,
+                    "profile": "iosxe_sdwan",
+                    "protocol": "hsrp"
+                  }
+                ],
+                "hsrp-version": 2,
+                "name": "GigabitEthernet0/0/2",
+                "vrf": "10"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-cedge-vrrp-ipv4": {
     "native_sha256": "66fc24011721c901be11624701e075de2810c9afcda7e85c8d81fd7f27a28619",
     "statements": 8,

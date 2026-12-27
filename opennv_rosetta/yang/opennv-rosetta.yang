@@ -45,7 +45,7 @@ module opennv-rosetta {
     type enumeration { enum ipv4; enum ipv6; }
   }
   typedef cli-profile {
-    type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; }
+    type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum sonic; enum vyos; }
   }
   grouping endpoint {
     choice selector {
@@ -68,6 +68,36 @@ module opennv-rosetta {
     leaf last { type uint16; }
   }
   container device {
+    container dhcp-relay {
+      description "Profile-bound DHCP relay or UDP broadcast-helper configuration.";
+      list relay {
+        key "profile interface family";
+        ordered-by user;
+        leaf profile { type cli-profile; }
+        leaf kind { type enumeration { enum udp-broadcast-helper; enum dhcpv4-relay; enum dhcp-relay-service; } mandatory true; }
+        leaf interface { type identifier; }
+        leaf family { type enumeration { enum ipv4; } mandatory true; }
+        leaf-list servers { type ip-literal; min-elements 1; ordered-by user; }
+        leaf interface-vrf { type identifier; }
+        leaf server-vrf { type identifier; }
+        leaf source-interface { type string { length "1..64"; } }
+        leaf source-address { type ip-literal; }
+        leaf-list listen-interface { type identifier; ordered-by user; }
+        leaf-list upstream-interface { type identifier; ordered-by user; }
+        leaf hop-count { type uint8 { range "1..255"; } }
+        leaf relay-agents-packets { type enumeration { enum append; enum discard; enum forward; enum replace; } }
+        leaf link-selection { type enumeration { enum enable; enum disable; } }
+        leaf vrf-selection { type enumeration { enum enable; enum disable; } }
+        leaf server-id-override { type enumeration { enum enable; enum disable; } }
+        leaf max-hop-count { type uint8 { range "1..16"; } }
+        leaf agent-relay-mode { type enumeration { enum forward; enum discard; enum append; enum replace; } }
+      }
+      container global {
+        presence "Global relay source-interface configuration.";
+        leaf profile { type cli-profile; mandatory true; }
+        leaf source-interface { type string { length "1..64"; } mandatory true; }
+      }
+    }
     container packet-filters {
       list access-list {
         key "name";

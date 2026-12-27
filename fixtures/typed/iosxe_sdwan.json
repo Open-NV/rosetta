@@ -1896,6 +1896,126 @@
     }
   },
   {
+    "id": "hsrp-v1-0",
+    "native": "interface GigabitEthernet2\n standby version 1\n standby 0 priority 110\n standby 0 preempt\n standby 0 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 0,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v1-255",
+    "native": "interface GigabitEthernet2\n standby version 1\n standby 255 priority 110\n standby 255 preempt\n standby 255 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "hsrp-version": 1,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 255,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-300",
+    "native": "interface GigabitEthernet2\n standby version 2\n standby 300 priority 110\n standby 300 preempt\n standby 300 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 300,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "hsrp-v2-4095",
+    "native": "interface GigabitEthernet2\n standby version 2\n standby 4095 priority 110\n standby 4095 preempt\n standby 4095 ip 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "hsrp-version": 2,
+                "gateway-group": [
+                  {
+                    "protocol": "hsrp",
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "group-id": 4095,
+                    "priority": 110,
+                    "preempt": true,
+                    "ipv4-address": "192.0.2.1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "vrrp-1",
     "native": "interface GigabitEthernet2\n vrrp 1 address-family ipv4\n  address 192.0.2.1 primary\n",
     "expected": {
@@ -2883,6 +3003,40 @@
             "site-id": 202,
             "organization-name": "LAB-NET"
           }
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "interface GigabitEthernet2\n vrf forwarding 10\n ip helper-address 192.0.2.53\n ip helper-address 192.0.2.54\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe_sdwan",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet2",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "interface-vrf": "10"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "vrf": "10"
+              }
+            }
+          ]
         }
       }
     }

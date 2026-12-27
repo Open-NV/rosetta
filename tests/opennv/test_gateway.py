@@ -36,7 +36,7 @@ def test_scoped_research_corpus_has_all_expected_results():
         "nxos": 6,
         "eos": 2,
         "vyos": 2,
-        "iosxe_sdwan": 2,
+        "iosxe_sdwan": 4,
     }
     assert all(counts.get(k, 0) >= v for k, v in minimum.items())
 
@@ -57,7 +57,7 @@ def test_scoped_research_corpus_has_all_expected_results():
         ("iosxe", "standby 1 ip 224.0.0.2"),
         ("iosxe", "standby 1 priority 120"),
         ("iosxe", "standby 1 ip 192.0.2.1\n switchport mode trunk"),
-        ("iosxe_sdwan", "standby 1 ip 192.0.2.1"),
+        ("iosxe_sdwan", "standby 501 ip 192.0.2.1"),
         ("iosxe_sdwan", "glbp 1 ip 192.0.2.1"),
         ("iosxe_sdwan", "vrrp 5 address-family ipv6\n  address 192.0.2.1 primary"),
         (

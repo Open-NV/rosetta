@@ -9,7 +9,7 @@ from .model import ConfigError, ip
 from .policy import decimal
 
 IOS = {"ios", "iosxe"}
-TRACK = IOS | {"nxos"}
+TRACK = IOS | {"nxos", "iosxe_sdwan"}
 AF = {"iosxe", "iosxe_sdwan", "nxos"}
 
 
@@ -86,7 +86,9 @@ def command(platform, interfaces, s):
         return True
     elif nested(platform, cfg, line) is not None:
         return True
-    elif platform in IOS and (m := re.fullmatch(r"(standby|glbp|vrrp) ([0-9]+) (.+)", line)):
+    elif (platform in IOS or platform == "iosxe_sdwan" and line.startswith("standby ")) and (
+        m := re.fullmatch(r"(standby|glbp|vrrp) ([0-9]+) (.+)", line)
+    ):
         row = group(cfg, platform, "hsrp" if m[1] == "standby" else m[1], m[2], "ipv4")
         line = m[3]
     elif platform == "eos" and (m := re.fullmatch(r"vrrp ([0-9]+) (.+)", line)):

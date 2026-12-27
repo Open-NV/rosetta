@@ -126,6 +126,86 @@ Negative virtual-image case: IOSv CML 2.4 explicitly lists OTV as unsupported. T
 
 **Verification required**  IOSv is documented as not supporting OTV. A rejected command is the expected virtual-image result. Use ASR 1000 IOS XE hardware for an OTV implementation.
 
+### ios-ie4000-peer-clock
+
+**PTP and SyncE** · Cisco IE 4000, IOS 15.2(4)E, PTP-capable Ethernet ports · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie4000/software/release/15-2_4_e/b_ptp_ie4k.pdf#page=34)
+
+Select a hardware timestamping platform and a peer-delay domain. SyncE is a separate test.
+
+**Verification required**  Observe port roles and peer-delay exchanges, then compare measured offset with a reference clock.
+
+### ios-vss-supervisor-standby
+
+**Redundancy** · Legacy Catalyst VSS campus core, matching redundant supervisors · [Reference](https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Education/CCVE_DepGd/CCVE_DepGD/CCVEdg_Ch3.html)
+
+Both supervisor images must be compatible. Configured stateful switchover alone does not prove standby readiness.
+
+**Verification required**  Confirm the operating mode, active and standby state and synchronization using show switch virtual redundancy.
+
+### ios-cgs2520-dom-polling
+
+**Optics and PHY** · Cisco CGS 2520, IOS 15.2(3)EA, DOM capable SFP · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/connectedgrid/cgs2520/software/release/15-2-3-ea/tempwrdom.html)
+
+Use supported digital optical monitoring modules with sensor telemetry. A CLI interval cannot provide a missing sensor.
+
+**Verification required**  Compare the observed sensor update cadence for temperature and optical power with the requested interval.
+
+### ios-ap-local-ssid
+
+**Wi-Fi** · Aironet autonomous IOS AP, available Dot11Radio0 · [Reference](https://www.cisco.com/c/en/us/support/docs/wireless-mobility/service-set-identifier-ssid/210516-SSIDs-and-VLANs-configuration-on-Autonom.html)
+
+This is an SSID reference only. Keep the radio isolated and disabled until separate authentication, security and country profiles have been reviewed.
+
+**Verification required**  Check the SSID to radio binding in the running configuration. Association and encryption need an independently reviewed test plan.
+
+### ios-ethernet-link-discovery
+
+**Ethernet OAM** · IOS 15M&T, Ethernet OAM capable point-to-point link · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/15-mt/ce-15-mt-book/ce-oam.pdf#page=14)
+
+Assume the interface supports link OAM and the far end accepts discovery. This is separate from CFM.
+
+**Verification required**  Read local and remote Ethernet OAM state, check the peer identity and compare received and sent OAMPDUs.
+
+### ios-manual-trustsec-tag
+
+**TrustSec** · IOS 15SY, TrustSec-enabled Catalyst interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57)
+
+Provision link credentials separately. A configured static SGT does not establish peer trust.
+
+**Verification required**  Compare configured and operational SGT for the test link and validate tag receipt on a compatible peer.
+
+### ios-egress-dscp-wred
+
+**Buffers and WRED** · IOS 15M&T, WRED-capable output queue · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33)
+
+Policy definition only. Verify weighted queueing prerequisites before any lab attachment.
+
+**Verification required**  Check scheduler admission and compare per-DSCP early-drop counters under controlled congestion.
+
+### ios-c3750-routing-sdm
+
+**Device resource behavior** · Catalyst 3750 classic IOS with switch database management · [Reference](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-3750-series-switches/68461-high-cpu-utilization-cat3750.html)
+
+The routing template changes the division of hardware resources. Activation may require a restart on this platform.
+
+**Verification required**  Compare active SDM template and route, host and MAC table capacities before and after a lab activation.
+
+### ios-6500-manual-vfi
+
+**VPLS** · Catalyst 6500 Supervisor 6T, IOS 15.5SY with VPLS support · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T/vpls.pdf#page=12)
+
+Manual VFI definition only. An MPLS core, eligible hardware and attachment circuit are prerequisites. IOSv excludes VPLS.
+
+**Verification required**  On the specified hardware check the VFI identity, then validate a separately configured pseudowire and attachment circuit.
+
+### ios-nbar-discovery
+
+**Threat and content policy** · NBAR-enabled classic IOS router on a supported interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios/qos/command/reference/qos_book/qos_i1.html)
+
+Classify applications only. This subset is not full AVC, intrusion prevention or content filtering. The IOSv AVC exclusion still applies.
+
+**Verification required**  Use controlled traffic for known protocols and compare discovery packet counts with the test generator.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -248,6 +328,54 @@ Catalyst 9300 IOS XE 17.18.x wired egress queue and supported policy-map configu
 
 **Verification required**  show policy-map interface GigabitEthernet1/0/5 reports the policy attachment and WRED counters. Confirm queue and threshold programming against the specific hardware.
 
+### iosxe-c9300-monitor-interval
+
+**Optics and PHY** · Catalyst 9300, IOS XE 17.13, DOM-capable transceivers · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68)
+
+Sensor availability and range depend on the module and cage. This command sets polling for the entire transceiver type.
+
+**Verification required**  Check running configuration and compare actual optical monitoring timestamps against the configured cadence.
+
+### iosxe-c9800-disabled-wlan
+
+**Wi-Fi** · Catalyst 9800 wireless controller, IOS XE 17.13.x · [Reference](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-13/config-guide/b_wl_17_13_cg.pdf#page=361)
+
+Use an unused profile name and WLAN ID. Keep the lab WLAN administratively disabled and unbound from production AP tags.
+
+**Verification required**  Verify that the controller lists ID 25 with the intended SSID and disabled state. No RF behavior is inferred.
+
+### iosxe-lte-profile-pair
+
+**Cellular** · IOS XE router with eligible LTE pluggable module in slot 0/2/0 · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/iot-antennas/cellular-pluggable-modules/b-cellular-pluggable-interface-module-configuration-guide.pdf#page=68)
+
+Modem data and attach profiles are pre-provisioned by a lab provider. Slot and profile ranges must be checked for each PIM.
+
+**Verification required**  Inspect active SIM selection, registration and attached profile on a shielded test network with an approved test SIM.
+
+### iosxe-asr-cgn-mode
+
+**Carrier-grade NAT** · Cisco ASR 1000, IOS XE 16, CGN-enabled platform · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/xe-16/nat-xe-16-book/iadnat-cgn.html)
+
+Global mode fragment only. Pools, inside subscribers, logging and translations are separate prerequisites. Treat changes of NAT mode as disruptive.
+
+**Verification required**  Verify the CGN setting and observe address and port allocations for multiple test subscribers sharing one public pool.
+
+### iosxe-c9500-sdm-core
+
+**TCAM and hardware profiles** · Supported Catalyst 9500 variant, IOS XE 17.13.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158)
+
+Only select the core template on the listed SKUs. Verify activation and reload requirements before resource testing.
+
+**Verification required**  Compare the active template and allocated route and ACL entries against the model-specific core profile.
+
+### iosxe-c9500-sdm-nat
+
+**Device resource behavior** · NAT template capable Catalyst 9500, IOS XE 17.13.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-13/configuration_guide/sys_mgmt/b_1713_sys_mgmt_9500_cg.pdf#page=158)
+
+This is an alternative to the core template. Hardware allocation changes and activation may require a reload.
+
+**Verification required**  Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity
@@ -321,6 +449,14 @@ Both chains are external lab dependencies. The qualified guide contains inconsis
 Both chains are external lab dependencies. The qualified guide contains inconsistent descriptions of the access-control modes. This case preserves the requested setting without guessing how unprotected traffic is treated.
 
 **Verification required**  Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext.
+
+### iosxe-sdwan-sim-qualified-template
+
+**Cellular** · Catalyst SD-WAN IOS XE 17.6.1a or later qualified CLI template, LTE PIM · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cellular-commands.html)
+
+Use Manager validation and preserve the controller-specific attach and data profile order. Modem, carrier authorization and valid SIM profiles are prerequisites.
+
+**Verification required**  Check the device preview, attached configuration, selected modem profile and test SIM registration in an isolated controller lab.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 
@@ -412,6 +548,94 @@ Nexus 9000 parent with a supported Nexus 2000 Fabric Extender and a free synthet
 
 **Verification required**  show fex and show interface port-channel101 fex-intf display association and fabric-interface status after a supported FEX is cabled.
 
+### nxos-n9k-25g-cu-negotiation
+
+**Port speed and duplex** · Nexus 9000, NX-OS 10.5(x), native 25G copper port · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html)
+
+Both ends must support 25G negotiation. Exclude breakout and optical links.
+
+**Verification required**  Check the link at both ends for 25 Gbit/s, duplex, FEC agreement and rising error counters after traffic.
+
+### nxos-n9k-grid-redundancy
+
+**Redundancy** · Modular Nexus 9500, NX-OS 10.5(x), independent input grids · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html)
+
+Verify supply grouping, spare capacity and independent feeds before evaluating grid loss in a dedicated chassis lab.
+
+**Verification required**  Compare requested and operational redundancy modes and power headroom in show environment power.
+
+### nxos-n9k-psu-redundancy
+
+**Redundancy** · Nexus 9000, NX-OS 10.5(x), redundant supply bank · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html)
+
+N+1 capacity depends on the installed supplies and load. This fixture does not assume separated source grids.
+
+**Verification required**  Check the reported PSU redundancy mode and remaining power capacity against installed line cards.
+
+### nxos-n7k-linecard-power
+
+**Chassis and stacking** · Cisco Nexus 7710, populated line card slot 3 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/hw/nexus7000/installation/guide/b_n7710_hardware_install_guide/b_n7710_hardware_install_guide_chapter_0101.pdf#page=21)
+
+Use a lab chassis with an intentionally powered-off supported line card and enough power budget. Slot 3 is synthetic.
+
+**Verification required**  Observe slot 3 entering the operational state and validate power budget and module health after initialization.
+
+### nxos-n9k-entity-alerts
+
+**Environmental alarms** · Nexus 9000, NX-OS 9.2(x), external trap collector · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/system-management/b-cisco-nexus-9000-series-nx-os-system-management-configuration-guide-92x.pdf#page=198)
+
+Existing SNMP destination and access policy are prerequisites. Entity notifications include fan and power changes.
+
+**Verification required**  Correlate synthetic or maintenance-window fan and supply events with received entity traps and hardware inventory.
+
+### nxos-n9k-dual-host-scale
+
+**Device resource behavior** · Nexus 9000, NX-OS 10.7(x), eligible forwarding ASIC · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-ipv4-93x.pdf#page=21)
+
+Check template eligibility, competing table allocations and reload requirements. Do not assume all SKUs share a limit.
+
+**Verification required**  Check active forwarding mode after activation and measure concurrent IPv4 ARP and IPv6 ND occupancy against the SKU scale guide.
+
+### nxos-n7k-eoam-active
+
+**Ethernet OAM** · Nexus 7000 Ethernet OAM capable module, routed link · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/command/cisco_nexus7000_interfaces_command_ref.pdf#page=156)
+
+EOAM prerequisites and compatible peer are preconfigured. The local port initiates discovery.
+
+**Verification required**  Verify both discovery state and peer information from show ethernet oam interfaces and observe OAM counters.
+
+### nxos-n7k-eoam-passive
+
+**Ethernet OAM** · Nexus 7000 Ethernet OAM capable module, passive endpoint · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/interfaces/command/cisco_nexus7000_interfaces_command_ref.pdf#page=156)
+
+The far end must be active. A passive pair cannot initiate discovery.
+
+**Verification required**  Confirm passive mode and completed discovery against the active peer. Test a passive pair separately as a negative control.
+
+### nxos-n7k-fabricpath-core
+
+**TRILL and FabricPath** · Nexus 7000 NX-OS 8.x, FabricPath-capable module and VDC · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/fabricpath/config/cisco_nexus7000_fabricpath_config_guide_8x.pdf#page=72)
+
+FabricPath is installed, enabled and licensed in this legacy lab. This port example makes no TRILL interoperation claim.
+
+**Verification required**  Verify peer adjacency, switch ID reachability and delivery on an explicitly provisioned FabricPath VLAN.
+
+### nxos-n5k-fcoe-map
+
+**Storage Ethernet** · Nexus 5000 NX-OS 4.1(3)N1(1), FCoE access switch · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus5000/sw/configuration/nxos/413/b_Cisco_Nexus_5000_Series_NX-OS_Software_Configuration_Guide__Rel_413_n1_1/b_Cisco_Nexus_5000_Series_NX-OS_Software_Configuration_Guide__Rel_413_n1_1_chapter_0100000.pdf#page=3)
+
+VSAN 20 exists and the FCoE feature and lossless transport are provisioned. Use a dedicated VLAN without a competing VSAN binding.
+
+**Verification required**  Check the VLAN to VSAN association, virtual FC interface state and login on a separate CNA test port.
+
+### nxos-n7k-cts-policy-tag
+
+**TrustSec** · Nexus 7000 with TrustSec-capable module and trusted lab link · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63)
+
+Manual link authentication and key material are external prerequisites. Keep the static tag distinct from learned identity.
+
+**Verification required**  Confirm static SGT 33 on the intended link and compare observed tagging and enforcement at the peer.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -501,6 +725,62 @@ IOS XR 7.9 on an NCS 5500 Ethernet line card with a supported Layer 2 service an
 IOS XR 7.9 on an ASR 9000 CGv6 deployment with a supported ISM service card, licensed application, and pre-existing inside and outside VRFs. The TEST-NET public pool is synthetic. Configure routing and service application interfaces separately before forwarding traffic.
 
 **Verification required**  show running-config service cgn confirms the instance and VRF mapping. Use the release-specific CGv6 show commands to verify translations after configuring service interfaces and traffic.
+
+### iosxr-asr9k-dscp-thresholds
+
+**Buffers and WRED** · ASR 9000 IOS XR 7.9.x, WRED capable output queue · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=123)
+
+Definition only. The line card, queue policy and traffic type determine effective thresholds and units.
+
+**Verification required**  Read the installed policy and queue counters, verify units and measure early drops for marked and unmarked traffic.
+
+### iosxr-ncs5500-tcam-ipv4-qualifiers
+
+**TCAM and hardware profiles** · NCS 5500, compatible line card and ACL format profile · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/b-ip-addresses-cr-ncs5500/access-list-commands.html)
+
+Line card location is illustrative. Selecting qualifiers changes which rules can be installed and may require a reload.
+
+**Verification required**  Check the active key format and test ACL programming with one matching and one absent qualifier.
+
+### iosxr-asr9k-ingress-pause
+
+**Ethernet pause** · ASR 9000, eligible Ethernet interface and supported optic · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/interfaces/command/reference/b-interfaces-hardware-component-cr-asr9000/ethernet-interface-commands.html)
+
+Confirm ingress pause support and negotiation at both endpoints. The fixture makes no PFC assertion.
+
+**Verification required**  Inspect negotiated settings and compare observed pause frames and transmitter response against an isolated traffic generator.
+
+### iosxr-asr9k-unused-slice
+
+**Chassis and stacking** · ASR 9000 IOS XR 7.4.x, admin configuration of a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/system-management/configuration/guide/b-system-management-cg-asr9000-74x.pdf#page=95)
+
+Only on a dedicated unused slice. Validate the mapping from slice to ports. Do not use the normal routing configuration context.
+
+**Verification required**  On a spare card compare slice state, affected port inventory and measured power with the baseline and after restoration.
+
+### iosxr-ncs5500-bgp-nsr-disabled
+
+**Redundancy** · NCS 5500 dual RP lab with IOS XR 7.10.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/710x/b-bgp-cg-ncs5500-710x.pdf#page=152)
+
+Negative control only. Disabling BGP NSR changes switchover behavior. Do not infer graceful restart or a system-wide redundancy change.
+
+**Verification required**  Compare BGP state synchronization on the standby against the NSR-enabled baseline before a controlled switchover drill.
+
+### iosxr-8k-lpm-banks
+
+**Device resource behavior** · Cisco 8000, release and ASIC supporting LPM TCAM bank allocation · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25)
+
+Use the command syntax table for this option. The guide also names a stats command in its summary. Confirm the exact parser on hardware and plan for reload.
+
+**Verification required**  Inspect installed forwarding profile and compare hardware IPv4 and IPv6 prefix occupancy under staged load.
+
+### iosxr-entity-sensor-notifications
+
+**Environmental alarms** · IOS XR platform with monitored sensor thresholds, community report · [Reference](https://community.cisco.com/t5/xr-os-and-platforms/cisco-ios-xr-device-entity-sensor-mib-response-is-not-coming/td-p/2539687)
+
+Forum-derived candidate pending vendor and release confirmation. The relevant sensors, trap destination and SNMP policy must exist.
+
+**Verification required**  Verify notification enablement and correlate a safe test event on a lab sensor with the received sensor threshold notification.
 
 ## [eos](../fixtures/hardware/eos.json)
 

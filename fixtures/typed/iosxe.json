@@ -2939,5 +2939,44 @@
         }
       }
     }
+  },
+  {
+    "id": "dhcp-relay-profile",
+    "native": "ip dhcp-relay source-interface loopback 0\ninterface GigabitEthernet1\n vrf forwarding CLIENTS\n ip helper-address vrf SERVERS 192.0.2.53\n ip helper-address vrf SERVERS 192.0.2.54\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "profile": "iosxe",
+              "kind": "udp-broadcast-helper",
+              "interface": "GigabitEthernet1",
+              "family": "ipv4",
+              "servers": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "interface-vrf": "CLIENTS",
+              "server-vrf": "SERVERS"
+            }
+          ],
+          "global": {
+            "profile": "iosxe",
+            "source-interface": "loopback 0"
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "vrf": "CLIENTS"
+              }
+            }
+          ]
+        }
+      }
+    }
   }
 ]
