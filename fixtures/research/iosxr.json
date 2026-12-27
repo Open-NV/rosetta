@@ -236,5 +236,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155",
     "assumption": "Cisco IOS XR 7.11.x. Ge/le bracket IPv6 more-specific lengths from the base /48. Members have no permit/deny or sequence fields. Route-policy provides disposition.",
     "native": "prefix-set LAB-V6-RANGE\n  2001:db8:1200::/48 ge 56 le 64,\n  2001:db8:1300::/48\nend-set\nroute-policy LAB-V6-RANGE-POLICY\n  if destination in LAB-V6-RANGE then\n    pass\n  else\n    drop\n  endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-v4-destination-local-preference",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x NCS 5000 routing policy language. LAB-V4 must be a defined IPv4 prefix-set. Pass accepts matching destinations and drop rejects other routes.",
+    "native": "route-policy LAB-V4-PREFER\n if destination in LAB-V4 then\n  set local-preference 180\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-v6-destination-community",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x. Destination is tested against an IPv6 prefix-set and a standard community is appended. Verify the policy attachment point.",
+    "native": "route-policy LAB-V6-COMMUNITY\n if destination in LAB-V6 then\n  set community (64512:120) additive\n  pass\n else\n  drop\n endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-unconditional-local-preference",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x route-policy with unconditional local-preference action and pass. The policy must be attached at a routing-policy attach point.",
+    "native": "route-policy LAB-DEFAULT-PREF\n set local-preference 150\n pass\nend-policy\n"
+  },
+  {
+    "id": "iosxr-destination-set-med-extension",
+    "feature": "routing-policy-language",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x. Destination match and set med are valid routing-policy constructs, with set med outside this parser's current modeled subset.",
+    "native": "route-policy LAB-MED\n if destination in LAB-V4 then\n  set med 70\n  pass\n else\n  drop\n endif\nend-policy\n"
   }
 ]

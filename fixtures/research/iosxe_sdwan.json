@@ -236,5 +236,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
     "assumption": "Controller-managed cEdge data-policy list. Data-prefix-list members are exact prefixes and do not support ge/le or 0.0.0.0/0. Verify data-policy match and device release.",
     "native": "policy\n lists\n  data-prefix-list LAB-DATA\n   ip-prefix 192.0.2.0/24\n   ip-prefix 203.0.113.7/32\n"
+  },
+  {
+    "id": "cedge-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Controller-managed Cisco IOS XE Catalyst SD-WAN cEdge route-map syntax, qualified for manager templates from 17.2.1v. Route-map must attach to a supported service-side BGP or redistribution function.",
+    "native": "route-map LAB-CE-IN permit 10\n match ip address prefix-list LAB-V4\n set local-preference 180\n"
+  },
+  {
+    "id": "cedge-v4-add-community",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge 17.x native route-map. Community manipulation is release and manager-version dependent. Verify BGP propagation and send-community settings.",
+    "native": "route-map LAB-CE-COMM permit 10\n match ip address prefix-list LAB-SERVICE\n set community 64512:120 additive\n"
+  },
+  {
+    "id": "cedge-v6-deny-list",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Controller-managed cEdge native route-map syntax. Deny routes matched by the IPv6 prefix-list. Verify the service-side IPv6 BGP feature and policy attachment.",
+    "native": "route-map LAB-CE-V6 deny 10\n match ipv6 address prefix-list LAB-V6-BLOCK\n"
+  },
+  {
+    "id": "cedge-set-metric-extension",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN route-map extension outside the current parser subset. Set metric changes the route metric or BGP MED according to its application context.",
+    "native": "route-map LAB-CE-MED permit 10\n match ip address prefix-list LAB-V4\n set metric 70\n"
   }
 ]

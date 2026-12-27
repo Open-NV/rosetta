@@ -236,5 +236,33 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang",
     "assumption": "Candidate CONFIG_DB rows using the pinned SONiC YANG model. An exact host denial precedes the permit. Verify routing service support and policy binding on the target image.",
     "native": "{\n  \"PREFIX_LIST\": {\n    \"SITE|2001:db8:1::1/128\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv6\",\n      \"action\": \"deny\"\n    },\n    \"SITE|2001:db8:1::/48\": {\n      \"seq\": \"20\",\n      \"family\": \"IPv6\",\n      \"action\": \"permit\",\n      \"ge\": \"56\",\n      \"le\": \"128\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-route-map-local-preference",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Pinned SONiC YANG CONFIG_DB fragment. ROUTE_MAP keys are name|stmt_name. Numeric statement identifiers and local preference are schema-backed. A matching policy reference is outside this parser's modeled subset.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-IN|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"180\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-route-map-deny-statement",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Pinned SONiC YANG CONFIG_DB fragment with a deny route operation. Route-map statement matching and application are specific to the target SONiC release.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-FILTER|10\": {\n      \"route_operation\": \"deny\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-route-map-set-med",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Pinned SONiC YANG schema supports the set_med uint32 field in ROUTE_MAP. Setting MED is outside the parser's current SONiC subset. The route-map must be applied by a supported BGP policy reference.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-MED|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"70\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-route-map-set-community",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Pinned SONiC YANG schema supports set_community_inline as an ordered community list. Community modification is outside this parser's current SONiC subset.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-COMMUNITY|10\": {\n      \"route_operation\": \"permit\",\n      \"set_community_inline\": [\n        \"64512:120\"\n      ]\n    }\n  }\n}\n"
   }
 ]

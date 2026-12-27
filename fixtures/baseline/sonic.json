@@ -398,6 +398,63 @@
     "syntax_sha256": "122092de235e25d82a0c63d4df08979baefa6e3bd01ed9a0aa6b8bfd6ddbcb37",
     "typed": null
   },
+  "sonic-route-map-deny-statement": {
+    "native_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c",
+    "statements": 1,
+    "syntax_sha256": "06b5795a60eef36364a674a70a80c54b33adedcb08da9e17d9c72f8e45e3b997",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-FILTER",
+              "statement": [
+                {
+                  "action": "deny",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-route-map-local-preference": {
+    "native_sha256": "45eaaa5bb3dc6944113896e7f5622c431c621dc677aef46e75a78c36f4ae1b12",
+    "statements": 1,
+    "syntax_sha256": "ca05d8b99b67bb3c24450166c05105f03dedf6e18cb3e9ca7bb3c74002bf8f5c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-route-map-set-community": {
+    "native_sha256": "1a153995f206525b2efc2364866a278fb221bd52c8c6d8361eb3f39a4d3a4fc7",
+    "statements": 1,
+    "syntax_sha256": "dcbff3de64fcb341149569a41123f59646e033aba7b3c759e38c0a9da153e3dc",
+    "typed": null
+  },
+  "sonic-route-map-set-med": {
+    "native_sha256": "6b576ac607c8a7c128dad7d818549c3174857b4cd952ab819800a2eff4b8a997",
+    "statements": 1,
+    "syntax_sha256": "11d18d4a9923988a2d3005462ab0d13df669a299c1e91a7943b3ee5e9a310189",
+    "typed": null
+  },
   "sonic-routed-interface-ipv4": {
     "native_sha256": "034b6e2058714486f878d5edabc82dbd3d4fee37f0a51d267fec3c93ef6d633b",
     "statements": 1,

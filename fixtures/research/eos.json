@@ -243,5 +243,33 @@
     "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2535",
     "assumption": "Arista EOS IPv6 prefix-list. Explicit sequence and ge/le are documented. Verify exact target release and IPv6 policy consumer.",
     "native": "ipv6 prefix-list LAB-V6\n   seq 10 permit 2001:db8:1200::/48 ge 56 le 64\n   seq 20 deny 2001:db8:1200::/48 le 128\n"
+  },
+  {
+    "id": "eos-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Arista EOS 4.35.8M target. Explicit route-map sequence and IPv4 prefix-list match. Verify exact maintenance release and BGP/redistribution attachment.",
+    "native": "route-map LAB-IN permit 10\n   match ip address prefix-list LAB-V4\n   set local-preference 180\n"
+  },
+  {
+    "id": "eos-v6-add-community",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Arista EOS route-map with IPv6 prefix-list match and additive standard community. Verify IPv6 policy support and BGP send-community.",
+    "native": "route-map LAB-V6-OUT permit 10\n   match ipv6 address prefix-list LAB-V6\n   set community 64512:120 additive\n"
+  },
+  {
+    "id": "eos-explicit-deny-sequence",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Arista EOS route-map sequence ordering. The deny statement rejects matching LAB-BLOCK prefixes and the later permit is a catch-all.",
+    "native": "route-map LAB-FILTER deny 10\n   match ip address prefix-list LAB-BLOCK\n!\nroute-map LAB-FILTER permit 100\n"
+  },
+  {
+    "id": "eos-continue-clause",
+    "feature": "route-map",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "Arista EOS supports route-map continue evaluation. This action is outside the parser subset. Sequence 10 continues to sequence 30 for matching routes.",
+    "native": "route-map LAB-CONTINUE permit 10\n   match ip address prefix-list LAB-V4\n   set community 64512:10 additive\n   continue 30\n!\nroute-map LAB-CONTINUE permit 30\n   match ip address prefix-list LAB-PREFERRED\n   set local-preference 210\n"
   }
 ]

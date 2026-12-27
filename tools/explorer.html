@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OpenNV Rosetta · Feature inventory</title>
+<style>
+:root {color-scheme:light dark;--line:color-mix(in srgb,CanvasText 18%,Canvas);--ink:light-dark(#175963,#83ddd7);--quiet:light-dark(#505d6a,#c4cbd2);--tint:color-mix(in srgb,var(--ink) 7%,Canvas);font:15px/1.55 system-ui,sans-serif}
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1300px;padding:clamp(1rem,4vw,3.5rem)}
+h1 {font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;line-height:1.15;margin:.4rem 0}
+p, h2, h3 {margin:.4rem 0}
+small, .secondary, label {color:var(--quiet)}
+header > strong {text-transform:uppercase;letter-spacing:.12em;color:var(--ink);font-size:.8rem}
+header p {max-width:80ch}
+form {margin:1.6rem 0 1rem;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:.8rem}
+label {font-size:.9rem;font-weight:550}
+input, select, button {font:inherit;color:CanvasText;background:Canvas;border:1px solid var(--line);border-radius:.4rem;padding:.55rem .65rem}
+input, select {display:block;width:100%;margin-top:.25rem}
+button,summary {cursor:pointer}
+button:hover,summary:hover {background:var(--tint)}
+output {font-variant-numeric:tabular-nums;font-size:.92rem;font-weight:600}
+nav,.bar {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+nav {margin-top:1rem}
+nav button {min-width:6rem}
+button:disabled {opacity:.55;cursor:default}
+#list {border-top:1px solid var(--line);margin-top:.8rem}
+.item {border-bottom:1px solid var(--line)}
+.item > summary {display:grid;align-items:center;grid-template-columns:1.6rem 1fr 2fr 1.4fr 1.4fr 1fr;gap:.5rem;padding:.8rem .2rem}
+.item > summary::-webkit-details-marker {display:none}
+.item > summary::before {content:"+";color:var(--ink);font-size:1.25rem}
+.item[open] > summary::before {content:"−"}
+.item[open] > summary {background:var(--tint)}
+summary small {display:block}
+.detail {padding:.7rem 2rem 1.5rem;max-width:100ch}
+.detail h3 {font-size:1rem;margin-top:1.1rem}
+.detail summary {padding:.4rem 0;overflow-wrap:anywhere}
+.detail > p {margin:.6rem 0}
+a, .observed {color:var(--ink);font-weight:600}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(--tint);padding:1rem;border-radius:.35rem}
+@media(max-width:850px){form{grid-template-columns:repeat(2,minmax(0,1fr))}.item>summary{grid-template-columns:1rem 1fr 2fr}.item>summary>:nth-child(3){grid-column:2}.detail{padding:.65rem}.item>summary>:last-child{grid-column:3}}
+@media(max-width:510px){form{display:block}label{display:block;margin:.6rem 0}input,select{font-size:1rem}.item>summary{grid-template-columns:1rem auto}.item>summary>*{grid-column:2}.item>summary>:last-child{grid-column:2}}
+</style>
+<header>
+<strong>OpenNV &nbsp; / &nbsp; Rosetta</strong>
+<h1>Feature inventory</h1>
+<p class="secondary">Each row is a test plan for one platform. Open it for native configurations, assumptions and source evidence. A readback confirms only the recorded fields on the named build.</p>
+</header>
+<form id="filters">
+<label>Feature or variation<input id="term" type="search" placeholder="Try MACsec or VRF"></label>
+<label>Platform<select id="platform"><option value="">All profiles</option></select></label>
+<label>Lab requirement<select id="plan"><option value="">All plans</option></select></label>
+<label>Evidence<select id="evidence">
+<option value="">All evidence levels</option>
+<option value="local-readback">Local readback</option>
+<option value="local-rejection">Local rejection</option>
+<option value="vendor-pass">Vendor test</option>
+<option value="excluded">Vendor limitation</option>
+<option value="typed">Typed example</option>
+<option value="research">Sourced example</option>
+<option value="missing">No primary example</option>
+</select></label>
+</form>
+<div class="bar"><output id="count" aria-live="polite"></output><button form="filters" type="reset">Clear filters</button></div>
+<main id="list"></main>
+<nav aria-label="Results"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
+<script id="inventory" type="application/json">__ROSETTA_DATA__</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("inventory").textContent);
+const plans={T:"Vendor test",V:"Virtual candidate",P:"Partial",C:"Controller",H:"Hardware",X:"Virtual limitation","?":"Unresolved","-":"Outside profile"};
+const add=(parent,tag,words="",style="")=>{
+  const el=document.createElement(tag);
+  el.textContent=words;
+  el.className=style;
+  parent.append(el);
+  return el;
+};
+for(const [k,name] of Object.entries(data.names)) byId("platform").add(new Option(name,k));
+for(const [k,name] of Object.entries(plans)) byId("plan").add(new Option(name,k));
+const records=r=>r.refs.map(i=>data.sources[i]);
+const typed=r=>r.examples.filter(c=>c.status.startsWith("Typed"));
+function matches(r){
+  const query=byId("term").value.toLowerCase().trim();
+  const scope=byId("platform").value;
+  const plan=byId("plan").value;
+  const grade=byId("evidence").value;
+  if(scope && r.p!==scope || plan && r.plan!==plan) return false;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],...r.examples.map(c=>c.id)].join(" ").toLowerCase().includes(query)) return false;
+  if(grade==="typed") return typed(r).length>0;
+  if(grade==="research") return r.examples.some(c=>c.source);
+  if(grade==="missing") return !r.examples.length;
+  return !grade || records(r).some(x=>x.evidence===grade);
+}
+function source(parent,path){
+  if(!path || !/^(https:\/\/|\.\.\/fixtures\/captures\/)/.test(path)) return;
+  const link=add(parent,"a",path.startsWith("https:")?"Source":"Local capture");
+  link.href=path;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+}
+function openRow(host,r){
+  const body=add(host,"div","","detail");
+  add(body,"p",data.legend[r.plan]);
+  add(body,"h3","Variations to check");
+  add(body,"p",data.variants[r.feature]);
+  if(r.refs.length) add(body,"h3","Image evidence");
+  for(const record of records(r)){
+    const item=add(body,"p");
+    add(item,"strong",record.image+" · "+record.evidence);
+    add(item,"br");
+    item.append(record.scope+" ");
+    source(item,record.source);
+  }
+  add(body,"h3",r.examples.length?"Primary examples":"No primary examples recorded");
+  for(const ex of r.examples){
+    const section=add(body,"details");
+    add(section,"summary",ex.id+" · "+ex.status);
+    for(const key of ["scope","assumption","verification"]) if(ex[key]) add(section,"p",ex[key]);
+    source(section,ex.source);
+    add(section,"pre",ex.native);
+    if(ex.expected){
+      add(section,"strong","Expected model");
+      add(section,"pre",JSON.stringify(ex.expected,null,2));
+    }
+  }
+}
+let page=0;
+const size=20;
+function draw(){
+  const rows=data.rows.filter(matches),pages=Math.max(1,Math.ceil(rows.length/size));
+  page=Math.min(page,pages-1);
+  const unique=new Set(rows.map(r=>r.feature)).size;
+  byId("count").textContent=rows.length.toLocaleString()+(rows.length===1?" matching row":" matching rows")+" · "+unique+(unique===1?" feature":" features");
+  byId("page").textContent="Page "+(page+1)+" of "+pages;
+  byId("prev").disabled=!page;
+  byId("next").disabled=page+1>=pages;
+  const list=byId("list");
+  list.replaceChildren();
+  if(!rows.length) add(list,"p","No matches for these filters.");
+  for(const r of rows.slice(page*size,(page+1)*size)){
+    const row=add(list,"details","","item"), head=add(row,"summary");
+    add(head,"span",data.names[r.p]);
+    const name=add(head,"strong",r.feature);
+    add(name,"small",r.domain,"secondary");
+    add(head,"span",plans[r.plan]);
+    const local=records(r).filter(x=>x.evidence.startsWith("local-"));
+    const summary=local.length?[...new Set(local.map(x=>x.evidence.replace("local-","Local ")))].join(" / "):"No local result";
+    add(head,"span",summary,local.length?"observed":"secondary");
+    add(head,"span",typed(r).length+" typed · "+r.examples.length+" total","secondary");
+    row.addEventListener("toggle",()=>{if(row.open && row.children.length===1) openRow(row,r)});
+  }
+}
+byId("filters").addEventListener("input",()=>{page=0;draw()});
+byId("filters").addEventListener("submit",e=>e.preventDefault());
+byId("filters").addEventListener("reset",()=>{page=0;requestAnimationFrame(draw)});
+for(const [id,delta] of [["prev",-1],["next",1]]) byId(id).onclick=()=>{
+  page+=delta;draw();byId("filters").scrollIntoView();
+};
+draw();
+</script>
+</html>

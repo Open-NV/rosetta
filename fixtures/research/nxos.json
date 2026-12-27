@@ -236,5 +236,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566",
     "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). IPv6 prefix-list with explicit sequence and ge/le range. Verify IPv6 routing-policy support on target hardware.",
     "native": "ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64\nipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128\n"
+  },
+  {
+    "id": "nxos-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). Route-map is a global routing policy object and must be attached to a supported BGP or redistribution point.",
+    "native": "route-map LAB-IN permit 10\n match ip address prefix-list LAB-V4\n set local-preference 180\n"
+  },
+  {
+    "id": "nxos-v6-add-community",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x). IPv6 prefix-list match and additive standard BGP community. Verify address-family and neighbor send-community configuration.",
+    "native": "route-map LAB-V6-OUT permit 10\n match ipv6 address prefix-list LAB-V6\n set community 64512:120 additive\n"
+  },
+  {
+    "id": "nxos-explicit-deny-sequence",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Cisco Nexus 9000 NX-OS route-map sequence order. Matching LAB-BLOCK is denied before the later permit catch-all.",
+    "native": "route-map LAB-FILTER deny 10\n match ip address prefix-list LAB-BLOCK\nroute-map LAB-FILTER permit 100\n"
+  },
+  {
+    "id": "nxos-continue-clause",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.5(x) route-map continue. Matching sequence 10 continues evaluation at sequence 30. Verify route-map consumer and set-action precedence.",
+    "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
   }
 ]

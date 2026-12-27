@@ -30,3 +30,5 @@ dist/
 *.key
 *.gz
 candidate.json
+
+/inventory/explorer.html

@@ -236,5 +236,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=654",
     "assumption": "Autonomous Cisco IOS XE 17.18.x Catalyst 9300 IPv6 prefix-list. Sequence and length range apply. Verify IPv6 routing support and attachment.",
     "native": "ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64\nipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128\n"
+  },
+  {
+    "id": "iosxe-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x route-map syntax. LAB-V4 must exist and the map must be attached to a compatible BGP peer or redistribution point.",
+    "native": "route-map LAB-IN permit 10\n match ip address prefix-list LAB-V4\n set local-preference 180\n"
+  },
+  {
+    "id": "iosxe-v6-add-community",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
+    "assumption": "Autonomous Cisco IOS XE 17.x. Match an IPv6 prefix-list and append the standard community. Verify address-family and outbound send-community configuration.",
+    "native": "route-map LAB-V6-OUT permit 10\n match ipv6 address prefix-list LAB-V6\n set community 64512:120 additive\n"
+  },
+  {
+    "id": "iosxe-explicit-deny-sequence",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
+    "assumption": "Autonomous Cisco IOS XE route-map sequence ordering. The deny entry matches LAB-BLOCK and the later permit is a catch-all.",
+    "native": "route-map LAB-FILTER deny 10\n match ip address prefix-list LAB-BLOCK\nroute-map LAB-FILTER permit 100\n"
+  },
+  {
+    "id": "iosxe-continue-clause",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html",
+    "assumption": "Cisco IOS XE 17.x route-map continue clause. Sequence 10 continues at 30 after its match. Verify BGP policy direction and interactions between set actions.",
+    "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
   }
 ]

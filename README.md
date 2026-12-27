@@ -28,7 +28,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[dev]'
 make check
+make explorer
 ```
+
+Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence, then open a row to review configurations, assumptions and sources. Run `make explorer` again after updating cases.
 
 This example translates a small routed interface between CLI dialects. The interface name is carried across verbatim. Check the target port map before use.
 

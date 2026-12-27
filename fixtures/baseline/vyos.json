@@ -109,6 +109,33 @@
       }
     }
   },
+  "vyos-explicit-deny-sequence": {
+    "native_sha256": "1adafb0ef90050446edfca20975aafb10052d557722ccc0c8d2807d265ecc4c1",
+    "statements": 3,
+    "syntax_sha256": "f0193c3856e395e0a80bee23c1b70c9120c218db7fed222bd3cb961710721de3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-FILTER",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-BLOCK",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "sequence": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-firewall-input": {
     "native_sha256": "a7c986d273341f98969ff53fb4ade3c0cce0b9dd03b8904efb6af25d01a57613",
     "statements": 5,
@@ -161,6 +188,12 @@
         }
       }
     }
+  },
+  "vyos-on-match-next-extension": {
+    "native_sha256": "be54576281b53484cd691d24a22289102787e2878794b7bcc07c5bd14cae8b07",
+    "statements": 4,
+    "syntax_sha256": "c6a2160fac66d0941249266986f51c85feab2599c7ae9e32e975841ec65f2b55",
+    "typed": null
   },
   "vyos-ospf": {
     "native_sha256": "a36231ba0ec992c859b6f917efe82f22f108d5dbebd3ee981445685757173f49",
@@ -355,6 +388,54 @@
     "statements": 2,
     "syntax_sha256": "0c97542ce33736681985ee70c4fc1a047e2de5e9cee70446c627d16aee660e52",
     "typed": null
+  },
+  "vyos-v4-local-preference": {
+    "native_sha256": "d92829a6d5d727960d6ead7770d718a8b40368b083c329690ee25c7c3da05a67",
+    "statements": 3,
+    "syntax_sha256": "a2e4304c4cdaa248dc6a0e1fc4d06b530b80678c66176922a1ee9e882cca4878",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-v6-add-community": {
+    "native_sha256": "75231ae42faf785a10989974980b4678e26d24e3cea4299de8c633524c1d70e7",
+    "statements": 3,
+    "syntax_sha256": "3e97c46910093382bf50605cb8dd71fa1bb156e02a900386ed3d6a22df49cb8f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-V6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:120",
+                  "match-ipv6-prefix-list": "LAB-V6",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-vlan-subinterface": {
     "native_sha256": "607bd9498f94c2937caccf78c6022b7f283b9ba67cf70e94fe32119e7429968c",

@@ -236,5 +236,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
     "assumption": "VyOS rolling policy CLI. Sequences are explicit and an exact host denial precedes the permit. The consuming route map and commit are separate tests.",
     "native": "set policy prefix-list6 SITE rule 10 action deny\nset policy prefix-list6 SITE rule 10 prefix 2001:db8:1::1/128\nset policy prefix-list6 SITE rule 20 action permit\nset policy prefix-list6 SITE rule 20 prefix 2001:db8:1::/48\nset policy prefix-list6 SITE rule 20 ge 56\nset policy prefix-list6 SITE rule 20 le 128\n"
+  },
+  {
+    "id": "vyos-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS 1.5.x circinus route-map configuration tree as documented in the 1.6 docs. LAB-V4 must be defined and the route-map applied to a suitable BGP import/export point.",
+    "native": "set policy route-map LAB-IN rule 10 action permit\nset policy route-map LAB-IN rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-IN rule 10 set local-preference 180\n"
+  },
+  {
+    "id": "vyos-v6-add-community",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS 1.5.x circinus. Match an IPv6 prefix-list and add a standard community to matched routes. Verify route-map attachment and BGP propagation.",
+    "native": "set policy route-map LAB-V6-OUT rule 10 action permit\nset policy route-map LAB-V6-OUT rule 10 match ipv6 address prefix-list LAB-V6\nset policy route-map LAB-V6-OUT rule 10 set community add 64512:120\n"
+  },
+  {
+    "id": "vyos-explicit-deny-sequence",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS 1.5.x circinus numbered route-map rules. Matching LAB-BLOCK is denied and the later permit rule is a catch-all.",
+    "native": "set policy route-map LAB-FILTER rule 10 action deny\nset policy route-map LAB-FILTER rule 10 match ip address prefix-list LAB-BLOCK\nset policy route-map LAB-FILTER rule 100 action permit\n"
+  },
+  {
+    "id": "vyos-on-match-next-extension",
+    "feature": "route-map",
+    "source": "https://docs.vyos.io/en/1.6/configuration/policy/route-map.html",
+    "assumption": "VyOS 1.5.x circinus route-map on-match next is a valid policy-control extension outside this parser subset. The rule continues at the next rule after match.",
+    "native": "set policy route-map LAB-NEXT rule 10 action permit\nset policy route-map LAB-NEXT rule 10 match ip address prefix-list LAB-V4\nset policy route-map LAB-NEXT rule 10 set local-preference 190\nset policy route-map LAB-NEXT rule 10 on-match next\n"
   }
 ]

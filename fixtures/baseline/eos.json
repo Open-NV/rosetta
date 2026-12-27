@@ -125,6 +125,39 @@
     "syntax_sha256": "042a6a84a7b72f424d41ebe1f3e4da27cd6525237faae5553cd49e432d84b616",
     "typed": null
   },
+  "eos-continue-clause": {
+    "native_sha256": "99f34f883e1bd230781edcd4f2bf305859ff720bbcd4b39c189f49902733841c",
+    "statements": 7,
+    "syntax_sha256": "bf1bb056b7b037142b2fa9ea41ea07ecb9ed34c2876aed3df4fbbfa326fef20e",
+    "typed": null
+  },
+  "eos-explicit-deny-sequence": {
+    "native_sha256": "5df9d7d6718c4691bbff0ce9e471274af819863b873ba2f93bb6a0040c14f58c",
+    "statements": 3,
+    "syntax_sha256": "2fc054ad05c6df491c4b384d4fb2f2ae0c1683b1be29c30bad1b726ebffcf57c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-FILTER",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv4-prefix-list": "LAB-BLOCK",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "sequence": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-ipv4-acl": {
     "native_sha256": "e1b2e086feb598ef6a4a8a15aaaa5a2ec29694cf4e02218341db44143f2746a5",
     "statements": 6,
@@ -557,6 +590,54 @@
                   "le": 32,
                   "prefix": "203.0.113.0/24",
                   "sequence": 15
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-v4-local-preference": {
+    "native_sha256": "01dfc0c8094b0fad35146c404ddffef072ba67de03596ed3e9d6ebd9d69ef185",
+    "statements": 3,
+    "syntax_sha256": "c31876c712c45419ebe7806b93a4844b41e4c743dc34a047405ff4db4e195bf0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-v6-add-community": {
+    "native_sha256": "723dd0e49e5d937a501dfdaa12e997828ce7e2b019430ac18f980eace23118f3",
+    "statements": 3,
+    "syntax_sha256": "30568add4303973bac0df9915eab6bd93052b0c518855cac5522403bc1cc6d30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-V6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:120",
+                  "match-ipv6-prefix-list": "LAB-V6",
+                  "sequence": 10
                 }
               ]
             }

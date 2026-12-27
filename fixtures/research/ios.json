@@ -250,5 +250,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html",
     "assumption": "Cisco IOS IPv6 prefix-list. Ge/le specify an inclusive prefix-length range from the listed base, with values valid through /128. Verify target platform support and consumer attachment.",
     "native": "ipv6 prefix-list LAB-V6-RANGE seq 10 permit 2001:db8:1300::/48 ge 56 le 64\nipv6 prefix-list LAB-V6-RANGE seq 20 deny 2001:db8:1300::/48 le 64\n"
+  },
+  {
+    "id": "ios-v4-local-preference",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Cisco IOS BGP Command Reference updated 2019. Verify commands on the installed IOS release. LAB-V4 must be defined and attached at a suitable BGP policy point.",
+    "native": "route-map LAB-IN permit 10\n match ip address prefix-list LAB-V4\n set local-preference 180\n"
+  },
+  {
+    "id": "ios-v6-add-community",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Cisco IOS BGP Command Reference updated 2019. IPv6 prefix matching and additive standard communities require target release and address-family support.",
+    "native": "route-map LAB-V6-IN permit 10\n match ipv6 address prefix-list LAB-V6\n set community 64512:120 additive\n"
+  },
+  {
+    "id": "ios-explicit-deny-sequence",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Cisco IOS route-map sequence order is numeric. The deny entry has no set action and rejects routes matching the referenced prefix-list. Verify target release behavior.",
+    "native": "route-map LAB-FILTER deny 10\n match ip address prefix-list LAB-BLOCK\nroute-map LAB-FILTER permit 100\n"
+  },
+  {
+    "id": "ios-continue-clause",
+    "feature": "route-map",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Cisco IOS BGP Command Reference updated 2019 documents continue. Continue 30 evaluates sequence 30 after sequence 10 matches. Verify installed-release behavior.",
+    "native": "route-map LAB-CONTINUE permit 10\n match ip address prefix-list LAB-V4\n set community 64512:10 additive\n continue 30\nroute-map LAB-CONTINUE permit 30\n match ip address prefix-list LAB-PREFERRED\n set local-preference 210\n"
   }
 ]

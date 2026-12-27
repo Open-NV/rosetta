@@ -26,6 +26,36 @@
       }
     }
   },
+  "cedge-set-metric-extension": {
+    "native_sha256": "6c44941230fc93b8065d17ebf9333d361f153becd254935f4e7486c682dfc087",
+    "statements": 3,
+    "syntax_sha256": "1ad84a587c4048f9120309653d56f92c191ad05e4c46546f8afbb818049c0f7d",
+    "typed": null
+  },
+  "cedge-v4-add-community": {
+    "native_sha256": "b1c6e84b3309af439b5d21f66fc1549b8568f65b3c02ad47e3ee1c05c1a8e2f1",
+    "statements": 3,
+    "syntax_sha256": "1244520def43e380ef40f2e6e4b5c06392aac02c27d4b9f5062528b870a6aaaa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CE-COMM",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:120",
+                  "match-ipv4-prefix-list": "LAB-SERVICE",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "cedge-v4-exact-list": {
     "native_sha256": "e49bc8ee0d0f22dd0d55d2f378d9945f639bc7d37f7a6b120edfce255cf5b138",
     "statements": 5,
@@ -70,6 +100,53 @@
                   "le": 30,
                   "position": 1,
                   "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-v4-local-preference": {
+    "native_sha256": "b48619e8488eb10f30e00cb1e3bd177dff26c4e04863871130bd77a926f81b75",
+    "statements": 3,
+    "syntax_sha256": "c423610d360aa9474a6b2ae2e590c4228e1ae86ae5d8d57bbb991b141891bd0f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CE-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 180,
+                  "match-ipv4-prefix-list": "LAB-V4",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-v6-deny-list": {
+    "native_sha256": "5e8d0b3bd71ff20d3c47560f4ec3a56546f5c8397de32c1d126be88e45accfe1",
+    "statements": 2,
+    "syntax_sha256": "37d1506d3382528c3d8740ae8f6e532298237f074d065702f718024561d13636",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-CE-V6",
+              "statement": [
+                {
+                  "action": "deny",
+                  "match-ipv6-prefix-list": "LAB-V6-BLOCK",
+                  "sequence": 10
                 }
               ]
             }

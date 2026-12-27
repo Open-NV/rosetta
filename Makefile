@@ -11,3 +11,7 @@ build:
 	python -m build
 inventory:
 	python tools/inventory.py
+
+.PHONY: explorer
+explorer:
+	python tools/explorer.py

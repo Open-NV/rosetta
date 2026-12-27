@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [80](../fixtures/typed/ios.json) | [36](../fixtures/research/ios.json) | 15 | 0 | 20 |
-| iosxe | [92](../fixtures/typed/iosxe.json) | [34](../fixtures/research/iosxe.json) | 14 | 0 | 21 |
-| iosxe_sdwan | [106](../fixtures/typed/iosxe_sdwan.json) | [34](../fixtures/research/iosxe_sdwan.json) | 21 | 0 | 14 |
-| nxos | [100](../fixtures/typed/nxos.json) | [34](../fixtures/research/nxos.json) | 18 | 0 | 19 |
-| iosxr | [64](../fixtures/typed/iosxr.json) | [34](../fixtures/research/iosxr.json) | 6 | 13 | 20 |
-| eos | [74](../fixtures/typed/eos.json) | [35](../fixtures/research/eos.json) | 17 | 0 | 32 |
-| sonic | [76](../fixtures/typed/sonic.json) | [34](../fixtures/research/sonic.json) | 20 | 0 | 31 |
-| vyos | [49](../fixtures/typed/vyos.json) | [34](../fixtures/research/vyos.json) | 10 | 0 | 30 |
+| ios | [80](../fixtures/typed/ios.json) | [40](../fixtures/research/ios.json) | 18 | 0 | 21 |
+| iosxe | [92](../fixtures/typed/iosxe.json) | [38](../fixtures/research/iosxe.json) | 17 | 0 | 22 |
+| iosxe_sdwan | [106](../fixtures/typed/iosxe_sdwan.json) | [38](../fixtures/research/iosxe_sdwan.json) | 24 | 0 | 15 |
+| nxos | [100](../fixtures/typed/nxos.json) | [38](../fixtures/research/nxos.json) | 21 | 0 | 20 |
+| iosxr | [64](../fixtures/typed/iosxr.json) | [38](../fixtures/research/iosxr.json) | 9 | 13 | 21 |
+| eos | [74](../fixtures/typed/eos.json) | [39](../fixtures/research/eos.json) | 20 | 0 | 33 |
+| sonic | [76](../fixtures/typed/sonic.json) | [38](../fixtures/research/sonic.json) | 22 | 0 | 32 |
+| vyos | [49](../fixtures/typed/vyos.json) | [38](../fixtures/research/vyos.json) | 13 | 0 | 31 |
 
 ## ios
 
@@ -55,6 +55,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-v4-length-bounds | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
 | ios-v6-exact-and-host | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html) |
 | ios-v6-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html) |
+| ios-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
+| ios-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html) |
 
 ## iosxe
 
@@ -94,6 +98,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-v4-ge-le | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) |
 | iosxe-v4-host-exact | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) |
 | iosxe-v6-ge-le | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=654) |
+| iosxe-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
+| iosxe-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-route-map-continue.html) |
 
 ## iosxe_sdwan
 
@@ -133,6 +141,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | cedge-v4-length-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 | cedge-v6-exact-list | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 | cedge-data-v4-exact-only | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
+| cedge-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| cedge-v4-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| cedge-v6-deny-list | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
+| cedge-set-metric-extension | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-routemap.html) |
 
 ## nxos
 
@@ -172,6 +184,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-v4-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
 | nxos-v4-host-route | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
 | nxos-v6-length-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
+| nxos-v4-local-preference | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-v6-add-community | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-explicit-deny-sequence | route-map | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
+| nxos-continue-clause | route-map | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_route_policy_manager.html) |
 
 ## iosxr
 
@@ -211,6 +227,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-v4-ge-le-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 | iosxr-v6-exact-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155) |
 | iosxr-v6-ge-le-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155) |
+| iosxr-v4-destination-local-preference | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-v6-destination-community | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-unconditional-local-preference | routing-policy-language | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-destination-set-med-extension | routing-policy-language | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
 
 ## eos
 
@@ -251,6 +271,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-v4-ge-le-range | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
 | eos-v4-host-exact | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
 | eos-v6-ge-le-range | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2535) |
+| eos-v4-local-preference | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-v6-add-community | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-explicit-deny-sequence | route-map | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-continue-clause | route-map | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 
 ## sonic
 
@@ -290,6 +314,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-prefix-v4-range | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
 | sonic-prefix-v6-exact | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
 | sonic-prefix-v6-range | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
+| sonic-route-map-local-preference | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-route-map-deny-statement | route-map | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-route-map-set-med | route-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
+| sonic-route-map-set-community | route-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) |
 
 ## vyos
 
@@ -329,3 +357,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-prefix-v4-range | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
 | vyos-prefix-v6-exact | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
 | vyos-prefix-v6-range | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
+| vyos-v4-local-preference | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-v6-add-community | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-explicit-deny-sequence | route-map | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |
+| vyos-on-match-next-extension | route-map | Inspect only | [Source](https://docs.vyos.io/en/1.6/configuration/policy/route-map.html) |

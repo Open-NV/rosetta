@@ -274,3 +274,35 @@ vyos-prefix-v4-exact|Prefix sets
 vyos-prefix-v4-range|Prefix sets
 vyos-prefix-v6-exact|Prefix sets
 vyos-prefix-v6-range|Prefix sets
+eos-v4-local-preference|Route maps
+eos-v6-add-community|Route maps
+eos-explicit-deny-sequence|Route maps
+eos-continue-clause|Route maps
+ios-v4-local-preference|Route maps
+ios-v6-add-community|Route maps
+ios-explicit-deny-sequence|Route maps
+ios-continue-clause|Route maps
+iosxe-v4-local-preference|Route maps
+iosxe-v6-add-community|Route maps
+iosxe-explicit-deny-sequence|Route maps
+iosxe-continue-clause|Route maps
+cedge-v4-local-preference|Route maps
+cedge-v4-add-community|Route maps
+cedge-v6-deny-list|Route maps
+cedge-set-metric-extension|Route maps
+iosxr-v4-destination-local-preference|Routing Policy Language
+iosxr-v6-destination-community|Routing Policy Language
+iosxr-unconditional-local-preference|Routing Policy Language
+iosxr-destination-set-med-extension|Routing Policy Language
+nxos-v4-local-preference|Route maps
+nxos-v6-add-community|Route maps
+nxos-explicit-deny-sequence|Route maps
+nxos-continue-clause|Route maps
+sonic-route-map-local-preference|Route maps
+sonic-route-map-deny-statement|Route maps
+sonic-route-map-set-med|Route maps
+sonic-route-map-set-community|Route maps
+vyos-v4-local-preference|Route maps
+vyos-v6-add-community|Route maps
+vyos-explicit-deny-sequence|Route maps
+vyos-on-match-next-extension|Route maps

@@ -108,6 +108,12 @@
       }
     }
   },
+  "iosxr-destination-set-med-extension": {
+    "native_sha256": "a6a58677ad25090be3d8ba04b71b60899bc98bdbd88d0c4a0a0294f038fb6794",
+    "statements": 8,
+    "syntax_sha256": "ad1229763a2be893e6c8495ee1acdbb9604d4dbeb909efa44e5cbe543da9f18c",
+    "typed": null
+  },
   "iosxr-interface-ipv4": {
     "native_sha256": "a199f4ef80c0e2c8cf343e37dde6894316eabddcd9d9c8b0479b4dcdf052b1d7",
     "statements": 5,
@@ -490,6 +496,41 @@
     "syntax_sha256": "82be74f3c6f30e2ca48538c80a9fca8d6237bb96ee7fd14a180a1db81c817cfd",
     "typed": null
   },
+  "iosxr-unconditional-local-preference": {
+    "native_sha256": "35402f6d6ce7eea1975149b2ca4f76582d2f60fe1066923a981f868e2a3a41a2",
+    "statements": 4,
+    "syntax_sha256": "77fc11a86afd75f233461f489fcfe9bdf5d59d023488bb2cbd3f595e23245725",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "local-preference": 150,
+              "name": "LAB-DEFAULT-PREF"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-v4-destination-local-preference": {
+    "native_sha256": "52ab2f4149e06b966932e59d58637a34fccc3241ecd17b6ad8b268031d9b189b",
+    "statements": 8,
+    "syntax_sha256": "5fce8e1e4b894d34c82d6c55f4ab9fc62167c4eb91303eb498774281d09c70cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "local-preference": 180,
+              "name": "LAB-V4-PREFER",
+              "prefix-set-ref": "LAB-V4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-v4-exact-set": {
     "native_sha256": "794cd4960644e873430577f1e1d29e2563fdf133c08e9ec31f5dea61c2f175c4",
     "statements": 11,
@@ -550,6 +591,24 @@
             {
               "name": "LAB-V4-RANGE-POLICY",
               "prefix-set-ref": "LAB-V4-RANGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-v6-destination-community": {
+    "native_sha256": "70a41359c89309dd8b9ec5f4e5e9ecbb649a538cd08f34321d0ca37115d759ea",
+    "statements": 8,
+    "syntax_sha256": "142ea3cb4e4c5b299520d5cd02c76f5f400d7a1613cf0f10cb6b4e501b1ee4ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "add-community": "64512:120",
+              "name": "LAB-V6-COMMUNITY",
+              "prefix-set-ref": "LAB-V6"
             }
           ]
         }
