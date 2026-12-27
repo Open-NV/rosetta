@@ -901,5 +901,201 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html",
     "assumption": "Negative policy case. Explicit unprotected operation is intentionally distinguished from an omitted policy and is unsuitable for a link requiring confidentiality.",
     "native": "interface GigabitEthernet1/0/9\n authentication linksec policy must-not-secure\n"
+  },
+  {
+    "id": "ios-management-vrf-lite",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "Classic IOS 15S VRF-Lite example. This defines a separate routing table but does not attach a management interface. OOB interface support and syntax vary by router family.",
+    "native": "ip vrf LAB-MGMT\n rd 64512:100\n route-target export 64512:100\n route-target import 64512:100\n"
+  },
+  {
+    "id": "ios-console-vty-session-limits",
+    "feature": "console-and-vty",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html",
+    "assumption": "Classic IOS 15S line configuration for idle timeout and SSH-only VTY transport. `LAB-SSH-SOURCES` must be created and verified separately before binding it on an operational device.",
+    "native": "line console 0\n exec-timeout 10 0\nline vty 0 4\n exec-timeout 10 0\n transport input ssh\n access-class LAB-SSH-SOURCES in\n"
+  },
+  {
+    "id": "ios-local-operator-privilege",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html",
+    "assumption": "IOS 15S offline account parsing only. This privilege assignment omits credentials and cannot be applied independently. Verify authentication and authorization with console recovery.",
+    "native": "username lab-operator privilege 5\n"
+  },
+  {
+    "id": "ios-aaa-named-local-method-list",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/configuring_authentication.html",
+    "assumption": "IOS 15M&T named login list with local fallback. Enabling AAA can change access behavior. The named list is not applied to a line in this fixture.",
+    "native": "aaa new-model\naaa authentication login LAB-LOCAL local\n"
+  },
+  {
+    "id": "ios-tacacs-group-no-key",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_tacacs/configuration/15-s/sec-usr-tacacs-15-s-book/sec-cfg-tacacs.html",
+    "assumption": "IOS 15S named TACACS+ server group with a documentation-only host address. No shared key is included and no AAA method list refers to this group.",
+    "native": "aaa group server tacacs+ LAB-TAC\n server 192.0.2.20\n"
+  },
+  {
+    "id": "ios-pki-trustpoint-stub",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_pki/configuration/15-s/sec-pki-15-s-book/sec-cert-enroll-pki.html",
+    "assumption": "Classic IOS 15S PKI trustpoint declaration only. No enrollment, authentication, certificate, key pair, or service binding is included. Actual trust-chain behavior requires target-specific validation.",
+    "native": "crypto pki trustpoint LAB-CA\n enrollment terminal\n"
+  },
+  {
+    "id": "ios-eem-syslog-marker",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html",
+    "assumption": "IOS 15S EEM applet matches only a synthetic syslog marker and emits a harmless synthetic syslog message. It executes no shell or configuration commands.",
+    "native": "event manager applet LAB-MARKER\n event syslog pattern \"LAB-EVENT-MARKER\"\n action 1.0 syslog msg \"LAB-EEM-MATCHED\"\n"
+  },
+  {
+    "id": "ios-pagp-nonsilent-channel",
+    "feature": "pagp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swethchl.html",
+    "assumption": "Classic IOS 15.0(2)SE Catalyst PAgP channel-group candidate. `desirable non-silent` requires a compatible PAgP partner and consistent member configuration. Interface numbering is platform specific.",
+    "native": "interface GigabitEthernet0/1\n channel-group 7 mode desirable non-silent\n"
+  },
+  {
+    "id": "ios-static-bridge-fdb",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/15-0_2_se/configuration/guide/scg2960/swtrafc.html",
+    "assumption": "IOS 15 Catalyst static MAC forwarding entry uses a locally administered synthetic address and lab VLAN. Confirm command support and the interface's Layer 2 state on the exact switch family.",
+    "native": "mac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-cdp-advertisement-timer",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-discover.html",
+    "assumption": "Classic IOS 15M&T CDP timer variation. It changes the advertisement cadence globally. Verify operational policy and exact platform defaults before use.",
+    "native": "cdp timer 45\ncdp holdtime 135\n"
+  },
+  {
+    "id": "ios-dhcpv6-information-pool",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html",
+    "assumption": "IOS 15M&T stateless DHCPv6 information pool supplies DNS information. It must be attached to an IPv6 interface and paired with router-advertisement flags for operational client behavior.",
+    "native": "ipv6 dhcp pool LAB-DHCPV6-INFO\n dns-server 2001:db8:100::53\n domain-name lab.example.invalid\ninterface GigabitEthernet0/0\n ipv6 dhcp server LAB-DHCPV6-INFO\n"
+  },
+  {
+    "id": "ios-dns-proxy-cache-forwarder",
+    "feature": "dns-proxy-and-forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dns/configuration/15-mt/dns-15-mt-book/dns-config-dns.html",
+    "assumption": "IOS 15M&T DNS server can act as a caching forwarder when upstream name servers are configured. This enables a local DNS service. Verify address bindings, access controls, and release support on the target platform.",
+    "native": "ip name-server 192.0.2.53\nip dns server"
+  },
+  {
+    "id": "ios-nat64-stateful-prefix",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-l1.html",
+    "assumption": "Cisco IOS IP Addressing Services command reference documents a stateful NAT64 prefix. NAT64 feature and hardware support are platform/release dependent. This defines only the RFC 6052-style documentation prefix.",
+    "native": "nat64 prefix stateful 2001:db8:64::/96\n"
+  },
+  {
+    "id": "ios-icmp-unreachable-rate-limit",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-i1.html",
+    "assumption": "Classic IOS ICMP unreachable rate-limit configuration. The rate is an illustrative local control-plane threshold and should be checked against platform units and existing policy.",
+    "native": "ip icmp rate-limit unreachable 1000\n"
+  },
+  {
+    "id": "ios-bgp-community-list-match",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Classic IOS BGP standard community list and route-map match use a documentation-only community value. No route policy is attached to a neighbor.",
+    "native": "ip community-list standard LAB-COMMUNITY permit 64512:100\nroute-map LAB-COMMUNITY-MATCH permit 10\n match community LAB-COMMUNITY\n"
+  },
+  {
+    "id": "ios-bgp-as-path-filter",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-c1.html",
+    "assumption": "Classic IOS AS-path regular expression matches a synthetic private ASN. It is only a route-policy object and is not attached to an import or export policy.",
+    "native": "ip as-path access-list 10 permit ^64512$\nroute-map LAB-AS-MATCH permit 10\n match as-path 10\n"
+  },
+  {
+    "id": "ios-mpls-te-interface-advertisement",
+    "feature": "rsvp-te",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/15-s/mp-te-path-setup-15-s-book.pdf",
+    "assumption": "IOS 15S MPLS TE support configuration requires CEF and an eligible IGP. The fragment enables TE globally and on one lab interface but does not create a tunnel or reserve bandwidth.",
+    "native": "ip cef\nmpls traffic-eng tunnels\ninterface GigabitEthernet0/0\n mpls traffic-eng tunnels\n ip rsvp bandwidth 1000\n"
+  },
+  {
+    "id": "ios-l2vpn-static-ethernet-pseudowire",
+    "feature": "l2vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-1s/mp-any-transport.html",
+    "assumption": "Classic IOS 15S Any Transport over MPLS Ethernet pseudowire example uses a documentation-only peer and VC ID. Both PE ends and the MPLS transport must be compatible. Do not use on a production attachment circuit.",
+    "native": "interface GigabitEthernet0/1.100\n encapsulation dot1q 100\n xconnect 192.0.2.2 100 encapsulation mpls\n"
+  },
+  {
+    "id": "ios-mvpn-default-mdt",
+    "feature": "vpn-multicast",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipmulti_mvpn/configuration/15-mt/imc-mvpn-15-mt-book/imc_cfg_mc_vpn.pdf",
+    "assumption": "IOS 15M&T MVPN default MDT example uses a documentation-only multicast group in the administratively scoped range. The same group, VRF, multicast routing, and BGP MDT AF must be configured consistently on all participating PEs.",
+    "native": "ip multicast-routing distributed\nip multicast-routing vrf LAB-VPN distributed\nip vrf LAB-VPN\n rd 64512:100\n mdt default 239.1.1.1\nrouter bgp 64512\n address-family ipv4 mdt\n exit-address-family\n"
+  },
+  {
+    "id": "ios-dmvpn-nhrp-mgre-base",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-1mt/sec-conn-dmvpn-dmvpn.html",
+    "assumption": "Classic IOS 15.1M&T DMVPN tunnel base includes mGRE and NHRP network identification only. It is not a complete secure overlay: underlay reachability, hub/spoke roles, routing, and an approved IPsec profile are intentionally absent.",
+    "native": "interface Tunnel100\n ip address 192.0.2.10 255.255.255.0\n ip nhrp network-id 100\n tunnel source GigabitEthernet0/0\n tunnel mode gre multipoint\n"
+  },
+  {
+    "id": "ios-zbf-lab-zone-policy",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
+    "assumption": "IOS 15.1S zone-based policy firewall object configuration uses a narrow synthetic TCP class and inspect action. No interface is assigned to a zone, so this creates policy objects without changing forwarding on a live interface.",
+    "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-TCP\n match protocol tcp\npolicy-map type inspect LAB-INSPECT\n class type inspect LAB-TCP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-INSPECT\n"
+  },
+  {
+    "id": "ios-pppoe-profile-and-template",
+    "feature": "pppoe-and-subscribers",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/bba-15-mt-book/bba-pppoe-baa.html",
+    "assumption": "IOS 15M&T PPPoE profile references a virtual template and is attached to a lab Ethernet interface. No subscriber authentication credentials, address pool, or live access circuit is included.",
+    "native": "bba-group pppoe LAB-PPPOE\n virtual-template 100\ninterface Virtual-Template100\n ip unnumbered Loopback0\n ppp authentication chap\ninterface GigabitEthernet0/1\n pppoe enable group LAB-PPPOE\n"
+  },
+  {
+    "id": "ios-management-aaa-session-auth",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-sy/sec-usr-aaa-15-sy-book.pdf#page=27",
+    "assumption": "IOS 15SY uses an explicit named login authentication list. The example is intentionally not applied to console or VTY lines, avoiding a lockout-prone service change.",
+    "native": "aaa authentication login LAB-CONSOLE local\n"
+  },
+  {
+    "id": "ios-tacacs-command-authorization-policy",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf",
+    "assumption": "IOS 15S command authorization binds only to a named list and references TACACS+. No user, server key, or line binding is included. Validate fallback behavior before enabling it on a real access path.",
+    "native": "aaa authorization commands 5 LAB-COMMANDS group tacacs+\n"
+  },
+  {
+    "id": "ios-l2vpn-vpls-vfi-peer",
+    "feature": "vpls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf",
+    "assumption": "IOS 15S VPLS VFI configuration requires supported PE hardware, an MPLS core, and a matching remote peer/service. This synthetic peer and bridge-domain ID are documentation values only.",
+    "native": "l2 vfi LAB-VPLS manual\n vpn id 100\n neighbor 192.0.2.2 100 encapsulation mpls\n bridge-domain 100"
+  },
+  {
+    "id": "ios-ipv6-dhcp-prefix-delegation",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/ip6-dhcp-prefix.html",
+    "assumption": "IOS 15S DHCPv6 pool prefix-delegation syntax uses a documentation-only IPv6 prefix and DUID. The server must be attached to a supported Layer 3 interface and the DUID must match the intended client.",
+    "native": "ipv6 dhcp pool LAB-PD\n prefix-delegation 2001:db8:100::/48 00030001000000000001\n"
+  },
+  {
+    "id": "ios-netflow-v9-ingress-export",
+    "feature": "netflow-and-ipfix",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/netflow/configuration/15-mt/nf-15-mt-book/get-start-cfg-nflow.html",
+    "assumption": "Classic IOS 15M&T NetFlow v9 export candidate on a lab ingress interface to a documentation-only collector. Flow monitoring and export load depend on platform, IOS feature set, interface support, and traffic volume. Cisco documents forwarding impact on some 12000 series routers.",
+    "native": "ip flow-export destination 192.0.2.50 2055\nip flow-export version 9\ninterface GigabitEthernet0/0\n ip flow ingress"
+  },
+  {
+    "id": "ios-bgp-inbound-soft-reconfiguration",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-soft-config.html",
+    "assumption": "Classic IOS 15S BGP peer configuration to retain unmodified inbound updates for operational inspection and later soft reconfiguration. This consumes memory and applies only to the synthetic peer. No route policy or production neighbor is included.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 soft-reconfiguration inbound"
   }
 ]

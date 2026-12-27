@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **130** have primary examples, **45** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **132** have primary examples, **47** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -171,8 +171,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Inspect 4](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L898) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | — | — | — | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | — | — | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Community sets | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1221) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L1235) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L742) · [Strict 3](../../fixtures/research/nxos.json#L241) · [Inspect 1](../../fixtures/research/nxos.json#L262) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 

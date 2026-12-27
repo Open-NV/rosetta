@@ -3,20 +3,13 @@
 import re
 from dataclasses import dataclass, field
 
+from . import bgp_filters
+from .bgp_filters import community
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, store
 
 CLAUSE = r"route-map (\S+) (permit|deny) ([0-9]+)"
 MATCH = {"ip": "match-ipv4-prefix-list", "ipv6": "match-ipv6-prefix-list"}
-
-
-def community(value):
-    match = re.fullmatch(r"([0-9]{1,5}):([0-9]{1,5})", value)
-    if not match:
-        raise ConfigError("Expected a standard decimal community pair")
-    decimal(match[1], 65535)
-    decimal(match[2], 65535)
-    return value
 
 
 def action(row, command, xr):
@@ -35,8 +28,18 @@ def action(row, command, xr):
 
 
 def validate_maps(policy):
+    bgp_filters.validate(policy)
+    definitions = {
+        (row["kind"], row["name"])
+        for row in policy.get("bgp-filter", [])
+        if row["profile"] in LIST_PLATFORMS
+    }
     for item in policy.get("route-map", []):
         for row in item["statement"]:
+            for kind in ("community", "as-path"):
+                name = row.get("match-" + kind)
+                if name is not None and (kind, name) not in definitions:
+                    raise ConfigError("Missing definition for route-map filter match")
             if "add-community" in row:
                 community(row["add-community"])
             if row["action"] == "deny" and {"add-community", "local-preference"}.intersection(row):
@@ -50,6 +53,7 @@ def validate_maps(policy):
 
 @dataclass
 class RouteMaps:
+    filters: bgp_filters.Filters = field(default_factory=bgp_filters.Filters)
     maps: dict = field(default_factory=dict)
     xr: dict = field(default_factory=dict)
     active: str | None = None
@@ -89,6 +93,8 @@ class RouteMaps:
         return True
 
     def cli(self, platform, s):
+        if self.filters.cli(platform, s):
+            return True
         if platform == "iosxr":
             return self.iosxr(s)
         if platform not in LIST_PLATFORMS:
@@ -101,10 +107,15 @@ class RouteMaps:
             if m := re.fullmatch(r"match (ip|ipv6) address prefix-list (\S+)", s.command):
                 store(row, MATCH[m[1]], m[2])
                 return True
+            if m := re.fullmatch(r"match (community|as-path) (\S+)", s.command):
+                store(row, "match-" + m[1], m[2])
+                return True
             return action(row, s.command, False)
         return False
 
     def vyos(self, fields):
+        if self.filters.vyos(fields):
+            return True
         match fields:
             case ("set", "policy", "route-map", name, "rule", number, *rest):
                 row = self.statement(name, number)
@@ -140,7 +151,7 @@ class RouteMaps:
     def data(self):
         if self.active is not None:
             raise ConfigError("Missing IOS XR end-policy")
-        result = {}
+        result = self.filters.data()
         if self.maps:
             result["route-map"] = [
                 {"name": name, "statement": [rows[k] for k in sorted(rows)]}
@@ -152,7 +163,7 @@ class RouteMaps:
 
 
 def render(platform, policy, db=None):
-    lines = []
+    lines = bgp_filters.render(platform, policy, db)
     for row in policy.get("route-policy", []):
         if platform != "iosxr":
             raise ConfigError("XR policy control flow requires an explicit target mapping")
@@ -191,6 +202,9 @@ def render(platform, policy, db=None):
             for family, key in MATCH.items():
                 if key in row:
                     lines.append(body + f"match {family} address prefix-list {row[key]}")
+            for kind in ("community", "as-path"):
+                if "match-" + kind in row:
+                    lines.append(body + f"match {kind} " + row["match-" + kind])
             if "local-preference" in row:
                 lines.append(body + f"set local-preference {row['local-preference']}")
             if "add-community" in row:

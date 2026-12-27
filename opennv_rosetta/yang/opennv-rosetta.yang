@@ -207,6 +207,29 @@ module opennv-rosetta {
       }
     }
     container routing-policy {
+      list bgp-filter {
+        key "kind name";
+        description
+          "Native lists preserve implicit order, explicit sequences and set
+           membership. Regular expressions remain opaque and profile-specific.";
+        leaf kind { type enumeration { enum community; enum as-path; } }
+        leaf name { type identifier; }
+        leaf profile { type cli-profile; mandatory true; }
+        list filter-rule {
+          key "position";
+          ordered-by user;
+          min-elements 1;
+          leaf position { type uint32 { range "1..4294967295"; } }
+          leaf sequence { type uint32 { range "1..4294967295"; } }
+          leaf action { type enumeration { enum permit; enum deny; } }
+          leaf match-mode { type enumeration { enum ANY; enum ALL; } }
+          leaf-list member {
+            type string { length "1..128"; }
+            ordered-by user;
+            min-elements 1;
+          }
+        }
+      }
       list route-map {
         key "name";
         leaf name { type identifier; }
@@ -217,6 +240,8 @@ module opennv-rosetta {
           leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
           leaf match-ipv4-prefix-list { type identifier; }
           leaf match-ipv6-prefix-list { type identifier; }
+          leaf match-community { type identifier; }
+          leaf match-as-path { type identifier; }
           uses policy-actions;
         }
       }

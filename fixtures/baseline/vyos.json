@@ -651,13 +651,57 @@
     "native_sha256": "9758fbd5a556b0c15ec2570ce50ecf25369903c129ea04c5c7af423477e09ad7",
     "statements": 2,
     "syntax_sha256": "80dfb0f37ace94884c7e7d8fd04654494138c74b7397cac60d102374cba11972",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "_64513$"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-PRIVATE",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bgp-community-list": {
     "native_sha256": "d0062a72b86cf89711eb27c9251b8abf43a56681cdc674c5498f8416b6372de0",
     "statements": 2,
     "syntax_sha256": "630724c2b3dc6e0781f499d722ad235448882edcbc1c097396b17a379c3ed4e0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:120"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-COMMUNITY",
+              "profile": "vyos"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bond-active-backup": {
     "native_sha256": "b2fc012e571d0b10aa2b8d14ffc626c0d60f63d4a1211c34fc05b812623aa337",

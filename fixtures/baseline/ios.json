@@ -1,4 +1,10 @@
 {
+  "ios-aaa-named-local-method-list": {
+    "native_sha256": "baf5d7da9bd54c7e78dbb2a6aa0b7f395c9925dfba2e5ee28e14b134cdcc87cb",
+    "statements": 2,
+    "syntax_sha256": "dbbf78055cf763abb7781be165353de7f77f4bb4e5f7e9f9cc82d4cd34379ad4",
+    "typed": null
+  },
   "ios-aaa-radius-server": {
     "native_sha256": "552837d34b4c7b8646ea3e0c5ddc73e530b6f4046733edc7bc126daf60f4fd49",
     "statements": 4,
@@ -563,10 +569,94 @@
       }
     }
   },
+  "ios-bgp-as-path-filter": {
+    "native_sha256": "23761f49e2af5f3cc1afd1987caa8dea4785dd15eacea8183fb244b066bb62e5",
+    "statements": 3,
+    "syntax_sha256": "8b288a4f5a2239057992652641d439d7199058f50fb59123ee6c6ff649a012be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64512$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "10",
+              "profile": "ios"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-AS-MATCH",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-as-path": "10",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-bgp-community-list-match": {
+    "native_sha256": "49bc29d9365dec40aa3f15565a27e6b154d6f360f02d3e71d13e469a7a61d8a3",
+    "statements": 3,
+    "syntax_sha256": "85963a3b0f4ff297c23093683023a4937c8c501c9c65989e20d0bb2c8d866f7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:100"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-COMMUNITY",
+              "profile": "ios"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-COMMUNITY-MATCH",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-community": "LAB-COMMUNITY",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-bgp-default-originate": {
     "native_sha256": "836e7309bfae382aeccfb989187f302add65870d8275b2c3663302f6aad284ec",
     "statements": 3,
     "syntax_sha256": "94df767ceaae9299512147d70a269c63d4f336e03b524c0c6ce0e5621477709b",
+    "typed": null
+  },
+  "ios-bgp-inbound-soft-reconfiguration": {
+    "native_sha256": "4ae8a3c0d21a29f74f34ac90290239550bb542dce88ad8e8b138dbd6a51fad9b",
+    "statements": 3,
+    "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
     "typed": null
   },
   "ios-bgp-max-prefix": {
@@ -702,6 +792,21 @@
     "syntax_sha256": "bf675040d89dd242aa4ec437a1186aaab866a24281baa0438df4ed373305500e",
     "typed": null
   },
+  "ios-cdp-advertisement-timer": {
+    "native_sha256": "e413b1599d51e938e71ca9aa2f688de0d53e8cab17073409032acd30c5f61e19",
+    "statements": 2,
+    "syntax_sha256": "8f5d2f0cefa7921345c8f9e93cb7bf5d62deec2486760d64ea240d745d8f1a18",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "cdp-holdtime": 135,
+            "cdp-timer": 45
+          }
+        }
+      }
+    }
+  },
   "ios-cdp-suppression": {
     "native_sha256": "ffb915a12e1d1c832ea6eaab25a7dcfcb26708903311514cb00c5daee8577866",
     "statements": 3,
@@ -783,6 +888,12 @@
       }
     }
   },
+  "ios-console-vty-session-limits": {
+    "native_sha256": "815f1b3132884c7584a10dba1a03e6d69c4f37cd39b5c9c20960f1266e7e77e7",
+    "statements": 6,
+    "syntax_sha256": "0fe6c09abc67c749e5f0b24caab81b684a654294f000d849af427f1ae057397c",
+    "typed": null
+  },
   "ios-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
     "statements": 7,
@@ -851,10 +962,34 @@
     "syntax_sha256": "a9bd7307c50efe41bbe35a742b09c83313c8b90f193af83e1c83fc200e9ce614",
     "typed": null
   },
+  "ios-dhcpv6-information-pool": {
+    "native_sha256": "38920b788fc5762fdce228031f772994f3a20d751048630367150e950a5109a3",
+    "statements": 5,
+    "syntax_sha256": "55f29a168517d9c251003d310a89e9264b95e02850892555e481311ef0d9b153",
+    "typed": null
+  },
+  "ios-dmvpn-nhrp-mgre-base": {
+    "native_sha256": "759ae662c48f24dfa348cd895eeeb40c95481c1af4b3cdd260ea91c43c000b87",
+    "statements": 5,
+    "syntax_sha256": "cb4cf366eeca4ededd2e5aa1426bae819c1fe5ffb5ed3582e807fe8f7c9c30f2",
+    "typed": null
+  },
+  "ios-dns-proxy-cache-forwarder": {
+    "native_sha256": "56f670e01805b915ea5af048e4ab61150f42810a05dbe525513d36c80eaf03e8",
+    "statements": 2,
+    "syntax_sha256": "be4d8a78e3202a19a8b6f37360847dc9c19a1d85959c23d92d5cc8053e976e66",
+    "typed": null
+  },
   "ios-dot1x-authenticator": {
     "native_sha256": "c19fd762792ee9c1a16f10fe4400376945d5124d519467ae9331102806eda15b",
     "statements": 4,
     "syntax_sha256": "24b5347713d8d43ecc065e870a9aa86ae3e0ef945baaa3eeab178e02c5afd49e",
+    "typed": null
+  },
+  "ios-eem-syslog-marker": {
+    "native_sha256": "920f1f31c94a3ddc5a71090bb4442a8342e91255d7ab08fbb8976b5cfff91a6a",
+    "statements": 3,
+    "syntax_sha256": "b9ce483323becfdac87c21103cad14fc0aa6defb8765f7ce6c644ba23b2092b4",
     "typed": null
   },
   "ios-eigrp-stub": {
@@ -1090,6 +1225,12 @@
       }
     }
   },
+  "ios-icmp-unreachable-rate-limit": {
+    "native_sha256": "d1c8bc16724448b56d32d08f10d1a244bfa11a68799bd33992bae067f3e3a08c",
+    "statements": 1,
+    "syntax_sha256": "c0c9567e3b92c7d2becc889d3b83297766d916468aba2ac762a0998cf6e91a00",
+    "typed": null
+  },
   "ios-igmp-snooping": {
     "native_sha256": "2916e46a3508997201d040719ee7d1a8e868cd24345955bf7faefc3b9e3755da",
     "statements": 1,
@@ -1199,6 +1340,12 @@
       }
     }
   },
+  "ios-ipv6-dhcp-prefix-delegation": {
+    "native_sha256": "fe7e8dec6106f7df8fc2f43c30b012cc503aeaeb5628c6bfb63bae8251e0e98f",
+    "statements": 2,
+    "syntax_sha256": "f968eb2130aa8cd97dfb4e70e2f47ff58c154a18b35782b469b1802e3b7efa7c",
+    "typed": null
+  },
   "ios-ipv6-fhs": {
     "native_sha256": "11a87aa51aa688f249007baf2c2a15ee2cb1dd515da8ffe895c457329b04f94d",
     "statements": 4,
@@ -1239,6 +1386,18 @@
     "syntax_sha256": "f37552cd001281fc44d3572f821e94b2aa3540a05e312befb8e3bdf4dc508dbc",
     "typed": null
   },
+  "ios-l2vpn-static-ethernet-pseudowire": {
+    "native_sha256": "9ceb2b42bb617770e865241ba0fcedf22bd872cc9b7c791ff828bde1242a1a1f",
+    "statements": 3,
+    "syntax_sha256": "d9917d2995e2e5df487d5f9668255ea0f587aab3e00832b58ab48dfb1dfc1299",
+    "typed": null
+  },
+  "ios-l2vpn-vpls-vfi-peer": {
+    "native_sha256": "9be48d885dd3a68aa387407f20bac1f9ff480e95e1ce3db52ab37b5da8a7f646",
+    "statements": 4,
+    "syntax_sha256": "80e68ba0f20d83224a5c174d16e77a0bb3e41af819d405cc1f107fafd5659499",
+    "typed": null
+  },
   "ios-lacp-port-channel": {
     "native_sha256": "6a541f3f457fa4469d8703cc922e736fca068568611e8d76e9c456001062f220",
     "statements": 6,
@@ -1270,6 +1429,12 @@
         }
       }
     }
+  },
+  "ios-local-operator-privilege": {
+    "native_sha256": "63fe864c40c6d42b18600359f4da85e910eddf4fc13d56e32e02e36ce02d80c4",
+    "statements": 1,
+    "syntax_sha256": "bf727fe18a92d8713cc682b3bc2e2cbb607f6426c47b739a12c5d16f464c70ee",
+    "typed": null
   },
   "ios-loopback-host-route": {
     "native_sha256": "c2520b8b5e8cf4b6064270805fe69bba979e892ed8928178074ba226d0ca814a",
@@ -1306,6 +1471,18 @@
     "syntax_sha256": "32c90d97d2166ec55e15f6b1df10b11379ad60ca53c0765da80c3640282976fe",
     "typed": null
   },
+  "ios-management-aaa-session-auth": {
+    "native_sha256": "d8be6fc4ac8eedc477e86af276c980e5b89aae78415f23a9d0ab37ab9e5913cf",
+    "statements": 1,
+    "syntax_sha256": "f7b1174192415523b014b54bbd6bc86224f685c882e4a035147ea4c52db9bf00",
+    "typed": null
+  },
+  "ios-management-vrf-lite": {
+    "native_sha256": "248f7939d24b31a81b925460f5710011fea1adb2cd426cf525377a055c08a32a",
+    "statements": 4,
+    "syntax_sha256": "547469aef4828f501b5179e8789d54c1ed9831ad2a2d56bb43511031540b987b",
+    "typed": null
+  },
   "ios-mpls-forwarding": {
     "native_sha256": "df92ae96bf38ec3e7d92d58b41a4645ab09b715a45421ccfecacc664480a119e",
     "statements": 3,
@@ -1318,10 +1495,22 @@
     "syntax_sha256": "6ae00571d8dcc166d6229351f87a49a6bae2741db85c3d7eb029085e4aefa932",
     "typed": null
   },
+  "ios-mpls-te-interface-advertisement": {
+    "native_sha256": "efbe37732d7d67e7c1d96a48344fefa78f1e8fb840a366c93fa13292d82c93bc",
+    "statements": 5,
+    "syntax_sha256": "59cf55898d3bacb1a0a758774ffe8b6758bbcfa4fa6dc18c6ee4e986ae194467",
+    "typed": null
+  },
   "ios-msdp": {
     "native_sha256": "64a5ec3e27ef152437c7615e53235e87de47e374edc18dada3b1ac791bd32a3d",
     "statements": 2,
     "syntax_sha256": "99bfbc51dd8951d64377cb5c7b592bea89d32bbb693fa9ac058eae5466f88560",
+    "typed": null
+  },
+  "ios-mvpn-default-mdt": {
+    "native_sha256": "a0565ae7b867bed04d9dae2c56e14ee3e32c43cfc8412c214dc8661a6f6dc7f4",
+    "statements": 8,
+    "syntax_sha256": "3b1e1fd38456bffa3da8147704eea408b9237983fcd59d1f6fa84e2c9a515dfc",
     "typed": null
   },
   "ios-named-extended-acl": {
@@ -1416,6 +1605,12 @@
     "syntax_sha256": "9786876b04bd6596324e5513b1c57283d5f3bc8afa05ded5fb8dfd4fe4f1eab7",
     "typed": null
   },
+  "ios-nat64-stateful-prefix": {
+    "native_sha256": "dc39852255ec5a92950d1870551e27e8b668a130a339f3924a364b86bd2bb940",
+    "statements": 1,
+    "syntax_sha256": "dfda70373394fc5d6b0cd04208964bd0180757b0f1d192b8fe06b9312372efb8",
+    "typed": null
+  },
   "ios-netflow-export": {
     "native_sha256": "4e789f7225849461e8932262a6f01effdb8824afb7613aec0280c1fce8cdce3e",
     "statements": 11,
@@ -1438,6 +1633,12 @@
     "native_sha256": "50135ba11f4627f598791f637f6000fc752667cb3f856d04c4558d9e45686051",
     "statements": 5,
     "syntax_sha256": "21d62a618dd9dcaaa199a2690a2adb876661f20efd70715661fcae889022b7af",
+    "typed": null
+  },
+  "ios-netflow-v9-ingress-export": {
+    "native_sha256": "32585d263335157d1ace5767525a2d8969404b18995656ca249cdf3c3a85cd84",
+    "statements": 4,
+    "syntax_sha256": "b28eeeaf7922f285b916dbd2cbf8e38f80ac55fa45d4f3ae24b6e2177bb3c36f",
     "typed": null
   },
   "ios-ntp-server": {
@@ -1575,6 +1776,12 @@
     "syntax_sha256": "7edc05d0dcdd6e16512d98d9433400b44597732b480ce1eba3bce5cc11abfe5d",
     "typed": null
   },
+  "ios-pagp-nonsilent-channel": {
+    "native_sha256": "6d8f5a51e9249a5aa720907f53ceaf99a1522937155042b46be10fcf8b4455dc",
+    "statements": 2,
+    "syntax_sha256": "b61bbb2daeb237074c7820d52743450d154300ef3d61afd0366f64024aafadbb",
+    "typed": null
+  },
   "ios-pbr": {
     "native_sha256": "ec68b91a52202193fd2331ff35a0e98d4983508b81fde6c392301c605b6c5cc5",
     "statements": 7,
@@ -1585,6 +1792,12 @@
     "native_sha256": "c3a4f9257c91b0210743add4a7138cf0abaa4e33fc375cd80fcd9002ab449bb9",
     "statements": 4,
     "syntax_sha256": "d6cf84bed0a7a9fb2d9f6c7ee8521a07fdb4e97f762cb86613ce08f62c135990",
+    "typed": null
+  },
+  "ios-pki-trustpoint-stub": {
+    "native_sha256": "956b2af95495cf3fbe8fc30a7e717ec71b88c79aa0f6604dae7ed90d84660dfe",
+    "statements": 2,
+    "syntax_sha256": "53a95b1ddcedb8db65a6855f5256d74147026dc84c43b5fc2c275369a3fc40d3",
     "typed": null
   },
   "ios-port-aggregation": {
@@ -1633,6 +1846,12 @@
     "native_sha256": "bea2010eb3413624e49aae0d3891e43494309c6772267e9506da831280f2e876",
     "statements": 5,
     "syntax_sha256": "a72d1f3b4ad3a6403f87fad71119d55f1f9ca126b0c59e02f163f4963f489a24",
+    "typed": null
+  },
+  "ios-pppoe-profile-and-template": {
+    "native_sha256": "12fabc60b9a70e91c679d739ff49d4ebc22cd259af5c99ddbbbbb8ab50d19212",
+    "statements": 7,
+    "syntax_sha256": "6ae26ea93c988655dcfebcbb0c5f09099b4222ccf6eea863c7161e597f7af4f7",
     "typed": null
   },
   "ios-pvlan": {
@@ -1775,6 +1994,12 @@
     "native_sha256": "6949bc20d344397107727ebbf1fee97db7e647cb4ef0881ad57164cbcfd1168a",
     "statements": 4,
     "syntax_sha256": "5603b84a058fe30235b5f29efd1462ed3fd441d3b4fa53db03913ae9dab288e2",
+    "typed": null
+  },
+  "ios-static-bridge-fdb": {
+    "native_sha256": "d9a203293b74d105b8af2852af785d56c8cec76d6b6a88002a7c9625cb1c81ff",
+    "statements": 1,
+    "syntax_sha256": "a37dc5a6506f4dc061685c2f55d2f5b35ea3603c6041a527cc60e3b113d97560",
     "typed": null
   },
   "ios-static-route": {
@@ -2033,6 +2258,18 @@
         }
       }
     }
+  },
+  "ios-tacacs-command-authorization-policy": {
+    "native_sha256": "64a9f89120ea6824c7ce21341018ca7ad91b083c5c2e407f072c74e91bea1c19",
+    "statements": 1,
+    "syntax_sha256": "7d331bcde3d4e6f25f1f976c92e4dc05a5d60410975e011dc0608e18a7a250d8",
+    "typed": null
+  },
+  "ios-tacacs-group-no-key": {
+    "native_sha256": "877c637a10fb18dbccfa6e43c16a74f784ae8b05ccce26abe37ef863d4d624e5",
+    "statements": 2,
+    "syntax_sha256": "80292694763ab6d11fc91100ca7b2ea595c40bb691de42d9f1dd26649e3c2ea5",
+    "typed": null
   },
   "ios-trunk-allow-list": {
     "native_sha256": "8be395073bfa1520fae3d132311140a46ce124d04d20e49618dccd538802a0ef",
@@ -2475,6 +2712,12 @@
     "native_sha256": "23162b211f5f8f2fddddfccbdfe9c0ec84ab9b1869237e457b5a290131ffd9c0",
     "statements": 2,
     "syntax_sha256": "d7d160fc39fb76d2819e8e67fe2134ef3cbd7b9c337a3f4b6b2a2d50e56047f3",
+    "typed": null
+  },
+  "ios-zbf-lab-zone-policy": {
+    "native_sha256": "ed44838a800139b77c383d726899458a45c610c87e1ce45f6f34da3cf371499e",
+    "statements": 11,
+    "syntax_sha256": "f4a2d817c6a6a03f3e588fa6dac938193082ba93894c9740fd675857a26d92b0",
     "typed": null
   }
 }

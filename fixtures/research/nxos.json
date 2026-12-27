@@ -1216,5 +1216,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-105x/m-configuring-mst.html",
     "assumption": "Mode selection only. Region digest, instance mappings and convergence require topology validation.",
     "native": "spanning-tree mode mst\n"
+  },
+  {
+    "id": "nxos-bgp-community-explicit",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "NX-OS 10.5 syntax for an explicit sequence with the graceful shutdown community. Defining a list alone does not implement graceful shutdown behavior.",
+    "native": "ip community-list standard LAB-GSHUT seq 10 permit 65535:0\nroute-map LAB-DRAIN permit 10\n match community LAB-GSHUT\n"
+  },
+  {
+    "id": "nxos-bgp-community-block",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html",
+    "assumption": "Named Nexus community list, implicit order and an exact numeric pair. Check the evaluated policy against matching routes before deploying.",
+    "native": "ip community-list standard LAB-BLOCK deny 64512:20\nip community-list standard LAB-BLOCK permit 64512:30\n"
+  },
+  {
+    "id": "nxos-bgp-as-path-anchored",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html",
+    "assumption": "NX-OS 10.3 named path filter. The anchors require a single AS. Route-map attachment to a BGP peer and address family is a separate test.",
+    "native": "ip as-path access-list LAB-AS permit ^64513$\nroute-map LAB-IN permit 10\n match as-path LAB-AS\n"
+  },
+  {
+    "id": "nxos-bgp-as-path-ordered",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html",
+    "assumption": "Test first-match order independently from an exact-origin expression. Check the native AS notation and regular expression engine with received routes.",
+    "native": "ip as-path access-list LAB-TRANSIT deny _64514_\nip as-path access-list LAB-TRANSIT permit .*\n"
   }
 ]

@@ -243,6 +243,7 @@ KEYS = {
     "route-map": ("name",),
     "statement": ("sequence",),
     "route-policy": ("name",),
+    "bgp-filter": ("kind", "name"),
     "prefix-list": ("family", "name"),
     "rule": ("sequence",),
     "prefix-set": ("name",),
@@ -292,6 +293,8 @@ def merge(candidate, running):
             existing = {row["name"]: row for row in old}
             if any(row["name"] in existing and row != existing[row["name"]] for row in new):
                 raise ConfigError("Review replacement of native packet filters separately")
+        if member == "filter-rule" and old != new:
+            raise ConfigError("Review replacement of ordered BGP filters separately")
         if member == "access-entry" and new != old:
             raise ConfigError("Review a complete replacement of ordered access entries separately")
         if isinstance(new, dict):

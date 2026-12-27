@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **144** have primary examples, **52** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **146** have primary examples, **54** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -170,8 +170,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Inspect 1](../../fixtures/research/iosxe.json#L731) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-iosxe-redistribution) | [Inspect 1](../../fixtures/research/iosxe.json#L738) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L870) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | V | — | [Path](../schema/search.md#match-iosxe-community-sets) | — | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | V | — | [Path](../schema/search.md#match-iosxe-as-path-lists) | — | Regex, AS sets, dotted notation, private AS and ordering |
+| Community sets | V | — | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L983) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | V | — | [Path](../schema/search.md#match-iosxe-as-path-lists) | [Strict 2](../../fixtures/research/iosxe.json#L997) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | V | — | [Path](../schema/search.md#match-iosxe-route-maps) | [Vector 7](../../fixtures/typed/iosxe.json#L714) · [Strict 4](../../fixtures/research/iosxe.json#L192) · [Inspect 1](../../fixtures/research/iosxe.json#L262) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 

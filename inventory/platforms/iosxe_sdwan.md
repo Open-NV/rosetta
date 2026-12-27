@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **136** have primary examples, **53** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **136** have primary examples, **55** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -169,8 +169,8 @@ Example links open the first case in each group. Vector includes independent exp
 | IGP fast reroute | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-igp-fast-reroute) | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | C | [documented 121](#source-121) | [Path](../schema/search.md#match-iosxe_sdwan-redistribution) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L171) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L444) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2265) · [Strict 6](../../fixtures/research/iosxe_sdwan.json#L52) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
-| Community sets | C | [documented 163](#source-163) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L556) | Standard, expanded, extended, large, regex, exact and additive |
-| AS path lists | C | [documented 181](#source-181) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L577) | Regex, AS sets, dotted notation, private AS and ordering |
+| Community sets | C | [documented 163](#source-163) | [Path](../schema/search.md#match-iosxe_sdwan-community-sets) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L556) | Standard, expanded, extended, large, regex, exact and additive |
+| AS path lists | C | [documented 181](#source-181) | [Path](../schema/search.md#match-iosxe_sdwan-as-path-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Regex, AS sets, dotted notation, private AS and ordering |
 | Route maps | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-route-maps) | [Vector 7](../../fixtures/typed/iosxe_sdwan.json#L2109) · [Strict 3](../../fixtures/research/iosxe_sdwan.json#L241) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L262) | Sequence, match groups, set actions, continue, call, permit and deny |
 | Routing Policy Language | - | — | — | — | Parameter sets, nested apply, pass/drop/done, elseif and end-policy |
 

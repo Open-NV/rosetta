@@ -28,3 +28,26 @@ In a route map, Rosetta can model an explicit disposition, one named IPv4 or IPv
 The [Arista IPv6 prefix-list command](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2520) selects a list submode. In [trial 1](../fixtures/captures/eos/campaign/trial-1.json) cEOSarm-lab 4.35.8M rejected an inline IPv6 rule. [Trial 3](../fixtures/captures/eos/campaign/trial-3.json) confirmed the same sequence and prefix in list mode. The EOS renderer emits one header followed by the ordered rules. Inline IPv4 rules are still supported.
 
 The same campaign verified per-VRF IPv4 forwarding. The [EOS L3 VPN examples](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) also document per-VRF IPv6 forwarding. Rosetta keeps both switches under each network instance and requires a matching VRF declaration. Per-VRF IPv6 forwarding remains a documentation-based case.
+
+## BGP community and AS-path filters
+
+`routing-policy/bgp-filter` records the native profile, filter kind, name and
+member list. A filter-rule position preserves order. An explicit sequence
+has its own leaf. A fragment using a route-map `match community` or
+`match as-path` must include the referenced definition of the correct kind.
+Identical definitions and new filters can be merged. Changing a filter
+already present requires review as a complete replacement.
+
+| Profile | Included input | Preserved distinction |
+|---|---|---|
+| [IOS](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp2.html), [IOS XE](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html) and [managed XE](../fixtures/research/iosxe_sdwan.json) | Standard community lists, AS-path lists, single-name route-map matches | Numbered and named standard communities, decimal and paired values, implicit order and selected well-known names. Check Manager qualification separately. |
+| [NX-OS](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html) and [EOS](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) | Named AS-path and standard paired community lists | Implicit order. NX-OS also accepts consistently sequenced standard community entries. |
+| [IOS XR](../fixtures/research/iosxr.json) | Community pairs and quoted AS-path ios-regex members | Set membership, with no implicit disposition. An RPL program must decide what to do with matching routes. |
+| [VyOS](../fixtures/research/vyos.json) | Numbered policy rules with action and regex | Rule order follows the numeric key even when set commands are interleaved. |
+| [SONiC](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-routing-policy-sets.yang) | Standard COMMUNITY_SET with ANY or ALL, AS_PATH_SET | The action belongs to the set. [Local observations](../fixtures/captures/sonic/campaigns/sonic-services-37/) establish only CONFIG_DB storage. |
+
+The [regression cases](../tests/opennv/test_bgp_filters.py) exercise a limited
+character set for expressions. Rosetta neither executes the patterns nor
+converts them between regex engines. Successful translation does not validate
+an expression against the target daemon. Test empty, matching, nonmatching,
+and overlapping paths and community sets before attaching policy.

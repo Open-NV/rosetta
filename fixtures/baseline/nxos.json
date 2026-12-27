@@ -487,6 +487,153 @@
       }
     }
   },
+  "nxos-bgp-as-path-anchored": {
+    "native_sha256": "9475c38815e59cee821b5f41a90c832054202b25fea563b5a85e55dda09b75c8",
+    "statements": 3,
+    "syntax_sha256": "645916b628a20fe37471906ecce135d56270c948b16cedeae3edd5f6237d14b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64513$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-AS",
+              "profile": "nxos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-as-path": "LAB-AS",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-bgp-as-path-ordered": {
+    "native_sha256": "8ce5cc44eee7109ef13e6f8419a4007345acdbd3bbdb7f41ba084b760dbcfb2d",
+    "statements": 2,
+    "syntax_sha256": "38fb0711f4d648988c363c26e4ba0b07fb8096bcab463808fd29397167982ba6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "_64514_"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    ".*"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-TRANSIT",
+              "profile": "nxos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-bgp-community-block": {
+    "native_sha256": "f23e276f51c0d1465aeb33485a4ecdba4fa4fba36b1240194abd2a7be615aa5a",
+    "statements": 2,
+    "syntax_sha256": "1da35015ba9775dcd99e5ac3ce7273897eb161b776c8814ab583d4900699f991",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "64512:20"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:30"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-BLOCK",
+              "profile": "nxos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-bgp-community-explicit": {
+    "native_sha256": "0e7273002240816e1aed32809fbefa04d46e91145aa20643868d45013613b253",
+    "statements": 3,
+    "syntax_sha256": "b207683592f423097450240fa14ecbf05bbdd97e1a340ae860e38488a554e186",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "65535:0"
+                  ],
+                  "position": 1,
+                  "sequence": 10
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-GSHUT",
+              "profile": "nxos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-DRAIN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-community": "LAB-GSHUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
     "statements": 7,

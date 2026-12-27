@@ -350,6 +350,8 @@ class Projection:
             relay_statement = self.relay_parser.cli(s)
             if relay_statement:
                 return True
+        if self.maps.filters.opened is not None:
+            return self.maps.filters.xr(s)
         if self.maps.active is not None:
             return self.maps.iosxr(s)
         if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
@@ -807,6 +809,8 @@ class Projection:
         if table in {"ACL_TABLE", "ACL_RULE"}:
             return self.filters.sonic(table, key, fields)
         if table in {"VXLAN_TUNNEL", "VXLAN_TUNNEL_MAP", "VXLAN_EVPN_NVO"}:
+            return True
+        if self.maps.filters.sonic(table, key, fields):
             return True
         if table == "ROUTE_MAP":
             return self.maps.sonic(key, fields)

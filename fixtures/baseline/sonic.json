@@ -1078,13 +1078,57 @@
     "native_sha256": "3d767cc7c8a0a90d28c6dcafa977eed4cd5bab42400c42cb45ffd383a844a8f0",
     "statements": 1,
     "syntax_sha256": "0fdb024fbad3ef0b8580ef4872aa369812981544cec677f3fe37c96eb7141c8e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64513$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-TRANSIT",
+              "profile": "sonic"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-policy-community": {
     "native_sha256": "e7248d82a1bcfa3201339cead72c2f3604ef31f576b2a38ecdd43958dd11ed25",
     "statements": 1,
     "syntax_sha256": "6776137409c14728e5b818adf027d2c34ccd760dfb19fac07014ebe8847aec16",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "match-mode": "ANY",
+                  "member": [
+                    "64512:10",
+                    "64512:20"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-COMM",
+              "profile": "sonic"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-port-basic": {
     "native_sha256": "f2dbf6ff04571379130e0330be3c2578b2f288049077d28f16056750ce810626",

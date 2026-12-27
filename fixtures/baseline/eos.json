@@ -429,13 +429,79 @@
     "native_sha256": "69c92dcc6984f40d2b51845d1fe4c7cb4de86b8a8b14e9e93e4012f7fb5ae3ab",
     "statements": 3,
     "syntax_sha256": "308e1c75546692ec5b944401343351592cc24cf74c670d7030d4305ecb6600b9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64512$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-AS-PATH",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-AS-MATCH",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-as-path": "LAB-AS-PATH",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-bgp-community-list": {
     "native_sha256": "e7ff7d14464b5db87c3a8fedbde6025621e36cee7e89e5fffc376a1a94547c66",
     "statements": 3,
     "syntax_sha256": "85963a3b0f4ff297c23093683023a4937c8c501c9c65989e20d0bb2c8d866f7a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:100"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-COMMUNITY",
+              "profile": "eos"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-COMMUNITY-MATCH",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-community": "LAB-COMMUNITY",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-bgp-ecmp-limit": {
     "native_sha256": "539070915d459ee93e0ae6ccdedc7b0f7b32473d4103826299196e1aeaee9b74",

@@ -782,5 +782,397 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-flowspec/c-bgp-flowspec.html",
     "assumption": "IOS XR 8000 FlowSpec guide. Enables IPv4 FlowSpec AF locally and toward a synthetic peer. Requires policy mapping/class-map and a deliberate client/server role. Verify interface interactions, route-policy and release/platform support before use.",
     "native": "router bgp 64512\n address-family ipv4 flowspec\n !\n neighbor 192.0.2.20\n  remote-as 64513\n  address-family ipv4 flowspec\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-mgmt-vrf-interface",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html",
+    "assumption": "IOS XR 7.x and later management Ethernet example for Cisco 8000. The VRF must exist and addresses/interfaces are lab placeholders. Confirm platform management-VRF support.",
+    "native": "interface MgmtEth0/RP0/CPU0/0\n vrf LAB-MGMT\n ipv4 address 192.0.2.10 255.255.255.0"
+  },
+  {
+    "id": "iosxr-console-vty-aaa-local",
+    "feature": "console-and-vty",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-terminal-services-commands.html",
+    "assumption": "IOS XR console and default line-template timeout configuration from the Cisco 8000 terminal command reference. The default line template applies to physical and virtual lines. Verify access control and SSH service separately.",
+    "native": "line console\n exec-timeout 10 0\nline default\n exec-timeout 10 0"
+  },
+  {
+    "id": "iosxr-local-user-taskgroup",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
+    "assumption": "IOS XR task-based authorization role definition only. Assign a real local account using your approved identity workflow. No account or credentials are created here.",
+    "native": "taskgroup LAB-OPS\n task read bgp\n task read interface"
+  },
+  {
+    "id": "iosxr-aaa-method-list-radius-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
+    "assumption": "IOS XR AAA method list with RADIUS then local fallback. Confirm named server group configuration and intended local fallback on the target.",
+    "native": "aaa authentication login default group radius local\naaa authorization exec default local"
+  },
+  {
+    "id": "iosxr-radius-server-group",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
+    "assumption": "IOS XR RADIUS server-group skeleton using TEST-NET addressing and no key material. Configure transport security and a real approved server separately.",
+    "native": "radius-server host 192.0.2.20 auth-port 1812 acct-port 1813 timeout 3 retransmit 2\naaa group server radius LAB-RADIUS\n server-private 192.0.2.20 auth-port 1812 acct-port 1813"
+  },
+  {
+    "id": "iosxr-tacacs-server-group",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
+    "assumption": "IOS XR TACACS+ group skeleton with documentation address and no credential. Confirm server key and transport protection through approved secret handling.",
+    "native": "tacacs-server host 192.0.2.30 port 49\naaa group server tacacs+ LAB-TACACS\n server 192.0.2.30"
+  },
+  {
+    "id": "iosxr-tls-trustpoint-skeleton",
+    "feature": "tls-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/secure-shell-and-secure-sockets-layer-commands.html",
+    "assumption": "Trustpoint enrollment skeleton only, using a reserved .invalid URL and no key material. It does not disable revocation checks or establish a usable trust chain. Verify supported enrollment methods and complete PKI policy separately.",
+    "native": "crypto ca trustpoint LAB-CA\n enrollment url http://pki.example.invalid/scep\n subject-name CN=router-lab.example.invalid"
+  },
+  {
+    "id": "iosxr-netconf-ssh-agent",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/75x/b-system-management-cg-8k-75x/implementing_the_network_configuration_protocol.html",
+    "assumption": "IOS XR 7.0.12+ NETCONF over SSH enablement. Requires an existing SSH service and platform key material. Neither is provisioned here.",
+    "native": "netconf-yang agent ssh\nssh server netconf vrf LAB-MGMT"
+  },
+  {
+    "id": "iosxr-gnmi-grpc-agent",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/programmability/b-programmability-configuration-guide-cisco8000/m-grpc-fundamentals-and-authentication_2.html",
+    "assumption": "Cisco 8000 IOS XR named gNMI gRPC server syntax. Configure and validate TLS/authentication, service compatibility, and release/hardware support before enabling remote access.",
+    "native": "grpc\n server LAB-GNMI\n  services gNMI\n  port 9340\n  vrf LAB-MGMT"
+  },
+  {
+    "id": "iosxr-sflow-sampler",
+    "feature": "sflow",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/netflow/configuration-guide/netflow-configuration-ios-xr-8000/sflow-configuration-for-traffic-monitoring-and-analysis/configure-sflow.html",
+    "assumption": "Cisco 8000 sFlow exporter, sampler, monitor and ingress attachment syntax. The feature is hardware and release dependent. Check supported line card/ASIC, exporter reachability, and whether enabling the hardware profile requires a planned line-card reload.",
+    "native": "flow exporter-map LAB-SFLOW-EXP\n version sflow v5\n packet-length 1468\n transport udp 6343\n source HundredGigE0/0/0/1\n source-address 192.0.2.1\n destination 192.0.2.90\nsampler-map LAB-SFLOW-SAMP\n random 1 out-of 4096\nflow monitor-map LAB-SFLOW-MON\n record sflow\n sflow options\n  extended-router\n  extended-gateway\n  if-counters polling-interval 120\n  input ifindex physical\n  output ifindex physical\n  sample-header size 200\n  exporter LAB-SFLOW-EXP\ninterface HundredGigE0/0/0/3\n flow datalinkframesection monitor-map LAB-SFLOW-MON sampler LAB-SFLOW-SAMP ingress\nhw-module profile netflow sflow-enable location 0/0/CPU0"
+  },
+  {
+    "id": "iosxr-erspan-gre-tunnel",
+    "feature": "span-and-erspan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/erspan-overview/erspan-over-gre-ipv6-8k.html",
+    "assumption": "IOS XR 8000 ERSPAN over GRE pattern, Rx-only. The next hop, source interface and forwarding ASIC must support ERSPAN. Mirrored payload can contain sensitive traffic.",
+    "native": "interface tunnel-ip101\n tunnel mode gre ipv4\n tunnel source 192.0.2.1\n tunnel destination 192.0.2.2\nmonitor-session LAB-ERSPAN ethernet\n destination interface tunnel-ip101\ninterface HundredGigE0/0/0/14\n monitor-session LAB-ERSPAN ethernet direction rx-only"
+  },
+  {
+    "id": "iosxr-ipsla-icmp-operation",
+    "feature": "active-probes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "IOS XR IP SLA ICMP operation with documentation-only destination. It sends probe traffic only after the operation is enabled/scheduled. Confirm release and target support.",
+    "native": "ipsla\n operation 101\n  type icmp echo\n  destination address 192.0.2.10\n  frequency 30\n  timeout 1000"
+  },
+  {
+    "id": "iosxr-ipsla-threshold-reaction",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "IOS XR IP SLA reaction for a previously configured operation. It triggers an event on timeout. Confirm operation ID and supported reaction actions for the target release.",
+    "native": "ipsla reaction operation 101\n react timeout\n  action trigger\n  threshold type immediate"
+  },
+  {
+    "id": "iosxr-routed-ethernet-loopback",
+    "feature": "routed-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "IOS XR routed physical interface with documentation address. Physical interface naming and routed-mode capabilities vary by chassis and line card.",
+    "native": "interface HundredGigE0/0/0/0\n description LAB routed uplink\n ipv4 address 192.0.2.1/31\n no shutdown"
+  },
+  {
+    "id": "iosxr-qinq-efp-subinterface",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/evpn-features.html",
+    "assumption": "ASR 9000 EVC/QinQ example with outer and inner VLAN identifiers. Check NPU and EFP feature support for the exact interface.",
+    "native": "interface TenGigE0/0/0/0.100 l2transport\n encapsulation dot1q 100 second-dot1q 200\n rewrite ingress tag pop 2 symmetric"
+  },
+  {
+    "id": "iosxr-lacp-bundle-policy",
+    "feature": "lacp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-25xx/configuring-link-bundling.html",
+    "assumption": "IOS XR Ethernet bundle LACP active mode. Member port and peer configuration are separate. Validate min-active behavior and line-card support.",
+    "native": "interface Bundle-Ether10\n bundle minimum-active links 1\ninterface TenGigE0/0/0/0\n bundle id 10 mode active\n no shutdown"
+  },
+  {
+    "id": "iosxr-access-vlan-bridge-port",
+    "feature": "access-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/carrier-ethernet-model.html",
+    "assumption": "IOS XR EFP access attachment using untagged encapsulation inside an L2VPN bridge domain. Check target platform and release support and ensure no overlapping EFP matches exist on this port.",
+    "native": "interface TenGigE0/0/0/1.100 l2transport\n encapsulation untagged\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/1.100"
+  },
+  {
+    "id": "iosxr-trunk-vlan-bridge-efp",
+    "feature": "trunk-vlans",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/carrier-ethernet-model.html",
+    "assumption": "IOS XR EFP matching a documented VLAN range and attaching the subinterface to one bridge domain. VLAN range support and scale are platform/release specific. This is an L2 service model rather than a global VLAN database.",
+    "native": "interface TenGigE0/0/0/1.200 l2transport\n encapsulation dot1q 200-210\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/1.200"
+  },
+  {
+    "id": "iosxr-bvi-irb-bridge-domain",
+    "feature": "svi-and-irb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "IOS XR IRB uses a BVI associated with a bridge group/domain. Confirm supported BVI count and forwarding behavior on the target platform.",
+    "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/2.100\n   routed interface BVI100\ninterface BVI100\n ipv4 address 192.0.2.1/24"
+  },
+  {
+    "id": "iosxr-bridge-domain-mac-learning",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "IOS XR bridge-domain MAC learning example. Dynamic FDB population is operational and depends on live attachment circuits. No static entries are synthesized.",
+    "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/2.100\n   mac learning"
+  },
+  {
+    "id": "iosxr-stp-bridge-domain-protection",
+    "feature": "stp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html",
+    "assumption": "IOS XR 8000 MSTP uses a configured MST region and explicit per-interface enablement. Confirm supported release, physical/bundle interface requirements, and VLAN-to-instance mappings.",
+    "native": "spanning-tree mst LAB-MST\n name LAB-REGION\n revision 1\n instance 1 vlan 100\ninterface HundredGigE0/0/0/0\n spanning-tree mst LAB-MST"
+  },
+  {
+    "id": "iosxr-storm-control-broadcast",
+    "feature": "storm-control",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/traffic-storm-control.html",
+    "assumption": "IOS XR 8000 L2VPN bridge-port storm control from Cisco documentation. It is disabled by default. Verify platform ASIC support and the hardware rate tolerance before use.",
+    "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface HundredGigE0/0/0/0\n    storm-control broadcast kbps 4500"
+  },
+  {
+    "id": "iosxr-cdp-interface-enable",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html",
+    "assumption": "Enables CDP globally and on one synthetic interface. Verify platform/release availability, interface command form, and whether neighbor advertisements are appropriate on that link.",
+    "native": "cdp\ninterface TenGigE0/0/0/4\n cdp"
+  },
+  {
+    "id": "iosxr-iccp-multichassis-bundle",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Cisco ASR 9000 ICCP and mLACP configuration shape. Requires a second supported POA, matching group and bundle configuration, peer connectivity, and a topology-specific multichassis design. The documentation address is a placeholder.",
+    "native": "redundancy iccp group 10\n member neighbor 192.0.2.2\ninterface Bundle-Ether10\n mac-address 0200.0000.0010\n mlacp iccp-group 10\n mlacp port-priority 10"
+  },
+  {
+    "id": "iosxr-dhcp-snooping-bridge-domain",
+    "feature": "dhcp-snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html",
+    "assumption": "Cisco 8000 IOS XR DHCP snooping needs trusted and untrusted profiles on supported Layer 2 bridge ports. Confirm release and bind trusted service ports only after reviewing topology.",
+    "native": "dhcp ipv4\n profile LAB-UNTRUSTED snoop\n profile LAB-TRUSTED snoop\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/0\n    dhcp ipv4 snoop profile LAB-UNTRUSTED\n   interface HundredGigE0/0/0/1\n    dhcp ipv4 snoop profile LAB-TRUSTED"
+  },
+  {
+    "id": "iosxr-ipv6-neighbor-discovery-ra",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html",
+    "assumption": "IOS XR IPv6 ND/RA tuning on one interface. Verify platform and host requirements. Address values are documentation prefixes.",
+    "native": "interface TenGigE0/0/0/5\n ipv6 nd reachable-time 30000\n ipv6 nd ns-interval 1000"
+  },
+  {
+    "id": "iosxr-dhcpv4-server-profile",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview.html",
+    "assumption": "IOS XR DHCPv4 server profile with documentation-only pool values. Server service requires platform support and a deliberate interface binding.",
+    "native": "dhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n   network 192.0.2.0/24\n   default-router 192.0.2.1"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-profile",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-and-enable-the-dhcp-relay-agent.html",
+    "assumption": "IOS XR DHCPv4 relay profile with TEST-NET server and client-facing interface. Confirm VRF route reachability and platform support.",
+    "native": "dhcp ipv4\n profile LAB-RELAY relay\n  helper-address vrf default 192.0.2.20\ninterface TenGigE0/0/0/6\n dhcp ipv4 relay profile LAB-RELAY"
+  },
+  {
+    "id": "iosxr-dhcpv6-relay-profile",
+    "feature": "dhcpv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html",
+    "assumption": "IOS XR DHCPv6 relay profile with documentation-only server address. Neighbor Discovery must be enabled. Check relay support and VRF reachability.",
+    "native": "dhcp ipv6\n profile LAB-V6-RELAY relay\n  helper-address vrf default 2001:db8:100::20\ninterface TenGigE0/0/0/7\n dhcp ipv6 relay profile LAB-V6-RELAY"
+  },
+  {
+    "id": "iosxr-bvi-anycast-gateway-address",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html",
+    "assumption": "IRB/BVI anycast gateway pattern for a multi-node L2 service. BVI/MAC behavior and EVPN coordination are platform-dependent and not established by this isolated snippet.",
+    "native": "interface BVI110\n ipv4 address 192.0.2.1/24\n mac-address 0200.0000.0110"
+  },
+  {
+    "id": "iosxr-urpf-loose-interface",
+    "feature": "reverse-path-validation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/m-urpf-commands-8k.html",
+    "assumption": "IOS XR loose uRPF example. Requires a populated FIB and target interface capability. Verify asymmetric paths and defaults before activation.",
+    "native": "interface TenGigE0/0/0/8\n ipv4 verify unicast source reachable-via any"
+  },
+  {
+    "id": "iosxr-icmp-rate-limit",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html",
+    "assumption": "IOS XR IPv4 ICMP unreachable rate limiting is global control-plane behavior. Confirm the timer/rate units and platform defaults before tuning.",
+    "native": "ipv4 icmp rate-limit unreachable 1000"
+  },
+  {
+    "id": "iosxr-pbr-interface-route-policy",
+    "feature": "policy-based-routing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/policy-based-routing.html",
+    "assumption": "IOS XR 8000 PBR class-map and policy-map example based on Cisco documentation. PBR is limited to listed platforms/releases. Confirm route reachability, ACL scope, and forwarding behavior.",
+    "native": "ipv4 access-list LAB-PBR-ACL\n 10 permit ipv4 any host 192.0.2.20\nclass-map type traffic match-any LAB-PBR-CLASS\n match access-group ipv4 LAB-PBR-ACL\n end-class-map\npolicy-map type pbr LAB-PBR\n class type traffic LAB-PBR-CLASS\n  redirect ipv4 nexthop 192.0.2.2\n class type traffic class-default\n  transmit\ninterface TenGigE0/0/0/9\n service-policy type pbr input LAB-PBR"
+  },
+  {
+    "id": "iosxr-ecmp-static-next-hops",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000.pdf",
+    "assumption": "IOS XR multipath static-route pattern with documentation next hops. ECMP width and hashing behavior are platform-specific.",
+    "native": "router static\n address-family ipv4 unicast\n  198.51.100.0/24 192.0.2.2\n  198.51.100.0/24 192.0.2.3"
+  },
+  {
+    "id": "iosxr-rip-v2-interface",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
+    "assumption": "IOS XR RIP v2 interface example. RIP is legacy and should be enabled only for an explicit interoperability need. Interface and address are placeholders.",
+    "native": "router rip\n interface GigabitEthernet0/0/0/0\n  receive version 2\n  send version 2"
+  },
+  {
+    "id": "iosxr-ospfv3-area-interface",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=193",
+    "assumption": "IOS XR OSPFv3 area/interface skeleton for IPv6. Confirm router ID, IPv6 interface addressing, and release-specific address-family behavior.",
+    "native": "router ospfv3 LAB-V6\n router-id 192.0.2.101\n area 0\n  interface TenGigE0/0/0/10"
+  },
+  {
+    "id": "iosxr-ospf-spf-throttle",
+    "feature": "ospf-convergence",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=193",
+    "assumption": "IOS XR OSPF SPF throttle tuning. Timer changes affect convergence and CPU. Values are small synthetic milliseconds and require design review.",
+    "native": "router ospf LAB-OSPF\n timers throttle spf 50 200 5000"
+  },
+  {
+    "id": "iosxr-ospf-fast-reroute-lfa",
+    "feature": "igp-fast-reroute",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ospf-cg/ospf-config-guide-cisco8000/ospf-optimization-scale-and-fast-reroute-w/configuring-ip-fast-reroute-loop-free-alternate.html",
+    "assumption": "IOS XR OSPF per-link LFA sample. Protection depends on topology, interface type, and BFD. Verify computed alternates before use.",
+    "native": "router ospf LAB-OSPF\n area 0\n  interface TenGigE0/0/0/11\n   fast-reroute per-link enable"
+  },
+  {
+    "id": "iosxr-ospf-redistribute-connected",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html",
+    "assumption": "IOS XR redistribution is constrained by an attached route policy. LAB-CONNECTED must be reviewed to prevent unintended route injection.",
+    "native": "router ospf LAB-OSPF\n redistribute connected route-policy LAB-CONNECTED"
+  },
+  {
+    "id": "iosxr-community-set-standard",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html",
+    "assumption": "IOS XR RPL community-set declaration with a documentation-range community value. Confirm the consuming route policy and intended matching semantics.",
+    "native": "community-set LAB-COMMUNITY\n 64512:100\nend-set"
+  },
+  {
+    "id": "iosxr-as-path-set-private-asn",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html",
+    "assumption": "IOS XR RPL as-path-set matching a synthetic private ASN. This declaration has no effect until referenced by a route policy. Confirm expression matching behavior on the target release.",
+    "native": "as-path-set LAB-AS-PATH\n ios-regex '^_64512_$'\nend-set"
+  },
+  {
+    "id": "iosxr-bgp-session-group-template",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
+    "assumption": "IOS XR BGP session-group template with a documentation peer. Attach only after checking inheritance and address-family policy requirements.",
+    "native": "router bgp 64512\n session-group LAB-EBGP\n  remote-as 64513\n  update-source Loopback0\n neighbor 192.0.2.81\n  use session-group LAB-EBGP"
+  },
+  {
+    "id": "iosxr-bgp-rpki-cache",
+    "feature": "rpki",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-session-security-mechanisms/c-bgp-prefix-origin-validation-mechanisms.html",
+    "assumption": "IOS XR BGP RPKI cache over TCP with documentation address. Cache availability and prefix-validation policy are separate. Do not attach policy without validating its impact.",
+    "native": "router bgp 64512\n rpki server 192.0.2.50\n  transport tcp port 3323\n  preference 1"
+  },
+  {
+    "id": "iosxr-bgp-bmp-server",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-monitoring-debugging/c-bgp-monitoring-protocol-concepts.html",
+    "assumption": "IOS XR BMP collector target is a documentation address. Exported routing data is sensitive. Collector access controls and release support require review.",
+    "native": "bmp server 1\n host 192.0.2.60\n port 5000\n initial-delay 60"
+  },
+  {
+    "id": "iosxr-bgp-link-state-af",
+    "feature": "link-state",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-link-state-mechanisms-and-update-groups/bgp-link-state.html",
+    "assumption": "BGP-LS is documented for supported 8000 platforms/releases and requires a controller/collector. This snippet configures only the peer address family.",
+    "native": "router bgp 64512\n neighbor 192.0.2.70\n  remote-as 64513\n  address-family link-state link-state"
+  },
+  {
+    "id": "iosxr-igmp-snooping-profile",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/multicast/25xx/configuration/guide/b-multicast-cg-cisco8k-r25xx/m-implementing-layer-2-multicast.html",
+    "assumption": "IOS XR IGMP snooping requires an L2 bridge domain and an attached profile. Only IGMPv2 minimum is represented. Confirm profile schema and platform L2 multicast support.",
+    "native": "igmp snooping profile LAB-SNOOP\n minimum-version 2\nl2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   igmp snooping profile LAB-SNOOP"
+  },
+  {
+    "id": "iosxr-gre-ipv4-encap",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/gre-tunnels-overview/gre-tunnels-intro.html",
+    "assumption": "IOS XR 8000 documented unidirectional GREv4 encapsulation. It is not a bidirectional routing tunnel. Verify destination and source uniqueness plus interface support.",
+    "native": "interface tunnel-ip101\n ipv4 address 192.0.2.101/31\n tunnel mode gre ipv4 encap\n tunnel source 192.0.2.1\n tunnel destination 192.0.2.2"
+  },
+  {
+    "id": "iosxr-vxlan-l2-gateway",
+    "feature": "vxlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/implementing-VxLAN.html",
+    "assumption": "ASR 9000 IOS XR VXLAN L2 gateway configuration. VNI, multicast underlay, NVE and EFP support are hardware/release dependent.",
+    "native": "l2vpn\n bridge group LAB-BG\n  bridge-domain LAB-BD\n   interface TenGigE0/0/0/12.100\n   vni 50100"
+  },
+  {
+    "id": "iosxr-mac-acl-interface",
+    "feature": "mac-acls",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
+    "assumption": "Cisco 8000 Layer 2 Ethernet ACL filtering is platform/release-specific. This synthetic ACL is not attached to a live interface. Verify supported match/action grammar.",
+    "native": "mac access-list LAB-L2-FILTER\n permit host 0200.0000.0001 any\n deny any any"
+  },
+  {
+    "id": "iosxr-lpts-control-plane-flow",
+    "feature": "control-plane-policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/local-packet-transport-services/lpts-policers.html",
+    "assumption": "IOS XR control-plane LPTS policer example scoped to an OSPF unicast flow. Flow names, policer rates and hardware support vary by release and platform. Validate the intended traffic impact before deployment.",
+    "native": "lpts pifib hardware police\n flow ospf unicast default rate 1000"
+  },
+  {
+    "id": "iosxr-ikev2-profile-outline",
+    "feature": "ipsec-and-ike",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/ipsec-commands.html",
+    "assumption": "IOS XR IPsec transform-set syntax only. Tunnel/IKE peer authentication, keys, interfaces and policies are intentionally absent. Confirm supported cryptographic suites and platform licensing before use.",
+    "native": "crypto ipsec transform-set LAB-ESP esp-aes 256 esp-sha-hmac"
+  },
+  {
+    "id": "iosxr-pppoe-access-dynamic-template",
+    "feature": "pppoe-and-subscribers",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf",
+    "assumption": "IOS XR broadband subscriber PPPoE dynamic-template pattern. Requires supported BNG hardware, subscriber AAA/control plane and service-policy design. No subscriber credentials are included.",
+    "native": "dynamic-template type ppp LAB-PPPOE\n ppp authentication pap chap"
+  },
+  {
+    "id": "iosxr-bng-service-policy",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf",
+    "assumption": "ASR 9000 BNG service policy attachment point varies by subscriber profile and release. This references an independently defined policy and must be validated on target hardware.",
+    "native": "dynamic-template type ppp LAB-BNG-SERVICE\n service-policy input LAB-SUBSCRIBER-IN\n service-policy output LAB-SUBSCRIBER-OUT"
+  },
+  {
+    "id": "iosxr-qos-marking-class-policy",
+    "feature": "marking-and-trust",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-mqc-overview/mqc-overview.html",
+    "assumption": "IOS XR modular QoS class-based marking skeleton. Class-map and policy-map syntax, marking support, and attachment direction depend on platform ASIC.",
+    "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-MARKING\n class LAB-VOICE\n  set dscp ef"
+  },
+  {
+    "id": "iosxr-qos-police-policy",
+    "feature": "policing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-mqc-overview/mqc-overview.html",
+    "assumption": "IOS XR QoS policer sample with synthetic rate. Confirm policer units, burst semantics, packet/byte support and hardware allocation for the target.",
+    "native": "policy-map LAB-POLICE\n class class-default\n  police rate 100 mbps\n   conform-action transmit\n   exceed-action drop"
+  },
+  {
+    "id": "iosxr-span-to-file-capture",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "IOS XR 8000 SPAN-to-file monitor session. Capture starts only after the relevant platform/session behavior is enabled. Packets can include sensitive data and require an approved capture workflow.",
+    "native": "monitor-session LAB-CAP ethernet\n destination file\ninterface HundredGigE0/0/0/15\n monitor-session LAB-CAP ethernet direction rx-only"
   }
 ]

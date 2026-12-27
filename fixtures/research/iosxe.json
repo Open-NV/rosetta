@@ -978,5 +978,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/isr4400/software/configuration/xe-17/isr4400-sw-config-xe-17/basic_router_configuration.pdf#page=5",
     "assumption": "Numbered IPv4 loopback with a host prefix. The routing protocol and source-interface selection are separate settings.",
     "native": "interface Loopback105\n description LAB-ID\n ip address 192.0.2.105 255.255.255.255\n"
+  },
+  {
+    "id": "iosxe-numbered-community-pairs",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html",
+    "assumption": "IOS XE 17 numbered standard community filter. The first rule rejects a synthetic community and the second matches all communities. Check the sequence and route-map outcome before any attachment.",
+    "native": "ip community-list 10 deny 64512:25\nip community-list 10 permit internet\nroute-map LAB-EXPORT permit 10\n match community 10\n"
+  },
+  {
+    "id": "iosxe-numbered-community-legacy",
+    "feature": "community-sets",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html",
+    "assumption": "Decimal community notation is captured as supplied. Confirm the community display and input format on the target release before comparing with colon notation.",
+    "native": "ip community-list 20 permit 425984001\n"
+  },
+  {
+    "id": "iosxe-ordered-as-transit",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html",
+    "assumption": "IOS XE 17 ordered AS-path access list. Distinguish an exact path element from a substring. No address family or policy attachment is assumed.",
+    "native": "ip as-path access-list 20 deny _64514_\nip as-path access-list 20 permit .*\nroute-map LAB-TRANSIT permit 10\n match as-path 20\n"
+  },
+  {
+    "id": "iosxe-ordered-as-local",
+    "feature": "as-path-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html",
+    "assumption": "An empty AS path is a separate match from a single peer AS. Exercise local origination and received routes on a fenced peer before interpreting policy results.",
+    "native": "ip as-path access-list 21 permit ^$\nip as-path access-list 21 permit ^64513$\n"
   }
 ]

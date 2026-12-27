@@ -1076,3 +1076,95 @@ eos-sr-policy-static-candidate|SR policy and PCEP
 eos-dns-proxy-disable|DNS proxy and forwarding
 eos-event-handler-echo-onboot|Event automation
 eos-https-client-certificate-request|TLS and trust
+ios-management-vrf-lite|Management VRF
+ios-console-vty-session-limits|Console and VTY
+ios-local-operator-privilege|Local users and RBAC
+ios-aaa-named-local-method-list|AAA method lists
+ios-tacacs-group-no-key|TACACS+
+ios-pki-trustpoint-stub|TLS and trust
+ios-eem-syslog-marker|Event automation
+ios-pagp-nonsilent-channel|PAgP
+ios-static-bridge-fdb|Bridging and FDB
+ios-cdp-advertisement-timer|CDP
+ios-dhcpv6-information-pool|DHCPv6
+ios-dns-proxy-cache-forwarder|DNS proxy and forwarding
+ios-nat64-stateful-prefix|NAT64 and NPTv6
+ios-icmp-unreachable-rate-limit|ICMP and path discovery
+ios-bgp-community-list-match|Community sets
+ios-bgp-as-path-filter|AS path lists
+ios-mpls-te-interface-advertisement|RSVP-TE
+ios-l2vpn-static-ethernet-pseudowire|L2VPN
+ios-mvpn-default-mdt|VPN multicast
+ios-dmvpn-nhrp-mgre-base|DMVPN and NHRP
+ios-zbf-lab-zone-policy|Firewall
+ios-pppoe-profile-and-template|PPPoE and subscribers
+ios-management-aaa-session-auth|AAA method lists
+ios-tacacs-command-authorization-policy|TACACS+
+ios-l2vpn-vpls-vfi-peer|VPLS
+ios-ipv6-dhcp-prefix-delegation|DHCPv6
+ios-netflow-v9-ingress-export|NetFlow and IPFIX
+ios-bgp-inbound-soft-reconfiguration|Policy attachment
+iosxr-mgmt-vrf-interface|Management VRF
+iosxr-console-vty-aaa-local|Console and VTY
+iosxr-local-user-taskgroup|Local users and RBAC
+iosxr-aaa-method-list-radius-fallback|AAA method lists
+iosxr-radius-server-group|RADIUS
+iosxr-tacacs-server-group|TACACS+
+iosxr-tls-trustpoint-skeleton|TLS and trust
+iosxr-netconf-ssh-agent|NETCONF
+iosxr-gnmi-grpc-agent|gNMI and OpenConfig
+iosxr-sflow-sampler|sFlow
+iosxr-erspan-gre-tunnel|SPAN and ERSPAN
+iosxr-ipsla-icmp-operation|Active probes
+iosxr-ipsla-threshold-reaction|Counters and thresholds
+iosxr-routed-ethernet-loopback|Routed Ethernet
+iosxr-qinq-efp-subinterface|QinQ and EVC
+iosxr-lacp-bundle-policy|LACP
+iosxr-access-vlan-bridge-port|Access VLAN
+iosxr-trunk-vlan-bridge-efp|Trunk VLANs
+iosxr-bvi-irb-bridge-domain|SVI and IRB
+iosxr-bridge-domain-mac-learning|Bridging and FDB
+iosxr-stp-bridge-domain-protection|STP
+iosxr-storm-control-broadcast|Storm control
+iosxr-cdp-interface-enable|CDP
+iosxr-iccp-multichassis-bundle|Multichassis aggregation
+iosxr-dhcp-snooping-bridge-domain|DHCP snooping
+iosxr-ipv6-neighbor-discovery-ra|Neighbor discovery
+iosxr-dhcpv4-server-profile|DHCP server
+iosxr-dhcpv4-relay-profile|DHCP relay
+iosxr-dhcpv6-relay-profile|DHCPv6
+iosxr-bvi-anycast-gateway-address|Anycast gateway
+iosxr-urpf-loose-interface|Reverse path validation
+iosxr-icmp-rate-limit|ICMP and path discovery
+iosxr-pbr-interface-route-policy|Policy-based routing
+iosxr-ecmp-static-next-hops|ECMP and hashing
+iosxr-rip-v2-interface|RIP and RIPng
+iosxr-ospfv3-area-interface|OSPFv3
+iosxr-ospf-spf-throttle|OSPF convergence
+iosxr-ospf-fast-reroute-lfa|IGP fast reroute
+iosxr-ospf-redistribute-connected|Redistribution
+iosxr-community-set-standard|Community sets
+iosxr-as-path-set-private-asn|AS path lists
+iosxr-bgp-session-group-template|Templates
+iosxr-bgp-rpki-cache|RPKI
+iosxr-bgp-bmp-server|BGP monitoring
+iosxr-bgp-link-state-af|Link state
+iosxr-igmp-snooping-profile|Snooping
+iosxr-gre-ipv4-encap|GRE and IP tunnels
+iosxr-vxlan-l2-gateway|VXLAN
+iosxr-mac-acl-interface|MAC ACLs
+iosxr-lpts-control-plane-flow|Control-plane policing
+iosxr-ikev2-profile-outline|IPsec and IKE
+iosxr-pppoe-access-dynamic-template|PPPoE and subscribers
+iosxr-bng-service-policy|BNG and service policies
+iosxr-qos-marking-class-policy|Marking and trust
+iosxr-qos-police-policy|Policing
+iosxr-span-to-file-capture|Packet capture
+iosxe-numbered-community-pairs|Community sets
+iosxe-numbered-community-legacy|Community sets
+iosxe-ordered-as-transit|AS path lists
+iosxe-ordered-as-local|AS path lists
+nxos-bgp-community-explicit|Community sets
+nxos-bgp-community-block|Community sets
+nxos-bgp-as-path-anchored|AS path lists
+nxos-bgp-as-path-ordered|AS path lists

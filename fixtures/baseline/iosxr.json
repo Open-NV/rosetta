@@ -1,4 +1,16 @@
 {
+  "iosxr-aaa-method-list-radius-fallback": {
+    "native_sha256": "89a90b5c65f19cd989dd0252820f25d43009d3086b93fb3596e6878ad7a31ce4",
+    "statements": 2,
+    "syntax_sha256": "90560cbf045a51c8e2cf2d4c5a6ecac8d1d8bf9ac5a6838527f3db165730920f",
+    "typed": null
+  },
+  "iosxr-access-vlan-bridge-port": {
+    "native_sha256": "9004a3024af635e605f666757c9b95423f0f3a2dc1fb7fc101f6fe39707ab168",
+    "statements": 6,
+    "syntax_sha256": "1b9f32ed2a319846fd0fc4da3bb2586800e5531bc058e9df8c26e4ae66dce0aa",
+    "typed": null
+  },
   "iosxr-acl-definition": {
     "native_sha256": "90c4a5bb509a02a9c414b5f0c21952b2d348ac912fc8b48c323c0a5b1cea060a",
     "statements": 6,
@@ -480,6 +492,32 @@
       }
     }
   },
+  "iosxr-as-path-set-private-asn": {
+    "native_sha256": "344912449e075e3b29236d0e7cfcb2c9f22256dc4fd77d13bdbe3e8fc20e8678",
+    "statements": 3,
+    "syntax_sha256": "365b0d72b244880b24ca2b0468e89f008c88f23e924f0b2f0e5ee247812bec2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "member": [
+                    "^_64512_$"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "LAB-AS-PATH",
+              "profile": "iosxr"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-bfd-interface": {
     "native_sha256": "a91f78057e91e31eddde7e3e40e76cbb23fde3be2170d9e0301b2bdd393c8782",
     "statements": 4,
@@ -490,6 +528,12 @@
     "native_sha256": "62bb04051f00c94c6b1efb18b9f0782dae7b778edfa9b03bc2a82c535a7d20ff",
     "statements": 4,
     "syntax_sha256": "844e8e92ec058e8251df0bae99615e5754fd24af1465a388acd35efe24b2d494",
+    "typed": null
+  },
+  "iosxr-bgp-bmp-server": {
+    "native_sha256": "87fb211d1cc07859c22d3b526535f2ebbad3565f88f7321e09d44e0e2f98197e",
+    "statements": 4,
+    "syntax_sha256": "fd09801c1782254b30586f91957e28f00b5cc01d5f3142d6f3c2091ea2be38d1",
     "typed": null
   },
   "iosxr-bgp-community-policy": {
@@ -523,6 +567,12 @@
     "native_sha256": "48a9c2a072acecd8be1ba25a903f5dd8df495258d0f2cbf6d9c932d4e9b0181d",
     "statements": 4,
     "syntax_sha256": "2aa94276457ceba47aa5c741e599df95357ee18df1f7bf6345a7ff165e442355",
+    "typed": null
+  },
+  "iosxr-bgp-link-state-af": {
+    "native_sha256": "d61f4c437ed20d29dd55eb1271fe7767940ee14752665c7550bdc16d3bc2236d",
+    "statements": 4,
+    "syntax_sha256": "012b12c2f9181e99898f6dbd2bdf70191ad9233a6319043ad05ded2023b750c4",
     "typed": null
   },
   "iosxr-bgp-max-prefix": {
@@ -584,10 +634,34 @@
     "syntax_sha256": "b798cdbdd4d8b5d13612912f25e8715c77612b243646a5dba1525fea3fc70abf",
     "typed": null
   },
+  "iosxr-bgp-rpki-cache": {
+    "native_sha256": "bc10042406611093a3b83d3e6430590ad9b025e8233d85dd28b362471f740929",
+    "statements": 4,
+    "syntax_sha256": "fa1caae692cc8ae68e62c08bbf70f3f62374696402df77f28564e75bab85335e",
+    "typed": null
+  },
+  "iosxr-bgp-session-group-template": {
+    "native_sha256": "a2bceedc0939e677d69e70bc90245d1ec94ecea0ceb3aee78459bafafca61548",
+    "statements": 6,
+    "syntax_sha256": "1ed3bf7d948233d89ec8f39a0b70f31b99663426f2e200cb9ad328801b24688e",
+    "typed": null
+  },
   "iosxr-bgp-vpnv6-address-family": {
     "native_sha256": "4077880874c6938cbd2470155e9c83054e665a5b061e36f145286a9f1796145d",
     "statements": 5,
     "syntax_sha256": "d3c886bb27dccc9e7aff2ceb4d6f0a2a09736f21b1eefaed67481ddac303bfd9",
+    "typed": null
+  },
+  "iosxr-bng-service-policy": {
+    "native_sha256": "b4c8f4c7947911b35dcb93c006eefa1159e6516c522bb9e7f37f9c376792ec55",
+    "statements": 3,
+    "syntax_sha256": "fa02e5003f8851288a979ce821be1e3dd0ca4b463c3093db4bb65ed9107f1bac",
+    "typed": null
+  },
+  "iosxr-bridge-domain-mac-learning": {
+    "native_sha256": "553eb071fc1a790a1d088f1fffe30aa756908023f2a6eb5bceadc3a0d28092be",
+    "statements": 5,
+    "syntax_sha256": "7b34ff5fef385b778f935cc2991a695505c3430e75e5ba95ff80847c43a74017",
     "typed": null
   },
   "iosxr-bundle-ether": {
@@ -654,10 +728,111 @@
       }
     }
   },
+  "iosxr-bvi-anycast-gateway-address": {
+    "native_sha256": "0a9e4bde2685a2594f1d6f863265a6d745860c8331fed55db95c5c58d6944e03",
+    "statements": 3,
+    "syntax_sha256": "71964f8e78d163628ac1fdf2ef5a2a87b014004ec181c05528d3d106de8c5a6a",
+    "typed": null
+  },
+  "iosxr-bvi-irb-bridge-domain": {
+    "native_sha256": "c01acd5788441b9f0618e478843e869e71fb9ab1ba0f33384dd89d0a0372ee40",
+    "statements": 7,
+    "syntax_sha256": "ba6904bbfe9859502cd0e1d53d4c68221518f8c9c94a36e7d23f423e939d2483",
+    "typed": null
+  },
+  "iosxr-cdp-interface-enable": {
+    "native_sha256": "51de7a39522af050545fa9b4a27b4755e0387e05c0c6266ecda01abd3a0ffaad",
+    "statements": 3,
+    "syntax_sha256": "f379eda1fa41e8ddee449a4862c8af6421a3770d44cc6c3ec7a22ef5b1c13d61",
+    "typed": null
+  },
+  "iosxr-community-set-standard": {
+    "native_sha256": "270e3b0ea1923326b10abf85494f17f11e123417d1a813d5bd3f695d06ba407d",
+    "statements": 3,
+    "syntax_sha256": "3d185c7e3a5b8a211f17d2d0cb30258a8d7785be602c9c89e689f6b592ef588d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "member": [
+                    "64512:100"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-COMMUNITY",
+              "profile": "iosxr"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-console-vty-aaa-local": {
+    "native_sha256": "e9cb0b3bd7dc6f0ecc42ad83a15f875fcfe76e2b340b33bb06b1e73c2fe27c39",
+    "statements": 4,
+    "syntax_sha256": "d6d24f7c08aef2accecc93b3c47638c97540d414f2b4619565fdec592e599fc5",
+    "typed": null
+  },
   "iosxr-destination-set-med-extension": {
     "native_sha256": "a6a58677ad25090be3d8ba04b71b60899bc98bdbd88d0c4a0a0294f038fb6794",
     "statements": 8,
     "syntax_sha256": "ad1229763a2be893e6c8495ee1acdbb9604d4dbeb909efa44e5cbe543da9f18c",
+    "typed": null
+  },
+  "iosxr-dhcp-snooping-bridge-domain": {
+    "native_sha256": "948a5d2212fd455d6eaa5cab7a73d5b48a2e5e9f660ffb1202f6c98f9cf36349",
+    "statements": 11,
+    "syntax_sha256": "00cbde037c44a4c2a8e1fa2ca8c8f4e288f22b816b3edeb4db6f1f2dbbfdec0d",
+    "typed": null
+  },
+  "iosxr-dhcpv4-relay-profile": {
+    "native_sha256": "55790c2469b9909913dc7bfdc33b10474e9e0da6b7fc37a18677e5c7feb6c44a",
+    "statements": 5,
+    "syntax_sha256": "6a930f20882bff57d2b64f0e0ed747cbd545dd08845894d282985d3aa06088bd",
+    "typed": null
+  },
+  "iosxr-dhcpv4-server-profile": {
+    "native_sha256": "15cbd87e420cad14629799cdf0096092156901aa929411ba459f7dd167c94516",
+    "statements": 5,
+    "syntax_sha256": "96f8e725498b0101edf29a1a6a69bcedb9db4041e91ec1ed658012dd9984a8ca",
+    "typed": null
+  },
+  "iosxr-dhcpv6-relay-profile": {
+    "native_sha256": "08892ef12c015108a8f6c7d3f8ef05b6be9e4583f480f7547e13659ddec9125e",
+    "statements": 5,
+    "syntax_sha256": "00b342bd0fee764f52a6270766fe741bf478db84670a61d83d7c170230a0f856",
+    "typed": null
+  },
+  "iosxr-ecmp-static-next-hops": {
+    "native_sha256": "e8c3e51c4d15de209cf0ced6adef9c04e31521cf5251eb6151af4ae5ec1bddd6",
+    "statements": 4,
+    "syntax_sha256": "e8812f6e99ab8288580ad4049965aad61e6ab6f28406c342eca02587eb590ca4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "next-hop": "192.0.2.2",
+              "prefix": "198.51.100.0/24"
+            },
+            {
+              "next-hop": "192.0.2.3",
+              "prefix": "198.51.100.0/24"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-erspan-gre-tunnel": {
+    "native_sha256": "755b4767387ee5aa1fcff395ace98e85ac11aedcfd2ae64bd955635fa6dd2d58",
+    "statements": 8,
+    "syntax_sha256": "21e93ded46f1624ea3fcb3d44e2236a1e2556774c6a2eca59c25b608a7661241",
     "typed": null
   },
   "iosxr-evpn-advertise-mac": {
@@ -700,6 +875,18 @@
     "native_sha256": "db1468157743ebfc3c510961f1a53eb0b11271f10d0016c9851d8e99c0406079",
     "statements": 5,
     "syntax_sha256": "bf6b65aa6d992539af78e2607b32a12111ff74b984f96d8a3ebd9a49d476438e",
+    "typed": null
+  },
+  "iosxr-gnmi-grpc-agent": {
+    "native_sha256": "15df2b2fbcb706c2631a5d571c7b2a5b9429a0b082285b5dea102c479b2ec814",
+    "statements": 5,
+    "syntax_sha256": "97d226c8c83cf0c6245a9cb2c931c193c815dd570d7cb32e8e66282831c3269c",
+    "typed": null
+  },
+  "iosxr-gre-ipv4-encap": {
+    "native_sha256": "7ab5f24a3cfafbbae9d05db3e18d45cdec593976d2c0f9964e09fe0179ffc3c2",
+    "statements": 5,
+    "syntax_sha256": "ade22787c9a181722e984cbbca13698493f2ff541ff6eb5ce9d2d115afbe8227",
     "typed": null
   },
   "iosxr-hsrp-ipv6-linklocal-global": {
@@ -762,16 +949,40 @@
       }
     }
   },
+  "iosxr-iccp-multichassis-bundle": {
+    "native_sha256": "19db217d733afde6b10122eb6446939d39d848976617f4bd16a4a55283141e52",
+    "statements": 6,
+    "syntax_sha256": "896540eec10646b605575459eedfbfac22ac647bfceb560a501480f356706fac",
+    "typed": null
+  },
+  "iosxr-icmp-rate-limit": {
+    "native_sha256": "ebee2231a0164cc8b7c7561d787e7f1c79039e9e1a39d4f52ad8b9c61e7dcab4",
+    "statements": 1,
+    "syntax_sha256": "ae358dc056f055a12225c6b7b76ad8128b118a7eb58ce53a6fe88f97933bfc7e",
+    "typed": null
+  },
   "iosxr-igmp-group-cap": {
     "native_sha256": "5b569cc8463f8272764a4a0d003abdfb8a4596f8ff57b6256ab0a20e2fdeb24d",
     "statements": 4,
     "syntax_sha256": "bec7678e11e7cf5e5fab06f0d0a55ce746f7e4b9b81260affd465b94084e4694",
     "typed": null
   },
+  "iosxr-igmp-snooping-profile": {
+    "native_sha256": "b0ac2f78fafa88ab38ecd7de599b0b3f3fdb39112ecbae4510b077a0f8ee9c44",
+    "statements": 6,
+    "syntax_sha256": "ddd342acd7064f75bf4e8cf0475a424dd536469669e2db8522ef9b4ad0d612c0",
+    "typed": null
+  },
   "iosxr-igmp-static-group-membership": {
     "native_sha256": "16bf0a9cefc20d67d8a27646e344cdb84d9202eb1891b9c238c861a66e6c6e7d",
     "statements": 3,
     "syntax_sha256": "7e2f9d7b6558f14cc5b5aaa7f92da33d1f80ad4c4ff5f103fcbb0c6ed83e4897",
+    "typed": null
+  },
+  "iosxr-ikev2-profile-outline": {
+    "native_sha256": "49900cf6d2bcad617f21441cc6175f0f9cde7199db59f80f92c4d81cac9c4bc1",
+    "statements": 1,
+    "syntax_sha256": "77da37b5552db198d452646d64014a38fc4d279d1f2196a1f22625ed58dad425",
     "typed": null
   },
   "iosxr-interface-ipv4": {
@@ -801,6 +1012,24 @@
         }
       }
     }
+  },
+  "iosxr-ipsla-icmp-operation": {
+    "native_sha256": "cbe36c457aa0330909c86fc7b74101dd5f7119d8e4cb1023c453a70c58ca6c3f",
+    "statements": 6,
+    "syntax_sha256": "a5a5630064937cfbab1f9bb824a7aa1b934ce1e350827848df0bdfe9d1cb36e1",
+    "typed": null
+  },
+  "iosxr-ipsla-threshold-reaction": {
+    "native_sha256": "fa6b3740abbfb4125a10b24dfce9b6108754b63f78c25b169461ffbbdb482ce3",
+    "statements": 4,
+    "syntax_sha256": "6240f01212850cde084702a12fe36a71e61b0e3e7eaf333d307f3e2e5ec48da0",
+    "typed": null
+  },
+  "iosxr-ipv6-neighbor-discovery-ra": {
+    "native_sha256": "89a3092bb10bc6bef44d12b083f2bcd597b58f1a4de1afa83b8a0fe6dc184ef3",
+    "statements": 3,
+    "syntax_sha256": "3017a16126116924189229f2ffe568573d3d09e6d2a4068524e7f875bb8a47d9",
+    "typed": null
   },
   "iosxr-ipv6-prefix-set": {
     "native_sha256": "42c17885cf13e108fce47d9d5d3487c4595f30bcb8accfb17228f642aff1fe34",
@@ -887,6 +1116,18 @@
     "syntax_sha256": "083c60d91529e68438d733f5c17f3c123925948a883b975f575dd398423ec0b3",
     "typed": null
   },
+  "iosxr-lacp-bundle-policy": {
+    "native_sha256": "3f1ae71c02f29b01f6ae9d806125b87f0ec4a31313805da6c3ba491ac57b39ff",
+    "statements": 5,
+    "syntax_sha256": "52cdc4c3b50e26c377b1817aee97c496f095144321e946a569b5c86a3de9c4c4",
+    "typed": null
+  },
+  "iosxr-local-user-taskgroup": {
+    "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
+    "statements": 3,
+    "syntax_sha256": "eb18d5f5adcd80eb0012d90629de9a79a762011de89537b0822b36174632df96",
+    "typed": null
+  },
   "iosxr-logging-host": {
     "native_sha256": "4b3c2ad28bcb10b2e10f7e749005e9bae61d6db398ad183bbeda89df975f9802",
     "statements": 2,
@@ -935,6 +1176,18 @@
         }
       }
     }
+  },
+  "iosxr-lpts-control-plane-flow": {
+    "native_sha256": "ead6024cec0b80a1ae680829b7a4d9c81c63a280c6cc7fdd648ede98f2134dc1",
+    "statements": 2,
+    "syntax_sha256": "bd5338f261628d785b8584c089e02417fb01f0b51ef3763834220a247e1aa97c",
+    "typed": null
+  },
+  "iosxr-mac-acl-interface": {
+    "native_sha256": "66bb0fbdd8225283a2b9e2e23fe617c2c76bafe215d3d23c352eb862f22bd2d8",
+    "statements": 3,
+    "syntax_sha256": "d97dfa349c0ae08192f54b498dae7d211d4b22c08eec63377c412290d587ff39",
+    "typed": null
   },
   "iosxr-macsec-fallback-chain": {
     "native_sha256": "646a6bb884351f9448a72ef128f10525fa51ae036ce48bcd247f0babeac78671",
@@ -1011,6 +1264,29 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "iosxr-mgmt-vrf-interface": {
+    "native_sha256": "a0903ba24c6d007f65ed5df1f13456dd9421766385b9111b1247a8dce21ddd56",
+    "statements": 3,
+    "syntax_sha256": "3a7ff69fd237e798d7164fa2508c87b3c2560d701b76655d0383f1022c2a6e40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/24"
+                ],
+                "name": "MgmtEth0/RP0/CPU0/0",
+                "vrf": "LAB-MGMT"
+              },
+              "name": "MgmtEth0/RP0/CPU0/0"
+            }
+          ]
         }
       }
     }
@@ -1105,6 +1381,12 @@
     "syntax_sha256": "658e43c733b90d9acfcfd614880586c62fd12a4f9839c3bf06b74cc59e31d805",
     "typed": null
   },
+  "iosxr-netconf-ssh-agent": {
+    "native_sha256": "f4da7ee047c8b87e955cd1a9c8c79aae40e1ef299026d59d82bcb76bc4265504",
+    "statements": 2,
+    "syntax_sha256": "754972b9c22b1f0cf323330748e4baa63457dfafbc8dcbc298de5bf8b4ab9461",
+    "typed": null
+  },
   "iosxr-netflow-exporter-sampler": {
     "native_sha256": "ce1840610507daf808414ebe44cbc521f6802a5230e4c88096be7581ae88f934",
     "statements": 7,
@@ -1172,6 +1454,36 @@
       }
     }
   },
+  "iosxr-ospf-fast-reroute-lfa": {
+    "native_sha256": "612272e303cb7af82c4404e9e85328f30d0730b007bd9e2f8fe3c93d29c7a63d",
+    "statements": 4,
+    "syntax_sha256": "04c7d09d363f3f5346d58be75d0d98facc76c572da0aded6753bb1142850e7f0",
+    "typed": null
+  },
+  "iosxr-ospf-redistribute-connected": {
+    "native_sha256": "c0af5ea9cdc7e95c6f52f8c6b1b0b35b5771806c9f02c1af8fb50986d66ded3e",
+    "statements": 2,
+    "syntax_sha256": "e4b49941d35945968096b025c92659ec3f4d2c3166c99b9a74f86f3b2d13c71d",
+    "typed": null
+  },
+  "iosxr-ospf-spf-throttle": {
+    "native_sha256": "8d7cf991035d255db07f791a3e5e34af31b6826cd1b8a765efafd6dd836c0be0",
+    "statements": 2,
+    "syntax_sha256": "f8feeb2547e6779b9588b1ed8728d62a74fd1fc6d879ee8fe2299b09ccd9e71d",
+    "typed": null
+  },
+  "iosxr-ospfv3-area-interface": {
+    "native_sha256": "4aa3fa31e24b929d5cc97725883d492dd2e8ae2bdf9f0de44d06478f659b191f",
+    "statements": 4,
+    "syntax_sha256": "b10dfdea7e01c8e75ed76647f7a759fa3189daca53b05e9bfe604a6d8c4b20bf",
+    "typed": null
+  },
+  "iosxr-pbr-interface-route-policy": {
+    "native_sha256": "293bfe1e1f884245fe6a92fee462eb30008e4ac5222745d010b360307c8f30b6",
+    "statements": 12,
+    "syntax_sha256": "99e76cd2c4a00e823babaf31b982f47ec2648eabfc39bbaa70c175df3f2c36bf",
+    "typed": null
+  },
   "iosxr-pim-interface-dr-priority": {
     "native_sha256": "d860cb65e4a0409c3e32931b1c369894dbae0a1a27633866992fe3deb227fd02",
     "statements": 5,
@@ -1188,6 +1500,12 @@
     "native_sha256": "0aa24005e91be3da1df182f3deff738b090963da7ac2fab14b494e755ec2319a",
     "statements": 5,
     "syntax_sha256": "11f6f02aeeebbbdf275bff0428018ce0365c32f951d9905e716b0584e84c2b99",
+    "typed": null
+  },
+  "iosxr-pppoe-access-dynamic-template": {
+    "native_sha256": "056bb90ac5489ab3e468cba73f6459f537cf939eaeb70a5204b2a785fcb509c3",
+    "statements": 2,
+    "syntax_sha256": "4b68b446035e51724d89f98189bd1092b09a1be2c605f09e3ff94a53ac4cb1a9",
     "typed": null
   },
   "iosxr-prefix-set": {
@@ -1217,16 +1535,40 @@
       }
     }
   },
+  "iosxr-qinq-efp-subinterface": {
+    "native_sha256": "0c86178c30dd6a6ac5c0dc66abe87ce76829317a31a74108bb98a5eff0fe2877",
+    "statements": 3,
+    "syntax_sha256": "a12e3abb23ad6648e3bcc21d83b19a8f034e3d7ba03f342bc14ccc7e62721f98",
+    "typed": null
+  },
   "iosxr-qos-egress-shape-policy-map": {
     "native_sha256": "fe91ceaed2fd88cccba1a6cb312af3e776a9402661e8dddaae73b8cc031cc31b",
     "statements": 5,
     "syntax_sha256": "4fda28650ad1391ec0586f689ee98808ecdcdfdd15b87316fd636d1534bdeb7b",
     "typed": null
   },
+  "iosxr-qos-marking-class-policy": {
+    "native_sha256": "2069fe118fea49c093cb88c6e3733fdf8632bb6854935d476888d97570004c67",
+    "statements": 5,
+    "syntax_sha256": "88259476c89ad02801364981691da952b0fffde66a5822d3e44a9902629f380c",
+    "typed": null
+  },
+  "iosxr-qos-police-policy": {
+    "native_sha256": "ee3cbf1407ca2221cad09b8794ad672c85692336c511e8876f3fb1693a7c0c94",
+    "statements": 5,
+    "syntax_sha256": "31faf7536118bf3e3b86ccbcad887e9fa8a3415ef0749bbcdcf29641ec7010c9",
+    "typed": null
+  },
   "iosxr-qos-policy-map": {
     "native_sha256": "f52bf7a9e61bbc1f72fcc47e8220b25bae549bef0f68b066047c91bb1064cf7f",
     "statements": 9,
     "syntax_sha256": "bdd1eafd40134abf16b70ebb30d9bcf8aa716a7cdf991f5fb9d43fcddb81694d",
+    "typed": null
+  },
+  "iosxr-radius-server-group": {
+    "native_sha256": "c795d65b7d6de19315b489296098a01081a07f6a02ed27847e6be40dc10d162d",
+    "statements": 3,
+    "syntax_sha256": "5435f40de5236e3aee5b00ffe1c85141c15dca9519c8ea235f376f7be9f23c49",
     "typed": null
   },
   "iosxr-replace-delimiters": {
@@ -1265,6 +1607,12 @@
         }
       }
     }
+  },
+  "iosxr-rip-v2-interface": {
+    "native_sha256": "2091e778087680e6ca45573d44abf2967946b25910f1fdedc14f181ee2dd07f8",
+    "statements": 4,
+    "syntax_sha256": "d0f6c7f1540527a33dac7e38fb233a4c037ae618629e4f6653acf55db4113376",
+    "typed": null
   },
   "iosxr-route-policy": {
     "native_sha256": "fb48522e2e430eedaf335b4fcfe0b70c54e71ac9e677ae64fafe16bb2d4a78b6",
@@ -1305,10 +1653,46 @@
       }
     }
   },
+  "iosxr-routed-ethernet-loopback": {
+    "native_sha256": "dd26ad1c084851cf6e580fecdde3007653b49a2953be36a4a45d94d2e762d26c",
+    "statements": 4,
+    "syntax_sha256": "2b4988999cb682b828c63de0e1a0a1eddfa0ee72a857b355e8e23500568e228d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/31"
+                ],
+                "description": "LAB routed uplink",
+                "enabled": true,
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-sflow-sampler": {
+    "native_sha256": "88baddf8afe5f058a024f6e26e54a7d6448d1f9d9a8d931108a82f0fe882b407",
+    "statements": 22,
+    "syntax_sha256": "5ca1d758f46927c4d755e13dafbcb5a667e4fb87d2bbfcb65505e74f03e6a8bf",
+    "typed": null
+  },
   "iosxr-snmp-server-community": {
     "native_sha256": "ff16347c1363df744647a513d484af81adc2ea2b6f930a87474462d6b8df90f5",
     "statements": 2,
     "syntax_sha256": "953b19ac8ff2a80e1637840dc3be5a4b2187533a52e7baec1438825976059678",
+    "typed": null
+  },
+  "iosxr-span-to-file-capture": {
+    "native_sha256": "89f36c26735138c51f61ae2cc0be76f28a3da5d7899fd6662ae4e536d2541e07",
+    "statements": 4,
+    "syntax_sha256": "d50007417a2b7da57185b6f87a9c843d6848a3627397b1eb7b75482be33e561c",
     "typed": null
   },
   "iosxr-sr-mapping-server-prefix-sid": {
@@ -1375,6 +1759,18 @@
     "native_sha256": "bbe25342237acbac5ed401df08fead5216eb561f0cdc3ea7b1dbafb8a898a262",
     "statements": 8,
     "syntax_sha256": "721dc1787f99def5c8956d8f394a6a800ad961dbce11b42ed974e6a99c43ad37",
+    "typed": null
+  },
+  "iosxr-storm-control-broadcast": {
+    "native_sha256": "4102ffeb5365fedce32c7b14ff07355198d3dcddab8d981b24edaac3d4df50e3",
+    "statements": 5,
+    "syntax_sha256": "f3bd664e463b0a91e9fd72c1ee15b94c625dc43903a04d2b5401ad8a79b341b5",
+    "typed": null
+  },
+  "iosxr-stp-bridge-domain-protection": {
+    "native_sha256": "7d6b5bcecc343d7ff2abebb37ce09c07dc7cce6c8016d0ade19afbca0f0bf902",
+    "statements": 6,
+    "syntax_sha256": "f0db98d99e1a1fd5a75b8e0228c38b838d4ec4cbc658e043cd6d754c1cfe28b3",
     "typed": null
   },
   "iosxr-subinterface-dot1q": {
@@ -1551,6 +1947,12 @@
       }
     }
   },
+  "iosxr-tacacs-server-group": {
+    "native_sha256": "4cc289791ab94f4f44ab09c7847c69b15ca9a82108ee8d352cc444ddd912ed71",
+    "statements": 3,
+    "syntax_sha256": "feefbbee041a7747f55427bd502d05eb3fc23fe09d68cf67632269717f30b455",
+    "typed": null
+  },
   "iosxr-telemetry-destination": {
     "native_sha256": "0d97cdfac068abf7e81adc3de3840ea925d65c88b03ed8c792658527ffed393b",
     "statements": 6,
@@ -1575,6 +1977,18 @@
     "syntax_sha256": "82be74f3c6f30e2ca48538c80a9fca8d6237bb96ee7fd14a180a1db81c817cfd",
     "typed": null
   },
+  "iosxr-tls-trustpoint-skeleton": {
+    "native_sha256": "c735d3297596cc2090dc49476c34fadb47257ffcd0c197387a30cd65cf62535d",
+    "statements": 3,
+    "syntax_sha256": "b5a6579c9e2d7d6234cdbcb212ac8e0c5bf6c3cda9955cee3ff219fa4335359f",
+    "typed": null
+  },
+  "iosxr-trunk-vlan-bridge-efp": {
+    "native_sha256": "4b54bcb90eeaf2d1287e65de91b8bff450debc7f940446da1b671e66dd05df17",
+    "statements": 6,
+    "syntax_sha256": "ece08272ec1cd949cc30c58f5c9580d8d062e27c4ff63fa8b8a5ae72e607458b",
+    "typed": null
+  },
   "iosxr-unconditional-local-preference": {
     "native_sha256": "35402f6d6ce7eea1975149b2ca4f76582d2f60fe1066923a981f868e2a3a41a2",
     "statements": 4,
@@ -1591,6 +2005,12 @@
         }
       }
     }
+  },
+  "iosxr-urpf-loose-interface": {
+    "native_sha256": "e43311d9d78d8e9ffe67da2b6a7b3fca5654d47040ede9d1a37c85d98f31336a",
+    "statements": 2,
+    "syntax_sha256": "631804c13f85b5f015a3a839166f1a0ba482faabb7646e4fe80aeba6bdeee300",
+    "typed": null
   },
   "iosxr-v4-destination-local-preference": {
     "native_sha256": "52ab2f4149e06b966932e59d58637a34fccc3241ecd17b6ad8b268031d9b189b",
@@ -1860,5 +2280,11 @@
         }
       }
     }
+  },
+  "iosxr-vxlan-l2-gateway": {
+    "native_sha256": "57a26c9decba8899d44b40f6362a7ba0e9b1c3ffb38811c5eade566f2f5d648a",
+    "statements": 5,
+    "syntax_sha256": "9c6fc66e7c78c5ca19174c7185ff85bf5e242088e5550fc402e9fc898776f003",
+    "typed": null
   }
 }

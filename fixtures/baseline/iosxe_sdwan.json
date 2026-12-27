@@ -671,7 +671,40 @@
     "native_sha256": "0ee166661bd8ecc0075b8fcc89b414df96b795edd173691d29d6941fc49c60bb",
     "statements": 3,
     "syntax_sha256": "d8e9bbf25f6d1a403d8e8da639f726d5c5e250058f11567b60db08654880e875",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "_64513_"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "as-path",
+              "name": "15",
+              "profile": "iosxe_sdwan"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-PEER",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-as-path": "15",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-bgp-neighbor-ipv4-basic": {
     "native_sha256": "13470de80a6734efb185fb28e6c4c038bd09a4b610e569969c3f03d29ee20ea0",
@@ -1022,13 +1055,56 @@
     "native_sha256": "275272fb56067b8030a89ced348d0c0722b6867a13e57a506a47a755c15bf006",
     "statements": 1,
     "syntax_sha256": "8af0506df5da5ba3660b6f1cace9643a2067bb8658ef34fda54474bdb0995f44",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "64512:25",
+                    "64512:26"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-EXPORT",
+              "profile": "iosxe_sdwan"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-community-deny": {
     "native_sha256": "4d6cb735e7dbfa28516fa996996d0defab82cd626bd221293afde7b253f46042",
     "statements": 1,
     "syntax_sha256": "63045ee0bbfadced8a68c47741888225c9333b1f2eee0d316373307fd4718b2c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "no-export"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "LAB-BLOCK",
+              "profile": "iosxe_sdwan"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-confirm-20": {
     "native_sha256": "faa873335f016fcf55b02443a84a3f15602da19c1909e99543b79df4a0f21182",

@@ -1401,6 +1401,159 @@
       }
     }
   },
+  "iosxe-numbered-community-legacy": {
+    "native_sha256": "2b36ed4b0324ad8c22a336372c81ee94bcb9e6b05a8268c98fd46bcec88f2715",
+    "statements": 1,
+    "syntax_sha256": "ca9df52bb415bedcd3d6667200a5edcda7b1b15247a01a52a81be9a3ce2bb833",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "425984001"
+                  ],
+                  "position": 1
+                }
+              ],
+              "kind": "community",
+              "name": "20",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-numbered-community-pairs": {
+    "native_sha256": "ab996d1d8807a0aa82878aa3f57c3cc6eb400c8b9cd16870f8e7ef04bc740b2b",
+    "statements": 4,
+    "syntax_sha256": "12dcf769b5e93d4604b443c87644f8a771afdfcd712cdaf592215d1e39283267",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "64512:25"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    "internet"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "community",
+              "name": "10",
+              "profile": "iosxe"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-community": "10",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ordered-as-local": {
+    "native_sha256": "a9dc6ee9cb2fb5a3ba03997ab00eca606fc57e9f1a312f4be794998ac88de895",
+    "statements": 2,
+    "syntax_sha256": "d7accce416738189a69d66901401d9cf16ad281ed5750b4ebf60e45df7c7574e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "permit",
+                  "member": [
+                    "^$"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    "^64513$"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "as-path",
+              "name": "21",
+              "profile": "iosxe"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ordered-as-transit": {
+    "native_sha256": "2b548e9f858886d66ed7bf873f18d4699267d3e64b04c354f84fcc6c8b4c970e",
+    "statements": 4,
+    "syntax_sha256": "b5595e959ce955adc1fdd69c55af609364c8fdb13f252d2cafeacab089d940cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "bgp-filter": [
+            {
+              "filter-rule": [
+                {
+                  "action": "deny",
+                  "member": [
+                    "_64514_"
+                  ],
+                  "position": 1
+                },
+                {
+                  "action": "permit",
+                  "member": [
+                    ".*"
+                  ],
+                  "position": 2
+                }
+              ],
+              "kind": "as-path",
+              "name": "20",
+              "profile": "iosxe"
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-TRANSIT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-as-path": "20",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-ospf-network-type": {
     "native_sha256": "874564379abd46512f73c637ce19ab5e07c8b53766ec2535124169bad596e525",
     "statements": 4,
