@@ -25,6 +25,7 @@ from . import (
     sonic_frr,
     sonic_qos,
     sonic_routes,
+    sonic_services,
     sonic_vrrp,
     sonic_vxlan,
     voice,
@@ -321,7 +322,9 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos):
+def _sonic(
+    system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos, services
+):
     result = sonic_qos.render(qos)
     result.update(sonic_vrrp.render(routing.get("sonic-vrrp", [])))
     result.update(sonic_frr.render(routing.get("sonic-frr", {})))
@@ -395,6 +398,7 @@ def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, ov
             ),
         )
         result = sonic_vxlan.render(typed, result)
+    result = sonic_services.render(sonic_services.from_candidate(services), result)
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -556,6 +560,7 @@ def translate(platform, candidate):
             filters,
             device.get("overlays", {}),
             device.get("sonic-qos", {}),
+            device.get("sonic-services", {}),
         )
     elif platform == "vyos":
         result = "".join(

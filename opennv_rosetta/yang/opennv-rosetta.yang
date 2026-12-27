@@ -549,6 +549,24 @@ module opennv-rosetta {
         }
       }
     }
+    container sonic-services {
+      list policer {
+        key "name";
+        leaf name { type string { length "1..128"; pattern '[A-Za-z][A-Za-z0-9_.:-]*'; } }
+        leaf meter-type { type enumeration { enum bytes; enum packets; } mandatory true; }
+        leaf mode { type enumeration { enum sr_tcm; enum tr_tcm; enum storm; } mandatory true; }
+        leaf cir { type uint64; }
+        leaf cbs { type uint64; }
+        leaf pir { type uint64; }
+        leaf pbs { type uint64; }
+        leaf color { type enumeration { enum aware; enum blind; } }
+        leaf green-packet-action { type enumeration { enum drop; enum forward; enum copy; enum copy_cancel; enum trap; enum log; enum deny; enum transit; } }
+        leaf yellow-packet-action { type enumeration { enum drop; enum forward; enum copy; enum copy_cancel; enum trap; enum log; enum deny; enum transit; } }
+        leaf red-packet-action { type enumeration { enum drop; enum forward; enum copy; enum copy_cancel; enum trap; enum log; enum deny; enum transit; } }
+      }
+      leaf rest-server-port { type uint16 { range "1..65535"; } }
+      leaf timezone { type string { length "1..128"; } }
+    }
     container sonic-qos {
       description "Explicit SONiC CONFIG_DB classification and queue mappings.";
       list qos-map {

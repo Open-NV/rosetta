@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [139](../fixtures/typed/nxos.json) | [207](../fixtures/research/nxos.json) | 83 | 0 | 132 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [188](../fixtures/research/iosxr.json) | 36 | 26 | 123 |
 | eos | [118](../fixtures/typed/eos.json) | [171](../fixtures/research/eos.json) | 54 | 0 | 136 |
-| sonic | [91](../fixtures/typed/sonic.json) | [179](../fixtures/research/sonic.json) | 99 | 0 | 101 |
+| sonic | [91](../fixtures/typed/sonic.json) | [179](../fixtures/research/sonic.json) | 102 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [177](../fixtures/research/vyos.json) | 51 | 0 | 132 |
 
 ## ios
@@ -1280,10 +1280,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-frr-igmp-v3 | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 | sonic-frr-igmp-disable | igmp-and-mld | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) |
 | sonic-acl-portchannel-binding | acl-bindings | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-policer-bytes-sr-tcm-profile | policing | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-policer-bytes-sr-tcm-profile | policing | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-vrrp-ipv4-configdb | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
-| sonic-restconf-listener-port | restconf | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/Management%20Framework.md) |
-| sonic-clock-timezone-configdb | clock | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/OpenConfig_System.md) |
+| sonic-restconf-listener-port | restconf | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/Management%20Framework.md) |
+| sonic-clock-timezone-configdb | clock | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/OpenConfig_System.md) |
 | sonic-vrrp-dual-vip-v2 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
 | sonic-vrrp-dual-vip-v6 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |
 | sonic-vrrp-portchannel-v3 | fhrp-vrrp | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vrrp/VRRP_Adaptation_HLD.md) |

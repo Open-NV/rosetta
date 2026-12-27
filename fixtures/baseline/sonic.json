@@ -538,7 +538,13 @@
     "native_sha256": "0ba0ad8bfa8ee23e0f19ea21e7059d7b28fa528db5c70b6463c7e8690f64855d",
     "statements": 1,
     "syntax_sha256": "169cc1dcf87d793b67ed8b3085df1d648910d1e266d38e1a6b6b773647f9aa22",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-services": {
+          "timezone": "Etc/UTC"
+        }
+      }
+    }
   },
   "sonic-crm-route-limits": {
     "native_sha256": "b6b00cf7d1e60fd49cc01bf5e69fbcc6c7ae111ecf3b8b8871620182b001110a",
@@ -1902,7 +1908,25 @@
     "native_sha256": "c5ad5417f71a7f417d7bb7275204b691133e48f96b93b0a371c358aa341e5d39",
     "statements": 1,
     "syntax_sha256": "ed6ffe138ccd275df69aa181e8eecdd37fb514abd6acfa220f5f2c6462263e5c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-services": {
+          "policer": [
+            {
+              "cbs": "1000000",
+              "cir": "1000000",
+              "color": "blind",
+              "green-packet-action": "forward",
+              "meter-type": "bytes",
+              "mode": "sr_tcm",
+              "name": "LAB_BYTES_POLICER",
+              "red-packet-action": "drop",
+              "yellow-packet-action": "drop"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-policy-aspath": {
     "native_sha256": "3d767cc7c8a0a90d28c6dcafa977eed4cd5bab42400c42cb45ffd383a844a8f0",
@@ -2292,7 +2316,13 @@
     "native_sha256": "f3d613a651d4af0a53934b4b40851d4d256fd189a82ae06aa233310575684ffc",
     "statements": 1,
     "syntax_sha256": "908def6ae5a11159159baa8edf77d335c2622444b9514a2d0758395c369a0e32",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-services": {
+          "rest-server-port": 8443
+        }
+      }
+    }
   },
   "sonic-route-map-deny-statement": {
     "native_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c",

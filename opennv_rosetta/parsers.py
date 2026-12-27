@@ -24,6 +24,7 @@ from . import (
     sonic_frr,
     sonic_qos,
     sonic_routes,
+    sonic_services,
     sonic_vrrp,
     sonic_vxlan,
     voice,
@@ -92,6 +93,7 @@ class Projection:
     frr: dict = field(default_factory=dict)
     qos: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
+    sonic_services_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
 
@@ -314,6 +316,11 @@ class Projection:
         ):
             profile = sonic_vxlan.parse(json.dumps(self.sonic_vxlan_db))
             device.setdefault("overlays", {})["vxlan"] = sonic_vxlan.to_candidate(profile)
+        if self.sonic_services_db:
+            profile = sonic_services.parse(json.dumps(self.sonic_services_db))
+            candidate = sonic_services.to_candidate(profile)
+            if candidate:
+                device["sonic-services"] = candidate
         if self.routes:
             device["routing"] = {"static-route": self.routes}
         if telephony := self.telephony.data(self.platform):
@@ -836,6 +843,11 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table in {"POLICER", "REST_SERVER", "DEVICE_METADATA"}:
+            self.sonic_services_db.setdefault(table, {})[key] = dict(fields)
+            if table == "DEVICE_METADATA" and key == "localhost" and "hostname" in fields:
+                assign(self.system, "hostname", fields["hostname"])
+            return True
         if table == "BMP":
             return self.monitoring.sonic(key, fields)
         if table in sonic_vrrp.TABLES:
@@ -869,9 +881,7 @@ class Projection:
             return self.maps.sonic(key, fields)
         if table == "PREFIX_LIST":
             return self.routing_policy.sonic(key, fields)
-        if table == "DEVICE_METADATA" and key == "localhost" and set(fields) == {"hostname"}:
-            assign(self.system, "hostname", fields["hostname"])
-        elif table == "NTP_SERVER" and set(fields) <= {
+        if table == "NTP_SERVER" and set(fields) <= {
             "server_address",
             "admin_state",
             "version",
