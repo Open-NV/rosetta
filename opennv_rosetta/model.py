@@ -11,6 +11,7 @@ from pathlib import Path
 from yangson.datamodel import DataModel
 from yangson.enumerations import ContentType
 from yangson.exceptions import YangsonException
+from yangson.schemanode import ListNode
 
 ROOT = "opennv-rosetta:device"
 PLATFORMS = ("ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "sonic", "vyos")
@@ -358,6 +359,19 @@ KEYS = {
 }
 
 
+@lru_cache(maxsize=1)
+def ordered_lists():
+    """Honor explicit list order in the same schema used by validate()."""
+
+    def walk(node):
+        if isinstance(node, ListNode) and node.user_ordered:
+            yield node.name
+        for child in getattr(node, "children", ()):
+            yield from walk(child)
+
+    return frozenset(walk(datamodel().schema))
+
+
 def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
@@ -394,6 +408,11 @@ def merge(candidate, running):
             for field, value in new.items():
                 result[field] = overlay(old[field], value, field) if field in old else value
             return result
+        if isinstance(new, list) and (not new or not isinstance(new[0], dict)):
+            # Leaf-lists replace atomically, even when a different subtree
+            # declares a keyed list with the same short name.
+            if new or not old or not isinstance(old[0], dict):
+                return new
         if isinstance(new, list) and member in KEYS:
 
             def key(row):
@@ -403,6 +422,12 @@ def merge(candidate, running):
             for row in new:
                 k = key(row)
                 index[k] = overlay(index.get(k, {}), row)
+            if member in ordered_lists():
+                # Overlay keeps omitted rows in place, appending new keys. Refuse
+                # any requested ordering this operation cannot represent.
+                supplied = {key(row): None for row in new}
+                if [k for k in index if k in supplied] != list(supplied):
+                    raise ConfigError("Cannot reorder a user-ordered list with merge")
             return list(index.values())
         return new
 

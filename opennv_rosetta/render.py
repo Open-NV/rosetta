@@ -44,7 +44,7 @@ from .bgp import (
 from .instances import instances, render_vrf_routes
 from .macsec import check_binding_interface, policy_lines
 from .macsec import lines as macsec_lines
-from .model import KEYS, PLATFORMS, ROOT, ConfigError, validate
+from .model import KEYS, PLATFORMS, ROOT, ConfigError, ordered_lists, validate
 from .parsers import parse
 from .switching import SWITCHES, trunk_commands
 
@@ -492,6 +492,12 @@ def _merge_relay_cli(base, fragment):
 def normalized(data, field=None):
     if isinstance(data, dict):
         return {k: normalized(v, k) for k, v in data.items()}
+    # A leaf-list can share a name with a keyed list in another container
+    # (community member strings vs VLAN member rows).
+    if isinstance(data, list) and (not data or not isinstance(data[0], dict)):
+        return data
+    if isinstance(data, list) and field in ordered_lists():
+        return [normalized(row) for row in data]
     if isinstance(data, list) and field in KEYS:
         return {tuple(row[k] for k in KEYS[field]): normalized(row) for row in data}
     return data
