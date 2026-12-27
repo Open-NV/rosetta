@@ -1286,5 +1286,12 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/nat/nat44.html",
     "assumption": "Hairpin NAT on one inside subnet. Destination and source use separate rule namespaces. Assume eth2 is the client and server LAN, the gateway supports masquerade, return traffic uses this router and firewall policy permits the flow. Check packet tracing for unintended SNAT of direct traffic.",
     "native": "set nat destination rule 151 inbound-interface name eth2\nset nat destination rule 151 destination address 198.51.100.44\nset nat destination rule 151 destination port 443\nset nat destination rule 151 protocol tcp\nset nat destination rule 151 translation address 192.0.2.44\nset nat source rule 151 outbound-interface name eth2\nset nat source rule 151 source address 192.0.2.0/24\nset nat source rule 151 destination address 192.0.2.44\nset nat source rule 151 destination port 443\nset nat source rule 151 protocol tcp\nset nat source rule 151 translation address masquerade\n"
+  },
+  {
+    "id": "vyos-operator-show-membership",
+    "feature": "local-users-and-rbac",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "Pinned command tree permits multiple command subtrees and group memberships. This is an offline policy fragment for an existing synthetic operator. Verify actual allowed subcommands and session restrictions separately.",
+    "native": "set system login operator-group OBSERVE command-policy allow 'show interfaces'\nset system login operator-group OBSERVE command-policy allow 'show ip route'\nset system login user netops operator group OBSERVE\n"
   }
 ]

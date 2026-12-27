@@ -1585,7 +1585,20 @@
     "native_sha256": "cec9b93d351fc7609e35f6d5386f478e12c434acd3910e477a1e97c390009073",
     "statements": 1,
     "syntax_sha256": "13914c0f92caf27367c75377d951b68e1fce86883e31f5041f9a939cc40d29f5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "account-privilege": [
+            {
+              "name": "lab-operator",
+              "privilege": 5,
+              "role": "network-operator"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-logging": {
     "native_sha256": "ae13f7945554184ee790b9586cf6c141b3c9ccac3e008b991c1fcd7e1751fda0",

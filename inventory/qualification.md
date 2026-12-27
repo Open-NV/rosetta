@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 180 | 29 | 30 | 84 | 66 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 103 | 71 | 0 | 0 | 0 | 0 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 63 | 74 | 65 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 94 | 63 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 104 | 45 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 171 | 18 | 23 | 91 | 57 | 27 | 6 | 0 | 9 |
+| [ios](platforms/ios.md) | 180 | 29 | 30 | 83 | 67 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 186 | 12 | 12 | 102 | 72 | 0 | 0 | 0 | 0 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 62 | 74 | 66 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 174 | 15 | 17 | 93 | 64 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 175 | 25 | 26 | 103 | 46 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 171 | 18 | 23 | 90 | 58 | 27 | 6 | 0 | 9 |
 | [sonic](platforms/sonic.md) | 166 | 38 | 56 | 49 | 61 | 89 | 0 | 0 | 5 |
-| [vyos](platforms/vyos.md) | 163 | 20 | 24 | 90 | 49 | 29 | 0 | 1 | 1 |
-| Total | 1417 | 206 | 251 | 689 | 477 | 145 | 6 | 1 | 15 |
+| [vyos](platforms/vyos.md) | 163 | 20 | 24 | 89 | 50 | 29 | 0 | 1 | 1 |
+| Total | 1417 | 206 | 250 | 683 | 484 | 145 | 6 | 1 | 15 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

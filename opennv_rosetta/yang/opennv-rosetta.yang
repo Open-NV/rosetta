@@ -159,6 +159,50 @@ module opennv-rosetta {
     leaf last { type uint16; }
   }
   container device {
+    container local-access {
+      presence "Offline authorization metadata. Credentials are excluded.";
+      leaf profile { type cli-profile; mandatory true; }
+      list account-privilege {
+        key name;
+        leaf name { type identifier; }
+        leaf privilege { type uint8 { range "0..15"; } mandatory true; }
+        leaf role { type identifier; }
+      }
+      list nxos-role {
+        key name;
+        leaf name { type identifier; }
+        list role-rule {
+          key sequence;
+          min-elements 1;
+          max-elements 256;
+          leaf sequence { type uint16 { range "1..256"; } }
+          leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          leaf access { type enumeration { enum read; enum read-write; } mandatory true; }
+          leaf scope { type enumeration { enum feature; enum feature-group; } mandatory true; }
+          leaf target { type identifier; mandatory true; }
+        }
+      }
+      list xr-task-group {
+        key name;
+        leaf name { type identifier; }
+        list permission {
+          key "operation task";
+          min-elements 1;
+          leaf operation { type enumeration { enum read; enum write; enum execute; enum debug; } }
+          leaf task { type identifier; }
+        }
+      }
+      list operator-group {
+        key name;
+        leaf name { type identifier; }
+        leaf-list allow { type string { length "1..650"; } min-elements 1; }
+      }
+      list operator-membership {
+        key name;
+        leaf name { type identifier; }
+        leaf-list group { type identifier; min-elements 1; }
+      }
+    }
     container aaa-servers {
       description "Non-secret RADIUS and TACACS+ server endpoints and groups; excludes AAA access policy.";
       list server {

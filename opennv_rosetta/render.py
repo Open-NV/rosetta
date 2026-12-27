@@ -19,6 +19,7 @@ from . import (
     fhrp,
     filter_native,
     isis,
+    local_access,
     management,
     nat44,
     neighbor_discovery,
@@ -654,6 +655,8 @@ def translate(platform, candidate):
             )
         else:
             result += "".join(line + "\n" for line in nat44.lines(translation))
+    if access := device.get("local-access"):
+        result = local_access.render(platform, access) + result
     if aaa := device.get("aaa-servers"):
         aaa_native = aaa_servers.render(platform, aaa)
         if platform == "sonic":

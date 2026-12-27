@@ -1489,5 +1489,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418",
     "assumption": "Nexus 9000 NX-OS 10.6(x). LAB-RX is a preexisting, separately reviewed ACL. Select only an ingress source on a supported line card. Keep the session shut. Check hardware filtering and control-plane rate limits with a synthetic packet trace on an isolated switch.",
     "native": "monitor session 10 shut\nmonitor session 10\n source interface ethernet 1/16 rx\n destination interface sup-eth0\n filter access-group LAB-RX\n"
+  },
+  {
+    "id": "nxos-rbac-feature-group-order",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html",
+    "assumption": "NX-OS 9.2 processes larger rule numbers first. Feature membership and the resulting authorization must be confirmed against the selected image. No account is attached.",
+    "native": "role name LAB-OBSERVE\n rule 3 permit read feature router-bgp\n rule 4 deny read-write feature-group L3\n"
   }
 ]

@@ -56,6 +56,11 @@ def check_references(
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
 
+    access = device.get("local-access", {})
+    groups = {r["name"] for r in access.get("operator-group", [])}
+    for index, user in enumerate(access.get("operator-membership", []), 1):
+        ref("operator-group", index, set(user["group"]) <= groups)
+
     bfd = routing.get("bfd", {}).get("setting", [])
     profiles = {r["name"] for r in bfd if r["kind"] == "named-profile"}
     for index, row in enumerate(bfd, 1):

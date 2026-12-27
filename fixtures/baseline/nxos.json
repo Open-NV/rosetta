@@ -2889,7 +2889,60 @@
     "native_sha256": "55bc45a95e95ed74a3ce8a3a7d0e791731cdb23eb5ef8728cad8b0ee02b35858",
     "statements": 2,
     "syntax_sha256": "50721016f928b6dfc0926982c8453740d458d376d3719e7235e5bccea6d208a6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "nxos-role": [
+            {
+              "name": "LAB-BGP-READ",
+              "role-rule": [
+                {
+                  "access": "read",
+                  "action": "permit",
+                  "scope": "feature",
+                  "sequence": 15,
+                  "target": "router-bgp"
+                }
+              ]
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-rbac-feature-group-order": {
+    "native_sha256": "f0f799dc2bf01bb6484f8734482884972f3650a0c623ad97bd99b9a93e6d2fa8",
+    "statements": 3,
+    "syntax_sha256": "05d5bea6d476facec0e47795d329e028e0a661cb597a9bb6a7723341da9c453b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "nxos-role": [
+            {
+              "name": "LAB-OBSERVE",
+              "role-rule": [
+                {
+                  "access": "read",
+                  "action": "permit",
+                  "scope": "feature",
+                  "sequence": 3,
+                  "target": "router-bgp"
+                },
+                {
+                  "access": "read-write",
+                  "action": "deny",
+                  "scope": "feature-group",
+                  "sequence": 4,
+                  "target": "L3"
+                }
+              ]
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-restconf-agent": {
     "native_sha256": "eea327d95a1a7238fe61f3c2e94d5b6141286aabff11f2910d07f31eec9396bf",

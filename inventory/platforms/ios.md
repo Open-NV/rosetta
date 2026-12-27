@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **150** have primary examples, **65** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **150** have primary examples, **66** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -34,7 +34,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PTP and SyncE | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L138) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L906) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Inspect 2](../../fixtures/research/ios.json#L913) | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L920) | Privilege, groups, command roles, password references and SSH keys |
+| Local users and RBAC | V | — | — | [Strict 1](../../fixtures/research/ios.json#L920) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | [documented 2](#source-2) | — | [Inspect 2](../../fixtures/research/ios.json#L927) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [documented 2](#source-2) | — | [Inspect 1](../../fixtures/research/ios.json#L143) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 2](#source-2) | — | [Strict 1](../../fixtures/research/ios.json#L934) · [Inspect 1](../../fixtures/research/ios.json#L1067) | Legacy hosts, named groups, deadtime and command authorization |

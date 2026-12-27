@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **157** have primary examples, **62** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **157** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -35,7 +35,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PTP and SyncE | H | — | [Path](../schema/search.md#match-nxos-ptp-and-synce) | [Plan 1](../../fixtures/hardware/nxos.json#L75) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Inspect 2](../../fixtures/research/nxos.json#L696) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L703) | Line ranges, timeout, access-class, transport and terminal settings |
-| Local users and RBAC | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L710) | Privilege, groups, command roles, password references and SSH keys |
+| Local users and RBAC | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L710) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L717) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L724) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 16](#source-16) | — | [Inspect 1](../../fixtures/research/nxos.json#L731) | Legacy hosts, named groups, deadtime and command authorization |

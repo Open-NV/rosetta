@@ -887,5 +887,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B",
     "assumption": "Reference an existing peer group under IPv4 unicast on controller-managed IOS XE. Check Manager qualification, group membership, AF inheritance and restart limits. Group definitions remain outside this fragment.",
     "native": "router bgp 64512\n address-family ipv4 unicast\n  neighbor LAB-TRANSIT maximum-prefix 500 80 restart 10\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-local-view-privilege",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "The qualified username example includes a privilege-only line. This is an incomplete, non-deployable account fragment with no authentication data. Check AAA, device template ownership and fallback separately.",
+    "native": "username LAB-OP privilege 5\n"
   }
 ]

@@ -1752,6 +1752,24 @@
     "syntax_sha256": "20229f1fb413dc602718098cd14241523de2a63ea9a2dd861526c9e77f765086",
     "typed": null
   },
+  "iosxe-sdwan-local-view-privilege": {
+    "native_sha256": "9c734534a9e1660cda2a42de18053f2c823676e388e5439f488d3dcf7f3ad500",
+    "statements": 1,
+    "syntax_sha256": "33ebfb90077f13b34355c93a17b5827ac3ffc0e56164b7af9ff1aa697949ce2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "account-privilege": [
+            {
+              "name": "LAB-OP",
+              "privilege": 5
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-manager-mode-cli-template": {
     "native_sha256": "c96781ce00b4082440ecfb90bac4c14d02b3645e387b51f1bfa660f298ea250f",
     "statements": 3,

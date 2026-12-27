@@ -1737,7 +1737,28 @@
     "native_sha256": "cd780a26b7f43e88884ff72d182408d9bff589ff570a09cc098e7cf47198d1d9",
     "statements": 3,
     "syntax_sha256": "eb18d5f5adcd80eb0012d90629de9a79a762011de89537b0822b36174632df96",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "profile": "iosxr",
+          "xr-task-group": [
+            {
+              "name": "LAB-OPS",
+              "permission": [
+                {
+                  "operation": "read",
+                  "task": "bgp"
+                },
+                {
+                  "operation": "read",
+                  "task": "interface"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-logging-host": {
     "native_sha256": "4b3c2ad28bcb10b2e10f7e749005e9bae61d6db398ad183bbeda89df975f9802",
@@ -2413,6 +2434,33 @@
               "protocol": "radius",
               "retransmit": 2,
               "timeout": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-rbac-task-pair": {
+    "native_sha256": "de6a4bf50fb2ecbc1a6b3c074b130c9778d591a30b6a0a82ff1149ffb811aae3",
+    "statements": 3,
+    "syntax_sha256": "66a766f34ce5d05264276fa740e0c76602081b29988f652cd938ad817b764245",
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "profile": "iosxr",
+          "xr-task-group": [
+            {
+              "name": "LAB-ROUTING",
+              "permission": [
+                {
+                  "operation": "read",
+                  "task": "bgp"
+                },
+                {
+                  "operation": "read",
+                  "task": "ospf"
+                }
+              ]
             }
           ]
         }

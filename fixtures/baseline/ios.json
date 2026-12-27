@@ -1903,7 +1903,19 @@
     "native_sha256": "63fe864c40c6d42b18600359f4da85e910eddf4fc13d56e32e02e36ce02d80c4",
     "statements": 1,
     "syntax_sha256": "bf727fe18a92d8713cc682b3bc2e2cbb607f6426c47b739a12c5d16f464c70ee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "account-privilege": [
+            {
+              "name": "lab-operator",
+              "privilege": 5
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-loopback-host-route": {
     "native_sha256": "c2520b8b5e8cf4b6064270805fe69bba979e892ed8928178074ba226d0ca814a",

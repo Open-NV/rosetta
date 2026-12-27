@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 95 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 93 | 0 | 142 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [127](../fixtures/research/iosxe_sdwan.json) | 86 | 0 | 70 |
-| nxos | [139](../fixtures/typed/nxos.json) | [213](../fixtures/research/nxos.json) | 95 | 0 | 134 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [197](../fixtures/research/iosxr.json) | 48 | 28 | 126 |
-| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 66 | 0 | 136 |
+| ios | [139](../fixtures/typed/ios.json) | [185](../fixtures/research/ios.json) | 96 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [211](../fixtures/research/iosxe.json) | 94 | 0 | 142 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [128](../fixtures/research/iosxe_sdwan.json) | 87 | 0 | 71 |
+| nxos | [139](../fixtures/typed/nxos.json) | [214](../fixtures/research/nxos.json) | 97 | 0 | 134 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [198](../fixtures/research/iosxr.json) | 50 | 28 | 126 |
+| eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 67 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [188](../fixtures/research/sonic.json) | 117 | 0 | 101 |
-| vyos | [85](../fixtures/typed/vyos.json) | [184](../fixtures/research/vyos.json) | 67 | 0 | 132 |
+| vyos | [85](../fixtures/typed/vyos.json) | [185](../fixtures/research/vyos.json) | 69 | 0 | 132 |
 
 ## ios
 
@@ -150,7 +150,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-linksec-explicit-exclusion | macsec-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html) |
 | ios-management-vrf-lite | management-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
 | ios-console-vty-session-limits | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html) |
-| ios-local-operator-privilege | local-users-and-rbac | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html) |
+| ios-local-operator-privilege | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cfg/configuration/15-s/sec-usr-cfg-15-s-book/sec-cfg-sec-4cli.html) |
 | ios-aaa-named-local-method-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/configuring_authentication.html) |
 | ios-tacacs-group-no-key | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_tacacs/configuration/15-s/sec-usr-tacacs-15-s-book/sec-cfg-tacacs.html) |
 | ios-pki-trustpoint-stub | tls-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_pki/configuration/15-s/sec-pki-15-s-book/sec-cert-enroll-pki.html) |
@@ -356,7 +356,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-mgmt-vrf-port | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_ethernet_management_port.html) |
 | iosxe-console-timeout | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
 | iosxe-vty-ssh-only | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
-| iosxe-local-user-privilege-stub | local-users-and-rbac | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
+| iosxe-local-user-privilege-stub | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
 | iosxe-aaa-local-login-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
 | iosxe-aaa-exec-authorization-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
 | iosxe-tacacs-named-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-tacacs-0.html) |
@@ -552,6 +552,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-ipv6-service-vpn-limit | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-bgp-default-ipv4-af-limit-community | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-peer-group-limit-af | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
+| iosxe-sdwan-local-view-privilege | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) |
 
 ## nxos
 
@@ -658,7 +659,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-qos-wred | buffers-and-wred | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 | nxos-management-mgmt0-vrf | management-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-console-line-timeout | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/fundamentals/cisco-nexus-9000-nx-os-fundamentals-configuration-guide-102x/m-configuring-terninal-settings.html) |
-| nxos-rbac-bgp-reader | local-users-and-rbac | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
+| nxos-rbac-bgp-reader | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
 | nxos-aaa-login-local-fallback | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html) |
 | nxos-radius-server-address | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-radius.html) |
 | nxos-tacacs-group-aaa | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html) |
@@ -770,6 +771,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-graceful-restart-issu | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-advanced-bgp-102x.pdf#page=95) |
 | nxos-capture-cpu-physical-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
 | nxos-capture-cpu-filtered-rx | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=418) |
+| nxos-rbac-feature-group-order | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
 
 ## iosxr
 
@@ -889,7 +891,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-flowspec-af | flowspec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-flowspec/c-bgp-flowspec.html) |
 | iosxr-mgmt-vrf-interface | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
 | iosxr-console-vty-aaa-local | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-terminal-services-commands.html) |
-| iosxr-local-user-taskgroup | local-users-and-rbac | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
+| iosxr-local-user-taskgroup | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-aaa-method-list-radius-fallback | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-radius-server-group | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 | iosxr-tacacs-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
@@ -972,6 +974,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-ipv4-neighbor-limit-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-ipv4-ibgp-reflector-client-policy | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-neighbor-group-two-members | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
+| iosxr-rbac-task-pair | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
 
 ## eos
 
@@ -1068,7 +1071,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-management-vrf-http-api | management-vrf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-console-ssh-idle-timeout | console-and-vty | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
-| eos-local-user-role-reference | local-users-and-rbac | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
+| eos-local-user-role-reference | local-users-and-rbac | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-aaa-local-fallback | aaa-method-lists | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-radius-server-group | radius | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
 | eos-tacacs-server-group | tacacs | Typed | [Source](https://www.arista.com/en/um-eos/eos-user-security) |
@@ -1449,7 +1452,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-multicast-static-rpf-next-hop | pim | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/multicast.html) |
 | vyos-bridge-igmp-snooping | snooping | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-more-console-serial | console-and-vty | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/console.html) |
-| vyos-more-operator-group | local-users-and-rbac | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-more-operator-group | local-users-and-rbac | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
 | vyos-more-rest-api-strict | vendor-apis | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/https.html) |
 | vyos-more-network-event-link | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-flow-export-version | netflow-and-ipfix | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
@@ -1533,3 +1536,4 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-nat44-dnat-tcp | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-nat44-snat-pinned-host | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
 | vyos-nat44-paired-loopback | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
+| vyos-operator-show-membership | local-users-and-rbac | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in) |

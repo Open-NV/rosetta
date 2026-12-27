@@ -1957,7 +1957,19 @@
     "native_sha256": "9c734534a9e1660cda2a42de18053f2c823676e388e5439f488d3dcf7f3ad500",
     "statements": 1,
     "syntax_sha256": "33ebfb90077f13b34355c93a17b5827ac3ffc0e56164b7af9ff1aa697949ce2f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "account-privilege": [
+            {
+              "name": "LAB-OP",
+              "privilege": 5
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-loopback-host-route": {
     "native_sha256": "c2520b8b5e8cf4b6064270805fe69bba979e892ed8928178074ba226d0ca814a",

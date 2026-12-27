@@ -20,6 +20,7 @@ from . import (
     fhrp,
     filter_native,
     isis,
+    local_access,
     management,
     nat44,
     neighbor_discovery,
@@ -103,6 +104,7 @@ class Projection:
     sonic_services_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
+    access: local_access.Access = field(default_factory=local_access.Access)
     aaa: aaa_servers.AAAConfig | None = None
     translations: nat44.Parser = field(default_factory=nat44.Parser)
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
@@ -324,6 +326,8 @@ class Projection:
             device.setdefault("routing", {})["bfd"] = bfd_data
         if self.translations.data:
             device["nat44"] = {"profile": self.platform, **self.translations.data}
+        if self.access.data:
+            device["local-access"] = {"profile": self.platform, **self.access.data}
         if self.aaa and (self.aaa.servers or self.aaa.groups or self.aaa.source_address):
             device["aaa-servers"] = self.aaa.candidate()
             aaa_servers.render(self.platform, device["aaa-servers"])
@@ -452,6 +456,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.access.cli(os, s):
+            return True
         if self.bfd_config.cli(os, s):
             return True
         if self.translations.cli(os, s) or self.templates.cli(self, s):
@@ -803,6 +809,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.access.vyos(s):
+            return True
         if self.bfd_config.vyos(s):
             return True
         if self.translations.vyos(s.fields) or self.templates.vyos(self, s.fields):

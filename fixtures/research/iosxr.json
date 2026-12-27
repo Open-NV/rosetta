@@ -1377,5 +1377,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html",
     "assumption": "Cisco 8000 IOS XR. Two iBGP peers inherit a single IPv4 unicast group with matching remote AS. No other AF, route exchange or update-source behavior is implied. Compare effective neighbor configuration and inheritance on both members.",
     "native": "router bgp 64512\n address-family ipv4 unicast\n !\n neighbor-group LAB-IBGP4\n  remote-as 64512\n  address-family ipv4 unicast\n  !\n !\n neighbor 192.0.2.171\n  use neighbor-group LAB-IBGP4\n !\n neighbor 192.0.2.172\n  use neighbor-group LAB-IBGP4\n !\n!\n"
+  },
+  {
+    "id": "iosxr-rbac-task-pair",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
+    "assumption": "Two explicit read tasks under one XR task group. Check the task catalog and effective user-group inheritance on the target release. No assignment or transaction action is included.",
+    "native": "taskgroup LAB-ROUTING\n task read bgp\n task read ospf\n"
   }
 ]

@@ -90,6 +90,7 @@ def validate(candidate):
         eigrp,
         fhrp,
         isis,
+        local_access,
         nat44,
         neighbor_discovery,
         ospfv3,
@@ -112,6 +113,9 @@ def validate(candidate):
     from .route_map import validate_maps
     from .switching import allowed_vlans
 
+    if "local-access" in device:
+        access = device["local-access"]
+        local_access.render(access["profile"], access)
     nat44.validate(device)
     isis.validate(
         device.get("routing", {}).get("isis-process", []),
@@ -407,6 +411,8 @@ def merge(candidate, running):
             raise ConfigError("Review BFD session changes separately")
         if member in {"nat44", "nat44-role"} and old != new:
             raise ConfigError("Review replacement of NAT44 policy separately")
+        if member == "local-access" and old != new:
+            raise ConfigError("Review replacement of local access metadata separately")
         if member == "aaa-servers" and old != new:
             raise ConfigError("Review replacement of AAA server configuration separately")
         if member == "voice" and old.get("profile") != new.get("profile"):

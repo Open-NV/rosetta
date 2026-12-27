@@ -1478,3 +1478,7 @@ sonic-nat44-two-protocols|NAT44
 sonic-nat44-pool-pat|NAT44
 sonic-nat44-disabled-timeouts|NAT44
 sonic-nat44-twice-id|NAT44
+iosxe-sdwan-local-view-privilege|Local users and RBAC
+vyos-operator-show-membership|Local users and RBAC
+nxos-rbac-feature-group-order|Local users and RBAC
+iosxr-rbac-task-pair|Local users and RBAC

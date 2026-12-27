@@ -1359,7 +1359,21 @@
     "native_sha256": "b841607cebba4578e2dc8d24d610818d76b409c9e58423ed39648af624a7d70a",
     "statements": 1,
     "syntax_sha256": "b4aff05087e697d2407053289b7d669e8b974f9383f7ba32bc0c2dc45493ccd3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "operator-group": [
+            {
+              "allow": [
+                "show"
+              ],
+              "name": "LAB-OPS"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-ospf-interface-timers": {
     "native_sha256": "b5c368a78ca75af3fbde2bd9e218e444da3a4e91ca4f1fcd92347f299e54e714",
@@ -1666,6 +1680,35 @@
     "statements": 8,
     "syntax_sha256": "cd309c9464d767dd7109f95db93f6f155e0caf181c25e520996ef43b8d261518",
     "typed": null
+  },
+  "vyos-operator-show-membership": {
+    "native_sha256": "9519ae587268c8639b492f5114ae0a62d4b0966e2b7497528d68b68519130360",
+    "statements": 3,
+    "syntax_sha256": "59807b31a0213b98d89d1c5b099c4cc0f8ec48e62f5b0d6c696586613d3ba100",
+    "typed": {
+      "opennv-rosetta:device": {
+        "local-access": {
+          "operator-group": [
+            {
+              "allow": [
+                "show interfaces",
+                "show ip route"
+              ],
+              "name": "OBSERVE"
+            }
+          ],
+          "operator-membership": [
+            {
+              "group": [
+                "OBSERVE"
+              ],
+              "name": "netops"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-ospf": {
     "native_sha256": "a36231ba0ec992c859b6f917efe82f22f108d5dbebd3ee981445685757173f49",
