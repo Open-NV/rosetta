@@ -8,11 +8,11 @@ repeat the case option, for example
 | Profile | Generated data |
 |---|---|
 | Classic IOS | One standard BGP community list with separately ordered entries |
-| Autonomous IOS XE | Separate documents for BGP neighbors, IPv4 host routes, ordered prefix lists and extended IPv4 ACL entries |
+| Autonomous IOS XE | Separate documents for BGP neighbors, IPv4 host routes, ordered prefix lists, classic EIGRP network statements and extended IPv4 ACL entries |
 | Controller-managed IOS XE | IPv4 host routes scoped to service VRF 25 |
 | NX-OS, IOS XR | Nested BGP neighbor address families with distinct export policy references |
 | EOS | IPv6 prefix-list submode with ordered host matches |
-| SONiC | CONFIG_DB static host routes |
+| SONiC | CONFIG_DB static host routes and OSPFv2 network rows with composite keys |
 | VyOS | IPv6 host routes with a documentation next hop |
 
 Each case checks the typed row count. It compares every rendered statement
@@ -28,3 +28,5 @@ work on the host. Use the same environment when comparing revisions.
 These tests measure offline configuration handling only. Device limits,
 forwarding capacity, TCAM consumption, convergence and recovery require
 measurements on the intended equipment.
+
+The generator also injects one unsupported last statement or field in each full-size document. It reports success only when the strict parser rejects that change. The negative check is excluded from the positive timing measurements.

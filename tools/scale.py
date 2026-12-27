@@ -8,7 +8,7 @@ import platform as host
 from ipaddress import IPv4Address, IPv6Address
 from time import perf_counter
 
-from opennv_rosetta import ROOT, parse, translate
+from opennv_rosetta import ROOT, ConfigError, parse, translate
 
 NESTED = {"nexus-peers": "nxos", "xr-peers": "iosxr"}
 PROFILES = {
@@ -17,6 +17,7 @@ PROFILES = {
     "managed-vrf-routes": "iosxe_sdwan",
     "eos-ipv6-prefixes": "eos",
     "sonic-routes": "sonic",
+    "sonic-ospf": "sonic",
     "vyos-ipv6-routes": "vyos",
 }
 CASES = {
@@ -36,6 +37,12 @@ CASES = {
         ("routing-policy", "prefix-list", 0, "rule"),
     ),
     "sonic-routes": ("", "", ("routing", "static-route")),
+    "sonic-ospf": ("", "", ("routing", "sonic-frr", "sonic-ospf-network")),
+    "eigrp-networks": (
+        "router eigrp 64512",
+        " network {addr} 0.0.0.0",
+        ("routing", "eigrp-process", 0, "config", "eigrp-network"),
+    ),
     "vyos-ipv6-routes": (
         "",
         "set protocols static route6 {v6}/128 next-hop 2001:db8::1",
@@ -76,6 +83,15 @@ def generate(kind, size):
     header, template, _ = CASES[kind]
     lines = [header] if header else []
     base = int(IPv4Address("10.0.0.0"))
+    if kind == "sonic-ospf":
+        return json.dumps(
+            {
+                "OSPFV2_ROUTER": {"default": {"router-id": "192.0.2.10"}},
+                "OSPFV2_ROUTER_AREA_NETWORK": {
+                    f"default|0.0.0.0|{IPv4Address(base + i)}/32": {} for i in range(size)
+                },
+            }
+        )
     if kind == "sonic-routes":
         return json.dumps(
             {
@@ -97,6 +113,15 @@ def generate(kind, size):
     return "\n".join(lines) + "\n"
 
 
+def unsupported_tail(platform, native):
+    if platform != "sonic":
+        return native + "unsupported-tail-command\n"
+    config = json.loads(native)
+    last_table = config[next(reversed(config))]
+    last_table[next(reversed(last_table))]["unknown"] = "unexpected"
+    return json.dumps(config)
+
+
 def check(kind, size):
     native = generate(kind, size)
     start = perf_counter()
@@ -116,7 +141,14 @@ def check(kind, size):
             raise ValueError("Generated CONFIG_DB entries changed in translation")
     elif [line for line in rendered.splitlines() if line != "!"] != native.splitlines():
         raise ValueError("Generated statements changed in translation")
+    try:
+        parse(platform, unsupported_tail(platform, native))
+    except ConfigError:
+        pass
+    else:
+        raise ValueError("Unsupported tail was accepted")
     return {
+        "unsupported_tail_rejected": True,
         "profile": platform,
         "family": kind,
         "entries": size,
