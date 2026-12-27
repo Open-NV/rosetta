@@ -45,6 +45,8 @@ route-map LAB permit 10
  set local-preference 200
 route-map LAB deny 30
 """
+    if platform == "eos":
+        text = text.replace("community-list standard", "community-list")
     data = parse(platform, text)
     rules = groups(data)[0]["filter-rule"]
     assert [(r["position"], r["action"], r["member"]) for r in rules] == [
@@ -135,7 +137,9 @@ def test_ios_boundaries_preserve_spelling(native):
         ("iosxe", "ip as-path access-list 501 deny .*"),
         ("iosxe_sdwan", "ip as-path access-list NAME permit .*"),
         ("ios", "ip as-path access-list 3 permit ^1$ | REDACTME"),
-        ("eos", "ip as-path access-list TEST deny ^$ any"),
+        ("eos", "ip as-path access-list TEST deny ^$ unknown"),
+        ("eos", "ip community-list standard TEST permit 64512:150"),
+        ("nxos", "ip as-path access-list TEST deny ^$ any"),
         (
             "nxos",
             "ip community-list standard LAB seq 1 deny 64512:2\nip community-list standard LAB permit 64512:1",
@@ -147,7 +151,7 @@ def test_ios_boundaries_preserve_spelling(native):
         ("eos", "route-map LAB permit 10\n match community REDACTME"),
         (
             "eos",
-            "ip community-list standard A permit 1:1\nroute-map LAB permit 10\n match as-path A",
+            "ip community-list A permit 1:1\nroute-map LAB permit 10\n match as-path A",
         ),
         ("iosxr", "community-set TEST\n 64512:1,\nend-set"),
         ("iosxr", "community-set TEST\n 64512:1\n 64512:2\nend-set"),
@@ -178,3 +182,19 @@ def test_strict_profile_cannot_discard_matches_or_priorities(profile, text):
     with pytest.raises(ConfigError) as error:
         parse(profile, text)
     assert "REDACTME" not in str(error.value)
+
+
+@pytest.mark.parametrize("origin", ["any", "igp", "egp", "incomplete"])
+def test_eos_as_path_origin_and_current_community_form(origin):
+    text = f"ip community-list LAB permit 64512:150\nip as-path access-list TEST deny ^$ {origin}\n"
+    data = parse("eos", text)
+    rules = groups(data)
+    assert rules[1]["filter-rule"][0]["origin"] == origin
+    assert rules[1]["filter-rule"][0]["member"] == ["^$"]
+    native = translate("eos", data)
+    assert "community-list standard" not in native
+    assert f"ip as-path access-list TEST deny ^$ {origin}" in native
+    assert parse("eos", native) == data
+    rules[0]["filter-rule"][0]["origin"] = origin
+    with pytest.raises(ConfigError):
+        validate(data)

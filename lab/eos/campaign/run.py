@@ -248,13 +248,13 @@ CASES: list[dict[str, Any]] = [
         "id": "community-filter",
         "steps": _steps(
             ("configure", "global"),
-            ("ip community-list standard CAMPAIGN-COMM permit 64512:150", "global"),
+            ("ip community-list CAMPAIGN-COMM permit 64512:150", "global"),
             ("route-map CAMPAIGN-MATCH-COMM permit 10", "route-map"),
             ("match community CAMPAIGN-COMM", "route-map"),
             ("set local-preference 150", "route-map"),
         ),
         "expected": [
-            "ip community-list standard CAMPAIGN-COMM permit 64512:150",
+            "ip community-list CAMPAIGN-COMM permit 64512:150",
             "route-map CAMPAIGN-MATCH-COMM permit 10",
             "match community CAMPAIGN-COMM",
             "set local-preference 150",
@@ -264,12 +264,12 @@ CASES: list[dict[str, Any]] = [
         "id": "as-path-filter",
         "steps": _steps(
             ("configure", "global"),
-            ("ip as-path access-list CAMPAIGN-AS permit _64513_", "global"),
+            ("ip as-path access-list CAMPAIGN-AS permit _64513_ any", "global"),
             ("route-map CAMPAIGN-MATCH-AS permit 10", "route-map"),
             ("match as-path CAMPAIGN-AS", "route-map"),
         ),
         "expected": [
-            "ip as-path access-list CAMPAIGN-AS permit _64513_",
+            "ip as-path access-list CAMPAIGN-AS permit _64513_ any",
             "route-map CAMPAIGN-MATCH-AS permit 10",
             "match as-path CAMPAIGN-AS",
         ],

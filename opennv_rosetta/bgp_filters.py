@@ -60,6 +60,8 @@ def validate(policy):
                 last = number
             if ("match-mode" in row) != (platform == "sonic" and kind == "community"):
                 raise ConfigError("Unexpected set operation")
+            if "origin" in row and (platform != "eos" or kind != "as-path"):
+                raise ConfigError("Only EOS AS-path filters accept an origin selector")
             members = row["member"]
             if len(members) > 1 and (
                 platform == "vyos" or (kind == "as-path" and platform in LIST_PLATFORMS)
@@ -102,15 +104,19 @@ class Filters:
         if platform not in LIST_PLATFORMS or s.parents or not (m := COMMAND.fullmatch(s.command)):
             return False
         if m[1] == "ip community-list":
-            if platform not in IOS or not m[2].isdecimal():
+            if platform != "eos" and (platform not in IOS or not m[2].isdecimal()):
                 raise ConfigError("Expected standard community list form")
             kind = "community"
         else:
             kind = HEAD[m[1]]
+            if platform == "eos" and kind == "community":
+                raise ConfigError("Legacy standard community form failed on the tested EOS image")
             if kind == "community" and m[2].isdecimal():
                 raise ConfigError("Expected a symbolic community name")
         rules = self.add(platform, kind, m[2])
         row = {"position": len(rules) + 1, "action": m[4], "member": m[5].split()}
+        if platform == "eos" and kind == "as-path" and len(row["member"]) == 2:
+            row["origin"] = row["member"].pop()
         if m[3]:
             row["sequence"] = seq(platform, m[3])
         rules.append(row)
@@ -238,8 +244,9 @@ def render(platform, policy, db):
                 number = f" seq {row['sequence']}" if "sequence" in row else ""
                 head = (
                     "ip community-list"
-                    if kind == "community" and name.isdecimal()
+                    if kind == "community" and (name.isdecimal() or platform == "eos")
                     else NATIVE[kind]
                 )
-                lines.append(f"{head} {name}{number} {row['action']} {' '.join(members)}")
+                origin = " " + row["origin"] if "origin" in row else ""
+                lines.append(f"{head} {name}{number} {row['action']} {' '.join(members)}{origin}")
     return lines

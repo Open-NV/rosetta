@@ -256,6 +256,10 @@ module opennv-rosetta {
           leaf sequence { type uint32 { range "1..4294967295"; } }
           leaf action { type enumeration { enum permit; enum deny; } }
           leaf match-mode { type enumeration { enum ANY; enum ALL; } }
+          leaf origin {
+            type enumeration { enum any; enum egp; enum igp; enum incomplete; }
+            description "Optional EOS AS-path origin qualifier.";
+          }
           leaf-list member {
             type string { length "1..128"; }
             ordered-by user;

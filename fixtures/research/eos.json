@@ -870,15 +870,15 @@
   {
     "id": "eos-bgp-community-list",
     "feature": "community-sets",
-    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS community-list syntax is used by route maps to match BGP communities. The test value is synthetic and no policy is attached to a live neighbor.",
-    "native": "ip community-list standard LAB-COMMUNITY permit 64512:100\nroute-map LAB-COMMUNITY-MATCH permit 10\n   match community LAB-COMMUNITY\n"
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432",
+    "assumption": "Use the named community command without the legacy standard keyword. The legacy form was rejected on cEOSarm 4.35.8M in trial 5. The route map is unattached.",
+    "native": "ip community-list LAB-COMMUNITY permit 64512:100\nroute-map LAB-COMMUNITY-MATCH permit 10\n   match community LAB-COMMUNITY\n"
   },
   {
     "id": "eos-bgp-as-path-list",
     "feature": "as-path-lists",
-    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
-    "assumption": "EOS AS-path access-list is a policy match object for BGP routes. It is not attached to an import/export policy in this fixture.",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Omitting the origin selector defaults to any per the EOS reference. Trial 5 did not match the exact expected AS-path line. Check the running spelling and behavior independently.",
     "native": "ip as-path access-list LAB-AS-PATH permit ^64512$\nroute-map LAB-AS-MATCH permit 10\n   match as-path LAB-AS-PATH\n"
   },
   {

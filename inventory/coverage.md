@@ -1009,8 +1009,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-isis-net-and-interface | is-is | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-isis-ti-lfa-link-protection | igp-fast-reroute | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-isis-redistribute-connected | redistribution | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
-| eos-bgp-community-list | community-sets | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
-| eos-bgp-as-path-list | as-path-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-bgp-community-list | community-sets | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432) |
+| eos-bgp-as-path-list | as-path-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-flowspec-family | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-link-state-af | link-state | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-srv6-default-vrf-local-address | srv6 | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6) |

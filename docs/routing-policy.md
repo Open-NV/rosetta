@@ -51,3 +51,7 @@ character set for expressions. Rosetta neither executes the patterns nor
 converts them between regex engines. Successful translation does not validate
 an expression against the target daemon. Test empty, matching, nonmatching,
 and overlapping paths and community sets before attaching policy.
+
+### cEOS syntax by release
+
+In [trial 5](../fixtures/captures/eos/campaign/trial-5.json), cEOSarm 4.35.8M rejected the legacy `ip community-list standard NAME` form. [The older manual](https://www.arista.com/assets/data/docs/Manuals/EOS-4.17.2F-Manual.pdf#page=1755) includes it. Preserve that input through inspection. Typed EOS uses [the current named form](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432) without `standard`. The [AS-path command reference](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) describes an optional origin selector. Rosetta preserves explicit `any`, `igp`, `egp` and `incomplete` separately from an omitted selector. This allows comparisons with the exact running form.

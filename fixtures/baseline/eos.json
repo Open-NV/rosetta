@@ -465,9 +465,9 @@
     }
   },
   "eos-bgp-community-list": {
-    "native_sha256": "e7ff7d14464b5db87c3a8fedbde6025621e36cee7e89e5fffc376a1a94547c66",
+    "native_sha256": "673aedb982e395fab15740455a51d8c756175595533367076140c9b53c9eeb6f",
     "statements": 3,
-    "syntax_sha256": "85963a3b0f4ff297c23093683023a4937c8c501c9c65989e20d0bb2c8d866f7a",
+    "syntax_sha256": "2aa731822fcbc673fcb35e69492f31d4fea0f894c1c979499d8a2d8aa33059ee",
     "typed": {
       "opennv-rosetta:device": {
         "routing-policy": {
