@@ -42,8 +42,8 @@ from .bgp import (
     session_lines,
 )
 from .instances import instances, render_vrf_routes
+from .macsec import check_binding_interface, policy_lines
 from .macsec import lines as macsec_lines
-from .macsec import policy_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, validate
 from .parsers import parse
 from .switching import SWITCHES, trunk_commands
@@ -140,6 +140,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if "macsec" in cfg:
             if os == "iosxe_sdwan":
                 raise ConfigError("Managed MACsec needs an explicit controller binding")
+            check_binding_interface(os, row["name"])
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")

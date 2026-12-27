@@ -34,7 +34,7 @@ from . import (
 )
 from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
 from .instances import declaration
-from .macsec import parse_binding, policy_header, policy_setting
+from .macsec import check_binding_interface, parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
 from .policy import Policy
@@ -560,6 +560,7 @@ class Projection:
             ):
                 assign(cfg, "linksec-policy", m[1])
             elif binding := parse_binding(os, line):
+                check_binding_interface(os, interface_name)
                 for k, v in binding.items():
                     assign(
                         cfg.setdefault("managed-macsec" if os == "iosxe_sdwan" else "macsec", {}),

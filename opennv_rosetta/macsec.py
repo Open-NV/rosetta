@@ -12,6 +12,16 @@ MANAGED_FLAGS = {
 }
 
 
+def check_binding_interface(platform, name):
+    """Nexus 9000 10.7 attaches MACsec to Ethernet member/parent ports."""
+    if platform == "nxos" and not re.fullmatch(
+        r"(?:eth|ethernet)[1-9][0-9]{0,3}/[1-9][0-9]{0,3}(?:/[1-9][0-9]{0,3})?",
+        name,
+        re.ASCII | re.IGNORECASE,
+    ):
+        raise ConfigError("NX-OS MACsec requires a physical Ethernet member or parent port")
+
+
 def parse_binding(platform, command):
     if platform == "iosxe_sdwan":
         if m := re.fullmatch(

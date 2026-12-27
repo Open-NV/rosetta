@@ -35,3 +35,9 @@ The [offline cases](../fixtures/typed/vyos.json) use a named Ethernet source. Th
 These fragments are intentionally incomplete. Provision all key material separately through a private lab mechanism. Check peer identity, effective encryption, replay counters, rekey behavior and recovery using two isolated endpoints. A successful readback by itself cannot establish protected forwarding.
 
 The [isolated VyOS software probe](../lab/vyos/macsec/) pairs one VyOS endpoint with a Linux peer in a separate network namespace. Its nonsecret candidate is covered by offline regression tests. The probe checks MKA and protected traffic using in-guest keys. Physical validation remains separate.
+
+## Nexus 9000 attachment rules
+
+For the [NX-OS 10.7 profile](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html), bind the key chain and policy to each eligible Ethernet member. A routed parent covers its subinterfaces. Rosetta rejects port-channel interfaces and selective subinterface bindings during both parsing and rendering. It accepts the Ethernet and Eth spellings with slot/port or slot/port/lane numbering. A syntactically valid name does not establish hardware support.
+
+An interface-only fragment assumes the feature, keys and policy already exist. Rosetta will not insert `feature macsec` automatically. A deployment review must verify global enablement and the peer's configuration.
