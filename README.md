@@ -12,6 +12,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
+- [VyOS path checker](docs/vyos-paths.md) checks command paths and argument counts against 9,489 indexed configuration paths.
 - [Image qualification](lab/README.md) records lab boundaries and actual evidence. [Contributing](CONTRIBUTING.md) describes the regression workflow.
 
 ## Try it offline
@@ -63,7 +64,7 @@ rosetta merge candidate.json examples/running.json
 - `merge(candidate, running)` is an offline keyed overlay. Omitted keys remain, supplied leaf lists replace whole leaf lists and object lists merge by YANG keys. It returns a new model. It does not compute destructive CLI deltas.
 - Use `ntc_rosetta.get_driver("nxos", "opennv")()` for the same extension through NTC’s factory. Its merge method renders the complete overlay, with no destructive replace mode. The original `ntc_rosetta.get_driver` retains the NTC OpenConfig and NTC model interfaces for IOS and Junos. The new module is a separate, explicitly named extension. Existing legacy parsers may ignore unmodeled fields.
 
-The typed profile covers selected hostname and NTP forms, interface description, administrative state, MTU, VRF, addressing, switching, VLANs, MACsec policy references, static routes, basic BGP peers and cEdge identity. Exact cases are listed in the coverage report. VyOS uses `set` commands. SONiC uses CONFIG_DB JSON fragments, which may require base tables and other dependencies. Controller-managed XE output needs Manager validation. A model that passes an offline round trip can still be rejected by the target image.
+The typed profile covers selected hostname and NTP forms, interface description, administrative state, MTU, VRF, addressing, switching, VLANs, MACsec policy references, static routes, basic BGP peers and cEdge identity. The [case matrix](inventory/matrix.csv) connects every primary test objective to its fixture IDs. Switch profiles include trunk VLAN intervals and relative edits against an explicit base, native VLANs and channel membership. NX-OS feature activation is platform-specific. The VLAN model covers IDs 1 through 4094. Check device reservations before using a range. VyOS uses `set` commands. SONiC uses CONFIG_DB JSON fragments, which may require base tables and other dependencies. Controller-managed XE output needs Manager validation. A model that passes an offline round trip can still be rejected by the target image.
 
 ## Release boundary
 

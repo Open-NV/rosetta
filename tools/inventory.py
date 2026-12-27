@@ -43,7 +43,7 @@ REFERENCES = {
     ),
     "iosxr": (
         "IOS XR",
-        "[IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/ios-xrv-9000/) or separately licensed XRd",
+        "[IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd",
     ),
     "eos": (
         "Arista EOS",
@@ -77,7 +77,13 @@ def read_features():
 
 
 def generate():
+    if __package__:
+        from .evidence import matrix
+    else:
+        from evidence import matrix
+
     rows = read_features()
+    yield INV / "matrix.csv", matrix(rows)
     output = [
         "# Rosetta feature and lab inventory",
         "",
@@ -85,7 +91,7 @@ def generate():
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
-        "[Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
+        "[Per-feature test cases](matrix.csv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)",
         "",
         "| Code | Interpretation |",
         "|---|---|",
@@ -101,7 +107,7 @@ def generate():
         output.append(f"| [{h}](../docs/platforms/{p}.md) | {target} | {image} |")
     output += [
         "",
-        "Cisco’s image pages report a CML 2.11 test subset. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, and the CML NX-OS DHCP server case. Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.",
+        "Cisco’s image pages report a CML test subset. Image versions and test cases vary between releases. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, the CML NX-OS DHCP server case and [9300v Lite IPsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html). Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.",
         "",
         "A one-guest run can prove that a particular build accepted and retained a command. Protocol adjacencies, multi-chassis failover and forwarding at scale each need additional evidence. Use a separate authorized environment for multi-node tests.",
         "",
@@ -173,7 +179,9 @@ def generate():
     report = [
         "# Offline fixture coverage",
         "",
-        "Each typed vector supplies independent expected YANG data. Each research case carries an authoritative source URL and the author's assumptions. The research column counts curated fragments. The strict column counts how many of those fragments also pass full typed parse and render. The remaining cases exercise native syntax inspection, including rejection by strict mode. No offline case establishes device acceptance.",
+        "Each typed vector supplies independent expected YANG data. Each research case carries a reference URL and the author's assumptions. The research column counts curated fragments. The strict column counts how many of those fragments also pass full typed parse and render. The remaining cases exercise native syntax inspection, including rejection by strict mode. No offline case establishes device acceptance.",
+        "",
+        "The [per-feature matrix](matrix.csv) identifies native cases and test gaps by platform. Each example has one primary objective. A blank cell means no primary fixture of that kind. Incidental commands and tests of a related feature do not qualify the whole family. The lab plan column uses the [inventory legend](README.md).",
         "",
         "| Profile | Typed vectors | Research | Strict | Research topics |",
         "|---|---:|---:|---:|---:|",

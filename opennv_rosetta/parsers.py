@@ -9,6 +9,7 @@ from ipaddress import ip_interface
 from .macsec import parse_binding
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
+from .switching import SWITCHES, allowed_vlans
 
 
 def number(value):
@@ -83,6 +84,8 @@ class Projection:
                 if os == "iosxe_sdwan":
                     return False
                 assign(self.system, "hostname", m[1])
+            elif os == "nxos" and (m := re.fullmatch(r"feature (\S+)", line)):
+                append(self.system, "nxos-feature", m[1])
             elif m := re.fullmatch(r"interface (\S+)", line):
                 self.interface(m[1])
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
@@ -120,6 +123,22 @@ class Projection:
                 assign(cfg, "enabled", line == "no shutdown")
             elif m := re.fullmatch(r"mtu (\d+)", line):
                 assign(cfg, "mtu", number(m[1]))
+            elif os in SWITCHES and (
+                m := re.fullmatch(r"switchport trunk native vlan ([0-9]+)", line)
+            ):
+                assign(cfg, "native-vlan", number(m[1]))
+            elif os in SWITCHES and (
+                m := re.fullmatch(r"switchport trunk allowed vlan (.+)", line)
+            ):
+                cfg["trunk-allowed"] = allowed_vlans(m[1], cfg.get("trunk-allowed"))
+            elif os in SWITCHES and (
+                m := re.fullmatch(r"channel-group ([0-9]+) mode (active|passive|on)", line)
+            ):
+                assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
+            elif (os in {"ios", "iosxe"} and line == "spanning-tree portfast") or (
+                os == "nxos" and line == "spanning-tree port type edge"
+            ):
+                assign(cfg, "edge-port", True)
             elif line in {"switchport", "no switchport"} and not xr:
                 assign(cfg, "routed", line == "no switchport")
             elif not xr and (m := re.fullmatch(r"switchport mode (access|trunk)", line)):

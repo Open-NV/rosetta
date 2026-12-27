@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from ntc_rosetta import get_driver
 from opennv_rosetta import PLATFORMS, ROOT
+from opennv_rosetta.vyos_paths import require_valid
 
 with TemporaryDirectory() as directory:
     import os
@@ -17,4 +18,5 @@ with TemporaryDirectory() as directory:
         doc = {ROOT: {"system": {"config": {"hostname": "edge-01"}}}}
         driver = get_driver(platform, "opennv")()
         assert driver.parse({"dev_conf": driver.translate(doc)}).raw_value() == doc
+    assert require_valid("set system host-name edge-01").valid
     assert not Path("ntc_rosetta").exists()

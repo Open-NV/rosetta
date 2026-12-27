@@ -2,14 +2,14 @@
   {
     "id": "iosxe-vrf-definition",
     "feature": "routing-vrf",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/rtng/b_173_rtng_9300_cg/configuring_vrf_lite.html",
     "assumption": "IOS XE VRF definition syntax. platform may use legacy `ip vrf` or require feature/license support.",
     "native": "vrf definition LAB-RED\n rd 64512:120\n address-family ipv4\n exit-address-family\n"
   },
   {
     "id": "iosxe-vrf-interface",
     "feature": "routing-vrf",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25",
     "assumption": "VRF assignment may clear an existing IP address. interface type and forwarding support vary.",
     "native": "interface GigabitEthernet0/0/0\n description LAB-RED access\n vrf forwarding LAB-RED\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n"
   },
@@ -23,35 +23,35 @@
   {
     "id": "iosxe-bgp-vrf",
     "feature": "routing-bgp",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-3/configuration_guide/rtng/b_173_rtng_9300_cg/configuring_vrf_lite.html",
     "assumption": "BGP VRF AF and network route assumptions. some platforms prefer neighbor definition in AF.",
     "native": "router bgp 64512\n address-family ipv4 vrf LAB-RED\n  neighbor 192.0.2.2 remote-as 64513\n  neighbor 192.0.2.2 activate\n  network 10.20.0.0 mask 255.255.0.0\n exit-address-family\n"
   },
   {
     "id": "iosxe-qos-class-map",
     "feature": "qos-policy",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/qos/b_1713_qos_9300_cg.pdf#page=54",
     "assumption": "Hierarchical and priority syntax varies by platform. attach/service policy and hardware queue support not implied.",
     "native": "class-map match-any LAB-VOICE\n match dscp ef\npolicy-map LAB-EDGE\n class LAB-VOICE\n  priority level 1\n"
   },
   {
     "id": "iosxe-nat-overload",
     "feature": "services-nat",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/nat/nat-configuration-guide/nat.html",
     "assumption": "NAT support depends on platform and license. inside/outside interface roles omitted.",
     "native": "ip access-list standard LAB-NAT\n permit 10.20.0.0 0.0.255.255\nip nat inside source list LAB-NAT interface GigabitEthernet0/0/1 overload\n"
   },
   {
     "id": "iosxe-route-map-pbr",
     "feature": "routing-policy",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/cisco-catalyst-8000v-virtual-routers/introduction.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-pbr-rec-next-hop-support.html",
     "assumption": "Policy routing next-hop behavior depends on route-map and platform support.",
     "native": "route-map LAB-PBR permit 10\n match ip address LAB-PBR-SOURCES\n set ip next-hop 198.51.100.1\nip access-list extended LAB-PBR-SOURCES\n permit ip 10.20.0.0 0.0.255.255 any\n"
   },
   {
     "id": "iosxe-switch-vlan",
     "feature": "switching-vlan",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/vlan/b_1715_vlan_9300_cg.pdf#page=58",
     "assumption": "Catalyst switch syntax. C8000V is a router and does not represent physical Catalyst L2 feature support.",
     "native": "vlan 120\n name LAB-USERS\ninterface Vlan120\n description Lab gateway\n ip address 192.0.2.1 255.255.255.0\n no shutdown\n"
   },
@@ -177,7 +177,7 @@
   {
     "id": "iosxe-vrf-static-route",
     "feature": "routing-vrf",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25",
     "assumption": "VRF must exist. route is a synthetic example and next hop must be reachable in VRF.",
     "native": "ip route vrf LAB-RED 10.30.0.0 255.255.0.0 192.0.2.2\n"
   },
@@ -191,7 +191,7 @@
   {
     "id": "iosxe-route-map-local-pref",
     "feature": "routing-policy",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/unicast_routing_commands.pdf#page=90",
     "assumption": "Classic IOS-style route map on IOS XE. attachment and address family are configured separately.",
     "native": "route-map LAB-PREF permit 10\n match ip address prefix-list LAB-ROUTES\n set local-preference 150\n"
   },

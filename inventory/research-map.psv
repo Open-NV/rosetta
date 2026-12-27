@@ -1,0 +1,242 @@
+case_id|primary_feature
+ios-static-route|Static routes
+ios-named-standard-acl|Standard IPv4 ACLs
+ios-named-extended-acl|Extended IPv4 ACLs
+ios-route-map-prefix-match|Route maps
+ios-bgp-peer-af|Address families
+ios-ospf-area|OSPFv2
+ios-vlan-svi|SVI and IRB
+ios-access-port|Access VLAN
+ios-lacp-port-channel|LACP
+ios-dhcp-pool|DHCP server
+ios-ipv4-prefix-list|Prefix sets
+ios-bgp-default-originate|Origination
+ios-bgp-route-map-in|Policy attachment
+ios-ospf-passive-interface|OSPF convergence
+ios-ipv6-interface|IPv6 addressing
+ios-ipv6-acl|IPv6 ACLs
+ios-dhcp-relay|DHCP relay
+ios-ntp-server|NTP
+ios-syslog-host|Syslog
+ios-snmp-location-contact|SNMP
+ios-aaa-radius-server|RADIUS
+ios-dot1x-authenticator|802.1X and MAB
+ios-mab-access-port|802.1X and MAB
+ios-netflow-v9-exporter|NetFlow and IPFIX
+ios-netflow-record-monitor|NetFlow and IPFIX
+ios-netflow-interface-attach|NetFlow and IPFIX
+ios-dhcp-pool-option|DHCP server
+ios-archive-config|Configuration transactions
+ios-interface-logging|Syslog
+ios-ip-sla-icmp|Active probes
+iosxe-vrf-definition|VRF and route leaking
+iosxe-vrf-interface|VRF and route leaking
+iosxe-ospf-process|OSPFv2
+iosxe-bgp-vrf|Address families
+iosxe-qos-class-map|Classification
+iosxe-nat-overload|NAT44
+iosxe-route-map-pbr|Policy-based routing
+iosxe-switch-vlan|VLAN database
+iosxe-etherchannel-lacp|LACP
+iosxe-macsec-policy|MACsec policy
+iosxe-netflow-record|NetFlow and IPFIX
+iosxe-netflow-exporter|NetFlow and IPFIX
+iosxe-netflow-monitor|NetFlow and IPFIX
+iosxe-netflow-interface-attach|NetFlow and IPFIX
+iosxe-radius-server|RADIUS
+iosxe-dot1x-access-port|802.1X and MAB
+iosxe-mab-fallback|802.1X and MAB
+iosxe-auth-method-order|802.1X and MAB
+iosxe-dhcp-relay|DHCP relay
+iosxe-dhcp-snooping|DHCP snooping
+iosxe-ntp-server|NTP
+iosxe-snmpv3-user|SNMP
+iosxe-syslog-source|Syslog
+iosxe-ipv6-svi|SVI and IRB
+iosxe-ipv6-acl|IPv6 ACLs
+iosxe-vrf-static-route|Static routes
+iosxe-ospf-network-type|OSPF convergence
+iosxe-route-map-local-pref|Route maps
+iosxe-macsec-should-secure|MACsec policy
+iosxe-macsec-physical-link|MACsec policy
+iosxe-sdwan-system-identity|Mode and onboarding
+iosxe-sdwan-transport-interface|Transport VPN
+iosxe-sdwan-transport-interface-bind|Transport VPN
+iosxe-sdwan-service-vrf|Service VPNs
+iosxe-sdwan-service-interface|Service VPNs
+iosxe-sdwan-omp-config|OMP
+iosxe-sdwan-service-bgp|Neighbors
+iosxe-sdwan-service-prefix-policy|Prefix sets
+iosxe-sdwan-omp-bgp-policy|Policy attachment
+iosxe-sdwan-omp-route-advertisement|OMP
+iosxe-sdwan-system-logging|Syslog
+iosxe-sdwan-cli-template-acl|Device and feature templates
+iosxe-sdwan-cli-addon-description|Device and feature templates
+iosxe-sdwan-service-ospf|OSPFv2
+iosxe-sdwan-static-route-service-vrf|Static routes
+iosxe-sdwan-transport-static-route|Static routes
+iosxe-sdwan-service-dhcp-relay|DHCP relay
+iosxe-sdwan-service-nat|NAT44
+iosxe-sdwan-service-qos|Classification
+iosxe-sdwan-system-dns|Domain and resolver
+iosxe-sdwan-transport-tunnel-interface|Transport VPN
+iosxe-sdwan-sdwan-allow-service|Transport VPN
+iosxe-sdwan-vrf-interface-svi|SVI and IRB
+iosxe-sdwan-service-bgp-network|Origination
+iosxe-sdwan-service-bgp-redistribute-omp|Redistribution
+iosxe-sdwan-route-policy-prefix-filter|Prefix sets
+iosxe-sdwan-manager-mode-cli-template|Device and feature templates
+iosxe-sdwan-interface-tunnel-cli|Transport VPN
+iosxe-sdwan-syslog-manager-template|Device and feature templates
+iosxe-sdwan-service-bgp-outbound-policy|Policy attachment
+iosxr-interface-ipv4|IPv4 addressing
+iosxr-subinterface-dot1q|802.1Q subinterfaces
+iosxr-prefix-set|Prefix sets
+iosxr-route-policy|Routing Policy Language
+iosxr-bgp-neighbor-policy|Policy attachment
+iosxr-ospf-area-interface|OSPF areas
+iosxr-acl-definition|Extended IPv4 ACLs
+iosxr-bundle-ether|Port aggregation
+iosxr-vrf-bgp|VRF and route leaking
+iosxr-replace-delimiters|Configuration transactions
+iosxr-telemetry-destination|Telemetry
+iosxr-telemetry-sensor-cpu|Telemetry
+iosxr-telemetry-subscription|Telemetry
+iosxr-telemetry-event-driven|Telemetry
+iosxr-macsec-policy|MACsec policy
+iosxr-macsec-psk-interface|MACsec policy
+iosxr-macsec-fallback-chain|MACsec policy
+iosxr-ntp-server|NTP
+iosxr-logging-host|Syslog
+iosxr-snmp-server-community|SNMP
+iosxr-bfd-interface|BFD
+iosxr-isis-process|IS-IS
+iosxr-route-policy-local-pref|Routing Policy Language
+iosxr-ipv6-prefix-set|Prefix sets
+iosxr-bgp-community-policy|Routing Policy Language
+iosxr-bgp-max-prefix|Prefix limits
+iosxr-vrf-interface-bind|VRF and route leaking
+iosxr-bundle-member|Port aggregation
+iosxr-qos-policy-map|Classification
+iosxr-loopback-interface|Loopback
+nxos-vlan-svi|SVI and IRB
+nxos-access-port|Access VLAN
+nxos-trunk-port|Trunk VLANs
+nxos-lacp-port-channel|LACP
+nxos-vpc-domain|Multichassis aggregation
+nxos-bgp-feature|Neighbors
+nxos-ospf-feature|OSPFv2
+nxos-vlan-acl|ACL bindings
+nxos-macsec-enable|MACsec policy
+nxos-macsec-interface|MACsec policy
+nxos-dhcp-snooping|DHCP snooping
+nxos-dhcp-relay|DHCP relay
+nxos-dot1x-authenticator|802.1X and MAB
+nxos-dot1x-host-mode|802.1X and MAB
+nxos-snmp-community|SNMP
+nxos-snmpv3-user|SNMP
+nxos-ntp-server|NTP
+nxos-syslog-server|Syslog
+nxos-telemetry-destination|Telemetry
+nxos-telemetry-sensor|Telemetry
+nxos-telemetry-subscription|Telemetry
+nxos-macsec-policy-should-secure|MACsec policy
+nxos-macsec-policy-must-secure|MACsec policy
+nxos-macsec-port-channel-member|MACsec policy
+nxos-macsec-keychain-rotation|MACsec policy
+nxos-vlan-trunk-allowed|Trunk VLANs
+nxos-routed-port|Routed Ethernet
+nxos-vlan-interface-feature|SVI and IRB
+nxos-vrf-definition|VRF and route leaking
+nxos-bgp-vrf-neighbor|Neighbors
+eos-access-vlan|Access VLAN
+eos-trunk-native-vlan|Trunk VLANs
+eos-svi-ipv4|SVI and IRB
+eos-routed-port|Routed Ethernet
+eos-port-channel-lacp|LACP
+eos-mlag-peer-link|Multichassis aggregation
+eos-bgp-ipv4-neighbor|Neighbors
+eos-bgp-ipv6-neighbor|Neighbors
+eos-prefix-list-route-map|Route maps
+eos-ipv4-acl|Extended IPv4 ACLs
+eos-vrf-interface|VRF and route leaking
+eos-vxlan-vtep|VXLAN
+eos-macsec-mka-profile|MACsec policy
+eos-ipv6-svi|SVI and IRB
+eos-ospf-interface|OSPFv2
+eos-static-route|Static routes
+eos-vrrp|FHRP VRRP
+eos-bgp-peer-group|Templates
+eos-bgp-evpn|EVPN
+eos-ospf-passive-interface|OSPF convergence
+eos-ospf-authentication|OSPFv2
+eos-ipv6-acl|IPv6 ACLs
+eos-port-security|Port security
+eos-spanning-tree|STP
+eos-lldp|LLDP
+eos-ntp|NTP
+eos-logging|Syslog
+eos-sflow|sFlow
+eos-qos-trust-dscp|Marking and trust
+eos-routed-subinterface|802.1Q subinterfaces
+eos-macsec-static-sak-xpn|MACsec policy
+sonic-port-basic|Administrative state
+sonic-vlan-members|Access VLAN
+sonic-portchannel-lacp|LACP
+sonic-vlan-interface-ipv4|SVI and IRB
+sonic-routed-interface-ipv4|Routed Ethernet
+sonic-loopback-addresses|Loopback
+sonic-portchannel-address|Port aggregation
+sonic-bgp-neighbor|Neighbors
+sonic-acl-table-rule|Extended IPv4 ACLs
+sonic-vrf|VRF and route leaking
+sonic-vlan-subinterface|802.1Q subinterfaces
+sonic-vxlan-tunnel|VXLAN
+sonic-macsec-profile|MACsec policy
+sonic-static-route|Static routes
+sonic-interface-ipv6|IPv6 addressing
+sonic-vlan-ipv6|SVI and IRB
+sonic-portchannel-l3-v6|Port aggregation
+sonic-acl-ipv6|IPv6 ACLs
+sonic-mirror-session|SPAN and ERSPAN
+sonic-loopback-v6|Loopback
+sonic-stp-global|STP
+sonic-dhcp-relay|DHCP relay
+sonic-ntp|NTP
+sonic-telemetry|Telemetry
+sonic-bgp-peer-group|Templates
+sonic-bgp-ipv6-neighbor|Neighbors
+sonic-vxlan-evpn-vlan|EVPN
+sonic-port-breakout-doc-shape|Breakout and lanes
+sonic-qos-queue-map|Shaping and scheduling
+sonic-macsec-port-binding|MACsec policy
+vyos-ethernet-ipv4|IPv4 addressing
+vyos-vlan-subinterface|802.1Q subinterfaces
+vyos-bond-lacp|LACP
+vyos-bridge-vlan-aware|Bridging and FDB
+vyos-vrf-interface|VRF and route leaking
+vyos-static-route|Static routes
+vyos-ospf|OSPFv2
+vyos-bgp-ipv4|Neighbors
+vyos-bgp-policy|Route maps
+vyos-firewall-input|Firewall
+vyos-source-nat|NAT44
+vyos-dhcp-server|DHCP server
+vyos-macsec-mka|MACsec policy
+vyos-macsec-static-sak|MACsec policy
+vyos-ospfv3|OSPFv3
+vyos-isis|IS-IS
+vyos-bfd|BFD
+vyos-vrrp|FHRP VRRP
+vyos-vxlan|VXLAN
+vyos-wireguard|WireGuard
+vyos-dhcp-relay|DHCP relay
+vyos-dhcpv6-relay|DHCPv6
+vyos-dns-forwarding|DNS proxy and forwarding
+vyos-ntp|NTP
+vyos-snmp|SNMP
+vyos-lldp|LLDP
+vyos-syslog|Syslog
+vyos-policy-route|Policy-based routing
+vyos-bridge-vlan-tagged|Bridging and FDB
+vyos-macsec-mka-replay-window|MACsec policy

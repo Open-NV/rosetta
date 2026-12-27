@@ -30,3 +30,7 @@ IOS XE retains IOS-like configuration modes. Platform families expose different 
 ## Fixture coverage
 
 The matching `fixtures/research/iosxe.json` file contains 30 original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
+
+## Physical MACsec cross-check
+
+The [Cisco Community Catalyst 9200 example](https://community.cisco.com/t5/networking-knowledge-base/configuring-macsec-switch-to-switch-with-pre-shared-key/tac-p/5257540) uses IOS XE 17.3(1) at both ends. Compare its network-link activation, MKA policy and pre-shared key-chain references with `iosxe-macsec-physical-link`. The [Catalyst 9500 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) targets a different switch family and release. Neither reference qualifies every port. Use a pair of supported physical ports, matching disposable lab key material supplied outside the fixture, and verify secured sessions plus encrypted counters on both ends. An interface reference round trip alone provides no packet protection evidence.

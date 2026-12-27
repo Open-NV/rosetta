@@ -14,16 +14,13 @@ Classic IOS commonly uses `router bgp ASN` with IPv4 unicast implicit in older s
 
 ## Cisco source references
 
-- [BGP and route-map guide (IOS 15M&T)](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-basic-net.html)
-- [BGP route policy example](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book/irg-bgp4.html)
-- [IOS XE LAN/WAN guide (syntax reference)](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan.pdf)
-
-
-## Additional Cisco references
-
-- [Flexible NetFlow guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/xe-16-12/fnf-xe-17-book.pdf#page=68)
-- [Catalyst 9300 endpoint admission control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112)
+- [IOS BGP and routing policy](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152)
+- [IPv4 ACLs on IOS 15.2](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33)
+- [Catalyst 2960 trunks](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_vlan_trunk_2960s_cg.html)
+- [Catalyst 2960-X authentication](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/security/configuration_guide/b_sec_1522e_2960x_cg/b_sec_1522e_2960x_cg_chapter_010000.pdf#page=88)
+- [Flexible NetFlow](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/fnf/configuration_guide/b_fnf_1522e_2960x_cg.pdf#page=38)
+- [IOS DHCP server examples](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book.pdf#page=66)
 
 ## Fixture coverage
 
-The matching `fixtures/research/ios.json` file contains 30 original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
+The [classic IOS examples](../../fixtures/research/ios.json) use router and switch guides from several IOS trains. Each source describes the relevant command family. Verify optional syntax and dependencies on the selected SKU, train and feature license. An IOSv router cannot establish IOSvL2 access-port behavior.

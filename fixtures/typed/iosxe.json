@@ -504,6 +504,259 @@
     }
   },
   {
+    "id": "trunk-all",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan all\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "all"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-none",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan none\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "none"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-range",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 10-12,20,30-31\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "10-12,20,30-31"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-sort",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 100,4,10,5-9\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "4-10,100"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-except",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan except 2-3,5-4094\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "1,4"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-empty-add",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan none\n switchport trunk allowed vlan add 120,130\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "120,130"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-all-remove",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan all\n switchport trunk allowed vlan remove 2-4093\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "1,4094"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-edits",
+    "native": "interface GigabitEthernet1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 5-10\n switchport trunk allowed vlan add 20-23\n switchport trunk allowed vlan remove 6,22\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "5,7-10,20-21,23"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-active",
+    "native": "interface GigabitEthernet1\n channel-group 7 mode active\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "active"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-passive",
+    "native": "interface GigabitEthernet1\n channel-group 7 mode passive\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "passive"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-on",
+    "native": "interface GigabitEthernet1\n channel-group 7 mode on\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "on"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "edge",
+    "native": "interface GigabitEthernet1\n spanning-tree portfast\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "edge-port": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "static-0",
     "native": "ip route 0.0.0.0 0.0.0.0 192.0.2.1\n",
     "expected": {

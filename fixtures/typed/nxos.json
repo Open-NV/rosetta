@@ -503,6 +503,454 @@
     }
   },
   {
+    "id": "trunk-all",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan all\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "all"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-none",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan none\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "none"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-range",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 10-12,20,30-31\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "10-12,20,30-31"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-sort",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 100,4,10,5-9\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "4-10,100"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-except",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan except 2-3,5-4094\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "1,4"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-empty-add",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan none\n switchport trunk allowed vlan add 120,130\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "120,130"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-all-remove",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan all\n switchport trunk allowed vlan remove 2-4093\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "1,4094"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "trunk-edits",
+    "native": "interface Ethernet1/1\n switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan 5-10\n switchport trunk allowed vlan add 20-23\n switchport trunk allowed vlan remove 6,22\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "mode": "trunk",
+                "native-vlan": 120,
+                "trunk-allowed": "5,7-10,20-21,23"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-active",
+    "native": "interface Ethernet1/1\n channel-group 7 mode active\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "active"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-passive",
+    "native": "interface Ethernet1/1\n channel-group 7 mode passive\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "passive"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-on",
+    "native": "interface Ethernet1/1\n channel-group 7 mode on\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "channel-group": {
+                  "id": 7,
+                  "mode": "on"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "edge",
+    "native": "interface Ethernet1/1\n spanning-tree port type edge\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "edge-port": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-lacp",
+    "native": "feature lacp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-interface-vlan",
+    "native": "feature interface-vlan\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "interface-vlan"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-vpc",
+    "native": "feature vpc\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "vpc"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-bgp",
+    "native": "feature bgp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-ospf",
+    "native": "feature ospf\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-macsec",
+    "native": "feature macsec\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "macsec"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-telemetry",
+    "native": "feature telemetry\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "telemetry"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-dhcp",
+    "native": "feature dhcp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "dhcp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-lldp",
+    "native": "feature lldp\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lldp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-nxapi",
+    "native": "feature nxapi\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "nxapi"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-isis",
+    "native": "feature isis\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-bfd",
+    "native": "feature bfd\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bfd"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "feature-ospfv3",
+    "native": "feature ospfv3\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "static-0",
     "native": "ip route 0.0.0.0/0 192.0.2.1\n",
     "expected": {

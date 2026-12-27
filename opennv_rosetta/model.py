@@ -71,6 +71,8 @@ def validate(candidate):
     for server in system.get("ntp-server", []):
         if ip(server) != server:
             raise ConfigError("Use canonical NTP addresses")
+    from .switching import allowed_vlans
+
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         if "description" in cfg:
@@ -79,11 +81,20 @@ def validate(candidate):
             if ip(addr, "interface") != addr:
                 raise ConfigError("Use canonical interface addresses")
         if (cfg.get("routed") is True or "address" in cfg or "vrf" in cfg) and (
-            cfg.get("routed") is False or "mode" in cfg or "access-vlan" in cfg
+            cfg.get("routed") is False
+            or {"mode", "access-vlan", "native-vlan", "trunk-allowed", "edge-port"}.intersection(
+                cfg
+            )
         ):
             raise ConfigError("Conflicting switched and routed interface attributes")
         if "access-vlan" in cfg and cfg.get("mode") == "trunk":
             raise ConfigError("Access VLAN on a trunk is outside the profile")
+        if {"native-vlan", "trunk-allowed"}.intersection(cfg) and (
+            cfg.get("mode") == "access" or "access-vlan" in cfg
+        ):
+            raise ConfigError("Trunk settings on an access port")
+        if "trunk-allowed" in cfg and allowed_vlans(cfg["trunk-allowed"]) != cfg["trunk-allowed"]:
+            raise ConfigError("Use canonical trunk intervals")
     routing = device.get("routing", {})
     for row in routing.get("static-route", []):
         prefix, hop = row["prefix"], row["next-hop"]

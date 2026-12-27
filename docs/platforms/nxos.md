@@ -29,3 +29,9 @@ NX-OS uses feature activation for services such as BGP, OSPF and MACsec. Interfa
 ## Fixture coverage
 
 The matching `fixtures/research/nxos.json` file contains 30 original, synthetic CLI fragments. Values use documentation/example ranges, key and community fields use explicit lab placeholders. Every record states its scope and dependencies.
+
+## Nexus 9300v Lite 10.7(x)
+
+The [Lite feature table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html) documents VLANs and trunks, LACP and port channels, RST, LLDP, CDP, SVIs, subinterfaces, HSRP, OSPFv2/v3, IS-IS, BGP and MP-BGP, ECMP, PIM-SM, MPLS, VXLAN EVPN and selected multichassis and multi-site functions. It also lists TACACS+, programmable interfaces and telemetry including NX-API, RESTCONF, NETCONF and gNMI. Check the broadcast limitations on multicast and IS-IS. The table explicitly excludes IPsec. It provides no MACsec forwarding qualification. Treat the [CML 9500v results](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/) as separate evidence.
+
+The [resource table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/n9300v-and-n9500v-lite-nx-os-image.html) gives a basic boot minimum of 4.5 GB and two vCPUs, with 8 GB recommended. The [KVM workflow](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9000v-deployment/n9000v-deployment-workflow-for-kvm-qemu.html) requires KVM acceleration. A successful trial under software emulation would apply only to those specific observations.

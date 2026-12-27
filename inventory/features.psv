@@ -158,7 +158,7 @@ Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs an
 Security|Threat and content policy|IDS/IPS, URL filtering, app classification, update feeds and inspection|X|P|C|-|-|-|-|P
 Security|MACsec policy|MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay|P|P|?|P|P|P|P|V
 Security|MACsec forwarding|Key rollover, peer fallback, encrypted packet counters, replay drops and line rate|H|H|?|H|H|H|H|P
-Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|?|P|P|?|V
+Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|X|P|P|?|V
 Security|Remote access|PPP, L2TP, SSL, user pools, split routing, accounting and policy|P|P|C|-|P|-|-|V
 Security|WireGuard|Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive|-|-|-|-|-|-|?|V
 Security|OpenVPN and SSTP|Client/server, pool, PKI references, transport and tunnel options|-|-|-|-|-|-|-|V

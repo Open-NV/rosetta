@@ -3,7 +3,25 @@
     "native_sha256": "964f29f4f575afa260956f2e13a35ec84941441911f1c7d168d6c5979ac4ea92",
     "statements": 6,
     "syntax_sha256": "43bfdfb550b4bdbcb33d6ae7df83d7c8ba4123c12a5d099bc3cb272282bb4b2e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "Lab endpoint",
+                "edge-port": true,
+                "mode": "access",
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-bgp-feature": {
     "native_sha256": "3b59cca23ea50a99e47b1efa50caae56d6cc06b2857f2f7eb036e657db395b53",
@@ -45,7 +63,40 @@
     "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
     "statements": 7,
     "syntax_sha256": "fbfde294a0b2a36f971359cd04f60018578cd92155fcf476ec4f550d81873b19",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 7,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/12"
+              },
+              "name": "Ethernet1/12"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel7",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "port-channel7"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-macsec-enable": {
     "native_sha256": "003b8768b0b20b1e67dd20fbdb3cba7686ab92b0cae826fa4aab57dc01e02240",
@@ -98,7 +149,28 @@
     "native_sha256": "6c45d775b8fc78d4318c44685f138e5a7edfd470e9a0bfd3383e2165919b85a9",
     "statements": 3,
     "syntax_sha256": "cf8589044e0aeb5026fe2656e8c05aaf80b22b3c223dd6c06baa3029f6f653e9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 20,
+                  "mode": "active"
+                },
+                "macsec": {
+                  "key-chain": "LAB-MKA",
+                  "policy": "LAB-MACSEC"
+                },
+                "name": "Ethernet1/20"
+              },
+              "name": "Ethernet1/20"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ntp-server": {
     "native_sha256": "1576ccc4af42b86a0767adc91b3357bb9a9400beb5bae16e4ac953c29490c9b4",
@@ -176,7 +248,24 @@
     "native_sha256": "bb8428365415a6a8c0e4f5592ba9ff37ac5b98b9255de3cbba0b4b50ad82fdf5",
     "statements": 5,
     "syntax_sha256": "6806b122a3f513a3048046713b7199a24d218787115c880ffa8655b106c1bd26",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Lab trunk",
+                "mode": "trunk",
+                "name": "Ethernet1/11",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-vlan-acl": {
     "native_sha256": "b6abde89bb93e69ea3aa024c4172b764dd1e5558a910272ea7763428fd4d0da8",
@@ -188,19 +277,106 @@
     "native_sha256": "e77f47546a75fb7127885d13d084569d2bfbf9647811f075f8aff289fa1c4541",
     "statements": 6,
     "syntax_sha256": "58dd60594dd081447dcece37da49fc141684e7ecdf06202b5111ebb5ae080398",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "Vlan130"
+              },
+              "name": "Vlan130"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "interface-vlan"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-TRANSIT",
+                "vlan-id": 130
+              },
+              "vlan-id": 130
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-vlan-svi": {
     "native_sha256": "ef6f0e6872c1dd0f286bb25566f34fa45a7edfd40102be3956757f8e612de89e",
     "statements": 7,
     "syntax_sha256": "58fba7c76c0e094206ad35b4c90155814db4d438892e1f0a99feddad1aa893b9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "description": "Lab gateway",
+                "enabled": true,
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "interface-vlan"
+            ]
+          }
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-USERS",
+                "vlan-id": 120
+              },
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-vlan-trunk-allowed": {
     "native_sha256": "fb8305517e5f4f5f1f3a3f5d735467a4c645902adb3a5baa0b25917e42fb8e6f",
     "statements": 4,
     "syntax_sha256": "5ccc44c64c2b3b30b815ebfa94da05aaba62382ff758de8aed6671d479719dee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/11",
+                "routed": false,
+                "trunk-allowed": "120,130,140"
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-vpc-domain": {
     "native_sha256": "5ee7c68bec00b26e4eb939dfca64a5843c7c0714bb283b121a148690cfecb689",

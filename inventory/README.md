@@ -4,7 +4,7 @@
 
 The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
-[Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)
+[Per-feature test cases](matrix.csv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Lab status](../lab/README.md)
 
 | Code | Interpretation |
 |---|---|
@@ -25,12 +25,12 @@ The variation column is a set of cases to investigate across the row. A cell doe
 | [XE](../docs/platforms/iosxe.md) | Autonomous IOS XE 17.x | [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching |
 | [XE SD-WAN](../docs/platforms/iosxe_sdwan.md) | Controller-managed IOS XE cEdge | [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab |
 | [NX-OS](../docs/platforms/nxos.md) | Nexus NX-OS | [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset |
-| [XR](../docs/platforms/iosxr.md) | IOS XR | [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/ios-xrv-9000/) or separately licensed XRd |
+| [XR](../docs/platforms/iosxr.md) | IOS XR | [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd |
 | [EOS](../docs/platforms/eos.md) | Arista EOS | [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon |
 | [SONiC](../docs/platforms/sonic.md) | Community SONiC | [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths |
 | [VyOS](../docs/platforms/vyos.md) | VyOS rolling | [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM |
 
-Cisco’s image pages report a CML 2.11 test subset. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, and the CML NX-OS DHCP server case. Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.
+Cisco’s image pages report a CML test subset. Image versions and test cases vary between releases. IOSv is the routed target, IOSvL2 is the switching target. X covers IOSv BFD, VPLS, OTV and AVC, IOSvL2 SPAN and private VLANs, the CML NX-OS DHCP server case and [9300v Lite IPsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9300v-and-n9500v-lite-nx-os-image/features-supported.html). Port mirroring and threat inspection group additional variants whose availability remains unresolved. Catalyst 8000V subinterfaces depend on the virtual NIC. CML reference images are [licensed for use in CML](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless separately licensed.
 
 A one-guest run can prove that a particular build accepted and retained a command. Protocol adjacencies, multi-chassis failover and forwarding at scale each need additional evidence. Use a separate authorized environment for multi-node tests.
 
@@ -252,7 +252,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Threat and content policy | X | P | C | - | - | - | - | P | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | P | ? | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | H | ? | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
-| IPsec and IKE | V | V | C | ? | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
+| IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | P | C | - | P | - | - | V | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | - | - | - | - | - | - | V | Client/server, pool, PKI references, transport and tunnel options |

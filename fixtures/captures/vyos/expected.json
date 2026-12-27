@@ -1,0 +1,35 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "hostname": "rosetta-vyos",
+        "ntp-server": ["203.0.113.123"]
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "description": "OpenNV Rosetta offline fixture",
+            "address": ["192.0.2.2/30", "2001:db8::2/64"]
+          }
+        },
+        {
+          "name": "lo",
+          "config": {
+            "name": "lo",
+            "address": ["2001:db8:100::1/128"]
+          }
+        }
+      ]
+    },
+    "routing": {
+      "static-route": [
+        {"prefix": "198.51.100.0/24", "next-hop": "192.0.2.1"},
+        {"prefix": "2001:db8:200::/48", "next-hop": "2001:db8::1"}
+      ]
+    }
+  }
+}

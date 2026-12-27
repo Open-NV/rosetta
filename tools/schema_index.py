@@ -158,6 +158,35 @@ def yang(base, platform, diagnostics):
         yield from walk(mod, [])
 
 
+def write_vyos_paths(groups):
+    """Package only the extracted path tokens and value arities for offline checks."""
+    trie = {}
+    for entries in groups.values():
+        for path, kind in entries:
+            node = trie
+            for token in path.split("/"):
+                node = node.setdefault("children", {}).setdefault(token, {})
+            node["arity"] = sorted(set(node.get("arity", [])) | {kind})
+    repo, revision, _, _ = SOURCES["vyos"]
+    payload = {
+        "provenance": {
+            "index": "pinned extracted interface-definition path index",
+            "index_row_count": sum(map(len, groups.values())),
+            "model": repo,
+            "revision": revision,
+            "source_facts": [
+                "configuration path tokens",
+                "dynamic key positions",
+                "leaf arity category",
+            ],
+        },
+        "trie": trie,
+    }
+    (ROOT / "opennv_rosetta/yang/vyos-paths.json").write_text(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n"
+    )
+
+
 def index(platform, full=False):
     base = checkout(platform)
     repo, sha, folder, _ = SOURCES[platform]
@@ -183,6 +212,8 @@ def index(platform, full=False):
         groups[source, "/".join(parts[:depth])].add((path, kind))
     if not groups:
         raise ValueError(f"No config paths found for {platform}")
+    if platform == "vyos":
+        write_vyos_paths(groups)
     with (OUT / f"{platform}.csv").open("w", newline="") as fp:
         w = csv.writer(fp, lineterminator="\n")
         w.writerow(("source", "branch", "paths", "sample_path", "path_set_sha256"))

@@ -9,6 +9,7 @@ from ipaddress import ip_interface, ip_network
 from .macsec import lines as macsec_lines
 from .model import KEYS, PLATFORMS, ROOT, ConfigError, validate
 from .parsers import parse
+from .switching import SWITCHES, trunk_commands
 
 
 def _cli(os, system, interfaces, vlans, routing, wan):
@@ -26,6 +27,10 @@ def _cli(os, system, interfaces, vlans, routing, wan):
             lines.append("!")
     elif "hostname" in system:
         lines.append(f"hostname {system['hostname']}")
+    if features := system.get("nxos-feature"):
+        if os != "nxos":
+            raise ConfigError("Explicit feature activation requires NX-OS")
+        lines.extend(f"feature {name}" for name in features)
     if servers := system.get("ntp-server"):
         if xr:
             lines.append("ntp")
@@ -52,6 +57,22 @@ def _cli(os, system, interfaces, vlans, routing, wan):
             lines.append(" switchport mode " + cfg["mode"])
         if "access-vlan" in cfg:
             lines.append(f" switchport access vlan {cfg['access-vlan']}")
+        if {"trunk-allowed", "native-vlan", "channel-group", "edge-port"}.intersection(
+            cfg
+        ) and os not in SWITCHES:
+            raise ConfigError("No switchport mapping for this target")
+        if "native-vlan" in cfg:
+            lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
+        if "trunk-allowed" in cfg:
+            lines.extend(trunk_commands(cfg["trunk-allowed"]))
+        if "edge-port" in cfg:
+            if os == "eos" or not cfg["edge-port"]:
+                raise ConfigError("Unsupported spanning tree edge setting")
+            lines.append(
+                " spanning-tree port type edge" if os == "nxos" else " spanning-tree portfast"
+            )
+        if group := cfg.get("channel-group"):
+            lines.append(f" channel-group {group['id']} mode {group['mode']}")
         if "vrf" in cfg:
             vrf = {
                 "ios": "ip vrf forwarding",

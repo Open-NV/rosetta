@@ -9,7 +9,24 @@
     "native_sha256": "3b4340644039c31b63bfa5e9ae43a85be26a41a36b0ef9108ce702560824adb5",
     "statements": 5,
     "syntax_sha256": "4a71e10fbb7f62f49571a7638ae39687718a1a5e6513215088710ec1f14ab0ee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "access-vlan": 120,
+                "description": "Lab endpoint",
+                "edge-port": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-archive-config": {
     "native_sha256": "d8ec03d13ae8c0272c0a67f8f03daaa2e964ba9dc877a80a175f98ab855b55f5",

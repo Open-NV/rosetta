@@ -172,6 +172,69 @@ def vectors(platform):
                 )
         if platform != "sonic":
             yield iface("trunk", "switchport mode trunk", "", {}, mode="trunk")
+            for scenario, commands, allowed in (
+                ("all", "all", "all"),
+                ("none", "none", "none"),
+                ("range", "10-12,20,30-31", "10-12,20,30-31"),
+                ("sort", "100,4,10,5-9", "4-10,100"),
+                ("except", "except 2-3,5-4094", "1,4"),
+                ("empty-add", "none\n switchport trunk allowed vlan add 120,130", "120,130"),
+                ("all-remove", "all\n switchport trunk allowed vlan remove 2-4093", "1,4094"),
+                (
+                    "edits",
+                    "5-10\n switchport trunk allowed vlan add 20-23\n switchport trunk allowed vlan remove 6,22",
+                    "5,7-10,20-21,23",
+                ),
+            ):
+                yield iface(
+                    "trunk-" + scenario,
+                    "switchport mode trunk\n switchport trunk native vlan 120\n switchport trunk allowed vlan "
+                    + commands,
+                    "",
+                    {},
+                    mode="trunk",
+                    **{"native-vlan": 120, "trunk-allowed": allowed},
+                )
+            for mode in ("active", "passive", "on"):
+                yield iface(
+                    "bundle-" + mode,
+                    "channel-group 7 mode " + mode,
+                    "",
+                    {},
+                    **{"channel-group": {"id": 7, "mode": mode}},
+                )
+            if platform in {"ios", "iosxe", "nxos"}:
+                yield iface(
+                    "edge",
+                    "spanning-tree port type edge"
+                    if platform == "nxos"
+                    else "spanning-tree portfast",
+                    "",
+                    "",
+                    **{"edge-port": True},
+                )
+            if platform == "nxos":
+                for feature in (
+                    "lacp",
+                    "interface-vlan",
+                    "vpc",
+                    "bgp",
+                    "ospf",
+                    "macsec",
+                    "telemetry",
+                    "dhcp",
+                    "lldp",
+                    "nxapi",
+                    "isis",
+                    "bfd",
+                    "ospfv3",
+                ):
+                    yield case(
+                        "feature-" + feature,
+                        "feature " + feature,
+                        system={"config": {"nxos-feature": [feature]}},
+                    )
+
     for n, (prefix, mask, hop) in enumerate(
         [
             ("0.0.0.0/0", "0.0.0.0", "192.0.2.1"),

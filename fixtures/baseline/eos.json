@@ -159,7 +159,43 @@
     "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",
     "statements": 8,
     "syntax_sha256": "98b82695b923fb2690c25df0f5f946d55aeb72d54669e892ea1467a50d3d5c85",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "lab LACP bundle",
+                "mode": "trunk",
+                "name": "Port-Channel10",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-port-security": {
     "native_sha256": "7e7a217780b935702ebdc8c700a30788e33dc7dba2c2f7a6456c1438f3fe6290",
@@ -281,7 +317,23 @@
     "native_sha256": "44e57a4246b7d89354df72cdad4f28c3c82a8215770528f046edfd92b1ca0d86",
     "statements": 4,
     "syntax_sha256": "e0e196d9d7c1f2c3f0b6a1c67f82b670c5e3323a7d69208e08c86ba0d170c33b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet2",
+                "native-vlan": 120,
+                "trunk-allowed": "120,130"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-vrf-interface": {
     "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",

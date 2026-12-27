@@ -7,13 +7,17 @@ Only one network OS guest may run at a time. Every local Docker runner must clai
 | IOS | [CML IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) | External CML tests only |
 | IOS XE | [Catalyst 8000V 17.18.5](https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5) | 8 GB serial QCOW2 verified against Cisco SHA-512 |
 | Managed IOS XE | [Catalyst SD-WAN](https://software.cisco.com/download/home/286327102/type) | Needs cEdge identity, Manager, controller, validator and a compatible lab |
-| NX-OS | [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/) | External CML tests only |
-| IOS XR | [XRv 9000](https://developer.cisco.com/docs/modeling-labs/ios-xrv-9000/) or separately licensed XRd | External CML tests only |
+| NX-OS | [Nexus 9300v Lite 10.7(1)](https://software.cisco.com/download/home/286312239/type/282088129/release/10.7%281%29) | QCOW2 verified against Cisco SHA-512. [KVM required by Cisco](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/n9000v-9300v-9500v/cisco-n9000v-n9300v-n9500v-configuration-guide-release-10-7-x/n9000v-deployment/n9000v-deployment-workflow-for-kvm-qemu.html) |
+| IOS XR | [XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed [XRd](https://software.cisco.com/download/home/286331236/type/280805694/release/25.4.2) | XRd access requires additional entitlement. XRv 9000 [26.2.2 requires at least 24 GB for vRR](https://www.cisco.com/c/en/us/td/docs/routers/iosxr/release-notes/26xx/cisco-xrv9000-routers-release-notes-2622.html), above the local memory budget |
 | EOS | [cEOSarm Lab 4.35.8M](https://www.arista.com/en/support/software-download) | Archive verified against Arista SHA-512 |
 | SONiC | [Upstream Docker VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) | Downloaded, local SHA-256 recorded. No independent checksum established |
-| VyOS | [2026.12.24 rolling generic amd64](https://vyos.io/vyos-rolling-release) | Signed ISO verified, booted to configuration mode under QEMU TCG |
+| VyOS | [2026.12.24 rolling generic amd64](https://vyos.io/vyos-rolling-release) | [Eight statements confirmed after commit](../fixtures/captures/vyos/) under QEMU TCG. Live ISO, no reboot test |
 
 These facts describe one local campaign. They are not software support statements. A reference platform supplied by Cisco Modeling Labs is [restricted to its licensed environment](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless independent rights are available. Keep all images and credentials outside this repository. Local lab runs are opt-in and separate from CI.
+
+## Confirmed local observations
+
+[VyOS](vyos/) booted from a verified live ISO. The candidate changed the hostname, Ethernet description, IPv4 and IPv6 addresses, IPv6 loopback, two static routes and NTP server. All eight survived commit in the same running session. The [candidate](../fixtures/captures/vyos/candidate.set) and [readback](../fixtures/captures/vyos/running-readback.set) retain their separate quoting. Readback includes only the allowlisted commands, arranged in candidate order. The [expected model](../fixtures/captures/vyos/expected.json) is an independent offline assertion. No external peer, packet forwarding, time synchronization, restart or persistent installation was tested.
 
 ## Capture requirements
 

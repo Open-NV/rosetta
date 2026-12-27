@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Run one isolated, time-bounded VyOS live ISO guest via QEMU TCG."""
+
+from __future__ import annotations
+
+import getpass
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def main() -> int:
+    cache_dir = Path(sys.argv[1]).resolve()
+    capture_dir = Path(sys.argv[2]).resolve()
+    image_name, container_name = sys.argv[3:5]
+    iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
+    iso_path = cache_dir / iso_name
+    sig_path = cache_dir / f"{iso_name}.minisig"
+    capture_dir.mkdir(parents=True, exist_ok=True)
+
+    existing = subprocess.run(
+        ["docker", "ps", "-a", "--filter", f"name=^{container_name}$", "--format", "{{.Names}}"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+    if container_name in existing:
+        raise SystemExit(f"Refusing to replace existing container {container_name}")
+
+    def interrupt(signum, frame):
+        raise SystemExit(128 + signum)
+
+    for signum in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+        signal.signal(signum, interrupt)
+    scratch_dir = Path(tempfile.mkdtemp(prefix="vyos-lab-", dir=cache_dir))
+    scratch_dir.chmod(0o700)
+    raw_path = scratch_dir / "vyos-live-session.raw.txt"
+    password_path = scratch_dir / "vyos-password"
+    container_id: str | None = None
+    start: subprocess.Popen[bytes] | None = None
+    try:
+        password = getpass.getpass("VyOS live ISO console password (hidden input): ")
+        fd = os.open(password_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as secret_file:
+            secret_file.write(password)
+            secret_file.write("\n")
+        del password
+
+        create = [
+            "docker",
+            "create",
+            "--interactive",
+            "--name",
+            container_name,
+            "--network",
+            "none",
+            "--cpus",
+            "1",
+            "--memory",
+            "3g",
+            "--memory-swap",
+            "3g",
+            "--pids-limit",
+            "512",
+            "--read-only",
+            "--tmpfs",
+            "/tmp:rw,noexec,nosuid,size=128m",
+            "--mount",
+            f"type=bind,src={iso_path},dst=/inputs/{iso_name},readonly",
+            "--mount",
+            f"type=bind,src={sig_path},dst=/inputs/{iso_name}.minisig,readonly",
+            "--volume",
+            f"{scratch_dir}:/scratch:rw",
+            image_name,
+        ]
+        container_id = subprocess.run(
+            create, check=True, capture_output=True, text=True
+        ).stdout.strip()
+
+        start = subprocess.Popen(
+            ["docker", "start", "--attach", container_id],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        try:
+            return_code = start.wait(timeout=24 * 60)
+        except subprocess.TimeoutExpired:
+            subprocess.run(["docker", "stop", "--time", "20", container_id], check=False)
+            start.wait(timeout=30)
+            return_code = 124
+        if return_code == 0 and raw_path.is_file():
+            sanitize = Path(__file__).with_name("sanitize-capture.py")
+            result = subprocess.run(
+                [sys.executable, str(sanitize), str(scratch_dir), str(capture_dir)], check=False
+            )
+            if result.returncode:
+                return result.returncode
+        elif return_code == 0:
+            print("Guest finished without a fresh console transcript.", file=sys.stderr)
+            return 2
+        return return_code
+    finally:
+        for signum in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+            signal.signal(signum, signal.SIG_IGN)
+        password_path.unlink(missing_ok=True)
+        if container_id:
+            subprocess.run(
+                ["docker", "rm", "--force", container_id],
+                check=True,
+                capture_output=True,
+                timeout=40,
+            )
+        if start is not None and start.poll() is None:
+            start.terminate()
+            try:
+                start.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                start.kill()
+                start.wait()
+        if raw_path.is_file():
+            raw_path.chmod(0o600)
+        else:
+            scratch_dir.rmdir()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

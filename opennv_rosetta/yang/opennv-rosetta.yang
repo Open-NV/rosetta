@@ -26,6 +26,15 @@ module opennv-rosetta {
   container device {
     container system {
       container config {
+        leaf-list nxos-feature {
+          type enumeration {
+            enum bgp; enum ospf; enum ospfv3; enum isis; enum lacp;
+            enum vpc; enum interface-vlan; enum dhcp; enum macsec;
+            enum telemetry; enum nxapi; enum lldp; enum bfd;
+          }
+          ordered-by user;
+          description "Explicit NX-OS feature activation in dependency order.";
+        }
         leaf hostname { type identifier; }
         leaf-list ntp-server { type ip-literal; ordered-by user; }
       }
@@ -51,6 +60,20 @@ module opennv-rosetta {
               must "../key-chain and . != ../key-chain";
             }
             leaf network-link { type boolean; }
+          }
+          leaf native-vlan { type uint16 { range "1..4094"; } }
+          leaf trunk-allowed {
+            type string { length "1..20480"; }
+            description
+              "Canonical sorted non-overlapping VLAN intervals, all or none.
+               The offline profile operates over VLAN IDs 1 through 4094.
+               Platform-specific reserved VLANs require a separate check.";
+          }
+          leaf edge-port { type boolean; }
+          container channel-group {
+            presence "Explicit membership of an aggregate interface.";
+            leaf id { type uint16 { range "1..65535"; } mandatory true; }
+            leaf mode { type enumeration { enum active; enum passive; enum on; } mandatory true; }
           }
           leaf access-vlan { type uint16 { range "1..4094"; } }
           leaf mode { type enumeration { enum access; enum trunk; } }

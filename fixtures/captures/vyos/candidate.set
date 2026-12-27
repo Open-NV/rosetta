@@ -1,0 +1,8 @@
+set system host-name rosetta-vyos
+set interfaces ethernet eth0 description 'OpenNV Rosetta offline fixture'
+set interfaces ethernet eth0 address '192.0.2.2/30'
+set interfaces ethernet eth0 address '2001:db8::2/64'
+set interfaces loopback lo address '2001:db8:100::1/128'
+set protocols static route 198.51.100.0/24 next-hop 192.0.2.1
+set protocols static route6 2001:db8:200::/48 next-hop 2001:db8::1
+set service ntp server 203.0.113.123

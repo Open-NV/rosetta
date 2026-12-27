@@ -1,0 +1,39 @@
+# VyOS live ISO lab
+
+This lab boots the official VyOS rolling AMD64 live ISO with `qemu-system-x86_64` TCG inside an ARM64 Debian Docker container. It exercises configuration through the VyOS serial CLI and records a small, allowlisted running-config readback.
+
+## Requirements
+
+- macOS with Python 3, Docker Desktop, and `curl`
+- At least 3 GiB available to the Docker daemon for the lab container
+- An interactive terminal for the hidden VyOS live-console password prompt
+
+QEMU, `expect`, and `minisign` are installed in the Debian lab image. Nothing installs these tools on the host.
+
+## Run
+
+From the Rosetta repository root run
+
+```sh
+./lab/vyos/run.sh
+```
+
+The runner downloads the pinned ISO and detached signature into `~/Library/Caches/opennv-rosetta/` if they are missing. It verifies the pinned SHA-256 and signature with the [official VyOS rolling key](https://vyos.io/vyos-rolling-release) before starting QEMU. The password prompt is hidden. The runner stores the entered value in a mode-0600 temporary file in a mode-0700 scratch directory and deletes it after the run.
+
+The lab uses the fixed container name `opennv-rosetta-lab` and refuses to replace an existing container with that name. The container has a 1 CPU limit, a 3 GiB memory limit, a read-only root filesystem, no Docker network, and no host devices or elevated privileges. The guest has one vCPU and 2 GiB RAM. Its single QEMU NIC is connected only to an internal QEMU hub with no host uplink. The guest and host runners both enforce timeouts. Cleanup targets the container ID created by that run.
+
+The serial transcript is suppressed from host terminal output and written under the private scratch directory. The successful flow extracts only the eight expected statements from the operational `show configuration commands | match ...` response. It then removes the raw transcript. Failed runs may leave a private mode-0600 transcript in the cache scratch directory for diagnosis. It is never written under the repository.
+
+## Evidence
+
+The latest successful capture is in [fixtures/captures/vyos](../../fixtures/captures/vyos/).
+
+- `candidate.set` — commands entered in order
+- `running-readback.set` — the matching statements returned by VyOS after commit
+- `provenance.json` — guest version, ISO provenance, SHA-256, limits, and readback details
+- `vyos-iso.sha256` — ISO digest
+- `vyos-iso-verification.txt` — signature verification result
+
+The capture uses VyOS `2026.12.24-0014-rolling`. The ISO SHA-256 is `ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7`. The guest booted from live media. Its `commit` was confirmed by readback, but the configuration was not installed or saved across reboot.
+
+TCG makes this noticeably slower than native virtualization. With the current Docker Desktop ARM host, the observed boot takes several minutes and the isolated NIC emits transmit-queue watchdog messages in the absence of a peer.
