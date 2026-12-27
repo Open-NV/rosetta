@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import re
 from collections import Counter
@@ -77,6 +78,33 @@ def read_features():
     return rows
 
 
+def unresolved_examples():
+    """Show external dependencies separately from fragment syntax and lab results."""
+    from opennv_rosetta.references import check_references
+
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(("platform", "collection", "case", "issue", "item"))
+    for profile in PLATFORMS:
+        for directory, collection in [
+            ("typed", "typed"),
+            ("baseline", "research"),
+            ("hardware-baseline", "hardware"),
+        ]:
+            path = BASE / "fixtures" / directory / (profile + ".json")
+            data = json.loads(path.read_text())
+            if directory == "typed":
+                models = ((row["id"], row["expected"]) for row in data)
+            else:
+                models = ((key, row["typed"]) for key, row in data.items())
+            for key, model in models:
+                if model is None:
+                    continue
+                for issue in check_references(model):
+                    writer.writerow((profile, collection, key, issue.code, issue.item))
+    return stream.getvalue()
+
+
 def generate():
     if __package__:
         from .evidence import hardware_plan, matrix
@@ -100,6 +128,7 @@ def generate():
     yield INV / "operations.md", operation_guide(ops)
     gaps, summary_md = qualification(csv_data, ops)
     yield INV / "gaps.csv", gaps
+    yield INV / "unresolved-references.csv", unresolved_examples()
     yield INV / "qualification.md", summary_md
     hints = references({row["feature"]: row for row in rows}, PLATFORMS)
     yield INV / "schema/search.md", guide(rows, PLATFORMS)
@@ -112,7 +141,7 @@ def generate():
         "",
         "The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.",
         "",
-        "[Qualification gaps](qualification.md) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)",
+        "[Qualification gaps](qualification.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)",
         "",
         "| Code | Interpretation |",
         "|---|---|",
