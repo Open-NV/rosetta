@@ -151,5 +151,14 @@
     "native": "hardware capacity alert table EFP feature Slice-2 threshold 99",
     "scope": "EOS Strata ASIC platform exposing EFP per-slice capacity alerts, EOS 4.37.x",
     "verification": "show running-config confirms the alert setting; show hardware capacity identifies the target table and slice on the actual platform."
+  },
+  {
+    "id": "eos-chassis-linecard-power",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Use an isolated spare chassis with sufficient power and cooling. Line card slot numbers and available module types depend on the chassis.",
+    "native": "power enable module linecard 4",
+    "scope": "Modular Arista EOS chassis with a compatible line card in slot 4",
+    "verification": "Check the module inventory, actual power draw and port initialization against the installed lab line card."
   }
 ]

@@ -25,7 +25,7 @@ def test_afi_safi_networks(platform, version):
         ("nxos", "address-family ipv4 unicast\n  network 192.0.2.1/24"),
         ("iosxr", "address-family ipv6 unicast\n  network 2001:db8::/64 route-policy OUT"),
         ("ios", "address-family vpnv4"),
-        ("iosxe_sdwan", "address-family ipv4 vrf 10"),
+        ("iosxe_sdwan", "address-family ipv4 vrf"),
         ("eos", "address-family evpn"),
     ],
 )

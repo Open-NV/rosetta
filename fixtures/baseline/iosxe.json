@@ -456,7 +456,36 @@
     "native_sha256": "7faeab87adb6ad020369659b142f28de0d055e8332e4d15f8be8cf1820ee3a5a",
     "statements": 6,
     "syntax_sha256": "61b3c0116792fdd4e974c7fa96a8b0cfe9f2fabff2be70435888a0160f3680c6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "remote-as": 64513
+                    }
+                  }
+                ],
+                "network": [
+                  "10.20.0.0/16"
+                ],
+                "profile": "iosxe",
+                "vrf": "LAB-RED"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",

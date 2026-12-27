@@ -47,6 +47,13 @@ module opennv-rosetta {
   typedef cli-profile {
     type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum sonic; enum vyos; }
   }
+  grouping ios-vrf-peer-options {
+    leaf activate { type boolean; }
+    leaf route-map-in { type identifier; }
+    leaf route-map-out { type identifier; }
+    leaf send-community { type enumeration { enum both; } }
+    leaf next-hop-self { type boolean; }
+  }
   grouping endpoint {
     choice selector {
       mandatory true;
@@ -624,7 +631,10 @@ module opennv-rosetta {
         list afi-safi {
           key "name";
           leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+          leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; } }
           leaf-list network { type prefix; ordered-by user; }
+          leaf redistribute-omp { type boolean; }
+          leaf redistribute-omp-route-map { type identifier; }
           list peer {
             key "address";
             leaf address { type leafref { path "../../../neighbor/address"; } }
@@ -632,6 +642,29 @@ module opennv-rosetta {
               leaf activate { type boolean; }
               leaf route-map-in { type identifier; }
               leaf route-map-out { type identifier; }
+            }
+          }
+        }
+        list vrf-afi-safi {
+          key "profile vrf name";
+          ordered-by user;
+          description
+            "A VRF-specific address family. Its profile and VRF scope remain
+             separate from default-instance BGP families and neighbors.";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; }
+          }
+          leaf vrf { type identifier; }
+          leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } }
+          leaf-list network { type prefix; ordered-by user; }
+          leaf redistribute-omp { type boolean; }
+          leaf redistribute-omp-route-map { type identifier; }
+          list neighbor {
+            key "address";
+            leaf address { type ip-literal; }
+            container config {
+              uses ios-vrf-peer-options;
+              leaf remote-as { type uint32 { range "1..4294967295"; } mandatory true; }
             }
           }
         }

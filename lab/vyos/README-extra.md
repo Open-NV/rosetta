@@ -14,3 +14,7 @@ On the signed 2026.12.24 rolling live ISO, [the original services candidate](../
 The new candidate uses `nd-router-solicit` from the [VyOS IPv6 firewall guide](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) and [pinned type list](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/firewall/icmpv6-type-name.xml.i). The CLI runner, offline path validator and typed parser now reject the earlier case. CI compares the missing condition explicitly so a broader accept rule cannot count as a match.
 
 No routing adjacency, election, forwarding, filtering, remote service or reboot behavior is established by this campaign.
+
+## Corrected replay
+
+The fresh run matched the original 32 routing statements again. The [second commit](../../fixtures/captures/vyos/services/running-readback.set) returned all 36 allowlisted statements including the ICMPv6 selector. The [ISO and capture record](../../fixtures/captures/vyos/services/provenance.json) identifies the build and limits. Read both phases in order to reconstruct this attempt. Its first readback was identical to the earlier routing capture, whose original timestamp is preserved.

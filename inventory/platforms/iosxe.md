@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **72** have primary examples, **45** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **76** have primary examples, **46** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -97,10 +97,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Serial and WAN | H | — | [Path](../schema/search.md#match-iosxe-serial-and-wan) | [Plan 1](../../fixtures/hardware/iosxe.json#L120) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | H | — | [Path](../schema/search.md#match-iosxe-cellular) | [Plan 1](../../fixtures/hardware/iosxe.json#L156) | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | — | [Path](../schema/search.md#match-iosxe-wi-fi) | [Plan 1](../../fixtures/hardware/iosxe.json#L147) | SSID mapping, radios, channel, encryption references and client isolation |
-| ATM PVCs | H | — | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| ATM PVCs | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L192) | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
 | Frame Relay | ? | — | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
-| DSL controllers | H | — | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
-| Vehicle power management | H | — | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
+| DSL controllers | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L201) | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| Vehicle power management | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L210) | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -182,7 +182,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Instance and AS | V | — | [Path](../schema/search.md#match-iosxe-instance-and-as) | — | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | V | — | [Path](../schema/search.md#match-iosxe-neighbors) | [Vector 3](../../fixtures/typed/iosxe.json#L2771) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
-| Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Inspect 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
+| Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Strict 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | — | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | — | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/iosxe.json#L2889) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
@@ -270,7 +270,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-iosxe-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxe-shaping-and-scheduling) | — | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe-buffers-and-wred) | [Plan 2](../../fixtures/hardware/iosxe.json#L48) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L219) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L174) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

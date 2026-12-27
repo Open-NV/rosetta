@@ -191,3 +191,27 @@ def test_wrong_type_name_cannot_silently_become_an_unrestricted_rule(bad):
     with pytest.raises(ConfigError):
         parse("vyos", source)
     assert validate(source).errors[0].code == "invalid_value"
+
+
+def test_corrected_services_on_a_fresh_boot():
+    folder = FIXTURES / "services"
+    evidence = json.loads((folder / "provenance.json").read_text())
+    assert evidence["prerequisites"] == ["routing"]
+    assert evidence["commit_readback_confirmed"] is True
+    assert evidence["minisign_verified"] is True
+    assert evidence["iso_sha256"] == (FIXTURES / "vyos-iso.sha256").read_text().split()[0]
+    readback = (folder / "running-readback.set").read_text()
+    assert evidence["readback_statement_count"] == len(require_valid(readback).commands) == 36
+    candidate = (folder / "candidate.set").read_text()
+    assert "icmpv6 type-name 'nd-router-solicit'" in readback
+    model = parse("vyos", readback)
+    assert model == parse("vyos", candidate)
+    assert parse("vyos", translate("vyos", model)) == model
+    assert len(model["opennv-rosetta:device"]["packet-filters"]["access-list"]) == 7
+    for phase in PHASES:
+        p = FIXTURES / phase
+
+        def commands(file):
+            return [s.fields for s in inspect("vyos", file.read_text()).statements]
+
+        assert commands(p / "running-readback.set") == commands(p / "candidate.set")

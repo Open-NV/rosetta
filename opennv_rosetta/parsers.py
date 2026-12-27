@@ -18,7 +18,7 @@ from . import (
     sonic,
     xr_gateway,
 )
-from .bgp import PEER_ACTIVATION, family_header, network_prefix
+from .bgp import PEER_ACTIVATION, family_header, network_prefix, vrf_family_header
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
@@ -71,6 +71,7 @@ class Projection:
     peers: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
     families: dict = field(default_factory=dict)
+    vrf_families: dict = field(default_factory=dict)
 
     def __post_init__(self):
         self.relay_parser = (
@@ -86,6 +87,19 @@ class Projection:
         if prefix := network_prefix(self.platform, line, version):
             append(af, "network", prefix)
             return True
+        m = re.fullmatch(r"redistribute omp route-map (\S+)", line)
+        if line == "redistribute omp" or m:
+            if self.platform != "iosxe_sdwan":
+                raise ConfigError("OMP redistribution is restricted to managed IOS XE cEdge")
+            if name != "ipv4-unicast":
+                raise ConfigError("OMP redistribution is supported only for cEdge IPv4 BGP")
+            if af.get("redistribute-omp"):
+                raise ConfigError("Duplicate OMP redistribution")
+            af["profile"] = self.platform
+            af["redistribute-omp"] = True
+            if m:
+                af["redistribute-omp-route-map"] = m[1]
+            return True
         if self.platform in PEER_ACTIVATION and (
             m := re.fullmatch(r"neighbor (\S+) (activate|route-map (\S+) (in|out))", line)
         ):
@@ -96,6 +110,48 @@ class Projection:
                 assign(peer["config"], "activate", True)
             else:
                 assign(peer["config"], "route-map-" + m[4], m[3])
+            return True
+        return False
+
+    def bgp_vrf_af(self, profile, vrf, name, line):
+        key = (profile, vrf, name)
+        family = self.vrf_families.setdefault(
+            key,
+            {"profile": profile, "vrf": vrf, "name": name},
+        )
+        version = 4 if name == "ipv4-unicast" else 6
+        if prefix := network_prefix(profile, line, version):
+            append(family, "network", prefix)
+            return True
+        if m := re.fullmatch(
+            r"neighbor (\S+) (remote-as ([0-9]+)|activate|next-hop-self|route-map (\S+) (in|out)|send-community both)",
+            line,
+        ):
+            address = ip(m[1])
+            neighbors = family.setdefault("neighbor", {})
+            cfg = neighbors.setdefault(address, {"address": address, "config": {}})["config"]
+            if m[3]:
+                if "remote-as" in cfg:
+                    raise ConfigError("Duplicate BGP neighbor in VRF address family")
+                cfg["remote-as"] = number(m[3])
+            elif m[4]:
+                assign(cfg, "route-map-" + m[5], m[4])
+            elif m[2] == "send-community both":
+                assign(cfg, "send-community", "both")
+            else:
+                assign(cfg, m[2], True)
+            return True
+        m = re.fullmatch(r"redistribute omp route-map (\S+)", line)
+        if line == "redistribute omp" or m:
+            if profile != "iosxe_sdwan":
+                raise ConfigError("OMP redistribution is restricted to managed IOS XE cEdge")
+            if name != "ipv4-unicast":
+                raise ConfigError("OMP redistribution is supported only for cEdge IPv4 BGP")
+            if family.get("redistribute-omp"):
+                raise ConfigError("Duplicate OMP redistribution")
+            family["redistribute-omp"] = True
+            if m:
+                family["redistribute-omp-route-map"] = m[1]
             return True
         return False
 
@@ -195,7 +251,7 @@ class Projection:
             device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
             device.setdefault("routing", {})["vrf-static-route"] = self.scoped_routes
-        if self.bgp or self.peers or self.families:
+        if self.bgp or self.peers or self.families or self.vrf_families:
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
             if self.families:
                 bgp["afi-safi"] = [
@@ -205,6 +261,18 @@ class Projection:
             if self.peers:
                 bgp["neighbor"] = [
                     {"address": n, "config": {"remote-as": a}} for n, a in self.peers.items()
+                ]
+            if self.vrf_families:
+                bgp["vrf-afi-safi"] = [
+                    {
+                        **row,
+                        **(
+                            {"neighbor": list(row["neighbor"].values())}
+                            if "neighbor" in row
+                            else {}
+                        ),
+                    }
+                    for row in self.vrf_families.values()
                 ]
         return validate({ROOT: device})
 
@@ -440,9 +508,20 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
-            if len(s.parents) == 2 and (af := family_header(os, s.parents[1])):
-                return self.bgp_af(af, line)
+            if len(s.parents) == 2:
+                if vrf_af := vrf_family_header(os, s.parents[1]):
+                    name, vrf = vrf_af
+                    return self.bgp_vrf_af(os, vrf, name, line)
+                if af := family_header(os, s.parents[1]):
+                    return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if vrf_af := vrf_family_header(os, line):
+                    name, vrf = vrf_af
+                    self.open_family = s.parents
+                    self.vrf_families.setdefault(
+                        (os, vrf, name), {"profile": os, "vrf": vrf, "name": name}
+                    )
+                    return True
                 if af := family_header(os, line):
                     self.open_family = s.parents
                     self.family(af)

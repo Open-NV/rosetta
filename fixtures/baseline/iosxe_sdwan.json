@@ -655,13 +655,51 @@
     "native_sha256": "4513c77ec799f433c73172ebc4623b35a13e469ea7e1e883a97561f3f864814a",
     "statements": 3,
     "syntax_sha256": "3eadcfee6203e10f2b4a9e6b54f012ddbce95540d8f040c3ac64ed08257d5d90",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "redistribute-omp": true,
+                "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-bgp-service-vrf-address-family": {
     "native_sha256": "1b53900a5d723430b771476c8dc423dc5e5c18181c1dd7d8999251fb65558453",
     "statements": 3,
     "syntax_sha256": "525a03e1db4ae67cf4f8eec050988943642271fceabfef1fba18feafd58f4836",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64520
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "198.51.100.0/24"
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-cedge-hsrp-group": {
     "native_sha256": "8cfbb08b5b5560880fa7e24d304652e3710ef06d1f79a29757cb9f1d71df7f6b",
@@ -1129,19 +1167,110 @@
     "native_sha256": "29391e75c72ab4e80a6e95c53e6e60783d410896906578ba499a0b252bac4dd6",
     "statements": 3,
     "syntax_sha256": "18a9c75391e42a8fcf1dcb7ac223bc194353050c22c003fba905dd1ba238013b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "network": [
+                  "10.10.10.0/24"
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-bgp-outbound-policy": {
     "native_sha256": "82acb1dcb4d2a940e1a29268cd122301b4d92106266a08bf52a82f03bfe99df8",
     "statements": 7,
     "syntax_sha256": "04c1e2f41e3a7b573174df801cd215924dd1d0a15049c61ed54a02f6d4f0f2c9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "10.10.10.2",
+                    "config": {
+                      "remote-as": 64513,
+                      "route-map-out": "LAB-SERVICE-OUT"
+                    }
+                  }
+                ],
+                "profile": "iosxe_sdwan",
+                "vrf": "10"
+              }
+            ]
+          }
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-SERVICE-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "10.10.10.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-SERVICE-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-SERVICE-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-bgp-redistribute-omp": {
     "native_sha256": "a69c35e3f7c6a4451825d7d54e9fb128e47e5ea33d6f1318cc60150402d09758",
     "statements": 3,
     "syntax_sha256": "0059528d18878467eb63a9a2353200df8d21543b3ce8132ffe4137abbb6132ba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "profile": "iosxe_sdwan",
+                "redistribute-omp": true,
+                "vrf": "10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-dhcp-relay": {
     "native_sha256": "dfcb6d8645f256d964b7e2ed18def6bb0eb053a4b8d2fc6d5fe1bb4e3c83fa6a",

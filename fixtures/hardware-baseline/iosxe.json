@@ -5,6 +5,12 @@
     "syntax_sha256": "73bf4c9514acf2b01ccb481ebd0303d144b65ee2dc3d012b174fc1da8d7c85a0",
     "typed": null
   },
+  "iosxe-atm-p2p-pvc": {
+    "native_sha256": "cd909a09488eab015883bbb76ec3d8709888ca3f84d023d1249f701573074351",
+    "statements": 2,
+    "syntax_sha256": "524125e478d30ea7e0238a6d65c360bf2e1b762cc781b391257eb634554e9e29",
+    "typed": null
+  },
   "iosxe-c9300-breakout-4x10": {
     "native_sha256": "f66edd4d0c58017364059469606d41da4a5eb3d5b3c0f0c5b2632fb28ce22651",
     "statements": 1,
@@ -47,6 +53,12 @@
     "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
     "typed": null
   },
+  "iosxe-c9500-receive-pause": {
+    "native_sha256": "5ad766d5897192067715ea11f963ca8817705b360b304aa3be7840d145d0fb5c",
+    "statements": 2,
+    "syntax_sha256": "31ad73f1fddf236f45c5749ae8476fefc56f20a7b07c814423ada0cff74a4f4c",
+    "typed": null
+  },
   "iosxe-c9500-sdm-core": {
     "native_sha256": "2eb5562254fe1fd11ca533fc43fb3722a2667926dae6a89155f6333e2a42856c",
     "statements": 1,
@@ -63,6 +75,18 @@
     "native_sha256": "2907e3d2e7a6221aa168f39e03bde1c5bf2b69f77b748f8166648d343550abee",
     "statements": 2,
     "syntax_sha256": "25b7e11ff32e7320c39d0214ea6b712c60827b41304e08d5d099b00581dab961",
+    "typed": null
+  },
+  "iosxe-ir1800-ignition-delay": {
+    "native_sha256": "9a80e76db4704bafb3063cb1ba8fa531ff6fd60d1857282716a2e051b21ab6a0",
+    "statements": 1,
+    "syntax_sha256": "25e39725d0b323dd9faa4a88adb020aa03a27814c6c04c3229ca7063777c44ec",
+    "typed": null
+  },
+  "iosxe-isr1100-vdsl2": {
+    "native_sha256": "a43d1ffd9135f69ea3c75c1f00475547f8054d18855e1124f6df13fc56cf0403",
+    "statements": 2,
+    "syntax_sha256": "847312bae296c1cd591f2265c7fe7375646ce3a919dda1db2f93b9621fbdae4b",
     "typed": null
   },
   "iosxe-lab-asr1000-ethernet-cfm-oam": {

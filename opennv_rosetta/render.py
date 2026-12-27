@@ -20,7 +20,7 @@ from . import (
     sonic,
     xr_gateway,
 )
-from .bgp import PEER_ACTIVATION, network_line, render_families
+from .bgp import PEER_ACTIVATION, network_line, render_families, render_vrf_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
 from .macsec import policy_lines
@@ -205,6 +205,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             else:
                 lines.append(f" neighbor {name} remote-as {asn}")
         lines.extend(render_families(os, bgp))
+        lines.extend(render_vrf_families(os, bgp))
         lines.append("!")
     return "".join(line + "\n" for line in lines)
 

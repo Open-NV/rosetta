@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 215 feature families, **72** have primary examples, **42** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **75** have primary examples, **42** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -98,9 +98,9 @@ Example links open the first case in each group. Vector includes independent exp
 | Serial and WAN | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L102) | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
 | Cellular | - | — | — | — | LTE/5G, APN, SIM profile, signal and failover |
 | Wi-Fi | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L165) | SSID mapping, radios, channel, encryption references and client isolation |
-| ATM PVCs | H | — | — | — | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
-| Frame Relay | H | — | — | — | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
-| DSL controllers | H | — | — | — | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
+| ATM PVCs | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L228) | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
+| Frame Relay | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L237) | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
+| DSL controllers | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L246) | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
 | Vehicle power management | ? | — | — | — | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching

@@ -35,6 +35,12 @@
     "syntax_sha256": "fe313425b72a2189b60a9cdc01ca38f074a83136485854f56774b5016dfb4fce",
     "typed": null
   },
+  "eos-chassis-linecard-power": {
+    "native_sha256": "c9885cdd114ece2704734881c22873c71812675d8313f50cc3a3064fcd6e87bb",
+    "statements": 1,
+    "syntax_sha256": "18009bfb9456cbb13df7b56eea179aa56be6a2cafb36e760f2534b46dad13253",
+    "typed": null
+  },
   "eos-hw-egress-queue-ecn-delay-threshold": {
     "native_sha256": "c50e011f6eee2f3edb8c2e2ffa8718232084ea9c61e037900e657470f998cd63",
     "statements": 3,

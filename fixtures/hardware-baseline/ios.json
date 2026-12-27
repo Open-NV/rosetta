@@ -41,10 +41,22 @@
     "syntax_sha256": "26bcc93116bdfaaf710d9d7c48ba2e932a02310d679f08745eed4464af64633a",
     "typed": null
   },
+  "ios-880-vdsl-auto": {
+    "native_sha256": "e0cc614070b354ccdfd8d66b89343ef9036882a87316756a95fed7c1d3d54ff6",
+    "statements": 2,
+    "syntax_sha256": "feb801f90a0e20b94c5b1de1aacc5005428f28f36df1827207ab46da7e5a537f",
+    "typed": null
+  },
   "ios-ap-local-ssid": {
     "native_sha256": "0d35287be518b4b38e5551daefd1e5f17fc0c4ebd3d0943586ca5698cc2e7aac",
     "statements": 3,
     "syntax_sha256": "6a7c9532ba82a9171d390480ae5f016ac5f646b4c507937a459ecb1b1c4c406d",
+    "typed": null
+  },
+  "ios-atm-snap": {
+    "native_sha256": "d645b8417733f37a0f4abad22a1dd7d7ed098e49efe79f25f3f13190ed8f014d",
+    "statements": 3,
+    "syntax_sha256": "dcdfa3a0954bdedfc60238c72aebe3e6bd260e2422068750fbaefe530724f5d2",
     "typed": null
   },
   "ios-c3750-routing-sdm": {
@@ -69,6 +81,12 @@
     "native_sha256": "47ab246663d2ee3b87ac465a77b0d440abbc6a3f64f2c27d389ce09746ce3f35",
     "statements": 3,
     "syntax_sha256": "36a42c84c7b853e4ecc306ff0a0377280fbaab38152dba2bdea009f2fbb5dcf8",
+    "typed": null
+  },
+  "ios-frame-relay-p2p": {
+    "native_sha256": "14342c98b7a10f0fe22a105d245ef716161c0704d461fab9846b40450fbd63d0",
+    "statements": 2,
+    "syntax_sha256": "ce8274b7062f3493c52b894a1b2081d0f9c1b16b2ee062e4d67cbcf1ec5b2728",
     "typed": null
   },
   "ios-ie4000-peer-clock": {

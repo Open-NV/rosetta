@@ -187,5 +187,41 @@
     "native": "sdm prefer nat",
     "scope": "NAT template capable Catalyst 9500, IOS XE 17.13.x",
     "verification": "Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits."
+  },
+  {
+    "id": "iosxe-atm-p2p-pvc",
+    "feature": "ATM PVCs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/xe-16-12/atm-xe-16-12-book/atm-cfg-atm-xe.html",
+    "assumption": "Choose a compatible module and carrier-lab PVC. Encapsulation and traffic contract must be checked separately.",
+    "native": "interface ATM0/1/0.21 point-to-point\n pvc 0/66",
+    "scope": "IOS XE 16.12 router with ATM point-to-point subinterface",
+    "verification": "Check the provisioned PVC and compare traffic counters on both endpoints of the lab circuit."
+  },
+  {
+    "id": "iosxe-isr1100-vdsl2",
+    "feature": "DSL controllers",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/xe-17/isr1100-sw-config-xe-17/m_configuring_adsl_vdsl.pdf#page=6",
+    "assumption": "The lab modem and DSLAM support VDSL2 and the identified controller location is populated.",
+    "native": "controller VDSL 0/3/0\n operating mode vdsl2",
+    "scope": "Cisco ISR 1100 with VDSL interface, IOS XE 17",
+    "verification": "Read the line training result and negotiated rates at each end and verify the expected modulation."
+  },
+  {
+    "id": "iosxe-ir1800-ignition-delay",
+    "feature": "Vehicle power management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/IR1800/software/b-cisco-ir1800-scg/m-ignition-power-management.pdf#page=7",
+    "assumption": "This delay only applies when the ignition function is active. A controlled test supply must be available.",
+    "native": "ignition off-timer 240",
+    "scope": "Cisco IR1800 with an isolated ignition-sense test harness",
+    "verification": "Confirm the configured delay and measure the shutdown interval during a lab ignition-off cycle."
+  },
+  {
+    "id": "iosxe-c9500-receive-pause",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-12/configuration_guide/int_hw/b_1712_int_and_hw_9500_cg/configuring_interface_characteristics.html",
+    "assumption": "Global receive pause is one aspect of a lossless design. This does not imply PFC, DCBX, protected traffic classes or zero loss.",
+    "native": "interface TwentyFiveGigE1/0/5\n flowcontrol receive on",
+    "scope": "Cisco Catalyst 9500, IOS XE 17.12, eligible flow-control port",
+    "verification": "Check negotiated pause and receive counters on this SKU, then determine separately whether priority-based pause is supported."
   }
 ]

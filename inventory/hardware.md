@@ -206,6 +206,30 @@ Classify applications only. This subset is not full AVC, intrusion prevention or
 
 **Verification required**  Use controlled traffic for known protocols and compare discovery packet counts with the test generator.
 
+### ios-atm-snap
+
+**ATM PVCs** · Cisco IOS 15M&T router with ATM interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-mt/atm-15-mt-book.pdf#page=170)
+
+VPI 1 and VCI 120 must be provisioned at both ends. Match SNAP encapsulation to the lab circuit.
+
+**Verification required**  Verify the active PVC and encapsulation, then measure cell counters on a matching switched ATM test circuit.
+
+### ios-frame-relay-p2p
+
+**Frame Relay** · Cisco IOS 15M&T serial interface, Frame Relay encapsulation already enabled · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan_frly/configuration/15-mt/wan-frly-15-mt-book/wan-mqc-fr-tfshp.html)
+
+Use an existing point-to-point subinterface on an isolated provisioned access link. DLCIs are locally significant.
+
+**Verification required**  Verify DLCI 201 maps to the correct subinterface and compare local and remote PVC state after LMI exchange.
+
+### ios-880-vdsl-auto
+
+**DSL controllers** · Cisco 880 series with integrated VDSL controller · [Reference](https://www.cisco.com/en/US/docs/routers/access/800/880/software/configuration/guide/SCG_880_series.pdf#page=37)
+
+Automatic modulation can be a default omitted from the running configuration. Record controller status independently.
+
+**Verification required**  Check the negotiated modulation and line state against an isolated DSLAM. Keep explicit default and omitted value as separate inputs.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -376,6 +400,38 @@ This is an alternative to the core template. Hardware allocation changes and act
 
 **Verification required**  Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits.
 
+### iosxe-atm-p2p-pvc
+
+**ATM PVCs** · IOS XE 16.12 router with ATM point-to-point subinterface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/xe-16-12/atm-xe-16-12-book/atm-cfg-atm-xe.html)
+
+Choose a compatible module and carrier-lab PVC. Encapsulation and traffic contract must be checked separately.
+
+**Verification required**  Check the provisioned PVC and compare traffic counters on both endpoints of the lab circuit.
+
+### iosxe-isr1100-vdsl2
+
+**DSL controllers** · Cisco ISR 1100 with VDSL interface, IOS XE 17 · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/xe-17/isr1100-sw-config-xe-17/m_configuring_adsl_vdsl.pdf#page=6)
+
+The lab modem and DSLAM support VDSL2 and the identified controller location is populated.
+
+**Verification required**  Read the line training result and negotiated rates at each end and verify the expected modulation.
+
+### iosxe-ir1800-ignition-delay
+
+**Vehicle power management** · Cisco IR1800 with an isolated ignition-sense test harness · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/IR1800/software/b-cisco-ir1800-scg/m-ignition-power-management.pdf#page=7)
+
+This delay only applies when the ignition function is active. A controlled test supply must be available.
+
+**Verification required**  Confirm the configured delay and measure the shutdown interval during a lab ignition-off cycle.
+
+### iosxe-c9500-receive-pause
+
+**Lossless Ethernet** · Cisco Catalyst 9500, IOS XE 17.12, eligible flow-control port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-12/configuration_guide/int_hw/b_1712_int_and_hw_9500_cg/configuring_interface_characteristics.html)
+
+Global receive pause is one aspect of a lossless design. This does not imply PFC, DCBX, protected traffic classes or zero loss.
+
+**Verification required**  Check negotiated pause and receive counters on this SKU, then determine separately whether priority-based pause is supported.
+
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
 ### iosxe-sdwan-c8200-system-identity
@@ -457,6 +513,78 @@ Both chains are external lab dependencies. The qualified guide contains inconsis
 Use Manager validation and preserve the controller-specific attach and data profile order. Modem, carrier authorization and valid SIM profiles are prerequisites.
 
 **Verification required**  Check the device preview, attached configuration, selected modem profile and test SIM registration in an isolated controller lab.
+
+### iosxe-sdwan-ha-application-scope
+
+**Redundancy** · cEdge HA-capable platform, Manager CLI add-on and supported peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html)
+
+The redundancy parent and application HA hierarchy require an eligible pair and matching release. This fragment selects the scope only.
+
+**Verification required**  Check Manager preview and compare role and application synchronization on both lab endpoints before testing a failover.
+
+### iosxe-sdwan-subslot-10g-lanes
+
+**Breakout and lanes** · Supported cEdge four-lane module on subslot 0/2 · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The native port name and subslot must be present. A change can flap interfaces and invalidate dependent template bindings.
+
+**Verification required**  Check Manager preview and map all four child lanes to the breakout cable and neighbor ports in a dedicated rack.
+
+### iosxe-sdwan-link-oam-passive
+
+**Ethernet OAM** · Controller-managed cEdge with a supported Ethernet OAM link · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html)
+
+The remote endpoint must initiate OAM discovery. Confirm this exact interface and command in Manager.
+
+**Verification required**  Observe passive mode and peer discovery, then compare received OAM frames against the active transmitter.
+
+### iosxe-sdwan-class-wred
+
+**Buffers and WRED** · Controller-managed cEdge, supported WAN output queue and Manager CLI template · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.html)
+
+The named class is an existing test class. The policy is not attached. Queue support and any hierarchy restrictions are release specific.
+
+**Verification required**  Check Manager preview and queue programming on the eligible WAN interface. Evaluate drop counts during controlled queue buildup.
+
+### iosxe-sdwan-qfp-threshold
+
+**Device resource behavior** · QFP-equipped cEdge and compatible SD-WAN Manager CLI template · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html)
+
+Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity.
+
+**Verification required**  Check device preview and installed alarm threshold, then compare utilization notifications with a bounded lab traffic ramp.
+
+### iosxe-sdwan-atm-pvc
+
+**ATM PVCs** · ATM-capable cEdge with corresponding service module and Manager CLI template · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-atm-native-commands.html)
+
+The VPI and VCI identify a lab circuit and are not a generic service allocation. Confirm ATM hardware and the parent interface.
+
+**Verification required**  Validate the template preview and confirm the active PVC and return traffic from an isolated ATM endpoint.
+
+### iosxe-sdwan-frame-relay-dlci
+
+**Frame Relay** · Controller-managed cEdge serial service module with matched Frame Relay exchange · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html)
+
+Confirm module naming and LMI type. The DLCI is local to the test circuit. The interface is isolated from production.
+
+**Verification required**  Confirm DLCI 210 is present after template attachment and check LMI exchange and active virtual circuit state.
+
+### iosxe-sdwan-vdsl-auto
+
+**DSL controllers** · VDSL controller on a supported cEdge with Manager and isolated DSLAM · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vdsl-commands.html)
+
+Confirm physical slot and supported modulation. A default auto setting may be absent from generated running configuration.
+
+**Verification required**  Compare controller status with the selected modulation on the lab DSLAM and record startup and retraining times.
+
+### iosxe-sdwan-ignition-delay
+
+**Vehicle power management** · Ignition-equipped industrial cEdge with a protected power bench · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ignition-power-management-commands.html)
+
+Confirm platform, power wiring and timer range in the target release. Keep the device isolated from vehicle operations.
+
+**Verification required**  Check the preview and verify the observed delay from ignition state transition to controlled shutdown under lab power.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 
@@ -919,6 +1047,14 @@ Latency-based ECN uses hardware transmit queue support and chipset-specific queu
 The documented EFP/Slice-2 resource name applies only to supported Strata platforms and slice labels vary by ASIC. This 99 percent setting adjusts warning notification only; it does not change forwarding capacity.
 
 **Verification required**  show running-config confirms the alert setting; show hardware capacity identifies the target table and slice on the actual platform.
+
+### eos-chassis-linecard-power
+
+**Chassis and stacking** · Modular Arista EOS chassis with a compatible line card in slot 4 · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Use an isolated spare chassis with sufficient power and cooling. Line card slot numbers and available module types depend on the chassis.
+
+**Verification required**  Check the module inventory, actual power draw and port initialization against the installed lab line card.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 
