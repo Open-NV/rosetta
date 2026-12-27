@@ -1,5 +1,122 @@
 [
   {
+    "id": "ospf-id-0",
+    "native": "set protocols ospf parameters router-id 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-id-1",
+    "native": "set protocols ospf parameters router-id 198.51.100.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "router-id": "198.51.100.9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-area-0",
+    "native": "set protocols ospf area 0 network 0.0.0.0/0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "network-match": [
+                {
+                  "prefix": "0.0.0.0/0",
+                  "area": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-area-1",
+    "native": "set protocols ospf area 1 network 192.0.2.0/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "network-match": [
+                {
+                  "prefix": "192.0.2.0/24",
+                  "area": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-area-2",
+    "native": "set protocols ospf area 42 network 198.51.100.1/32\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "network-match": [
+                {
+                  "prefix": "198.51.100.1/32",
+                  "area": 42
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-passive-exception",
+    "native": "set protocols ospf passive-interface default\nset protocols ospf interface eth0 passive disable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "eth0",
+                  "passive": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "set system host-name 'edge-01'\n",
     "expected": {

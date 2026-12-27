@@ -214,7 +214,26 @@
     "native_sha256": "2b3d90386124cfc325b8e0f6db2923edd60cc59ec3ea13aebad8af7fbe5385ba",
     "statements": 4,
     "syntax_sha256": "6fe7a3c786adbb418d29eb9ba8892756ff760a59e7a5526236b7d8bb0b8123bc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "GigabitEthernet3",
+                  "passive": false
+                }
+              ],
+              "router-id": "10.255.0.11",
+              "vrf": "10"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-prefix-policy": {
     "native_sha256": "ae4ee8ac9ddb00cee8e4453efb8c4e93c1ed388f35b4c6d9eb5dcc595615bb37",

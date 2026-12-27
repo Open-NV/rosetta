@@ -212,13 +212,54 @@
     "native_sha256": "f975df1847895c21ef096147f77c8cb8f8ebd2160d2af2cfac1347684a0dc9fd",
     "statements": 5,
     "syntax_sha256": "f3f6836687d667d965899aaabde3dbe2fc06695e728e6629b99409df0c11d2a0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "20",
+              "network-match": [
+                {
+                  "area": 0,
+                  "prefix": "192.0.2.0/30"
+                }
+              ],
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "GigabitEthernet0/0",
+                  "passive": false
+                }
+              ],
+              "router-id": "192.0.2.10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ospf-passive-interface": {
     "native_sha256": "e07721c95e533d52d0cdb72b175c44100b3fc3e68ac918cf0b8ce8f541e7017e",
     "statements": 3,
     "syntax_sha256": "dc00c45491bb4fd8883d171d512c6dcc24ea712b6ea10acb6d1504ec53ea1a54",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "20",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "GigabitEthernet0/0",
+                  "passive": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-route-map-prefix-match": {
     "native_sha256": "92a0a1b30a861776372101fba9d73256021dedfc125e8d6c7aa7fb350592159d",

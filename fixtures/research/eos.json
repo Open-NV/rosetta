@@ -100,7 +100,7 @@
   {
     "id": "eos-ospf-interface",
     "feature": "ospf",
-    "source": "https://www.arista.com/en/um-eos/eos-ospf",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
     "assumption": "EOS 4.x; OSPF must be supported and the interface should be in the intended area/topology.",
     "native": "interface Ethernet11\n   no switchport\n   ip address 198.51.100.2/31\n   ip ospf area 0.0.0.0\n"
   },
@@ -135,7 +135,7 @@
   {
     "id": "eos-ospf-passive-interface",
     "feature": "ospf-passive",
-    "source": "https://www.arista.com/en/um-eos/eos-ospf",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-2",
     "assumption": "EOS 4.x; OSPF process and area must match the intended routing design.",
     "native": "router ospf 10\n   router-id 192.0.2.20\n   passive-interface default\n   no passive-interface Ethernet11\ninterface Ethernet11\n   ip ospf area 0.0.0.0\n"
   },

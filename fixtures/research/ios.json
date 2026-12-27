@@ -37,7 +37,7 @@
   {
     "id": "ios-ospf-area",
     "feature": "routing-ospf",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1521",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31",
     "assumption": "Interface spelling and OSPF feature support depend on image and platform.",
     "native": "router ospf 20\n router-id 192.0.2.10\n passive-interface default\n no passive-interface GigabitEthernet0/0\n network 192.0.2.0 0.0.0.3 area 0\n"
   },
@@ -93,7 +93,7 @@
   {
     "id": "ios-ospf-passive-interface",
     "feature": "routing-ospf",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1521",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31",
     "assumption": "Classic IOS OSPF interface policy. process and interface must exist.",
     "native": "router ospf 20\n passive-interface default\n no passive-interface GigabitEthernet0/0\n"
   },

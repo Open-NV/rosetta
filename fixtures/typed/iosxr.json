@@ -273,6 +273,119 @@
     }
   },
   {
+    "id": "ospf-id-0",
+    "native": "router ospf LAB\n router-id 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-id-1",
+    "native": "router ospf LAB\n router-id 198.51.100.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "router-id": "198.51.100.9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-cost-1",
+    "native": "router ospf LAB\n area 0\n  interface GigabitEthernet0/0/0/0\n   network point-to-point\n   cost 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "area": [
+                {
+                  "id": 0,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "point-to-point": true,
+                      "cost": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-cost-100",
+    "native": "router ospf LAB\n area 0\n  interface GigabitEthernet0/0/0/0\n   network point-to-point\n   cost 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "area": [
+                {
+                  "id": 0,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "point-to-point": true,
+                      "cost": 100
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-cost-65535",
+    "native": "router ospf LAB\n area 0\n  interface GigabitEthernet0/0/0/0\n   network point-to-point\n   cost 65535\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "area": [
+                {
+                  "id": 0,
+                  "area-interface": [
+                    {
+                      "name": "GigabitEthernet0/0/0/0",
+                      "point-to-point": true,
+                      "cost": 65535
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

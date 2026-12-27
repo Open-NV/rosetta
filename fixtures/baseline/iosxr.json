@@ -276,7 +276,34 @@
     "native_sha256": "b708571e1bd3628fe275a4aa00833b3efb57ef5c5db7a5c6ecaf33050646bf02",
     "statements": 7,
     "syntax_sha256": "63dc5c27a6796922fb631dee05087faa4e13154db148de1cd4038ebcb47f0a6f",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "ospfv2-process": [
+              {
+                "area": [
+                  {
+                    "area-interface": [
+                      {
+                        "cost": 10,
+                        "name": "GigabitEthernet0/0/0/0",
+                        "point-to-point": true
+                      }
+                    ],
+                    "id": 0
+                  }
+                ],
+                "id": "LAB",
+                "router-id": "192.0.2.10"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-prefix-set": {
     "native_sha256": "8458eaae9fec4d10d52e3eb16bafc0206056d178d02f82dee5be5decdd58da9c",

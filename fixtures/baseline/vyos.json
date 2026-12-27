@@ -166,7 +166,24 @@
     "native_sha256": "a36231ba0ec992c859b6f917efe82f22f108d5dbebd3ee981445685757173f49",
     "statements": 2,
     "syntax_sha256": "b60a1181f742c525bdcbdb28db268d93e2451eaa78852e427ad3adda5abf7f4d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "network-match": [
+                {
+                  "area": 0,
+                  "prefix": "192.0.2.0/24"
+                }
+              ],
+              "router-id": "192.0.2.10"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ospfv3": {
     "native_sha256": "e1681321de7d3c4371226358346311118e590b20ee41c34384c7cd1e2d39274e",

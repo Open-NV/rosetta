@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import sdwan, sonic
+from . import ospf, sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -74,6 +74,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies):
         lines.append("interface " + row["name"])
         if "description" in cfg:
             lines.append(" description " + cfg["description"])
+        if "ospfv2" in cfg:
+            lines.append(ospf.interface_line(os, cfg["ospfv2"]))
         if "macsec" in cfg:
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
@@ -123,6 +125,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies):
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
     lines.extend(sdwan.lines(overlay))
+    lines.extend(ospf.settings(os, routing.get("ospfv2-process", [])))
     lines.extend(render_vrf_routes(os, routing.get("vrf-static-route", [])))
     routes = routing.get("static-route", [])
     if xr and routes:
@@ -195,6 +198,7 @@ def _vyos(system, interfaces, vlans, routing):
             lines.append(base + " disable")
         if cfg.get("enabled") is True:
             raise ConfigError("Explicit VyOS enable requires a delete operation")
+    lines.extend(ospf.settings("vyos", routing.get("ospfv2-process", [])))
     for route in routing.get("static-route", []):
         kind = "route6" if ":" in route["prefix"] else "route"
         lines.append(f"set protocols static {kind} {route['prefix']} next-hop {route['next-hop']}")

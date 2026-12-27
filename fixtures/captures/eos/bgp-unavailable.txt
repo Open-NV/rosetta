@@ -1,0 +1,7 @@
+Candidate CLI command:
+router bgp 64512
+
+Actual cEOS response:
+% Unavailable command (not supported on this hardware platform)
+
+Scope: cEOS-lab 4.35.8M, privileged `Cli -p 15`, isolated local container session. The command was rejected on this image and mode. No BGP configuration was added.

@@ -116,6 +116,81 @@
     }
   },
   {
+    "id": "ospf-id-0",
+    "native": "router ospf 25\n router-id 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "25",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-id-1",
+    "native": "router ospf 25\n router-id 198.51.100.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "25",
+              "router-id": "198.51.100.9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-passive-exception",
+    "native": "router ospf 25\n passive-interface default\n no passive-interface Ethernet1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "25",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "Ethernet1",
+                  "passive": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-participation",
+    "native": "interface Ethernet1\n ip ospf area 0.0.0.1\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "config": {
+                "name": "Ethernet1",
+                "ospfv2": {
+                  "area": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

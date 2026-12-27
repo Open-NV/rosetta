@@ -1,0 +1,49 @@
+{
+  "guest_version": "Arista cEOS-lab 4.35.8M",
+  "archive_filename": "cEOSarm-lab-4.35.8M.tar.xz",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "archive_checksum_verified": true,
+  "capture_time_utc": "2026-12-27T17:38:28Z",
+  "container_architecture": "arm64",
+  "container_resources": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "memory_and_swap_limit_gib": 3,
+    "swap_available_gib": 0
+  },
+  "container_capabilities": [
+    "NET_ADMIN",
+    "SYS_ADMIN",
+    "SYS_NICE",
+    "SYS_RESOURCE"
+  ],
+  "networking": "Docker network none with no network peers",
+  "cgroups": "Private cgroup namespace with cgroup2 mounted inside the container on a local tmpfs",
+  "host_access": "No host mounts, devices, sockets, network, or cgroup paths",
+  "startup": "systemd init with private environment settings and console debug logging",
+  "cli_method": "Interactive Cli -p 15 through a local PTY using docker exec",
+  "candidate_file": "candidate.txt",
+  "readback_file": "running-readback.cfg",
+  "normalization_file": "normalization.txt",
+  "readback_command": "show running-config",
+  "readback_confirmed": true,
+  "readback_lines": [
+    "hostname ROSETTA-CEOS",
+    "interface Loopback101",
+    "   description LAB-ROSETTA-LOOPBACK",
+    "   ip address 192.0.2.101/32",
+    "ntp server 192.0.2.123"
+  ],
+  "normalization": "Candidate no shutdown was omitted from running-config output.",
+  "bgp_trial": {
+    "candidate": "router bgp 64512",
+    "actual_response": "% Unavailable command (not supported on this hardware platform)",
+    "available_in_captured_guest_mode": false,
+    "file": "bgp-unavailable.txt"
+  },
+  "container_removed_after_capture": true,
+  "raw_diagnostics_retained_outside_repository": true,
+  "timestamp_source": "External readback file modification time",
+  "indented_candidate_file": "candidate.cfg",
+  "expected_readback_model": "expected.json"
+}

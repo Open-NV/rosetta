@@ -290,6 +290,75 @@ def vectors(platform):
                 "sdwan\n omp\n  " + commands,
                 **{"sd-wan": {"omp": {"enabled": state, "graceful-restart": state}}},
             )
+    if platform != "sonic":
+        process = (
+            "default" if platform == "vyos" else "LAB" if platform in {"nxos", "iosxr"} else "25"
+        )
+
+        def ospf(label, native, **values):
+            return case(
+                "ospf-" + label, native, routing={"ospfv2-process": [{"id": process, **values}]}
+            )
+
+        head = f"router ospf {process}"
+        for i, address in enumerate(("192.0.2.1", "198.51.100.9")):
+            native = (
+                f"set protocols ospf parameters router-id {address}"
+                if platform == "vyos"
+                else f"{head}\n router-id {address}"
+            )
+            yield ospf(f"id-{i}", native, **{"router-id": address})
+        if ios or platform == "vyos":
+            for i, (network, mask, zone, length) in enumerate(
+                [
+                    ("0.0.0.0", "255.255.255.255", 0, 0),
+                    ("192.0.2.0", "0.0.0.255", 1, 24),
+                    ("198.51.100.1", "0.0.0.0", 42, 32),
+                ]
+            ):
+                native = (
+                    f"set protocols ospf area {zone} network {network}/{length}"
+                    if platform == "vyos"
+                    else f"{head}\n network {network} {mask} area {zone}"
+                )
+                yield ospf(
+                    f"area-{i}",
+                    native,
+                    **{"network-match": [{"prefix": f"{network}/{length}", "area": zone}]},
+                )
+        if ios or platform in {"eos", "vyos"}:
+            native = (
+                "set protocols ospf passive-interface default\nset protocols ospf interface eth0 passive disable"
+                if platform == "vyos"
+                else f"{head}\n passive-interface default\n no passive-interface {port}"
+            )
+            yield ospf(
+                "passive-exception",
+                native,
+                **{
+                    "passive-default": True,
+                    "passive-interface": [{"name": port, "passive": False}],
+                },
+            )
+        if platform in {"eos", "nxos", "ios", "iosxe"}:
+            section = {"area": 1}
+            cmd = "ip ospf area 0.0.0.1"
+            if platform != "eos":
+                section["process"] = process
+                cmd = (
+                    f"ip router ospf {process} area 0.0.0.1"
+                    if platform == "nxos"
+                    else f"ip ospf {process} area 1"
+                )
+            yield iface("ospf-participation", cmd, "", {}, ospfv2=section)
+        if xr:
+            for value in (1, 100, 65535):
+                link = {"name": port, "point-to-point": True, "cost": value}
+                yield ospf(
+                    f"cost-{value}",
+                    f"{head}\n area 0\n  interface {port}\n   network point-to-point\n   cost {value}",
+                    area=[{"id": 0, "area-interface": [link]}],
+                )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

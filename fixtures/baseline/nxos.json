@@ -237,7 +237,39 @@
     "native_sha256": "8e969d183ab0bad80cc7e8dc429bb58ab0ebe3925969b6ac180785486bff9303",
     "statements": 5,
     "syntax_sha256": "f0672528692884c922c2dec95b0c6d0edb0ce50b05587efc131c29ea158c582c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120",
+                "ospfv2": {
+                  "area": 0,
+                  "process": "LAB"
+                }
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "router-id": "192.0.2.10"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospf"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-routed-port": {
     "native_sha256": "ccc375d5e8e016b3aae50986926a68b8d611fceaf7321cef882e0733368f51b7",

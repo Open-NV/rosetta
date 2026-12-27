@@ -115,7 +115,7 @@ def validate(candidate):
         for addr in cfg.get("address", []):
             if ip(addr, "interface") != addr:
                 raise ConfigError("Use canonical interface addresses")
-        if (cfg.get("routed") is True or "address" in cfg or "vrf" in cfg) and (
+        if (cfg.get("routed") is True or "address" in cfg or "vrf" in cfg or "ospfv2" in cfg) and (
             cfg.get("routed") is False
             or {"mode", "access-vlan", "native-vlan", "trunk-allowed", "edge-port"}.intersection(
                 cfg
@@ -141,6 +141,15 @@ def validate(candidate):
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+    for process in routing.get("ospfv2-process", []):
+        if "router-id" in process:
+            ip(process["router-id"], family=4)
+        for rule in process.get("network-match", []):
+            if ip(rule["prefix"], "network", 4) != rule["prefix"]:
+                raise ConfigError("Noncanonical OSPF network match")
+        for item in process.get("passive-interface", []):
+            if item["name"] == "default":
+                raise ConfigError("Reserved name for the global OSPF passive default")
     bgp = routing.get("bgp", {})
     validate_bgp(bgp)
     if "router-id" in bgp.get("config", {}):
@@ -160,6 +169,11 @@ def validate(candidate):
 
 
 KEYS = {
+    "ospfv2-process": ("id",),
+    "passive-interface": ("name",),
+    "network-match": ("prefix",),
+    "area": ("id",),
+    "area-interface": ("name",),
     "policy": ("name",),
     "omp-family": ("family",),
     "service": ("name",),

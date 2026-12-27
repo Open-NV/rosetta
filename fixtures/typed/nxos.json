@@ -291,6 +291,60 @@
     }
   },
   {
+    "id": "ospf-id-0",
+    "native": "router ospf LAB\n router-id 192.0.2.1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-id-1",
+    "native": "router ospf LAB\n router-id 198.51.100.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "router-id": "198.51.100.9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "ospf-participation",
+    "native": "interface Ethernet1/1\n ip router ospf LAB area 0.0.0.1\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "ospfv2": {
+                  "area": 1,
+                  "process": "LAB"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

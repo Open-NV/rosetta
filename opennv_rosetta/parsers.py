@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
-from . import sdwan, sonic
+from . import ospf, sdwan, sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -42,6 +42,7 @@ class Projection:
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
     overlay: dict = field(default_factory=dict)
+    ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
     open_family: tuple[str, ...] | None = None
@@ -137,6 +138,8 @@ class Projection:
             device.setdefault("vlans", {})["member"] = self.members
         if self.routes:
             device["routing"] = {"static-route": self.routes}
+        if self.ospf_processes:
+            device.setdefault("routing", {})["ospfv2-process"] = list(self.ospf_processes.values())
         if self.scoped_routes:
             device.setdefault("routing", {})["vrf-static-route"] = self.scoped_routes
         if self.bgp or self.peers or self.families:
@@ -164,6 +167,8 @@ class Projection:
             return True
         if len(s.parents) < 2:
             self.open_family = None
+        if (s.parents or (line,))[0].startswith("router ospf "):
+            return ospf.cli(os, self.ospf_processes, s)
         if os == "iosxe_sdwan" and (s.parents or (line,))[0] == "sdwan":
             return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
@@ -232,7 +237,9 @@ class Projection:
             and parent[10:] in self.interfaces
         ):
             cfg = self.interfaces[parent[10:]]
-            if binding := parse_binding(os, line):
+            if attachment := ospf.attachment(os, line):
+                assign(cfg, "ospfv2", attachment)
+            elif binding := parse_binding(os, line):
                 for k, v in binding.items():
                     assign(cfg.setdefault("macsec", {}), k, v)
             elif line.startswith("description "):
@@ -375,6 +382,8 @@ class Projection:
 
     def vyos(self, s):
         match s.fields:
+            case ("set", "protocols", "ospf", *parts):
+                return ospf.vyos(self.ospf_processes, parts)
             case ("set", "vrf", "name", name, "table", table):
                 assign(self.instances.setdefault(name, {"name": name}), "table", number(table))
             case ("set", "system", "host-name", name):

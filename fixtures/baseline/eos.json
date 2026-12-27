@@ -235,13 +235,64 @@
     "native_sha256": "383f6232f5e265ea0aaa63fc0b997b54e344ffbc4e46ab9afb21af286bd2a894",
     "statements": 4,
     "syntax_sha256": "68a5c7d41e77b3beb5e4c5e9d9228e24dcab75395952dd8512548870601a6156",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/31"
+                ],
+                "name": "Ethernet11",
+                "ospfv2": {
+                  "area": 0
+                },
+                "routed": true
+              },
+              "name": "Ethernet11"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ospf-passive-interface": {
     "native_sha256": "057d72e5a4d7f19f3c4e5ffb4ec7e6873223df0667d23dd6342f3aecdc5b2dad",
     "statements": 6,
     "syntax_sha256": "8c93ca5efe521d92a7d1baabef49a61ec4e1d52a4529fedc98d2021268e6ff37",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet11",
+                "ospfv2": {
+                  "area": 0
+                }
+              },
+              "name": "Ethernet11"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "Ethernet11",
+                  "passive": false
+                }
+              ],
+              "router-id": "192.0.2.20"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-port-channel-lacp": {
     "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",

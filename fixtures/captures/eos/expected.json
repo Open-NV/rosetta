@@ -1,0 +1,22 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "hostname": "ROSETTA-CEOS",
+        "ntp-server": ["192.0.2.123"]
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Loopback101",
+          "config": {
+            "name": "Loopback101",
+            "description": "LAB-ROSETTA-LOOPBACK",
+            "address": ["192.0.2.101/32"]
+          }
+        }
+      ]
+    }
+  }
+}

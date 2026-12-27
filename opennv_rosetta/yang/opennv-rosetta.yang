@@ -119,6 +119,11 @@ module opennv-rosetta {
           leaf port-index { type uint16; }
           leaf lanes { type string { length "1..128"; pattern '[0-9]+(,[0-9]+)*'; } }
           leaf alias { type string { length "1..128"; } }
+          container ospfv2 {
+            presence "Explicit interface attachment. Process selection can be implicit on EOS.";
+            leaf process { type identifier; }
+            leaf area { type uint32; mandatory true; }
+          }
           leaf routed { type boolean; }
           leaf-list address { type prefix; ordered-by user; }
           container macsec {
@@ -172,6 +177,33 @@ module opennv-rosetta {
       }
     }
     container routing {
+      list ospfv2-process {
+        key "id";
+        leaf id { type identifier; }
+        leaf vrf { type identifier; }
+        leaf router-id { type ip-literal; }
+        leaf passive-default { type boolean; }
+        list passive-interface {
+          key "name";
+          leaf name { type identifier; }
+          leaf passive { type boolean; mandatory true; }
+        }
+        list network-match {
+          key "prefix";
+          leaf prefix { type prefix; }
+          leaf area { type uint32; mandatory true; }
+        }
+        list area {
+          key "id";
+          leaf id { type uint32; }
+          list area-interface {
+            key "name";
+            leaf name { type identifier; }
+            leaf cost { type uint16 { range "1..65535"; } }
+            leaf point-to-point { type boolean; }
+          }
+        }
+      }
       list vrf-static-route {
         key "vrf prefix next-hop";
         description "Routes may refer to pre-existing VRFs outside the fragment.";

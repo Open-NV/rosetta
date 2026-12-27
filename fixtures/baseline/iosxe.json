@@ -177,13 +177,50 @@
     "native_sha256": "874564379abd46512f73c637ce19ab5e07c8b53766ec2535124169bad596e525",
     "statements": 4,
     "syntax_sha256": "beb8d02b586fdf695f54af4f412ee7458cecad1bee6be4d36a1d69640d458ae2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "120",
+              "passive-default": true,
+              "passive-interface": [
+                {
+                  "name": "GigabitEthernet0/0/0",
+                  "passive": false
+                }
+              ],
+              "router-id": "192.0.2.10",
+              "vrf": "LAB-RED"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ospf-process": {
     "native_sha256": "137d31c4b8f1356cfb781f02e0b7d349df7e8c0624ddab6a3db0203f0907ae95",
     "statements": 3,
     "syntax_sha256": "7397a41238e6500a11f3a08f89a39318aedc86c32746f3e27e560d8f77bed295",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "120",
+              "network-match": [
+                {
+                  "area": 0,
+                  "prefix": "192.0.2.0/30"
+                }
+              ],
+              "router-id": "192.0.2.10",
+              "vrf": "LAB-RED"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-qos-class-map": {
     "native_sha256": "ce2fd2991fc44417276d561c8a905996077b4e0f6338260bc3fa7b6fbaeae30b",

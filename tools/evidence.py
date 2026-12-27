@@ -32,6 +32,7 @@ VECTOR_FEATURE = {
     "system": "Mode and onboarding",
     "transport": "Transport VPN",
     "omp": "OMP",
+    "ospf": "OSPFv2",
     "tloc": "TLOC extension",
     "macsec": "MACsec policy",
     "edge": "STP edge protection",
@@ -69,10 +70,11 @@ def image_evidence(rows):
                 "vendor-pass",
                 "excluded",
                 "local-readback",
+                "local-rejection",
             }:
                 raise ValueError(f"Unknown virtual evidence at line {i}")
             source = item["source"]
-            if grade == "local-readback":
+            if grade in {"local-readback", "local-rejection"}:
                 path = (BASE / "inventory" / source).resolve()
                 if not path.is_relative_to(BASE / "fixtures/captures") or not path.is_file():
                     raise ValueError("Missing local capture")

@@ -1,0 +1,1 @@
+EOS omitted candidate no shutdown from running-config; for this loopback, the enabled state is the default.
