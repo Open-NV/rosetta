@@ -376,5 +376,320 @@
     "source": "https://docs.vyos.io/en/1.5/configuration/highavailability/",
     "assumption": "VyOS 1.5.x VRRP group configured for unicast on a single L2 segment where multicast is unavailable. Peer address and hello source must be reciprocal and reachable. Use the documented interface-local VRRP group and avoid reusing the same VRID/address family on that interface.",
     "native": "set high-availability vrrp group EDGE-C interface eth2\nset high-availability vrrp group EDGE-C vrid 22\nset high-availability vrrp group EDGE-C address 203.0.113.1/24\nset high-availability vrrp group EDGE-C priority 110\nset high-availability vrrp group EDGE-C no-preempt\nset high-availability vrrp group EDGE-C peer-address 203.0.113.3\nset high-availability vrrp group EDGE-C hello-source-address 203.0.113.2\n"
+  },
+  {
+    "id": "vyos-bgp-instance-private-as",
+    "feature": "instance-and-as",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Private AS 64512 and router ID 192.0.2.11. Peer reachability and remote policy are external prerequisites. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp parameters router-id '192.0.2.11'\n"
+  },
+  {
+    "id": "vyos-bgp-peer-group-ebgp",
+    "feature": "templates",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Peer-group inheritance and eBGP peer assignment. The named peer is a documentation address. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp peer-group 'LAB-EDGE'\nset protocols bgp peer-group 'LAB-EDGE' remote-as '64513'\nset protocols bgp neighbor '192.0.2.12' peer-group 'LAB-EDGE'\n"
+  },
+  {
+    "id": "vyos-bgp-ipv4-ipv6-unicast",
+    "feature": "address-families",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Dual-stack unicast network origination. Corresponding interfaces and reachable neighbor are outside this fixture. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '2001:db8:12::2' remote-as '64513'\nset protocols bgp address-family ipv4-unicast network '198.51.100.0/24'\nset protocols bgp address-family ipv6-unicast network '2001:db8:100::/48'\n"
+  },
+  {
+    "id": "vyos-bgp-ebgp-ttl-security",
+    "feature": "session-protection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Directly connected eBGP neighbor with one-hop TTL security. Both ends must agree on multihop protection. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.13' remote-as '64513'\nset protocols bgp neighbor '192.0.2.13' ttl-security hops '1'\n"
+  },
+  {
+    "id": "vyos-bgp-neighbor-timers",
+    "feature": "timers-and-restart",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Explicit keepalive and hold times are compatible. Peer timer negotiation still needs checking. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.14' remote-as '64513'\nset protocols bgp neighbor '192.0.2.14' timers keepalive '30'\nset protocols bgp neighbor '192.0.2.14' timers holdtime '90'\n"
+  },
+  {
+    "id": "vyos-bgp-prefix-policy-attachment",
+    "feature": "policy-attachment",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Attaches a named prefix-list to a neighbor. The referenced list must be configured separately. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.15' remote-as '64513'\nset protocols bgp neighbor '192.0.2.15' address-family ipv4-unicast prefix-list import 'LAB-IN'\n"
+  },
+  {
+    "id": "vyos-bgp-inbound-prefix-limit",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Limits accepted IPv4 unicast prefixes to a synthetic small lab threshold. Check the release-specific warning/shutdown default. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.16' remote-as '64513'\nset protocols bgp neighbor '192.0.2.16' address-family ipv4-unicast maximum-prefix '500'\n"
+  },
+  {
+    "id": "vyos-bgp-ebgp-multipath",
+    "feature": "path-selection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Allows up to four equal-cost eBGP paths. Route attributes and platform support must produce equal paths. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp address-family ipv4-unicast maximum-paths ebgp '4'\n"
+  },
+  {
+    "id": "vyos-bgp-route-reflector-client",
+    "feature": "route-reflection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Configures a private-AS iBGP reflector client. Route-reflector cluster design is not inferred. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.17' remote-as '64512'\nset protocols bgp neighbor '192.0.2.17' address-family ipv4-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-bgp-rpki-cache",
+    "feature": "rpki",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rpki.html",
+    "assumption": "VyOS rolling documentation. Uses a lab cache at 192.0.2.20:3323 and preference 100. A reachable RTR cache and route-map policy are required for validation effects. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols rpki cache '192.0.2.20' port '3323'\nset protocols rpki cache '192.0.2.20' preference '100'\nset protocols rpki polling-period '600'\n"
+  },
+  {
+    "id": "vyos-bgp-bmp-monitor-target",
+    "feature": "bgp-monitoring",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. BMP monitor endpoint is documentation-only at 192.0.2.30:5000. System FRR BMP enablement and a reboot/service restart are documented prerequisites. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp bmp target 'collector-a' address '192.0.2.30'\nset protocols bgp bmp target 'collector-a' port '5000'\nset protocols bgp bmp target 'collector-a' monitor ipv4-unicast pre-policy\n"
+  },
+  {
+    "id": "vyos-bgp-graceful-restart-stale-path",
+    "feature": "timers-and-restart",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Stale routes are retained for at most 360 seconds when a peer signals graceful restart. Peer capability negotiation and forwarding path continuity require separate validation.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp parameters graceful-restart stalepath-time '360'\nset protocols bgp neighbor '192.0.2.31' remote-as '64513'\nset protocols bgp neighbor '192.0.2.31' graceful-restart 'enable'\n"
+  },
+  {
+    "id": "vyos-bgp-l3vpn-route-target",
+    "feature": "l3vpn",
+    "source": "https://docs.vyos.io/en/rolling/configexamples/l3vpn-hub-and-spoke.html",
+    "assumption": "VyOS 1.4+ rolling. This is one PE VRF with MP-BGP VPN export/import policy. Requires a unique VRF table and a reachable MPLS/BGP underlay. Verify label distribution, peer reachability, route-target policy and platform support before deployment.",
+    "native": "set vrf name 'BLUE_LAB' table '420'\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast export vpn\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast import vpn\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast label vpn export 'auto'\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast rd vpn export '192.0.2.10:420'\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast route-target vpn export '64512:420'\nset vrf name 'BLUE_LAB' protocols bgp address-family ipv4-unicast route-target vpn import '64512:420'\nset interfaces ethernet 'eth2' address '192.0.2.10/24'\nset interfaces ethernet 'eth2' vrf 'BLUE_LAB'\n"
+  },
+  {
+    "id": "vyos-bgp-evpn-headend-replication",
+    "feature": "evpn",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. Enables EVPN advertisement and head-end replication on a lab VNI. Bridge/VNI and underlay configuration are separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp address-family l2vpn-evpn advertise-all-vni\nset protocols bgp address-family l2vpn-evpn flooding head-end-replication\n"
+  },
+  {
+    "id": "vyos-rip-network-auth-and-timers",
+    "feature": "rip-and-ripng",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/rip.html",
+    "assumption": "VyOS rolling documentation. RIPv2 on eth1 with a non-secret plaintext authentication placeholder omitted. Network reachability and interface capability remain external checks. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols rip network '192.0.2.0/24'\nset protocols rip interface 'eth1' send version '2'\nset protocols rip interface 'eth1' receive version '2'\nset protocols rip timers timeout '180'\nset protocols rip timers garbage-collection '240'\n"
+  },
+  {
+    "id": "vyos-ospf-area-network",
+    "feature": "ospf-areas",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "VyOS rolling documentation. OSPFv2 area 0 advertises a documentation prefix. Matching interface addresses and neighboring area settings are required. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols ospf parameters router-id '192.0.2.40'\nset protocols ospf area '0' network '192.0.2.40/32'\nset protocols ospf area '0' network '198.51.100.0/24'\n"
+  },
+  {
+    "id": "vyos-pim-rp-groups",
+    "feature": "pim",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/pim.html",
+    "assumption": "VyOS rolling documentation. Static RP 192.0.2.50 serves documentation multicast groups. PIM must also be enabled on transit interfaces and unicast RPF must work. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols pim interface 'eth1'\nset protocols pim interface 'eth2'\nset protocols pim rp address '192.0.2.50' group '239.10.0.0/16'\nset protocols pim rp address '192.0.2.50' group '239.11.0.0/16'\n"
+  },
+  {
+    "id": "vyos-pim-igmp-ssm-joins",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/pim.html",
+    "assumption": "VyOS rolling documentation. Two source-specific IGMP joins use TEST-NET source addresses. Listener-facing IGMP and routed PIM prerequisites are separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols pim interface 'eth2' igmp version '3'\nset protocols pim interface 'eth2' igmp join '232.10.10.1' source-address '192.0.2.51'\nset protocols pim interface 'eth2' igmp join '232.10.10.1' source-address '192.0.2.52'\n"
+  },
+  {
+    "id": "vyos-pim-igmp-query-settings",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/pim.html",
+    "assumption": "VyOS rolling documentation. Listener interface query tuning uses rolling documented seconds/deciseconds fields. Validate host timer compatibility. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols pim interface 'eth3' igmp query-interval '125'\nset protocols pim interface 'eth3' igmp query-max-response-time '100'\nset protocols pim interface 'eth3' igmp version '2'\n"
+  },
+  {
+    "id": "vyos-pim-ecmp-rebalance",
+    "feature": "pim",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/pim.html",
+    "assumption": "VyOS rolling documentation. Enables multicast ECMP rebalance for equal-cost RPF paths. Actual multipath behavior depends on the unicast RIB. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols pim ecmp rebalance\nset protocols pim join-prune-interval '60'\nset protocols pim keep-alive-timer '210'\n"
+  },
+  {
+    "id": "vyos-igmp-proxy-upstream-downstream",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/igmp-proxy.html",
+    "assumption": "VyOS rolling documentation. Exactly one upstream and one downstream proxy interface are named. Multicast routing and firewall reachability need separate checks. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols igmp-proxy interface 'eth0' role 'upstream'\nset protocols igmp-proxy interface 'eth0' alt-subnet '198.51.100.0/24'\nset protocols igmp-proxy interface 'eth1' role 'downstream'\nset protocols igmp-proxy interface 'eth1' threshold '1'\n"
+  },
+  {
+    "id": "vyos-pim6-mld-listener",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
+    "assumption": "VyOS rolling documentation. IPv6 MLD listener uses documentation multicast and source addresses. PIM6 must be enabled along the routed path. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols pim6 interface 'eth2'\nset protocols pim6 interface 'eth2' mld version '2'\nset protocols pim6 interface 'eth2' mld join 'ff3e::1234' source '2001:db8:2::51'\nset protocols pim6 interface 'eth2' mld max-response-time '10'\n"
+  },
+  {
+    "id": "vyos-mpls-forwarding-ttl-profile",
+    "feature": "mpls-forwarding",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html",
+    "assumption": "VyOS rolling documentation. Enables MPLS forwarding on a lab transit interface with a bounded maximum TTL. Hardware forwarding and peer support vary. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols mpls interface 'eth1'\nset protocols mpls parameters maximum-ttl '32'\nset protocols mpls parameters no-propagate-ttl\n"
+  },
+  {
+    "id": "vyos-mpls-ldp-router-and-interface",
+    "feature": "ldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html",
+    "assumption": "VyOS rolling documentation. LDP router ID and discovery transport use the same loopback address as recommended. OSPF/IS-IS reachability to peers is external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols mpls interface 'eth1'\nset protocols mpls ldp router-id '192.0.2.60'\nset protocols mpls ldp discovery transport-ipv4-address '192.0.2.60'\nset protocols mpls ldp interface 'eth1'\nset protocols mpls ldp interface 'lo'\n"
+  },
+  {
+    "id": "vyos-mpls-ldp-targeted-peer",
+    "feature": "ldp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html",
+    "assumption": "VyOS rolling documentation. Targeted LDP address is a documentation peer. The remote target must enable targeted discovery and be reachable. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols mpls ldp targeted-neighbor ipv4 address '192.0.2.61'\nset protocols mpls ldp targeted-neighbor ipv4 enable\nset protocols mpls ldp targeted-neighbor ipv4 hello-interval '5'\nset protocols mpls ldp targeted-neighbor ipv4 hello-holdtime '15'\n"
+  },
+  {
+    "id": "vyos-sr-mpls-isis-label-block",
+    "feature": "sr-mpls",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "VyOS rolling documentation. SRGB low/high labels are non-overlapping with the default reserved range. Experimental FRR support and IS-IS are required. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing maximum-label-depth '8'\nset protocols isis segment-routing prefix '192.0.2.60/32' index value '60'\n"
+  },
+  {
+    "id": "vyos-sr-te-segment-list",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
+    "assumption": "VyOS rolling documentation. Defines an ordered SR-TE segment list only. Rolling docs state VyOS does not currently bind an SR policy to traffic. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols segment-routing traffic-engineering database-import-protocol 'isis'\nset protocols segment-routing traffic-engineering segment-list 'LAB-PATH' index '10' mpls label '16010'\nset protocols segment-routing traffic-engineering segment-list 'LAB-PATH' index '20' mpls label '16020'\n"
+  },
+  {
+    "id": "vyos-srv6-static-segment-route",
+    "feature": "srv6",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/static.html",
+    "assumption": "VyOS rolling documentation. Static SRv6 segment list uses documentation SIDs and a lab route prefix. Kernel and adjacent-node SRv6 support are required. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols static route6 '2001:db8:100::/48' next-hop '2001:db8:1::2' segments '2001:db8:aaaa::7/2002::4/2002::3'\n"
+  },
+  {
+    "id": "vyos-evpn-bgp-vni-route-target",
+    "feature": "evpn",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling documentation. EVPN VNI 10100 has explicit RD and import/export target. Linux bridge/VNI and underlay are independent requirements. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp address-family l2vpn-evpn vni '10100' rd '192.0.2.70:10100'\nset protocols bgp address-family l2vpn-evpn vni '10100' route-target import '64512:10100'\nset protocols bgp address-family l2vpn-evpn vni '10100' route-target export '64512:10100'\n"
+  },
+  {
+    "id": "vyos-ipsec-route-based-peer",
+    "feature": "ipsec-and-ike",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html",
+    "assumption": "VyOS rolling documentation. Route-based site-to-site IPsec references pre-provisioned PKI certificate lab-cert, an existing VTI, and remote endpoint 192.0.2.80. No key material is included. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set interfaces vti 'vti10' address '198.51.100.1/30'\nset vpn ipsec options disable-route-autoinstall\nset vpn ipsec site-to-site peer 'lab-peer' authentication mode 'x509'\nset vpn ipsec site-to-site peer 'lab-peer' authentication x509 certificate 'lab-cert'\nset vpn ipsec site-to-site peer 'lab-peer' connection-type 'none'\nset vpn ipsec site-to-site peer 'lab-peer' local-address '192.0.2.81'\nset vpn ipsec site-to-site peer 'lab-peer' remote-address '192.0.2.80'\nset vpn ipsec site-to-site peer 'lab-peer' vti bind 'vti10'\n"
+  },
+  {
+    "id": "vyos-ipsec-policy-tunnel-description",
+    "feature": "ipsec-and-ike",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html",
+    "assumption": "VyOS rolling documentation. Policy-based child-SA selectors use documentation prefixes and a named x509 peer. PKI, IKE/ESP groups and remote peer must be provisioned separately. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set vpn ipsec site-to-site peer 'lab-policy' authentication mode 'x509'\nset vpn ipsec site-to-site peer 'lab-policy' authentication x509 certificate 'lab-cert'\nset vpn ipsec site-to-site peer 'lab-policy' connection-type 'none'\nset vpn ipsec site-to-site peer 'lab-policy' local-address '192.0.2.91'\nset vpn ipsec site-to-site peer 'lab-policy' remote-address '192.0.2.90'\nset vpn ipsec site-to-site peer 'lab-policy' ike-group 'LAB-IKE'\nset vpn ipsec site-to-site peer 'lab-policy' default-esp-group 'LAB-ESP'\nset vpn ipsec site-to-site peer 'lab-policy' tunnel '10' local prefix '198.51.100.0/24'\nset vpn ipsec site-to-site peer 'lab-policy' tunnel '10' remote prefix '203.0.113.0/24'\n"
+  },
+  {
+    "id": "vyos-openvpn-client-udp",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "VyOS rolling documentation. Client TUN interface uses an RFC 5737 remote address. Credentials and certificates are intentionally excluded and must be provisioned as separate dependencies. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set interfaces openvpn 'vtun10' mode 'client'\nset interfaces openvpn 'vtun10' protocol 'udp'\nset interfaces openvpn 'vtun10' remote-host '192.0.2.100'\nset interfaces openvpn 'vtun10' remote-port '1194'\nset interfaces openvpn 'vtun10' persistent-tunnel\n"
+  },
+  {
+    "id": "vyos-openvpn-server-tun-pool",
+    "feature": "openvpn-and-sstp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
+    "assumption": "VyOS rolling documentation. Server address pool is a documentation prefix and has no authentication material. TLS certificates and firewall rules are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set interfaces openvpn 'vtun20' mode 'server'\nset interfaces openvpn 'vtun20' protocol 'udp'\nset interfaces openvpn 'vtun20' local-port '1194'\nset interfaces openvpn 'vtun20' server subnet '10.23.0.0/24'\nset interfaces openvpn 'vtun20' server topology 'subnet'\nset interfaces openvpn 'vtun20' tls role 'passive'\nset interfaces openvpn 'vtun20' tls certificate 'lab-server-cert'\nset interfaces openvpn 'vtun20' tls ca-certificate 'lab-ca'\n"
+  },
+  {
+    "id": "vyos-pppoe-service-profile",
+    "feature": "pppoe-and-subscribers",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/pppoe.html",
+    "assumption": "VyOS rolling documentation. PPPoE uses a lab VLAN underlay and omits subscriber credentials. ISP credentials and access concentrator/service availability are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set interfaces pppoe 'pppoe0' source-interface 'eth1.100'\nset interfaces pppoe 'pppoe0' service-name 'lab-access'\nset interfaces pppoe 'pppoe0' no-default-route\nset interfaces pppoe 'pppoe0' mtu '1492'\nset interfaces pppoe 'pppoe0' mru '1492'\n"
+  },
+  {
+    "id": "vyos-dns-forwarding-restricted",
+    "feature": "dns-proxy-and-forwarding",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dns.html",
+    "assumption": "VyOS rolling documentation. DNS forwarding restricts clients to 192.0.2.0/24 and listens on a documentation address. The listener must be locally assigned. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set service dns forwarding listen-address '192.0.2.1'\nset service dns forwarding allow-from '192.0.2.0/24'\nset service dns forwarding name-server '192.0.2.53'\nset service dns forwarding no-serve-rfc1918\n"
+  },
+  {
+    "id": "vyos-dhcp-server-small-scope",
+    "feature": "dhcp-server",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
+    "assumption": "VyOS rolling documentation. DHCP scope and pool are confined to TEST-NET. Ensure the matching interface is configured and the address pool is excluded from static assignments. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set service dhcp-server shared-network-name 'LAB-NET' authoritative\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option default-router '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' option name-server '192.0.2.1'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' start '192.0.2.100'\nset service dhcp-server shared-network-name 'LAB-NET' subnet '192.0.2.0/24' range '100' stop '192.0.2.150'\n"
+  },
+  {
+    "id": "vyos-ssh-limited-listener",
+    "feature": "ssh",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/ssh.html",
+    "assumption": "VyOS rolling documentation. SSH listens on a lab-only address and non-default port. The address must exist on a local interface and access policy is separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set service ssh listen-address '192.0.2.1'\nset service ssh port '2222'\nset service ssh disable-password-authentication\n"
+  },
+  {
+    "id": "vyos-qos-cake-fq-policy",
+    "feature": "shaping-and-scheduling",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
+    "assumption": "VyOS rolling documentation. CAKE queue policy is an isolated named candidate. Interface attachment and installed kernel/qdisc capabilities are separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set qos policy cake 'LAB-CAKE' bandwidth '20mbit'\nset qos policy cake 'LAB-CAKE' flow-isolation 'dual-src-host'\nset qos policy cake 'LAB-CAKE' rtt '100ms'\nset qos policy cake 'LAB-CAKE' ack-filter aggressive\n"
+  },
+  {
+    "id": "vyos-qos-fair-queue-policy",
+    "feature": "shaping-and-scheduling",
+    "source": "https://docs.vyos.io/en/rolling/configuration/trafficpolicy/",
+    "assumption": "VyOS rolling documentation. Fair-queue policy defines queue controls only. An interface and direction binding is required to apply it. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set qos policy fair-queue 'LAB-FAIR' queue-limit '1024'\nset qos policy fair-queue 'LAB-FAIR' hash-interval '10'\n"
+  },
+  {
+    "id": "vyos-netflow-exporter",
+    "feature": "netflow-and-ipfix",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html",
+    "assumption": "VyOS rolling documentation. Flow-accounting collector uses a TEST-NET endpoint and UDP. Availability of exporter support and interface attachment depends on release. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set system flow-accounting netflow interface 'eth1'\nset system flow-accounting netflow server '192.0.2.110' port '2055'\nset system flow-accounting netflow version '9'\n"
+  },
+  {
+    "id": "vyos-tftp-readonly-root",
+    "feature": "file-services",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html",
+    "assumption": "VyOS rolling documentation. TFTP root points to the documented configuration data directory. File exposure, permissions, and server availability need local security review. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set service tftp-server directory '/config/tftpboot'\nset service tftp-server listen-address '192.0.2.1'\n"
+  },
+  {
+    "id": "vyos-loopback-management-address",
+    "feature": "loopback",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/loopback.html",
+    "assumption": "VyOS rolling documentation. Loopback address is documentation-only and intended for lab router identity. Routing and reachability are separate. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "native": "set interfaces loopback 'lo' address '192.0.2.200/32'\nset interfaces loopback 'lo' address '2001:db8:200::1/128'\n"
+  },
+  {
+    "id": "vyos-pim6-static-rp-groups",
+    "feature": "pim",
+    "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
+    "assumption": "VyOS rolling documentation. IPv6 static RP uses documentation multicast groups. PIM6 must be enabled on all forwarding interfaces and routing prerequisites remain external.",
+    "native": "set protocols pim6 interface 'eth2'\nset protocols pim6 rp address '2001:db8:2::50' group 'ff3e::/32'\n"
+  },
+  {
+    "id": "vyos-multicast-static-rpf-next-hop",
+    "feature": "pim",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/multicast.html",
+    "assumption": "VyOS rolling. Configures a synthetic multicast RPF route for source prefix 198.51.100.0/24 via documentation next hop 203.0.113.2. This affects multicast RPF only, not unicast forwarding. Verify upstream topology and multicast routing daemon behavior before deployment.",
+    "native": "set protocols static mroute '198.51.100.0/24' next-hop '203.0.113.2' distance '30'\n"
+  },
+  {
+    "id": "vyos-bridge-igmp-snooping",
+    "feature": "snooping",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS rolling. Enables IGMP/MLD snooping on a synthetic software bridge. Requires the bridge and member interfaces to exist. Verify bridge multicast database behavior and querier availability on the connected L2 segment.",
+    "native": "set interfaces bridge 'br20' member interface 'eth2'\nset interfaces bridge 'br20' member interface 'eth3'\nset interfaces bridge 'br20' igmp snooping\n"
   }
 ]

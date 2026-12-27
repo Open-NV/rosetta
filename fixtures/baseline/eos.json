@@ -419,6 +419,29 @@
     "syntax_sha256": "1593ed47d27bf55152a3effa3ac546c8547bfd575d0daf325388d2872918d7b9",
     "typed": null
   },
+  "eos-bgp-gtsm": {
+    "native_sha256": "a44654d25c9a1650744b00dc54ab6ac1a6c127230091d6235c989dff5122acb0",
+    "statements": 3,
+    "syntax_sha256": "081fd59ce4ff5ba9470171872894dbc9a1ac1fce911a8eec273860b2436aefd0",
+    "typed": null
+  },
+  "eos-bgp-instance-as": {
+    "native_sha256": "336111f402bb06d0487995b8f49585d6a15690db1a7a8d38ae10149900e49b28",
+    "statements": 2,
+    "syntax_sha256": "3b4c78094a12d649d130c51e81be99ace8200624fbfe52e30549b16820df4f88",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          }
+        }
+      }
+    }
+  },
   "eos-bgp-ipv4-neighbor": {
     "native_sha256": "a280ec6e9434e3f435f5631c28845aa7338720e8b00c942e2a0a6685b7457c40",
     "statements": 6,
@@ -450,6 +473,44 @@
             "neighbor": [
               {
                 "address": "198.51.100.1",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-ipv6-family": {
+    "native_sha256": "95fb066a194670de4d751e1ba70edb0f473d50963e9aa45df2088f5c5953e156",
+    "statements": 5,
+    "syntax_sha256": "f1f2acae2d8745946061b023401b443574d23b7dc3bc77ac6fdbd8f313e8b73c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8:100::2",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:100::2",
                 "config": {
                   "remote-as": 64513
                 }
@@ -500,16 +561,101 @@
       }
     }
   },
+  "eos-bgp-mpls-vrf": {
+    "native_sha256": "673411dd2a3a27bcbdca1132c7bebf309064722e286f558e583940732a4e7636",
+    "statements": 5,
+    "syntax_sha256": "e5f58d2f1ae44c24cf42a66d63c337b8e83b54093eb09ca2b387fcac8cd75d79",
+    "typed": null
+  },
+  "eos-bgp-origination": {
+    "native_sha256": "2d5454834084d6a7b55c39205013c3f7592868b827eb2731eb9c09c7680c6c55",
+    "statements": 2,
+    "syntax_sha256": "9204b7621ec76c0a3c39f342c19254a04fc8b2031da70e896381bafeeb2e870a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "network": [
+                "198.51.100.0/24"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "eos-bgp-path-weight": {
+    "native_sha256": "a698447b574912f84c9f60b0175411c0f0f67886a2861901dfb807feae9d8492",
+    "statements": 3,
+    "syntax_sha256": "c3693781ce121bac85396772a260bc8d4eecd9a53cce9b9d5c8a5bb54a93f07c",
+    "typed": null
+  },
   "eos-bgp-peer-group": {
     "native_sha256": "64f8bfcf13cf1dd8316ba7329fac6bd5e091fe28fcaad0e72c831f52d1462a0e",
     "statements": 7,
     "syntax_sha256": "042a6a84a7b72f424d41ebe1f3e4da27cd6525237faae5553cd49e432d84b616",
     "typed": null
   },
+  "eos-bgp-peer-template": {
+    "native_sha256": "7cd159cd1b14de44ccfe93aff7cba792f63c065898e61dbd64f874d38ba019b4",
+    "statements": 5,
+    "syntax_sha256": "6986eb5758d3f67db6063f6c43ccfef65a2f750bc5fdbda37313398747375425",
+    "typed": null
+  },
+  "eos-bgp-peer-timers": {
+    "native_sha256": "4f7169acc6116afa174049c89fbe55b75129b7200cee4e677864972224426a40",
+    "statements": 3,
+    "syntax_sha256": "beddca9717feb5620e7dba257ef672a7aef7c85a88fdfe45e677eab748ee8cb4",
+    "typed": null
+  },
+  "eos-bgp-policy-attachment": {
+    "native_sha256": "f4413a544d20ae5c42ace4a978acef9c128714b7c3fd866bb44e6b578ae6897c",
+    "statements": 3,
+    "syntax_sha256": "79530fba8eab13a4841f6c567f223b0e17a515daa7c4905e17e83ed45df28cc0",
+    "typed": null
+  },
+  "eos-bgp-prefix-limit": {
+    "native_sha256": "ab46f10f84a7f0a32f9c90b0af82bd3a6906068219fc2ea1c2d6cecbd0529691",
+    "statements": 3,
+    "syntax_sha256": "9a50634ae4d7f6239903a87398e74cb9d1b6f2aa8fad325f4e80063915152b03",
+    "typed": null
+  },
+  "eos-bgp-route-reflector": {
+    "native_sha256": "f36c31540819d652c0ae0d8b9760af8f4c5105987b8254460e2fbd3f04cc4ab1",
+    "statements": 3,
+    "syntax_sha256": "fb3231ca0ff03f3d8733773596135d79def59bcbf7b7ad17398b0885c10737cc",
+    "typed": null
+  },
   "eos-continue-clause": {
     "native_sha256": "99f34f883e1bd230781edcd4f2bf305859ff720bbcd4b39c189f49902733841c",
     "statements": 7,
     "syntax_sha256": "bf1bb056b7b037142b2fa9ea41ea07ecb9ed34c2876aed3df4fbbfa326fef20e",
+    "typed": null
+  },
+  "eos-copp-lldp": {
+    "native_sha256": "f6d5c2f4ab607fa9dde065d4eaad74590b258192e285ba81d1b52a8df64a56b1",
+    "statements": 3,
+    "syntax_sha256": "2b51bc83d24d55e0d178bf4e969e3bfd82b284419577d2ab4a121cd90532110c",
+    "typed": null
+  },
+  "eos-eapi-https": {
+    "native_sha256": "4d224d5d8ee5454913ba9771e7d04a93f79617709eb2810936cc5b09ea701bd2",
+    "statements": 3,
+    "syntax_sha256": "a345a25ac9f6435bb1fb3c088c967078abac971a6e306031ea34e4afba4ffd42",
+    "typed": null
+  },
+  "eos-evpn-address-family": {
+    "native_sha256": "ed0f3ba8e3b730ab3b549c55393437a19a57361487a662ea0d5517e53dccfef5",
+    "statements": 4,
+    "syntax_sha256": "2d787e785f78d0d07848d721c5dc0adca552e578773b44f411b1f9c4012919fc",
+    "typed": null
+  },
+  "eos-evpn-multihoming-esi": {
+    "native_sha256": "67fc200bcfcda7ce1057aca0b1f65f318757d44528692db702b60216111cb79e",
+    "statements": 4,
+    "syntax_sha256": "ce939c0de3435011bc6064fccb7658d95146e60354578baa47403ef4ca6d070e",
     "typed": null
   },
   "eos-explicit-deny-sequence": {
@@ -538,6 +684,36 @@
         }
       }
     }
+  },
+  "eos-gnmi-enable": {
+    "native_sha256": "9c67744518faf100c18520eb6720169a8172ffa474dc0cb84ccf36027fa0b382",
+    "statements": 2,
+    "syntax_sha256": "0d4f75b4f2100a4afac5bcbb9f70847f2bb681c5ab073e7d56d3a4040842ce3c",
+    "typed": null
+  },
+  "eos-gnmi-telemetry": {
+    "native_sha256": "eb071aa763640de9098341653f65fd2d41c4b6cc11746f6d50bbe6bcc133a0cb",
+    "statements": 3,
+    "syntax_sha256": "60b037f5b6304c4d2fe41d5ac989829ce7afcc3107c9d0f797a36b50b1bec764",
+    "typed": null
+  },
+  "eos-gre-tunnel": {
+    "native_sha256": "f22ec7d5a029d331b072f20d6c08aa0780e4dc60c816ab5fc4f93fd37ab3c36a",
+    "statements": 5,
+    "syntax_sha256": "f133eb4302953d00cffab1ef507a80a3fecb33a038967ede7fa2beaf08f9dde4",
+    "typed": null
+  },
+  "eos-igmp-interface": {
+    "native_sha256": "b741e0e4d2b034a0e1acd969ede0d3acf87c1f16a2da39be9fcc9360e4680b30",
+    "statements": 2,
+    "syntax_sha256": "f0ac28816cc6ed5fe63d9b5458139cdd817281beda1522e746f0a27bc2298163",
+    "typed": null
+  },
+  "eos-igmp-snooping": {
+    "native_sha256": "685d6a8f59e606431c56b77b511dd86462a9535c4c691be2e82b886fd8e3bdf2",
+    "statements": 2,
+    "syntax_sha256": "f8c630c5260220483abf89854608d83947a00c1561d36bf291c115432e2e4697",
+    "typed": null
   },
   "eos-ipv4-acl": {
     "native_sha256": "e1b2e086feb598ef6a4a8a15aaaa5a2ec29694cf4e02218341db44143f2746a5",
@@ -730,6 +906,24 @@
       }
     }
   },
+  "eos-isis-sr-mpls": {
+    "native_sha256": "f84c4854a81ef23fe296f51e265975dbfc8f3d2011c899077d5a86ae37f3628d",
+    "statements": 2,
+    "syntax_sha256": "1812bc87f6b93dd8d3660d8847c471a6837c74c724baecb60d6951d12ba34e97",
+    "typed": null
+  },
+  "eos-ldp-pseudowire": {
+    "native_sha256": "f1a3cba4775b79337ff8e15adaff27bb09f82da753aa6dbeb20cae103c859036",
+    "statements": 3,
+    "syntax_sha256": "2763615cdfce3e5a0bd5551d7c64f9abd533b0bfcb8aef21bd34ddb110af8031",
+    "typed": null
+  },
+  "eos-ldp-targeted-peer": {
+    "native_sha256": "6d36121572cc5a242475b5187b6215290092d1d890cbdd9101fd7475ee1683c9",
+    "statements": 2,
+    "syntax_sha256": "2f4d76b7074a1b12fa7ae07a41247eff1ccf9bfca501b660516cacb8b4e12ce9",
+    "typed": null
+  },
   "eos-lldp": {
     "native_sha256": "a067eeb2434e089d3c73546faafbc28a0caa87ce472a7b70489ecf8ae15d72d7",
     "statements": 4,
@@ -762,6 +956,18 @@
     "syntax_sha256": "b0dfc3ea04e7041597b75a2dbc3d418d14a7c7b602b2480d8d626111daa54f4c",
     "typed": null
   },
+  "eos-mac-acl": {
+    "native_sha256": "64401e516953a180ffc7e17ae1cdc061cdb4e4cbbe71b795313e21371bf1187d",
+    "statements": 2,
+    "syntax_sha256": "58ce726b884e8d7be3a40e71842011147c0c7e8d8d57ac03aba0b96e9bc65968",
+    "typed": null
+  },
+  "eos-mac-acl-binding": {
+    "native_sha256": "dbfedafa9fd00654e337a24a9ab5e9f915a38175d18fd9a9ff7ca341a1025840",
+    "statements": 2,
+    "syntax_sha256": "28af100ba89634beadd758aabb6733ace421f624e6249ea1c8fe9e69938495a2",
+    "typed": null
+  },
   "eos-macsec-mka-profile": {
     "native_sha256": "3c9525a23faca423e24964d5e08ac84c79eaa9ee37f0e92f283f0446979938c4",
     "statements": 7,
@@ -778,6 +984,18 @@
     "native_sha256": "a626f03454355fa6f94c2bd2b163bbee1c03096761cc0be759aef7b2889cf713",
     "statements": 17,
     "syntax_sha256": "99625606815f709349d8ace72a35022760a12efcdc10a4d35a6ac20065d1e4e8",
+    "typed": null
+  },
+  "eos-mpls-forwarding": {
+    "native_sha256": "8c6610c79f95e1be96340b4f6fdf9ed80d20a2bf243afb04ba07cb009151d0a8",
+    "statements": 1,
+    "syntax_sha256": "983ec7d3ba8ecec5fde8d457f924768c3c6e33de588c6e2d5a974097ead6406a",
+    "typed": null
+  },
+  "eos-msdp-peer": {
+    "native_sha256": "8631321025fb6a9cf6884f9116bddcbcc445c233540b4de90026efe3cd90e8f0",
+    "statements": 3,
+    "syntax_sha256": "8106344c635625673808dd114ba8f7eb772fe3febd9cc3e04a493a57dfdec8a8",
     "typed": null
   },
   "eos-ntp": {
@@ -874,6 +1092,12 @@
       }
     }
   },
+  "eos-pim-sparse-rp": {
+    "native_sha256": "9aef0237edac1444f2fe2cfe9e0bc527bc717467574b284a5c3275b6f777ea80",
+    "statements": 3,
+    "syntax_sha256": "3d9f98316655fca3b083ba1c9b38477db2b0f7e2046be65abea939eefe086b5d",
+    "typed": null
+  },
   "eos-port-channel-lacp": {
     "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",
     "statements": 8,
@@ -926,6 +1150,42 @@
     "native_sha256": "16ced57cdd30571e9bf2242d105fb79c597c9432d0948068d326795be797edd1",
     "statements": 6,
     "syntax_sha256": "f27353da45c95a410476061382519f405e00ebef3a13734874c895177a3d7c94",
+    "typed": null
+  },
+  "eos-qos-classification": {
+    "native_sha256": "e4dc10c4a4d553f329c026c2b541d3286d7d0ff9593fdb06bcbe51d94a46cb50",
+    "statements": 7,
+    "syntax_sha256": "e3297c27b8978122a0c6c07ae934e466b3dd1363ca115f85b271e20bb356efa5",
+    "typed": null
+  },
+  "eos-qos-pfc": {
+    "native_sha256": "342b7d59cccbe33e24498304bcef663184cde3b4873c378d2a29c4b48ae0b1a5",
+    "statements": 2,
+    "syntax_sha256": "a205f0d219b30792da9c3f0a5036a349dd23202e6c7826a35e3063dcac1afd23",
+    "typed": null
+  },
+  "eos-qos-police": {
+    "native_sha256": "fb192b0bdea3bc04d192ee605ae1e4b837a3f7619246c3a49027d03da460c882",
+    "statements": 3,
+    "syntax_sha256": "68aa146c5c57256057129d0cab7494ab6a0dfc1f3549ad49b18683efbae9d9b6",
+    "typed": null
+  },
+  "eos-qos-port-shaping": {
+    "native_sha256": "ea5f966c3123e32b5b88d2d055a04cc7a77572b4287248a7f49c42696ba475b7",
+    "statements": 2,
+    "syntax_sha256": "ae4def4fee022e29b7e19ca3b2900d0da6fe36780ce2a86c3729861b2aa39cfb",
+    "typed": null
+  },
+  "eos-qos-queue-shaping": {
+    "native_sha256": "7a0c36868b06d806e62218f543db9ed6484c0f2a841a7523d530c86f8214c301",
+    "statements": 3,
+    "syntax_sha256": "8f0ab172586d2105eb4fca28936937212d3494fc6affd7d48e099776896d0638",
+    "typed": null
+  },
+  "eos-qos-trust": {
+    "native_sha256": "f819940487f645665693e675173f27224f7fedb79d71987dafb3effea348c678",
+    "statements": 2,
+    "syntax_sha256": "6d66b139ddc5b162135c0c3546770dfad898457a38e46fc5661aad60d7c787d2",
     "typed": null
   },
   "eos-qos-trust-dscp": {
@@ -990,6 +1250,12 @@
         }
       }
     }
+  },
+  "eos-rsvp-enable": {
+    "native_sha256": "cd5593a27fe9896de0a9bb124a2ed2a7eb98f2967727804cd90b75836b4a54a5",
+    "statements": 2,
+    "syntax_sha256": "dcd20660b30815bd619bbe0019579705917135439e953497285966f6cb20b4a5",
+    "typed": null
   },
   "eos-sflow": {
     "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",
@@ -1491,6 +1757,12 @@
         }
       }
     }
+  },
+  "eos-vxlan-dci": {
+    "native_sha256": "e0953bd633dfd69521a3350cd7aba61db66afce2b089c8ad6461c8c48bbcb6e6",
+    "statements": 4,
+    "syntax_sha256": "5ba42713e83bba9e1d356effa5294c065a5379f85c440e455b497d9deee33012",
+    "typed": null
   },
   "eos-vxlan-vtep": {
     "native_sha256": "5e8d78de195b7b9e24657ee51d02cc4edd1fbe64b5e120eb0c10e865c16c5c11",

@@ -460,3 +460,84 @@ iosxe-sdwan-aaa-tacacs-login-and-accounting|TACACS+
 iosxe-sdwan-wifi-wlan-enterprise-profile|Wi-Fi
 iosxe-sdwan-wifi-management-interface|Wi-Fi
 iosxe-sdwan-serial-frame-relay-lmi-dlci|Serial and WAN
+vyos-bgp-instance-private-as|Instance and AS
+vyos-bgp-peer-group-ebgp|Templates
+vyos-bgp-ipv4-ipv6-unicast|Address families
+vyos-bgp-ebgp-ttl-security|Session protection
+vyos-bgp-neighbor-timers|Timers and restart
+vyos-bgp-prefix-policy-attachment|Policy attachment
+vyos-bgp-inbound-prefix-limit|Prefix limits
+vyos-bgp-ebgp-multipath|Path selection
+vyos-bgp-route-reflector-client|Route reflection
+vyos-bgp-rpki-cache|RPKI
+vyos-bgp-bmp-monitor-target|BGP monitoring
+vyos-bgp-graceful-restart-stale-path|Timers and restart
+vyos-bgp-l3vpn-route-target|L3VPN
+vyos-bgp-evpn-headend-replication|EVPN
+vyos-rip-network-auth-and-timers|RIP and RIPng
+vyos-ospf-area-network|OSPF areas
+vyos-pim-rp-groups|PIM
+vyos-pim-igmp-ssm-joins|IGMP and MLD
+vyos-pim-igmp-query-settings|IGMP and MLD
+vyos-pim-ecmp-rebalance|PIM
+vyos-igmp-proxy-upstream-downstream|IGMP and MLD
+vyos-pim6-mld-listener|IGMP and MLD
+vyos-mpls-forwarding-ttl-profile|MPLS forwarding
+vyos-mpls-ldp-router-and-interface|LDP
+vyos-mpls-ldp-targeted-peer|LDP
+vyos-sr-mpls-isis-label-block|SR-MPLS
+vyos-sr-te-segment-list|SR policy and PCEP
+vyos-srv6-static-segment-route|SRv6
+vyos-evpn-bgp-vni-route-target|EVPN
+vyos-ipsec-route-based-peer|IPsec and IKE
+vyos-ipsec-policy-tunnel-description|IPsec and IKE
+vyos-openvpn-client-udp|OpenVPN and SSTP
+vyos-openvpn-server-tun-pool|OpenVPN and SSTP
+vyos-pppoe-service-profile|PPPoE and subscribers
+vyos-dns-forwarding-restricted|DNS proxy and forwarding
+vyos-dhcp-server-small-scope|DHCP server
+vyos-ssh-limited-listener|SSH
+vyos-qos-cake-fq-policy|Shaping and scheduling
+vyos-qos-fair-queue-policy|Shaping and scheduling
+vyos-netflow-exporter|NetFlow and IPFIX
+vyos-tftp-readonly-root|File services
+vyos-loopback-management-address|Loopback
+vyos-pim6-static-rp-groups|PIM
+vyos-multicast-static-rpf-next-hop|PIM
+vyos-bridge-igmp-snooping|Snooping
+eos-bgp-instance-as|Instance and AS
+eos-bgp-peer-template|Templates
+eos-bgp-ipv6-family|Address families
+eos-bgp-gtsm|Session protection
+eos-bgp-peer-timers|Timers and restart
+eos-bgp-policy-attachment|Policy attachment
+eos-bgp-prefix-limit|Prefix limits
+eos-bgp-origination|Origination
+eos-bgp-path-weight|Path selection
+eos-bgp-route-reflector|Route reflection
+eos-igmp-interface|IGMP and MLD
+eos-igmp-snooping|Snooping
+eos-pim-sparse-rp|PIM
+eos-msdp-peer|MSDP and anycast RP
+eos-mpls-forwarding|MPLS forwarding
+eos-ldp-targeted-peer|LDP
+eos-rsvp-enable|RSVP-TE
+eos-ldp-pseudowire|L2VPN
+eos-bgp-mpls-vrf|L3VPN
+eos-isis-sr-mpls|SR-MPLS
+eos-evpn-address-family|EVPN
+eos-evpn-multihoming-esi|EVPN multihoming
+eos-vxlan-dci|VXLAN
+eos-gre-tunnel|GRE and IP tunnels
+eos-eapi-https|Vendor APIs
+eos-gnmi-enable|gNMI and OpenConfig
+eos-gnmi-telemetry|Telemetry
+eos-mac-acl|MAC ACLs
+eos-mac-acl-binding|ACL bindings
+eos-copp-lldp|Control-plane policing
+eos-qos-classification|Classification
+eos-qos-trust|Marking and trust
+eos-qos-police|Policing
+eos-qos-port-shaping|Shaping and scheduling
+eos-qos-queue-shaping|Buffers and WRED
+eos-qos-pfc|Lossless Ethernet

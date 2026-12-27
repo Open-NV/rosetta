@@ -11,9 +11,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe_sdwan | [181](../fixtures/typed/iosxe_sdwan.json) | [72](../fixtures/research/iosxe_sdwan.json) | 53 | 0 | 34 |
 | nxos | [130](../fixtures/typed/nxos.json) | [57](../fixtures/research/nxos.json) | 43 | 0 | 30 |
 | iosxr | [89](../fixtures/typed/iosxr.json) | [56](../fixtures/research/iosxr.json) | 18 | 25 | 33 |
-| eos | [109](../fixtures/typed/eos.json) | [53](../fixtures/research/eos.json) | 38 | 0 | 41 |
+| eos | [109](../fixtures/typed/eos.json) | [89](../fixtures/research/eos.json) | 41 | 0 | 77 |
 | sonic | [83](../fixtures/typed/sonic.json) | [50](../fixtures/research/sonic.json) | 37 | 0 | 40 |
-| vyos | [69](../fixtures/typed/vyos.json) | [54](../fixtures/research/vyos.json) | 33 | 0 | 39 |
+| vyos | [69](../fixtures/typed/vyos.json) | [99](../fixtures/research/vyos.json) | 37 | 0 | 70 |
 
 ## ios
 
@@ -401,6 +401,42 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-system-snmp-metadata | snmp | Typed | [Source](https://www.arista.com/en/um-eos/eos-snmp) |
 | eos-vrrp-v3-ipv6-priority | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-vrrp-tracked-object-decrement | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-bgp-instance-as | instance-and-as | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-peer-template | templates | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-ipv6-family | address-families | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-gtsm | session-protection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-peer-timers | timers-and-restart | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-policy-attachment | policy-attachment | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-prefix-limit | prefix-limits | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-origination | origination | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-path-weight | path-selection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-route-reflector | route-reflection | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-igmp-interface | igmp-and-mld | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping) |
+| eos-igmp-snooping | snooping | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping) |
+| eos-pim-sparse-rp | pim | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-protocol-independent-multicast) |
+| eos-msdp-peer | msdp-and-anycast-rp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp) |
+| eos-mpls-forwarding | mpls-forwarding | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-mpls) |
+| eos-ldp-targeted-peer | ldp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-mpls-commands) |
+| eos-rsvp-enable | rsvp-te | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-rsvp-te-overview) |
+| eos-ldp-pseudowire | l2vpn | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vpn-mpls-transport-options) |
+| eos-bgp-mpls-vrf | l3vpn | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn) |
+| eos-isis-sr-mpls | sr-mpls | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-evpn-address-family | evpn | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-evpn-multihoming-esi | evpn-multihoming | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-vxlan-dci | dc-interconnect | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-vxlan-configuration) |
+| eos-gre-tunnel | gre-and-ip-tunnels | Inspect only | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149) |
+| eos-eapi-https | vendor-apis | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-gnmi-enable | gnmi-and-openconfig | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-gnmi-telemetry | telemetry | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-mac-acl | mac-acls | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-mac-acl-binding | acl-bindings | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
+| eos-copp-lldp | control-plane-policing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-qos-classification | classification | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-qos-trust | marking-and-trust | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-qos-police | policing | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-qos-port-shaping | shaping-and-scheduling | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-qos-queue-shaping | buffers-and-wred | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 
 ## sonic
 
@@ -515,3 +551,48 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-system-snmp-metadata | snmp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/service/snmp.html) |
 | vyos-vrrp-tracked-delayed-preempt | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |
 | vyos-vrrp-unicast-peers | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/highavailability/) |
+| vyos-bgp-instance-private-as | instance-and-as | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-peer-group-ebgp | templates | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-ipv4-ipv6-unicast | address-families | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-ebgp-ttl-security | session-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-neighbor-timers | timers-and-restart | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-prefix-policy-attachment | policy-attachment | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-inbound-prefix-limit | prefix-limits | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-ebgp-multipath | path-selection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-route-reflector-client | route-reflection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-rpki-cache | rpki | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rpki.html) |
+| vyos-bgp-bmp-monitor-target | bgp-monitoring | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-graceful-restart-stale-path | timers-and-restart | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-bgp-l3vpn-route-target | l3vpn | Inspect only | [Source](https://docs.vyos.io/en/rolling/configexamples/l3vpn-hub-and-spoke.html) |
+| vyos-bgp-evpn-headend-replication | evpn | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-rip-network-auth-and-timers | rip-and-ripng | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) |
+| vyos-ospf-area-network | ospf-areas | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-pim-rp-groups | pim | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html) |
+| vyos-pim-igmp-ssm-joins | igmp-and-mld | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html) |
+| vyos-pim-igmp-query-settings | igmp-and-mld | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html) |
+| vyos-pim-ecmp-rebalance | pim | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html) |
+| vyos-igmp-proxy-upstream-downstream | igmp-and-mld | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/igmp-proxy.html) |
+| vyos-pim6-mld-listener | igmp-and-mld | Inspect only | [Source](https://docs.vyos.io/en/latest/configuration/protocols/pim6.html) |
+| vyos-mpls-forwarding-ttl-profile | mpls-forwarding | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html) |
+| vyos-mpls-ldp-router-and-interface | ldp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html) |
+| vyos-mpls-ldp-targeted-peer | ldp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html) |
+| vyos-sr-mpls-isis-label-block | sr-mpls | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html) |
+| vyos-sr-te-segment-list | sr-policy-and-pcep | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html) |
+| vyos-srv6-static-segment-route | srv6 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
+| vyos-evpn-bgp-vni-route-target | evpn | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-ipsec-route-based-peer | ipsec-and-ike | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html) |
+| vyos-ipsec-policy-tunnel-description | ipsec-and-ike | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/site2site_ipsec.html) |
+| vyos-openvpn-client-udp | openvpn-and-sstp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-openvpn-server-tun-pool | openvpn-and-sstp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html) |
+| vyos-pppoe-service-profile | pppoe-and-subscribers | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pppoe.html) |
+| vyos-dns-forwarding-restricted | dns-proxy-and-forwarding | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dns.html) |
+| vyos-dhcp-server-small-scope | dhcp-server | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
+| vyos-ssh-limited-listener | ssh | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/ssh.html) |
+| vyos-qos-cake-fq-policy | shaping-and-scheduling | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-qos-fair-queue-policy | shaping-and-scheduling | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/trafficpolicy/) |
+| vyos-netflow-exporter | netflow-and-ipfix | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
+| vyos-tftp-readonly-root | file-services | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html) |
+| vyos-loopback-management-address | loopback | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/loopback.html) |
+| vyos-pim6-static-rp-groups | pim | Inspect only | [Source](https://docs.vyos.io/en/latest/configuration/protocols/pim6.html) |
+| vyos-multicast-static-rpf-next-hop | pim | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/multicast.html) |
+| vyos-bridge-igmp-snooping | snooping | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |

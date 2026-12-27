@@ -369,5 +369,257 @@
     "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
     "assumption": "Arista EOS 4.37.x VRRP on an SVI with a previously defined track object named UPSTREAM. The tracked object lowers VRID 15 priority by 20 when down. The track object definition is a separate dependency and must exist on the target platform. Configure the same VRRP group/VIP on peer switches.",
     "native": "interface Vlan20\n ip address 10.1.1.3/24\n vrrp 15 priority-level 120\n vrrp 15 preempt delay minimum 30\n vrrp 15 tracked-object UPSTREAM decrement 20\n vrrp 15 ipv4 10.1.1.1\n"
+  },
+  {
+    "id": "eos-bgp-instance-as",
+    "feature": "instance-and-as",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.37 CLI example. The router ID is documentation-only and the neighbor is intentionally omitted. An operational session requires reachable peer configuration.",
+    "native": "router bgp 64512\n   router-id 192.0.2.1\n"
+  },
+  {
+    "id": "eos-bgp-peer-template",
+    "feature": "templates",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP peer-group example for an iBGP lab. A peer group supplies shared settings. Each real neighbor still needs reachability and compatible session settings.",
+    "native": "router bgp 64512\n   neighbor LAB-IBGP peer group\n   neighbor LAB-IBGP remote-as 64512\n   neighbor LAB-IBGP update-source Loopback0\n   neighbor 192.0.2.2 peer group LAB-IBGP\n"
+  },
+  {
+    "id": "eos-bgp-ipv6-family",
+    "feature": "address-families",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS 4.37 IPv6-unicast address-family example using a documentation prefix and peer. The peer must have an IPv4 router ID or an IPv4 L3 interface in its VRF before a session can establish.",
+    "native": "router bgp 64512\n   router-id 192.0.2.1\n   neighbor 2001:db8:100::2 remote-as 64513\n   address-family ipv6\n      neighbor 2001:db8:100::2 activate\n"
+  },
+  {
+    "id": "eos-bgp-gtsm",
+    "feature": "session-protection",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS GTSM / TTL security example for a peer no more than two routed hops away. Configure the same expectation on the peer and verify the actual topology before use.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   neighbor 192.0.2.2 ttl maximum-hops 2\n"
+  },
+  {
+    "id": "eos-bgp-peer-timers",
+    "feature": "timers-and-restart",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS peer-specific BGP timer example. The hold time is three times the keepalive value. Peer-side timers and release support must be checked before applying.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   neighbor 192.0.2.2 timers 30 90\n"
+  },
+  {
+    "id": "eos-bgp-policy-attachment",
+    "feature": "policy-attachment",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS route-map attachment example. LAB-IN is a synthetic policy name. The route map must be separately defined and reviewed before attaching to a live peer.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   neighbor 192.0.2.2 route-map LAB-IN in\n"
+  },
+  {
+    "id": "eos-bgp-prefix-limit",
+    "feature": "prefix-limits",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS route-limit example uses warning-only to avoid resetting the synthetic peer. A real threshold must reflect peer scale and available device resources.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   neighbor 192.0.2.2 maximum-routes 500 warning-only\n"
+  },
+  {
+    "id": "eos-bgp-origination",
+    "feature": "origination",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS BGP network statement example uses TEST-NET-2. EOS advertises the prefix only when the exact route is present in the relevant RIB.",
+    "native": "router bgp 64512\n   network 198.51.100.0/24\n"
+  },
+  {
+    "id": "eos-bgp-path-weight",
+    "feature": "path-selection",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS neighbor weight is a local path-selection attribute and is not sent to the peer. Validate that the intended path exists and inspect best-path output on the target release.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   neighbor 192.0.2.2 weight 125\n"
+  },
+  {
+    "id": "eos-bgp-route-reflector",
+    "feature": "route-reflection",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "EOS iBGP route-reflector example. Both client and reflector require matching AS and reachable loopback/session configuration. This isolated fragment is not a complete topology.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.11 remote-as 64512\n   neighbor 192.0.2.11 route-reflector-client\n"
+  },
+  {
+    "id": "eos-igmp-interface",
+    "feature": "igmp-and-mld",
+    "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+    "assumption": "EOS documents IGMP version configuration on routed interfaces. This IPv4 example does not configure MLD. Platform and image support must be checked separately.",
+    "native": "interface Vlan120\n   ip igmp version 3\n"
+  },
+  {
+    "id": "eos-igmp-snooping",
+    "feature": "snooping",
+    "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+    "assumption": "IGMP snooping is enabled globally by default in the cited EOS manual. This fragment explicitly enables it for a synthetic VLAN. VLAN 120 must exist.",
+    "native": "ip igmp snooping\nip igmp snooping vlan 120\n"
+  },
+  {
+    "id": "eos-pim-sparse-rp",
+    "feature": "pim",
+    "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+    "assumption": "EOS PIM sparse-mode and static RP example with documentation addresses. Multicast routing is platform and release dependent. All routers in the multicast domain need consistent RP policy.",
+    "native": "ip pim rp-address 192.0.2.10 239.1.0.0/16\ninterface Vlan120\n   pim ipv4 sparse-mode\n"
+  },
+  {
+    "id": "eos-msdp-peer",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp",
+    "assumption": "EOS MSDP peer example. The peer address is documentation-only and requires a reachable, separately configured remote RP. Do not combine MSDP and PIM-SM Anycast-RP on the same platform.",
+    "native": "router msdp\n   peer 192.0.2.20\n      description LAB-MSDP-PEER\n"
+  },
+  {
+    "id": "eos-mpls-forwarding",
+    "feature": "mpls-forwarding",
+    "source": "https://www.arista.com/en/um-eos/eos-mpls",
+    "assumption": "EOS 4.37 documents global MPLS enablement. Hardware, routing-agent model, and platform feature support determine whether label forwarding is available. This is not evidence of forwarding state.",
+    "native": "mpls ip\n"
+  },
+  {
+    "id": "eos-ldp-targeted-peer",
+    "feature": "ldp",
+    "source": "https://www.arista.com/en/um-eos/eos-mpls-commands",
+    "assumption": "EOS targeted LDP peer example. The TEST-NET address is illustrative and must be reachable through the intended transport. No authentication material is included.",
+    "native": "mpls ldp\n   neighbor 192.0.2.22 targeted\n"
+  },
+  {
+    "id": "eos-rsvp-enable",
+    "feature": "rsvp-te",
+    "source": "https://www.arista.com/en/um-eos/eos-rsvp-te-overview",
+    "assumption": "EOS RSVP-TE global activation example only. RSVP is active only on interfaces with MPLS enabled. Router IDs, interface TE settings, bandwidth, and a valid path are prerequisites.",
+    "native": "mpls rsvp\n   no shutdown\n"
+  },
+  {
+    "id": "eos-ldp-pseudowire",
+    "feature": "l2vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-vpn-mpls-transport-options",
+    "assumption": "EOS LDP pseudowire family example. This is an intentionally partial hierarchy opening a named pseudowire. A complete service also needs valid local and remote connectors and supported platform resources.",
+    "native": "mpls ldp\n   pseudowire\n      pseudowire LAB-PW\n"
+  },
+  {
+    "id": "eos-bgp-mpls-vrf",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "EOS BGP/MPLS VPN VRF route-target example. Requires MPLS transport, a matching remote PE, a suitable IGP/LDP or RSVP underlay, and the multi-agent routing model where required.",
+    "native": "router bgp 64512\n   vrf LAB-VPN\n      rd 64512:120\n      route-target import vpn-ipv4 64512:120\n      route-target export vpn-ipv4 64512:120\n"
+  },
+  {
+    "id": "eos-isis-sr-mpls",
+    "feature": "sr-mpls",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS IS-IS segment-routing MPLS is documented, but exact SID and SRGB design is topology-wide. MPLS agent and IS-IS adjacency support are prerequisites. The candidate fragment only enables the submode.",
+    "native": "router isis LAB\n   segment-routing mpls\n"
+  },
+  {
+    "id": "eos-evpn-address-family",
+    "feature": "evpn",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "EOS EVPN address-family activation example with a documentation peer. Requires a functioning BGP underlay, a peer supporting EVPN, and the multi-agent protocol model when specified by release documentation.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.2 remote-as 64513\n   address-family evpn\n      neighbor 192.0.2.2 activate\n"
+  },
+  {
+    "id": "eos-evpn-multihoming-esi",
+    "feature": "evpn-multihoming",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "EOS all-active EVPN Ethernet-segment example. The same ESI and import route target must be configured consistently on participating PEs. A single node cannot validate multihoming behavior.",
+    "native": "interface Ethernet1\n   evpn ethernet-segment\n      identifier 00aa:bbbb:cccc:dddd:eeee\n      route-target import 12:23:34:45:56:67\n"
+  },
+  {
+    "id": "eos-vxlan-dci",
+    "feature": "dc-interconnect",
+    "source": "https://www.arista.com/en/um-eos/eos-vxlan-configuration",
+    "assumption": "EOS VXLAN interface example for a synthetic lab VNI. VTEP reachability, VLAN-to-VNI agreement, and overlay control-plane design are external prerequisites. UDP port is chosen for this isolated candidate.",
+    "native": "interface VXLAN1\n   vxlan source-interface Loopback0\n   vxlan udp-port 65330\n   vxlan vlan 120 vni 50120\n"
+  },
+  {
+    "id": "eos-gre-tunnel",
+    "feature": "gre-and-ip-tunnels",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2149",
+    "assumption": "EOS GRE tunnel example using documentation endpoints. The underlay must route between endpoints and tunnel interface support is hardware/release dependent.",
+    "native": "interface Tunnel10\n   tunnel mode gre\n   tunnel source Loopback0\n   tunnel destination 192.0.2.20\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-eapi-https",
+    "feature": "vendor-apis",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS eAPI HTTPS service example. The management API is disabled by default. Expose it only on a restricted management network with an independently managed authentication policy.",
+    "native": "management api http-commands\n   protocol https\n   no shutdown\n"
+  },
+  {
+    "id": "eos-gnmi-enable",
+    "feature": "gnmi-and-openconfig",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS gNMI API configuration-mode example. Provider, transport, authentication, TLS trust, and model support vary by EOS version. This snippet does not configure credentials or certificates.",
+    "native": "management api gnmi\n   no shutdown\n"
+  },
+  {
+    "id": "eos-gnmi-telemetry",
+    "feature": "telemetry",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS gNMI service is a transport for telemetry and configuration, not a complete subscription definition. Validate negotiated OpenConfig paths and supported models against the target image.",
+    "native": "management api gnmi\n   transport grpc default\n   no shutdown\n"
+  },
+  {
+    "id": "eos-mac-acl",
+    "feature": "mac-acls",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS MAC ACL candidate with a generic synthetic permit rule. Exact MAC match fields and hardware resource availability vary by platform. No source or destination device identity is implied.",
+    "native": "mac access-list LAB-MAC\n   10 permit any any\n"
+  },
+  {
+    "id": "eos-mac-acl-binding",
+    "feature": "acl-bindings",
+    "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+    "assumption": "EOS interface attachment example for a separately defined MAC ACL. cEOS campaign trials rejected SVI IPv4 ACL attachment. This Ethernet MAC ACL form is a separate candidate and needs target-platform readback.",
+    "native": "interface Ethernet1\n   mac access-group LAB-MAC in\n"
+  },
+  {
+    "id": "eos-copp-lldp",
+    "feature": "control-plane-policing",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "EOS control-plane policy example edits the built-in LLDP class. Class names and supported bandwidth/shape controls vary by ASIC family. Review current hardware defaults before changing CoPP.",
+    "native": "policy-map type copp copp-system-policy\n   class copp-system-lldp\n      bandwidth 2000 4000\n"
+  },
+  {
+    "id": "eos-qos-classification",
+    "feature": "classification",
+    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+    "assumption": "EOS QoS class-map/policy-map example with a synthetic ACL. QoS policy commands and hardware realization vary by ASIC. Define and verify the ACL and class counters separately.",
+    "native": "ip access-list LAB-QOS-ACL\n   10 permit ip 198.51.100.0/24 any\nclass-map type qos LAB-CLASS\n   match ip access-group LAB-QOS-ACL\npolicy-map type quality-of-service LAB-POLICY\n   class LAB-CLASS\n      set dscp 18\n"
+  },
+  {
+    "id": "eos-qos-trust",
+    "feature": "marking-and-trust",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "EOS interface DSCP trust example. Trust policy affects traffic classification and must be coordinated with the network's marking boundary and ASIC-specific defaults.",
+    "native": "interface Ethernet1\n   qos trust dscp\n"
+  },
+  {
+    "id": "eos-qos-police",
+    "feature": "policing",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "EOS QoS policer candidate uses a policy class and rate/burst values from the manual. ACL policing support and units vary by platform. Confirm the exact ASIC chapter before use.",
+    "native": "policy-map type quality-of-service LAB-POLICY\n   class class-default\n      police rate 1000 mbps burst-size 100 bytes\n"
+  },
+  {
+    "id": "eos-qos-port-shaping",
+    "feature": "shaping-and-scheduling",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "EOS port shaping example uses the manual's kbps units. Valid rate range and interaction with queue shaping depend on ASIC family and link speed.",
+    "native": "interface Ethernet1\n   shape rate 5000000\n"
+  },
+  {
+    "id": "eos-qos-queue-shaping",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "EOS per-transmit-queue latency ECN example is hardware-specific and requires the cited ASIC family's queue model. It is not a universal WRED threshold recommendation.",
+    "native": "interface Ethernet1\n   tx-queue 3\n      random-detect ecn delay threshold 33 milliseconds\n"
+  },
+  {
+    "id": "eos-qos-pfc",
+    "feature": "lossless-ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS PFC candidate enables no-drop behavior for priority 5. PFC requires matching peer, QoS classification, buffer, and DCBX settings. Use only on supported lossless traffic paths.",
+    "native": "interface Ethernet1\n   priority-flow-control priority 5 no-drop\n"
   }
 ]

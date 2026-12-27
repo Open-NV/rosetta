@@ -128,16 +128,16 @@ BGP|Route reflection|Client, cluster ID, advertise additional paths, route serve
 BGP|RPKI|Validator endpoints, polling, source VRF, failure modes and origin validation policy|?|P|?|P|V|V|?|V
 BGP|BGP monitoring|BMP targets, pre/post policy, initial dump, VRF and timestamps|?|V|?|P|V|V|V|V
 BGP|FlowSpec|Match components, address families, validation, actions and TCAM distribution|?|P|?|P|P|P|?|P
-BGP|Link state|BGP-LS, topology export, traffic engineering attributes and policy|?|V|?|P|V|V|?|?
+BGP|Link state|BGP-LS, topology export, traffic engineering attributes and policy|?|V|?|P|V|V|?|P
 Multicast|IGMP and MLD|Version, source filters, joins, querier, timers, last member and groups|V|V|C|V|V|V|P|V
 Multicast|Snooping|VLAN overrides, static router ports, fast leave, querier and flooding|P|P|C|P|P|P|P|P
 Multicast|PIM|Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF|V|V|C|V|V|V|P|V
 Multicast|MSDP and anycast RP|Peers, mesh groups, SA filtering, RP fallback and source address|V|V|?|V|V|V|?|P
-Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|?
+Multicast|VPN multicast|MDT, mVPN, ingress replication, P-tunnels and selective forwarding|P|P|?|P|P|P|?|N
 Transport|MPLS forwarding|Label range, MTU, TTL, explicit/implicit null and forwarding state|V|P|?|P|V|P|P|V
 Transport|LDP|Router ID, discovery, sessions, targeted peers, sync, label policy and timers|V|V|?|P|V|V|?|V
-Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|?|V|P|?|?
-Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|C|P|T|P|?|P
+Transport|RSVP-TE|Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities|V|P|?|?|V|P|?|N
+Transport|L2VPN|xconnect, pseudowire class, control word, redundancy and VPWS|V|P|C|P|T|P|?|N
 Transport|VPLS|VFI, autodiscovery, split horizon, mesh and bridge-domain signaling|X|P|?|?|V|P|?|?
 Transport|L3VPN|VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export|V|V|?|P|T|V|P|P
 Transport|SR-MPLS|SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD|?|P|?|P|V|V|P|V

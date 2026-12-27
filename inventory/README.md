@@ -207,7 +207,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | RPKI | ? | P | ? | P | V | V | ? | V | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | V | ? | P | V | V | V | V | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | P | ? | P | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
-| Link state | ? | V | ? | P | V | V | ? | ? | BGP-LS, topology export, traffic engineering attributes and policy |
+| Link state | ? | V | ? | P | V | V | ? | P | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
 
@@ -217,7 +217,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Snooping | P | P | C | P | P | P | P | P | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | V | C | V | V | V | P | V | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | V | ? | V | V | V | ? | P | Peers, mesh groups, SA filtering, RP fallback and source address |
-| VPN multicast | P | P | ? | P | P | P | ? | ? | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
+| VPN multicast | P | P | ? | P | P | P | ? | N | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
 
@@ -225,8 +225,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | MPLS forwarding | V | P | ? | P | V | P | P | V | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | V | V | ? | P | V | V | ? | V | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
-| RSVP-TE | V | P | ? | ? | V | P | ? | ? | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
-| L2VPN | V | P | C | P | T | P | ? | P | xconnect, pseudowire class, control word, redundancy and VPWS |
+| RSVP-TE | V | P | ? | ? | V | P | ? | N | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
+| L2VPN | V | P | C | P | T | P | ? | N | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | X | P | ? | ? | V | P | ? | ? | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
 | L3VPN | V | V | ? | P | T | V | P | P | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | ? | P | ? | P | V | V | P | V | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
