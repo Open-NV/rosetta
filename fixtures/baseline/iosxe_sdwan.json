@@ -1243,6 +1243,12 @@
       }
     }
   },
+  "iosxe-sdwan-netconf-method-list": {
+    "native_sha256": "0e09864aa19f9d2942fcb5445e699515ce9c54db7550dd664d435a1a0c6313a1",
+    "statements": 2,
+    "syntax_sha256": "8005b67b65d83aaa929b64c88f313d1df84b2025689a301ef01cecd74d342a2d",
+    "typed": null
+  },
   "iosxe-sdwan-omp-bgp-policy": {
     "native_sha256": "f1e2b84c4d78e9d23315d2c23a294d1fd4833bb2581ddd35210170dd985468d8",
     "statements": 3,
@@ -1391,6 +1397,12 @@
     "syntax_sha256": "f71d4ad9ea58da4254b2ac11e0846d159576d4e38326293b4978256e65d1a704",
     "typed": null
   },
+  "iosxe-sdwan-peer-group-limit": {
+    "native_sha256": "093b37c05fd8e7d04d54fec2e57958160adb79d3b6afabdffab19408a49b4ac3",
+    "statements": 2,
+    "syntax_sha256": "62a7d42389143595189820c7e2aa3f8b54633bb149084753ce15a905be5c8940",
+    "typed": null
+  },
   "iosxe-sdwan-pki-anchor": {
     "native_sha256": "1c3151a57e18a37da6c8af27a4bc148575125d5dedc78ac11bdfb91648a8428d",
     "statements": 2,
@@ -1407,6 +1419,18 @@
     "native_sha256": "759e148e435c9cefc66d84850eb185ab63fe3b6d67a9777774333b0ea06fe4bf",
     "statements": 1,
     "syntax_sha256": "a4aa486bbbb9989a468464e3ddddb93f5052516f024d72da74841f015d3e4e37",
+    "typed": null
+  },
+  "iosxe-sdwan-remote-access-profile-reference": {
+    "native_sha256": "fe3d0f302fcf39ee6eae3b78df8b6f2b0d14f4ad5ffc3f31d28548b799a27bca",
+    "statements": 2,
+    "syntax_sha256": "22837a2040d4c721573bf4f5a59d84d14921a8b70c92953085f097f399ba19df",
+    "typed": null
+  },
+  "iosxe-sdwan-remote-access-vt": {
+    "native_sha256": "2d97ce81cdb2b4f4612ae0c29a8f2f05e00f84e0b6dc4977e3a588fc8e9dd936",
+    "statements": 4,
+    "syntax_sha256": "01509e4f09b26d4b3cf50f9e3f53abd0137be1e6b2b00d9e330537024334d4db",
     "typed": null
   },
   "iosxe-sdwan-rip-v2-interface-policy": {

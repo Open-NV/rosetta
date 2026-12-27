@@ -1006,5 +1006,236 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html",
     "assumption": "An empty AS path is a separate match from a single peer AS. Exercise local origination and received routes on a fenced peer before interpreting policy results.",
     "native": "ip as-path access-list 21 permit ^$\nip as-path access-list 21 permit ^64513$\n"
+  },
+  {
+    "id": "iosxe-mgmt-vrf-port",
+    "feature": "management-vrf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_ethernet_management_port.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18 Ethernet management port example. Interface naming and the built-in Mgmt-vrf are platform-specific. The documentation-only address is synthetic.",
+    "native": "interface GigabitEthernet0/0\n vrf forwarding Mgmt-vrf\n ip address 192.0.2.10 255.255.255.0\n"
+  },
+  {
+    "id": "iosxe-console-timeout",
+    "feature": "console-and-vty",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf",
+    "assumption": "Catalyst 9500 IOS XE console-line idle timeout candidate. Line settings do not provision login credentials.",
+    "native": "line console 0\n exec-timeout 10 0\n"
+  },
+  {
+    "id": "iosxe-vty-ssh-only",
+    "feature": "console-and-vty",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf",
+    "assumption": "Catalyst 9500 IOS XE VTY SSH-only transport candidate. SSH also requires a compatible key and user authentication to be provisioned separately.",
+    "native": "line vty 0 15\n exec-timeout 10 0\n transport input ssh\n"
+  },
+  {
+    "id": "iosxe-local-user-privilege-stub",
+    "feature": "local-users-and-rbac",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html",
+    "assumption": "IOS XE 17.x offline parser example only. Credential provisioning is deliberately omitted. Do not replay partial account definitions.",
+    "native": "username LAB-OP privilege 5\n"
+  },
+  {
+    "id": "iosxe-aaa-local-login-list",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html",
+    "assumption": "IOS XE 17.x named local login method list. AAA is enabled, but the list is intentionally not applied to a line in this fixture.",
+    "native": "aaa new-model\naaa authentication login LAB-LOCAL local\n"
+  },
+  {
+    "id": "iosxe-aaa-exec-authorization-list",
+    "feature": "aaa-method-lists",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html",
+    "assumption": "IOS XE 17.x named EXEC authorization list referencing a TACACS+ method. No line binding, server secret, or user material is included. Validate fallback policy before application.",
+    "native": "aaa new-model\naaa authorization exec LAB-EXEC group tacacs+\n"
+  },
+  {
+    "id": "iosxe-tacacs-named-server-group",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-tacacs-0.html",
+    "assumption": "IOS XE 17.x named TACACS+ server-group syntax candidate using TEST-NET-1. No shared key is included and no AAA list references the group.",
+    "native": "aaa group server tacacs+ LAB-TAC\n server 192.0.2.20\n"
+  },
+  {
+    "id": "iosxe-tftp-read-only-file-map",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_ifs-file-trans-0.html",
+    "assumption": "IOS XE basic TFTP server syntax candidate restricted to synthetic standard ACL 10 and a placeholder file that must exist in flash for service. Enabling it exposes that file to permitted TFTP clients. Verify target file-system syntax and access controls.",
+    "native": "access-list 10 permit 198.51.100.0 0.0.0.255\ntftp-server flash LAB-ONLY.bin 10\n"
+  },
+  {
+    "id": "iosxe-asr900-install-boot-path",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html",
+    "assumption": "Cisco ASR 900 IOS XE 17.1.1 install-mode boot path syntax candidate. Boot paths and image layout vary by platform and install/bundle mode. This changes boot configuration only and does not reload the device.",
+    "native": "boot system bootflash:Image/packages.conf\n"
+  },
+  {
+    "id": "iosxe-config-archive-log",
+    "feature": "configuration-transactions",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html",
+    "assumption": "IOS XE 17.x configuration archive and change logger candidate. The archive path must be writable on the target device. No replacement or rollback command is performed.",
+    "native": "archive\n path bootflash:LAB-CONFIG\n maximum 5\n log config\n  logging enable\n"
+  },
+  {
+    "id": "iosxe-routed-port",
+    "feature": "routed-ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html",
+    "assumption": "Catalyst 9000 IOS XE routed physical Ethernet port candidate. Physical port numbering and routing feature entitlement are model-specific. Documentation address is synthetic.",
+    "native": "ip routing\ninterface GigabitEthernet1/0/1\n no switchport\n ip address 192.0.2.1 255.255.255.252\n"
+  },
+  {
+    "id": "iosxe-static-fdb-entry",
+    "feature": "bridging-and-fdb",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf",
+    "assumption": "Catalyst 9300 IOS XE 17.12 static unicast forwarding entry candidate. VLAN 100 and interface must exist on the target. A static MAC entry changes forwarding for that address.",
+    "native": "mac address-table static 0200.0000.0010 vlan 100 interface GigabitEthernet1/0/1\n"
+  },
+  {
+    "id": "iosxe-ospf-stub-area",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "IOS XE 17.x OSPF stub-area candidate. Configure the same area type on every router in the area. This fragment is a standalone syntax candidate, not a complete adjacency.",
+    "native": "router ospf 10\n area 10.0.0.10 stub\n area 10.0.0.10 default-cost 20\n"
+  },
+  {
+    "id": "iosxe-ospf-nssa-area",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "IOS XE 17.x OSPF NSSA area candidate. NSSA type must be consistent across routers in the area. No redistribution policy is included.",
+    "native": "router ospf 10\n area 10.0.0.20 nssa\n"
+  },
+  {
+    "id": "iosxe-ospf-multiple-area-membership",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html",
+    "assumption": "IOS XE 17.x OSPF process with synthetic networks assigned to backbone and nonbackbone areas. Verify that interface addresses and area design match the intended topology.",
+    "native": "router ospf 10\n network 198.51.100.0 0.0.0.255 area 0\n network 203.0.113.0 0.0.0.255 area 10\n"
+  },
+  {
+    "id": "iosxe-bgp-local-as-process",
+    "feature": "instance-and-as",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "IOS XE 17.x BGP process and local autonomous-system candidate. This creates a local process only and does not define or activate a neighbor.",
+    "native": "router bgp 64512\n bgp router-id 192.0.2.98\n bgp log-neighbor-changes\n"
+  },
+  {
+    "id": "iosxe-bgp-peer-session-template",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "IOS XE 17.x BGP peer-session template with a synthetic remote AS. A neighbor must inherit this template separately. Peer templates and peer groups are mutually exclusive for a neighbor.",
+    "native": "router bgp 64512\n template peer-session LAB-SESSION\n  remote-as 64513\n exit-peer-session\n"
+  },
+  {
+    "id": "iosxe-bgp-peer-policy-template",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "IOS XE 17.x peer-policy template candidate that references an independently defined synthetic route-map. The template must be inherited under an address family by a neighbor. No neighbor is activated here.",
+    "native": "router bgp 64512\n template peer-policy LAB-IN\n  route-map LAB-POLICY in\n exit-peer-policy\n"
+  },
+  {
+    "id": "iosxe-bgp-additional-path-selection",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html",
+    "assumption": "IOS XE 17.x IPv4 unicast additional-path selection candidate. Additional path exchange requires capability negotiation and matching peer send/receive configuration, which are not included.",
+    "native": "router bgp 64512\n address-family ipv4 unicast\n  bgp additional-paths select best 2\n"
+  },
+  {
+    "id": "iosxe-bgp-missing-med-preference",
+    "feature": "path-selection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html",
+    "assumption": "IOS XE 17.x BGP path-selection variation treating absent MED as worst. It changes global BGP selection behavior and should be reviewed against the full routing policy before use.",
+    "native": "router bgp 64512\n bgp bestpath med missing-as-worst\n"
+  },
+  {
+    "id": "iosxe-bgp-inbound-update-retention",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html",
+    "assumption": "IOS XE 17.x BGP inbound soft-reconfiguration candidate for a documentation-only peer. Retained updates consume memory. The peer and policy are synthetic and not expected to establish.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 soft-reconfiguration inbound\n"
+  },
+  {
+    "id": "iosxe-bgp-link-state-export",
+    "feature": "link-state",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
+    "assumption": "IOS XE 17.x BGP-LS with OSPF distribution candidate. BGP-LS support is platform/release dependent and exports topology information to configured BGP peers. The documentation peer is synthetic.",
+    "native": "router ospf 10\n distribute link-state instance-id 33 throttle 6\nrouter bgp 64512\n neighbor 192.0.2.2 remote-as 64512\n address-family link-state link-state\n  neighbor 192.0.2.2 activate\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-evpn-all-active-ethernet-segment",
+    "feature": "evpn-multihoming",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html",
+    "assumption": "IOS XE EVPN over MPLS all-active multihoming example for ASR 1000 PE platforms with supported EVPN/MPLS feature set. ESI, system MAC, PE pairing, and attachment-circuit configuration must match the design. This fragment has no physical member links.",
+    "native": "interface Port-channel100\n no ip address\n evpn ethernet-segment 1\n  identifier type 3 system-mac 0200.0000.0001\n  redundancy all-active\n"
+  },
+  {
+    "id": "iosxe-evpn-distributed-anycast-gateway",
+    "feature": "anycast-gateway",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html",
+    "assumption": "Cisco ASR 1000 IOS XE 17.x EVPN-over-MPLS distributed anycast gateway BDI fragment. The same virtual MAC and gateway IP must be coordinated across eligible gateways and associated with the documented EVPN/VRF/bridge-domain design.",
+    "native": "interface BDI100\n mac-address 0200.0000.0100\n vrf forwarding LAB-RED\n ip address 198.51.100.1 255.255.255.0\n encapsulation dot1Q 100\n"
+  },
+  {
+    "id": "iosxe-otv-site-id",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "IOS XE OTV site identifier and site bridge-domain candidate for a supported legacy OTV edge router. All edge devices at one site need the same unique site identifier and matching site bridge-domain service instance.",
+    "native": "otv site bridge-domain 100\n exit\notv site-identifier 0000.0000.0100\n"
+  },
+  {
+    "id": "iosxe-otv-overlay-multicast",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "IOS XE OTV overlay candidate for an OTV-capable router on an IPv4 multicast transport. Join interface, site bridge domain, service instance, MTU, PIM constraints, and remote sites must be validated. MPLS and OTV cannot coexist on this router. The overlay is left without an explicit no-shutdown command.",
+    "native": "interface Overlay1\n otv vpn-name LAB-OVERLAY\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/28\n otv join-interface GigabitEthernet0/0/2\n"
+  },
+  {
+    "id": "iosxe-lisp-ipv4-itr",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html",
+    "assumption": "IOS XE 17.x LISP IPv4 ITR role with a TEST-NET map-resolver address. This enables only the ITR role. Mapping services and reachable RLOC underlay are not provided, so no working fabric is implied.",
+    "native": "router lisp\n ipv4 itr\n ipv4 itr map-resolver 192.0.2.53\n"
+  },
+  {
+    "id": "iosxe-endpoint-tracking-policy-stub",
+    "feature": "ipv6-first-hop-security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html",
+    "assumption": "Catalyst 9300 IOS XE custom device-tracking policy object. It is intentionally not attached to an interface or VLAN, so endpoint gleaning does not begin. Policy options and support vary by release and platform.",
+    "native": "device-tracking policy LAB-TRACK\n"
+  },
+  {
+    "id": "iosxe-system-location-contact",
+    "feature": "snmp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html",
+    "assumption": "IOS XE 17 SNMP system contact/location metadata candidate with synthetic values. Cisco documents that the first snmp-server command enables SNMP. No community, user, or notification receiver is configured.",
+    "native": "snmp-server contact LAB-OPS\nsnmp-server location LAB-RACK-A\n"
+  },
+  {
+    "id": "iosxe-nd-ra-interval-30",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "IOS command reference for periodic IPv6 router advertisements. Confirm the target image supports this form, enable IPv6 routing separately, verify the interval and router lifetime with a lab host, and avoid initiating router advertisements on production LANs.",
+    "native": "interface GigabitEthernet0/0\n ipv6 address 2001:db8:1::1/64\n ipv6 nd ra interval 30\n"
+  },
+  {
+    "id": "iosxe-nd-ra-interval-90",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "IOS command reference for periodic IPv6 router advertisements. Confirm the target image supports this form, enable IPv6 routing separately, verify the interval and router lifetime with a lab host, and avoid initiating router advertisements on production LANs.",
+    "native": "interface GigabitEthernet0/1\n ipv6 address 2001:db8:2::1/64\n ipv6 nd ra interval 90\n"
+  },
+  {
+    "id": "iosxe-bmp-collector-peer",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html",
+    "assumption": "IOS XE 17.x BMP collector and one monitored IPv4 peer. Use an isolated collector. Validate initial route reports and subsequent withdrawals against the intended view. No monitoring session is started here.",
+    "native": "router bgp 64512\n bmp server 1\n  activate\n  address 192.0.2.50 port-number 5000\n  stats-reporting-period 30\n exit-bmp-server-mode\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 bmp-activate server 1\n"
+  },
+  {
+    "id": "iosxe-bmp-collector-restart",
+    "feature": "bgp-monitoring",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html",
+    "assumption": "IOS XE BMP timer case. Configure monitored peers separately. Verify reconnect, first refresh and flap suppression after a controlled collector outage.",
+    "native": "router bgp 64512\n bmp initial-refresh delay 30\n bmp server 2\n  activate\n  address 198.51.100.7 port-number 5001\n  failure-retry-delay 40\n  flapping-delay 120\n  initial-delay 20\n exit-bmp-server-mode\n"
   }
 ]

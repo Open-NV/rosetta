@@ -1168,3 +1168,60 @@ nxos-bgp-community-explicit|Community sets
 nxos-bgp-community-block|Community sets
 nxos-bgp-as-path-anchored|AS path lists
 nxos-bgp-as-path-ordered|AS path lists
+iosxe-mgmt-vrf-port|Management VRF
+iosxe-console-timeout|Console and VTY
+iosxe-vty-ssh-only|Console and VTY
+iosxe-local-user-privilege-stub|Local users and RBAC
+iosxe-aaa-local-login-list|AAA method lists
+iosxe-aaa-exec-authorization-list|AAA method lists
+iosxe-tacacs-named-server-group|TACACS+
+iosxe-tftp-read-only-file-map|File services
+iosxe-asr900-install-boot-path|Boot and upgrade
+iosxe-config-archive-log|Configuration transactions
+iosxe-routed-port|Routed Ethernet
+iosxe-static-fdb-entry|Bridging and FDB
+iosxe-ospf-stub-area|OSPF areas
+iosxe-ospf-nssa-area|OSPF areas
+iosxe-ospf-multiple-area-membership|OSPF areas
+iosxe-bgp-local-as-process|Instance and AS
+iosxe-bgp-peer-session-template|Templates
+iosxe-bgp-peer-policy-template|Templates
+iosxe-bgp-additional-path-selection|Path selection
+iosxe-bgp-missing-med-preference|Path selection
+iosxe-bgp-inbound-update-retention|Policy attachment
+iosxe-bgp-link-state-export|Link state
+iosxe-evpn-all-active-ethernet-segment|EVPN multihoming
+iosxe-evpn-distributed-anycast-gateway|Anycast gateway
+iosxe-otv-site-id|OTV
+iosxe-otv-overlay-multicast|OTV
+iosxe-lisp-ipv4-itr|LISP and fabric access
+iosxe-endpoint-tracking-policy-stub|IPv6 first-hop security
+iosxe-system-location-contact|SNMP
+ios-nd-ra-interval-30|Neighbor discovery
+ios-nd-ra-interval-90|Neighbor discovery
+iosxe-nd-ra-interval-30|Neighbor discovery
+iosxe-nd-ra-interval-90|Neighbor discovery
+iosxe-bmp-collector-peer|BGP monitoring
+iosxe-bmp-collector-restart|BGP monitoring
+iosxe-sdwan-netconf-method-list|NETCONF
+iosxe-sdwan-peer-group-limit|Templates
+iosxe-sdwan-remote-access-vt|Remote access
+iosxe-sdwan-remote-access-profile-reference|Remote access
+vyos-phase3-vlan-aware-bridge-trunk|VLAN database
+vyos-phase3-vlan-aware-bridge-qinq|QinQ and EVC
+vyos-phase3-access-port-native-vlan|Access VLAN
+vyos-phase3-access-port-tagged-vif|Access VLAN
+vyos-phase3-stp-basic-bridge|STP
+vyos-phase3-stp-timers|STP
+vyos-phase3-radius-server-transport|RADIUS
+vyos-phase3-span-ingress-mirror|SPAN and ERSPAN
+vyos-phase3-span-egress-mirror|SPAN and ERSPAN
+vyos-phase3-ethernet-speed-duplex|Optics and PHY
+vyos-phase3-eapol-certificate-references|802.1X and MAB
+vyos-phase3-bgp-flowspec-family|FlowSpec
+vyos-phase3-bgp-link-state-family|Link state
+vyos-phase3-dmvpn-nhrp-hub|DMVPN and NHRP
+vyos-phase3-dmvpn-nhrp-spoke|DMVPN and NHRP
+vyos-phase3-ipv4-base-chain-acl|ACL bindings
+vyos-phase3-ipv6-base-chain-acl|ACL bindings
+vyos-phase3-prometheus-host-counters|Counters and thresholds

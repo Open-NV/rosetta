@@ -740,5 +740,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-A5074801-1A56-4413-B084-531DA070DBF7__GUID-E011F830-408E-4F98-B7FA-9408C38164C1",
     "assumption": "Per-port opt-out. Independent of global state. Check template precedence and resulting discovery traffic.",
     "native": "interface GigabitEthernet2\n no cdp enable\n"
+  },
+  {
+    "id": "iosxe-sdwan-netconf-method-list",
+    "feature": "netconf",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html#ariaid-title15",
+    "assumption": "NETCONF accounting references a method list with a working system accounting configuration. Check Manager preview and downstream accounting records. This does not establish external NETCONF reachability.",
+    "native": "system\n aaa netconf-accounting LAB-ACCOUNT\n"
+  },
+  {
+    "id": "iosxe-sdwan-peer-group-limit",
+    "feature": "templates",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B",
+    "assumption": "The qualified CLI accepts a peer group reference here. A group and its member peers must already exist. Check the service VRF, inheritance and prefix limit restart with an isolated peer. No template creation is implied.",
+    "native": "router bgp 64512\n neighbor LAB-TRANSIT maximum-prefix 500 80 restart 10\n"
+  },
+  {
+    "id": "iosxe-sdwan-remote-access-vt",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html",
+    "assumption": "Cisco Catalyst SD-WAN 26.x remote access tunnel template using an existing service VPN and IPsec profile. Manager support, authentication, trust, licensing and address assignment require separate validation.",
+    "native": "interface Virtual-Template101 type tunnel\n vrf forwarding 25\n tunnel mode ipsec ipv4\n tunnel protection ipsec profile LAB-REMOTE\n"
+  },
+  {
+    "id": "iosxe-sdwan-remote-access-profile-reference",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html",
+    "assumption": "An IPsec profile reference for a remote access template on supported 26.x cEdges. This fragment requires the separate transform set and authenticated IKEv2 profile. No keys or endpoint credentials are included.",
+    "native": "crypto ipsec profile LAB-REMOTE\n set transform-set LAB-TRANSFORM\n"
   }
 ]

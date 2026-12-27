@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **136** have primary examples, **55** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **139** have primary examples, **55** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -50,7 +50,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| NETCONF | C | — | — | — | Capabilities, candidate, edit-config, locks, error handling and rollback |
+| NETCONF | C | — | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L745) | Capabilities, candidate, edit-config, locks, error handling and rollback |
 | RESTCONF | C | — | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | — | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
@@ -180,7 +180,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Instance and AS | C | [documented 114](#source-114) | [Path](../schema/search.md#match-iosxe_sdwan-instance-and-as) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L498) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
 | Neighbors | C | [documented 113](#source-113) | [Path](../schema/search.md#match-iosxe_sdwan-neighbors) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3472) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L395) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L45) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
-| Templates | C | — | [Path](../schema/search.md#match-iosxe_sdwan-templates) | — | Peer groups, session/policy templates, inheritance order and overrides |
+| Templates | C | — | [Path](../schema/search.md#match-iosxe_sdwan-templates) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L752) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | C | [documented 112](#source-112) | [Path](../schema/search.md#match-iosxe_sdwan-address-families) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L402) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | C | [documented 115](#source-115) | — | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3570) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L525) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | C | [documented 116](#source-116) | [Path](../schema/search.md#match-iosxe_sdwan-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3544) · [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L507) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
@@ -248,7 +248,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | C | [caveat 53](#source-53) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) | — | [Plan 2](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | C | [documented 128](#source-128) | [Path](../schema/search.md#match-iosxe_sdwan-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L528) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | C | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | C | — | — | [Inspect 2](../../fixtures/research/iosxe_sdwan.json#L759) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | C | [documented 125](#source-125) | [Path](../schema/search.md#match-iosxe_sdwan-trustsec) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L514) | SGT classification, exchange, inline tagging, SGACL and counters |

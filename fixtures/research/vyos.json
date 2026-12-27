@@ -992,5 +992,131 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html",
     "assumption": "Synthetic scheduled no-op. Verify executable availability and scheduler permissions. The offline tests never install or execute the task.",
     "native": "set system task-scheduler task LAB-NOOP interval 30m\nset system task-scheduler task LAB-NOOP executable path /usr/bin/true\n"
+  },
+  {
+    "id": "vyos-phase3-vlan-aware-bridge-trunk",
+    "feature": "vlan-database",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS rolling docs and pinned VyOS 1.x configuration path model. Defines a VLAN-aware bridge and a trunk member carrying VLANs 100 and 200. Confirm bridge and switchdev hardware support and native-VLAN design on the target.",
+    "native": "set interfaces bridge br100 enable-vlan\nset interfaces bridge br100 member interface eth1 allowed-vlan 100\nset interfaces bridge br100 member interface eth1 allowed-vlan 200\nset interfaces bridge br100 vif 100 address 192.0.2.1/24"
+  },
+  {
+    "id": "vyos-phase3-vlan-aware-bridge-qinq",
+    "feature": "qinq-and-evc",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS rolling docs describe bridge protocol 802.1ad for provider bridging. This sets the bridge EtherType and does not create a full QinQ service. Verify NIC and kernel bridge support and the provider-tag layout.",
+    "native": "set interfaces bridge br200 protocol 802.1ad\nset interfaces bridge br200 member interface eth1"
+  },
+  {
+    "id": "vyos-phase3-access-port-native-vlan",
+    "feature": "access-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VLAN-aware Linux bridge access-port pattern from VyOS docs, using native VLAN 110 on eth2. Verify the bridge VLAN filtering and untagged traffic behavior on the target kernel and NIC.",
+    "native": "set interfaces bridge br100 enable-vlan\nset interfaces bridge br100 member interface eth2 native-vlan 110\nset interfaces bridge br100 vif 110 address 192.0.2.1/24"
+  },
+  {
+    "id": "vyos-phase3-access-port-tagged-vif",
+    "feature": "access-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS represents a tagged VLAN interface as a bridge vif. This candidate gives the bridge L3 address for VLAN 120. Confirm whether the attached physical access port should instead use native-vlan and avoid configuring both approaches for the same traffic.",
+    "native": "set interfaces bridge br120 enable-vlan\nset interfaces bridge br120 member interface eth2 allowed-vlan 120\nset interfaces bridge br120 vif 120 address 192.0.2.1/24"
+  },
+  {
+    "id": "vyos-phase3-stp-basic-bridge",
+    "feature": "stp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS bridge STP is disabled unless explicitly enabled. This enables it on br100 without setting bridge priority. Verify the intended root and loop-prevention topology before use.",
+    "native": "set interfaces bridge br100 stp"
+  },
+  {
+    "id": "vyos-phase3-stp-timers",
+    "feature": "stp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html",
+    "assumption": "VyOS documents forwarding-delay and hello-time bridge STP attributes. Timer changes alter convergence. Retain only after checking the connected bridges and the platform implementation.",
+    "native": "set interfaces bridge br200 stp\nset interfaces bridge br200 forwarding-delay 15\nset interfaces bridge br200 hello-time 2"
+  },
+  {
+    "id": "vyos-phase3-radius-server-transport",
+    "feature": "radius",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Partial RADIUS server endpoint and timeout settings using documentation addresses. The shared secret is intentionally omitted, so this is not usable authentication until an approved secret is supplied through the normal secret workflow. Confirm local fallback and source-address routing.",
+    "native": "set system login radius server 192.0.2.20 port 1812\nset system login radius server 192.0.2.20 timeout 3\nset system login radius source-address 192.0.2.1"
+  },
+  {
+    "id": "vyos-phase3-span-ingress-mirror",
+    "feature": "span-and-erspan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS documents local SPAN ingress mirroring from a source to an attached monitor interface. This is not ERSPAN. Verify NIC driver support and ensure the monitor port is isolated and approved for the copied traffic.",
+    "native": "set interfaces ethernet eth1 mirror ingress eth3"
+  },
+  {
+    "id": "vyos-phase3-span-egress-mirror",
+    "feature": "span-and-erspan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS documents local SPAN egress mirroring. This does not configure ERSPAN or a remote destination. Verify hardware support and treat mirrored payload as sensitive.",
+    "native": "set interfaces ethernet eth1 mirror egress eth3"
+  },
+  {
+    "id": "vyos-phase3-ethernet-speed-duplex",
+    "feature": "optics-and-phy",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS Ethernet speed and duplex controls for a physical interface. This does not query or configure transceiver diagnostics. Supported speeds depend on NIC, PHY and driver. Confirm the peer uses matching settings.",
+    "native": "set interfaces ethernet eth0 speed 1000\nset interfaces ethernet eth0 duplex full"
+  },
+  {
+    "id": "vyos-phase3-eapol-certificate-references",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS documents 802.1X EAP-TLS as a supplicant on an Ethernet port, with CA and client certificate references. The referenced PKI objects must already exist. No certificate, private key, passphrase, switch authenticator or MAB configuration is included.",
+    "native": "set interfaces ethernet eth0 eapol ca-certificate LAB-CA\nset interfaces ethernet eth0 eapol certificate LAB-CLIENT"
+  },
+  {
+    "id": "vyos-phase3-bgp-flowspec-family",
+    "feature": "flowspec",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS BGP documentation lists IPv4 FlowSpec as a supported address family. This only enables the family on a synthetic peer. It defines no FlowSpec rules, actions or policy and requires peer and release support.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.2 remote-as 64513\nset protocols bgp neighbor 192.0.2.2 address-family ipv4-flowspec"
+  },
+  {
+    "id": "vyos-phase3-bgp-link-state-family",
+    "feature": "link-state",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS BGP documentation lists BGP Link-State support. This enables the address family on a synthetic peer only. A controller/collector, peer capability and routing-policy design are outside this fragment.",
+    "native": "set protocols bgp system-as 64512\nset protocols bgp neighbor 192.0.2.2 remote-as 64513\nset protocols bgp neighbor 192.0.2.2 address-family link-state"
+  },
+  {
+    "id": "vyos-phase3-dmvpn-nhrp-hub",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html",
+    "assumption": "VyOS documented GRE/NHRP hub-side structure with a synthetic tunnel and multicast discovery. This omits NHRP authentication and IPsec keys. Complete underlay, routing, peer and security design separately before deployment.",
+    "native": "set interfaces tunnel tun100 address 192.0.2.1/32\nset interfaces tunnel tun100 enable-multicast\nset interfaces tunnel tun100 encapsulation gre\nset interfaces tunnel tun100 source-interface eth0\nset protocols nhrp tunnel tun100 holdtime 300\nset protocols nhrp tunnel tun100 multicast dynamic\nset protocols nhrp tunnel tun100 network-id 100\nset protocols nhrp tunnel tun100 redirect"
+  },
+  {
+    "id": "vyos-phase3-dmvpn-nhrp-spoke",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html",
+    "assumption": "VyOS documented GRE/NHRP spoke-side structure referring to a synthetic NHS address. No NHRP password or IPsec secret is included. Verify hub mappings, route advertisement, multicast reachability and release support.",
+    "native": "set interfaces tunnel tun100 address 192.0.2.11/32\nset interfaces tunnel tun100 enable-multicast\nset interfaces tunnel tun100 encapsulation gre\nset interfaces tunnel tun100 source-interface eth0\nset protocols nhrp tunnel tun100 holdtime 300\nset protocols nhrp tunnel tun100 multicast 198.51.100.1\nset protocols nhrp tunnel tun100 network-id 100\nset protocols nhrp tunnel tun100 nhs tunnel-ip 192.0.2.1 nbma 198.51.100.1"
+  },
+  {
+    "id": "vyos-phase3-ipv4-base-chain-acl",
+    "feature": "acl-bindings",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html",
+    "assumption": "VyOS IPv4 base-chain filtering rules for traffic addressed to the router. This configures rule behavior directly in the input chain. It does not use the legacy named ACL binding syntax. Check rule order and the firewall default-action before attaching any separate policy.",
+    "native": "set firewall ipv4 input filter rule 10 action drop\nset firewall ipv4 input filter rule 10 source address 198.51.100.0/24\nset firewall ipv4 input filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-phase3-ipv6-base-chain-acl",
+    "feature": "acl-bindings",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html",
+    "assumption": "VyOS IPv6 base-chain filtering rules for traffic addressed to the router. This configures the input chain itself rather than an interface reference. Verify default action and rule ordering for the target firewall backend.",
+    "native": "set firewall ipv6 input filter rule 10 action drop\nset firewall ipv6 input filter rule 10 source address 2001:db8:100::/48\nset firewall ipv6 input filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-phase3-prometheus-host-counters",
+    "feature": "counters-and-thresholds",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "VyOS Node Exporter exposes host and interface metrics on loopback only. It supplies counters, not local threshold evaluation. Configure alert thresholds in the external monitoring system and verify that scraping is restricted to approved clients.",
+    "native": "set service monitoring prometheus node-exporter listen-address 127.0.0.1\nset service monitoring prometheus node-exporter port 9100"
   }
 ]

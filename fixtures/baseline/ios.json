@@ -1611,6 +1611,18 @@
     "syntax_sha256": "dfda70373394fc5d6b0cd04208964bd0180757b0f1d192b8fe06b9312372efb8",
     "typed": null
   },
+  "ios-nd-ra-interval-30": {
+    "native_sha256": "e93c0925e30f55927535718680c9dc439919bab233443667a3c2d9649a9ff2cf",
+    "statements": 3,
+    "syntax_sha256": "174c472e2557655a67c1e3256001f3c38a5dcb8d9ee3592f4fc79f190baa4d08",
+    "typed": null
+  },
+  "ios-nd-ra-interval-90": {
+    "native_sha256": "23e2560ce7f25f4165a0a3ba207a0c9000e87f24b749e4a69d0ee886ffa7d843",
+    "statements": 3,
+    "syntax_sha256": "9b374bc2e550f06337eaf4b69d922432722f6f39f2b7aa88c85cc0ff3568a21b",
+    "typed": null
+  },
   "ios-netflow-export": {
     "native_sha256": "4e789f7225849461e8932262a6f01effdb8824afb7613aec0280c1fce8cdce3e",
     "statements": 11,

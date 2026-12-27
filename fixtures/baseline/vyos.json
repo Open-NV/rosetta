@@ -1102,6 +1102,114 @@
     "syntax_sha256": "a9a4da1e104f9051bc1da15a71ee5e03f77cebb0cf3f949e116d976cc40d2d9d",
     "typed": null
   },
+  "vyos-phase3-access-port-native-vlan": {
+    "native_sha256": "1d6bd34b126ec880c8c819cc5833b5a09f6076df2fbe8822d89c0e5204091da1",
+    "statements": 3,
+    "syntax_sha256": "4d79780726159aad265bdd12c0f191b171f2fa35b73e65b26f5e1e16861ee0a9",
+    "typed": null
+  },
+  "vyos-phase3-access-port-tagged-vif": {
+    "native_sha256": "8c5aeac336824dfc018654a2ddb7932b73c06b380cc39199c18ddf02a5eda43b",
+    "statements": 3,
+    "syntax_sha256": "b9a5a515af7f9378d80a13f677e571ee09e618610114eaa03a26b66a54dd55af",
+    "typed": null
+  },
+  "vyos-phase3-bgp-flowspec-family": {
+    "native_sha256": "e517fcba90b1aa5d8bc40bbf6bd4de6c5a98b9104af380abd95a60e8514e60fd",
+    "statements": 3,
+    "syntax_sha256": "0b07cf60898fbc8128dfa7103432c1f03859a88986a3a148389eb1b29d1f65cb",
+    "typed": null
+  },
+  "vyos-phase3-bgp-link-state-family": {
+    "native_sha256": "a179518ae61fc34b73ae2bcf91abcd01e1f1bb0ae25bc5703053351d2fe6e089",
+    "statements": 3,
+    "syntax_sha256": "5cd83b03ddbdf346c6f9c7cb4fd31b2fb52ee0263f66d3813dd86487cb3137a3",
+    "typed": null
+  },
+  "vyos-phase3-dmvpn-nhrp-hub": {
+    "native_sha256": "6142dac48e559cb7f9a6d75208cca30da9f46083dae454ebf396aedfb5ae9a59",
+    "statements": 8,
+    "syntax_sha256": "07a45c6005b5ec280d7b79ac43b9ff730cf1304e4a242bf9a3bc5d40012af9de",
+    "typed": null
+  },
+  "vyos-phase3-dmvpn-nhrp-spoke": {
+    "native_sha256": "273c5309c4c7af71fa5f8dcbbbb6cc77d0b9926925cb7c13d6af6f9d8fc84466",
+    "statements": 8,
+    "syntax_sha256": "87c73845ac148132bdcd53c66f1d4fb3cdf9695a359e45a61347bb23dba43072",
+    "typed": null
+  },
+  "vyos-phase3-eapol-certificate-references": {
+    "native_sha256": "212d1ac204f8103e820e0a067f630163dc1670c02b3fd4fdfee491d92cfb3ce3",
+    "statements": 2,
+    "syntax_sha256": "174b3d89b63c8f8983430aeeb85937fb2de6b17a15fbadd622a15dfc66823691",
+    "typed": null
+  },
+  "vyos-phase3-ethernet-speed-duplex": {
+    "native_sha256": "3b6473334de9a9eb2157af09c6c7c3792748bf90024163cb6f17b07492fca036",
+    "statements": 2,
+    "syntax_sha256": "3a87a1ea16e01fe50fe473ee604b6914efc9029084d850e3506dc94f5c15e6f8",
+    "typed": null
+  },
+  "vyos-phase3-ipv4-base-chain-acl": {
+    "native_sha256": "01550225e9edd9db312220219c6b261d00a3845e124d67beecb75cd2e64464ee",
+    "statements": 3,
+    "syntax_sha256": "0120a4b11d338040beb85df6ca6ae97d67817fd72012b3673c3557cddc6ef400",
+    "typed": null
+  },
+  "vyos-phase3-ipv6-base-chain-acl": {
+    "native_sha256": "0b49eeb758b1c7f2fec1b1a6a35fd011eced587f0c0711b913a96bf39d8f98c3",
+    "statements": 3,
+    "syntax_sha256": "757056c0e6eec5e18956956b0e10b1019731f37c529f2179a88c1800521e94d2",
+    "typed": null
+  },
+  "vyos-phase3-prometheus-host-counters": {
+    "native_sha256": "3fde77bd2033e4742310bad2608e570a568d39a2cc7df06c22eaf6948d6a205e",
+    "statements": 2,
+    "syntax_sha256": "4a24e0a8aa98ded9dd520e87e988451c500fe6be667c0275f71afcd5c715cc04",
+    "typed": null
+  },
+  "vyos-phase3-radius-server-transport": {
+    "native_sha256": "1eaa87d9516bace9080f57348777d4f51672283fd128f54e56fc4a2a5756b177",
+    "statements": 3,
+    "syntax_sha256": "3c158001bb7c65ad837479c2c5d99a164901e690aa2ce48321da4057deb63b0d",
+    "typed": null
+  },
+  "vyos-phase3-span-egress-mirror": {
+    "native_sha256": "4fd59c3391d9dd4d6d3d58ba0ba732aa2902a22c537a5fdc2f0f6ac9b694fe50",
+    "statements": 1,
+    "syntax_sha256": "82f1dfc965ae78bf1776ab65b86ccfe07094c6ed3e6f5d0e0b160c4fe5948618",
+    "typed": null
+  },
+  "vyos-phase3-span-ingress-mirror": {
+    "native_sha256": "6d78571467d013e9f7892f5ea127635347139e84fea7fa3b4a1ba5e6305403f3",
+    "statements": 1,
+    "syntax_sha256": "a3f5dd4614f57f6ea7392ad50bef83c1c78e485bd0ad5dd2adf2271a01511b7b",
+    "typed": null
+  },
+  "vyos-phase3-stp-basic-bridge": {
+    "native_sha256": "4c24a43b792cdf82000b556ab4a8fea1a06f3922ed7173a43eed1c40b286e42e",
+    "statements": 1,
+    "syntax_sha256": "42d407d7d8cfa8bc347c3f1eacd06068f84e9aeb4121bc1ef3ce65d1a0b9f6c3",
+    "typed": null
+  },
+  "vyos-phase3-stp-timers": {
+    "native_sha256": "5fa17a02f956ebcb46be93ed66720cdf579d06fc8078bb2615d532334aed26bc",
+    "statements": 3,
+    "syntax_sha256": "9ba995f2a55f67cbfaef93c3789863575969e220fdd4a686fd648751f9b92d00",
+    "typed": null
+  },
+  "vyos-phase3-vlan-aware-bridge-qinq": {
+    "native_sha256": "ddec2ccca6ad315ccbb85beffa8d6e917f03ca2655a3c39c6bae1d32d17ba88d",
+    "statements": 2,
+    "syntax_sha256": "3ac921c8029150ac6682be1fc0e384649ae0bab76e2ee66bc93a19c46b99a2e8",
+    "typed": null
+  },
+  "vyos-phase3-vlan-aware-bridge-trunk": {
+    "native_sha256": "e471e192fdf08b17abd117bbc2e1a560a49d8afa26f812ea4ccba6f81c1fc1cd",
+    "statements": 4,
+    "syntax_sha256": "dc63e1791dbd63ab9accc7262a5103dc221854bc7517980c98a00c1e11feef50",
+    "typed": null
+  },
   "vyos-pim-ecmp-rebalance": {
     "native_sha256": "c6012baefc3452e2e1e104e4f61fdaeb614eb63b88f15591eadfafbb5178db92",
     "statements": 3,

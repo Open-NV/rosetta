@@ -1097,5 +1097,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-soft-config.html",
     "assumption": "Classic IOS 15S BGP peer configuration to retain unmodified inbound updates for operational inspection and later soft reconfiguration. This consumes memory and applies only to the synthetic peer. No route policy or production neighbor is included.",
     "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 soft-reconfiguration inbound"
+  },
+  {
+    "id": "ios-nd-ra-interval-30",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "IOS command reference for periodic IPv6 router advertisements. Confirm the target image supports this form, enable IPv6 routing separately, verify the interval and router lifetime with a lab host, and avoid initiating router advertisements on production LANs.",
+    "native": "interface GigabitEthernet0/0\n ipv6 address 2001:db8:1::1/64\n ipv6 nd ra interval 30\n"
+  },
+  {
+    "id": "ios-nd-ra-interval-90",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "IOS command reference for periodic IPv6 router advertisements. Confirm the target image supports this form, enable IPv6 routing separately, verify the interval and router lifetime with a lab host, and avoid initiating router advertisements on production LANs.",
+    "native": "interface GigabitEthernet0/1\n ipv6 address 2001:db8:2::1/64\n ipv6 nd ra interval 90\n"
   }
 ]

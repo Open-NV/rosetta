@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [131](../fixtures/typed/ios.json) | [157](../fixtures/research/ios.json) | 68 | 0 | 117 |
-| iosxe | [144](../fixtures/typed/iosxe.json) | [144](../fixtures/research/iosxe.json) | 55 | 0 | 111 |
-| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [106](../fixtures/research/iosxe_sdwan.json) | 68 | 0 | 63 |
+| ios | [131](../fixtures/typed/ios.json) | [159](../fixtures/research/ios.json) | 68 | 0 | 118 |
+| iosxe | [144](../fixtures/typed/iosxe.json) | [177](../fixtures/research/iosxe.json) | 60 | 0 | 132 |
+| iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [110](../fixtures/research/iosxe_sdwan.json) | 68 | 0 | 66 |
 | nxos | [134](../fixtures/typed/nxos.json) | [178](../fixtures/research/nxos.json) | 60 | 0 | 111 |
 | iosxr | [93](../fixtures/typed/iosxr.json) | [168](../fixtures/research/iosxr.json) | 23 | 26 | 111 |
 | eos | [113](../fixtures/typed/eos.json) | [151](../fixtures/research/eos.json) | 44 | 0 | 122 |
 | sonic | [87](../fixtures/typed/sonic.json) | [123](../fixtures/research/sonic.json) | 53 | 0 | 83 |
-| vyos | [80](../fixtures/typed/vyos.json) | [142](../fixtures/research/vyos.json) | 42 | 0 | 109 |
+| vyos | [80](../fixtures/typed/vyos.json) | [160](../fixtures/research/vyos.json) | 42 | 0 | 121 |
 
 ## ios
 
@@ -176,6 +176,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ipv6-dhcp-prefix-delegation | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/ip6-dhcp-prefix.html) |
 | ios-netflow-v9-ingress-export | netflow-and-ipfix | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/netflow/configuration/15-mt/nf-15-mt-book/get-start-cfg-nflow.html) |
 | ios-bgp-inbound-soft-reconfiguration | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-soft-config.html) |
+| ios-nd-ra-interval-30 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-ra-interval-90 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 
 ## iosxe
 
@@ -325,6 +327,39 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-numbered-community-legacy | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html) |
 | iosxe-ordered-as-transit | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html) |
 | iosxe-ordered-as-local | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-external-sp-0.html) |
+| iosxe-mgmt-vrf-port | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_ethernet_management_port.html) |
+| iosxe-console-timeout | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
+| iosxe-vty-ssh-only | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/16-5/configuration_guide/sec/b_165_sec_9500_cg/configuring_secure_shell__ssh.pdf) |
+| iosxe-local-user-privilege-stub | local-users-and-rbac | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
+| iosxe-aaa-local-login-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authentifcn-0.html) |
+| iosxe-aaa-exec-authorization-list | aaa-method-lists | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html) |
+| iosxe-tacacs-named-server-group | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-tacacs-0.html) |
+| iosxe-tftp-read-only-file-map | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_ifs-file-trans-0.html) |
+| iosxe-asr900-install-boot-path | boot-and-upgrade | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html) |
+| iosxe-config-archive-log | configuration-transactions | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html) |
+| iosxe-routed-port | routed-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
+| iosxe-static-fdb-entry | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf) |
+| iosxe-ospf-stub-area | ospf-areas | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
+| iosxe-ospf-nssa-area | ospf-areas | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
+| iosxe-ospf-multiple-area-membership | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
+| iosxe-bgp-local-as-process | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-bgp-peer-session-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-bgp-peer-policy-template | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-bgp-additional-path-selection | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-additional-paths.html) |
+| iosxe-bgp-missing-med-preference | path-selection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-int-features-0.html) |
+| iosxe-bgp-inbound-update-retention | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-soft-config.html) |
+| iosxe-bgp-link-state-export | link-state | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
+| iosxe-evpn-all-active-ethernet-segment | evpn-multihoming | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html) |
+| iosxe-evpn-distributed-anycast-gateway | anycast-gateway | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html) |
+| iosxe-otv-site-id | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-overlay-multicast | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-lisp-ipv4-itr | lisp-and-fabric-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
+| iosxe-endpoint-tracking-policy-stub | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html) |
+| iosxe-system-location-contact | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
+| iosxe-nd-ra-interval-30 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| iosxe-nd-ra-interval-90 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| iosxe-bmp-collector-peer | bgp-monitoring | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html) |
+| iosxe-bmp-collector-restart | bgp-monitoring | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html) |
 
 ## iosxe_sdwan
 
@@ -436,6 +471,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-vrf-high | service-vpns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) |
 | iosxe-sdwan-cdp-global | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-E006FAC8-417E-4C3F-B732-4D47B0447750__GUID-2AC4FCC6-9952-4639-84BD-995BBAFE96BF) |
 | iosxe-sdwan-cdp-port | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html#GUID-A5074801-1A56-4413-B084-531DA070DBF7__GUID-E011F830-408E-4F98-B7FA-9408C38164C1) |
+| iosxe-sdwan-netconf-method-list | netconf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html#ariaid-title15) |
+| iosxe-sdwan-peer-group-limit | templates | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596__GUID-17C66C4E-F09E-4309-916A-CFD590D5477B) |
+| iosxe-sdwan-remote-access-vt | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html) |
+| iosxe-sdwan-remote-access-profile-reference | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/remote-access/remote-access-configuration-guide/configure-remote-access.html) |
 
 ## nxos
 
@@ -1223,3 +1262,21 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-node-exporter | telemetry | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-icmp-module | active-probes | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-timer-entry | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html) |
+| vyos-phase3-vlan-aware-bridge-trunk | vlan-database | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-vlan-aware-bridge-qinq | qinq-and-evc | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-access-port-native-vlan | access-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-access-port-tagged-vif | access-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-stp-basic-bridge | stp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-stp-timers | stp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-radius-server-transport | radius | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-phase3-span-ingress-mirror | span-and-erspan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-phase3-span-egress-mirror | span-and-erspan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-phase3-ethernet-speed-duplex | optics-and-phy | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-phase3-eapol-certificate-references | 802-1x-and-mab | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-phase3-bgp-flowspec-family | flowspec | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-phase3-bgp-link-state-family | link-state | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-phase3-dmvpn-nhrp-hub | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
+| vyos-phase3-dmvpn-nhrp-spoke | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
+| vyos-phase3-ipv4-base-chain-acl | acl-bindings | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
+| vyos-phase3-ipv6-base-chain-acl | acl-bindings | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
+| vyos-phase3-prometheus-host-counters | counters-and-thresholds | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
