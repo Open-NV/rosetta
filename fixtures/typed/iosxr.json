@@ -386,6 +386,256 @@
     }
   },
   {
+    "id": "rpl-0-0",
+    "native": "route-policy LAB\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpl-0-100",
+    "native": "route-policy LAB\n set local-preference 100\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB",
+              "local-preference": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpl-0-300",
+    "native": "route-policy LAB\n set local-preference 300\n pass\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB",
+              "local-preference": 300
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpl-1-0",
+    "native": "route-policy LAB\n if destination in CUST then\n  pass\n else\n  drop\n endif\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB",
+              "prefix-set-ref": "CUST"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpl-1-100",
+    "native": "route-policy LAB\n if destination in CUST then\n  set local-preference 100\n  pass\n else\n  drop\n endif\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB",
+              "prefix-set-ref": "CUST",
+              "local-preference": 100
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rpl-1-300",
+    "native": "route-policy LAB\n if destination in CUST then\n  set local-preference 300\n  pass\n else\n  drop\n endif\nend-policy\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "name": "LAB",
+              "prefix-set-ref": "CUST",
+              "local-preference": 300
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-0",
+    "native": "prefix-set LAB-OUT\n 0.0.0.0/0\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "0.0.0.0/0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-1",
+    "native": "prefix-set LAB-OUT\n 192.0.2.0/24 ge 26 le 30\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24",
+                  "ge": 26,
+                  "le": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-2",
+    "native": "prefix-set LAB-OUT\n 198.51.100.1/32\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "198.51.100.1/32"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-3",
+    "native": "prefix-set LAB-OUT\n 203.0.113.0/24 ge 25\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "203.0.113.0/24",
+                  "ge": 25
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-4",
+    "native": "prefix-set LAB-OUT\n ::/0 le 64\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "::/0",
+                  "le": 64
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-5",
+    "native": "prefix-set LAB-OUT\n 2001:db8:1::/48 ge 56 le 128\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:1::/48",
+                  "ge": 56,
+                  "le": 128
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-6",
+    "native": "prefix-set LAB-OUT\n 2001:db8:2::1/128\nend-set\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-OUT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:2::1/128"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "hostname edge-01\n",
     "expected": {

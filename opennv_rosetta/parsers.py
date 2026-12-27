@@ -12,6 +12,8 @@ from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
 from .model import ROOT, ConfigError, ip, validate
 from .native import inspect
+from .policy import Policy
+from .route_map import RouteMaps
 from .switching import SWITCHES, allowed_vlans
 
 
@@ -45,6 +47,8 @@ class Projection:
     ospf_processes: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
+    routing_policy: Policy = field(default_factory=Policy)
+    maps: RouteMaps = field(default_factory=RouteMaps)
     open_family: tuple[str, ...] | None = None
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
@@ -120,6 +124,10 @@ class Projection:
 
     def data(self):
         device = {}
+        if policy := self.routing_policy.data():
+            device["routing-policy"] = policy
+        if maps := self.maps.data():
+            device.setdefault("routing-policy", {}).update(maps)
         if self.system:
             device["system"] = {"config": self.system}
         if self.wan:
@@ -160,6 +168,11 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if self.maps.active is not None:
+            return self.maps.iosxr(s)
+        if self.routing_policy.cli(os, s) or self.maps.cli(os, s):
+            self.open_family = None
+            return True
         if line == "exit-address-family":
             if not legacy or self.open_family != s.parents:
                 raise ConfigError("Unmatched address family exit")
@@ -169,7 +182,7 @@ class Projection:
             self.open_family = None
         if (s.parents or (line,))[0].startswith("router ospf "):
             return ospf.cli(os, self.ospf_processes, s)
-        if os == "iosxe_sdwan" and (s.parents or (line,))[0] == "sdwan":
+        if os == "iosxe_sdwan" and (s.parents or (line,))[0] in {"sdwan", "policy"}:
             return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
             return True
@@ -381,6 +394,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if self.routing_policy.vyos(s.fields) or self.maps.vyos(s.fields):
+            return True
         match s.fields:
             case ("set", "protocols", "ospf", *parts):
                 return ospf.vyos(self.ospf_processes, parts)
@@ -454,6 +469,10 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table == "ROUTE_MAP":
+            return self.maps.sonic(key, fields)
+        if table == "PREFIX_LIST":
+            return self.routing_policy.sonic(key, fields)
         if table == "DEVICE_METADATA" and key == "localhost" and set(fields) == {"hostname"}:
             assign(self.system, "hostname", fields["hostname"])
         elif table == "NTP_SERVER" and set(fields) <= {"server_address", "admin_state", "version"}:

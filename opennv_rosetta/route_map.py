@@ -1,0 +1,206 @@
+"""Route-map actions and a bounded, separate IOS XR routing-policy grammar."""
+
+import re
+from dataclasses import dataclass, field
+
+from .model import ConfigError
+from .policy import LIST_PLATFORMS, decimal, store
+
+CLAUSE = r"route-map (\S+) (permit|deny) ([0-9]+)"
+MATCH = {"ip": "match-ipv4-prefix-list", "ipv6": "match-ipv6-prefix-list"}
+
+
+def community(value):
+    match = re.fullmatch(r"([0-9]{1,5}):([0-9]{1,5})", value)
+    if not match:
+        raise ConfigError("Expected a standard decimal community pair")
+    decimal(match[1], 65535)
+    decimal(match[2], 65535)
+    return value
+
+
+def action(row, command, xr):
+    if m := re.fullmatch(r"set local-preference ([0-9]+)", command):
+        store(row, "local-preference", decimal(m[1], 4294967295))
+        return True
+    pattern = (
+        r"set community \(([0-9]+:[0-9]+)\) additive"
+        if xr
+        else r"set community ([0-9]+:[0-9]+) additive"
+    )
+    if m := re.fullmatch(pattern, command):
+        store(row, "add-community", community(m[1]))
+        return True
+    return False
+
+
+def validate_maps(policy):
+    for item in policy.get("route-map", []):
+        for row in item["statement"]:
+            if "add-community" in row:
+                community(row["add-community"])
+            if row["action"] == "deny" and {"add-community", "local-preference"}.intersection(row):
+                raise ConfigError("Deny with set actions is outside this profile")
+            if len(set(MATCH.values()).intersection(row)) > 1:
+                raise ConfigError("Combining match families is outside this profile")
+    for row in policy.get("route-policy", []):
+        if "add-community" in row:
+            community(row["add-community"])
+
+
+@dataclass
+class RouteMaps:
+    maps: dict = field(default_factory=dict)
+    xr: dict = field(default_factory=dict)
+    active: str | None = None
+    phase: str = ""
+
+    def statement(self, name, number):
+        index = decimal(number, 65535)
+        return self.maps.setdefault(name, {}).setdefault(index, {"sequence": index})
+
+    def iosxr(self, statement):
+        cmd = statement.command
+        if self.active is None:
+            if not statement.parents and (m := re.fullmatch(r"route-policy (\S+)", cmd)):
+                self.active = m[1]
+                store(self.xr, m[1], {"name": m[1]})
+                self.phase = "start"
+                return True
+            return False
+        row = self.xr[self.active]
+        if self.phase == "start" and (m := re.fullmatch(r"if destination in (\S+) then", cmd)):
+            row["prefix-set-ref"] = m[1]
+            self.phase = "actions"
+        elif self.phase in {"start", "actions"} and action(row, cmd, True):
+            self.phase = "actions"
+        elif self.phase in {"start", "actions"} and cmd == "pass":
+            self.phase = "else" if "prefix-set-ref" in row else "end-policy"
+        elif self.phase == "else" and cmd == "else":
+            self.phase = "drop"
+        elif self.phase == "drop" and cmd == "drop":
+            self.phase = "endif"
+        elif self.phase == "endif" and cmd == "endif":
+            self.phase = "end-policy"
+        elif self.phase == "end-policy" and cmd == "end-policy" and not statement.parents:
+            self.active = None
+        else:
+            raise ConfigError("Unsupported or incomplete IOS XR route policy")
+        return True
+
+    def cli(self, platform, s):
+        if platform == "iosxr":
+            return self.iosxr(s)
+        if platform not in LIST_PLATFORMS:
+            return False
+        if not s.parents and (m := re.fullmatch(CLAUSE, s.command)):
+            store(self.statement(m[1], m[3]), "action", m[2])
+            return True
+        if len(s.parents) == 1 and (header := re.fullmatch(CLAUSE, s.parents[0])):
+            row = self.statement(header[1], header[3])
+            if m := re.fullmatch(r"match (ip|ipv6) address prefix-list (\S+)", s.command):
+                store(row, MATCH[m[1]], m[2])
+                return True
+            return action(row, s.command, False)
+        return False
+
+    def vyos(self, fields):
+        match fields:
+            case ("set", "policy", "route-map", name, "rule", number, *rest):
+                row = self.statement(name, number)
+                match rest:
+                    case ("action", disposition):
+                        store(row, "action", disposition)
+                    case ("match", ("ip" | "ipv6") as af, "address", "prefix-list", value):
+                        store(row, MATCH[af], value)
+                    case ("set", "local-preference", value):
+                        store(row, "local-preference", decimal(value, 4294967295))
+                    case ("set", "community", "add", value):
+                        store(row, "add-community", community(value))
+                    case _:
+                        return False
+                return True
+        return False
+
+    def sonic(self, key, fields):
+        # The pinned match_prefix_set leaf references PREFIX_SET, not PREFIX_LIST.
+        name, sep, number = key.partition("|")
+        if (
+            not sep
+            or "route_operation" not in fields
+            or set(fields) - {"route_operation", "set_local_pref"}
+        ):
+            return False
+        row = self.statement(name, number)
+        store(row, "action", fields["route_operation"])
+        if "set_local_pref" in fields:
+            store(row, "local-preference", decimal(fields["set_local_pref"], 4294967295))
+        return True
+
+    def data(self):
+        if self.active is not None:
+            raise ConfigError("Missing IOS XR end-policy")
+        result = {}
+        if self.maps:
+            result["route-map"] = [
+                {"name": name, "statement": [rows[k] for k in sorted(rows)]}
+                for name, rows in self.maps.items()
+            ]
+        if self.xr:
+            result["route-policy"] = list(self.xr.values())
+        return result
+
+
+def render(platform, policy, db=None):
+    lines = []
+    for row in policy.get("route-policy", []):
+        if platform != "iosxr":
+            raise ConfigError("XR policy control flow requires an explicit target mapping")
+        lines.append("route-policy " + row["name"])
+        ref = row.get("prefix-set-ref")
+        if ref:
+            lines.append(f" if destination in {ref} then")
+        indent = "  " if ref else " "
+        if "local-preference" in row:
+            lines.append(indent + f"set local-preference {row['local-preference']}")
+        if "add-community" in row:
+            lines.append(indent + f"set community ({row['add-community']}) additive")
+        lines.append(indent + "pass")
+        if ref:
+            lines.extend([" else", "  drop", " endif"])
+        lines.append("end-policy")
+    for item in policy.get("route-map", []):
+        for row in sorted(item["statement"], key=lambda x: x["sequence"]):
+            name, index = item["name"], row["sequence"]
+            if platform == "sonic":
+                if set(row) - {"sequence", "action", "local-preference"}:
+                    raise ConfigError("Unsupported SONiC route map attributes")
+                fields = {"route_operation": row["action"]}
+                if "local-preference" in row:
+                    fields["set_local_pref"] = str(row["local-preference"])
+                store(db.setdefault("ROUTE_MAP", {}), f"{name}|{index}", fields)
+                continue
+            if platform == "vyos":
+                body = f"set policy route-map {name} rule {index} "
+                lines.append(body + "action " + row["action"])
+            elif platform in LIST_PLATFORMS:
+                lines.append(f"route-map {name} {row['action']} {index}")
+                body = " "
+            else:
+                raise ConfigError("No automatic conversion of route maps to XR routing policy")
+            for family, key in MATCH.items():
+                if key in row:
+                    lines.append(body + f"match {family} address prefix-list {row[key]}")
+            if "local-preference" in row:
+                lines.append(body + f"set local-preference {row['local-preference']}")
+            if "add-community" in row:
+                comm = row["add-community"]
+                cmd = (
+                    f"set community add {comm}"
+                    if platform == "vyos"
+                    else f"set community {comm} additive"
+                )
+                lines.append(body + cmd)
+            if platform != "vyos":
+                lines.append("!")
+    return lines

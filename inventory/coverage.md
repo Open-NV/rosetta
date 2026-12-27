@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [66](../fixtures/typed/ios.json) | [30](../fixtures/research/ios.json) | 7 | 0 | 19 |
-| iosxe | [78](../fixtures/typed/iosxe.json) | [30](../fixtures/research/iosxe.json) | 9 | 0 | 20 |
-| iosxe_sdwan | [88](../fixtures/typed/iosxe_sdwan.json) | [30](../fixtures/research/iosxe_sdwan.json) | 14 | 0 | 13 |
-| nxos | [86](../fixtures/typed/nxos.json) | [30](../fixtures/research/nxos.json) | 14 | 0 | 18 |
-| iosxr | [51](../fixtures/typed/iosxr.json) | [30](../fixtures/research/iosxr.json) | 0 | 9 | 19 |
-| eos | [60](../fixtures/typed/eos.json) | [31](../fixtures/research/eos.json) | 13 | 0 | 31 |
-| sonic | [66](../fixtures/typed/sonic.json) | [30](../fixtures/research/sonic.json) | 16 | 0 | 30 |
-| vyos | [35](../fixtures/typed/vyos.json) | [30](../fixtures/research/vyos.json) | 6 | 0 | 29 |
+| ios | [80](../fixtures/typed/ios.json) | [36](../fixtures/research/ios.json) | 15 | 0 | 20 |
+| iosxe | [92](../fixtures/typed/iosxe.json) | [34](../fixtures/research/iosxe.json) | 14 | 0 | 21 |
+| iosxe_sdwan | [106](../fixtures/typed/iosxe_sdwan.json) | [34](../fixtures/research/iosxe_sdwan.json) | 21 | 0 | 14 |
+| nxos | [100](../fixtures/typed/nxos.json) | [34](../fixtures/research/nxos.json) | 18 | 0 | 19 |
+| iosxr | [64](../fixtures/typed/iosxr.json) | [34](../fixtures/research/iosxr.json) | 6 | 13 | 20 |
+| eos | [74](../fixtures/typed/eos.json) | [35](../fixtures/research/eos.json) | 17 | 0 | 32 |
+| sonic | [76](../fixtures/typed/sonic.json) | [34](../fixtures/research/sonic.json) | 20 | 0 | 31 |
+| vyos | [49](../fixtures/typed/vyos.json) | [34](../fixtures/research/vyos.json) | 10 | 0 | 30 |
 
 ## ios
 
@@ -22,14 +22,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-static-route | routing-static | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750/software/release/15-0_2_se/configuration/guide/scg3750.pdf#page=1048) |
 | ios-named-standard-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
 | ios-named-extended-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_4_e/configuration_guide/b_1524e_consolidated_2960xr_cg/b_1524e_consolidated_2960xr_cg_chapter_01100000.pdf#page=33) |
-| ios-route-map-prefix-match | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
+| ios-route-map-prefix-match | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-bgp-peer-af | routing-bgp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-basic-net.pdf#page=57) |
 | ios-ospf-area | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
 | ios-vlan-svi | switching-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_3_e/command_reference/layer2/b-layer2-3-1523e-2960xr-cr.pdf#page=126) |
 | ios-access-port | switching-access-port | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_3_e/command_reference/layer2/b-layer2-3-1523e-2960xr-cr.pdf#page=126) |
 | ios-lacp-port-channel | switching-etherchannel | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_3_e/consolidated_guide/b_1523e_2960p_2960c_cg/b_1522e_2960_2960c_2960s_2960sf_2960p_cg_chapter_0100101.html) |
 | ios-dhcp-pool | services-dhcp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book.pdf#page=66) |
-| ios-ipv4-prefix-list | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
+| ios-ipv4-prefix-list | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-bgp-default-originate | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html) |
 | ios-bgp-route-map-in | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-mt/irg-15-mt-book.pdf#page=152) |
 | ios-ospf-passive-interface | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_1_e/configuration/guide/scg3750x/swiprout.pdf#page=31) |
@@ -49,6 +49,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-archive-config | configuration-management | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_5_e/configuration_guide/b_1525e_consolidated_2960xr_cg/b_1525e_consolidated_2960xr_cg_chapter_01011100.pdf#page=25) |
 | ios-interface-logging | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_smlsl_cg.html) |
 | ios-ip-sla-icmp | operations-ip-sla | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1662) |
+| ios-v4-sequenced-exact-and-default | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
+| ios-v4-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
+| ios-v4-host-route | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
+| ios-v4-length-bounds | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
+| ios-v6-exact-and-host | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html) |
+| ios-v6-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html) |
 
 ## iosxe
 
@@ -81,9 +87,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-ipv6-acl | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html) |
 | iosxe-vrf-static-route | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-2/configuration_guide/rtng/b_172_rtng_9300_cg/configuring_vrf_lite.pdf#page=25) |
 | iosxe-ospf-network-type | routing-ospf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
-| iosxe-route-map-local-pref | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/unicast_routing_commands.pdf#page=90) |
+| iosxe-route-map-local-pref | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/command_reference/b_178_9300_cr/unicast_routing_commands.pdf#page=90) |
 | iosxe-macsec-should-secure | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) |
 | iosxe-macsec-physical-link | security-macsec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html) |
+| iosxe-v4-exact-order | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) |
+| iosxe-v4-ge-le | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) |
+| iosxe-v4-host-exact | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565) |
+| iosxe-v6-ge-le | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=654) |
 
 ## iosxe_sdwan
 
@@ -96,8 +106,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-service-interface | sdwan-service-interface | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-omp-config | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 | iosxe-sdwan-service-bgp | sdwan-routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
-| iosxe-sdwan-service-prefix-policy | sdwan-routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
-| iosxe-sdwan-omp-bgp-policy | sdwan-routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
+| iosxe-sdwan-service-prefix-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
+| iosxe-sdwan-omp-bgp-policy | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-omp-route-advertisement | sdwan-omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 | iosxe-sdwan-system-logging | sdwan-system-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-cli-template-acl | sdwan-cli-template | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
@@ -114,11 +124,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-vrf-interface-svi | sdwan-service-interface | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.html) |
 | iosxe-sdwan-service-bgp-network | sdwan-routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
 | iosxe-sdwan-service-bgp-redistribute-omp | sdwan-routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
-| iosxe-sdwan-route-policy-prefix-filter | sdwan-routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
+| iosxe-sdwan-route-policy-prefix-filter | sdwan-routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=73) |
 | iosxe-sdwan-manager-mode-cli-template | sdwan-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/configure-devices1.html) |
 | iosxe-sdwan-interface-tunnel-cli | sdwan-transport | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) |
 | iosxe-sdwan-syslog-manager-template | sdwan-management | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/cli-templates-for-cisco-ios-xe-catalyst-sd-wan-devices.html) |
 | iosxe-sdwan-service-bgp-outbound-policy | sdwan-routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html) |
+| cedge-v4-exact-list | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
+| cedge-v4-length-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
+| cedge-v6-exact-list | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
+| cedge-data-v4-exact-only | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 
 ## nxos
 
@@ -154,6 +168,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-vlan-interface-feature | switching-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_layer_3_interfaces_9x.html) |
 | nxos-vrf-definition | routing-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_layer_3_virtualization.html) |
 | nxos-bgp-vrf-neighbor | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-v4-exact-order | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
+| nxos-v4-ge-le-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
+| nxos-v4-host-route | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
+| nxos-v6-length-range | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide.pdf#page=566) |
 
 ## iosxr
 
@@ -161,14 +179,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---|---|---|
 | iosxr-interface-ipv4 | interfaces | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
 | iosxr-subinterface-dot1q | interfaces-vlan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
-| iosxr-prefix-set | routing-policy-prefix-set | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
-| iosxr-route-policy | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
+| iosxr-prefix-set | routing-policy-prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
+| iosxr-route-policy | routing-policy | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-bgp-neighbor-policy | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-ospf-area-interface | routing-ospf | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-routing-cg-77x-ncs540/implementing-ospf.html) |
 | iosxr-acl-definition | security-acl | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/ip-addresses/710x/b-ip-addresses-cg-ncs5500-710x/implementing-access-lists-and-prefix-lists.html) |
 | iosxr-bundle-ether | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
 | iosxr-vrf-bgp | routing-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
-| iosxr-replace-delimiters | configuration-commit | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
+| iosxr-replace-delimiters | configuration-commit | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-telemetry-destination | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-sensor-cpu | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
 | iosxr-telemetry-subscription | flow-telemetry | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/710x/configuration/guide/b-telemetry-cg-ncs5500-710x/dial-out-telemetry-session-from-router-to-destination.html) |
@@ -181,14 +199,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-snmp-server-community | services-snmp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/26xx/configuration/guide/b-system-management-cg-ncs5500-26xx/configuring-snmp.html) |
 | iosxr-bfd-interface | routing-bfd | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/70x/b-routing-cg-cisco8000-70x.pdf#page=195) |
 | iosxr-isis-process | routing-isis | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/710x/configuration/guide/b-routing-cg-ncs5500-710x/implementing-isis.html) |
-| iosxr-route-policy-local-pref | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
-| iosxr-ipv6-prefix-set | routing-policy-prefix-set | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
-| iosxr-bgp-community-policy | routing-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
+| iosxr-route-policy-local-pref | routing-policy | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
+| iosxr-ipv6-prefix-set | routing-policy-prefix-set | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
+| iosxr-bgp-community-policy | routing-policy | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-bgp-max-prefix | routing-bgp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/77x/b-bgp-cg-77x-ncs540/bgp-overview.html) |
 | iosxr-vrf-interface-bind | routing-vrf | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/74x/b-routing-cg-ncs5500-74x.pdf#page=177) |
 | iosxr-bundle-member | interfaces-bundle | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
 | iosxr-qos-policy-map | qos-policy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/qos/710x/configuration/guide/b-qos-cg-ncs5500-710x/config-mod-qos-service-packet-classification.html) |
 | iosxr-loopback-interface | interfaces-loopback | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90) |
+| iosxr-v4-exact-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-v4-ge-le-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154) |
+| iosxr-v6-exact-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155) |
+| iosxr-v6-ge-le-set | prefix-set | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155) |
 
 ## eos
 
@@ -225,6 +247,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-trust-dscp | qos-dscp | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
 | eos-routed-subinterface | routed-subinterface | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-ipv4) |
 | eos-macsec-static-sak-xpn | macsec-static-sak | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
+| eos-v4-exact-order | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
+| eos-v4-ge-le-range | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
+| eos-v4-host-exact | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512) |
+| eos-v6-ge-le-range | prefix-list | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2535) |
 
 ## sonic
 
@@ -260,6 +286,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-port-breakout-doc-shape | port-breakout | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/dynamic-port-breakout/sonic-dynamic-port-breakout-HLD.md) |
 | sonic-qos-queue-map | qos-queue-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-macsec-port-binding | macsec-port-binding | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md) |
+| sonic-prefix-v4-exact | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
+| sonic-prefix-v4-range | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
+| sonic-prefix-v6-exact | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
+| sonic-prefix-v6-range | prefix-list | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang) |
 
 ## vyos
 
@@ -295,3 +325,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-policy-route | policy-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route.html) |
 | vyos-bridge-vlan-tagged | bridge-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-macsec-mka-replay-window | macsec-mka-replay-window | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
+| vyos-prefix-v4-exact | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
+| vyos-prefix-v4-range | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
+| vyos-prefix-v6-exact | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
+| vyos-prefix-v6-range | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |

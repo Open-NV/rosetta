@@ -187,8 +187,7 @@ def main() -> int:
             normalization = "EOS retained the candidate no shutdown line in running-config.\n"
         else:
             normalization = (
-                "EOS omitted candidate no shutdown from running-config; for this loopback, "
-                "the enabled state is the default.\n"
+                "EOS omitted candidate no shutdown from running-config output.\n"
             )
         normalization_path.write_text(normalization)
         os.chmod(candidate_path, 0o600)

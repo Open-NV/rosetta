@@ -84,8 +84,12 @@ def validate(candidate):
             raise ConfigError("NTP options require an associated server and attributes")
     from .bgp import validate_bgp
     from .instances import validate_rd
+    from .policy import validate_policy
+    from .route_map import validate_maps
     from .switching import allowed_vlans
 
+    validate_policy(device.get("routing-policy", {}))
+    validate_maps(device.get("routing-policy", {}))
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
@@ -169,6 +173,13 @@ def validate(candidate):
 
 
 KEYS = {
+    "route-map": ("name",),
+    "statement": ("sequence",),
+    "route-policy": ("name",),
+    "prefix-list": ("family", "name"),
+    "rule": ("sequence",),
+    "prefix-set": ("name",),
+    "prefix-entry": ("position",),
     "ospfv2-process": ("id",),
     "passive-interface": ("name",),
     "network-match": ("prefix",),
@@ -178,6 +189,7 @@ KEYS = {
     "omp-family": ("family",),
     "service": ("name",),
     "transport": ("name",),
+    "prefix-object": ("kind", "name"),
     "interface": ("name",),
     "network-instance": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),

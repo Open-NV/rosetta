@@ -199,7 +199,7 @@
     "id": "sonic-qos-queue-map",
     "feature": "qos-queue-map",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md",
-    "assumption": "The map and port QoS tables appear in upstream YANG; the queue count and map fields must match the target ASIC profile. This shape still needs runtime check against the image\u2019s CONFIG_DB serializer.",
+    "assumption": "The map and port QoS tables appear in upstream YANG; the queue count and map fields must match the target ASIC profile. This shape still needs runtime check against the image’s CONFIG_DB serializer.",
     "native": "{\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC\": {\n      \"0\": \"0\",\n      \"1\": \"1\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"7\"\n    }\n  },\n  \"PORT_QOS_MAP\": {\n    \"Ethernet0\": {\n      \"tc_to_queue_map\": \"LAB_TC\"\n    }\n  }\n}\n"
   },
   {
@@ -208,5 +208,33 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md",
     "assumption": "MACsec profile binding requires installed MACsec services and SAI/ASIC or virtual driver support; replace explicit CAK/CKN placeholders before lab application.",
     "native": "{\n  \"MACSEC_PROFILE\": {\n    \"LAB_PROFILE\": {\n      \"priority\": \"64\",\n      \"cipher_suite\": \"GCM-AES-128\",\n      \"primary_cak\": \"${LAB_CAK_128_HEX}\",\n      \"primary_ckn\": \"${LAB_CKN_HEX}\",\n      \"policy\": \"security\"\n    }\n  },\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"macsec\": \"LAB_PROFILE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-v4-exact",
+    "feature": "prefix-list",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang",
+    "assumption": "Candidate CONFIG_DB rows using the pinned SONiC YANG model. An exact host denial precedes the permit. Verify routing service support and policy binding on the target image.",
+    "native": "{\n  \"PREFIX_LIST\": {\n    \"SITE|198.51.100.1/32\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv4\",\n      \"action\": \"deny\"\n    },\n    \"SITE|198.51.100.0/24\": {\n      \"seq\": \"20\",\n      \"family\": \"IPv4\",\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-v4-range",
+    "feature": "prefix-list",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang",
+    "assumption": "Candidate CONFIG_DB rows using the pinned SONiC YANG model. An exact host denial precedes the permit. Verify routing service support and policy binding on the target image.",
+    "native": "{\n  \"PREFIX_LIST\": {\n    \"SITE|198.51.100.1/32\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv4\",\n      \"action\": \"deny\"\n    },\n    \"SITE|198.51.100.0/24\": {\n      \"seq\": \"20\",\n      \"family\": \"IPv4\",\n      \"action\": \"permit\",\n      \"ge\": \"25\",\n      \"le\": \"32\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-v6-exact",
+    "feature": "prefix-list",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang",
+    "assumption": "Candidate CONFIG_DB rows using the pinned SONiC YANG model. An exact host denial precedes the permit. Verify routing service support and policy binding on the target image.",
+    "native": "{\n  \"PREFIX_LIST\": {\n    \"SITE|2001:db8:1::1/128\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv6\",\n      \"action\": \"deny\"\n    },\n    \"SITE|2001:db8:1::/48\": {\n      \"seq\": \"20\",\n      \"family\": \"IPv6\",\n      \"action\": \"permit\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-prefix-v6-range",
+    "feature": "prefix-list",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-bgp-prefix-list.yang",
+    "assumption": "Candidate CONFIG_DB rows using the pinned SONiC YANG model. An exact host denial precedes the permit. Verify routing service support and policy binding on the target image.",
+    "native": "{\n  \"PREFIX_LIST\": {\n    \"SITE|2001:db8:1::1/128\": {\n      \"seq\": \"10\",\n      \"family\": \"IPv6\",\n      \"action\": \"deny\"\n    },\n    \"SITE|2001:db8:1::/48\": {\n      \"seq\": \"20\",\n      \"family\": \"IPv6\",\n      \"action\": \"permit\",\n      \"ge\": \"56\",\n      \"le\": \"128\"\n    }\n  }\n}\n"
   }
 ]

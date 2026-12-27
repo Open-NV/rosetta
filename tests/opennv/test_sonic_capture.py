@@ -24,14 +24,13 @@ def _fixture_payloads():
     }
 
 
-def test_actual_sonic_capture_manifest_covers_every_safe_fixture():
+def test_actual_sonic_capture_manifest_matches_recorded_batch():
     manifest = json.loads((CAPTURES / "manifest.json").read_text(encoding="utf-8"))
     fixtures = _fixture_payloads()
-    expected_ids = {
-        fixture_id
-        for fixture_id, payload in fixtures.items()
-        if not any("macsec" in table.lower() for table in payload)
-    }
+    # The research collection can grow independently of the frozen lab run.
+    expected_ids = {file.stem for file in CAPTURES.glob("*.json") if file.name != "manifest.json"}
+    assert expected_ids <= fixtures.keys()
+    assert all("macsec" not in table.lower() for key in expected_ids for table in fixtures[key])
     captured_ids = {case["case_id"] for case in manifest["cases"]}
 
     assert manifest["passed"] == len(expected_ids) == 28

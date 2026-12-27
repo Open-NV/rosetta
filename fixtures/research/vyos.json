@@ -208,5 +208,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html",
     "assumption": "Rolling MACsec MKA configuration with an explicit key-server priority and replay window; a compatible kernel/driver and peer are required. Replace placeholders before commit. A 128-frame replay window allows limited frame reordering.",
     "native": "set interfaces macsec macsec2 source-interface eth2\nset interfaces macsec macsec2 address 198.51.100.5/30\nset interfaces macsec macsec2 security cipher gcm-aes-128\nset interfaces macsec macsec2 security encrypt\nset interfaces macsec macsec2 security mka cak ${LAB_CAK_128_HEX}\nset interfaces macsec macsec2 security mka ckn ${LAB_CKN_64_HEX}\nset interfaces macsec macsec2 security mka priority 10\nset interfaces macsec macsec2 security replay-window 128\n"
+  },
+  {
+    "id": "vyos-prefix-v4-exact",
+    "feature": "prefix-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
+    "assumption": "VyOS rolling policy CLI. Sequences are explicit and an exact host denial precedes the permit. The consuming route map and commit are separate tests.",
+    "native": "set policy prefix-list SITE rule 10 action deny\nset policy prefix-list SITE rule 10 prefix 198.51.100.1/32\nset policy prefix-list SITE rule 20 action permit\nset policy prefix-list SITE rule 20 prefix 198.51.100.0/24\n"
+  },
+  {
+    "id": "vyos-prefix-v4-range",
+    "feature": "prefix-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
+    "assumption": "VyOS rolling policy CLI. Sequences are explicit and an exact host denial precedes the permit. The consuming route map and commit are separate tests.",
+    "native": "set policy prefix-list SITE rule 10 action deny\nset policy prefix-list SITE rule 10 prefix 198.51.100.1/32\nset policy prefix-list SITE rule 20 action permit\nset policy prefix-list SITE rule 20 prefix 198.51.100.0/24\nset policy prefix-list SITE rule 20 ge 25\nset policy prefix-list SITE rule 20 le 32\n"
+  },
+  {
+    "id": "vyos-prefix-v6-exact",
+    "feature": "prefix-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
+    "assumption": "VyOS rolling policy CLI. Sequences are explicit and an exact host denial precedes the permit. The consuming route map and commit are separate tests.",
+    "native": "set policy prefix-list6 SITE rule 10 action deny\nset policy prefix-list6 SITE rule 10 prefix 2001:db8:1::1/128\nset policy prefix-list6 SITE rule 20 action permit\nset policy prefix-list6 SITE rule 20 prefix 2001:db8:1::/48\n"
+  },
+  {
+    "id": "vyos-prefix-v6-range",
+    "feature": "prefix-list",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
+    "assumption": "VyOS rolling policy CLI. Sequences are explicit and an exact host denial precedes the permit. The consuming route map and commit are separate tests.",
+    "native": "set policy prefix-list6 SITE rule 10 action deny\nset policy prefix-list6 SITE rule 10 prefix 2001:db8:1::1/128\nset policy prefix-list6 SITE rule 20 action permit\nset policy prefix-list6 SITE rule 20 prefix 2001:db8:1::/48\nset policy prefix-list6 SITE rule 20 ge 56\nset policy prefix-list6 SITE rule 20 le 128\n"
   }
 ]

@@ -208,5 +208,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/border-gateway-protocol/configure-bgp.html",
     "assumption": "IOS XE cEdge service-side BGP outbound route-map for VRF 10. Neighbor reachability, policy intent and supported SD-WAN release require verification.",
     "native": "ip prefix-list LAB-SERVICE-OUT seq 10 permit 10.10.10.0/24\nroute-map LAB-SERVICE-OUT permit 10\n match ip address prefix-list LAB-SERVICE-OUT\nrouter bgp 64512\n address-family ipv4 vrf 10\n  neighbor 10.10.10.2 remote-as 64513\n  neighbor 10.10.10.2 route-map LAB-SERVICE-OUT out\n"
+  },
+  {
+    "id": "cedge-v4-exact-list",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Controller-managed Cisco IOS XE Catalyst SD-WAN cEdge policy CLI, qualified from 17.2.1v. Route-policy prefix-list object, not vEdge vpn syntax. Verify manager/device release and policy binding.",
+    "native": "policy\n lists\n  prefix-list LAB-V4\n   ip-prefix 192.0.2.0/24\n   ip-prefix 203.0.113.7/32\n"
+  },
+  {
+    "id": "cedge-v4-length-range",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Controller-managed cEdge localized policy CLI. Ge/le are supported for route prefix-lists, not data-prefix-lists. Validate target 17.x train and control-policy reference.",
+    "native": "policy\n lists\n  prefix-list LAB-RANGE\n   ip-prefix 198.51.100.0/24 ge 26 le 30\n"
+  },
+  {
+    "id": "cedge-v6-exact-list",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Controller-managed cEdge policy list. IPv6 prefix-list accepts repeated IPv6 prefix members. No per-member permit/deny or sequence. Verify release and policy binding.",
+    "native": "policy\n lists\n  ipv6-prefix-list LAB-V6\n   ipv6-prefix 2001:db8:1200::/48\n   ipv6-prefix 2001:db8:1200:1::/64\n"
+  },
+  {
+    "id": "cedge-data-v4-exact-only",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Controller-managed cEdge data-policy list. Data-prefix-list members are exact prefixes and do not support ge/le or 0.0.0.0/0. Verify data-policy match and device release.",
+    "native": "policy\n lists\n  data-prefix-list LAB-DATA\n   ip-prefix 192.0.2.0/24\n   ip-prefix 203.0.113.7/32\n"
   }
 ]

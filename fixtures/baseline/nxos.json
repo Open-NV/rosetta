@@ -354,6 +354,129 @@
       }
     }
   },
+  "nxos-v4-exact-order": {
+    "native_sha256": "22e1cb7a640779e30ce238da5e26207e7fbcb808e2370e1143f1c4a45738d5e0",
+    "statements": 2,
+    "syntax_sha256": "3735f6ee3d2d08769954957b486e6ccced886b4cb0b6ff7564b88c3d67959e74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-v4-ge-le-range": {
+    "native_sha256": "493ecb4657891115e5a2bdf98ec50506dbd0d649ef3aba4a25afe22784eb2ebc",
+    "statements": 2,
+    "syntax_sha256": "f18e83c0e9eca58ee17efec584682ad50ea492f98930f277326629bf41ee854e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-RANGE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 26,
+                  "le": 30,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-v4-host-route": {
+    "native_sha256": "789aa089c89b62a9c7603a6c136e422d89835ba3dd63c9a808612c1ceaf9197d",
+    "statements": 2,
+    "syntax_sha256": "60260b60a81fad54850bb4813bdb6563f06acbb096427139bc2bfde479f8a410",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-HOSTS",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.7/32",
+                  "sequence": 5
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 15
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-v6-length-range": {
+    "native_sha256": "3cab65b97f4165442a7788db81b7319b7a0f605eea4c035b6f17fa8c5d22c135",
+    "statements": 2,
+    "syntax_sha256": "0faaf230cd2ee128d93d8b0a2c5e1c43fcb7bfc9b8744d5b824a5645374f96d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 64,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 128,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-vlan-acl": {
     "native_sha256": "b6abde89bb93e69ea3aa024c4172b764dd1e5558a910272ea7763428fd4d0da8",
     "statements": 5,

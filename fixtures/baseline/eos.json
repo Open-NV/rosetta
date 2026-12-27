@@ -474,6 +474,129 @@
       }
     }
   },
+  "eos-v4-exact-order": {
+    "native_sha256": "2c0e8e44bc5a9e4992114cb27539d8a994a480cb051f547b75a1d2fee7b96d34",
+    "statements": 3,
+    "syntax_sha256": "5ea2b48832c2d7cbac435b4bb8255f71580b07e694f81dd3f0824a24baf69a7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-v4-ge-le-range": {
+    "native_sha256": "c156dad2ad90e4f11b79dc18a2368513e4cef5cebd218c2f5d493df915bad212",
+    "statements": 3,
+    "syntax_sha256": "3657f67a1cc3abc333a4f27f15ea76013559fb0236d1876f27e8e944051298a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-RANGE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 26,
+                  "le": 30,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-v4-host-exact": {
+    "native_sha256": "cc846b413856abae1761d455766fe8e20c0a286814e9c4495e72850cbe7975a6",
+    "statements": 3,
+    "syntax_sha256": "a68872ffda9fae001ff0e6f0ce7b586fd9ddff3bf19f8b8a4ffd131793430e11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-HOSTS",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.7/32",
+                  "sequence": 5
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 15
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-v6-ge-le-range": {
+    "native_sha256": "319c0dc593c906c4801267dd79de23345fb8eeb315db99912b22e8adddf6f20a",
+    "statements": 3,
+    "syntax_sha256": "48fa3329d93c321cfa7a5312c858bc5d50a5c4a1df36ab5bf1373a3404cba898",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 64,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 128,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-vrf-interface": {
     "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",
     "statements": 5,

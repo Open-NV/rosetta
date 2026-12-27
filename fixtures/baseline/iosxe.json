@@ -238,7 +238,25 @@
     "native_sha256": "962fe95f0c2dd271469ba9e968b421f061826063eb7358752b91a22a909554d7",
     "statements": 3,
     "syntax_sha256": "064dd3d40ee382619e2e3541b0109758a914677cb11dc55089d177b1ffa42b4a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PREF",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 150,
+                  "match-ipv4-prefix-list": "LAB-ROUTES",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-route-map-pbr": {
     "native_sha256": "15bcff4e7cc5e871ef3a73aabcba1bc8e8be789b587b7e2675d8971b21ce7ff1",
@@ -292,6 +310,129 @@
     "statements": 3,
     "syntax_sha256": "55cc9b700a1bec8f4449fb4bda7b0a29862306b7c917f166ba890f3512fdf821",
     "typed": null
+  },
+  "iosxe-v4-exact-order": {
+    "native_sha256": "22e1cb7a640779e30ce238da5e26207e7fbcb808e2370e1143f1c4a45738d5e0",
+    "statements": 2,
+    "syntax_sha256": "3735f6ee3d2d08769954957b486e6ccced886b4cb0b6ff7564b88c3d67959e74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-v4-ge-le": {
+    "native_sha256": "493ecb4657891115e5a2bdf98ec50506dbd0d649ef3aba4a25afe22784eb2ebc",
+    "statements": 2,
+    "syntax_sha256": "f18e83c0e9eca58ee17efec584682ad50ea492f98930f277326629bf41ee854e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-RANGE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 26,
+                  "le": 30,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-v4-host-exact": {
+    "native_sha256": "789aa089c89b62a9c7603a6c136e422d89835ba3dd63c9a808612c1ceaf9197d",
+    "statements": 2,
+    "syntax_sha256": "60260b60a81fad54850bb4813bdb6563f06acbb096427139bc2bfde479f8a410",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-HOSTS",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.7/32",
+                  "sequence": 5
+                },
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 15
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-v6-ge-le": {
+    "native_sha256": "3cab65b97f4165442a7788db81b7319b7a0f605eea4c035b6f17fa8c5d22c135",
+    "statements": 2,
+    "syntax_sha256": "0faaf230cd2ee128d93d8b0a2c5e1c43fcb7bfc9b8744d5b824a5645374f96d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 64,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 128,
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-vrf-definition": {
     "native_sha256": "50c0e0e467e59c2147056e25ac343d444a8ababcd0bc027158726abc6713ccc7",

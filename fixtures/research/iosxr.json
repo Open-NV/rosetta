@@ -208,5 +208,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs6000/software/ncs6k-r7-0/interfaces/configuration/guide/b-interfaces-hardware-component-cg-ncs6000-70x.pdf#page=90",
     "assumption": "IOS XR loopback interface syntax. address is a documentation prefix and route advertisement is separate.",
     "native": "interface Loopback100\n ipv4 address 192.0.2.100 255.255.255.255\ncommit\n"
+  },
+  {
+    "id": "iosxr-v4-exact-set",
+    "feature": "prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x NCS 5000. Prefix-set members are comma-delimited and unordered. Route-policy pass/drop determines disposition. Verify feature and consumer policy.",
+    "native": "prefix-set LAB-V4-EXACT\n  192.0.2.0/24,\n  203.0.113.7/32\nend-set\nroute-policy LAB-V4-EXACT-POLICY\n  if destination in LAB-V4-EXACT then\n    pass\n  else\n    drop\n  endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-v4-ge-le-set",
+    "feature": "prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=154",
+    "assumption": "Cisco IOS XR 7.11.x. Ge/le define a permitted prefix-length interval from the base. Route-policy controls disposition. Verify platform support.",
+    "native": "prefix-set LAB-V4-RANGE\n  198.51.100.0/24 ge 26 le 30,\n  192.0.2.0/24\nend-set\nroute-policy LAB-V4-RANGE-POLICY\n  if destination in LAB-V4-RANGE then\n    pass\n  else\n    drop\n  endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-v6-exact-set",
+    "feature": "prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155",
+    "assumption": "Cisco IOS XR 7.11.x. IPv6 prefix-set members are comma-delimited and unordered. Exact host route uses /128. Route-policy determines disposition.",
+    "native": "prefix-set LAB-V6-EXACT\n  2001:db8:1200::/48,\n  2001:db8:1200:1::/64,\n  2001:db8:1200:1::7/128\nend-set\nroute-policy LAB-V6-EXACT-POLICY\n  if destination in LAB-V6-EXACT then\n    pass\n  else\n    drop\n  endif\nend-policy\n"
+  },
+  {
+    "id": "iosxr-v6-ge-le-set",
+    "feature": "prefix-set",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/routing/711x/configuration/guide/b-routing-cg-ncs5000-711x.pdf#page=155",
+    "assumption": "Cisco IOS XR 7.11.x. Ge/le bracket IPv6 more-specific lengths from the base /48. Members have no permit/deny or sequence fields. Route-policy provides disposition.",
+    "native": "prefix-set LAB-V6-RANGE\n  2001:db8:1200::/48 ge 56 le 64,\n  2001:db8:1300::/48\nend-set\nroute-policy LAB-V6-RANGE-POLICY\n  if destination in LAB-V6-RANGE then\n    pass\n  else\n    drop\n  endif\nend-policy\n"
   }
 ]

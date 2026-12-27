@@ -197,6 +197,126 @@
     "syntax_sha256": "7897c0b616464b9e3ce5f173bd1f2f5a8f701ae730be570f9b3e44f1eb064e2a",
     "typed": null
   },
+  "vyos-prefix-v4-exact": {
+    "native_sha256": "766af35898c2a147d5c75ee8d4424b4e715f68bd39434269748f9a9587b36947",
+    "statements": 4,
+    "syntax_sha256": "faaa99c1ac138ddd8ce670cf2c5d7ae50062c8a441f59f1bcecfa44c1851c007",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "SITE",
+              "rule": [
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.1/32",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-prefix-v4-range": {
+    "native_sha256": "6eb816cfcf2436339aadf69bf2faaa2b320831567246464e3d00a8f2424b5e73",
+    "statements": 6,
+    "syntax_sha256": "530c11db6f7b20b2babfd579f62db0b82dcb6c5b75f1c2a7b8b9f3f5447f16d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "SITE",
+              "rule": [
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.1/32",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "ge": 25,
+                  "le": 32,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-prefix-v6-exact": {
+    "native_sha256": "6d8fcc0b5d5f98ca60e0a1eb6cd25c0d90f1cf38a88cc581e7a7ff0ee0fedfcd",
+    "statements": 4,
+    "syntax_sha256": "44f10f32da9ca460142f9bc4e7b64b9a1fb0d7a43ddb6fa95f5782a1806c5850",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "SITE",
+              "rule": [
+                {
+                  "action": "deny",
+                  "prefix": "2001:db8:1::1/128",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:1::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-prefix-v6-range": {
+    "native_sha256": "61f86d148e957b9e522a2cadf9796c3a3fc707b12f3347e06f4eb3ab6c2cc87e",
+    "statements": 6,
+    "syntax_sha256": "133499af063d454e9e8480f0adcb80b9bdcfe38a60d0e39c283e0a985ab804bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "SITE",
+              "rule": [
+                {
+                  "action": "deny",
+                  "prefix": "2001:db8:1::1/128",
+                  "sequence": 10
+                },
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 128,
+                  "prefix": "2001:db8:1::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-snmp": {
     "native_sha256": "88c0bb97d492ab19a71927062627c942ef0a8727e3690c5157cdb741846a5104",
     "statements": 3,

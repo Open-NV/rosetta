@@ -15,7 +15,22 @@
     "native_sha256": "a12507bf887686539af79f7e018c27a75b76f1a8bec9c98ff6b033f64d7787f2",
     "statements": 5,
     "syntax_sha256": "5d122daa5f139d98e49a950462f940cc25267b50409490f1c22d58fcdb73b6d9",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing-policy": {
+            "route-policy": [
+              {
+                "add-community": "64512:120",
+                "name": "LAB-COMMUNITY"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-max-prefix": {
     "native_sha256": "1739fd74f1480045b762312a1c7dec3a11092b5848a4aa62e532d12956f55335",
@@ -125,7 +140,32 @@
     "native_sha256": "42c17885cf13e108fce47d9d5d3487c4595f30bcb8accfb17228f642aff1fe34",
     "statements": 5,
     "syntax_sha256": "74118d50cb0e603c654af34373721189034d145685ab5683d793481faf6bf992",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing-policy": {
+            "prefix-set": [
+              {
+                "name": "LAB-V6",
+                "prefix-entry": [
+                  {
+                    "le": 64,
+                    "position": 1,
+                    "prefix": "2001:db8:120::/48"
+                  },
+                  {
+                    "position": 2,
+                    "prefix": "2001:db8:200::/48"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-isis-process": {
     "native_sha256": "e7653c24b4ebe474085253c6bfd32595b3436e52638bab61ca728a3a38a4b907",
@@ -309,7 +349,28 @@
     "native_sha256": "8458eaae9fec4d10d52e3eb16bafc0206056d178d02f82dee5be5decdd58da9c",
     "statements": 4,
     "syntax_sha256": "6ed3ec99ce34ce2f3380004b1b884a646e49a7140e0b3a28f36a09c679902d53",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-EXPORT",
+              "prefix-entry": [
+                {
+                  "le": 24,
+                  "position": 1,
+                  "prefix": "10.20.0.0/16"
+                },
+                {
+                  "position": 2,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-qos-policy-map": {
     "native_sha256": "f52bf7a9e61bbc1f72fcc47e8220b25bae549bef0f68b066047c91bb1064cf7f",
@@ -321,19 +382,77 @@
     "native_sha256": "4130b55c8ed5d8ed69a9d32c109ee849dd4f33b777aecf8687ef7c385c44eb82",
     "statements": 12,
     "syntax_sha256": "63410b173d473c66f5ba81321db2d78202f527496da7dc838933aa5111cb866c",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing-policy": {
+            "prefix-set": [
+              {
+                "name": "LAB-EXAMPLE",
+                "prefix-entry": [
+                  {
+                    "le": 24,
+                    "position": 1,
+                    "prefix": "10.30.0.0/16"
+                  },
+                  {
+                    "position": 2,
+                    "prefix": "198.51.100.0/24"
+                  }
+                ]
+              }
+            ],
+            "route-policy": [
+              {
+                "name": "LAB-CHECK",
+                "prefix-set-ref": "LAB-EXAMPLE"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-route-policy": {
     "native_sha256": "fb48522e2e430eedaf335b4fcfe0b70c54e71ac9e677ae64fafe16bb2d4a78b6",
     "statements": 8,
     "syntax_sha256": "913ab907980e13ad4b927daa55346762b51b71f8b31f1e351a68be5db2f35593",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-policy": [
+            {
+              "add-community": "64512:20",
+              "name": "LAB-OUT",
+              "prefix-set-ref": "LAB-EXPORT"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-route-policy-local-pref": {
     "native_sha256": "912fc162525f13324c53afe3c9bf976202f8ab9d6c31ad250b5a8579bd03ccbb",
     "statements": 5,
     "syntax_sha256": "7f6f290fb4905c5728d8825ba8dd5d0fd7a980692e2f1b3fc499e3fd1ed2cfc1",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing-policy": {
+            "route-policy": [
+              {
+                "local-preference": 150,
+                "name": "LAB-PREFER"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-snmp-server-community": {
     "native_sha256": "ff16347c1363df744647a513d484af81adc2ea2b6f930a87474462d6b8df90f5",
@@ -370,6 +489,142 @@
     "statements": 6,
     "syntax_sha256": "82be74f3c6f30e2ca48538c80a9fca8d6237bb96ee7fd14a180a1db81c817cfd",
     "typed": null
+  },
+  "iosxr-v4-exact-set": {
+    "native_sha256": "794cd4960644e873430577f1e1d29e2563fdf133c08e9ec31f5dea61c2f175c4",
+    "statements": 11,
+    "syntax_sha256": "cc2a4414d2bb43912640a265d8e2c05e5f9e61837505a5d188218e3945ea24cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-V4-EXACT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                },
+                {
+                  "position": 2,
+                  "prefix": "203.0.113.7/32"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-V4-EXACT-POLICY",
+              "prefix-set-ref": "LAB-V4-EXACT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-v4-ge-le-set": {
+    "native_sha256": "f1f5da3421414eae162fad0d1868412f9d6fade12111500c079ba9f9533555b7",
+    "statements": 11,
+    "syntax_sha256": "a2a6134088d2cdb16121365c83a3a45a4c48cc9dd971148712099acf9e30b8d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-V4-RANGE",
+              "prefix-entry": [
+                {
+                  "ge": 26,
+                  "le": 30,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                },
+                {
+                  "position": 2,
+                  "prefix": "192.0.2.0/24"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-V4-RANGE-POLICY",
+              "prefix-set-ref": "LAB-V4-RANGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-v6-exact-set": {
+    "native_sha256": "331cc0b521e130c5cacbcb8e53ab69316d4cfba9f5e768e15ea683c48753a013",
+    "statements": 12,
+    "syntax_sha256": "a2ff08ddd329e8f6cae2bc92ee48929568b8f0a2dd55fd7adaf2e571ca07ad3b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-V6-EXACT",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:1200::/48"
+                },
+                {
+                  "position": 2,
+                  "prefix": "2001:db8:1200:1::/64"
+                },
+                {
+                  "position": 3,
+                  "prefix": "2001:db8:1200:1::7/128"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-V6-EXACT-POLICY",
+              "prefix-set-ref": "LAB-V6-EXACT"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-v6-ge-le-set": {
+    "native_sha256": "17b45703b3862e00ec6d8b90dcbfea454139b6de161063e4bffbf8bbd505f7a7",
+    "statements": 11,
+    "syntax_sha256": "713ef2cbc550c18175d2a15c6c80304fee0a586f6df83c1cac73238472029661",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-set": [
+            {
+              "name": "LAB-V6-RANGE",
+              "prefix-entry": [
+                {
+                  "ge": 56,
+                  "le": 64,
+                  "position": 1,
+                  "prefix": "2001:db8:1200::/48"
+                },
+                {
+                  "position": 2,
+                  "prefix": "2001:db8:1300::/48"
+                }
+              ]
+            }
+          ],
+          "route-policy": [
+            {
+              "name": "LAB-V6-RANGE-POLICY",
+              "prefix-set-ref": "LAB-V6-RANGE"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-vrf-bgp": {
     "native_sha256": "f29995232b3558a9a23445f793b479ae8ac5700a85b66f999ceb8c8b49c2f63b",

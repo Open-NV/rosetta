@@ -208,5 +208,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1662",
     "assumption": "IP SLA operation is an example measurement. scheduling is separate and should be deliberate.",
     "native": "ip sla 10\n icmp-echo 192.0.2.10 source-interface Loopback0\n frequency 30\n"
+  },
+  {
+    "id": "ios-v4-sequenced-exact-and-default",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html",
+    "assumption": "Cisco IOS 15.2(3)E and later on Catalyst 3750-X/3560-X. Global IPv4 prefix-list with explicit sequence order. Verify platform support and consuming route-map or routing protocol.",
+    "native": "ip prefix-list LAB-V4 seq 5 deny 0.0.0.0/0\nip prefix-list LAB-V4 seq 10 permit 192.0.2.0/24\n"
+  },
+  {
+    "id": "ios-v4-ge-le-range",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html",
+    "assumption": "Cisco IOS 15.2(3)E and later. Ge/le select more-specific prefix lengths under the stated base. Confirm target platform limits and route-map use.",
+    "native": "ip prefix-list LAB-RANGE seq 10 permit 198.51.100.0/24 ge 26 le 30\nip prefix-list LAB-RANGE seq 20 deny 198.51.100.0/24\n"
+  },
+  {
+    "id": "ios-v4-host-route",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html",
+    "assumption": "Cisco IOS 15.2(3)E and later. Exact /32 match is sequenced before a covering subnet deny. Verify policy attachment separately.",
+    "native": "ip prefix-list LAB-HOSTS seq 10 permit 203.0.113.7/32\nip prefix-list LAB-HOSTS seq 20 deny 203.0.113.0/24 le 31\n"
+  },
+  {
+    "id": "ios-v4-length-bounds",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html",
+    "assumption": "Cisco IOS 15.2(3)E and later. Ge/le bound matching prefix lengths from the base prefix. Verify route-map or routing-protocol integration.",
+    "native": "ip prefix-list LAB-BOUNDS seq 10 permit 10.64.0.0/10 ge 16 le 24\nip prefix-list LAB-BOUNDS seq 30 deny 10.0.0.0/8\n"
+  },
+  {
+    "id": "ios-v6-exact-and-host",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html",
+    "assumption": "Cisco IOS global IPv6 prefix-list syntax. Exact prefixes and /128 host routes use explicit sequence order. Verify command support in the target IOS train and route-policy consumer.",
+    "native": "ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48\nipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200:1::7/128\n"
+  },
+  {
+    "id": "ios-v6-ge-le-range",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i4.html",
+    "assumption": "Cisco IOS IPv6 prefix-list. Ge/le specify an inclusive prefix-length range from the listed base, with values valid through /128. Verify target platform support and consumer attachment.",
+    "native": "ipv6 prefix-list LAB-V6-RANGE seq 10 permit 2001:db8:1300::/48 ge 56 le 64\nipv6 prefix-list LAB-V6-RANGE seq 20 deny 2001:db8:1300::/48 le 64\n"
   }
 ]

@@ -31,7 +31,63 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping prefix-match {
+    leaf prefix { type prefix; mandatory true; }
+    leaf ge { type uint8 { range "0..128"; } }
+    leaf le { type uint8 { range "0..128"; } }
+    leaf eq { type uint8 { range "0..128"; } }
+  }
+  grouping policy-actions {
+    leaf local-preference { type uint32; }
+    leaf add-community { type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; } }
+  }
   container device {
+    container routing-policy {
+      list route-map {
+        key "name";
+        leaf name { type identifier; }
+        list statement {
+          key "sequence";
+          min-elements 1;
+          leaf sequence { type uint16 { range "1..65535"; } }
+          leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          leaf match-ipv4-prefix-list { type identifier; }
+          leaf match-ipv6-prefix-list { type identifier; }
+          uses policy-actions;
+        }
+      }
+      list route-policy {
+        key "name";
+        description "IOS XR unconditional action then pass, or if destination in a named
+          prefix set then action and pass, otherwise drop. Other programs are rejected.";
+        leaf name { type identifier; }
+        leaf prefix-set-ref { type identifier; }
+        uses policy-actions;
+      }
+      list prefix-list {
+        key "family name";
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf name { type identifier; }
+        list rule {
+          key "sequence";
+          min-elements 1;
+          leaf sequence { type uint32 { range "1..4294967295"; } }
+          leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          uses prefix-match;
+        }
+      }
+      list prefix-set {
+        key "name";
+        leaf name { type identifier; }
+        list prefix-entry {
+          key "position";
+          min-elements 1;
+          ordered-by user;
+          leaf position { type uint32 { range "1..4294967295"; } }
+          uses prefix-match;
+        }
+      }
+    }
     container macsec {
       description "Explicit MACsec policy properties only. Key chains are provisioned separately.";
       list policy {
@@ -250,6 +306,21 @@ module opennv-rosetta {
     }
     container sd-wan {
       presence "Controller-managed IOS XE candidate, for offline preview only.";
+      list prefix-object {
+        key "kind name";
+        leaf kind { type enumeration {
+          enum prefix-list; enum ipv6-prefix-list;
+          enum data-prefix-list; enum data-ipv6-prefix-list;
+        } }
+        leaf name { type identifier; }
+        list prefix-entry {
+          key "position";
+          min-elements 1;
+          ordered-by user;
+          leaf position { type uint32 { range "1..4294967295"; } }
+          uses prefix-match;
+        }
+      }
       list transport {
         key "name";
         leaf name { type identifier; }

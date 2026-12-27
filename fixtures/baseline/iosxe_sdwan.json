@@ -1,4 +1,110 @@
 {
+  "cedge-data-v4-exact-only": {
+    "native_sha256": "e5bbb86a79462742e3dfd7b73bb37aebebac90efc29ac7c777ab37b4ab5eb68f",
+    "statements": 5,
+    "syntax_sha256": "d67ac4371303153f111014d4586d899a055dd8d2cdbe079c147abd5ad8c67875",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "prefix-object": [
+            {
+              "kind": "data-prefix-list",
+              "name": "LAB-DATA",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                },
+                {
+                  "position": 2,
+                  "prefix": "203.0.113.7/32"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-v4-exact-list": {
+    "native_sha256": "e49bc8ee0d0f22dd0d55d2f378d9945f639bc7d37f7a6b120edfce255cf5b138",
+    "statements": 5,
+    "syntax_sha256": "d466986b03bb12d50934452c180cc8eb9ce4c74c71c38fc98e78ee7dfd30e3f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "prefix-object": [
+            {
+              "kind": "prefix-list",
+              "name": "LAB-V4",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "192.0.2.0/24"
+                },
+                {
+                  "position": 2,
+                  "prefix": "203.0.113.7/32"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-v4-length-range": {
+    "native_sha256": "d7b307b9d3df7fc5bf201e5edf50054b09b4b42bfbb6ac27532008ee403d5480",
+    "statements": 4,
+    "syntax_sha256": "8e691bf4faa14d8e43f46306f733a0937902a1471aba96d8b42c95522bc426bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "prefix-object": [
+            {
+              "kind": "prefix-list",
+              "name": "LAB-RANGE",
+              "prefix-entry": [
+                {
+                  "ge": 26,
+                  "le": 30,
+                  "position": 1,
+                  "prefix": "198.51.100.0/24"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cedge-v6-exact-list": {
+    "native_sha256": "82b54fd9d98714c487146539137a312a8cdc662f5017191f6dd09386a1d5cc7e",
+    "statements": 5,
+    "syntax_sha256": "f718ba3aab164dbf4ad87ab31bace68e46399681ae5721e54d2c7c8bde882991",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "prefix-object": [
+            {
+              "kind": "ipv6-prefix-list",
+              "name": "LAB-V6",
+              "prefix-entry": [
+                {
+                  "position": 1,
+                  "prefix": "2001:db8:1200::/48"
+                },
+                {
+                  "position": 2,
+                  "prefix": "2001:db8:1200:1::/64"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-cli-addon-description": {
     "native_sha256": "657f32de23d7b90cd24be4bc8b36cb1a4fbd006183dea6b770c152b7b3ad5f6b",
     "statements": 3,
@@ -61,7 +167,25 @@
     "native_sha256": "f1e2b84c4d78e9d23315d2c23a294d1fd4833bb2581ddd35210170dd985468d8",
     "statements": 3,
     "syntax_sha256": "98024f9c170b4fdd3bc6cfa6d7d2b1c680f4282b5f730f4e95f4b51f57c14473",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-OMP-BGP",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:10",
+                  "match-ipv4-prefix-list": "LAB-OMP-EXPORT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-omp-config": {
     "native_sha256": "80217429121bbbfe2368a330642f76d7a877553f4a27ab0cdd9f564d0dad717d",
@@ -109,7 +233,38 @@
     "native_sha256": "4bf2f8e3eaaaabf3e36ddadccdf2699b6ddf9c02b1f913325fff13ea9501a4e1",
     "statements": 3,
     "syntax_sha256": "76aa48aacf070e54f13e9a5e260065745c37a04f45648889582e2dd5ed724345",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-SERVICE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 24,
+                  "prefix": "10.10.0.0/16",
+                  "sequence": 5
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-SERVICE-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-SERVICE",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-sdwan-allow-service": {
     "native_sha256": "9f1ae6ff582f9fbb2e09eb23c720eb7d2f029a2fb3b31db6cf4fb01965cf8b9c",
@@ -239,7 +394,38 @@
     "native_sha256": "ae4ee8ac9ddb00cee8e4453efb8c4e93c1ed388f35b4c6d9eb5dcc595615bb37",
     "statements": 3,
     "syntax_sha256": "c6e489373904ab1cd7866f04b168fc8963dfffad77b90119e657905048aa6075",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-OMP-EXPORT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 24,
+                  "prefix": "10.10.0.0/16",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-OMP-EXPORT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-OMP-EXPORT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-qos": {
     "native_sha256": "53cb695bc15b62eaa573b3f32f6a0b6092a1f3654cd1198e54a3ef8db728f784",

@@ -97,7 +97,22 @@ def _vyos_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
 
 def _cli_units(snapshot: Snapshot, text: str) -> tuple[_Unit, ...]:
     lines = text.splitlines(keepends=True)
-    starts = [statement.index for statement in snapshot.statements if not statement.parents]
+    starts = []
+    closing = None
+    for statement in snapshot.statements:
+        if statement.parents:
+            continue
+        if closing is not None:
+            if statement.command == closing:
+                closing = None
+            continue
+        starts.append(statement.index)
+        if snapshot.platform == "iosxr":
+            # RPL is delimited by explicit terminators, even on unindented input.
+            if statement.command.startswith("prefix-set "):
+                closing = "end-set"
+            elif statement.command.startswith("route-policy "):
+                closing = "end-policy"
     units = []
     for index, start in enumerate(starts):
         end = starts[index + 1] - 1 if index + 1 < len(starts) else len(lines)

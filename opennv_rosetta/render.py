@@ -6,7 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
-from . import ospf, sdwan, sonic
+from . import ospf, policy, route_map, sdwan, sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -20,7 +20,7 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies):
+def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules):
     wan = overlay.get("config", {})
     lines = []
     xr = os == "iosxr"
@@ -43,6 +43,8 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies):
             raise ConfigError("Explicit feature activation requires NX-OS")
         lines.extend(f"feature {name}" for name in features)
     lines.extend(policy_lines(os, policies))
+    lines.extend(policy.render(os, rules))
+    lines.extend(route_map.render(os, rules))
     lines.extend(instances(os, vrfs))
     if servers := system.get("ntp-server"):
         if xr:
@@ -215,8 +217,10 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing, vrfs, members):
+def _sonic(system, interfaces, vlans, routing, vrfs, members, rules):
     result = {}
+    policy.render("sonic", rules, result)
+    route_map.render("sonic", rules, result)
     for row in vrfs:
         cfg = row["config"]
         fields = {"vni": str(cfg["vni"])} if "vni" in cfg else {}
@@ -289,13 +293,19 @@ def translate(platform, candidate):
     policies = device.get("macsec", {}).get("policy", [])
     if policies and platform in {"vyos", "sonic"}:
         raise ConfigError("Target requires separate MACsec key provisioning")
+    rules = device.get("routing-policy", {})
     vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
-        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []))
+        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []), rules)
     elif platform == "vyos":
-        result = "".join(line + "\n" for line in instances("vyos", vrfs)) + _vyos(*args)
+        result = "".join(
+            line + "\n"
+            for line in instances("vyos", vrfs)
+            + policy.render("vyos", rules)
+            + route_map.render("vyos", rules)
+        ) + _vyos(*args)
     else:
-        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies)
+        result = _cli(platform, *args, device.get("sd-wan", {}), vrfs, policies, rules)
     if normalized(parse(platform, result)) != normalized(candidate):
         raise ConfigError("Target cannot represent this candidate without information loss")
     return result

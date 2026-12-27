@@ -3,6 +3,7 @@
 import re
 
 from .model import ConfigError, ip
+from .policy import clause, qualifiers, validate_rule
 
 
 def set_once(config, key, value):
@@ -11,9 +12,43 @@ def set_once(config, key, value):
     config[key] = value
 
 
+OBJECT = r"((?:data-)?(?:ipv6-)?prefix-list) (\S+)"
+
+
+def prefix_object(state, parents, line):
+    if not parents:
+        if line != "policy":
+            return False
+        state.setdefault("prefix-object", {})
+        return True
+    if parents == ("policy",):
+        return line == "lists"
+    if parents == ("policy", "lists") and (m := re.fullmatch(OBJECT, line)):
+        set_once(state["prefix-object"], m.groups(), [])
+        return True
+    if (
+        len(parents) != 3
+        or parents[:2] != ("policy", "lists")
+        or not (m := re.fullmatch(OBJECT, parents[2]))
+    ):
+        return False
+    version = 6 if "ipv6" in m[1] else 4
+    parts = line.split(maxsplit=2)
+    if len(parts) < 2 or parts[0] != ("ipv6-prefix" if version == 6 else "ip-prefix"):
+        return False
+    rows = state["prefix-object"][m.groups()]
+    rule = {"position": len(rows) + 1, "prefix": ip(parts[1], "network", version)}
+    if len(parts) == 3:
+        rule.update(qualifiers(parts[2], "iosxe_sdwan"))
+    rows.append(rule)
+    return True
+
+
 def parse_statement(state, stmt):
     """Project only the cEdge SD-WAN subtree, excluding centralized policy."""
     parents, line = stmt.parents, stmt.command
+    if (parents or (line,))[0] == "policy":
+        return prefix_object(state, parents, line)
     if not parents:
         return line == "sdwan"
     if parents == ("sdwan",):
@@ -73,6 +108,13 @@ def parse_statement(state, stmt):
 
 def data(state):
     wan = {}
+    if "prefix-object" in state:
+        if not state["prefix-object"]:
+            raise ConfigError("Expected at least one managed prefix object")
+        wan["prefix-object"] = [
+            {"kind": k, "name": n, "prefix-entry": entries}
+            for (k, n), entries in state["prefix-object"].items()
+        ]
     if "transport" in state:
         wan["transport"] = list(state["transport"].values())
     if "omp" in state:
@@ -84,6 +126,14 @@ def data(state):
 
 
 def validate_wan(wan):
+    for group in wan.get("prefix-object", []):
+        family = 6 if "ipv6" in group["kind"] else 4
+        for i, entry in enumerate(group["prefix-entry"], start=1):
+            if i != entry["position"] or "eq" in entry:
+                raise ConfigError("Unsupported managed prefix set form")
+            if group["kind"].startswith("data-") and ("ge" in entry or "le" in entry):
+                raise ConfigError("Data prefix objects require exact entries")
+            validate_rule(entry, family)
     if host := wan.get("config", {}).get("validator"):
         if re.fullmatch(r"[0-9.]+", host):
             ip(host, family=4)
@@ -114,9 +164,18 @@ def toggle(command, enabled):
 
 
 def lines(wan):
+    result = []
+    if groups := wan.get("prefix-object"):
+        result.extend(["policy", " lists"])
+        for group in groups:
+            result.append(f"  {group['kind']} {group['name']}")
+            cmd = "ipv6-prefix" if "ipv6" in group["kind"] else "ip-prefix"
+            result.extend("   " + cmd + " " + clause(entry) for entry in group["prefix-entry"])
+            result.append("  !")
+        result.append("!")
     if not ("transport" in wan or "omp" in wan):
-        return []
-    result = ["sdwan"]
+        return result
+    result.append("sdwan")
     for iface in wan.get("transport", []):
         result.append(" interface " + iface["name"])
         if dest := iface.get("tloc-extension"):

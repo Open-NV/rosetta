@@ -359,6 +359,132 @@ def vectors(platform):
                     f"{head}\n area 0\n  interface {port}\n   network point-to-point\n   cost {value}",
                     area=[{"id": 0, "area-interface": [link]}],
                 )
+    if managed:
+        for kind in (
+            "prefix-list",
+            "ipv6-prefix-list",
+            "data-prefix-list",
+            "data-ipv6-prefix-list",
+        ):
+            v6 = "ipv6" in kind
+            cidr = "2001:db8::/48" if v6 else "192.0.2.0/24"
+            field = "ipv6-prefix" if v6 else "ip-prefix"
+            item = {"kind": kind, "name": "SITE", "prefix-entry": [{"position": 1, "prefix": cidr}]}
+            yield case(
+                "managedprefix-" + kind,
+                f"policy\n lists\n  {kind} SITE\n   {field} {cidr}",
+                **{"sd-wan": {"prefix-object": [item]}},
+            )
+    if xr:
+        for ref in (False, True):
+            for value in (None, 100, 300):
+                item = {"name": "LAB"}
+                native = ["route-policy LAB"]
+                if ref:
+                    item["prefix-set-ref"] = "CUST"
+                    native.append(" if destination in CUST then")
+                indent = "  " if ref else " "
+                if value:
+                    item["local-preference"] = value
+                    native.append(indent + f"set local-preference {value}")
+                native.append(indent + "pass")
+                if ref:
+                    native.extend([" else", "  drop", " endif"])
+                native.append("end-policy")
+                yield case(
+                    f"rpl-{int(ref)}-{value or 0}",
+                    "\n".join(native),
+                    **{"routing-policy": {"route-policy": [item]}},
+                )
+    else:
+        actions = [
+            ("deny", None, None, None),
+            ("permit", None, 150, None),
+            ("permit", None, 200, None),
+        ]
+        if platform != "sonic":
+            actions.extend(
+                [
+                    ("permit", "ip", 150, None),
+                    ("deny", "ipv6", None, None),
+                    ("permit", "ipv6", None, "64512:20"),
+                    ("permit", None, 100, "64512:10"),
+                ]
+            )
+        for number, (disposition, af, pref, comm) in enumerate(actions, 1):
+            seq = number * 10
+            row = {"sequence": seq, "action": disposition}
+            vy = f"set policy route-map LAB rule {seq} "
+            lines = [
+                vy + "action " + disposition
+                if platform == "vyos"
+                else f"route-map LAB {disposition} {seq}"
+            ]
+            body = vy if platform == "vyos" else " "
+            db = {"route_operation": disposition}
+            if af:
+                lines.append(body + f"match {af} address prefix-list IN")
+                row["match-ipv6-prefix-list" if af == "ipv6" else "match-ipv4-prefix-list"] = "IN"
+            if pref:
+                lines.append(body + f"set local-preference {pref}")
+                row["local-preference"] = pref
+                db["set_local_pref"] = str(pref)
+            if comm:
+                lines.append(
+                    body
+                    + (
+                        f"set community add {comm}"
+                        if platform == "vyos"
+                        else f"set community {comm} additive"
+                    )
+                )
+                row["add-community"] = comm
+            native = {"ROUTE_MAP": {f"LAB|{seq}": db}} if platform == "sonic" else "\n".join(lines)
+            yield case(
+                "routemap-" + str(seq),
+                native,
+                **{"routing-policy": {"route-map": [{"name": "LAB", "statement": [row]}]}},
+            )
+    for index, (cidr, action, match) in enumerate(
+        [
+            ("0.0.0.0/0", "deny", {}),
+            ("192.0.2.0/24", "permit", {"ge": 26, "le": 30}),
+            ("198.51.100.1/32", "permit", {}),
+            ("203.0.113.0/24", "deny", {"ge": 25}),
+            ("::/0", "permit", {"le": 64}),
+            ("2001:db8:1::/48", "deny", {"ge": 56, "le": 128}),
+            ("2001:db8:2::1/128", "permit", {}),
+        ]
+    ):
+        v6 = ":" in cidr
+        version = "6" if v6 else "4"
+        name = "LAB-OUT"
+        entry = {"prefix": cidr, **match}
+        details = cidr + "".join(f" {key} {value}" for key, value in match.items())
+        if xr:
+            native = f"prefix-set {name}\n {details}\nend-set"
+            policy = {"prefix-set": [{"name": name, "prefix-entry": [{"position": 1, **entry}]}]}
+        else:
+            seq = (index + 1) * 10
+            rule = {"sequence": seq, "action": action, **entry}
+            policy = {"prefix-list": [{"family": "ipv" + version, "name": name, "rule": [rule]}]}
+            if platform == "vyos":
+                command = f"set policy {'prefix-list6' if v6 else 'prefix-list'} {name} rule {seq} "
+                native = "\n".join(
+                    command + key + " " + str(value)
+                    for key, value in {"action": action, **entry}.items()
+                )
+            elif platform == "sonic":
+                fields = {
+                    "family": "IPv" + version,
+                    "seq": str(seq),
+                    "action": action,
+                    **{k: str(v) for k, v in match.items()},
+                }
+                native = {"PREFIX_LIST": {name + "|" + cidr: fields}}
+            else:
+                native = f"{'ipv6' if v6 else 'ip'} prefix-list {name} seq {seq} {action} {details}"
+        yield case(f"prefix-{index}", native, **{"routing-policy": policy})
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

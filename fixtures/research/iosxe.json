@@ -208,5 +208,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html",
     "assumption": "MACsec requires a physical supported Catalyst MACsec port and peer. no virtual image parity is implied.",
     "native": "interface TenGigabitEthernet1/0/2\n mka policy LAB-MKA-POLICY\n mka pre-shared-key key-chain LAB-MKA\n macsec network-link\n"
+  },
+  {
+    "id": "iosxe-v4-exact-order",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x Catalyst 9300. Explicit sequence numbers determine order. Verify supported feature set and policy attachment.",
+    "native": "ip prefix-list LAB-V4 seq 10 permit 192.0.2.0/24\nip prefix-list LAB-V4 seq 20 deny 198.51.100.0/24\n"
+  },
+  {
+    "id": "iosxe-v4-ge-le",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x. Ge/le select a range of more-specific lengths. Confirm downstream route-policy use.",
+    "native": "ip prefix-list LAB-RANGE seq 10 permit 198.51.100.0/24 ge 26 le 30\nip prefix-list LAB-RANGE seq 20 deny 198.51.100.0/24 le 32\n"
+  },
+  {
+    "id": "iosxe-v4-host-exact",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=1565",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x. Exact /32 host match is sequenced before a covering subnet deny. Verify platform and consuming policy.",
+    "native": "ip prefix-list LAB-HOSTS seq 5 permit 203.0.113.7/32\nip prefix-list LAB-HOSTS seq 15 deny 203.0.113.0/24 le 32\n"
+  },
+  {
+    "id": "iosxe-v6-ge-le",
+    "feature": "prefix-list",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=654",
+    "assumption": "Autonomous Cisco IOS XE 17.18.x Catalyst 9300 IPv6 prefix-list. Sequence and length range apply. Verify IPv6 routing support and attachment.",
+    "native": "ipv6 prefix-list LAB-V6 seq 10 permit 2001:db8:1200::/48 ge 56 le 64\nipv6 prefix-list LAB-V6 seq 20 deny 2001:db8:1200::/48 le 128\n"
   }
 ]

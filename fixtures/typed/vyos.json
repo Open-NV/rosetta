@@ -117,6 +117,329 @@
     }
   },
   {
+    "id": "routemap-10",
+    "native": "set policy route-map LAB rule 10 action deny\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "deny"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-20",
+    "native": "set policy route-map LAB rule 20 action permit\nset policy route-map LAB rule 20 set local-preference 150\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 20,
+                  "action": "permit",
+                  "local-preference": 150
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-30",
+    "native": "set policy route-map LAB rule 30 action permit\nset policy route-map LAB rule 30 set local-preference 200\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 30,
+                  "action": "permit",
+                  "local-preference": 200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-40",
+    "native": "set policy route-map LAB rule 40 action permit\nset policy route-map LAB rule 40 match ip address prefix-list IN\nset policy route-map LAB rule 40 set local-preference 150\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 40,
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "IN",
+                  "local-preference": 150
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-50",
+    "native": "set policy route-map LAB rule 50 action deny\nset policy route-map LAB rule 50 match ipv6 address prefix-list IN\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 50,
+                  "action": "deny",
+                  "match-ipv6-prefix-list": "IN"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-60",
+    "native": "set policy route-map LAB rule 60 action permit\nset policy route-map LAB rule 60 match ipv6 address prefix-list IN\nset policy route-map LAB rule 60 set community add 64512:20\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 60,
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "IN",
+                  "add-community": "64512:20"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "routemap-70",
+    "native": "set policy route-map LAB rule 70 action permit\nset policy route-map LAB rule 70 set local-preference 100\nset policy route-map LAB rule 70 set community add 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB",
+              "statement": [
+                {
+                  "sequence": 70,
+                  "action": "permit",
+                  "local-preference": 100,
+                  "add-community": "64512:10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-0",
+    "native": "set policy prefix-list LAB-OUT rule 10 action deny\nset policy prefix-list LAB-OUT rule 10 prefix 0.0.0.0/0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 10,
+                  "action": "deny",
+                  "prefix": "0.0.0.0/0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-1",
+    "native": "set policy prefix-list LAB-OUT rule 20 action permit\nset policy prefix-list LAB-OUT rule 20 prefix 192.0.2.0/24\nset policy prefix-list LAB-OUT rule 20 ge 26\nset policy prefix-list LAB-OUT rule 20 le 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 20,
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "ge": 26,
+                  "le": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-2",
+    "native": "set policy prefix-list LAB-OUT rule 30 action permit\nset policy prefix-list LAB-OUT rule 30 prefix 198.51.100.1/32\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 30,
+                  "action": "permit",
+                  "prefix": "198.51.100.1/32"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-3",
+    "native": "set policy prefix-list LAB-OUT rule 40 action deny\nset policy prefix-list LAB-OUT rule 40 prefix 203.0.113.0/24\nset policy prefix-list LAB-OUT rule 40 ge 25\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 40,
+                  "action": "deny",
+                  "prefix": "203.0.113.0/24",
+                  "ge": 25
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-4",
+    "native": "set policy prefix-list6 LAB-OUT rule 50 action permit\nset policy prefix-list6 LAB-OUT rule 50 prefix ::/0\nset policy prefix-list6 LAB-OUT rule 50 le 64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 50,
+                  "action": "permit",
+                  "prefix": "::/0",
+                  "le": 64
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-5",
+    "native": "set policy prefix-list6 LAB-OUT rule 60 action deny\nset policy prefix-list6 LAB-OUT rule 60 prefix 2001:db8:1::/48\nset policy prefix-list6 LAB-OUT rule 60 ge 56\nset policy prefix-list6 LAB-OUT rule 60 le 128\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 60,
+                  "action": "deny",
+                  "prefix": "2001:db8:1::/48",
+                  "ge": 56,
+                  "le": 128
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-6",
+    "native": "set policy prefix-list6 LAB-OUT rule 70 action permit\nset policy prefix-list6 LAB-OUT rule 70 prefix 2001:db8:2::1/128\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-OUT",
+              "rule": [
+                {
+                  "sequence": 70,
+                  "action": "permit",
+                  "prefix": "2001:db8:2::1/128"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "set system host-name 'edge-01'\n",
     "expected": {

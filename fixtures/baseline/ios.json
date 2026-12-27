@@ -128,7 +128,26 @@
     "native_sha256": "684ff67fa99bf3e45764331ebf93c9320f3abb4bb4b6987db408391f6c79ca00",
     "statements": 1,
     "syntax_sha256": "efd7c3a48dd3e493a185072cebce28567b5f326c22bfc6dd151376af16d8a4a0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-ROUTES",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 24,
+                  "prefix": "10.20.0.0/16",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipv6-acl": {
     "native_sha256": "26219c81a917a6d8b62c9f35b2e288ff787cf053a218049d4c702052484b18a7",
@@ -265,7 +284,39 @@
     "native_sha256": "92a0a1b30a861776372101fba9d73256021dedfc125e8d6c7aa7fb350592159d",
     "statements": 4,
     "syntax_sha256": "39933829e3451dac36f1a4ea22a774d58e722f36cf6107f2c7da58c88920726d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-EXPORT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "le": 24,
+                  "prefix": "10.20.0.0/16",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "add-community": "64512:20",
+                  "match-ipv4-prefix-list": "LAB-EXPORT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-snmp-location-contact": {
     "native_sha256": "3512ee8e2138cc5eefc8a75c44e04afad04b62093056464bdfca2869445e448e",
@@ -295,6 +346,188 @@
     "statements": 3,
     "syntax_sha256": "55cc9b700a1bec8f4449fb4bda7b0a29862306b7c917f166ba890f3512fdf821",
     "typed": null
+  },
+  "ios-v4-ge-le-range": {
+    "native_sha256": "1eb8bd390c38e0d4e6b12537b36f0976f3cebaf21fe30b4dbc5da5031b740836",
+    "statements": 2,
+    "syntax_sha256": "a08abd94a77757244b97ac9d824c30c1c7ac3e1be4e8b57be43a27000a328f2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-RANGE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 26,
+                  "le": 30,
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-v4-host-route": {
+    "native_sha256": "1e91fd295c7defa331b07fb98ea5b0c2db6f3fa8945877e4eef2b264b6ea78a5",
+    "statements": 2,
+    "syntax_sha256": "5ed5e737e51d9c34dcf1575bef2c925283268b8c331d472089cb9d33bf5739df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-HOSTS",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.7/32",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 31,
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-v4-length-bounds": {
+    "native_sha256": "f61fdc41946673753decb30d4fac51e0535cb27db9286a0c8822c4575da613a6",
+    "statements": 2,
+    "syntax_sha256": "80e6a36bc97cc49f9ec43b375b43c21d2ef3d7c5fdd78617ede99038e7a731b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-BOUNDS",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 16,
+                  "le": 24,
+                  "prefix": "10.64.0.0/10",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "10.0.0.0/8",
+                  "sequence": 30
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-v4-sequenced-exact-and-default": {
+    "native_sha256": "d005d718f00f77e721052a1825ca2e6b832a336d7897997c4ffb3bdbe8f7849d",
+    "statements": 2,
+    "syntax_sha256": "956a24b5cb5709ff0159f17212a8ffaf7078cfe36e890e76b4917d8d2e8a709b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-V4",
+              "rule": [
+                {
+                  "action": "deny",
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 5
+                },
+                {
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-v6-exact-and-host": {
+    "native_sha256": "0fbad1a120ae092f3fb357ddbc76142f9df6e24ee92637b0d7381aba61091d88",
+    "statements": 2,
+    "syntax_sha256": "d9da6d04098d78313f7985a32c0eee1ae8e48d58e8fbd16f2a7d9873eb254146",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:1200::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "prefix": "2001:db8:1200:1::7/128",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-v6-ge-le-range": {
+    "native_sha256": "9f62649f533b1ac866bfc2a1d3f5a596c244bd196166f54306702eceb28c43b1",
+    "statements": 2,
+    "syntax_sha256": "fac63db70f9423f3c524cfbd17efcef944e6ef56bc055606082c236aa09b7b22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "LAB-V6-RANGE",
+              "rule": [
+                {
+                  "action": "permit",
+                  "ge": 56,
+                  "le": 64,
+                  "prefix": "2001:db8:1300::/48",
+                  "sequence": 10
+                },
+                {
+                  "action": "deny",
+                  "le": 64,
+                  "prefix": "2001:db8:1300::/48",
+                  "sequence": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-vlan-svi": {
     "native_sha256": "0daff26928b7df01cafb83dd3cc7bc7a316db381cdd0d55e5718a969228f8337",

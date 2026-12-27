@@ -215,5 +215,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-plane-security",
     "assumption": "EOS static SAK requires MACsec-capable licensed hardware and XPN cipher suites. Rx and Tx secure-channel identifiers and keys must be reciprocal on both link peers. Replace lab placeholders with coordinated test values; never put production secrets in fixtures.",
     "native": "mac security\n   profile LAB-STATIC\n      cipher aes128gcm-xpn\n      key source sak static\n      secure channel tx\n         identifier 02:00:00:00:00:01::10\n         an 0 key 0 ${LAB_SAK_128_HEX}\ninterface Ethernet10\n   mac security profile LAB-STATIC\n"
+  },
+  {
+    "id": "eos-v4-exact-order",
+    "feature": "prefix-list",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512",
+    "assumption": "Arista EOS 4.35.8M target. IPv4 prefix-list with explicit sequence order. Syntax checked against EOS User Manual. Verify target maintenance release and policy consumer.",
+    "native": "ip prefix-list LAB-V4\n   seq 10 permit 192.0.2.0/24\n   seq 20 deny 198.51.100.0/24\n"
+  },
+  {
+    "id": "eos-v4-ge-le-range",
+    "feature": "prefix-list",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512",
+    "assumption": "Arista EOS. Ge/le define prefix-length interval and explicit sequences preserve first-match order. Validate command availability on 4.35.8M and policy attachment.",
+    "native": "ip prefix-list LAB-RANGE\n   seq 10 permit 198.51.100.0/24 ge 26 le 30\n   seq 20 deny 198.51.100.0/24 le 32\n"
+  },
+  {
+    "id": "eos-v4-host-exact",
+    "feature": "prefix-list",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2512",
+    "assumption": "Arista EOS. Exact /32 permit precedes a covering subnet deny. Verify the target release and consuming route-map.",
+    "native": "ip prefix-list LAB-HOSTS\n   seq 5 permit 203.0.113.7/32\n   seq 15 deny 203.0.113.0/24 le 32\n"
+  },
+  {
+    "id": "eos-v6-ge-le-range",
+    "feature": "prefix-list",
+    "source": "https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=2535",
+    "assumption": "Arista EOS IPv6 prefix-list. Explicit sequence and ge/le are documented. Verify exact target release and IPv6 policy consumer.",
+    "native": "ipv6 prefix-list LAB-V6\n   seq 10 permit 2001:db8:1200::/48 ge 56 le 64\n   seq 20 deny 2001:db8:1200::/48 le 128\n"
   }
 ]
