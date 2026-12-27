@@ -30,3 +30,8 @@ timers, failure detection, scale or hardware offload.
 ## References
 
 Supported sources include the [Arista EOS BFD manual](https://www.arista.com/en/um-eos/eos-bidirectional-forwarding-detection), [Cisco IOS XE 17.x IP Routing Configuration Guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf), [Cisco IOS XR NCS 560 BFD guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/70x/b-routing-cg-70x-ncs560/implementing_bfd.pdf), and [VyOS rolling BFD documentation](https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html). Cisco NX-OS examples are documented in the [Nexus 9000 interfaces guide, release 10.7](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_bidirectional_forwarding_detection_93x.html). Classic IOS is grounded in the [IOS protocol-independent command reference](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html).
+
+After adding the IPv6 source address, [trial two](../fixtures/captures/vyos/igp/#second-trial)
+confirmed storage of the named timers and IPv4 and IPv6 peer settings.
+The isolated node had no BFD peer. The tests also change one stored receive
+timer to ensure drift is detected.

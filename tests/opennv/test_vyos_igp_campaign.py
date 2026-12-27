@@ -258,3 +258,27 @@ def test_vyos_bfd_link_local_requires_source_address_and_interface():
         parse("vyos", address)
     model = parse("vyos", address + base + "interface eth0\n")
     assert parse("vyos", translate("vyos", model)) == model
+
+
+def test_verified_igp_capture_replays_and_rejects_semantic_drift():
+    import shlex
+
+    from opennv_rosetta import check_device
+
+    readback = (FIXTURE / "running-readback.set").read_text()
+    info = json.loads((FIXTURE / "provenance.json").read_text())
+    assert info["guest_version"] == "VyOS 2026.12.24-0014-rolling"
+    assert info["phase"] == "igp"
+    assert info["minisign_verified"] and info["commit_readback_confirmed"]
+    assert info["iso_sha256"] == (FIXTURE / "vyos-iso.sha256").read_text().split()[0]
+    assert info["readback_statement_count"] == len(require_valid(readback).commands) == 21
+    assert not info["bfd_session_state_asserted"] and not info["isis_adjacency_state_asserted"]
+    assert [shlex.split(x) for x in readback.splitlines()] == [
+        shlex.split(x) for x in _candidate().splitlines()
+    ]
+    assert parse("vyos", readback) == json.loads((FIXTURE / "expected.json").read_text())
+    result = check_device("vyos", _candidate(), readback=readback)
+    assert result.passed_offline_checks and result.comparison == "equivalent-model"
+    for current, altered in [("receive '300'", "receive '500'"), ("metric '100'", "metric '101'")]:
+        drift = check_device("vyos", _candidate(), readback=readback.replace(current, altered))
+        assert not drift.passed_offline_checks and drift.comparison == "different"

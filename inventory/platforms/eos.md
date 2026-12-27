@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **58** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **58** have strict offline cases and **29** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 1](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
-| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) | — | [Inspect 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
+| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-readback 391](#source-391) · [local-readback 392](#source-392) | — | [Inspect 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
 | Routed Ethernet | V | [local-readback 88](#source-88) · [local-readback 322](#source-322) | — | [Strict 1](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 96](#source-96) | [Path](../schema/search.md#match-eos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/eos.json#L1068) · [Strict 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1102) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
@@ -133,7 +133,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Global IPv4 routing | V | [documented 60](#source-60) · [local-rejection 67](#source-67) · [local-readback 88](#source-88) · [local-readback 222](#source-222) · [local-readback 313](#source-313) | — | [Vector 2](../../fixtures/typed/eos.json#L1016) | Enable, disable, omission, default VRF, route retention and hardware prerequisites |
 | Global IPv6 unicast routing | V | [documented 61](#source-61) | — | [Vector 2](../../fixtures/typed/eos.json#L1042) | Independent activation, route removal, resource template and router advertisements |
-| IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 322](#source-322) | [Path](../schema/search.md#match-eos-ipv4-addressing) | [Vector 3](../../fixtures/typed/eos.json#L1604) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
+| IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 322](#source-322) · [local-readback 392](#source-392) | [Path](../schema/search.md#match-eos-ipv4-addressing) | [Vector 3](../../fixtures/typed/eos.json#L1604) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 322](#source-322) | [Path](../schema/search.md#match-eos-ipv6-addressing) | [Vector 2](../../fixtures/typed/eos.json#L1667) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | — | [Strict 6](../../fixtures/research/eos.json#L773) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L1709) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
@@ -145,7 +145,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | [Path](../schema/search.md#match-eos-anycast-gateway) | [Inspect 1](../../fixtures/research/eos.json#L1088) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
-| NAT44 | P | — | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
+| NAT44 | P | [local-incomplete 393](#source-393) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
@@ -158,14 +158,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [documented 64](#source-64) · [local-readback 88](#source-88) | [Path](../schema/search.md#match-eos-static-routes) | [Vector 6](../../fixtures/typed/eos.json#L2116) · [Strict 1](../../fixtures/research/eos.json#L108) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-eos-policy-based-routing) | [Inspect 2](../../fixtures/research/eos.json#L808) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | V | [local-readback 391](#source-391) | [Path](../schema/search.md#match-eos-bfd) | [Strict 1](../../fixtures/research/eos.json#L822) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L829) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 222](#source-222) · [local-readback 313](#source-313) | [Path](../schema/search.md#match-eos-ospfv2) | [Vector 4](../../fixtures/typed/eos.json#L618) · [Strict 1](../../fixtures/research/eos.json#L101) · [Inspect 1](../../fixtures/research/eos.json#L143) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 2](../../fixtures/research/eos.json#L836) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | [Strict 2](../../fixtures/research/eos.json#L843) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | — | [Path](../schema/search.md#match-eos-is-is) | [Strict 1](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [local-readback 392](#source-392) | [Path](../schema/search.md#match-eos-is-is) | [Strict 1](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-eos-redistribution) | [Inspect 1](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 220](#source-220) · [local-readback 222](#source-222) · [local-readback 313](#source-313) · [local-readback 363](#source-363) · [local-control-plane 364](#source-364) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L849) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -488,3 +488,21 @@ Exact submitted policy lines matched in running configuration. Saved as a sorted
 **local-control-plane** · [cEOSarm-lab 4.35.8M isolated policy peer](../../fixtures/captures/eos/policy/readback.json)
 
 Two independent IPv4 prefix sets. One permitted and one excluded route each way. Both local routes selected before and after peer withdrawal. No traffic or convergence timing.
+
+### Source 391
+
+**local-readback** · [cEOSarm-lab 4.35.8M routing features trial 1](../../fixtures/captures/eos/routing-features/trial-1.json)
+
+Loopback30 retained its BFD timers and multiplier. No activation, peer or failure test.
+
+### Source 392
+
+**local-readback** · [cEOSarm-lab 4.35.8M routing features trial 1](../../fixtures/captures/eos/routing-features/trial-1.json)
+
+Eight matching interface and process statements including passive Loopback31 and the IPv4 unicast family. No adjacency or route check.
+
+### Source 393
+
+**local-incomplete** · [cEOSarm-lab 4.35.8M routing features trial 1](../../fixtures/captures/eos/routing-features/trial-1.json)
+
+Unexpected CLI prompt at the profile command. Only ACL lines were observed. Overload was never sent. No evidence of rejection or operation.

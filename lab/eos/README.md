@@ -53,3 +53,10 @@ lab/eos/run.sh verify
 lab/eos/run.sh load   # only if the verified ARM64 image is not already loaded
 lab/eos/run.sh peer
 ```
+
+### Routing features
+
+Use `bash lab/eos/run.sh campaign-routing` with a fresh isolated container.
+[Trial one](../../fixtures/captures/eos/routing-features/) confirmed BFD
+timer settings and passive IS-IS, with an unexpected prompt during NAT
+configuration. The three cases have independent outcomes.

@@ -21,3 +21,10 @@ The subset intentionally omits authentication/key chains, redistribution, route 
 - [Arista EOS User Manual, IS-IS](https://www.arista.com/en/um-eos/eos-is-is) documents process NET/type/address-family, passive interfaces, interface enablement, and interface metrics. The modeled EOS form is limited to the documented IPv4 family and interface settings.
 - [Cisco IOS XR 26.x IS-IS Configuration Guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-is-is.html) documents process NET and level, address-family metric style, and nested interface address-family configuration.
 - [VyOS rolling IS-IS reference](https://docs.vyos.io/en/rolling/configuration/protocols/isis.html) documents NET, process type, metric style, per-interface circuit type/metric/network type, and passive interface settings. Rolling documentation can change. Confirm command availability on the installed release.
+
+## VyOS configuration readback
+
+The [second IGP trial](../fixtures/captures/vyos/igp/#second-trial) confirmed
+the level-2 NET, wide metric style, per-interface circuit types, metrics
+and passive flags on the signed rolling image. Both interfaces were passive.
+No adjacency, convergence or repair path was measured.

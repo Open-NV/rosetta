@@ -14,3 +14,13 @@ because it specified a source interface alone. No completed readback was
 obtained. This is now a negative regression. The revised candidate adds the
 explicit source address on eth0, in line with the
 [commit validator](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_bfd.py#L36-L47).
+
+## Second trial
+
+All 21 commands on the [revised candidate](candidate.set) matched after
+commit on the same [verified build](provenance.json). The
+[scoped readback](running-readback.set) preserves the guest's value quoting
+in candidate order. Quotes account for the different bytes. The typed
+candidates compare equal and have no unresolved references. The guest
+powered off after readback and its container was removed. This trial
+measures configuration acceptance only.

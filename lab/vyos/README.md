@@ -84,3 +84,8 @@ compares the stored commands. Missing or unexpected protocol and target-interfac
 changes fail the test. An unchanged boot-generated hardware address stays private.
 A successful result establishes configuration readback only. Verifying protocol
 state requires a peer and a separate failure test.
+
+The [first trial](../../fixtures/captures/vyos/igp/#first-trial) failed BFD
+commit validation for a missing IPv6 source address. After correction,
+[trial two](../../fixtures/captures/vyos/igp/#second-trial) matched all
+21 statements. Both inputs remain in the regression suite.
