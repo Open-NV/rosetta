@@ -9,6 +9,7 @@ from ipaddress import ip_interface
 
 from . import (
     acl,
+    bgp_controls,
     bmp,
     dhcp_relay,
     eigrp,
@@ -124,6 +125,12 @@ class Projection:
             if m:
                 af["redistribute-omp-route-map"] = m[1]
             return True
+        if self.platform in bgp_controls.IOS and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
+            if options := bgp_controls.parse_cli(self.platform, m[2]):
+                addr = ip(m[1])
+                peer = af.setdefault("peer", {}).setdefault(addr, {"address": addr, "config": {}})
+                bgp_controls.attach(peer["config"], self.platform, options)
+                return True
         if self.platform in PEER_ACTIVATION and (
             m := re.fullmatch(r"neighbor (\S+) (activate|route-map (\S+) (in|out))", line)
         ):
@@ -152,6 +159,9 @@ class Projection:
         )
         if line is None:
             return True
+        if options := bgp_controls.parse_cli(profile, line):
+            bgp_controls.attach(row["config"], profile, options)
+            return True
         if profile == "iosxr":
             match = re.fullmatch(r"route-policy (\S+) (in|out)", line)
             kind = "route-policy-"
@@ -172,6 +182,15 @@ class Projection:
         version = 4 if name == "ipv4-unicast" else 6
         if prefix := network_prefix(profile, line, version):
             append(family, "network", prefix)
+            return True
+        if (m := re.fullmatch(r"neighbor (\S+) (.+)", line)) and (
+            control := bgp_controls.parse_cli(profile, m[2])
+        ):
+            addr = ip(m[1])
+            peer = family.setdefault("neighbor", {}).setdefault(
+                addr, {"address": addr, "config": {}}
+            )
+            bgp_controls.attach(peer["config"], profile, control)
             return True
         if (m := re.fullmatch(r"neighbor (\S+) (.+)", line)) and (options := session_options(m[2])):
             address = ip(m[1])
@@ -344,6 +363,8 @@ class Projection:
                     {**row, **({"peer": list(row["peer"].values())} if "peer" in row else {})}
                     for row in self.families.values()
                 ]
+            if any(address not in self.peers for _, address, _ in self.peer_families):
+                raise ConfigError("Missing BGP parent neighbor")
             if self.peers:
                 peer_af_by_address = {}
                 for (_, address, _), row in self.peer_families.items():
@@ -697,6 +718,9 @@ class Projection:
                 if not xr and (m := re.fullmatch(r"neighbor (\S+) remote-as (\d+)", line)):
                     return self.peer(m[1], {"remote-as": number(m[2])})
                 if os in PEER_ACTIVATION and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
+                    if controls := bgp_controls.parse_cli(os, m[2]):
+                        bgp_controls.attach(self.peers.setdefault(ip(m[1]), {}), os, controls)
+                        return True
                     if options := session_options(m[2]):
                         return self.peer(m[1], options)
                 if os in {"iosxr", "nxos"} and (m := re.fullmatch(r"neighbor (\S+)", line)):
@@ -784,6 +808,10 @@ class Projection:
                 assign(self.bgp, "router-id", ip(addr, family=4))
             case ("set", "protocols", "bgp", "neighbor", peer, "remote-as", asn):
                 return self.peer(peer, {"remote-as": number(asn)})
+            case ("set", "protocols", "bgp", "neighbor", peer, "address-family", family, *control):
+                if family not in bgp_controls.FAMILIES or not control:
+                    return False
+                return self.peer_family("vyos", peer, family, " ".join(control))
             case ("set", "protocols", "bgp", "neighbor", peer, "description", label):
                 return self.peer(peer, {"description": label})
             case ("set", "protocols", "bgp", "neighbor", peer, "ebgp-multihop", ttl):
@@ -847,6 +875,22 @@ class Projection:
             self.sonic_services_db.setdefault(table, {})[key] = dict(fields)
             if table == "DEVICE_METADATA" and key == "localhost" and "hostname" in fields:
                 assign(self.system, "hostname", fields["hostname"])
+            return True
+        if table == "BGP_NEIGHBOR_AF":
+            tokens = key.split("|")
+            if (
+                len(tokens) != 3
+                or tokens[0] != "default"
+                or tokens[2] not in ("ipv4_unicast", "ipv6_unicast")
+            ):
+                return False
+            addr = ip(tokens[1])
+            name = tokens[2].replace("_", "-")
+            self.peer_family("sonic", addr, name)
+            if values := bgp_controls.sonic(fields):
+                bgp_controls.attach(
+                    self.peer_families["sonic", addr, name]["config"], "sonic", values
+                )
             return True
         if table == "BMP":
             return self.monitoring.sonic(key, fields)

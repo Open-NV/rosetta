@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 215 feature families, **174** have primary examples, **63** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **174** have primary examples, **65** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -186,10 +186,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L3037) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-iosxe-timers-and-restart) | [Vector 1](../../fixtures/typed/iosxe.json#L3011) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | — | — | [Vector 1](../../fixtures/typed/iosxe.json#L3164) · [Inspect 1](../../fixtures/research/iosxe.json#L1151) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Inspect 1](../../fixtures/research/iosxe.json#L745) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | — | [Path](../schema/search.md#match-iosxe-prefix-limits) | [Strict 3](../../fixtures/research/iosxe.json#L1389) · [Inspect 1](../../fixtures/research/iosxe.json#L745) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L3118) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | [Inspect 2](../../fixtures/research/iosxe.json#L1137) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Inspect 1](../../fixtures/research/iosxe.json#L752) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 2](../../fixtures/research/iosxe.json#L752) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | — | [Path](../schema/search.md#match-iosxe-rpki) | [Inspect 1](../../fixtures/research/iosxe.json#L759) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1228) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Inspect 1](../../fixtures/research/iosxe.json#L766) | Match components, address families, validation, actions and TCAM distribution |

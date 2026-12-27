@@ -394,11 +394,241 @@
       }
     }
   },
+  "sonic-bgp-af-max-prefix-restart-seconds": {
+    "native_sha256": "3c4f44e69216e345f732514955a7b7c5c813d0943b4c5cf9128be311e4879cb8",
+    "statements": 3,
+    "syntax_sha256": "a8941e05a8e0e8850cea18c51a6e51af07c940b2f1daeb3a01f8b61f3c4027b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:100::2",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 2048,
+                        "profile": "sonic",
+                        "restart-seconds": 120,
+                        "threshold-percent": 90,
+                        "warning-only": false
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-bgp-af-max-prefix-warning-only": {
+    "native_sha256": "145ed88cf68f2dc2090a887222d09252530c0aa986c67ce2cfb536a033b31c83",
+    "statements": 3,
+    "syntax_sha256": "e6aa77bf6ce53273c9f5f7dc167ea3da1747f9dfb8e5e2dd25d17b622f3e3e71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.31",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 500,
+                        "profile": "sonic",
+                        "warning-only": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-bgp-af-max-prefix-warning-percent": {
+    "native_sha256": "b0371f9cb99f8c350f94f8d5fa65237d14b4dab1bfb7db7b6f7921c2175ea8c5",
+    "statements": 3,
+    "syntax_sha256": "3e9d3643751c85d359119779ccf4a0978fbe7360cd93501dc9697c916c33efd6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.30",
+                "config": {
+                  "remote-as": 64513
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 1000,
+                        "profile": "sonic",
+                        "threshold-percent": 80,
+                        "warning-only": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-bgp-af-route-reflector-client-ipv4": {
+    "native_sha256": "b9b9d3697eeb127b0679ba8925f3331728ae169912d1d450549f8eb9d6d1f17c",
+    "statements": 3,
+    "syntax_sha256": "1c38bbec4c66f224d1a7c9225fbc133a4312ffced2ab4817b28acbb58a961307",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.40",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "sonic",
+                        "route-reflector-client": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-bgp-af-route-reflector-client-ipv6": {
+    "native_sha256": "272072d084a3578ff96d6153253e17b798f0ad5d2c70f9e22c7a247e092842f7",
+    "statements": 3,
+    "syntax_sha256": "8529fb037cd6a2c5a31549c82a82a3e2ad2714901cc992e2595d1e8247fae31e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:100::3",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "sonic",
+                        "route-reflector-client": true
+                      }
+                    },
+                    "name": "ipv6-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "sonic-bgp-family-limits": {
     "native_sha256": "3f98afab11af5e9d85c8d22b1df20d3088a10f69ad407e760c31deabae066d89",
     "statements": 3,
     "syntax_sha256": "ad3af08bae75adf3b4fe3c35cf32336b3f977d2c7be92c2689ea29dde1bdd0ab",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.11",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 250,
+                        "profile": "sonic",
+                        "threshold-percent": 75,
+                        "warning-only": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "sonic-bgp-family-outbound": {
     "native_sha256": "bfdf9ccef9f3f7a57db55e0a9547b8c9d47983254e01de524e70673621ac233a",
@@ -410,7 +640,39 @@
     "native_sha256": "cf20282b50b125a5068054d5b3afdecdc811df290f7b4b3a23fc0d358e3223bd",
     "statements": 3,
     "syntax_sha256": "73256c0c3d63e036e23463cd61f916bde2cf608d30a574aed7a8b86be7ba8d0e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.11",
+                "config": {
+                  "remote-as": 64512
+                },
+                "neighbor-afi-safi": [
+                  {
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "sonic",
+                        "route-reflector-client": true
+                      }
+                    },
+                    "name": "ipv4-unicast",
+                    "profile": "sonic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "sonic-bgp-family-v6": {
     "native_sha256": "41005edef8187d5260b3e09f1f15ddac943d95331959e30625f92cd1b7a7fe20",

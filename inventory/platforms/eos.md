@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **148** have primary examples, **48** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **148** have primary examples, **50** have strict offline cases and **27** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -184,11 +184,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Address families | V | [local-readback 88](#source-88) · [local-control-plane 219](#source-219) · [local-control-plane 364](#source-364) | — | [Strict 1](../../fixtures/research/eos.json#L388) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/eos.json#L2310) · [Inspect 1](../../fixtures/research/eos.json#L395) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | — | [Path](../schema/search.md#match-eos-timers-and-restart) | [Vector 1](../../fixtures/typed/eos.json#L2284) · [Strict 1](../../fixtures/research/eos.json#L402) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
-| Policy attachment | V | [local-readback 363](#source-363) · [local-control-plane 364](#source-364) | — | [Vector 1](../../fixtures/typed/eos.json#L2437) · [Inspect 1](../../fixtures/research/eos.json#L409) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | — | [Path](../schema/search.md#match-eos-prefix-limits) | [Inspect 1](../../fixtures/research/eos.json#L416) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Policy attachment | V | [local-readback 363](#source-363) · [local-control-plane 364](#source-364) | — | [Vector 1](../../fixtures/typed/eos.json#L2437) · [Strict 1](../../fixtures/research/eos.json#L409) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
+| Prefix limits | V | — | [Path](../schema/search.md#match-eos-prefix-limits) | [Strict 3](../../fixtures/research/eos.json#L416) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 88](#source-88) · [local-control-plane 219](#source-219) · [local-control-plane 364](#source-364) | — | [Vector 3](../../fixtures/typed/eos.json#L2391) · [Strict 1](../../fixtures/research/eos.json#L423) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | — | [Path](../schema/search.md#match-eos-route-reflection) | [Inspect 1](../../fixtures/research/eos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | — | [Path](../schema/search.md#match-eos-route-reflection) | [Strict 2](../../fixtures/research/eos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1025) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1137) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | — | [Inspect 3](../../fixtures/research/eos.json#L885) | Match components, address families, validation, actions and TCAM distribution |

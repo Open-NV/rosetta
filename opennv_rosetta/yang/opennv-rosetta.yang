@@ -84,7 +84,32 @@ module opennv-rosetta {
       leaf advertise { type boolean; }
     }
   }
+  grouping bgp-peer-controls {
+    container peer-controls {
+      presence "Explicit neighbor or neighbor address-family options.";
+      description
+        "Retain native scope and timer units. In particular, warning-only
+         does not imply identical excess-route handling across vendors.";
+      leaf profile {
+        type enumeration {
+          enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr;
+          enum eos; enum sonic; enum vyos;
+        }
+        mandatory true;
+      }
+      leaf maximum-prefix { type uint32; }
+      leaf threshold-percent { type uint8 { range "0..100"; } units percent; }
+      leaf threshold-routes { type uint32; }
+      leaf warning-only { type boolean; }
+      leaf restart-seconds { type uint16 { range "1..65535"; } units seconds; }
+      leaf restart-minutes { type uint16 { range "1..65535"; } units minutes; }
+      leaf route-reflector-client { type boolean; }
+      leaf route-map-in { type identifier; }
+      leaf route-map-out { type identifier; }
+    }
+  }
   grouping bgp-session-options {
+    uses bgp-peer-controls;
     leaf description { type string { length "1..80"; } }
     leaf ebgp-multihop { type uint8 { range "1..255"; } }
     leaf keepalive { type uint16 { range "1..65535"; } units "seconds"; }
@@ -1188,6 +1213,7 @@ module opennv-rosetta {
             key "address";
             leaf address { type leafref { path "../../../neighbor/address"; } }
             container config {
+              uses bgp-peer-controls;
               leaf activate { type boolean; }
               leaf route-map-in { type identifier; }
               leaf route-map-out { type identifier; }
@@ -1229,10 +1255,11 @@ module opennv-rosetta {
             key "profile name";
             description
               "Neighbor activation and optional import/export policy in a
-               native IOS XR or NX-OS unicast address-family submode.";
-            leaf profile { type enumeration { enum iosxr; enum nxos; } mandatory true; }
+               native IOS XR, NX-OS, SONiC or VyOS unicast family.";
+            leaf profile { type enumeration { enum iosxr; enum nxos; enum sonic; enum vyos; } mandatory true; }
             leaf name { type enumeration { enum ipv4-unicast; enum ipv6-unicast; } mandatory true; }
             container config {
+              uses bgp-peer-controls;
               leaf activate { type boolean; mandatory true; }
               leaf route-policy-in { type identifier; }
               leaf route-policy-out { type identifier; }

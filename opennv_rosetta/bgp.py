@@ -3,6 +3,7 @@
 import re
 from ipaddress import ip_network
 
+from . import bgp_controls
 from .model import ConfigError, ip, text_value
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
@@ -46,6 +47,7 @@ def render_peer_families(platform, peer):
         for direction in ("in", "out"):
             if name := cfg.get(route_key + direction):
                 lines.append(f"   {route_key[:-1]} {name} {direction}")
+        lines.extend(bgp_controls.lines(platform, cfg, "   "))
         yield from lines
 
 
@@ -114,6 +116,7 @@ def render_families(platform, bgp):
                 raise ConfigError("No peer activation mapping in this address family")
             neighbor = f"  neighbor {peer['address']}"
             cfg = peer["config"]
+            lines.extend(bgp_controls.lines(platform, cfg, neighbor + " "))
             if cfg.get("activate"):
                 lines.append(neighbor + " activate")
             for direction in ("in", "out"):
@@ -144,6 +147,7 @@ def render_vrf_families(platform, bgp):
             cfg = peer["config"]
             lines.append(lead + f"remote-as {cfg['remote-as']}")
             lines.extend(session_lines(cfg, lead))
+            lines.extend(bgp_controls.lines(platform, cfg, lead))
             for switch in ("activate", "next-hop-self"):
                 if cfg.get(switch):
                     lines.append(lead + switch)
@@ -163,6 +167,7 @@ def render_vrf_families(platform, bgp):
 
 
 def validate_bgp(bgp):
+    bgp_controls.validate(bgp)
     local_as = bgp.get("config", {}).get("local-as")
     profiles = set()
     for peer in bgp.get("neighbor", []):

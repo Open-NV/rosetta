@@ -579,6 +579,87 @@
     "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
     "typed": null
   },
+  "iosxe-bgp-limit-ipv6-restart": {
+    "native_sha256": "4eac10f9c1b307dda72afb52ee2e72fe73df14458dec889241fb8e9a8d39b117",
+    "statements": 6,
+    "syntax_sha256": "1623ea19d9723090dcc0c0e3bb15d3162cb4f938059862660f66a1fd8de36baa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8:120::2",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 12000,
+                        "profile": "iosxe",
+                        "restart-minutes": 20,
+                        "threshold-percent": 90
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::2",
+                "config": {
+                  "remote-as": 64552
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-limit-vrf-warning-only": {
+    "native_sha256": "326cf5e9ad8bb80cb968ffb5fa4f97570270693a4f5178cff859b57c75e3faba",
+    "statements": 6,
+    "syntax_sha256": "997f66f40399a5295b120f687b30f70b87976445bf75d1c9bc314d9de2655b40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vrf-afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "neighbor": [
+                  {
+                    "address": "192.0.2.51",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 2500,
+                        "profile": "iosxe",
+                        "threshold-percent": 85,
+                        "warning-only": true
+                      },
+                      "remote-as": 64551
+                    }
+                  }
+                ],
+                "profile": "iosxe",
+                "vrf": "LAB-RED"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-bgp-link-state-export": {
     "native_sha256": "4cd2b82ba16bfc96785edb44a26cf2441c2b9c2f05a0e3e8a103fb1c1e89dd89",
     "statements": 7,
@@ -631,7 +712,83 @@
     "native_sha256": "036c53313e3fb3e4bfc1db60b13e364a698ef94d9d5da714d701a0ff991cffe6",
     "statements": 5,
     "syntax_sha256": "2e57066cfb57de8d1bf31c1041383bf5e13e9a7da2b54657ae36334978d343f1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.11",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "iosxe",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.11",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-bgp-rr-ipv6-client": {
+    "native_sha256": "8d56773b97ca591795dc5732f4957d13ac3532cd63fc89d53aef7feec4beb43a",
+    "statements": 6,
+    "syntax_sha256": "a9bda9626f616352ce2d7bc678c26a27688ad02e2f73d939c9b6bd094ed303f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv6-unicast",
+                "peer": [
+                  {
+                    "address": "2001:db8:120::11",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "profile": "iosxe",
+                        "route-reflector-client": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "2001:db8:120::11",
+                "config": {
+                  "remote-as": 64512
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-vrf": {
     "native_sha256": "7faeab87adb6ad020369659b142f28de0d055e8332e4d15f8be8cf1820ee3a5a",
@@ -2288,6 +2445,49 @@
     "statements": 3,
     "syntax_sha256": "80508ac6a81674fb8369c9eae69dfecc434244c7f1e0bd2bdbcaead8b172c734",
     "typed": null
+  },
+  "iosxe-prefix-limit-default-af": {
+    "native_sha256": "16071f7c67f1e1989a2bf9b4b088f14178da2b170bc06f81cd7906ed30d37074",
+    "statements": 5,
+    "syntax_sha256": "72a476d067ef0370d5025a704df6be3b2c734f5afb8801f700910eb38de851af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.2",
+                    "config": {
+                      "activate": true,
+                      "peer-controls": {
+                        "maximum-prefix": 100,
+                        "profile": "iosxe",
+                        "threshold-percent": 80,
+                        "warning-only": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-private-vlan-isolated": {
     "native_sha256": "ac52620e239ce479cbaedd74bcd3246ec9d8f8101642dd213cfab9fc5fc60400",

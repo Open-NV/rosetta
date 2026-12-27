@@ -1237,5 +1237,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
     "assumption": "Rolling VyOS container log-driver setting for a symbolic, unconfigured container name. No image, command, registry credential, network, or start operation is present. This is only a native config leaf example, not an application deployment. Verify container runtime and release support before adding a real workload.",
     "native": "set container name lab-placeholder log-driver none\n"
+  },
+  {
+    "id": "vyos-bgp-max-prefix-ipv4",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling, IPv4 unicast eBGP peer. maximum-prefix accepts 1..4294967295. Exceeding the value tears down the BGP session. This sample has no documented warning-only or threshold knob.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.30' remote-as '64513'\nset protocols bgp neighbor '192.0.2.30' address-family ipv4-unicast maximum-prefix '500'\n"
+  },
+  {
+    "id": "vyos-bgp-max-prefix-ipv6",
+    "feature": "prefix-limits",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling, IPv6 unicast eBGP peer over a synthetic RFC 3849 address. maximum-prefix accepts 1..4294967295. Exceeding it tears down the session. The link/address-family setup is not included.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '2001:db8:100::2' remote-as '64513'\nset protocols bgp neighbor '2001:db8:100::2' address-family ipv6-unicast maximum-prefix '2048'\n"
+  },
+  {
+    "id": "vyos-bgp-rr-ipv4-client",
+    "feature": "route-reflection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling, IPv4 unicast iBGP route-reflector client. The neighbor remote AS must match the local BGP AS. Session transport and topology are intentionally outside this fragment.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '192.0.2.40' remote-as '64512'\nset protocols bgp neighbor '192.0.2.40' address-family ipv4-unicast route-reflector-client\n"
+  },
+  {
+    "id": "vyos-bgp-rr-ipv6-client",
+    "feature": "route-reflection",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "VyOS rolling, IPv6 unicast iBGP client under the IPv6 AF. The client/reflector must be iBGP and the IPv6 session must be independently reachable.",
+    "native": "set protocols bgp system-as '64512'\nset protocols bgp neighbor '2001:db8:100::3' remote-as '64512'\nset protocols bgp neighbor '2001:db8:100::3' address-family ipv6-unicast route-reflector-client\n"
   }
 ]

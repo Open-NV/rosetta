@@ -1230,5 +1230,26 @@
     "source": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
     "assumption": "Cisco IOS router with VTY lines 0 through 15, a previously configured SSH host key, and an existing local or AAA authentication method. ACL 99 permits only the RFC 5737 documentation subnet. Verify the VTY range and substitute the intended management source range before deployment. No account or authentication secret is configured here.",
     "native": "ip ssh version 2\naccess-list 99 permit 192.0.2.0 0.0.0.255\nline vty 0 15\n access-class 99 in\n transport input ssh\n"
+  },
+  {
+    "id": "ios-bgp-limit-ebgp-restart-threshold",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
+    "assumption": "Classic Cisco IOS BGP neighbor maximum-prefix command in router configuration mode. The 80 percent threshold is in the documented 1–100 percent range. Restart is in minutes (1–65535). Exceeding 2,000 prefixes disables the peer, then IOS retries after 15 minutes. Confirm platform resource capacity and peer policy before applying.",
+    "native": "router bgp 64512\n neighbor 192.0.2.31 remote-as 64531\n neighbor 192.0.2.31 maximum-prefix 2000 80 restart 15\n"
+  },
+  {
+    "id": "ios-bgp-limit-ebgp-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
+    "assumption": "Classic Cisco IOS router-mode per-neighbor limit. Threshold 65 is a percentage in the documented 1–100 range. Warning-only logs at the limit and keeps the session established. Prefix maximum is constrained by available router resources. No automatic session restart is configured.",
+    "native": "router bgp 64512\n neighbor 192.0.2.32 remote-as 64532\n neighbor 192.0.2.32 maximum-prefix 800 65 warning-only\n"
+  },
+  {
+    "id": "ios-bgp-rr-ipv4-af-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
+    "assumption": "Classic Cisco IOS BGP route-reflector client configured in IPv4 unicast address-family mode. The client remote AS equals the local AS, so this is iBGP. Explicit activation and client marking are AF-scoped. Configure only where this router is intended to reflect routes to the client.",
+    "native": "router bgp 64512\n neighbor 192.0.2.41 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.41 activate\n  neighbor 192.0.2.41 route-reflector-client\n exit-address-family\n"
   }
 ]

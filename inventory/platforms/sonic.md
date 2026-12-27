@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **55** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **57** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -186,10 +186,10 @@ Example links open the first case in each group. Vector includes independent exp
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/sonic.json#L1738) | TTL security, multihop, password reference, update source and allowed AS |
 | Timers and restart | V | [local-readback 262](#source-262) | — | [Vector 1](../../fixtures/typed/sonic.json#L1712) · [Strict 1](../../fixtures/research/sonic.json#L577) | Keepalive/hold, BFD, graceful restart, LLGR, stale timers and shutdown |
 | Policy attachment | V | [local-readback 265](#source-265) | — | [Inspect 1](../../fixtures/research/sonic.json#L598) | In/out, prefix/AS filters, community transmission, soft reconfiguration and refresh |
-| Prefix limits | V | [local-readback 264](#source-264) | — | [Inspect 1](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
+| Prefix limits | V | [local-readback 264](#source-264) | — | [Strict 4](../../fixtures/research/sonic.json#L591) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | V | [local-readback 261](#source-261) | [Path](../schema/search.md#match-sonic-origination) | [Inspect 1](../../fixtures/research/sonic.json#L570) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | [local-readback 260](#source-260) | — | [Inspect 1](../../fixtures/research/sonic.json#L563) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | V | [local-readback 263](#source-263) | — | [Inspect 1](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | V | [local-readback 263](#source-263) | — | [Strict 3](../../fixtures/research/sonic.json#L584) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | [local-readback 253](#source-253) · [local-readback 321](#source-321) | [Path](../schema/search.md#match-sonic-bgp-monitoring) | [Strict 2](../../fixtures/research/sonic.json#L514) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |

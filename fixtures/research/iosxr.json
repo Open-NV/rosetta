@@ -1314,5 +1314,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html",
     "assumption": "Verify hello interval and hold time in seconds in this ASR 9000 release, then measure actual neighbor timeout.",
     "native": "router eigrp 65200\n address-family ipv4\n  interface GigabitEthernet 0/6/0/0\n   hello-interval 8\n   hold-time 30\n"
+  },
+  {
+    "id": "iosxr-bgp-limit-ipv6-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco IOS XR NCS 5500/540/560 BGP command reference. Per-neighbor IPv6 unicast AF. Maximum is in the documented 1–4,294,967,295 range, threshold 80 is percent, and restart 20 is minutes (1–65,535). Exceeding the cap terminates the peer then attempts restart. XR candidate configuration needs a later commit to become active. This sample intentionally omits commit.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::81\n  remote-as 64581\n  address-family ipv6 unicast\n   maximum-prefix 9000 80 restart 20\n"
+  },
+  {
+    "id": "iosxr-bgp-limit-ipv4-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html",
+    "assumption": "Cisco IOS XR NCS 5500/540/560 per-neighbor IPv4 unicast AF. The numeric cap and threshold follow documented ranges (1–4,294,967,295. Threshold 1–100, default 75). Warning-only logs over-limit while maintaining the peer. No restart timer is configured. This configuration should be committed only after checking the route volume and intended policy.",
+    "native": "router bgp 64512\n neighbor 192.0.2.82\n  remote-as 64582\n  address-family ipv4 unicast\n   maximum-prefix 2500 90 warning-only\n"
+  },
+  {
+    "id": "iosxr-bgp-rr-ipv4-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
+    "assumption": "Cisco IOS XR NCS 5500 IOS XR 26.1+ route reflector client in IPv4 unicast neighbor AF. The peer has the same AS as the local BGP process, so it is an iBGP client. Configure only on a designated route reflector. The snippet remains an uncommitted candidate because XR requires commit for activation.",
+    "native": "router bgp 64512\n neighbor 192.0.2.83\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n"
   }
 ]

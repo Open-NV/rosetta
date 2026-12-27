@@ -1447,5 +1447,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/label-switching/b-cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-93x.pdf#page=137",
     "assumption": "Nexus 9000 NX-OS 9.3(x) SR-TE PCEP client candidate. Cisco documents SR-TE ODN/policies and dynamic PCEP support beginning in 9.3(3) only on N9K-C9364C-GX, N9K-C9316D-GX and N9K-C93600CD-GX. The MPLS feature set and segment-routing prerequisites must already be satisfied. 192.0.2.1 and 192.0.2.2 are documentation-only source/PCE addresses. This candidate does not establish a PCE session or validate path installation.",
     "native": "segment-routing\n traffic-engineering\n  encapsulation mpls source ipv4 192.0.2.1\n  pcc\n   source-address ipv4 192.0.2.1\n   pce-address ipv4 192.0.2.2 precedence 10\n  on-demand color 1001\n   candidate-paths\n    preference 100\n     dynamic\n      pcep\n"
+  },
+  {
+    "id": "nxos-bgp-limit-ipv4-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.2 neighbor IPv4 unicast AF command. Remote AS is configured in neighbor mode. Max-prefix is AF-scoped. Threshold 80 is percent. Cisco documents the maximum count range as 1–300,000 and threshold as 1–100 percent (default 75). Warning-only logs rather than terminating the peer.",
+    "native": "router bgp 64512\n neighbor 192.0.2.71\n  remote-as 64571\n  address-family ipv4 unicast\n   maximum-prefix 4000 80 warning-only\n"
+  },
+  {
+    "id": "nxos-bgp-limit-ipv6-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.2. Prefix limit applies to this neighbor's IPv6 unicast AF. Count range is 1–300,000. Threshold range is 1–100 percent with a 75 percent default. Restart interval is 1–65,535 minutes. Restart and warning-only are mutually exclusive alternatives.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::72\n  remote-as 64572\n  address-family ipv6 unicast\n   maximum-prefix 6000 75 restart 30\n"
+  },
+  {
+    "id": "nxos-bgp-rr-ipv4-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.2 neighbor-specific IPv4 unicast AF. The neighbor remote AS matches the local BGP AS, making this an iBGP client. Applying route-reflector-client can reset/notify the BGP session. Configure only on a designated reflector with planned peer impact.",
+    "native": "router bgp 64512\n neighbor 192.0.2.73\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n"
   }
 ]

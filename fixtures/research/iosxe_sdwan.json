@@ -838,5 +838,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=99",
     "assumption": "The 26.x routing guide shows both families, table-map with and without filter, and OMP redistribution without an explicit metric. Validate route maps, service VPN and Manager support before interpreting the defaults.",
     "native": "router eigrp BRANCH\n address-family ipv4 unicast vrf 7 autonomous-system 64512\n  topology base\n   table-map EDGE4 filter\n   redistribute omp\n  exit-af-topology\n exit-address-family\n address-family ipv6 unicast vrf 7 autonomous-system 64513\n  topology base\n   table-map EDGE6\n   redistribute omp\n  exit-af-topology\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-limit-vrf-warning",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=72",
+    "assumption": "Controller-managed IOS XE Catalyst SD-WAN cEdge service-side BGP. Uses service VPN/VRF 101 (not VPN 0 transport or VPN 512 management) and the documented IPv4 VRF AF style. Remote AS is scoped within this service AF in the cited pre-17.14.1a example. 1,500 is the received-prefix cap and 85 is the warning threshold. The cEdge qualified command syntax does not list `warning-only`, so over-limit follows the documented session-disable behavior. Confirm syntax against the target release/template version.",
+    "native": "router bgp 64512\n address-family ipv4 vrf 101\n  neighbor 192.0.2.61 remote-as 64561\n  neighbor 192.0.2.61 activate\n  neighbor 192.0.2.61 maximum-prefix 1500 85\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-limit-global-af-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN qualified BGP command reference, cEdge CLI/template syntax qualified beginning 17.2.1v. Global neighbor remote-as is paired with an IPv4 unicast AF maximum-prefix. Threshold is 80 percent. Restart 12 is minutes (allowed 1–65535). The peer is shut at the cap and retried after the interval. Use only for an explicitly intended cEdge service/overlay BGP peer.",
+    "native": "router bgp 64512\n neighbor 192.0.2.62 remote-as 64562\n address-family ipv4\n  neighbor 192.0.2.62 activate\n  neighbor 192.0.2.62 maximum-prefix 3000 80 restart 12\n"
+  },
+  {
+    "id": "iosxe-sdwan-bgp-limit-vrf-ipv6-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html#GUID-F61DDD66-91DE-4EA1-82A7-6C1F9DC86596",
+    "assumption": "Controller-managed IOS XE Catalyst SD-WAN cEdge service-side BGP for service VPN 101. IPv6 unicast max-prefix is AF-scoped and this service-side remote-as is paired inside the VRF AF using the guide's IOS XE CLI model. Threshold is a percentage. Restart 30 is minutes and retries the peer after over-limit disablement. The cap is resource-limited by platform. Confirm IPv6 service and template support in the target release.",
+    "native": "router bgp 64512\n address-family ipv6 unicast vrf 101\n  neighbor 2001:db8:101::2 remote-as 64563\n  neighbor 2001:db8:101::2 activate\n  neighbor 2001:db8:101::2 maximum-prefix 9000 75 restart 30\n"
   }
 ]

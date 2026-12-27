@@ -8,6 +8,7 @@ from ipaddress import ip_interface, ip_network
 
 from . import (
     acl,
+    bgp_controls,
     bmp,
     dhcp_relay,
     eigrp,
@@ -243,6 +244,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f" neighbor {name} remote-as {asn}")
             lead = "  " if xr or os == "nxos" else f" neighbor {name} "
             lines.extend(session_lines(peer["config"], lead))
+            lines.extend(bgp_controls.lines(os, peer["config"], lead))
             if name in monitored:
                 command = "bmp-activate-server" if os == "nxos" else "bmp-activate server"
                 lines.append(f"{lead}{command} {monitored[name]}")
@@ -310,6 +312,14 @@ def _vyos(system, interfaces, vlans, routing):
             )
             cfg = peer["config"]
             base = f"set protocols bgp neighbor {peer['address']} "
+            for af in peer.get("neighbor-afi-safi", []):
+                if af["profile"] != "vyos":
+                    raise ConfigError("Wrong VyOS BGP peer family profile")
+                lines.extend(
+                    bgp_controls.lines(
+                        "vyos", af["config"], base + "address-family " + af["name"] + " "
+                    )
+                )
             if "description" in cfg:
                 lines.append(base + f"description '{cfg['description']}'")
             for leaf, native in (
@@ -385,6 +395,7 @@ def _sonic(
                     values[native] = str(cfg[leaf])
             if "ebgp-multihop" in cfg:
                 values["ebgp_multihop"] = "true"
+            bgp_controls.render_sonic(peer, result)
             result.setdefault("BGP_NEIGHBOR", {})["default|" + peer["address"]] = values
     if vxlan := overlays.get("vxlan"):
         typed = sonic_vxlan.from_candidate(

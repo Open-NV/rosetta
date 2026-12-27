@@ -1384,5 +1384,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19",
     "assumption": "Cisco Catalyst 9400 IOS XE 17.18 with the supported dual-supervisor hardware and matching IOS XE images on both supervisors. Entering SSO mode reloads the standby supervisor. This is a hardware-dependent graceful failover configuration, not a supported C8000V or generic virtual-router case.",
     "native": "redundancy\n mode sso\n"
+  },
+  {
+    "id": "iosxe-bgp-limit-vrf-warning-only",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Cisco IOS XE 17.x classic autonomous routing, BGP IPv4 VRF address family LAB-RED. Neighbor remote-as and maximum-prefix are both configured under the VRF AF per the documented PE-to-CE workflow. Threshold 85 is a percentage. Warning-only logs and retains the session. The VRF must already exist and the peer must be activated in this AF.",
+    "native": "router bgp 64512\n address-family ipv4 vrf LAB-RED\n  neighbor 192.0.2.51 remote-as 64551\n  neighbor 192.0.2.51 activate\n  neighbor 192.0.2.51 maximum-prefix 2500 85 warning-only\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-limit-ipv6-restart",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-max-prefix.html",
+    "assumption": "Cisco IOS XE routing guide. The neighbor is defined in global router BGP mode and the prefix cap is scoped to IPv6 unicast AF. Threshold 90 is percent of the cap. Restart 20 is minutes (documented 1–65535). Over-limit shuts the AF peering and schedules session reestablishment. Validate the peer's intended IPv6 route volume before use.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::2 remote-as 64552\n address-family ipv6 unicast\n  neighbor 2001:db8:120::2 activate\n  neighbor 2001:db8:120::2 maximum-prefix 12000 90 restart 20\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-bgp-rr-ipv6-client",
+    "feature": "route-reflection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1143",
+    "assumption": "Cisco IOS XE 17.x BGP route-reflector client syntax in IPv6 unicast AF. The configured peer is iBGP (remote AS equals local AS). This makes the local router a route reflector for that AF. Use only when client routes should be reflected to other iBGP peers.",
+    "native": "router bgp 64512\n neighbor 2001:db8:120::11 remote-as 64512\n address-family ipv6 unicast\n  neighbor 2001:db8:120::11 activate\n  neighbor 2001:db8:120::11 route-reflector-client\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-prefix-limit-default-af",
+    "feature": "prefix-limits",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
+    "assumption": "Separate global neighbor definition and IPv4 activation. This autonomous IOS XE profile uses logging at the configured threshold. Check target release limits and session behavior.",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 maximum-prefix 100 80 warning-only\n"
   }
 ]
