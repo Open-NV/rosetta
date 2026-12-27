@@ -20,7 +20,7 @@ def family_header(platform, command):
 
 def network_prefix(platform, command, version):
     if version == 4 and platform in IOS:
-        match = re.fullmatch(r"network (\S+) mask (\S+)", command)
+        match = re.fullmatch(r"network (\S+) mask (\d+\.\d+\.\d+\.\d+)", command)
         if match:
             return ip(f"{match[1]}/{match[2]}", "network", 4)
     elif match := re.fullmatch(r"network (\S+/[0-9]+)", command):

@@ -28,8 +28,16 @@ def datamodel():
 
 def ip(value, kind="host", family=None):
     try:
-        if "%" in value:
+        if not isinstance(value, str) or "%" in value:
             raise ValueError
+        if kind in {"network", "interface"}:
+            _, sep, mask = value.partition("/")
+            if not sep:
+                raise ValueError
+            # ipaddress also accepts inverse masks. Native address and
+            # routing statements here require ordinary subnet masks.
+            if "." in mask and mask != str(ip_network("0.0.0.0/" + mask).netmask):
+                raise ValueError
         obj = {"host": ip_address, "interface": ip_interface, "network": ip_network}[kind](value)
         if family and obj.version != family:
             raise ValueError

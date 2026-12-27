@@ -44,6 +44,7 @@ class Projection:
     overlay: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
+    open_family: tuple[str, ...] | None = None
     scoped_routes: list = field(default_factory=list)
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
@@ -156,6 +157,13 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if line == "exit-address-family":
+            if not legacy or self.open_family != s.parents:
+                raise ConfigError("Unmatched address family exit")
+            self.open_family = None
+            return True
+        if len(s.parents) < 2:
+            self.open_family = None
         if os == "iosxe_sdwan" and (s.parents or (line,))[0] == "sdwan":
             return sdwan.parse_statement(self.overlay, s)
         if os == "eos" and not s.parents and line == "mac security":
@@ -175,13 +183,17 @@ class Projection:
                 assign(self.system, "hostname", m[1])
             elif name := declaration(os, line):
                 self.instances.setdefault(name, {"name": name})
-            elif legacy and (m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\S+) (\S+)", line)):
+            elif legacy and (
+                m := re.fullmatch(r"ip route vrf (\S+) (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)
+            ):
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4)
             elif legacy and (m := re.fullmatch(r"ipv6 route vrf (\S+) (\S+/[0-9]+) (\S+)", line)):
                 self.vrf_route(m[1], m[2], m[3], 6)
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+)", line)):
                 append(self.system, "nxos-feature", m[1])
             elif m := re.fullmatch(r"interface (\S+)", line):
+                if m[1].lower() == "range":
+                    return False
                 self.interface(m[1])
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
@@ -189,7 +201,7 @@ class Projection:
                 return self.ntp_cli(line[4:])
             elif m := re.fullmatch(r"router bgp (\d+)", line):
                 assign(self.bgp, "local-as", number(m[1]))
-            elif legacy and (m := re.fullmatch(r"ip route (\S+) (\S+) (\S+)", line)):
+            elif legacy and (m := re.fullmatch(r"ip route (\S+) (\d+\.\d+\.\d+\.\d+) (\S+)", line)):
                 self.route(f"{m[1]}/{m[2]}", m[3])
             elif not xr and (m := re.fullmatch(r"(ip|ipv6) route (\S+/\d+) (\S+)", line)):
                 if legacy and m[1] == "ip":
@@ -210,9 +222,8 @@ class Projection:
                 return True
             if os in {"iosxe", "iosxe_sdwan"}:
                 if line in {"address-family ipv4", "address-family ipv6"}:
+                    self.open_family = s.parents
                     append(cfg, "address-family", line.split()[1])
-                    return True
-                if line == "exit-address-family" and "address-family" in cfg:
                     return True
             return False
         if (
@@ -327,9 +338,8 @@ class Projection:
                 return self.bgp_af(af, line)
             if len(s.parents) == 1:
                 if af := family_header(os, line):
+                    self.open_family = s.parents
                     self.family(af)
-                    return True
-                if legacy and self.families and line == "exit-address-family":
                     return True
                 if legacy and line == "bgp log-neighbor-changes":
                     assign(self.bgp, "log-neighbor-changes", True)
