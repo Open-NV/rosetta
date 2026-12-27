@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **135** have primary examples, **32** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **135** have primary examples, **33** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -136,7 +136,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | ? | — | — | — | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | — | [Path](../schema/search.md#match-iosxr-ipv4-addressing) | [Vector 3](../../fixtures/typed/iosxr.json#L1499) · [Candidate 1](../../fixtures/research/iosxr.json#L3) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | — | [Path](../schema/search.md#match-iosxr-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxr.json#L1562) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxr-neighbor-discovery) | [Inspect 1](../../fixtures/research/iosxr.json#L962) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxr-neighbor-discovery) | [Strict 5](../../fixtures/research/iosxr.json#L962) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-iosxr-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/iosxr.json#L1604) · [Inspect 2](../../fixtures/research/iosxr.json#L59) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L969) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-iosxr-dhcp-relay) | [Inspect 1](../../fixtures/research/iosxr.json#L976) | Multiple helpers, VRF select, giaddr, Option 82 and source address |

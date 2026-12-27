@@ -14,6 +14,7 @@ from . import (
     fhrp,
     filter_native,
     management,
+    neighbor_discovery,
     ospf,
     sdwan,
     sonic,
@@ -476,6 +477,8 @@ class Projection:
                 lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
             ):
                 assign(cfg, "lldp-" + lldp[2], not lldp[1])
+            elif nd := neighbor_discovery.parse(os, line):
+                neighbor_discovery.add(cfg, nd)
             elif tags := encapsulation.cli(os, line):
                 assign(cfg, "dot1q", tags)
             elif binding := acl.attachment(os, line):

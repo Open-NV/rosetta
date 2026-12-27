@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 215 feature families, **133** have primary examples, **45** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **133** have primary examples, **46** have strict offline cases and **23** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -135,7 +135,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Global IPv6 unicast routing | V | [documented 61](#source-61) | — | [Vector 2](../../fixtures/typed/eos.json#L937) | Independent activation, route removal, resource template and router advertisements |
 | IPv4 addressing | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-mismatch 221](#source-221) · [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-ipv4-addressing) | [Vector 3](../../fixtures/typed/eos.json#L1499) | Mask and CIDR, secondary, DHCP, /31, /32 and clear versus omission |
 | IPv6 addressing | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-ipv6-addressing) | [Vector 2](../../fixtures/typed/eos.json#L1562) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
-| Neighbor discovery | V | — | — | [Inspect 2](../../fixtures/research/eos.json#L773) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
+| Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/eos.json#L1060) · [Inspect 2](../../fixtures/research/eos.json#L773) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/eos.json#L1604) · [Strict 1](../../fixtures/research/eos.json#L73) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L780) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | [local-readback 222](#source-222) | [Path](../schema/search.md#match-eos-dhcp-relay) | [Vector 1](../../fixtures/typed/eos.json#L2387) | Multiple helpers, VRF select, giaddr, Option 82 and source address |

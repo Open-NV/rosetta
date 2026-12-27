@@ -1029,7 +1029,24 @@
     "native_sha256": "89a3092bb10bc6bef44d12b083f2bcd597b58f1a4de1afa83b8a0fe6dc184ef3",
     "statements": 3,
     "syntax_sha256": "3017a16126116924189229f2ffe568573d3d09e6d2a4068524e7f875bb8a47d9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/5",
+                "neighbor-discovery": {
+                  "reachable-ms": 30000,
+                  "solicitation-interval-ms": 1000
+                }
+              },
+              "name": "TenGigE0/0/0/5"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ipv6-prefix-set": {
     "native_sha256": "42c17885cf13e108fce47d9d5d3487c4595f30bcb8accfb17228f642aff1fe34",
@@ -1380,6 +1397,97 @@
     "statements": 6,
     "syntax_sha256": "658e43c733b90d9acfcfd614880586c62fd12a4f9839c3bf06b74cc59e31d805",
     "typed": null
+  },
+  "iosxr-nd-advertisement-window": {
+    "native_sha256": "3aeb2cfa76e14ed3a710027316839531cc57ad42400f3a1553757fa8d5c2584d",
+    "statements": 3,
+    "syntax_sha256": "587efbaf63f6ac8b78a7e1bfb5e8445ce2fbd2edba3efe63c640002b78ad9cfb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/19",
+                "neighbor-discovery": {
+                  "max-interval-s": 120,
+                  "router-lifetime-s": 600
+                }
+              },
+              "name": "HundredGigE0/0/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-nd-default-withdrawal": {
+    "native_sha256": "f72191ab6d0564b1b496652db8c3e9b15862850dc8064b009a29c47743d246e2",
+    "statements": 2,
+    "syntax_sha256": "9d382bbdd1bdc0cbfcdd33aa54f7956ce2ea55b8e8f5771487a0c4e0fda5eb28",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/19",
+                "neighbor-discovery": {
+                  "router-lifetime-s": 0
+                }
+              },
+              "name": "HundredGigE0/0/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-nd-dhcp-flags": {
+    "native_sha256": "08a5c8fa544d4f4a46a6bfd51558394a0e46e58e62351a0ca6ab19aca362f001",
+    "statements": 3,
+    "syntax_sha256": "096f3122d1be9aca52bd64d042fe20d6eab8c9e610c4c545cd0b1520706eb7a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/19",
+                "neighbor-discovery": {
+                  "managed-address": true,
+                  "other-configuration": true
+                }
+              },
+              "name": "HundredGigE0/0/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-nd-reachability-and-retries": {
+    "native_sha256": "ab9e04409e88c0490259b915bff63cfb33a01c0e91dfb06b547fb24b04b70b90",
+    "statements": 3,
+    "syntax_sha256": "42d3b6733fcabe0ff54ecd5ae400ee3b7a3465c145866b16716c9e32edfa0f4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/19",
+                "neighbor-discovery": {
+                  "reachable-ms": 25000,
+                  "solicitation-interval-ms": 3000
+                }
+              },
+              "name": "HundredGigE0/0/0/19"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-netconf-ssh-agent": {
     "native_sha256": "f4da7ee047c8b87e955cd1a9c8c79aae40e1ef299026d59d82bcb76bc4265504",

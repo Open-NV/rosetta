@@ -1225,3 +1225,23 @@ vyos-phase3-dmvpn-nhrp-spoke|DMVPN and NHRP
 vyos-phase3-ipv4-base-chain-acl|ACL bindings
 vyos-phase3-ipv6-base-chain-acl|ACL bindings
 vyos-phase3-prometheus-host-counters|Counters and thresholds
+ios-nd-advertisement-window|Neighbor discovery
+ios-nd-default-withdrawal|Neighbor discovery
+ios-nd-dhcp-flags|Neighbor discovery
+ios-nd-reachability-and-retries|Neighbor discovery
+iosxe-nd-advertisement-window|Neighbor discovery
+iosxe-nd-default-withdrawal|Neighbor discovery
+iosxe-nd-dhcp-flags|Neighbor discovery
+iosxe-nd-reachability-and-retries|Neighbor discovery
+iosxr-nd-advertisement-window|Neighbor discovery
+iosxr-nd-default-withdrawal|Neighbor discovery
+iosxr-nd-dhcp-flags|Neighbor discovery
+iosxr-nd-reachability-and-retries|Neighbor discovery
+eos-nd-advertisement-window|Neighbor discovery
+eos-nd-default-withdrawal|Neighbor discovery
+eos-nd-dhcp-flags|Neighbor discovery
+eos-nd-reachability-and-retries|Neighbor discovery
+nxos-nd-advertisement-window|Neighbor discovery
+nxos-nd-default-withdrawal|Neighbor discovery
+nxos-nd-dhcp-flags|Neighbor discovery
+nxos-nd-reachability-and-retries|Neighbor discovery

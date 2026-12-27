@@ -6,12 +6,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [131](../fixtures/typed/ios.json) | [159](../fixtures/research/ios.json) | 68 | 0 | 118 |
-| iosxe | [144](../fixtures/typed/iosxe.json) | [177](../fixtures/research/iosxe.json) | 60 | 0 | 132 |
+| ios | [131](../fixtures/typed/ios.json) | [163](../fixtures/research/ios.json) | 74 | 0 | 118 |
+| iosxe | [144](../fixtures/typed/iosxe.json) | [181](../fixtures/research/iosxe.json) | 66 | 0 | 132 |
 | iosxe_sdwan | [185](../fixtures/typed/iosxe_sdwan.json) | [110](../fixtures/research/iosxe_sdwan.json) | 68 | 0 | 66 |
-| nxos | [134](../fixtures/typed/nxos.json) | [178](../fixtures/research/nxos.json) | 60 | 0 | 111 |
-| iosxr | [93](../fixtures/typed/iosxr.json) | [168](../fixtures/research/iosxr.json) | 23 | 26 | 111 |
-| eos | [113](../fixtures/typed/eos.json) | [151](../fixtures/research/eos.json) | 44 | 0 | 122 |
+| nxos | [134](../fixtures/typed/nxos.json) | [182](../fixtures/research/nxos.json) | 64 | 0 | 112 |
+| iosxr | [93](../fixtures/typed/iosxr.json) | [172](../fixtures/research/iosxr.json) | 28 | 26 | 111 |
+| eos | [113](../fixtures/typed/eos.json) | [155](../fixtures/research/eos.json) | 48 | 0 | 122 |
 | sonic | [87](../fixtures/typed/sonic.json) | [123](../fixtures/research/sonic.json) | 53 | 0 | 83 |
 | vyos | [80](../fixtures/typed/vyos.json) | [160](../fixtures/research/vyos.json) | 42 | 0 | 121 |
 
@@ -176,8 +176,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-ipv6-dhcp-prefix-delegation | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/ip6-dhcp-prefix.html) |
 | ios-netflow-v9-ingress-export | netflow-and-ipfix | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/netflow/configuration/15-mt/nf-15-mt-book/get-start-cfg-nflow.html) |
 | ios-bgp-inbound-soft-reconfiguration | policy-attachment | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-soft-config.html) |
-| ios-nd-ra-interval-30 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
-| ios-nd-ra-interval-90 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-ra-interval-30 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-ra-interval-90 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| ios-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 
 ## iosxe
 
@@ -356,10 +360,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-lisp-ipv4-itr | lisp-and-fabric-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
 | iosxe-endpoint-tracking-policy-stub | ipv6-first-hop-security | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html) |
 | iosxe-system-location-contact | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
-| iosxe-nd-ra-interval-30 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
-| iosxe-nd-ra-interval-90 | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| iosxe-nd-ra-interval-30 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| iosxe-nd-ra-interval-90 | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | iosxe-bmp-collector-peer | bgp-monitoring | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html) |
 | iosxe-bmp-collector-restart | bgp-monitoring | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_bgp_monitoring_protocol.html) |
+| iosxe-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
+| iosxe-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
+| iosxe-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
+| iosxe-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=719) |
 
 ## iosxe_sdwan
 
@@ -658,6 +666,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-community-block | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html) |
 | nxos-bgp-as-path-anchored | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html) |
 | nxos-bgp-as-path-ordered | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html) |
+| nxos-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html) |
+| nxos-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html) |
+| nxos-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html) |
+| nxos-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html) |
 
 ## iosxr
 
@@ -800,7 +812,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-cdp-interface-enable | cdp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
 | iosxr-iccp-multichassis-bundle | multichassis-aggregation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html) |
 | iosxr-dhcp-snooping-bridge-domain | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html) |
-| iosxr-ipv6-neighbor-discovery-ra | neighbor-discovery | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
+| iosxr-ipv6-neighbor-discovery-ra | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
 | iosxr-dhcpv4-server-profile | dhcp-server | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview.html) |
 | iosxr-dhcpv4-relay-profile | dhcp-relay | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-and-enable-the-dhcp-relay-agent.html) |
 | iosxr-dhcpv6-relay-profile | dhcpv6 | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html) |
@@ -831,6 +843,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-qos-marking-class-policy | marking-and-trust | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-mqc-overview/mqc-overview.html) |
 | iosxr-qos-police-policy | policing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular-qos/modular-qos-config-cisco8000/wrapper-qos-mqc-overview/mqc-overview.html) |
 | iosxr-span-to-file-capture | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html) |
+| iosxr-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
+| iosxr-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
+| iosxr-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
+| iosxr-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html) |
 
 ## eos
 
@@ -987,6 +1003,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dns-proxy-disable | dns-proxy-and-forwarding | Inspect only | [Source](https://www.arista.com/en/support/advisories-notices/security-advisory/12135-security-advisory-61) |
 | eos-event-handler-echo-onboot | event-automation | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-command-line-interface-cli) |
 | eos-https-client-certificate-request | tls-and-trust | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
+| eos-nd-advertisement-window | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
+| eos-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.arista.com/en/um-eos/eos-ipv6) |
 
 ## sonic
 

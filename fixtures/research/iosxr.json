@@ -1174,5 +1174,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
     "assumption": "IOS XR 8000 SPAN-to-file monitor session. Capture starts only after the relevant platform/session behavior is enabled. Packets can include sensitive data and require an approved capture workflow.",
     "native": "monitor-session LAB-CAP ethernet\n destination file\ninterface HundredGigE0/0/0/15\n monitor-session LAB-CAP ethernet direction rx-only"
+  },
+  {
+    "id": "iosxr-nd-advertisement-window",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "Routed IPv6 lab interface with advertisements enabled. Observe periodic intervals with a peer and check the default-router lifetime. No forwarding or DHCP service is implied.",
+    "native": "interface HundredGigE0/0/0/19\n ipv6 nd ra-interval 120\n ipv6 nd ra-lifetime 600\n"
+  },
+  {
+    "id": "iosxr-nd-default-withdrawal",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "An explicit zero lifetime removes this router from default-router consideration. It does not suppress the advertisement itself. Exercise only on an isolated subnet with a test host.",
+    "native": "interface HundredGigE0/0/0/19\n ipv6 nd ra-lifetime 0\n"
+  },
+  {
+    "id": "iosxr-nd-dhcp-flags",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "Set both DHCPv6 signaling flags. Verify the actual RA bits and independent client behavior. No DHCP server or address allocation is included.",
+    "native": "interface HundredGigE0/0/0/19\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "iosxr-nd-reachability-and-retries",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.html",
+    "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
+    "native": "interface HundredGigE0/0/0/19\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
   }
 ]

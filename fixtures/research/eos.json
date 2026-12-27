@@ -1055,5 +1055,33 @@
     "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
     "assumption": "EOS HTTPS API can be configured to request an X.509 client certificate. This only enables certificate request behavior. No private key, trust anchor, certificate, or client-authentication policy is included, so test certificate validation separately.",
     "native": "management api http-commands\n   protocol https certificate\n"
+  },
+  {
+    "id": "eos-nd-advertisement-window",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "Routed IPv6 lab interface with advertisements enabled. Observe periodic intervals with a peer and check the default-router lifetime. No forwarding or DHCP service is implied.",
+    "native": "interface Vlan190\n ipv6 nd ra interval 120 40\n ipv6 nd ra lifetime 600\n"
+  },
+  {
+    "id": "eos-nd-default-withdrawal",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "An explicit zero lifetime removes this router from default-router consideration. It does not suppress the advertisement itself. Exercise only on an isolated subnet with a test host.",
+    "native": "interface Vlan190\n ipv6 nd ra lifetime 0\n"
+  },
+  {
+    "id": "eos-nd-dhcp-flags",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "Set both DHCPv6 signaling flags. Verify the actual RA bits and independent client behavior. No DHCP server or address allocation is included.",
+    "native": "interface Vlan190\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "eos-nd-reachability-and-retries",
+    "feature": "neighbor-discovery",
+    "source": "https://www.arista.com/en/um-eos/eos-ipv6",
+    "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
+    "native": "interface Vlan190\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
   }
 ]

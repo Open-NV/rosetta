@@ -1496,17 +1496,147 @@
     "syntax_sha256": "c8e0688b68d04c8445fbb1e67124d7d5401e6ab4d56738a9911a557cc9056007",
     "typed": null
   },
+  "iosxe-nd-advertisement-window": {
+    "native_sha256": "8873dd34416c165a0bb13e9362c731a2fb6b58522090328be26420eee2029b04",
+    "statements": 3,
+    "syntax_sha256": "17b27ab7e5b148eedefb240de28a51a1d3d172027245ee4ec324bf0880adee26",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/19",
+                "neighbor-discovery": {
+                  "max-interval-s": 120,
+                  "min-interval-s": 40,
+                  "router-lifetime-s": 600
+                }
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-nd-default-withdrawal": {
+    "native_sha256": "83c931dc55652d2245a27147ceb623745f61fbc7aa2d0dbeb2dc2c1c673d3b80",
+    "statements": 2,
+    "syntax_sha256": "be06a884ade869f50b7c8363c3438f665bde4302d3ebec141209ed37d1ad7ad1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/19",
+                "neighbor-discovery": {
+                  "router-lifetime-s": 0
+                }
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-nd-dhcp-flags": {
+    "native_sha256": "8884bdb6e2937b73eff77c6d359ec121d10b5ec778bf999b318c907a6ee32e5a",
+    "statements": 3,
+    "syntax_sha256": "064b944de26793a65e1f502be0bb27c4ce6f8544b47b94a338263fa41bfe7ea8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/19",
+                "neighbor-discovery": {
+                  "managed-address": true,
+                  "other-configuration": true
+                }
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-nd-ra-interval-30": {
     "native_sha256": "e93c0925e30f55927535718680c9dc439919bab233443667a3c2d9649a9ff2cf",
     "statements": 3,
     "syntax_sha256": "174c472e2557655a67c1e3256001f3c38a5dcb8d9ee3592f4fc79f190baa4d08",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:1::1/64"
+                ],
+                "name": "GigabitEthernet0/0",
+                "neighbor-discovery": {
+                  "max-interval-s": 30
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-nd-ra-interval-90": {
     "native_sha256": "23e2560ce7f25f4165a0a3ba207a0c9000e87f24b749e4a69d0ee886ffa7d843",
     "statements": 3,
     "syntax_sha256": "9b374bc2e550f06337eaf4b69d922432722f6f39f2b7aa88c85cc0ff3568a21b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:2::1/64"
+                ],
+                "name": "GigabitEthernet0/1",
+                "neighbor-discovery": {
+                  "max-interval-s": 90
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-nd-reachability-and-retries": {
+    "native_sha256": "024852a3d8a05cf649bebfd8efc95334c4bd1342d7e6ee81d052e0ddf3963dd4",
+    "statements": 3,
+    "syntax_sha256": "3c6f252c682c2bfbd75f444446d760c48a327254542f787e44488f950c34bab7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/19",
+                "neighbor-discovery": {
+                  "reachable-ms": 25000,
+                  "solicitation-interval-ms": 3000
+                }
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-netflow-exporter": {
     "native_sha256": "50135ba11f4627f598791f637f6000fc752667cb3f856d04c4558d9e45686051",

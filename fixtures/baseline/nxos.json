@@ -1551,6 +1551,98 @@
     "syntax_sha256": "6c9ebd6bdf69107e1a751d6fd9c84b5a15c371fb8b9e2087ba6e4be4194d43be",
     "typed": null
   },
+  "nxos-nd-advertisement-window": {
+    "native_sha256": "0fb277ca5408eb4d56d44a84fcdf284001ea90770fc279bc11ae093ee6d51f59",
+    "statements": 3,
+    "syntax_sha256": "e9309b169cff0d9b4e14b91ebcd88a08c6dea89e55830d598918b1a0806d981f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/19",
+                "neighbor-discovery": {
+                  "max-interval-s": 120,
+                  "min-interval-s": 40,
+                  "router-lifetime-s": 600
+                }
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-nd-default-withdrawal": {
+    "native_sha256": "bdee5a96976198aba56c5a034203fbaa0b0127dd57338bf540124835f384eff4",
+    "statements": 2,
+    "syntax_sha256": "961118d0ccf4065688ffa6f50aaf289e165de4dad4fccbcd940929a02b28ebfc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/19",
+                "neighbor-discovery": {
+                  "router-lifetime-s": 0
+                }
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-nd-dhcp-flags": {
+    "native_sha256": "6d6f0c4e32ffb2e8a2026640659b28b7b1275b324be5c974987a9fb9df5102f6",
+    "statements": 3,
+    "syntax_sha256": "938dc4d161c0e6b02a93092747c6312a4319039a364c40cf5624baa2b42a4421",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/19",
+                "neighbor-discovery": {
+                  "managed-address": true,
+                  "other-configuration": true
+                }
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-nd-reachability-and-retries": {
+    "native_sha256": "eaf537542e037428d0c66e3ff3f4b34c5b7fdc44579c9491480e1943c07eeab6",
+    "statements": 3,
+    "syntax_sha256": "b6be453c55a01861aeac6113863565d06af1ad7b0a108c854158442d2a958562",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/19",
+                "neighbor-discovery": {
+                  "reachable-ms": 25000,
+                  "solicitation-interval-ms": 3000
+                }
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-netconf-agent": {
     "native_sha256": "7c3d0b8bbe3207f5445fe1c118aa43f97e7f1b674917de1b77794a5b4ea2f515",
     "statements": 1,

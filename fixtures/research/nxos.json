@@ -1244,5 +1244,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m_configuring_route_policy_manager.html",
     "assumption": "Test first-match order independently from an exact-origin expression. Check the native AS notation and regular expression engine with received routes.",
     "native": "ip as-path access-list LAB-TRANSIT deny _64514_\nip as-path access-list LAB-TRANSIT permit .*\n"
+  },
+  {
+    "id": "nxos-nd-advertisement-window",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html",
+    "assumption": "Routed IPv6 lab interface with advertisements enabled. Observe periodic intervals with a peer and check the default-router lifetime. No forwarding or DHCP service is implied.",
+    "native": "interface Ethernet1/19\n ipv6 nd ra-interval 120 min 40\n ipv6 nd ra-lifetime 600\n"
+  },
+  {
+    "id": "nxos-nd-default-withdrawal",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html",
+    "assumption": "An explicit zero lifetime removes this router from default-router consideration. It does not suppress the advertisement itself. Exercise only on an isolated subnet with a test host.",
+    "native": "interface Ethernet1/19\n ipv6 nd ra-lifetime 0\n"
+  },
+  {
+    "id": "nxos-nd-dhcp-flags",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html",
+    "assumption": "Set both DHCPv6 signaling flags. Verify the actual RA bits and independent client behavior. No DHCP server or address allocation is included.",
+    "native": "interface Ethernet1/19\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "nxos-nd-reachability-and-retries",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/command_references/configuration_commands/b_Using_N9K_Config_Commands/b_N9K_Bookmap_chapter_010101.html",
+    "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
+    "native": "interface Ethernet1/19\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
   }
 ]

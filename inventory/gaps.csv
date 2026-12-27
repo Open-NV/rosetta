@@ -81,7 +81,7 @@ ios,IP,Global IPv4 routing,V,typed fragment,,,56,readback / deployment qualifica
 ios,IP,Global IPv6 unicast routing,V,typed fragment,,,57,readback / deployment qualification,Run isolated image checks on the target release
 ios,IP,IPv4 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,IP,IPv6 addressing,V,typed fragment,,,3,readback / deployment qualification,Run isolated image checks on the target release
-ios,IP,Neighbor discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+ios,IP,Neighbor discovery,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 ios,IP,VRF and route leaking,V,typed fragment,,,4,readback / deployment qualification,Run isolated image checks on the target release
 ios,IP,DHCP server,T,native example,,,7,typed coverage / readback / deployment qualification,Repeat the specific vendor test on the target release
 ios,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -296,7 +296,7 @@ iosxe,IP,Global IPv4 routing,V,typed fragment,,,58,readback / deployment qualifi
 iosxe,IP,Global IPv6 unicast routing,V,typed fragment,,,59,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,IP,IPv4 addressing,V,typed fragment,,local-incomplete,229,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,IP,IPv6 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-iosxe,IP,Neighbor discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxe,IP,Neighbor discovery,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,IP,VRF and route leaking,V,typed fragment,,local-incomplete,229,readback / deployment qualification,Run isolated image checks on the target release
 iosxe,IP,DHCP server,T,typed fragment,,,12,readback / deployment qualification,Repeat the specific vendor test on the target release
 iosxe,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -726,7 +726,7 @@ nxos,IP,Global IPv4 routing,?,missing,,,,applicability / example / typed coverag
 nxos,IP,Global IPv6 unicast routing,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 nxos,IP,IPv4 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 nxos,IP,IPv6 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-nxos,IP,Neighbor discovery,V,missing,,,,example / typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+nxos,IP,Neighbor discovery,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 nxos,IP,VRF and route leaking,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 nxos,IP,DHCP server,X,missing,,,15,example / typed coverage / readback / deployment qualification,Use a different supported image or physical target
 nxos,IP,DHCP relay,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
@@ -941,7 +941,7 @@ iosxr,IP,Global IPv4 routing,?,missing,,,,applicability / example / typed covera
 iosxr,IP,Global IPv6 unicast routing,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 iosxr,IP,IPv4 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,IP,IPv6 addressing,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
-iosxr,IP,Neighbor discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+iosxr,IP,Neighbor discovery,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,IP,VRF and route leaking,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 iosxr,IP,DHCP server,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 iosxr,IP,DHCP relay,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
@@ -1156,7 +1156,7 @@ eos,IP,Global IPv4 routing,V,typed fragment,,local-readback local-rejection,60 6
 eos,IP,Global IPv6 unicast routing,V,typed fragment,,,61,readback / deployment qualification,Run isolated image checks on the target release
 eos,IP,IPv4 addressing,V,typed fragment,,local-readback local-mismatch,51 88 221 222,review negative evidence / deployment qualification,Run isolated image checks on the target release
 eos,IP,IPv6 addressing,V,typed fragment,,local-readback,222,deployment qualification,Run isolated image checks on the target release
-eos,IP,Neighbor discovery,V,native example,,,,typed coverage / readback / deployment qualification,Run isolated image checks on the target release
+eos,IP,Neighbor discovery,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release
 eos,IP,VRF and route leaking,V,typed fragment,,local-readback,222,deployment qualification,Run isolated image checks on the target release
 eos,IP,DHCP server,P,native example,,,,typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
 eos,IP,DHCP relay,V,typed fragment,,local-readback,222,deployment qualification,Run isolated image checks on the target release

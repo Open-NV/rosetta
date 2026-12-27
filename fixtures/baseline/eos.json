@@ -1294,6 +1294,98 @@
     "syntax_sha256": "8106344c635625673808dd114ba8f7eb772fe3febd9cc3e04a493a57dfdec8a8",
     "typed": null
   },
+  "eos-nd-advertisement-window": {
+    "native_sha256": "fdcc1a4d613a3497c10a723e5d7388394e4e40024c28903efc90b547a5afc649",
+    "statements": 3,
+    "syntax_sha256": "a4b552ab5dc95e8442e49bc92ac957fe8010df2c05f254a066fb738b7a9424c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan190",
+                "neighbor-discovery": {
+                  "max-interval-s": 120,
+                  "min-interval-s": 40,
+                  "router-lifetime-s": 600
+                }
+              },
+              "name": "Vlan190"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-nd-default-withdrawal": {
+    "native_sha256": "2bf54938cb510f5af4079bd5d697f10785f86c11c097e9fb7be4bb2667106882",
+    "statements": 2,
+    "syntax_sha256": "823844c6169ae04fb2a99a1d0c816b826efdbe173e22b636c03c3fe27fe6b407",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan190",
+                "neighbor-discovery": {
+                  "router-lifetime-s": 0
+                }
+              },
+              "name": "Vlan190"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-nd-dhcp-flags": {
+    "native_sha256": "a558723346aa2403088bd7b84d73145df4e06e6bc1e54ebc137facabc9344393",
+    "statements": 3,
+    "syntax_sha256": "ff9ae6773fce3dc8c67140ffa008115219cbf83a8abff200fb167d3c7c65b5fc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan190",
+                "neighbor-discovery": {
+                  "managed-address": true,
+                  "other-configuration": true
+                }
+              },
+              "name": "Vlan190"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-nd-reachability-and-retries": {
+    "native_sha256": "9b3be3a0b03d72a1b5580bfeee2f51ea2044d0347d028528be44be0434ce2a7d",
+    "statements": 3,
+    "syntax_sha256": "e15573e56c635bd403876cd650144cc35532120cd38e1fa58110d53f4fe9ccc9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan190",
+                "neighbor-discovery": {
+                  "reachable-ms": 25000,
+                  "solicitation-interval-ms": 3000
+                }
+              },
+              "name": "Vlan190"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-neighbor-discovery-ra-60": {
     "native_sha256": "a58c6eff0d4d462ab70ed3d7aef56a8c5b608d073c8d8822a5878bd3a1131749",
     "statements": 3,

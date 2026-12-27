@@ -1111,5 +1111,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
     "assumption": "IOS command reference for periodic IPv6 router advertisements. Confirm the target image supports this form, enable IPv6 routing separately, verify the interval and router lifetime with a lab host, and avoid initiating router advertisements on production LANs.",
     "native": "interface GigabitEthernet0/1\n ipv6 address 2001:db8:2::1/64\n ipv6 nd ra interval 90\n"
+  },
+  {
+    "id": "ios-nd-advertisement-window",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "Routed IPv6 lab interface with advertisements enabled. Observe periodic intervals with a peer and check the default-router lifetime. No forwarding or DHCP service is implied.",
+    "native": "interface GigabitEthernet0/1\n ipv6 nd ra interval 120 40\n ipv6 nd ra lifetime 600\n"
+  },
+  {
+    "id": "ios-nd-default-withdrawal",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "An explicit zero lifetime removes this router from default-router consideration. It does not suppress the advertisement itself. Exercise only on an isolated subnet with a test host.",
+    "native": "interface GigabitEthernet0/1\n ipv6 nd ra lifetime 0\n"
+  },
+  {
+    "id": "ios-nd-dhcp-flags",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "Set both DHCPv6 signaling flags. Verify the actual RA bits and independent client behavior. No DHCP server or address allocation is included.",
+    "native": "interface GigabitEthernet0/1\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "ios-nd-reachability-and-retries",
+    "feature": "neighbor-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "Neighbor timers in milliseconds. Verify the local neighbor cache and captured values at a peer. Check implementation defaults and numeric ranges on the selected release.",
+    "native": "interface GigabitEthernet0/1\n ipv6 nd reachable-time 25000\n ipv6 nd ns-interval 3000\n"
   }
 ]

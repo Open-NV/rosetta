@@ -82,7 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import dhcp_relay, fhrp, sonic_qos, vyos_macsec, xr_gateway
+    from . import dhcp_relay, fhrp, neighbor_discovery, sonic_qos, vyos_macsec, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -134,6 +134,7 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        neighbor_discovery.validate(cfg)
         fhrp.validate_interface(cfg)
         vyos_macsec.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:

@@ -579,6 +579,17 @@ module opennv-rosetta {
           leaf lldp-transmit { type boolean; }
           leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }
+          container neighbor-discovery {
+            description "Explicit interface options. No assumed timer defaults.";
+            reference "RFC 4861 section 6.2.1";
+            leaf max-interval-s { type uint16 { range "4..1800"; } units "seconds"; }
+            leaf min-interval-s { type uint16 { range "3..1350"; } units "seconds"; }
+            leaf router-lifetime-s { type uint16 { range "0..9000"; } units "seconds"; }
+            leaf reachable-ms { type uint32 { range "0..3600000"; } units "milliseconds"; }
+            leaf solicitation-interval-ms { type uint32 { range "1..3600000"; } units "milliseconds"; }
+            leaf managed-address { type boolean; }
+            leaf other-configuration { type boolean; }
+          }
           leaf vrf { type identifier; }
           leaf speed-mbps { type uint32 { range "1..1600000"; } }
           leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }

@@ -13,6 +13,7 @@ from . import (
     fhrp,
     filter_native,
     management,
+    neighbor_discovery,
     ospf,
     policy,
     route_map,
@@ -174,6 +175,7 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
         lines.extend(fhrp.interface_lines(os, cfg))
+        lines.extend(neighbor_discovery.render(os, cfg.get("neighbor-discovery")))
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
