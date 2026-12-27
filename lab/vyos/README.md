@@ -75,3 +75,12 @@ TCG makes this noticeably slower than native virtualization. With the current Do
 - [BGP peer controls](README-bgp.md) checks 15 commands against a committed dual-stack configuration.
 - [MACsec software traffic](macsec/) verifies the MKA channel and encrypted traffic counters with one namespace peer. This phase has no raw console capture.
 - [NAT44 forwarding](nat44/) checks masquerade, a neighboring address outside the source match and destination port translation across two private LANs.
+
+### BFD and IS-IS
+
+Run `./lab/vyos/run.sh igp` for the [20-statement candidate](../../fixtures/captures/vyos/igp/).
+The runner checks an initial configuration, applies one candidate, commits and
+compares the stored commands. Missing or unexpected protocol and target-interface
+changes fail the test. An unchanged boot-generated hardware address stays private.
+A successful result establishes configuration readback only. Verifying protocol
+state requires a peer and a separate failure test.

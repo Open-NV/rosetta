@@ -1,0 +1,9 @@
+[
+  {
+    "id": "vyos-igp-bfd-isis-profiled-peers",
+    "feature": "BFD and IS-IS configuration",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html",
+    "assumption": "VyOS rolling profile uses synthetic documentation-only addresses on eth0 and loopback, a named BFD timer profile referenced by one IPv4 and one IPv6 peer, and passive level-2 IS-IS with wide metrics. No remote peers or external network are present. The test checks configuration acceptance and stored statements. BFD session state and IS-IS adjacency require a peer.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces ethernet eth0 address 2001:db8:19::1/64\nset interfaces loopback lo address 192.0.2.19/32\nset interfaces loopback lo address 2001:db8:19::19/128\nset protocols bfd profile LAB-FAST interval transmit 300\nset protocols bfd profile LAB-FAST interval receive 300\nset protocols bfd profile LAB-FAST interval multiplier 3\nset protocols bfd peer 192.0.2.2 source address 192.0.2.1\nset protocols bfd peer 192.0.2.2 profile LAB-FAST\nset protocols bfd peer 2001:db8:19::2 source interface eth0\nset protocols bfd peer 2001:db8:19::2 profile LAB-FAST\nset protocols isis net 49.0001.1920.0000.2025.00\nset protocols isis level level-2\nset protocols isis metric-style wide\nset protocols isis interface eth0 circuit-type level-2-only\nset protocols isis interface eth0 metric 100\nset protocols isis interface eth0 passive\nset protocols isis interface lo circuit-type level-2-only\nset protocols isis interface lo metric 10\nset protocols isis interface lo passive"
+  }
+]

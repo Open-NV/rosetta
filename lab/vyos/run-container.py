@@ -18,13 +18,20 @@ def main() -> int:
     capture_dir = Path(sys.argv[2]).resolve()
     image_name, container_name = sys.argv[3:5]
     phase = sys.argv[5] if len(sys.argv) == 6 else "basic"
-    if phase not in {"basic", "extra", "policy", "ospfv3", "bgpcontrols", "macsec", "nat44"} or len(
-        sys.argv
-    ) not in {5, 6}:
+    if phase not in {
+        "basic",
+        "extra",
+        "policy",
+        "ospfv3",
+        "bgpcontrols",
+        "igp",
+        "macsec",
+        "nat44",
+    } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = phase if phase in {"macsec", "nat44"} else None
     extra = phase == "extra"
-    config_phase = phase if phase in {"policy", "ospfv3", "bgpcontrols"} else None
+    config_phase = phase if phase in {"policy", "ospfv3", "bgpcontrols", "igp"} else None
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
