@@ -1,0 +1,49 @@
+import csv
+from pathlib import Path
+
+from tools.qualification import classify
+
+BASE = Path(__file__).resolve().parents[2]
+
+
+def test_gap_report_has_unique_independently_verifiable_profile_feature_keys():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        report = list(csv.DictReader(stream))
+    with (BASE / "inventory/matrix.csv").open() as stream:
+        matrix = list(csv.DictReader(stream))
+    assert len(report) == len(matrix) == len({(r["platform"], r["feature"]) for r in report})
+    for row, source in zip(report, matrix, strict=True):
+        for field in ("platform", "feature", "domain", "lab_plan"):
+            assert row[field] == source[field]
+        assert row["evidence_lines"] == source["virtual_evidence_lines"]
+        if row["lab_plan"] not in {"-", "N"}:
+            assert "deployment qualification" in row["open_checks"]
+            assert ("readback" in row["open_checks"]) == (
+                "local-readback" not in row["local_observations"]
+            )
+
+
+def test_observations_do_not_turn_a_native_example_into_typed_support():
+    row = {
+        "typed_vectors": "",
+        "typed_research": "",
+        "candidate_only_research": "xr-session",
+        "inspect_only_research": "",
+        "hardware_or_controller_cases": "test-case",
+        "lab_plan": "?",
+        "image_evidence": "Build A (vendor-pass) / Build B (local-rejection) / Build C (local-control-plane)",
+    }
+    status, strict, observations, gaps = classify(row, {"test-case": {"typed": None}})
+    assert status == "native example" and not strict
+    assert set(observations) == {"local-rejection", "local-control-plane"}
+    assert set(gaps) == {
+        "applicability",
+        "typed coverage",
+        "readback",
+        "review negative evidence",
+        "deployment qualification",
+    }
+    row["image_evidence"] += " / Build D (local-readback)"
+    status, strict, _, gaps = classify(row, {"test-case": {"typed": {"example": True}}})
+    assert status == "typed fragment" and strict == ["test-case"]
+    assert set(gaps) == {"applicability", "review negative evidence", "deployment qualification"}

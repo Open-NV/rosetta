@@ -1,0 +1,33 @@
+# Deployment qualification gaps
+
+**Broad rollout remains unqualified.** Use this report to select tests for a specific deployment. No row certifies every command form, a product family or a release.
+
+[Open checks by platform and feature](gaps.csv) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)
+
+Each count is a platform and feature pair. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.
+
+| Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Negative history |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [ios](platforms/ios.md) | 180 | 29 | 103 | 32 | 45 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 186 | 12 | 108 | 29 | 49 | 0 | 0 | 0 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 202 | 49 | 93 | 58 | 51 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 175 | 20 | 80 | 54 | 41 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 175 | 25 | 96 | 51 | 28 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 171 | 18 | 83 | 44 | 44 | 23 | 3 | 6 |
+| [sonic](platforms/sonic.md) | 166 | 39 | 81 | 47 | 38 | 30 | 0 | 2 |
+| [vyos](platforms/vyos.md) | 163 | 20 | 84 | 46 | 33 | 23 | 0 | 1 |
+| Total | 1418 | 212 | 728 | 361 | 329 | 76 | 3 | 9 |
+
+Missing, native only and typed example partition the working set. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
+
+Local columns overlap each other and the example counts. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
+
+## Before using a target configuration
+
+1. Identify model, line card, release, license, controller version and role. Review every relevant unknown, exclusion and recorded failure.
+2. Run [the private audit](../docs/audit.md) on sanitized representative full configurations. Compare the complete result, defaults, references, command order and any rejected stanzas. Stop if the intended configuration would lose data.
+3. Check a supported lab image or device with a known recovery path. Save redacted input, preview, warnings, running and saved configuration, actual state after restart, negative cases and rollback evidence.
+4. Test the intended behavior with peers and traffic. Include failure, scale and recovery. For [MACsec](../docs/macsec.md), verify key rollover, fail-closed behavior and counters on both physical ports without recording key material.
+5. Require an independent review and a deployment-specific canary with explicit abort thresholds before wider use. This offline project does not authorize or carry out a rollout.
+
+Regenerate with `make inventory`. CI checks the exact generated files. Gaps represent missing evidence in these collections. A manual review must resolve deployment qualification for the chosen targets.

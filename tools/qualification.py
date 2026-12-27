@@ -1,0 +1,155 @@
+"""Produce an auditable gap list without inferring support from unrelated cases."""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+PLANS = {
+    "C": "Validate controller preview, attachment, readback and rollback",
+    "H": "Check SKU, license and physical behavior",
+    "P": "Test supported portions and identify remaining lab dependencies",
+    "T": "Repeat the specific vendor test on the target release",
+    "V": "Run isolated image checks on the target release",
+    "X": "Use a different supported image or physical target",
+    "?": "Resolve platform and release applicability",
+    "N": "Recheck the documented platform limitation when releases change",
+    "-": "Revisit only if the deployment uses this role",
+}
+
+
+def classify(row, hardware):
+    """Primary example status and *independent* live observations for one row."""
+    have_example = any(
+        row[k]
+        for k in (
+            "typed_vectors",
+            "typed_research",
+            "candidate_only_research",
+            "inspect_only_research",
+            "hardware_or_controller_cases",
+        )
+    )
+    strict_plan = [
+        case
+        for case in row["hardware_or_controller_cases"].split()
+        if hardware[case]["typed"] is not None
+    ]
+    typed = bool(row["typed_vectors"] or row["typed_research"] or strict_plan)
+    grade = "typed fragment" if typed else "native example" if have_example else "missing"
+    evidence = row["image_evidence"]
+    observations = [
+        name
+        for name in ("local-readback", "local-control-plane", "local-mismatch", "local-rejection")
+        if f"({name})" in evidence
+    ]
+    gaps = []
+    plan = row["lab_plan"]
+    if plan not in {"N", "-"}:
+        if plan == "?":
+            gaps.append("applicability")
+        if not have_example:
+            gaps.append("example")
+        if not typed:
+            gaps.append("typed coverage")
+        if "local-readback" not in observations:
+            gaps.append("readback")
+        if any(name in observations for name in ("local-mismatch", "local-rejection")):
+            gaps.append("review negative evidence")
+        gaps.append("deployment qualification")
+    return grade, strict_plan, observations, gaps
+
+
+def build(csv_data):
+    fields = [
+        "platform",
+        "domain",
+        "feature",
+        "lab_plan",
+        "primary_case",
+        "typed_hardware_or_controller_cases",
+        "local_observations",
+        "evidence_lines",
+        "open_checks",
+        "lab_objective",
+    ]
+    table = io.StringIO()
+    writer = csv.writer(table, lineterminator="\n")
+    writer.writerow(fields)
+    plans = {}
+    stats = defaultdict(Counter)
+    rows = list(csv.DictReader(io.StringIO(csv_data)))
+    for row in rows:
+        platform = row["platform"]
+        if platform not in plans:
+            plans[platform] = json.loads(
+                (BASE / f"fixtures/hardware-baseline/{platform}.json").read_text()
+            )
+        grade, strict_plan, observations, gaps = classify(row, plans[platform])
+        code = row["lab_plan"]
+        writer.writerow(
+            (
+                platform,
+                row["domain"],
+                row["feature"],
+                code,
+                grade,
+                " ".join(strict_plan),
+                " ".join(observations),
+                row["virtual_evidence_lines"],
+                " / ".join(gaps),
+                PLANS[code],
+            )
+        )
+        bucket = stats[platform]
+        bucket["total"] += 1
+        if code in {"N", "-"}:
+            bucket["excluded"] += 1
+            continue
+        bucket.update([grade, *observations])
+        bucket["unresolved"] += int(code == "?")
+        bucket["negative"] += int("review negative evidence" in gaps)
+    lines = [
+        "# Deployment qualification gaps",
+        "",
+        "**Broad rollout remains unqualified.** Use this report to select tests for a specific deployment. No row certifies every command form, a product family or a release.",
+        "",
+        "[Open checks by platform and feature](gaps.csv) · [Case IDs](matrix.csv) · [Lab plan legend](README.md) · [Image, scope and source](virtual-evidence.psv) · [Live trial results](../lab/README.md)",
+        "",
+        "Each count is a platform and feature pair. The working set excludes only the N and – plans. It includes unresolved applicability and image exclusions so they stay visible. A virtual limitation leaves physical support open. The unresolved column overlaps the working set.",
+        "",
+        "| Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Negative history |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for p, b in [*stats.items(), ("Total", sum(stats.values(), Counter()))]:
+        label = p if p == "Total" else f"[{p}](platforms/{p}.md)"
+        n = b["total"] - b["excluded"]
+        if n != b["missing"] + b["native example"] + b["typed fragment"]:
+            raise ValueError("Mismatched primary case coverage")
+        lines.append(
+            f"| {label} | {n} | {b['unresolved']} | {b['missing']} | {b['native example']} | {b['typed fragment']} | {b['local-readback']} | {b['local-control-plane']} | {b['negative']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Missing, native only and typed example partition the working set. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "",
+            "Local columns overlap each other and the example counts. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
+            "",
+            "## Before using a target configuration",
+            "",
+            "1. Identify model, line card, release, license, controller version and role. Review every relevant unknown, exclusion and recorded failure.",
+            "2. Run [the private audit](../docs/audit.md) on sanitized representative full configurations. Compare the complete result, defaults, references, command order and any rejected stanzas. Stop if the intended configuration would lose data.",
+            "3. Check a supported lab image or device with a known recovery path. Save redacted input, preview, warnings, running and saved configuration, actual state after restart, negative cases and rollback evidence.",
+            "4. Test the intended behavior with peers and traffic. Include failure, scale and recovery. For [MACsec](../docs/macsec.md), verify key rollover, fail-closed behavior and counters on both physical ports without recording key material.",
+            "5. Require an independent review and a deployment-specific canary with explicit abort thresholds before wider use. This offline project does not authorize or carry out a rollout.",
+            "",
+            "Regenerate with `make inventory`. CI checks the exact generated files. Gaps represent missing evidence in these collections. A manual review must resolve deployment qualification for the chosen targets.",
+            "",
+        ]
+    )
+    return table.getvalue(), "\n".join(lines)
