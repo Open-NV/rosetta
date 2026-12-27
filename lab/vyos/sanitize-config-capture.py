@@ -48,7 +48,7 @@ PHASES: dict[str, dict[str, Any]] = {
         "fixture": "igp/candidate.set",
         "start": "ROSETTA_IGP_READBACK_START",
         "end": "ROSETTA_IGP_READBACK_END",
-        "count": 20,
+        "count": 21,
         "strict_prefixes": (
             "set protocols ",
             "set interfaces ethernet eth0 ",

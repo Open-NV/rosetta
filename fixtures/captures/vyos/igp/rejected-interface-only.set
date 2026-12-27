@@ -1,0 +1,20 @@
+set interfaces ethernet eth0 address 192.0.2.1/24
+set interfaces ethernet eth0 address 2001:db8:19::1/64
+set interfaces loopback lo address 192.0.2.19/32
+set interfaces loopback lo address 2001:db8:19::19/128
+set protocols bfd profile LAB-FAST interval transmit 300
+set protocols bfd profile LAB-FAST interval receive 300
+set protocols bfd profile LAB-FAST interval multiplier 3
+set protocols bfd peer 192.0.2.2 source address 192.0.2.1
+set protocols bfd peer 192.0.2.2 profile LAB-FAST
+set protocols bfd peer 2001:db8:19::2 source interface eth0
+set protocols bfd peer 2001:db8:19::2 profile LAB-FAST
+set protocols isis net 49.0001.1920.0000.2025.00
+set protocols isis level level-2
+set protocols isis metric-style wide
+set protocols isis interface eth0 circuit-type level-2-only
+set protocols isis interface eth0 metric 100
+set protocols isis interface eth0 passive
+set protocols isis interface lo circuit-type level-2-only
+set protocols isis interface lo metric 10
+set protocols isis interface lo passive

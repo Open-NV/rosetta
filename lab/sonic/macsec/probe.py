@@ -71,7 +71,7 @@ def compare_case(public, execute=command, directory="/dev/shm"):
 
 
 def run():
-    if os.environ.get("ROSETTA_SONIC_DISPOSABLE") != "isolated-config-db":
+    if os.environ.get("OPENNV_SONIC_DISPOSABLE") != "isolated-config-db":
         raise RuntimeError("Refusing direct host execution")
     redis = ("redis-cli", "-s", "/var/run/redis/redis.sock", "-n", "4")
     flags = []

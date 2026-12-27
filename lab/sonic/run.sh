@@ -495,7 +495,7 @@ PY_VERIFY
   verify_container_isolation "$cid" "$RUN_TOKEN"
   docker_call cp lab/sonic/macsec/probe.py "$cid:/tmp/macsec-probe.py"
   DOCKER_COMMAND_DEADLINE=160
-  bitmap="$(docker_call exec --env ROSETTA_SONIC_DISPOSABLE=isolated-config-db "$cid" timeout 145s python3 /tmp/macsec-probe.py)"
+  bitmap="$(docker_call exec --env OPENNV_SONIC_DISPOSABLE=isolated-config-db "$cid" timeout 145s python3 /tmp/macsec-probe.py)"
   [[ "$bitmap" =~ ^[01]{4}$ ]] || { echo 'Unexpected database probe result.' >&2; return 1; }
   python3 lab/sonic/macsec/report.py "$filename" "$bitmap" "$actual_sha" "$image_ref"
 }

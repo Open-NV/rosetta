@@ -159,7 +159,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | [local-readback 22](#source-22) · [documented 66](#source-66) · [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-static-routes) | [Vector 8](../../fixtures/typed/vyos.json#L1442) · [Strict 1](../../fixtures/research/vyos.json#L38) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | [Path](../schema/search.md#match-vyos-policy-based-routing) | [Inspect 1](../../fixtures/research/vyos.json#L192) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | [Path](../schema/search.md#match-vyos-ecmp-and-hashing) | [Strict 1](../../fixtures/research/vyos.json#L815) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | V | — | [Path](../schema/search.md#match-vyos-bfd) | [Strict 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
+| BFD | V | [local-rejection 388](#source-388) | [Path](../schema/search.md#match-vyos-bfd) | [Strict 1](../../fixtures/research/vyos.json#L115) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | V | — | [Path](../schema/search.md#match-vyos-rip-and-ripng) | [Inspect 1](../../fixtures/research/vyos.json#L479) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | - | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 216](#source-216) | [Path](../schema/search.md#match-vyos-ospfv2) | [Vector 6](../../fixtures/typed/vyos.json#L439) · [Strict 1](../../fixtures/research/vyos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
@@ -477,3 +477,9 @@ Eleven committed statements matched in the two-rule case. Quote locations were r
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 NAT trial 1](../../fixtures/captures/vyos/nat44/trial-1.json)
 
 TCP requests and replies passed for an explicitly masqueraded client, a second client routed without translation and inbound port 8443 translated to 2443. One guest and two isolated LANs. No hardware or scale claim.
+
+### Source 388
+
+**local-rejection** · [2026.12.24-0014-rolling IGP trial 1](../../fixtures/captures/vyos/igp/rejected-interface-only.set)
+
+All 20 commands reached commit. IPv6 BFD failed validation with only a source interface. The revised candidate adds a local address.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import parse, translate
+from opennv_rosetta import ConfigError, parse, translate
 from opennv_rosetta.vyos_paths import require_valid
 
 ROOT = Path(__file__).parents[2]
@@ -56,7 +56,7 @@ def test_igp_candidate_has_typed_roundtrip_and_pinned_paths():
     assert case["native"] + "\n" == candidate
     assert case["source"] == "https://docs.vyos.io/en/rolling/configuration/protocols/bfd.html"
     assert "passive level-2" in case["assumption"] and "BFD session state" in case["assumption"]
-    assert len(require_valid(candidate).commands) == 20
+    assert len(require_valid(candidate).commands) == 21
     assert all(line.startswith("set ") and line.isprintable() for line in candidate.splitlines())
     assert not any(
         token in candidate.lower() for token in ("password", "secret", "key ", "delete ", "run ")
@@ -68,6 +68,7 @@ def test_igp_candidate_has_typed_roundtrip_and_pinned_paths():
     peers = {row["peer"]: row for row in settings if row["kind"] == "peer-session"}
     assert set(peers) == {"192.0.2.2", "2001:db8:19::2"}
     assert peers["192.0.2.2"]["source-address"] == "192.0.2.1"
+    assert peers["2001:db8:19::2"]["source-address"] == "2001:db8:19::1"
     assert peers["2001:db8:19::2"]["source-interface"] == "eth0"
     assert all(row["profile-name"] == "LAB-FAST" for row in peers.values())
 
@@ -85,7 +86,7 @@ def test_igp_sanitizer_accepts_complete_scoped_readback(tmp_path):
     assert (capture / "running-readback.set").read_text(encoding="utf-8") == candidate
     provenance = json.loads((capture / "provenance.json").read_text(encoding="utf-8"))
     assert provenance["phase"] == "igp"
-    assert provenance["readback_statement_count"] == 20
+    assert provenance["readback_statement_count"] == 21
     assert provenance["bfd_session_state_asserted"] is False
     assert provenance["isis_adjacency_state_asserted"] is False
 
@@ -203,7 +204,7 @@ def test_igp_expect_runner_and_sanitizer(tmp_path, case):
     if passed:
         assert (capture / "running-readback.set").read_text(encoding="utf-8") == _candidate()
         provenance = json.loads((capture / "provenance.json").read_text(encoding="utf-8"))
-        assert provenance["readback_statement_count"] == 20
+        assert provenance["readback_statement_count"] == 21
     else:
         assert not capture.exists()
 
@@ -238,3 +239,22 @@ def test_shell_forwards_igp_to_the_configuration_runner():
     shell = (ROOT / "lab/vyos/run-container.sh").read_text()
     assert "policy|ospfv3|bgpcontrols|igp)" in shell
     assert 'run-vyos-config.exp "$iso" /scratch "$1"' in shell
+
+
+def test_igp_first_trial_is_path_valid_but_fails_ipv6_bfd_validation():
+    rejected = (FIXTURE / "rejected-interface-only.set").read_text()
+    assert len(require_valid(rejected).commands) == 20
+    assert rejected == _candidate().replace(
+        "set protocols bfd peer 2001:db8:19::2 source address 2001:db8:19::1\n", ""
+    )
+    with pytest.raises(ConfigError, match="source address"):
+        parse("vyos", rejected)
+
+
+def test_vyos_bfd_link_local_requires_source_address_and_interface():
+    base = "set protocols bfd peer fe80::2 source "
+    address = base + "address fe80::1\n"
+    with pytest.raises(ConfigError, match="source interface"):
+        parse("vyos", address)
+    model = parse("vyos", address + base + "interface eth0\n")
+    assert parse("vyos", translate("vyos", model)) == model

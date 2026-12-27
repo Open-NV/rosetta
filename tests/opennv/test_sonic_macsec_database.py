@@ -81,7 +81,17 @@ def test_runner_refuses_wrong_image_and_preserves_mismatch():
 
 
 def test_host_probe_is_disabled_by_default(monkeypatch):
-    monkeypatch.delenv("ROSETTA_SONIC_DISPOSABLE", raising=False)
+    monkeypatch.delenv("OPENNV_SONIC_DISPOSABLE", raising=False)
     monkeypatch.setattr(probe, "command", lambda *args: pytest.fail("unexpected host execution"))
     with pytest.raises(RuntimeError):
         probe.run()
+
+
+def test_separate_vs_capture_matches_the_four_public_cases():
+    from datetime import datetime, timezone
+
+    saved = json.loads((ROOT / "fixtures/captures/sonic/macsec/metadata.json").read_text())
+    assert datetime.fromisoformat(saved.pop("observed_utc")).tzinfo == timezone.utc
+    assert saved == report.report("1111", PLAN["artifact_sha256"], PLAN["image_config_id"])
+    assert "ROSETTA_SONIC_DISPOSABLE" not in (ROOT / "lab/sonic/run.sh").read_text()
+    assert "OPENNV_SONIC_DISPOSABLE=isolated-config-db" in (ROOT / "lab/sonic/run.sh").read_text()

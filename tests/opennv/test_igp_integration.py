@@ -131,6 +131,7 @@ def test_vyos_both_families_profile_controls_and_references():
 set protocols bfd peer 192.0.2.2 minimum-ttl 250
 set protocols bfd peer 192.0.2.2 source address 192.0.2.1
 set protocols bfd peer 192.0.2.2 profile DC
+set protocols bfd peer 2001:db8::2 source address 2001:db8::1
 set protocols bfd peer 2001:db8::2 source interface eth0
 set protocols bfd peer 2001:db8::2 passive
 set protocols bfd peer 2001:db8::2 shutdown

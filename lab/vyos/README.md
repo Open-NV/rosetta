@@ -78,7 +78,7 @@ TCG makes this noticeably slower than native virtualization. With the current Do
 
 ### BFD and IS-IS
 
-Run `./lab/vyos/run.sh igp` for the [20-statement candidate](../../fixtures/captures/vyos/igp/).
+Run `./lab/vyos/run.sh igp` for the [21-statement candidate](../../fixtures/captures/vyos/igp/).
 The runner checks an initial configuration, applies one candidate, commits and
 compares the stored commands. Missing or unexpected protocol and target-interface
 changes fail the test. An unchanged boot-generated hardware address stays private.

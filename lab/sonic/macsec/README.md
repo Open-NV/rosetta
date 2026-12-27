@@ -35,3 +35,12 @@ and been removed.
 
 No port is programmed. This probe cannot verify MKA, replay behavior,
 encryption, a physical link or hardware offload.
+
+## Observed result
+
+All [four metadata cases](../../../fixtures/captures/sonic/macsec/metadata.json)
+matched both tables on VS build `master.1318746-cbd805516`. These comparisons are
+separate from the 186 general database examples. An earlier launch stopped
+before running the probe when Apple's x86 translation runtime rejected an
+environment variable with the reserved `ROSETTA_` prefix. The isolation check
+now uses `OPENNV_SONIC_DISPOSABLE`.

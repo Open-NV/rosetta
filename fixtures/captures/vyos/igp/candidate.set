@@ -7,6 +7,7 @@ set protocols bfd profile LAB-FAST interval receive 300
 set protocols bfd profile LAB-FAST interval multiplier 3
 set protocols bfd peer 192.0.2.2 source address 192.0.2.1
 set protocols bfd peer 192.0.2.2 profile LAB-FAST
+set protocols bfd peer 2001:db8:19::2 source address 2001:db8:19::1
 set protocols bfd peer 2001:db8:19::2 source interface eth0
 set protocols bfd peer 2001:db8:19::2 profile LAB-FAST
 set protocols isis net 49.0001.1920.0000.2025.00

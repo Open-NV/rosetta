@@ -13,8 +13,11 @@ session. A protocol binding supplies no implicit timer values.
 | IOS XR | Interface IETF mode and IPv4 or IPv6 fast detection | Explicit mode and address families. Use `parse_xr_session` for an example ending in `commit`. |
 | VyOS | Named profiles and peer sessions | 10–60000 ms, multiplier 2–255. Peer options include source, VRF, profile, echo, passive, shutdown and multihop. |
 
-VyOS multihop requires a source address. IPv6 requires a source address or
-interface. This implementation declines multihop with direct echo settings.
+On VyOS, multihop and IPv6 peers require explicit source addresses.
+Link-local IPv6 peers also require a source interface. The
+[VyOS commit validator](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/protocols_bfd.py#L36-L47)
+enforces these constraints. Our [first IGP trial](../fixtures/captures/vyos/igp/)
+failed at commit despite every path being valid. This implementation declines multihop with direct echo settings.
 Use `check_references` to find missing profiles, source interfaces and VRFs.
 A standalone fragment can refer to objects defined in other files. Verify
 inherited settings on the chosen release before applying them.

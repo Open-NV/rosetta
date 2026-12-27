@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from ipaddress import ip_address
 
 from .model import ConfigError, ip
 from .ospfv3 import interface_name
@@ -157,8 +158,11 @@ def _vyos(row, kind, fields):
                 raise ConfigError("Multihop BFD needs a source address and excludes echo")
         elif "minimum-ttl" in row:
             raise ConfigError("Minimum TTL requires multihop BFD")
-        if ":" in peer and not source and not row.get("source-interface"):
-            raise ConfigError("IPv6 BFD peer requires a source")
+        if ":" in peer:
+            if not source:
+                raise ConfigError("IPv6 BFD peer requires a source address")
+            if ip_address(peer).is_link_local and not row.get("source-interface"):
+                raise ConfigError("Link-local IPv6 BFD peer requires a source interface")
     else:
         raise ConfigError("Unsupported VyOS BFD scope")
     if not fields or not fields <= allowed:

@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **110** have primary examples, **61** have strict offline cases and **89** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **110** have primary examples, **61** have strict offline cases and **90** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -246,7 +246,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | [local-readback 290](#source-290) · [local-readback 301](#source-301) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Inspect 2](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | - | — | — | — | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | — | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Inspect 2](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec policy | P | [local-readback 389](#source-389) | [Path](../schema/search.md#match-sonic-macsec-policy) | [Vector 1](../../fixtures/typed/sonic.json#L3) · [Inspect 2](../../fixtures/research/sonic.json#L87) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | ? | — | — | — | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | - | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
@@ -1347,3 +1347,9 @@ sonic-nat44-disabled-timeouts. Exact supplied rows and field types. No service o
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB](../../fixtures/captures/sonic/campaigns/sonic-nat-4/sonic-nat44-twice-id.json)
 
 sonic-nat44-twice-id. Exact supplied rows and field types. No service or forwarding evidence.
+
+### Source 389
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB MACsec metadata](../../fixtures/captures/sonic/macsec/metadata.json)
+
+Four independent profile and port comparisons matched inside VS with disposable fields. No validation by MKA, no forwarding, no hardware programming.

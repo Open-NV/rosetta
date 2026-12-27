@@ -25,6 +25,7 @@
             "profile": "vyos",
             "kind": "peer-session",
             "peer": "2001:db8:19::2",
+            "source-address": "2001:db8:19::1",
             "source-interface": "eth0",
             "profile-name": "LAB-FAST"
           }

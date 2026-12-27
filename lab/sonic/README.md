@@ -115,3 +115,10 @@ bash lab/sonic/run.sh export-campaign lab/sonic/campaign-nat-4.json
 
 The initial probe and eight subsequent runs total 186 distinct cases.
 184 matched exactly. The original two type mismatches are still recorded.
+
+## Separate MACsec storage check
+
+All four [profile and port comparisons](macsec/) passed using disposable
+fields created in the guest. These checks are separate from the 186 general
+database comparisons. The original placeholder fixtures remain excluded.
+No MKA daemon or forwarding plane was tested.
