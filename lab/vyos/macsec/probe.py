@@ -52,6 +52,9 @@ FAILURE_REASONS = frozenset(
         "warm_no_peer_tx",
         "warm_no_rx",
         "warm_no_reply",
+        "ping_loss",
+        "ping_summary",
+        "ping_command",
         "mka_timeout",
         "counter_read",
         "ping",
@@ -63,7 +66,7 @@ FAILURE_REASONS = frozenset(
 MAX_CONFIG_SECONDS = 150.0
 MKA_WAIT_SECONDS = 25.0
 PEER_LINK_WAIT_SECONDS = 20.0
-PING_TIMEOUT_SECONDS = 8.0
+PING_TIMEOUT_SECONDS = 8
 
 
 class ProbeFailure(Exception):
@@ -501,6 +504,35 @@ def _warm_path(runtime, peer_name: str) -> None:
     raise ProbeFailure("warm_no_reply")
 
 
+def _measure_path(runtime) -> tuple[int, int]:
+    """Use an integer iputils deadline and classify errors without output."""
+    ping_result = runtime.run(
+        [
+            "ping",
+            "-n",
+            "-I",
+            LOCAL_IF,
+            "-s",
+            "56",
+            "-c",
+            str(PING_COUNT),
+            "-W",
+            "1",
+            "-w",
+            str(PING_TIMEOUT_SECONDS - 1),
+            PEER_ADDR.split("/")[0],
+        ],
+        timeout=PING_TIMEOUT_SECONDS,
+    )
+    if ping_result.returncode != 0:
+        raise ProbeFailure("ping_loss" if ping_result.returncode == 1 else "ping_command")
+    try:
+        ping_tx, ping_rx = parse_ping(ping_result.stdout.decode("utf-8", errors="strict"))
+    except (AttributeError, UnicodeDecodeError, ValueError) as exc:
+        raise ProbeFailure("ping_summary") from exc
+    return ping_tx, ping_rx
+
+
 def probe(runtime=None) -> tuple[str, dict[str, int] | str]:
     runtime = runtime or GuestRuntime()
     peer_processes = []
@@ -519,30 +551,7 @@ def probe(runtime=None) -> tuple[str, dict[str, int] | str]:
         _warm_path(runtime, peer_name)
         local_before = _macsec_stats(runtime, LOCAL_IF)[1]
         peer_before = _macsec_stats(runtime, peer_name, PEER_NS)[1]
-        ping_result = runtime.run(
-            [
-                "ping",
-                "-n",
-                "-I",
-                LOCAL_IF,
-                "-s",
-                "56",
-                "-c",
-                str(PING_COUNT),
-                "-W",
-                "1",
-                "-w",
-                str(PING_TIMEOUT_SECONDS - 1),
-                "192.0.2.2",
-            ],
-            timeout=PING_TIMEOUT_SECONDS,
-        )
-        if ping_result.returncode != 0:
-            raise ProbeFailure("ping")
-        try:
-            ping_tx, ping_rx = parse_ping(ping_result.stdout.decode("utf-8", errors="strict"))
-        except (AttributeError, UnicodeDecodeError, ValueError) as exc:
-            raise ProbeFailure("ping") from exc
+        ping_tx, ping_rx = _measure_path(runtime)
         local_after = _macsec_stats(runtime, LOCAL_IF)[1]
         peer_after = _macsec_stats(runtime, peer_name, PEER_NS)[1]
         metrics = {

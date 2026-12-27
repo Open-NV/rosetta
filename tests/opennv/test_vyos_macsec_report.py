@@ -198,3 +198,12 @@ def test_seventh_trial_did_not_establish_encrypted_traffic():
     assert record["reason"] == "ping"
     assert record["last_step"] == "started" and record["status"] == "fail"
     assert "counters" not in record
+
+
+def test_eighth_trial_has_no_verified_counter_sample():
+    import json
+
+    record = json.loads((ROOT / "fixtures/captures/vyos/macsec/trial-8.json").read_text())
+    assert record["reason"] == "ping"
+    assert record["last_step"] == "started" and record["status"] == "fail"
+    assert "counters" not in record

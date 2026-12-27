@@ -125,6 +125,9 @@ def test_failure_enum_is_closed_and_fixed():
         "warm_no_peer_tx",
         "warm_no_rx",
         "warm_no_reply",
+        "ping_loss",
+        "ping_summary",
+        "ping_command",
         "mka_timeout",
         "counter_read",
         "ping",
@@ -241,3 +244,29 @@ def test_warmup_separate_from_three_packet_sample(monkeypatch, codes, local, pee
     else:
         probe._warm_path(runtime, "macsec1")
     assert len(calls) == len(codes)
+
+
+@pytest.mark.parametrize(
+    ("code", "output", "reason"),
+    [
+        (2, b"invalid deadline", "ping_command"),
+        (1, b"3 packets transmitted, 2 received, 33% packet loss", "ping_loss"),
+        (0, b"no summary", "ping_summary"),
+        (0, b"3 packets transmitted, 3 received, 0% packet loss", None),
+    ],
+)
+def test_measurement_passes_integer_deadline_and_distinguishes_errors(code, output, reason):
+    from types import SimpleNamespace
+
+    def run(args, timeout):
+        assert args[args.index("-w") + 1] == "7"
+        assert args[args.index("-c") + 1] == "3"
+        assert timeout == 8
+        return SimpleNamespace(returncode=code, stdout=output)
+
+    runtime = SimpleNamespace(run=run)
+    if reason:
+        with pytest.raises(probe.ProbeFailure, match=reason):
+            probe._measure_path(runtime)
+    else:
+        assert probe._measure_path(runtime) == (3, 3)
