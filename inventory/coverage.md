@@ -9,7 +9,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios | [139](../fixtures/typed/ios.json) | [173](../fixtures/research/ios.json) | 80 | 0 | 126 |
 | iosxe | [152](../fixtures/typed/iosxe.json) | [194](../fixtures/research/iosxe.json) | 74 | 0 | 139 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [120](../fixtures/research/iosxe_sdwan.json) | 79 | 0 | 69 |
-| nxos | [139](../fixtures/typed/nxos.json) | [204](../fixtures/research/nxos.json) | 83 | 0 | 129 |
+| nxos | [139](../fixtures/typed/nxos.json) | [207](../fixtures/research/nxos.json) | 83 | 0 | 132 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [188](../fixtures/research/iosxr.json) | 36 | 26 | 123 |
 | eos | [118](../fixtures/typed/eos.json) | [170](../fixtures/research/eos.json) | 54 | 0 | 135 |
 | sonic | [91](../fixtures/typed/sonic.json) | [172](../fixtures/research/sonic.json) | 94 | 0 | 99 |
@@ -725,6 +725,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-smart-license-offline-transport | licensing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/licensing/guide/cisco-nexus-nx-os-smart-licensing-using-policy-user-guide/m-configuring-slp.html) |
 | nxos-app-hosting-declaration | application-hosting | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-application-hosting.html) |
 | nxos-eigrp-ipv6-link | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) |
+| nxos-poap-perpetual | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-using-poap.html) |
+| nxos-dhcp-local-guest-relay | dhcp-relay | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html) |
+| nxos-srte-dynamic-pcep | sr-policy-and-pcep | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/label-switching/b-cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-93x.pdf#page=137) |
 
 ## iosxr
 

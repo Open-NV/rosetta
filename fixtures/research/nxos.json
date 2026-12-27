@@ -1426,5 +1426,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html",
     "assumption": "Nexus 9000 profile with EIGRP feature and IPv6 enabled separately. Verify instance tag, interface membership and peer address family.",
     "native": "interface Ethernet1/25\n ipv6 router eigrp CAMPUS6\n ipv6 passive-interface eigrp CAMPUS6\n"
+  },
+  {
+    "id": "nxos-poap-perpetual",
+    "feature": "zero-touch-provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fundamentals/cisco-nexus-9000-series-nx-os-fundamentals-configuration-guide-release-105x/m-using-poap.html",
+    "assumption": "Nexus 9000 NX-OS 10.5(x) POAP boot behavior. This persistent setting causes POAP to run on reload even when startup configuration exists. It does not configure a DHCP/TFTP/HTTPS service or include a script. Deployment requires a separately reviewed bootstrap environment. Confirm target-release behavior and deliberately remove with `no boot poap enable` if perpetual POAP is not intended.",
+    "native": "boot poap enable\n"
+  },
+  {
+    "id": "nxos-dhcp-local-guest-relay",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-dhcp.html",
+    "assumption": "NX-OS 10.6(2)+ device-side attachment to a DHCPv4 server hosted in Guest Shell or a host-mode Docker container. The fragment configures relay to the local server and does not configure a pool or run the server. Cisco limits this feature to Nexus 9000 Cloudscale ToR families FX2/FX3/GX/GX2/HX. Localhost relay is documented only on Nexus 9300, only one local server/VRF is supported, and vPC is unsupported. Verify exact SKU, server host mode, VRF and release.",
+    "native": "feature dhcp\ninterface Ethernet1/10\n no switchport\n ip address 198.51.100.1/24\n ip dhcp relay address localhost\n"
+  },
+  {
+    "id": "nxos-srte-dynamic-pcep",
+    "feature": "sr-policy-and-pcep",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/label-switching/b-cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-93x.pdf#page=137",
+    "assumption": "Nexus 9000 NX-OS 9.3(x) SR-TE PCEP client candidate. Cisco documents SR-TE ODN/policies and dynamic PCEP support beginning in 9.3(3) only on N9K-C9364C-GX, N9K-C9316D-GX and N9K-C93600CD-GX. The MPLS feature set and segment-routing prerequisites must already be satisfied. 192.0.2.1 and 192.0.2.2 are documentation-only source/PCE addresses. This candidate does not establish a PCE session or validate path installation.",
+    "native": "segment-routing\n traffic-engineering\n  encapsulation mpls source ipv4 192.0.2.1\n  pcc\n   source-address ipv4 192.0.2.1\n   pce-address ipv4 192.0.2.2 precedence 10\n  on-demand color 1001\n   candidate-paths\n    preference 100\n     dynamic\n      pcep\n"
   }
 ]

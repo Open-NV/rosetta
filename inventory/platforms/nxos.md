@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 215 feature families, **153** have primary examples, **56** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **155** have primary examples, **56** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -46,7 +46,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1431) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Inspect 1](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L1249) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-nxos-vrf-and-route-leaking) | [Vector 5](../../fixtures/typed/nxos.json#L1914) · [Strict 1](../../fixtures/research/nxos.json#L199) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | X | [excluded 15](#source-15) | — | — | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 1](../../fixtures/research/nxos.json#L80) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L2913) · [Strict 1](../../fixtures/research/nxos.json#L80) · [Inspect 1](../../fixtures/research/nxos.json#L1438) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | — | [Inspect 2](../../fixtures/research/nxos.json#L864) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-fhrp-hsrp) | [Vector 4](../../fixtures/typed/nxos.json#L1236) · [Strict 3](../../fixtures/research/nxos.json#L360) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
@@ -219,7 +219,7 @@ Example links open the first case in each group. Vector includes independent exp
 | L3VPN | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L521) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L528) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | — | [Path](../schema/search.md#match-nxos-srv6) | [Inspect 1](../../fixtures/research/nxos.json#L1368) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
-| SR policy and PCEP | P | — | [Path](../schema/search.md#match-nxos-sr-policy-and-pcep) | — | Color, binding SID, preference, segment lists, dynamic path and failover |
+| SR policy and PCEP | P | — | [Path](../schema/search.md#match-nxos-sr-policy-and-pcep) | [Inspect 1](../../fixtures/research/nxos.json#L1445) | Color, binding SID, preference, segment lists, dynamic path and failover |
 | Ethernet OAM | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L156) | CFM maintenance levels, MEP, CCM, Y.1731 delay, loss and faults |
 
 ## Overlay

@@ -10,12 +10,22 @@ from . import PLATFORMS, ConfigError, inspect, merge, parse, translate, validate
 from .audit import audit
 from .manager import audit_preview
 from .native import decode_json
+from .sonic_frr import check_ospf_template
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action", required=True)
-    for name in ("parse", "translate", "inspect", "audit", "audit-preview", "validate", "merge"):
+    for name in (
+        "parse",
+        "translate",
+        "inspect",
+        "audit",
+        "audit-preview",
+        "validate",
+        "merge",
+        "check-sonic-ospf",
+    ):
         cmd = commands.add_parser(name)
         if name in {"parse", "translate", "inspect", "audit"}:
             cmd.add_argument("platform", choices=PLATFORMS)
@@ -25,6 +35,12 @@ def main():
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
+        if args.action == "check-sonic-ospf":
+            result = check_ospf_template(text)
+            print(json.dumps(result, indent=2))
+            if not result["passed_known_checks"]:
+                raise SystemExit(1)
+            return
         if args.action in {"audit", "audit-preview"}:
             report = (
                 audit_preview(text)

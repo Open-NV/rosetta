@@ -141,7 +141,8 @@ CAMPAIGN = json.loads((ROOT / "lab/sonic/campaign-extra-20.json").read_text())
 SERVICES = json.loads((ROOT / "lab/sonic/campaign-services-37.json").read_text())
 ACCESS = json.loads((ROOT / "lab/sonic/campaign-access-36.json").read_text())
 RESEARCH = json.loads((ROOT / "lab/sonic/campaign-research-21.json").read_text())
-CAMPAIGNS = [(CAMPAIGN, 20, 2), (SERVICES, 37, 0), (ACCESS, 36, 0), (RESEARCH, 21, 0)]
+FRR = json.loads((ROOT / "lab/sonic/campaign-frr-26.json").read_text())
+CAMPAIGNS = [(FRR, 26, 0), (CAMPAIGN, 20, 2), (SERVICES, 37, 0), (ACCESS, 36, 0), (RESEARCH, 21, 0)]
 OBSERVED_TYPES = {
     "sonic-system-syslog": {"SYSLOG_SERVER:192.0.2.221:port": "514"},
     "sonic-system-lldp": {

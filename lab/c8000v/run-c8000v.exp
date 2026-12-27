@@ -174,12 +174,44 @@ checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
 
 # Emulated guests can take several minutes to construct the first running config.
 # Keep the overall container deadline. Issue only one query for each context.
-proc readback_section {command description expected} {
+proc readback_line {raw} {
+    # Permit terminal color styling only. Any other ESC sequence remains an
+    # error so cursor/control output cannot be mistaken for configuration.
+    regsub -all {\x1b\[[0-9;:]*m} $raw "" line
+    if {[string first "\033" $line] >= 0} {
+        return -code error "unsupported control sequence"
+    }
+    # IOS XE may pad display lines. Keep leading whitespace exact because it
+    # carries hierarchy in the running configuration.
+    regsub {[ \t]+$} $line "" line
+    return $line
+}
+
+proc readback_is_echo {line command} {
+    if {$line eq $command} { return 1 }
+    # Some serial paths include the privileged prompt before the echoed input.
+    if {[regexp {^[A-Za-z0-9_.-]+#(.*)$} $line -> suffix] && $suffix eq $command} {
+        return 1
+    }
+    return 0
+}
+
+proc readback_mismatch {description reason response_lines matched_lines required_lines echo_lines} {
+    puts stderr "C8000V stage: readback mismatch for $description: reason=$reason response_lines=$response_lines matched_lines=$matched_lines required_lines=$required_lines echo_lines=$echo_lines"
+    exit 1
+}
+
+proc readback_section {command description expected {separator ""} {footer ""}} {
     global matched_lines terms_prompt_pattern
     set timeout 300
     set seen {}
+    set separator_seen 0
+    set footer_seen 0
     set received 0
     set response_line_count 0
+    set echo_line_count 0
+    set required_line_count [llength $expected]
+    if {$footer ne ""} { incr required_line_count }
     puts stderr "C8000V stage: requesting $description"
     send -- "$command\r"
     expect {
@@ -192,43 +224,63 @@ proc readback_section {command description expected} {
             exit 1
         }
         -re {([^\r\n]*)[\r\n]+} {
-            set line $expect_out(1,string)
-            if {!$received && $line ne "" && ![string match "*show running-config*" $line]} {
+            if {[catch {readback_line $expect_out(1,string)} line]} {
+                readback_mismatch $description "unsupported-control-sequence" $response_line_count [llength $seen] [llength $expected] $echo_line_count
+            }
+            if {[readback_is_echo $line $command]} {
+                incr echo_line_count
+                exp_continue -continue_timer
+            }
+            if {$line eq ""} {
+                exp_continue -continue_timer
+            }
+            if {!$received} {
                 puts stderr "C8000V stage: received serial response for $description"
                 set received 1
             }
-            if {$line ne "" && ![string match "*show running-config*" $line]} {
-                incr response_line_count
-            }
-            if {[lsearch -exact $expected $line] >= 0} {
-                if {[lindex $expected [llength $seen]] ne $line} {
-                    puts stderr "Unexpected readback order or repeated line: $description"
-                    exit 1
+            incr response_line_count
+            # These are the only known IOS XE running-config preamble lines.
+            # They are metadata, not configuration evidence.
+            if {$line eq "Building configuration..." || [regexp {^Current configuration : [0-9]+ bytes$} $line]} {
+                if {[llength $seen]} {
+                    readback_mismatch $description "late-preamble-line" $response_line_count [llength $seen] $required_line_count $echo_line_count
                 }
+                exp_continue -continue_timer
+            }
+            if {$separator ne "" && $line eq $separator && [llength $seen] == 1 && !$separator_seen} {
+                set separator_seen 1
+                exp_continue -continue_timer
+            }
+            if {$footer ne "" && $line eq $footer && [llength $seen] == [llength $expected] && !$footer_seen} {
+                set footer_seen 1
+                exp_continue -continue_timer
+            }
+            set next_index [llength $seen]
+            if {$next_index < [llength $expected] && $line eq [lindex $expected $next_index]} {
                 lappend seen $line
-            } elseif {[llength $seen] && [regexp {^[a-zA-Z]} $line]} {
-                puts stderr "Unexpected context in readback: $description"
-                exit 1
+            } elseif {[lsearch -exact $expected $line] >= 0} {
+                readback_mismatch $description "repeated-or-out-of-order-line" $response_line_count [llength $seen] $required_line_count $echo_line_count
+            } else {
+                readback_mismatch $description "unexpected-response-line" $response_line_count [llength $seen] $required_line_count $echo_line_count
             }
             exp_continue -continue_timer
         }
-        -re {^ROSETTA-C8000V# *$} {
-            if {[llength $seen] != [llength $expected]} {
-                puts stderr "C8000V stage: readback incomplete for $description: response_lines=$response_line_count matched_lines=[llength $seen] required_lines=[llength $expected]"
-                puts stderr "IOS XE omitted a required running-config line: $description"
-                exit 1
+        -re {^(\x1b\[[0-9;:]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;:]*m)*$} {
+            if {[llength $seen] != [llength $expected] || ($footer ne "" && !$footer_seen)} {
+                readback_mismatch $description "incomplete-response" $response_line_count [llength $seen] $required_line_count $echo_line_count
             }
         }
         timeout { puts stderr "TIMED OUT confirming readback: $description"; exit 124 }
         eof { qemu_failure "running-config readback" }
     }
     lappend matched_lines {*}$seen
+    if {$footer_seen} { lappend matched_lines $footer }
     puts stderr "C8000V stage: readback confirmed $description"
 }
 
 puts stderr "C8000V stage: verifying actual running-config serial output"
 readback_section "show running-config | include hostname" "hostname" [list "hostname ROSETTA-C8000V"]
-readback_section "show running-config | section vrf definition LAB-RED" "VRF and IPv4 family" [list "vrf definition LAB-RED" " address-family ipv4"]
+readback_section "show running-config | section vrf definition LAB-RED" "VRF and IPv4 family" [list "vrf definition LAB-RED" " address-family ipv4"] " !" " exit-address-family"
 readback_section "show running-config | section interface Loopback101" "loopback and addresses" [list "interface Loopback101" " description LAB-ROSETTA-LOOPBACK" " ip address 192.0.2.101 255.255.255.255"]
 readback_section "show running-config | include ip route vrf LAB-RED" "VRF static route" [list "ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0"]
 

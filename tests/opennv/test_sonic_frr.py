@@ -143,3 +143,80 @@ def test_template_checker_retains_context_and_never_copies_unknown_values():
     assert check_render(case, "\n".join(crossed))["status"] == "mismatch"
     result = check_render(case, "\n".join(lines + ["unknown canary"]))
     assert result == {"status": "unrecognized", "line_count": 7}
+
+
+@pytest.mark.parametrize("case", SPEC["cases"])
+def test_template_risk_gate_distinguishes_observed_and_unresolved_cases(case):
+    from opennv_rosetta.sonic_frr import check_ospf_template
+
+    report = check_ospf_template(CASES[case]["native"])
+    assert report["template_revision"] == SPEC["revision"]
+    issue = {
+        "sonic-frr-vrf-isolation": "child-repeated-across-vrfs",
+        "sonic-frr-passive-false": "false-passive-rendered-enabled",
+        "sonic-frr-throttle": "spf-argument-order-needs-review",
+    }.get(case)
+    assert report["issues"] == ([issue] if issue else [])
+    assert report["passed_known_checks"] is (not issue)
+
+
+def test_cli_check_reports_no_private_values(tmp_path, capsys, monkeypatch):
+    import sys
+
+    from opennv_rosetta.cli import main
+
+    config = tmp_path / "input.json"
+    for key, rc in [("sonic-frr-router", 0), ("sonic-frr-vrf-isolation", 1)]:
+        data = json.loads(CASES[key]["native"])
+        data["OTHER"] = {"private-name": {"value": "private-value"}}
+        config.write_text(json.dumps(data))
+        monkeypatch.setattr(sys, "argv", ["rosetta", "check-sonic-ospf", str(config)])
+        if rc:
+            with pytest.raises(SystemExit) as error:
+                main()
+            assert error.value.code == rc
+        else:
+            main()
+        output = capsys.readouterr().out
+        assert "Vrf" not in output and "private" not in output and "192.0.2." not in output
+        report = json.loads(output)
+        assert report["unchecked_other_tables"] == 1
+        assert report["passed_known_checks"] == (not rc)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [{}, {"OTHER": {}}, {"OSPFV3_ROUTER": {}}, {"OSPFV2_ROUTER": {"default": {"wrong": "value"}}}],
+)
+def test_template_risk_gate_rejects_out_of_scope_inputs(data):
+    from opennv_rosetta.sonic_frr import check_ospf_template
+
+    with pytest.raises(ConfigError):
+        check_ospf_template(json.dumps(data))
+
+
+def test_observed_static_template_preserves_both_negative_cases():
+    report = json.loads((BASE / "fixtures/captures/sonic/templates/ospf-render.json").read_text())
+    assert report["revision"] == PLAN["source_revision"] == SPEC["revision"]
+    assert report["command"] == "sonic-cfggen -d -T /tmp/ospfd -t /tmp/ospfd/ospfd.conf.j2"
+    outputs = report["cases"]
+    assert outputs.keys() == SPEC["cases"].keys()
+    for case, result in outputs.items():
+        assert result == check_render(case, "\n".join(result["lines"]))
+    assert {k for k, r in outputs.items() if r["status"] != "match"} == {
+        "sonic-frr-vrf-isolation",
+        "sonic-frr-passive-false",
+    }
+    assert outputs["sonic-frr-passive-false"]["lines"] == [
+        "router ospf vrf default",
+        "ospf router-id 192.0.2.17",
+        "passive-interface default",
+    ]
+    commands = outputs["sonic-frr-vrf-isolation"]["lines"]
+    assert len(commands) == 8
+    assert {commands[0], commands[4]} == {"router ospf vrf VrfRed", "router ospf vrf VrfBlue"}
+    for index in (2, 6):
+        assert set(commands[index : index + 2]) == {
+            "network 198.51.100.0/24 area 0.0.0.1",
+            "network 203.0.113.0/24 area 0.0.0.2",
+        }

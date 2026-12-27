@@ -961,6 +961,12 @@
     "syntax_sha256": "daf82ddff832d69b181d81ebf6fdd435d6832f95bd74b57219e0cc40f74f38a1",
     "typed": null
   },
+  "nxos-dhcp-local-guest-relay": {
+    "native_sha256": "e2c35e2943d24a3cf5eb99299e2fefc8240f3c0bd978ed85ad1066b7a3c4b74c",
+    "statements": 5,
+    "syntax_sha256": "8bbbd94486e8c9fd2dd5c17ada5c7f3e5d0ac108defbd0e928bc96e5770eb2f4",
+    "typed": null
+  },
   "nxos-dhcp-relay": {
     "native_sha256": "3336ab93f819edef2cf576282688ff50d1d813195933a66488c1c4fa8b27ff0f",
     "statements": 3,
@@ -2359,6 +2365,12 @@
     "syntax_sha256": "322cb1a1c2863089fe2a605bfe00c91279ea69d6d599ed7e68e5b05213e94bee",
     "typed": null
   },
+  "nxos-poap-perpetual": {
+    "native_sha256": "baaade1a7925b8ffd3ed098cf8b6bf5136996e6ab17c211e79c056c2d99c4eca",
+    "statements": 1,
+    "syntax_sha256": "fc8a7f28f36f5ed3e93faca6f53cbb2b32dcc13977d77437baea21782a099458",
+    "typed": null
+  },
   "nxos-port-security": {
     "native_sha256": "5ccddacf6a2a96018221773d48d41590445af79efe91b8187a2b7ccc2dee1276",
     "statements": 6,
@@ -2627,6 +2639,12 @@
     "native_sha256": "3a8f1a895549e1f68e8c76493262600c901e8a604676f4bfcc62a8becf175f18",
     "statements": 1,
     "syntax_sha256": "c087ca36af1452240c1546009eca5bfa93807fc29bc7c668c662b52f59936c1e",
+    "typed": null
+  },
+  "nxos-srte-dynamic-pcep": {
+    "native_sha256": "53f7b296ba387f659a60a0c72332955b036073fba1fa1d48191669ab6441968e",
+    "statements": 11,
+    "syntax_sha256": "d58e7b3987a3e3723af44377f623e186e156b58a95cf0338139df00acc1ffd70",
     "typed": null
   },
   "nxos-srv6-locator": {

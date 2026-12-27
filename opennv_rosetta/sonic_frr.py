@@ -178,3 +178,52 @@ def render(data):
                 attrs[native] = str(value).lower() if type(value) is bool else str(value)
             db.setdefault(name, {})[key] = attrs
     return db
+
+
+def check_ospf_template(text: str) -> dict:
+    """Reject known hazards in the specific SONiC static OSPF template path.
+
+    This does not evaluate a daemon, dynamic updates, or other CONFIG_DB tables.
+    Return structural issue codes only, without copying VRFs or address values.
+    """
+    import json
+
+    from .model import ROOT
+    from .native import decode_json
+    from .parsers import parse
+
+    source = decode_json(text)
+    if not isinstance(source, dict):
+        raise ConfigError("Expected an OSPF CONFIG_DB object")
+    chosen = {name: value for name, value in source.items() if "OSPF" in name.upper()}
+    if not chosen or not all(name in TABLES and name.startswith("OSPFV2_") for name in chosen):
+        raise ConfigError("Expected only modeled OSPFv2 tables in the OSPF subset")
+    projection = parse("sonic", json.dumps(chosen))[ROOT]["routing"]["sonic-frr"]
+    routers = projection.get("sonic-ospf-router", [])
+    instances = {r["vrf"] for r in routers}
+    issues = set()
+    if not instances:
+        issues.add("missing-router")
+    for row in routers:
+        cfg = row["config"]
+        if cfg.get("passive-interface-default") is False:
+            issues.add("false-passive-rendered-enabled")
+        if "spf-throttle-delay" in cfg:
+            issues.add("spf-argument-order-needs-review")
+    for name in ("sonic-ospf-area", "sonic-ospf-network", "sonic-ospf-range", "sonic-ospf-passive"):
+        for row in projection.get(name, []):
+            # This template iterates every scoped child for every instance.
+            if row["vrf"] not in instances:
+                issues.add("unresolved-router")
+            if instances - {row["vrf"]}:
+                issues.add("child-repeated-across-vrfs")
+    for row in projection.get("sonic-ospf-link", []):
+        if row["config"].get("vrf-name", "default") != "default":
+            issues.add("interface-vrf-not-in-template")
+    return {
+        "template_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+        "checked_ospf_tables": len(chosen),
+        "unchecked_other_tables": len(source) - len(chosen),
+        "issues": sorted(issues),
+        "passed_known_checks": not issues,
+    }

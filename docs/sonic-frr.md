@@ -25,3 +25,14 @@ The [26 cases](../lab/sonic/campaign-frr-26.json) reference synthetic [source fr
 For a fresh, verified VS cache, run `bash lab/sonic/run.sh campaign lab/sonic/campaign-frr-26.json` from the checkout. It fetches seven upstream templates by immutable commit and verifies each SHA-256 before starting a single isolated container. For the twenty OSPF cases the runner also renders the database through the pinned OSPF template. The local `ospf-render.json` reports differences against [independent expectations](../lab/sonic/ospf-templates.json). Unexpected command text is withheld. Template mismatches produce a nonzero exit even when every database row matched.
 
 Two negative tests check whether the template interprets a false passive default by field presence and whether networks from two VRFs stay under the correct router. A third issue needs a live daemon comparison. The static template prints the three SPF fields in a different order from the dynamic handler's attribute list. Rosetta preserves each named value. Do not rely on timer ordering, VRF separation, protocol activation or routes without verifying the running daemon and real neighbors.
+
+## Observed template hazards and local check
+
+On VS `master.1318746-cbd805516`, all [26 CONFIG_DB cases](../fixtures/captures/sonic/campaigns/sonic-frr-26/manifest.json) matched exactly. The [separate static OSPF template comparison](../fixtures/captures/sonic/templates/ospf-render.json) matched 18 of 20. The upstream templates were loaded explicitly from the matching source revision. This does not establish which templates the distribution enables by default.
+
+| Input | Observed generated configuration | Consequence |
+|---|---|---|
+| `passive-interface-default` set to string `false` | Emitted `passive-interface default` | The rendered intent changes. Check effective peer activation |
+| One network each for VrfRed and VrfBlue | Both networks appeared under both router instances | The rendered VRF scopes diverge from the input. Neither route installation nor a forwarding leak was observed |
+
+Run `rosetta check-sonic-ospf config_db.json` before using this template. Exit 1 blocks the two known hazards and flags an unresolved SPF ordering difference, missing process references and unrepresented interface VRFs. Exit 2 indicates malformed or unsupported OSPF input. Exit 0 means the modeled OSPF subset passed these specific checks. The JSON result excludes device values and counts unrelated tables separately. The ordinary SONiC translator remains a CONFIG_DB converter. It reproduces the original database values, including the inputs that expose these template defects.

@@ -62,6 +62,15 @@ for n in range(4):
         elif scenario == "noise":
             print("NOTICE: REDACTME")
             print("noise hostname ROSETTA-C8000V")
+        elif scenario == "console_log":
+            print("*Dec 27 12:00:00.000: %SYS-5-CONFIG_I: configured from console")
+            print("hostname ROSETTA-C8000V")
+        elif scenario == "echo_only":
+            print("ROSETTA-C8000V#show running-config | include hostname")
+        elif scenario == "ansi_control":
+            print("\033[2Jhostname ROSETTA-C8000V")
+        elif scenario == "ansi_trailing":
+            print("\033[32mhostname ROSETTA-C8000V \t\033[0m")
         else:
             print("hostname ROSETTA-C8000V")
         if scenario == "repeated":
@@ -71,13 +80,41 @@ for n in range(4):
         if scenario == "wrong_context":
             print("interface Loopback101")
             parent = "interface Loopback102"
-        print(parent+"\n description LAB-ROSETTA-LOOPBACK\n ip address 192.0.2.101 255.255.255.255")
+        lines = [parent, " description LAB-ROSETTA-LOOPBACK", " ip address 192.0.2.101 255.255.255.255"]
+        if scenario == "ansi_trailing":
+            print("\n".join("\033[36m" + line + "  \033[0m" for line in lines))
+        elif scenario == "out_of_order":
+            print("\n".join([lines[1], lines[0], lines[2]]))
+        else:
+            print("\n".join(lines))
     elif "ip route" in command:
         if scenario != "missing":
             print("ip route vrf LAB-RED 198.51.100.0 255.255.255.0 Null0")
     else:
-        print("vrf definition LAB-RED\n address-family ipv4")
-print(state, end="", flush=True)
+        lines = ["vrf definition LAB-RED", " !", " address-family ipv4", " exit-address-family"]
+        if scenario == "vrf_no_separator":
+            lines = ["vrf definition LAB-RED", " address-family ipv4", " exit-address-family"]
+        elif scenario == "vrf_missing_footer":
+            lines = ["vrf definition LAB-RED", " !", " address-family ipv4"]
+        elif scenario == "vrf_footer_early":
+            lines = ["vrf definition LAB-RED", " exit-address-family", " address-family ipv4"]
+        elif scenario == "vrf_duplicate_footer":
+            lines = ["vrf definition LAB-RED", " !", " address-family ipv4", " exit-address-family", " exit-address-family"]
+        elif scenario == "vrf_other_family":
+            lines = ["vrf definition LAB-RED", " !", " address-family ipv4", " address-family ipv6", " exit-address-family"]
+        elif scenario == "vrf_extra_separator":
+            lines = ["vrf definition LAB-RED", " !", " !", " address-family ipv4", " exit-address-family"]
+        if scenario == "ansi_trailing":
+            print("\n".join("\033[33m" + line + " \t\033[0m" for line in lines))
+        else:
+            print("\n".join(lines))
+if scenario == "prompt_suffix":
+    print("noise ROSETTA-C8000V#", end="", flush=True)
+    sys.exit(8)
+if scenario == "ansi_trailing":
+    print("\033[32m" + state + "\033[0m", end="", flush=True)
+else:
+    print(state, end="", flush=True)
 """
 
 
@@ -95,6 +132,18 @@ print(state, end="", flush=True)
         ("noise", 1),
         ("repeated", 1),
         ("missing_hostname", 1),
+        ("console_log", 1),
+        ("echo_only", 1),
+        ("ansi_control", 1),
+        ("out_of_order", 1),
+        ("ansi_trailing", 0),
+        ("vrf_no_separator", 0),
+        ("vrf_missing_footer", 1),
+        ("vrf_footer_early", 1),
+        ("vrf_duplicate_footer", 1),
+        ("vrf_other_family", 1),
+        ("vrf_extra_separator", 1),
+        ("prompt_suffix", 1),
     ],
 )
 def test_fresh_console_responses(tmp_path, scenario, code):
@@ -117,8 +166,17 @@ def test_fresh_console_responses(tmp_path, scenario, code):
     assert "REDACTME" not in result.stdout + result.stderr
     assert capture.exists() == (code == 0)
     if scenario == "missing_hostname":
-        assert "response_lines=0 matched_lines=0 required_lines=1" in result.stderr
+        assert (
+            "reason=incomplete-response response_lines=0 matched_lines=0 required_lines=1"
+            in result.stderr
+        )
         assert "hostname ROSETTA-C8000V" not in result.stderr
+    if scenario in {"noise", "console_log", "ansi_control", "out_of_order", "echo_only"}:
+        assert "C8000V stage: readback mismatch" in result.stderr
+        assert "hostname ROSETTA-C8000V" not in result.stderr
+    if scenario == "echo_only":
+        assert "echo_lines=2" in result.stderr
+        assert "response_lines=0" in result.stderr
     if code == 0:
         evidence = capture.read_text()
         assert all(
@@ -128,8 +186,9 @@ def test_fresh_console_responses(tmp_path, scenario, code):
         observed = evidence.split("Matched lines from actual show running-config serial output:\n")[
             1
         ]
-        assert len(observed.splitlines()) == 7
+        assert len(observed.splitlines()) == 8
         assert "no shutdown" not in observed
         assert observed.count("interface Loopback101") == 1
         assert " address-family ipv4" in observed
+        assert " exit-address-family" in observed
         assert " description LAB-ROSETTA-LOOPBACK" in observed

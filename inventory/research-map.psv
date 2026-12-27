@@ -1397,3 +1397,6 @@ iosxr-eigrp-link-timers|EIGRP
 iosxe-sdwan-eigrp-service-dual-stack-tables|EIGRP
 sonic-acl-portchannel-binding|ACL bindings
 sonic-policer-bytes-sr-tcm-profile|Policing
+nxos-poap-perpetual|Zero-touch provisioning
+nxos-dhcp-local-guest-relay|DHCP relay
+nxos-srte-dynamic-pcep|SR policy and PCEP
