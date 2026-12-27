@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [83](../fixtures/typed/nxos.json) | [30](../fixtures/research/nxos.json) | 13 | 0 | 18 |
 | iosxr | [46](../fixtures/typed/iosxr.json) | [30](../fixtures/research/iosxr.json) | 0 | 8 | 19 |
 | eos | [56](../fixtures/typed/eos.json) | [31](../fixtures/research/eos.json) | 11 | 0 | 31 |
-| sonic | [33](../fixtures/typed/sonic.json) | [30](../fixtures/research/sonic.json) | 5 | 0 | 30 |
+| sonic | [66](../fixtures/typed/sonic.json) | [30](../fixtures/research/sonic.json) | 16 | 0 | 30 |
 | vyos | [29](../fixtures/typed/vyos.json) | [30](../fixtures/research/vyos.json) | 5 | 0 | 29 |
 
 ## ios
@@ -230,23 +230,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Case | Topic | Typed coverage | Reference |
 |---|---|---|---|
-| sonic-port-basic | port-admin | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
-| sonic-vlan-members | vlan-members | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-portchannel-lacp | portchannel-lacp | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-vlan-interface-ipv4 | vlan-interface | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-port-basic | port-admin | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/user-manual/SONiC-User-Manual.md) |
+| sonic-vlan-members | vlan-members | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-portchannel-lacp | portchannel-lacp | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-vlan-interface-ipv4 | vlan-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-routed-interface-ipv4 | routed-interface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-addresses | loopback | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-portchannel-address | portchannel-l3 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-portchannel-address | portchannel-l3 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-bgp-neighbor | bgp-neighbor | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
 | sonic-acl-table-rule | acl-rule | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
-| sonic-vrf | vrf | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-vlan-subinterface | vlan-subinterface | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-vrf | vrf | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-vlan-subinterface | vlan-subinterface | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-vxlan-tunnel | vxlan-tunnel | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
 | sonic-macsec-profile | macsec-profile | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md) |
-| sonic-static-route | static-route | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-static-route | static-route | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-interface-ipv6 | interface-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-vlan-ipv6 | vlan-ipv6 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
-| sonic-portchannel-l3-v6 | portchannel-ipv6 | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-vlan-ipv6 | vlan-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
+| sonic-portchannel-l3-v6 | portchannel-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-acl-ipv6 | acl-ipv6 | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) |
 | sonic-mirror-session | port-mirroring | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-loopback-v6 | loopback-ipv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
@@ -257,7 +257,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-bgp-peer-group | bgp-peer-group | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
 | sonic-bgp-ipv6-neighbor | bgp-ipv6-neighbor | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/mgmt/SONiC_Design_Doc_Unified_FRR_Mgmt_Interface.md) |
 | sonic-vxlan-evpn-vlan | vxlan-evpn-vlan | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/vxlan/EVPN/EVPN_VXLAN_HLD.md) |
-| sonic-port-breakout-doc-shape | port-breakout | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/dynamic-port-breakout/sonic-dynamic-port-breakout-HLD.md) |
+| sonic-port-breakout-doc-shape | port-breakout | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/dynamic-port-breakout/sonic-dynamic-port-breakout-HLD.md) |
 | sonic-qos-queue-map | qos-queue-map | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md) |
 | sonic-macsec-port-binding | macsec-port-binding | Inspect only | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md) |
 

@@ -6,6 +6,7 @@ import json
 import re
 from ipaddress import ip_interface, ip_network
 
+from . import sonic
 from .bgp import PEER_ACTIVATION, network_line, render_families
 from .instances import instances, render_vrf_routes
 from .macsec import lines as macsec_lines
@@ -206,8 +207,12 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing):
+def _sonic(system, interfaces, vlans, routing, vrfs, members):
     result = {}
+    for row in vrfs:
+        cfg = row["config"]
+        fields = {"vni": str(cfg["vni"])} if "vni" in cfg else {}
+        result.setdefault("VRF", {})[sonic.vrf_name(row["name"])] = fields
     if "hostname" in system:
         result["DEVICE_METADATA"] = {"localhost": {"hostname": system["hostname"]}}
     if "ntp-server" in system:
@@ -221,37 +226,25 @@ def _sonic(system, interfaces, vlans, routing):
     if "ntp-source-interface" in system:
         result["NTP"] = {"global": {"src_intf": system["ntp-source-interface"]}}
     for row in interfaces:
-        cfg = row["config"]
-        name = row["name"]
-        if not re.fullmatch("(Ethernet|Loopback)[0-9]+", name):
-            raise ConfigError("Unmapped SONiC port")
-        table = "LOOPBACK_INTERFACE" if name.startswith("Loopback") else "INTERFACE"
-        port = {}
-        if "macsec" in cfg:
-            port["macsec"] = cfg["macsec"]["policy"]
-        if "enabled" in cfg:
-            port["admin_status"] = "up" if cfg["enabled"] else "down"
-        for key in ("description", "mtu"):
-            if key in cfg:
-                port[key] = str(cfg[key])
-        if port or (len(cfg) == 1 and table == "INTERFACE"):
-            result.setdefault("PORT", {})[name] = port
-        if "address" in cfg or "vrf" in cfg or table == "LOOPBACK_INTERFACE":
-            entries = result.setdefault(table, {})
-            entries[name] = {"vrf_name": cfg["vrf"]} if "vrf" in cfg else {}
-            for addr in cfg.get("address", []):
-                entries[f"{name}|{addr}"] = {}
+        sonic.write_interface(result, row)
     for row in vlans:
         vid = str(row["vlan-id"])
         vlan = {"vlanid": vid}
         if "name" in row["config"]:
             vlan["alias"] = row["config"]["name"]
+        if "enabled" in row["config"]:
+            vlan["admin_status"] = "up" if row["config"]["enabled"] else "down"
         result.setdefault("VLAN", {})["Vlan" + vid] = vlan
+    for row in members:
+        key = f"Vlan{row['vlan-id']}|{row['interface']}"
+        result.setdefault("VLAN_MEMBER", {})[key] = {"tagging_mode": row["tagging-mode"]}
     for route in routing.get("static-route", []):
         routes = result.setdefault("STATIC_ROUTE", {})
         if route["prefix"] in routes:
             raise ConfigError("Multipath SONiC routes are outside this profile")
         routes[route["prefix"]] = {"nexthop": route["next-hop"]}
+        if "outgoing-interface" in route:
+            routes[route["prefix"]]["ifname"] = route["outgoing-interface"]
     if bgp := routing.get("bgp"):
         cfg = bgp["config"]
         fields = {"local_asn": str(cfg["local-as"])}
@@ -290,9 +283,7 @@ def translate(platform, candidate):
         raise ConfigError("Target requires separate MACsec key provisioning")
     vrfs = device.get("network-instances", {}).get("network-instance", [])
     if platform == "sonic":
-        if vrfs:
-            raise ConfigError("SONiC VRF table mapping is required")
-        result = _sonic(*args)
+        result = _sonic(*args, vrfs, device.get("vlans", {}).get("member", []))
     elif platform == "vyos":
         result = "".join(line + "\n" for line in instances("vyos", vrfs)) + _vyos(*args)
     else:

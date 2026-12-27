@@ -1,11 +1,20 @@
 import hashlib
+import importlib.util
 import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parents[2]
 FIXTURES = ROOT / "fixtures" / "research" / "sonic.json"
 CAPTURES = ROOT / "fixtures" / "captures" / "sonic"
+READBACK_MODULE = ROOT / "lab" / "sonic" / "verify_readback.py"
+
+_SPEC = importlib.util.spec_from_file_location("verify_readback", READBACK_MODULE)
+assert _SPEC is not None and _SPEC.loader is not None
+_READBACK = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_READBACK)
 
 
 def _fixture_payloads():
@@ -47,6 +56,12 @@ def test_each_capture_matches_fixture_and_every_actual_readback_field():
         assert capture["case_id"] == fixture_id
         assert capture["status"] == "passed"
         assert capture["artifact"]["sha256"] == digest
+        assert capture["artifact"]["config_id"] == manifest["config_id"]
+        assert capture["artifact"]["build_label"] == manifest["build_label"]
+        assert capture["input_sha256"] == case["input_sha256"]
+        assert capture["provenance"]["source_revision"].startswith(
+            manifest["build_label"].split("-")[-1]
+        )
         assert capture["input_sha256"] == hashlib.sha256(staged_bytes).hexdigest()
         assert capture["expected_config"] == expected
         assert capture["sanitized_readback_config"] == expected
@@ -70,3 +85,54 @@ def test_actual_acl_roundtrips_are_included_and_macsec_is_excluded():
 
     assert {"sonic-acl-table-rule", "sonic-acl-ipv6"} <= ids
     assert not any("macsec" in fixture_id for fixture_id in ids)
+
+
+@pytest.mark.parametrize(
+    ("expected_value", "actual_value"),
+    [(True, 1), (False, 0), (1, 1.0)],
+)
+def test_readback_requires_strict_json_scalar_types(expected_value, actual_value):
+    expected = {"PORT": {"Ethernet0": {"admin_status": expected_value}}}
+    actual = {"PORT": {"Ethernet0": {"admin_status": actual_value}}}
+
+    assert _READBACK.compare(expected, actual) == ["PORT:Ethernet0:admin_status:unequal"]
+
+
+def test_readback_distinguishes_missing_row_from_empty_row():
+    expected = {"PORTCHANNEL_MEMBER": {"PortChannel10|Ethernet0": {}}}
+
+    assert _READBACK.compare(expected, {"PORTCHANNEL_MEMBER": {}}) == [
+        "PORTCHANNEL_MEMBER:PortChannel10|Ethernet0:missing-row"
+    ]
+    assert _READBACK.compare(expected, expected) == []
+
+
+def test_readback_allows_extra_rows_and_fields_outside_provided_fields():
+    expected = {"PORT": {"Ethernet0": {"admin_status": "up"}}}
+    actual = {
+        "PORT": {
+            "Ethernet0": {"admin_status": "up", "mtu": "9100"},
+            "Ethernet4": {"admin_status": "down"},
+        },
+        "DEVICE_METADATA": {"localhost": {"hwsku": "synthetic"}},
+    }
+
+    assert _READBACK.compare(expected, actual) == []
+
+
+@pytest.mark.parametrize(
+    ("expected", "actual", "issue"),
+    [
+        ([], {}, "expected:invalid-config"),
+        ({}, [], "actual:invalid-config"),
+        ({"PORT": []}, {}, "expected:invalid-table"),
+        ({"PORT": {"Ethernet0": []}}, {"PORT": {}}, "PORT:invalid-row"),
+        (
+            {"PORT": {"Ethernet0": {"admin_status": "up"}}},
+            {"PORT": {"Ethernet0": []}},
+            "PORT:Ethernet0:invalid-row",
+        ),
+    ],
+)
+def test_readback_rejects_invalid_shapes_without_raising(expected, actual, issue):
+    assert _READBACK.compare(expected, actual) == [issue]

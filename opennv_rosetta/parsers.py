@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass, field
 from ipaddress import ip_interface
 
+from . import sonic
 from .bgp import PEER_ACTIVATION, family_header, network_prefix
 from .instances import declaration
 from .macsec import parse_binding, policy_header, policy_setting
@@ -46,6 +47,7 @@ class Projection:
     routes: list = field(default_factory=list)
     bgp: dict = field(default_factory=dict)
     peers: dict = field(default_factory=dict)
+    members: list = field(default_factory=list)
     families: dict = field(default_factory=dict)
 
     def family(self, name):
@@ -127,6 +129,8 @@ class Projection:
         ]:
             if items:
                 device[parent] = {key: [{leaf: k, "config": v} for k, v in items.items()]}
+        if self.members:
+            device.setdefault("vlans", {})["member"] = self.members
         if self.routes:
             device["routing"] = {"static-route": self.routes}
         if self.scoped_routes:
@@ -436,26 +440,22 @@ class Projection:
             self.ntp(key, **options)
         elif table == "NTP" and key == "global" and set(fields) == {"src_intf"}:
             assign(self.system, "ntp-source-interface", fields["src_intf"])
-        elif (
-            table == "PORT"
-            and re.fullmatch("Ethernet[0-9]+", key)
-            and set(fields) <= {"description", "mtu", "admin_status", "macsec"}
-        ):
+        elif table in {"PORT", "PORTCHANNEL"}:
             cfg = self.interface(key)
-            for name, val in fields.items():
-                if name == "macsec":
-                    assign(cfg, "macsec", {"policy": val})
-                elif name == "admin_status":
-                    if val not in ("up", "down"):
-                        raise ConfigError("Invalid port state")
-                    assign(cfg, "enabled", val == "up")
-                else:
-                    assign(cfg, name, number(val) if name == "mtu" else val)
-        elif table in {"INTERFACE", "LOOPBACK_INTERFACE"}:
+            for k, v in sonic.port_config(table, key, fields).items():
+                assign(cfg, k, v)
+        elif table == "PORTCHANNEL_MEMBER" and not fields:
+            channel, port = sonic.aggregate_member(key)
+            assign(self.interface(port), "aggregate-id", channel)
+        elif table == "VLAN_MEMBER":
+            self.members.append(sonic.vlan_member(key, fields))
+        elif table == "VRF" and set(fields) <= {"vni"}:
+            cfg = self.instances.setdefault(sonic.vrf_name(key), {"name": key})
+            if "vni" in fields:
+                assign(cfg, "vni", number(fields["vni"]))
+        elif table in sonic.L3_TABLES:
             name, sep, addr = key.partition("|")
-            if not re.fullmatch(
-                "Ethernet[0-9]+" if table == "INTERFACE" else "Loopback[0-9]+", name
-            ):
+            if sonic.interface_table(name) != table:
                 return False
             if sep and not fields and "/" in addr:
                 append(self.interface(name), "address", ip(addr, "interface"))
@@ -465,15 +465,25 @@ class Projection:
                 self.interface(name)
             else:
                 return False
-        elif table == "VLAN" and set(fields) in ({"vlanid"}, {"vlanid", "alias"}):
+        elif (
+            table == "VLAN"
+            and "vlanid" in fields
+            and set(fields) <= {"vlanid", "alias", "admin_status"}
+        ):
             vid = fields["vlanid"]
             if key != f"Vlan{number(vid)}":
                 raise ConfigError("Mismatched SONiC VLAN key")
             cfg = self.vlan(vid)
             if "alias" in fields:
                 assign(cfg, "name", fields["alias"])
-        elif table == "STATIC_ROUTE" and set(fields) == {"nexthop"}:
+            if "admin_status" in fields:
+                assign(cfg, "enabled", sonic.enabled(fields["admin_status"]))
+        elif (
+            table == "STATIC_ROUTE" and "nexthop" in fields and set(fields) <= {"nexthop", "ifname"}
+        ):
             self.route(key, fields["nexthop"])
+            if "ifname" in fields:
+                assign(self.routes[-1], "outgoing-interface", fields["ifname"])
         elif (
             table == "BGP_GLOBALS"
             and key == "default"

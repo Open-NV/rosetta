@@ -18,6 +18,9 @@ VECTOR_FEATURE = {
     "description": "Ethernet identity",
     "enabled": "Administrative state",
     "mtu": "Frame size",
+    "speed": "Port speed and duplex",
+    "fec": "Optics and PHY",
+    "lanes": "Breakout and lanes",
     "vrf": "VRF and route leaking",
     "access": "Access VLAN",
     "vlan": "VLAN database",
@@ -39,7 +42,13 @@ def typed_feature(case):
     if vector.startswith("address-"):
         interface = case["expected"]["opennv-rosetta:device"]["interfaces"]["interface"][0]
         return "IPv6 addressing" if ":" in interface["config"]["address"][0] else "IPv4 addressing"
-    if vector == "bundle-on":
+    if vector.startswith("logical-"):
+        return ["SVI and IRB", "Port aggregation", "802.1Q subinterfaces", "802.1Q subinterfaces"][
+            int(vector.split("-")[1])
+        ]
+    if vector.startswith("membership-"):
+        return "Access VLAN" if vector == "membership-untagged" else "Trunk VLANs"
+    if vector.startswith("bundle-minimum-") or vector in {"bundle-on", "bundle-member"}:
         return "Port aggregation"
     return VECTOR_FEATURE[vector.split("-")[0]]
 

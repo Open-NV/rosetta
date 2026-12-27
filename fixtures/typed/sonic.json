@@ -21,6 +21,644 @@
     }
   },
   {
+    "id": "speed-1000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"1000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 1000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "speed-25000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"25000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 25000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "speed-100000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"100000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 100000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "speed-400000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"400000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 400000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "speed-800000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"800000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 800000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "speed-1600000",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"speed\": \"1600000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "speed-mbps": 1600000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fec-rs",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"fec\": \"rs\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "fec": "rs"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fec-fc",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"fec\": \"fc\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "fec": "fc"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fec-auto",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"fec\": \"auto\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "fec": "auto"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fec-none",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"fec\": \"none\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "fec": "none"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "lanes-dual",
+    "native": "{\n  \"PORT\": {\n    \"Ethernet0\": {\n      \"alias\": \"Eth1/1\",\n      \"index\": \"0\",\n      \"lanes\": \"0,1\",\n      \"speed\": \"50000\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "port-index": 0,
+                "alias": "Eth1/1",
+                "lanes": "0,1",
+                "speed-mbps": 50000
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-vni-0",
+    "native": "{\n  \"VRF\": {\n    \"Vrf_A\": {\n      \"vni\": \"0\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "Vrf_A",
+              "config": {
+                "name": "Vrf_A",
+                "vni": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-vni-1",
+    "native": "{\n  \"VRF\": {\n    \"Vrf_A\": {\n      \"vni\": \"1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "Vrf_A",
+              "config": {
+                "name": "Vrf_A",
+                "vni": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-vni-4096",
+    "native": "{\n  \"VRF\": {\n    \"Vrf_A\": {\n      \"vni\": \"4096\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "Vrf_A",
+              "config": {
+                "name": "Vrf_A",
+                "vni": 4096
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vrf-vni-16777215",
+    "native": "{\n  \"VRF\": {\n    \"Vrf_A\": {\n      \"vni\": \"16777215\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "Vrf_A",
+              "config": {
+                "name": "Vrf_A",
+                "vni": 16777215
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "membership-tagged",
+    "native": "{\n  \"VLAN_MEMBER\": {\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"tagged\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "vlan-id": 20,
+              "interface": "Ethernet0",
+              "tagging-mode": "tagged"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "membership-untagged",
+    "native": "{\n  \"VLAN_MEMBER\": {\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"untagged\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "vlan-id": 20,
+              "interface": "Ethernet0",
+              "tagging-mode": "untagged"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "membership-priority_tagged",
+    "native": "{\n  \"VLAN_MEMBER\": {\n    \"Vlan20|Ethernet0\": {\n      \"tagging_mode\": \"priority_tagged\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "member": [
+            {
+              "vlan-id": 20,
+              "interface": "Ethernet0",
+              "tagging-mode": "priority_tagged"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vlan-state-True",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan4094\": {\n      \"admin_status\": \"up\",\n      \"vlanid\": \"4094\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 4094,
+              "config": {
+                "vlan-id": 4094,
+                "enabled": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "vlan-state-False",
+    "native": "{\n  \"VLAN\": {\n    \"Vlan4094\": {\n      \"admin_status\": \"down\",\n      \"vlanid\": \"4094\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "vlans": {
+          "vlan": [
+            {
+              "vlan-id": 4094,
+              "config": {
+                "vlan-id": 4094,
+                "enabled": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-0-v4",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan23\": {},\n    \"Vlan23|192.0.2.1/31\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan23",
+              "config": {
+                "name": "Vlan23",
+                "address": [
+                  "192.0.2.1/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-0-v6",
+    "native": "{\n  \"VLAN_INTERFACE\": {\n    \"Vlan23\": {},\n    \"Vlan23|2001:db8::1/127\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Vlan23",
+              "config": {
+                "name": "Vlan23",
+                "address": [
+                  "2001:db8::1/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-1-v4",
+    "native": "{\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel0001\": {},\n    \"PortChannel0001|192.0.2.1/31\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel0001",
+              "config": {
+                "name": "PortChannel0001",
+                "address": [
+                  "192.0.2.1/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-1-v6",
+    "native": "{\n  \"PORTCHANNEL_INTERFACE\": {\n    \"PortChannel0001\": {},\n    \"PortChannel0001|2001:db8::1/127\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel0001",
+              "config": {
+                "name": "PortChannel0001",
+                "address": [
+                  "2001:db8::1/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-2-v4",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.4094\": {},\n    \"Ethernet8.4094|192.0.2.1/31\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8.4094",
+              "config": {
+                "name": "Ethernet8.4094",
+                "address": [
+                  "192.0.2.1/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-2-v6",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.4094\": {},\n    \"Ethernet8.4094|2001:db8::1/127\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet8.4094",
+              "config": {
+                "name": "Ethernet8.4094",
+                "address": [
+                  "2001:db8::1/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-3-v4",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel1.123\": {},\n    \"PortChannel1.123|192.0.2.1/31\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel1.123",
+              "config": {
+                "name": "PortChannel1.123",
+                "address": [
+                  "192.0.2.1/31"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "logical-3-v6",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel1.123\": {},\n    \"PortChannel1.123|2001:db8::1/127\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel1.123",
+              "config": {
+                "name": "PortChannel1.123",
+                "address": [
+                  "2001:db8::1/127"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-member",
+    "native": "{\n  \"PORTCHANNEL_MEMBER\": {\n    \"PortChannel123|Ethernet0\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet0",
+              "config": {
+                "name": "Ethernet0",
+                "aggregate-id": "PortChannel123"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-minimum-1",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"min_links\": \"1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel10",
+              "config": {
+                "name": "PortChannel10",
+                "min-links": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-minimum-2",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"min_links\": \"2\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel10",
+              "config": {
+                "name": "PortChannel10",
+                "min-links": 2
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bundle-minimum-1024",
+    "native": "{\n  \"PORTCHANNEL\": {\n    \"PortChannel10\": {\n      \"min_links\": \"1024\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "PortChannel10",
+              "config": {
+                "name": "PortChannel10",
+                "min-links": 1024
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "static-ifname",
+    "native": "{\n  \"STATIC_ROUTE\": {\n    \"203.0.113.0/24\": {\n      \"ifname\": \"Ethernet0\",\n      \"nexthop\": \"192.0.2.1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "static-route": [
+            {
+              "prefix": "203.0.113.0/24",
+              "next-hop": "192.0.2.1",
+              "outgoing-interface": "Ethernet0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "hostname-edge-01",
     "native": "{\n  \"DEVICE_METADATA\": {\n    \"localhost\": {\n      \"hostname\": \"edge-01\"\n    }\n  }\n}\n",
     "expected": {

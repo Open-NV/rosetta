@@ -93,6 +93,7 @@ module opennv-rosetta {
             type enumeration { enum ipv4; enum ipv6; }
             ordered-by user;
           }
+          leaf vni { type uint32 { range "0..16777215"; } }
           leaf table { type uint32 { range "1..4294967295"; } }
         }
       }
@@ -107,6 +108,17 @@ module opennv-rosetta {
           leaf enabled { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }
           leaf vrf { type identifier; }
+          leaf speed-mbps { type uint32 { range "1..1600000"; } }
+          leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }
+          leaf min-links { type uint16 { range "1..1024"; } }
+          leaf aggregate-id {
+            type identifier;
+            must "not(../channel-group)";
+            description "Configured aggregate reference without inferring an LACP mode.";
+          }
+          leaf port-index { type uint16; }
+          leaf lanes { type string { length "1..128"; pattern '[0-9]+(,[0-9]+)*'; } }
+          leaf alias { type string { length "1..128"; } }
           leaf routed { type boolean; }
           leaf-list address { type prefix; ordered-by user; }
           container macsec {
@@ -140,12 +152,22 @@ module opennv-rosetta {
       }
     }
     container vlans {
+      list member {
+        key "vlan-id interface";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf interface { type identifier; }
+        leaf tagging-mode {
+          type enumeration { enum untagged; enum tagged; enum priority_tagged; }
+          mandatory true;
+        }
+      }
       list vlan {
         key "vlan-id";
         leaf vlan-id { type leafref { path "../config/vlan-id"; } }
         container config {
           leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
           leaf name { type identifier; }
+          leaf enabled { type boolean; }
         }
       }
     }
@@ -161,6 +183,7 @@ module opennv-rosetta {
         key "prefix next-hop";
         leaf prefix { type prefix; }
         leaf next-hop { type ip-literal; }
+        leaf outgoing-interface { type identifier; }
       }
       container bgp {
         presence "A single default-instance BGP process.";

@@ -126,6 +126,96 @@ def vectors(platform):
                 {},
                 macsec={"policy": "LAB-ONE", "access-control": "should-secure"},
             )
+    if platform == "sonic":
+        for speed in [1000, 25000, 100000, 400000, 800000, 1600000]:
+            yield iface(
+                f"speed-{speed}",
+                "",
+                "",
+                {"PORT": {port: {"speed": str(speed)}}},
+                **{"speed-mbps": speed},
+            )
+        for fec in ("rs", "fc", "auto", "none"):
+            yield iface(f"fec-{fec}", "", "", {"PORT": {port: {"fec": fec}}}, fec=fec)
+        yield iface(
+            "lanes-dual",
+            "",
+            "",
+            {"PORT": {port: {"index": "0", "alias": "Eth1/1", "lanes": "0,1", "speed": "50000"}}},
+            **{"port-index": 0, "alias": "Eth1/1", "lanes": "0,1", "speed-mbps": 50000},
+        )
+        for vni in [0, 1, 4096, 16777215]:
+            name = "Vrf_A"
+            yield case(
+                "vrf-vni-" + str(vni),
+                {"VRF": {name: {"vni": str(vni)}}},
+                **{
+                    "network-instances": {
+                        "network-instance": [{"name": name, "config": {"name": name, "vni": vni}}]
+                    }
+                },
+            )
+        for tag in ["tagged", "untagged", "priority_tagged"]:
+            yield case(
+                "membership-" + tag,
+                {"VLAN_MEMBER": {"Vlan20|Ethernet0": {"tagging_mode": tag}}},
+                vlans={"member": [{"vlan-id": 20, "interface": "Ethernet0", "tagging-mode": tag}]},
+            )
+        for state in (True, False):
+            yield case(
+                f"vlan-state-{state}",
+                {
+                    "VLAN": {
+                        "Vlan4094": {"vlanid": "4094", "admin_status": "up" if state else "down"}
+                    }
+                },
+                vlans={"vlan": [{"vlan-id": 4094, "config": {"vlan-id": 4094, "enabled": state}}]},
+            )
+        for i, (table, name) in enumerate(
+            [
+                ("VLAN_INTERFACE", "Vlan23"),
+                ("PORTCHANNEL_INTERFACE", "PortChannel0001"),
+                ("VLAN_SUB_INTERFACE", "Ethernet8.4094"),
+                ("VLAN_SUB_INTERFACE", "PortChannel1.123"),
+            ]
+        ):
+            for addr in ["192.0.2.1/31", "2001:db8::1/127"]:
+                yield case(
+                    f"logical-{i}-v{6 if ':' in addr else 4}",
+                    {table: {name: {}, name + "|" + addr: {}}},
+                    interfaces={
+                        "interface": [{"name": name, "config": {"name": name, "address": [addr]}}]
+                    },
+                )
+        yield iface(
+            "bundle-member",
+            "",
+            "",
+            {"PORTCHANNEL_MEMBER": {"PortChannel123|Ethernet0": {}}},
+            **{"aggregate-id": "PortChannel123"},
+        )
+        for minimum in (1, 2, 1024):
+            name = "PortChannel10"
+            yield case(
+                f"bundle-minimum-{minimum}",
+                {"PORTCHANNEL": {name: {"min_links": str(minimum)}}},
+                interfaces={
+                    "interface": [{"name": name, "config": {"name": name, "min-links": minimum}}]
+                },
+            )
+        yield case(
+            "static-ifname",
+            {"STATIC_ROUTE": {"203.0.113.0/24": {"nexthop": "192.0.2.1", "ifname": "Ethernet0"}}},
+            routing={
+                "static-route": [
+                    {
+                        "prefix": "203.0.113.0/24",
+                        "next-hop": "192.0.2.1",
+                        "outgoing-interface": "Ethernet0",
+                    }
+                ]
+            },
+        )
     for name in ("edge-01", "SITE2", "a9"):
         yield case(
             "hostname-" + name,

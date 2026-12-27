@@ -15,7 +15,21 @@
     "native_sha256": "a24c8be2170000bfb186ae734732459a8f1f2720ba695e68b4624ef6368588dc",
     "statements": 1,
     "syntax_sha256": "4d9b9764dbe3c68f7efb772de8c79c2cbe926660f9f1b7313b817be7271cdb34",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "fec": "rs",
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-hw-pfc-watchdog": {
     "native_sha256": "372c3437a1f27537a26f1e04b562d5cff6514adcd346a6b3fb119c9f11100e6e",
@@ -27,7 +41,21 @@
     "native_sha256": "b917424c0b08446ce67d4863e645bbf42dec6d0cf69a0e8699e740573912a167",
     "statements": 1,
     "syntax_sha256": "26bc85d486e1752d0572a3133515efe4410fd671398c7a72c5c8889fc557fb50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet4",
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-hw-scheduler-profile": {
     "native_sha256": "7e9276fe347d8b204e86d20f6b9834b9da3e425b4e42774fa9804923a22ad662",

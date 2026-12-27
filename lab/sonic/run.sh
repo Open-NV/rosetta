@@ -1,0 +1,467 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ARTIFACT_URL='https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz'
+ARTIFACT_NAME='docker-sonic-vs.gz'
+LAB_NAME='opennv-rosetta-lab'
+CACHE_ROOT="${ROSETTA_CACHE_DIR:-${HOME}/Library/Caches/opennv-rosetta}"
+ARTIFACT_PATH="${CACHE_ROOT}/${ARTIFACT_NAME}"
+CHECKSUM_PATH="${ARTIFACT_PATH}.sha256"
+IMAGE_PATH="${CACHE_ROOT}/sonic-image.ref"
+CONTAINER_PATH="${CACHE_ROOT}/sonic-container.id"
+DOCKER_COMMAND_DEADLINE="${DOCKER_COMMAND_DEADLINE:-30}"
+OWNED_CONTAINER_ID=''
+RUN_TOKEN="$(date +%s)-$$-${RANDOM}"
+
+usage() {
+  cat <<'EOF'
+Usage: lab/sonic/run.sh COMMAND
+
+Commands:
+  fetch    GET the upstream VS image into the user cache and record SHA-256
+  inspect  verify cache SHA-256 and list the gzip tar members without execution
+  load     load the cached archive into Docker and save its image reference
+  start    create and start the named isolated container
+  db-start start local Redis for CONFIG_DB probes
+  apply ID clear CONFIG_DB, apply one fixture and compare every provided field
+  probe [ID ...] create an isolated container, roundtrip fixtures, always clean up
+  status   show only the recorded, owned container ID
+  cleanup  stop/remove only the recorded container ID after ownership verification
+  help     print this help
+
+Optional environment:
+  ROSETTA_CACHE_DIR  Override the cache root (default ~/Library/Caches/opennv-rosetta)
+  DOCKER_COMMAND_DEADLINE  Seconds per Docker CLI call (default 30)
+  PROBE_DOCKER_DEADLINE  Seconds per Docker CLI call during probe (default 20)
+  PROBE_CLEANUP_DEADLINE  Seconds allowed for owned-container cleanup (default 60)
+EOF
+}
+
+need_cmd() {
+  command -v "$1" >/dev/null 2>&1 || { echo "Required command not found: $1" >&2; exit 1; }
+}
+
+container_identity() {
+  local cid="$1" expected_run="${2:-}" label name run
+  [[ "$cid" =~ ^[a-f0-9]{12,64}$ ]] || return 1
+  label="$(docker_call inspect --format '{{ index .Config.Labels "opennv.rosetta.owner" }}' "$cid")" || return 1
+  name="$(docker_call inspect --format '{{.Name}}' "$cid")" || return 1
+  [[ "$label" == 'lab-sonic' && "$name" == "/${LAB_NAME}" ]] || return 1
+  if [[ -n "$expected_run" ]]; then
+    run="$(docker_call inspect --format '{{ index .Config.Labels "opennv.rosetta.run" }}' "$cid")" || return 1
+    [[ "$run" == "$expected_run" ]] || return 1
+  fi
+  return 0
+}
+
+verify_container_isolation() {
+  local cid="$1" expected_run="$2" network ports binds mounts privileged cpus memory memory_swap
+  container_identity "$cid" "$expected_run" || return 1
+  network="$(docker_call inspect --format '{{.HostConfig.NetworkMode}}' "$cid")" || return 1
+  ports="$(docker_call inspect --format '{{json .HostConfig.PortBindings}}' "$cid")" || return 1
+  binds="$(docker_call inspect --format '{{json .HostConfig.Binds}}' "$cid")" || return 1
+  mounts="$(docker_call inspect --format '{{json .Mounts}}' "$cid")" || return 1
+  privileged="$(docker_call inspect --format '{{.HostConfig.Privileged}}' "$cid")" || return 1
+  cpus="$(docker_call inspect --format '{{.HostConfig.NanoCpus}}' "$cid")" || return 1
+  memory="$(docker_call inspect --format '{{.HostConfig.Memory}}' "$cid")" || return 1
+  memory_swap="$(docker_call inspect --format '{{.HostConfig.MemorySwap}}' "$cid")" || return 1
+  [[ "$network" == 'none' && ( "$ports" == 'null' || "$ports" == '{}' ) ]] || return 1
+  [[ ( "$binds" == 'null' || "$binds" == '[]' ) && "$mounts" == '[]' ]] || return 1
+  [[ "$privileged" == 'false' ]] || return 1
+  [[ "$cpus" == '1000000000' && "$memory" == '3221225472' && "$memory_swap" == '3221225472' ]]
+}
+
+docker_call() {
+  python3 - "$DOCKER_COMMAND_DEADLINE" "$@" <<'PY_DEADLINE'
+import subprocess
+import sys
+
+seconds = float(sys.argv[1])
+command = ["docker", *sys.argv[2:]]
+try:
+    completed = subprocess.run(command, check=False, timeout=seconds)
+except subprocess.TimeoutExpired:
+    print("Docker command exceeded its deadline.", file=sys.stderr)
+    raise SystemExit(124)
+raise SystemExit(completed.returncode)
+PY_DEADLINE
+}
+
+verify_cache() {
+  [[ -f "$ARTIFACT_PATH" && -f "$CHECKSUM_PATH" ]] || {
+    echo "Cached artifact or SHA-256 file is missing; run fetch first." >&2; exit 1;
+  }
+  local actual expected
+  actual="$(shasum -a 256 "$ARTIFACT_PATH" | awk '{print $1}')"
+  expected="$(awk 'NR == 1 {print $1}' "$CHECKSUM_PATH")"
+  [[ "$actual" == "$expected" ]] || {
+    echo "SHA-256 mismatch for $ARTIFACT_PATH" >&2; exit 1;
+  }
+  printf '%s  %s\n' "$actual" "$ARTIFACT_NAME"
+}
+
+fetch() {
+  need_cmd curl
+  need_cmd shasum
+  mkdir -p "$CACHE_ROOT"
+  if [[ -f "$ARTIFACT_PATH" && -f "$CHECKSUM_PATH" ]]; then
+    verify_cache
+    echo "Verified cached artifact: $ARTIFACT_PATH"
+    return
+  fi
+  local temp_path temp_sum
+  temp_path="$(mktemp "${CACHE_ROOT}/.${ARTIFACT_NAME}.XXXXXX")"
+  temp_sum="${temp_path}.sha256"
+  trap 'rm -f "$temp_path" "$temp_sum"' RETURN
+  local http_status
+  http_status="$(curl --silent --show-error --fail --location --retry 2 --output "$temp_path" --write-out '%{http_code}' "$ARTIFACT_URL")"
+  [[ "$http_status" == '200' ]] || { echo "Expected HTTP 200, received $http_status" >&2; exit 1; }
+  local digest
+  digest="$(shasum -a 256 "$temp_path" | awk '{print $1}')"
+  printf '%s  %s\n' "$digest" "$ARTIFACT_NAME" > "$temp_sum"
+  mv "$temp_path" "$ARTIFACT_PATH"
+  mv "$temp_sum" "$CHECKSUM_PATH"
+  verify_cache
+  echo "Fetched and cached artifact: $ARTIFACT_PATH"
+}
+
+inspect_archive() {
+  need_cmd gzip
+  need_cmd tar
+  verify_cache
+  gzip -t "$ARTIFACT_PATH"
+  echo 'Archive members (inspection only):'
+  local listing_path
+  listing_path="${CACHE_ROOT}/sonic-archive-members.txt"
+  gzip -dc "$ARTIFACT_PATH" | tar -tf - > "$listing_path"
+  sed -n '1,80p' "$listing_path"
+}
+
+load_image() {
+  need_cmd docker
+  verify_cache
+  local metadata expected_id tag_list image_ref existing_id existing_count=0 tag_count=0
+  metadata="$(python3 - "$ARTIFACT_PATH" <<'PY_IMAGE_META'
+import hashlib
+import json
+import sys
+import tarfile
+
+try:
+    with tarfile.open(sys.argv[1], mode="r:gz") as archive:
+        manifest = json.load(archive.extractfile("manifest.json"))
+        if len(manifest)!=1:
+            raise SystemExit("Expected a single VS image.")
+        rows = []
+        for image in manifest:
+            config = archive.extractfile(image["Config"]).read()
+            image_id = "sha256:" + hashlib.sha256(config).hexdigest()
+            rows.append({"id": image_id, "tags": image.get("RepoTags") or []})
+    print(json.dumps(rows))
+except (OSError, KeyError, TypeError, ValueError, tarfile.TarError):
+    raise SystemExit("Could not inspect cached image metadata.")
+PY_IMAGE_META
+  )" || { echo 'Could not inspect cached image metadata.' >&2; exit 1; }
+  expected_id="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])[0]["id"])' "$metadata")"
+  tag_list="$(python3 -c 'import json,sys; print("\n".join(json.loads(sys.argv[1])[0]["tags"]))' "$metadata")"
+  if [[ -n "$tag_list" ]]; then
+    local -a image_tags
+    while IFS= read -r image_ref; do [[ -n "$image_ref" ]] && image_tags+=("$image_ref"); done <<< "$tag_list"
+    for image_ref in "${image_tags[@]}"; do
+      if existing_id="$(docker_call image inspect --format '{{.Id}}' "$image_ref" 2>/dev/null)"; then
+        [[ "$existing_id" == "$expected_id" ]] || {
+          echo 'Image tag already exists with a different image; refusing to overwrite it.' >&2
+          exit 1
+        }
+        existing_count=$((existing_count + 1))
+      fi
+      tag_count=$((tag_count + 1))
+    done
+    if [[ "$existing_count" -eq "$tag_count" ]]; then
+      printf '%s\n' "$expected_id" > "$IMAGE_PATH"
+      echo 'Identical tagged image already present; skipped load.'
+      return
+    fi
+  else
+    if docker_call image inspect --format '{{.Id}}' "$expected_id" >/dev/null 2>&1; then
+      printf '%s\n' "$expected_id" > "$IMAGE_PATH"
+      echo 'Identical image already present by digest; skipped load.'
+      return
+    fi
+  fi
+  local load_output
+  load_output="$(docker load --input "$ARTIFACT_PATH")"
+  printf '%s\n' "$load_output"
+  image_ref="$(printf '%s\n' "$load_output" | sed -nE 's/^Loaded image: (.+)$/\1/p' | tail -1)"
+  if [[ -z "$image_ref" ]]; then
+    image_ref="$(printf '%s\n' "$load_output" | sed -nE 's/^Loaded image ID: (.+)$/\1/p' | tail -1)"
+  fi
+  [[ -n "$image_ref" ]] || { echo 'Could not determine loaded image reference.' >&2; exit 1; }
+  existing_id="$(docker_call image inspect --format '{{.Id}}' "$image_ref")" || {
+    echo 'Loaded image reference could not be verified.' >&2
+    exit 1
+  }
+  [[ "$existing_id" == "$expected_id" ]] || {
+    echo 'Loaded image digest differs from the archive config; refusing to record it.' >&2
+    exit 1
+  }
+  printf '%s\n' "$expected_id" > "$IMAGE_PATH"
+}
+
+start_container() {
+  need_cmd docker
+  [[ -f "$IMAGE_PATH" ]] || { echo 'Image reference missing; load the image first.' >&2; exit 1; }
+  local conflict image_ref cid
+  conflict="$(docker_call ps --all --filter "name=^/${LAB_NAME}$" --format '{{.ID}}')"
+  [[ -z "$conflict" ]] || { echo "Container name conflict (${LAB_NAME}); refusing to reuse or remove it." >&2; exit 1; }
+  image_ref="$(cat "$IMAGE_PATH")"
+  [[ "$image_ref" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo 'Missing immutable image ID. Repeat the load step.' >&2; exit 1; }
+  cid="$(docker_call create --pull never --name "$LAB_NAME" --label opennv.rosetta.owner=lab-sonic --label "opennv.rosetta.run=${RUN_TOKEN}" --network none --cpus 1 --memory 3g --memory-swap 3g "$image_ref")"
+  OWNED_CONTAINER_ID="$cid"
+  printf '%s\n' "$cid" > "$CONTAINER_PATH"
+  if ! verify_container_isolation "$cid" "$RUN_TOKEN"; then
+    echo 'Created container failed ownership or isolation checks; removing only this run ID.' >&2
+    cleanup_owned_id "$cid" "$RUN_TOKEN" || true
+    return 1
+  fi
+  if ! docker_call start "$cid"; then
+    echo 'Could not start the owned container; removing only this run ID.' >&2
+    cleanup_owned_id "$cid" "$RUN_TOKEN" || true
+    return 1
+  fi
+  printf 'Started owned container ID: %s\n' "$cid"
+}
+
+require_running_container() {
+  need_cmd docker
+  local cid state
+  cid="$(owned_container_id)"
+  state="$(docker_call inspect --format '{{.State.Status}}' "$cid")"
+  [[ "$state" == 'running' ]] || { echo "Owned container is not running (state: $state)." >&2; exit 1; }
+  printf '%s\n' "$cid"
+}
+
+db_start() {
+  local DOCKER_COMMAND_DEADLINE=10
+  local cid attempt ready_deadline=$((SECONDS + ${SONIC_REDIS_READY_TIMEOUT:-30}))
+  cid="$(require_running_container)"
+  docker_call exec "$cid" bash -lc 'supervisorctl status redis-server | grep -q RUNNING || supervisorctl start redis-server'
+  DOCKER_COMMAND_DEADLINE=3
+  for attempt in {1..30}; do
+    if (( SECONDS >= ready_deadline )); then break; fi
+    if docker_call exec "$cid" redis-cli -s /var/run/redis/redis.sock -n 4 PING 2>/dev/null | grep -q PONG; then
+      echo 'Redis CONFIG_DB is ready on the local socket (database 4).'
+      return
+    fi
+    sleep 1
+  done
+  echo 'Redis CONFIG_DB did not become ready on the local socket.' >&2
+  exit 1
+}
+
+apply_fixture() {
+  local fixture_id="$1" cid payload container_path readback_path result_path
+  [[ -n "$fixture_id" ]] || { echo 'Specify a SONiC fixture ID.' >&2; exit 2; }
+  [[ "$fixture_id" =~ ^sonic-[a-z0-9-]+$ ]] || { echo 'Invalid SONiC fixture ID.' >&2; return 2; }
+  cid="$(require_running_container)"
+  payload="${CACHE_ROOT}/${fixture_id}.json"
+  container_path="/tmp/rosetta-${fixture_id}.json"
+  readback_path="${CACHE_ROOT}/${fixture_id}.readback.json"
+  result_path="${CACHE_ROOT}/${fixture_id}.result.json"
+  if ! python3 - "$fixture_id" "$payload" <<'PY_EXTRACT'
+import json
+import sys
+from pathlib import Path
+fixture_id, output_path = sys.argv[1:]
+rows = json.loads(Path('fixtures/research/sonic.json').read_text())
+row = next((item for item in rows if item['id'] == fixture_id), None)
+if row is None:
+    raise SystemExit(f'Unknown fixture ID: {fixture_id}')
+config = json.loads(row['native'])
+if any('macsec' in table.lower() for table in config):
+    raise SystemExit('MACsec fixtures contain placeholders and are excluded from automated apply.')
+Path(output_path).write_text(json.dumps(config, indent=2) + '\n')
+print('Tables:', ', '.join(config))
+PY_EXTRACT
+  then
+    write_case_failure "$fixture_id" "$result_path" fixture-extraction-failed
+    return 1
+  fi
+  if ! docker_call exec "$cid" redis-cli -s /var/run/redis/redis.sock -n 4 FLUSHDB >/dev/null; then
+    write_case_failure "$fixture_id" "$result_path" database-reset-failed
+    return 1
+  fi
+  if ! docker_call exec "$cid" redis-cli -s /var/run/redis/redis.sock -n 4 SET CONFIG_DB_INITIALIZED 1 >/dev/null; then
+    write_case_failure "$fixture_id" "$result_path" database-init-marker-failed
+    return 1
+  fi
+  if ! docker_call cp "$payload" "$cid:$container_path" >/dev/null; then
+    write_case_failure "$fixture_id" "$result_path" fixture-stage-failed
+    return 1
+  fi
+  if ! docker_call exec "$cid" timeout 30s sonic-cfggen -j "$container_path" --write-to-db; then
+    write_case_failure "$fixture_id" "$result_path" configgen-write-failed
+    return 1
+  fi
+  if ! docker_call exec "$cid" timeout 30s sonic-cfggen -d --print-data > "$readback_path"; then
+    write_case_failure "$fixture_id" "$result_path" configgen-readback-failed
+    return 1
+  fi
+  python3 lab/sonic/verify_readback.py "$fixture_id" "$payload" "$readback_path" "$result_path"
+}
+
+write_case_failure() {
+  local fixture_id="$1" result_path="$2" stage="$3"
+  python3 - "$fixture_id" "$result_path" "$stage" <<'PY_FAILURE'
+import json
+import sys
+from pathlib import Path
+fixture_id, result_path, stage = sys.argv[1:]
+Path(result_path).write_text(json.dumps({
+    'fixture_id': fixture_id,
+    'status': 'failed',
+    'provided_fields': None,
+    'issues': [stage],
+    'comparison': 'not-reached',
+}, indent=2) + '\n')
+print(f'{fixture_id}: failed at {stage}; result saved.')
+PY_FAILURE
+}
+
+owned_container_id() {
+  [[ -s "$CONTAINER_PATH" ]] || { echo 'No recorded owned container ID.' >&2; exit 1; }
+  local cid
+  cid="$(cat "$CONTAINER_PATH")"
+  container_identity "$cid" || {
+    echo 'Recorded container does not match the owned lab label and exact name; refusing action.' >&2
+    exit 1
+  }
+  printf '%s\n' "$cid"
+}
+
+cleanup_owned_id() {
+  local cid="$1" expected_run="${2:-}" running
+  [[ -n "$cid" ]] || { echo 'Cleanup received no container ID.' >&2; return 1; }
+  container_identity "$cid" "$expected_run" || {
+    echo 'Cleanup ownership check failed; leaving the container untouched.' >&2
+    return 1
+  }
+  running="$(docker_call inspect --format '{{.State.Running}}' "$cid" 2>/dev/null)" || return 1
+  if [[ "$running" == 'true' ]]; then docker_call stop --time 20 "$cid" >/dev/null || return 1; fi
+  docker_call rm "$cid" >/dev/null || return 1
+  rm -f "$CONTAINER_PATH"
+  [[ "$OWNED_CONTAINER_ID" != "$cid" ]] || OWNED_CONTAINER_ID=''
+}
+
+probe_cleanup() {
+  local result=$?
+  trap - EXIT INT TERM HUP QUIT
+  DOCKER_COMMAND_DEADLINE="${PROBE_CLEANUP_DEADLINE:-60}"
+  local cid="$OWNED_CONTAINER_ID"
+  if [[ -z "$cid" ]]; then
+    cid="$(docker_call ps --all --filter "name=^/${LAB_NAME}$" --filter 'label=opennv.rosetta.owner=lab-sonic' --filter "label=opennv.rosetta.run=${RUN_TOKEN}" --format '{{.ID}}' 2>/dev/null || true)"
+  fi
+  if [[ -n "$cid" ]] && ! cleanup_owned_id "$cid" "$RUN_TOKEN"; then
+    echo 'Automatic cleanup failed; the recorded ID is retained for explicit cleanup.' >&2
+    [[ "$result" -ne 0 ]] || result=1
+  fi
+  exit "$result"
+}
+
+probe() {
+  local -a fixtures
+  local fixture fixture_arg fixture_list fixture_count=0
+  if [[ "$#" -eq 1 ]]; then
+    fixture_list="$(python3 - <<'PY_SAFE_FIXTURES'
+import json
+from pathlib import Path
+for row in json.loads(Path('fixtures/research/sonic.json').read_text()):
+    config = json.loads(row['native'])
+    if any('macsec' in table.lower() for table in config):
+        continue
+    print(row['id'])
+PY_SAFE_FIXTURES
+    )"
+    [[ -n "$fixture_list" ]] || { echo 'No safe SONiC fixtures are available.' >&2; exit 2; }
+    fixtures=( $fixture_list )
+    fixture_count="$(printf '%s\n' "$fixture_list" | wc -l | tr -d ' ')"
+  else
+    shift
+    for fixture_arg in "$@"; do
+      if [[ "$fixture_arg" == *$'\n'* ]]; then
+        while IFS= read -r fixture; do
+          if [[ -n "$fixture" ]]; then
+            fixtures+=("$fixture")
+            fixture_count=$((fixture_count + 1))
+          fi
+        done <<< "$fixture_arg"
+      else
+        fixtures+=("$fixture_arg")
+        fixture_count=$((fixture_count + 1))
+      fi
+    done
+  fi
+  [[ "$fixture_count" -gt 0 ]] || { echo 'Specify at least one SONiC fixture ID.' >&2; exit 2; }
+  for fixture in "${fixtures[@]}"; do
+    [[ "$fixture" =~ ^sonic-[a-z0-9-]+$ ]] || { echo 'Invalid SONiC fixture ID.' >&2; exit 2; }
+  done
+  DOCKER_COMMAND_DEADLINE="${PROBE_DOCKER_DEADLINE:-20}"
+  trap probe_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  trap 'exit 131' QUIT
+  start_container
+  db_start
+  local failures=0
+  local -a results=()
+  for fixture in "${fixtures[@]}"; do
+    if apply_fixture "$fixture"; then
+      results+=("$fixture:passed")
+    else
+      results+=("$fixture:failed")
+      failures=$((failures + 1))
+    fi
+  done
+  python3 - "$CACHE_ROOT" "${results[@]}" <<'PY_SUMMARY'
+import json
+import sys
+from pathlib import Path
+root = Path(sys.argv[1])
+cases = []
+for item in sys.argv[2:]:
+    fixture_id, status = item.rsplit(':', 1)
+    cases.append({'fixture_id': fixture_id, 'status': status,
+                  'result_file': f'{fixture_id}.result.json'})
+report = {'cases': cases, 'passed': sum(c['status'] == 'passed' for c in cases),
+          'failed': sum(c['status'] == 'failed' for c in cases)}
+(root / 'sonic-probe-summary.json').write_text(json.dumps(report, indent=2) + '\n')
+print(f"Saved per-case reports and sonic-probe-summary.json ({report['passed']} passed, {report['failed']} failed).")
+PY_SUMMARY
+  [[ "$failures" -eq 0 ]] || return 1
+  echo 'Probe complete; EXIT trap will remove the owned container by ID.'
+}
+
+command_name="${1:-help}"
+case "$command_name" in
+  fetch) fetch ;;
+  inspect) inspect_archive ;;
+  load) load_image ;;
+  start) start_container ;;
+  db-start) db_start ;;
+  apply) shift; apply_fixture "${1:-}" ;;
+  probe) probe "$@" ;;
+  status)
+    need_cmd docker
+    cid="$(owned_container_id)"
+    docker_call inspect --format 'ID={{.Id}} State={{.State.Status}} Name={{.Name}}' "$cid"
+    ;;
+  cleanup)
+    need_cmd docker
+    cid="$(owned_container_id)"
+    cleanup_owned_id "$cid"
+    rm -f "$CONTAINER_PATH"
+    ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

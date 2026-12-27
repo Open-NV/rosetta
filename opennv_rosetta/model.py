@@ -88,8 +88,20 @@ def validate(candidate):
                 raise ConfigError("Duplicate routing table ID")
             tables.add(cfg["table"])
 
+    untagged = set()
+    for member in device.get("vlans", {}).get("member", []):
+        if member["tagging-mode"] == "untagged":
+            if member["interface"] in untagged:
+                raise ConfigError("Multiple untagged VLANs on one interface")
+            untagged.add(member["interface"])
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
+        if "alias" in cfg:
+            text_value(cfg["alias"])
+        if "lanes" in cfg:
+            lanes = cfg["lanes"].split(",")
+            if len(set(map(int, lanes))) != len(lanes):
+                raise ConfigError("Duplicate physical lane")
         if "description" in cfg:
             text_value(cfg["description"])
         for addr in cfg.get("address", []):
@@ -142,6 +154,7 @@ KEYS = {
     "network-instance": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
+    "member": ("vlan-id", "interface"),
     "neighbor": ("address",),
     "afi-safi": ("name",),
     "peer": ("address",),

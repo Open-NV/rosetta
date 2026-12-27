@@ -1,0 +1,36 @@
+# SONiC VS CONFIG_DB lab
+
+This runner tests synthetic CONFIG_DB fixtures against the official SONiC VS image. The archive is cached outside the repository at `~/Library/Caches/opennv-rosetta/docker-sonic-vs.gz`. Its SHA-256 is checked before inspection and load.
+
+## Artifact and image provenance
+
+The [official VS endpoint](https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz) tracks a moving branch. The fetched archive SHA-256 was `70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15`. This digest identifies the local bytes. No independent upstream signed checksum was established.
+
+The archive contains `docker-sonic-vs:latest` with image label `master.1318746-cbd805516`. The [matching source revision](https://github.com/sonic-net/sonic-buildimage/commit/cbd805516d447590cbfaa934ee0a444a66673b2f) specifies [CONFIG_DB as Redis database 4](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json) on `/var/run/redis/redis.sock`. The [pinned YANG snapshot](../../inventory/schema/sonic.json) is from a different revision. The captures record both.
+
+## Actual run
+
+The image was loaded and the one-command probe completed **28 of 28** non-MACsec fixture roundtrips, including both ACL fixtures. Each case started from an isolated CONFIG_DB state, applied the fixture with the image's `sonic-cfggen`, read it back, and compared every supplied field using strict JSON equality. No field conversions were needed. Extra rows or fields outside a fixture's supplied fields are allowed.
+
+The container ran with `--network none`, a 1 CPU limit, 3 GB memory and swap limits, no published ports, no host mounts, and no privileged mode. The source model's `CONFIG_DB_INITIALIZED=1` marker was restored after each DB flush because the source connector's read path waits for initialization. Guest `sonic-cfggen` calls have a 30 second timeout. The image is `linux/amd64` and ran under `linux/arm64` host emulation. The container was stopped and removed after the sweep.
+
+Sanitized per-case captures and an aggregate manifest are in [`fixtures/captures/sonic/`](../../fixtures/captures/sonic/). They include only fixture rows and supplied fields projected from actual readbacks, plus input and artifact digests and source provenance. Full guest logs and unrelated CONFIG_DB contents are not included. MACsec fixtures were excluded because they contain key placeholders. These results verify configgen and CONFIG_DB data handling. They do not establish ASIC, service convergence, platform hardware support, or dataplane behavior.
+
+## Reproduce
+
+```sh
+lab/sonic/run.sh fetch
+lab/sonic/run.sh inspect
+lab/sonic/run.sh load
+lab/sonic/run.sh probe
+```
+
+`load` reads only the archive manifest and image config metadata before loading. It skips an identical image already present and refuses to overwrite a tag that points at a different image. `probe` selects every non-MACsec fixture, including the ACL cases. It refuses an existing container with the lab name. The runner checks the created container's exact name, owner and run labels, `network=none`, empty port bindings and host binds, non-privileged mode, CPU cap, and memory cap before starting it. It uses only the container's Redis Unix socket and `docker exec`/`docker cp`. It does not publish ports, mount host paths, or connect to a host DB. It writes per-case result and readback files and a summary under the external cache, then cleans up only the current run's exact container ID after checking its owner, run, and name labels. Docker calls have deadlines; the cleanup deadline is separately configurable with `PROBE_CLEANUP_DEADLINE`.
+
+To run a smaller subset, pass fixture IDs:
+
+```sh
+lab/sonic/run.sh probe sonic-port-basic sonic-vlan-members
+```
+
+Never use real credentials or MACsec key material in a fixture.
