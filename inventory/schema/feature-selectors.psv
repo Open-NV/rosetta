@@ -1,0 +1,180 @@
+feature|path terms
+Hostname|system/host-name system/config/hostname native/hostname device-metadata/localhost/hostname system/name hostname/system-network-name
+Domain and resolver|name-server name-servers name-server-list domain-name domain-search dns-nameserver dns-options domain-lookup
+Banners|banner banner-message login-banner motd-banner
+Clock|timezone time-zone clock/timezone
+NTP|ntp ntp-server ntp-servers ntp-peer
+PTP and SyncE|ptp ptp-clock synce synchronous-ethernet frequency-synchronization
+Console and VTY|line/vty console-port line/console system/console
+Local users and RBAC|system/login/user aaa/authentication/users user-roles local-users native/username aaa/usernames/username
+AAA method lists|aaa/authentication aaa/authorization aaa/accounting aaa/aaa-list
+RADIUS|radius radius-server radius-servers
+TACACS+|tacacs tacacs-server tacacs-servers tacplus
+SSH|ssh ssh-server sshserver openssh
+TLS and trust|trustpoint trustpoints ca-trustpoint tls-config certificate-authorities
+File services|tftp-server scp-server sftp-server scp
+Redundancy|redundancy/switchover redundancy/redundancy-mode redundancy/mode
+Boot and upgrade|boot-system boot/system boot-loader boot-image
+Configuration transactions|config-management config-archive configuration-archive commit-confirm archive/log
+Event automation|event-manager event-handler eem
+Zero-touch provisioning|ztp zero-touch-provisioning
+Licensing|license licensemanager smart-licensing
+NETCONF|netconf netconf-yang netconf-server
+RESTCONF|restconf restconf-server
+gNMI and OpenConfig|gnmi gnmi-server gnmi-config
+Vendor APIs|nxapi nx-api eapi
+Telemetry|telemetry telemetry-model-driven telemetry-system sensor-groups subscriptions/subscription
+Syslog|syslog syslog-server syslog-servers logging/host logging/server logging/servers logging/trap
+SNMP|snmp snmp-server snmp-agent snmp-trap
+NetFlow and IPFIX|flow/exporter flow/monitor netflow flow-accounting ipfix flow-monitor-map
+sFlow|sflow sflow-collector sflow-session
+SPAN and ERSPAN|erspan mirror-session span-attachments monitor/session monitor-session
+Packet capture|packet-capture monitor/capture
+Active probes|sla ip-sla ipsla twamp
+Environmental alarms|envmon environmental-monitor
+Frame size|interface/ethernet/mtu ethernet/{key}/mtu port/port-list/mtu interface/config/mtu interface-configuration/mtus mtu-size physif-list/mtu gigabitethernet/mtu
+Port speed and duplex|port/port-list/speed ethernet/{key}/speed interface/ethernet/speed ethernet/config/port-speed ethernet/config/duplex-mode physif-list/speed gigabitethernet/speed
+Optics and PHY|fec fec-mode optical-channel optics transceiver transceiver-monitoring
+Ethernet pause|ethernet/flowcontrol gigabitethernet/flowcontrol flow-control-receive flow-control-send link-level-flow-control
+NIC offload|ethernet/{key}/offload
+Hardware flow offload|flowtable/hardware-offload
+Breakout and lanes|breakout breakout-cfg breakout-mode port/port-list/lanes
+PoE|power/inline poe power-over-ethernet
+Chassis and stacking|stackwise-virtual stackwise chassis-module
+Link detection|carrier-delay link-debounce link-flap
+Loopback|interface/loopback interfaces/loopback loopback-interface loopback-interfaces
+802.1Q subinterfaces|vlan-sub-interface encapsulation/dot1q vlan-tagging subinterfaces/subinterface ethernet/{key}/vif
+QinQ and EVC|qinq second-dot1q second-dot1q-id dot1ad vif-s service-instance
+Port aggregation|portchannel port-channel portchannel-member bonding bundle-ether aggregation/config
+LACP|lacp lacp-mode lacp-system-priority lacp-rate
+PAgP|pagp
+Serial and WAN|interface/serial serial-interface frame-relay
+Cellular|cellular wwan cellular-controller
+Wi-Fi|wireless wifi wlan
+VLAN database|vlan/vlan-list vlans/vlan vlan/vlan-id vlan/vlan-list/vlanid vlan/vlan-list/alias vlan/vlan-config system/bd/bd/bd-list/id
+Access VLAN|access-vlan switchport/access/vlan physif-list/accessvlan
+Trunk VLANs|trunk-vlans trunk-allowed-vlans allowed-vlans trunk-vlan switchport/trunk/allowed switchport/trunk/native physif-list/trunkvlans
+SVI and IRB|vlan-interface interface/vlan bvi irb
+VTP and DTP|vtp dtp
+Private VLAN|private-vlan private-vlans pvlan
+Bridging and FDB|bridge-domain bridge-domains mac-address-table fdb bridge-group
+STP|spanning-tree mstp rstp stp stp-vlan
+STP edge protection|bpduguard bpdu-guard bpdufilter portfast root-guard
+Storm control|storm-control
+CDP|cdp cdp-global
+LLDP|lldp lldp-port
+Multichassis aggregation|mlag mclag vpc mc-lag mclag-domain
+Fabric extenders|fex fabric-extender
+TRILL and FabricPath|fabricpath trill
+Storage Ethernet|fcoe vsan
+Port security|port-security portsecurity
+802.1X and MAB|dot1x mab ieee8021x
+DHCP snooping|dhcp/snooping dhcp-snooping
+ARP inspection and IP source guard|arp/inspection arp-inspection ip-source-guard
+IPv6 first-hop security|ra-guard dhcp-guard nd-inspection
+Global IPv4 routing|native/ip/routing
+Global IPv6 unicast routing|native/ipv6/unicast-routing ipv6-unicast-routing
+Neighbor discovery|static-arp ipv6/nd neighbor-discovery router-advert ndp-proxy proxy-arp
+VRF and route leaking|vrf-definition vrfs/vrf vrf/definition route-target vrf/vrf-list vrf/name system/inst/inst-list/name
+DHCP server|dhcp-server dhcp/pool dhcp-server-ipv4
+DHCP relay|dhcp-relay dhcpv4-relay relay-agent/dhcp dhcp/relay helper-address sonic-dhcpv4-relay/dhcpv4-relay
+DHCPv6|dhcpv6 dhcpv6-relay dhcpv6-server ipv6/dhcp sonic-dhcpv6-relay/dhcp-relay
+DNS proxy and forwarding|dns/forwarding dns-proxy dns-forwarding
+FHRP HSRP|hsrp standby/standby-list standby/standby-group
+FHRP VRRP|vrrp vrrp-group vrrpv3
+FHRP GLBP|glbp
+Anycast gateway|anycast-gateway arista-varp anycast-gateway-mac
+NAT44|nat/source nat/destination nat/inside nat/outside nat-pool static-nat
+NAT64 and NPTv6|nat64 nptv6 nat66
+Carrier-grade NAT|cgnat cgn
+Reverse path validation|urpf reverse-path-filter reverse-path-check
+ICMP and path discovery|icmp-unreachable icmp-redirect redirects path-mtu-discovery
+Static routes|static-route static-routes protocols/static router/static ip/route dom-list/rt/route-list
+Policy-based routing|policy-forwarding policy/route ip/policy/route-map pbr
+ECMP and hashing|ecmp load-balance/hash hash-field
+BFD|bfd bfd-session bfd-config
+RIP and RIPng|rip ripng rip-vrf
+EIGRP|eigrp
+OSPFv2|ospf ospfv2 ospf-processes
+OSPFv3|ospfv3 ospf3
+OSPF areas|ospf/area ospfv2/areas ospf-area
+OSPF convergence|spf-interval spf-throttle
+IS-IS|isis is-is isis-process
+IGP fast reroute|fast-reroute ti-lfa remote-lfa
+Redistribution|redistribute redistribution
+Prefix sets|prefix-list prefix-list6 prefix-sets prefix-set prefix-lists
+Community sets|community-set community-sets community-list large-community-list extcommunity-list
+AS path lists|as-path-set as-path-list as-path/access-list as-path-sets
+Route maps|route-map route-maps
+Routing Policy Language|route-policies route-policy/route-policies
+Instance and AS|router/bgp protocols/bgp bgp-globals bgp/instance bgp/global system/bgp/inst/asn
+Neighbors|bgp-neighbor bgp/neighbor bgp/neighbors bgp/instance/neighbor bgp-entity/neighbors/neighbor dom-list/peer/peer-list/addr
+Templates|peer-group peer-groups bgp-peer-group peer-template bgp-entity/neighbor-groups/neighbor-group
+Address families|bgp-globals-af bgp/afi-safis bgp/address-family bgp-neighbor-af
+Timers and restart|graceful-restart restart-time
+Prefix limits|maximum-prefix prefix-limit
+Origination|bgp-globals-af-network bgp-aggregate-address
+Path selection|bestpath best-path multipath-relax
+Route reflection|route-reflector-client route-reflector cluster-id
+RPKI|rpki rtr-servers
+BGP monitoring|bmp bgp-monitors
+FlowSpec|flowspec flow-spec
+Link state|bgp-ls
+IGMP and MLD|igmp mld
+Snooping|igmp-snooping mld-snooping igmp/snooping igmpsnoop mldsnoop
+PIM|pim pim6 pim-sm
+MSDP and anycast RP|msdp anycast-rp
+VPN multicast|mvpn ngmvpn
+MPLS forwarding|mpls/label mpls/ip mpls-forwarding
+LDP|ldp mpls-ldp
+RSVP-TE|rsvp rsvp-te
+L2VPN|l2vpn l2vpn-xconnect pseudowire
+VPLS|vpls
+L3VPN|vpnv4 vpnv6 l3vpn
+SR-MPLS|segment-routing/mpls sr-mpls
+SRv6|srv6
+SR policy and PCEP|pcep pce segment-routing/traffic-eng
+Ethernet OAM|ethernet/cfm ethernet/oam ethernet-cfm ethernet-oam
+GRE and IP tunnels|tunnel/source tunnel/destination tunnel/mode/gre gre ipip
+DMVPN and NHRP|nhrp dmvpn
+VXLAN|vxlan vxlan-tunnel arista-vxlan vxlan-tunnel-map
+EVPN|evpn l2vpn-evpn bgp-globals-evpn-vni
+EVPN multihoming|ethernet-segment esi
+LISP and fabric access|lisp
+OTV|otv
+GENEVE and GRETAP|geneve gretap
+Standard IPv4 ACLs|ip/access-list/standard standard-access-lists
+Extended IPv4 ACLs|ip/access-list/extended extended-access-lists
+IPv6 ACLs|ipv6/access-list ipv6-acl access-list6
+MAC ACLs|mac/access-list mac-acl
+ACL bindings|ip/access-group access-groups ingress-acl-sets egress-acl-sets
+Control-plane policing|copp copp-trap copp-group control-plane/service-policy
+Firewall|firewall zone-pair
+MACsec policy|macsec macsec-profile mka mac-security macsec-policy
+IPsec and IKE|ipsec ike ikev2 isakmp
+Remote access|webvpn openconnect
+WireGuard|wireguard
+OpenVPN and SSTP|openvpn sstp
+TrustSec|cts trustsec
+PPPoE and subscribers|pppoe pppoe-server
+BNG and service policies|bng subscriber-policy ipoe-server
+Classification|class-map classifiers/classifier
+Policing|police policer
+Shaping and scheduling|scheduler schedulers shape shaper
+Buffers and WRED|wred wred-profile random-detect buffer-pool buffer-profile
+Lossless Ethernet|pfc priority-flow-control pfc-wd
+TCAM and hardware profiles|tcam tcam-region hardware-profile
+Mode and onboarding|system-ip site-id organization-name
+Controller connections|vbond vmanage vsmart
+Transport VPN|tunnel-interface tloc-color
+OMP|omp
+TLOC extension|tloc-extension
+Application-aware routing|app-route app-route-policy
+Central control policy|control-policy
+Central data policy|data-policy
+VyOS VPP|vpp
+Ethernet identity|physif-list/descr interfaces/ethernet/{key}/description interface/gigabitethernet/description interface/config/description port-list/description
+Administrative state|physif-list/adminst interface/gigabitethernet/shutdown ethernet/{key}/disable interface/config/enabled port-list/admin-status
+IPv4 addressing|gigabitethernet/ip/address interface/ipv4/addresses ipv4/addresses/address/config/ip ipv4-addresses/ipv4-address
+IPv6 addressing|gigabitethernet/ipv6/address interface/ipv6/addresses ipv6/addresses/address/config/ip ipv6-addresses/ipv6-address
+NX-OS feature activation|system/fm/bgp system/fm/ospf system/fm/lacp

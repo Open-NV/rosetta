@@ -32,7 +32,7 @@ def fixture_lines(platform, category):
     return lines
 
 
-def profiles(matrix_csv, rows, references, legend):
+def profiles(matrix_csv, rows, references, legend, hints):
     all_rows = list(csv.DictReader(io.StringIO(matrix_csv)))
     with (BASE / "inventory/virtual-evidence.psv").open() as stream:
         sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), 2))
@@ -62,6 +62,8 @@ def profiles(matrix_csv, rows, references, legend):
             "",
             "The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.",
             "",
+            "The [schema lookup](../schema/search.md) is a keyword search across selected upstream configuration models. Matches may be references or shared definitions. They do not establish device or translator support.",
+            "",
             "Example links open the first case in each group. Vector includes independent expected model data. Strict means a documented example passes typed parsing and rendering. Candidate covers a separate XR commit boundary. Inspect preserves native syntax only. Plan needs hardware or controller verification. Counts include only primary objectives.",
             "",
         ]
@@ -71,8 +73,8 @@ def profiles(matrix_csv, rows, references, legend):
             sections += [
                 f"## {domain}",
                 "",
-                "| Feature | Plan | Image or platform evidence | Examples | Variations to investigate |",
-                "|---|---|---|---|---|",
+                "| Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |",
+                "|---|---|---|---|---|---|",
             ]
             for row in features:
                 if row["domain"] != domain:
@@ -83,6 +85,8 @@ def profiles(matrix_csv, rows, references, legend):
                     source = sources[ref]
                     used.add(ref)
                     evidence.append(f"[{source['evidence']} {ref}](#source-{ref})")
+                hint = hints.get((platform, feature))
+                lookup = f"[Path](../schema/search.md#match-{hint[0]})" if hint else "—"
                 groups = []
                 for key, cat, label in COLUMNS:
                     ids = row[key].split()
@@ -92,7 +96,7 @@ def profiles(matrix_csv, rows, references, legend):
                             f"[{label} {len(ids)}](../../fixtures/{cat}/{platform}.json#L{first})"
                         )
                 sections.append(
-                    f"| {feature} | {row['lab_plan']} | {' · '.join(evidence) or '—'} | {' · '.join(groups) or '—'} | {variations[feature]} |"
+                    f"| {feature} | {row['lab_plan']} | {' · '.join(evidence) or '—'} | {lookup} | {' · '.join(groups) or '—'} | {variations[feature]} |"
                 )
             sections.append("")
         sections += ["## Image and platform evidence", ""]

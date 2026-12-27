@@ -1,5 +1,7 @@
 # Release-specific model index
 
+[Look up configuration paths by feature and platform](search.md). These are search hints only.
+
 | Target | Source snapshot | Contributing files | Branches | Configuration paths | Schema diagnostics |
 |---|---|---:|---:|---:|---|
 | Classic IOS | [Cisco virtual feature lists](../README.md#platform-and-image-references) | — | — | — | No matching native model set selected |
