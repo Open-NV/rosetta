@@ -72,7 +72,10 @@ def test_composite_device_semantics(profile):
         (afi,) = peer["neighbor-afi-safi"]
         assert afi["name"] == "ipv4-unicast" and afi["profile"] == platform
         policy = "route-policy-out" if platform == "iosxr" else "route-map-out"
-        assert afi["config"] == {"activate": True, policy: "LAB-EXPORT"}
+        expected = {"activate": True, policy: "LAB-EXPORT"}
+        if platform == "iosxr":
+            expected["route-policy-in"] = "LAB-IMPORT"
+        assert afi["config"] == expected
     assert peer["config"]["remote-as"] == 64513
     assert peer["config"]["description"] == "LAB PEER"
     assert peer["config"]["keepalive"] == 30

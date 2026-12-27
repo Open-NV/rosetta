@@ -1,6 +1,7 @@
 """OpenNV Rosetta offline interface."""
 
 from .addon import parse_cli_addon, render_cli_addon
+from .device_check import check_device
 from .manager import audit_preview
 from .model import PLATFORMS, ROOT, ConfigError, merge, validate
 from .native import inspect
@@ -14,6 +15,7 @@ __all__ = [
     "ConfigError",
     "inspect",
     "audit_preview",
+    "check_device",
     "merge",
     "parse",
     "parse_cli_addon",

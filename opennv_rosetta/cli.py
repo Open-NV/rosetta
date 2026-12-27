@@ -6,7 +6,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import PLATFORMS, ConfigError, inspect, merge, parse, translate, validate
+from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, translate, validate
 from .audit import audit
 from .manager import audit_preview
 from .native import decode_json
@@ -25,16 +25,33 @@ def main():
         "validate",
         "merge",
         "check-sonic-ospf",
+        "check-device",
     ):
         cmd = commands.add_parser(name)
-        if name in {"parse", "translate", "inspect", "audit"}:
+        if name in {"parse", "translate", "inspect", "audit", "check-device"}:
             cmd.add_argument("platform", choices=PLATFORMS)
         cmd.add_argument("input", type=Path)
+        if name == "check-device":
+            cmd.add_argument(
+                "--readback", type=Path, help="Complete native configuration to compare"
+            )
+            cmd.add_argument(
+                "--implicit-vrf", action="append", default=[], help="Known target VRF, repeatable"
+            )
         if name == "merge":
             cmd.add_argument("running", type=Path)
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
+        if args.action == "check-device":
+            observed = args.readback.read_bytes().decode() if args.readback is not None else None
+            report = check_device(
+                args.platform, text, readback=observed, implicit_vrfs=tuple(args.implicit_vrf)
+            )
+            print(json.dumps(asdict(report), indent=2))
+            if not report.passed_offline_checks:
+                raise SystemExit(1)
+            return
         if args.action == "check-sonic-ospf":
             result = check_ospf_template(text)
             print(json.dumps(result, indent=2))
@@ -64,4 +81,6 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
+        if args.action == "check-device":
+            cli.error("Cannot read or validate a device input")
         cli.error(str(exc))

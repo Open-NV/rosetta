@@ -86,6 +86,7 @@ interface Loopback10
 The `rosetta` CLI accepts UTF-8 files. Both inspection and parsing may expose private configuration in stdout. Use synthetic inputs.
 
 ```sh
+rosetta check-device iosxr fixtures/devices/iosxr.cfg
 rosetta audit eos examples/leaf.cfg
 rosetta audit-preview fixtures/manager/service-vpn.json
 rosetta inspect eos examples/leaf.cfg
@@ -99,6 +100,7 @@ rosetta merge candidate.json examples/running.json
 
 - [Manager previews](fixtures/manager/) compare saved cEdge responses offline and flag unsupported features and controller errors.
 - [Reference checks](docs/references.md) can flag missing local policies, ACLs, interfaces and VRFs once all configuration sources are combined.
+- [Whole-device checks](docs/device-check.md) combine strict parsing, local references, selected release checks and optional comparison with a saved native readback. A pass is limited to offline checks.
 - [Audit](docs/audit.md) checks a whole input and its independent sections. The report contains positions and statuses without raw configuration. Use this first to locate gaps.
 - `inspect(platform, text)` returns ordered CLI contexts, VyOS tokens or SONiC CONFIG_DB rows. The snapshot keeps the exact input, including formatting. Inspection cannot certify device syntax.
 - `parse(platform, text)` accepts a bounded native subset and returns RFC 7951-style JSON for the [OpenNV YANG module](opennv_rosetta/yang/opennv-rosetta.yang). Unknown commands and ambiguous values raise `ConfigError`. Input should be a configuration fragment without prompts, interactive commands or operational output.
