@@ -56,3 +56,20 @@ python tools/sonic_paths.py --generate
 The generator input is `.lab-cache/sources/sonic-paths.tsv`. Its source
 revision and summary are recorded in `inventory/schema/sonic.json`. The
 generated index is `opennv_rosetta/yang/sonic-paths.json`.
+
+## Strict QoS translation
+
+The OpenNV `sonic-qos` container carries the four maps above and their
+`PORT_QOS_MAP` bindings. Supply the referenced map in the same model.
+Map edits match the kind, name and numeric input. This keeps equal names in
+different tables independent. The parser accepts `global` and numbered
+`Ethernet` targets. A port's existence and physical capabilities still need
+to be checked against the device. The [pinned binding model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang)
+references PORT or global. CONFIG_DB also stored a
+[PortChannel1 binding](../fixtures/captures/sonic/campaigns/sonic-access-36/sonic-more-qos-portchannel-map.json).
+That observation establishes storage only. Strict translation rejects this target.
+
+The PFC and software watchdog priority masks are independent. A present empty
+string disables all priorities for that property. Omitting a property from an
+edit leaves the original mask intact. The hardware cases require separate
+checks for buffer headroom, watchdog action, pause counters and queue programming.

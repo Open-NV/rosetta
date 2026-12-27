@@ -1460,12 +1460,12 @@ sonic,Security,OpenVPN and SSTP,-,missing,,,,,Revisit only if the deployment use
 sonic,Security,TrustSec,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,Access,PPPoE and subscribers,?,missing,,,,applicability / example / typed coverage / readback / deployment qualification,Resolve platform and release applicability
 sonic,Access,BNG and service policies,-,missing,,,,,Revisit only if the deployment uses this role
-sonic,QoS,Classification,P,native example,,local-readback,282 283 284 285 288 293 294,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,QoS,Marking and trust,P,native example,,local-readback,286 287,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Classification,P,typed fragment,,local-readback,282 283 284 285 288 293 294,deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Marking and trust,P,typed fragment,,local-readback,286 287,deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,QoS,Policing,P,missing,,,,example / typed coverage / readback / deployment qualification,Test supported portions and identify remaining lab dependencies
-sonic,QoS,Shaping and scheduling,P,native example,,local-readback,50 289 295 298 299 300,typed coverage / deployment qualification,Test supported portions and identify remaining lab dependencies
+sonic,QoS,Shaping and scheduling,P,typed fragment,sonic-hw-tc-queue-high,local-readback,50 289 295 298 299 300,deployment qualification,Test supported portions and identify remaining lab dependencies
 sonic,QoS,Buffers and WRED,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
-sonic,QoS,Lossless Ethernet,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
+sonic,QoS,Lossless Ethernet,H,typed fragment,sonic-hw-pfc-disable-masks sonic-hw-pfc-priorities,,,readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,QoS,TCAM and hardware profiles,H,native example,,,,typed coverage / readback / deployment qualification,"Check SKU, license and physical behavior"
 sonic,SD-WAN,Mode and onboarding,-,missing,,,,,Revisit only if the deployment uses this role
 sonic,SD-WAN,Controller connections,-,missing,,,,,Revisit only if the deployment uses this role

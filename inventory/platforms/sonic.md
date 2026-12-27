@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 215 feature families, **93** have primary examples, **38** have strict offline cases and **72** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **93** have primary examples, **41** have strict offline cases and **72** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -265,12 +265,12 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Classification | P | [local-readback 282](#source-282) · [local-readback 283](#source-283) · [local-readback 284](#source-284) · [local-readback 285](#source-285) · [local-readback 288](#source-288) · [local-readback 293](#source-293) · [local-readback 294](#source-294) | — | [Inspect 7](../../fixtures/research/sonic.json#L717) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
-| Marking and trust | P | [local-readback 286](#source-286) · [local-readback 287](#source-287) | — | [Inspect 2](../../fixtures/research/sonic.json#L745) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
+| Classification | P | [local-readback 282](#source-282) · [local-readback 283](#source-283) · [local-readback 284](#source-284) · [local-readback 285](#source-285) · [local-readback 288](#source-288) · [local-readback 293](#source-293) · [local-readback 294](#source-294) | — | [Strict 6](../../fixtures/research/sonic.json#L717) · [Inspect 1](../../fixtures/research/sonic.json#L801) | Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata |
+| Marking and trust | P | [local-readback 286](#source-286) · [local-readback 287](#source-287) | — | [Strict 2](../../fixtures/research/sonic.json#L745) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-sonic-policing) | — | Single/two rate, burst, units, color actions, counters and service hierarchy |
-| Shaping and scheduling | P | [local-readback 50](#source-50) · [local-readback 289](#source-289) · [local-readback 295](#source-295) · [local-readback 298](#source-298) · [local-readback 299](#source-299) · [local-readback 300](#source-300) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Inspect 6](../../fixtures/research/sonic.json#L199) · [Plan 1](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
+| Shaping and scheduling | P | [local-readback 50](#source-50) · [local-readback 289](#source-289) · [local-readback 295](#source-295) · [local-readback 298](#source-298) · [local-readback 299](#source-299) · [local-readback 300](#source-300) | [Path](../schema/search.md#match-sonic-shaping-and-scheduling) | [Strict 1](../../fixtures/research/sonic.json#L199) · [Inspect 5](../../fixtures/research/sonic.json#L766) · [Plan 2](../../fixtures/hardware/sonic.json#L48) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-sonic-buffers-and-wred) | [Plan 1](../../fixtures/hardware/sonic.json#L21) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-sonic-lossless-ethernet) | [Plan 1](../../fixtures/hardware/sonic.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | [Path](../schema/search.md#match-sonic-lossless-ethernet) | [Plan 3](../../fixtures/hardware/sonic.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L84) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

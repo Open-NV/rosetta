@@ -73,6 +73,51 @@
     "syntax_sha256": "b498297365f6930e753983c6eb031d2d1c2f5eab211c1c8d54616b8ff310bdb5",
     "typed": null
   },
+  "sonic-hw-pfc-disable-masks": {
+    "native_sha256": "f77531fcb7933cc693c4b34ad33da7291fc848e239d4c899f5f6ee7ba34a2d46",
+    "statements": 1,
+    "syntax_sha256": "348afea342a40477f2bbd3f13a23f501724d6dacf6dd8fe6fc4a54064465ab0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-priority": {},
+              "port": "Ethernet0",
+              "watchdog-priority": {}
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-hw-pfc-priorities": {
+    "native_sha256": "427ae1077e90cdb23ea04c491a06d00b4c2d06afe4a53bf19d640137f2c39cb3",
+    "statements": 1,
+    "syntax_sha256": "d887acf1bfcc76e8959aadbc11db493177bd6ebd73ea3f0e5a255792577a0208",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "pfc-priority": {
+                "priority": [
+                  3,
+                  5
+                ]
+              },
+              "port": "Ethernet0",
+              "watchdog-priority": {
+                "priority": [
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-hw-pfc-watchdog": {
     "native_sha256": "372c3437a1f27537a26f1e04b562d5cff6514adcd346a6b3fb119c9f11100e6e",
     "statements": 1,
@@ -104,6 +149,39 @@
     "statements": 1,
     "syntax_sha256": "90c67d7e1feb394b09175300385eb14c9550d08a5210f96ed6a4d16757cef1da",
     "typed": null
+  },
+  "sonic-hw-tc-queue-high": {
+    "native_sha256": "a80610d14f7035aab00168f9abf0f392612e811c1cabb4d809491e978f8a293d",
+    "statements": 2,
+    "syntax_sha256": "57d0ead7216e2e0e09a536a5fa27a9aa7e73ee6b218f7b9b5f2fc1c5f4d87a77",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-qos": {
+          "qos-binding": [
+            {
+              "port": "Ethernet4",
+              "tc-to-queue": "LAB_UPPER"
+            }
+          ],
+          "qos-map": [
+            {
+              "kind": "tc-to-queue",
+              "map-entry": [
+                {
+                  "input": 0,
+                  "output": 0
+                },
+                {
+                  "input": 15,
+                  "output": 9
+                }
+              ],
+              "name": "LAB_UPPER"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-hw-voq-system-port-asic-namespace": {
     "native_sha256": "e3c91db45f497291902fd3d7afb6b770d59b1e29cc8fc5eca56b242d1f1b8a11",

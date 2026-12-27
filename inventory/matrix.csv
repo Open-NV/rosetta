@@ -1460,12 +1460,12 @@ sonic,Security,OpenVPN and SSTP,-,,,,,,,
 sonic,Security,TrustSec,-,,,,,,,
 sonic,Access,PPPoE and subscribers,?,,,,,,,
 sonic,Access,BNG and service policies,-,,,,,,,
-sonic,QoS,Classification,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),282 283 284 285 288 293 294,,,,sonic-more-qos-dot1p-port-map sonic-more-qos-dot1p-to-tc sonic-more-qos-dscp-default-classes sonic-more-qos-dscp-to-tc sonic-more-qos-port-classifier-map sonic-more-qos-portchannel-map sonic-more-qos-tc-to-queue,
-sonic,QoS,Marking and trust,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),286 287,,,,sonic-more-qos-port-marking-map sonic-more-qos-tc-to-dscp,
+sonic,QoS,Classification,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),282 283 284 285 288 293 294,,sonic-more-qos-dot1p-port-map sonic-more-qos-dot1p-to-tc sonic-more-qos-dscp-default-classes sonic-more-qos-dscp-to-tc sonic-more-qos-port-classifier-map sonic-more-qos-tc-to-queue,,sonic-more-qos-portchannel-map,
+sonic,QoS,Marking and trust,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),286 287,,sonic-more-qos-port-marking-map sonic-more-qos-tc-to-dscp,,,
 sonic,QoS,Policing,P,,,,,,,
-sonic,QoS,Shaping and scheduling,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),50 289 295 298 299 300,,,,sonic-more-qos-meter-bytes-egress sonic-more-qos-meter-packets-high-rate sonic-more-qos-meter-packets-low-rate sonic-more-qos-packet-meter sonic-more-qos-scheduler-meter sonic-qos-queue-map,sonic-hw-scheduler-profile
+sonic,QoS,Shaping and scheduling,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),50 289 295 298 299 300,,sonic-qos-queue-map,,sonic-more-qos-meter-bytes-egress sonic-more-qos-meter-packets-high-rate sonic-more-qos-meter-packets-low-rate sonic-more-qos-packet-meter sonic-more-qos-scheduler-meter,sonic-hw-scheduler-profile sonic-hw-tc-queue-high
 sonic,QoS,Buffers and WRED,H,,,,,,,sonic-hw-buffer-profile
-sonic,QoS,Lossless Ethernet,H,,,,,,,sonic-hw-pfc-watchdog
+sonic,QoS,Lossless Ethernet,H,,,,,,,sonic-hw-pfc-disable-masks sonic-hw-pfc-priorities sonic-hw-pfc-watchdog
 sonic,QoS,TCAM and hardware profiles,H,,,,,,,sonic-hw-crm-acl-tcam-thresholds
 sonic,SD-WAN,Mode and onboarding,-,,,,,,,
 sonic,SD-WAN,Controller connections,-,,,,,,,

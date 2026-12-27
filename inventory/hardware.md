@@ -1554,6 +1554,30 @@ CRM thresholds report route-resource utilization and do not increase route scale
 
 **Verification required**  show crm resources and CRM threshold events report route use and crossing/clearing of configured thresholds on the target ASIC.
 
+### sonic-hw-pfc-priorities
+
+**Lossless Ethernet** · An ASIC-backed SONiC Ethernet port with priorities 3 and 5 and suitable ingress headroom. · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang)
+
+The software watchdog mask and pause mask are distinct. Check buffer profiles, queue mapping and watchdog prerequisites on the target.
+
+**Verification required**  Use an isolated link and traffic source. Verify per-priority pause counters, paused queues and watchdog action and recovery without affecting the management path.
+
+### sonic-hw-pfc-disable-masks
+
+**Lossless Ethernet** · SONiC on a lab switch with a reversible per-port PFC test configuration. · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang)
+
+An explicit empty string disables every priority for that property. Omission means no setting was supplied and must survive a merge.
+
+**Verification required**  Compare CONFIG_DB before and after the change. Verify the hardware mask, loss counters and watchdog recovery before restoring the previous masks.
+
+### sonic-hw-tc-queue-high
+
+**Shaping and scheduling** · SONiC model syntax at upper class and queue bounds on a release-matched lab switch. · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang)
+
+The model allows traffic class 15 and queue index 9. Hardware queues may have lower limits, different capabilities or reserved roles.
+
+**Verification required**  Verify the queue exists on this ASIC before applying anything. Record the programmed classifier and compare per-queue counters under bounded traffic.
+
 ## [vyos](../fixtures/hardware/vyos.json)
 
 ### vyos-ethernet-rate-and-duplex

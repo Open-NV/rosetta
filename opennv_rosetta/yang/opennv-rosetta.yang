@@ -18,6 +18,9 @@ module opennv-rosetta {
       enum private5; enum private6;
     }
   }
+  typedef sonic-qos-name {
+    type string { length "1..32"; pattern '[a-zA-Z0-9][-a-zA-Z0-9_]*'; }
+  }
   typedef identifier {
     type string {
       length "1..128";
@@ -426,6 +429,38 @@ module opennv-rosetta {
           leaf ipv6-unicast-routing { type boolean; }
           leaf vni { type uint32 { range "0..16777215"; } }
           leaf table { type uint32 { range "1..4294967295"; } }
+        }
+      }
+    }
+    container sonic-qos {
+      description "Explicit SONiC CONFIG_DB classification and queue mappings.";
+      list qos-map {
+        key "kind name";
+        leaf kind {
+          type enumeration { enum dscp-to-tc; enum dot1p-to-tc; enum tc-to-queue; enum tc-to-dscp; }
+        }
+        leaf name { type sonic-qos-name; }
+        list map-entry {
+          key "input";
+          min-elements 1;
+          leaf input { type uint8 { range "0..63"; } }
+          leaf output { type uint8 { range "0..63"; } mandatory true; }
+        }
+      }
+      list qos-binding {
+        key "port";
+        leaf port { type string { pattern 'global|Ethernet[0-9]+'; } }
+        leaf dscp-to-tc { type sonic-qos-name; }
+        leaf dot1p-to-tc { type sonic-qos-name; }
+        leaf tc-to-queue { type sonic-qos-name; }
+        leaf tc-to-dscp { type sonic-qos-name; }
+        container pfc-priority {
+          presence "PFC mask. An empty mask disables all priorities.";
+          leaf-list priority { type uint8 { range "0..7"; } ordered-by user; }
+        }
+        container watchdog-priority {
+          presence "PFC software watchdog mask, independent of PFC enablement.";
+          leaf-list priority { type uint8 { range "0..7"; } ordered-by user; }
         }
       }
     }

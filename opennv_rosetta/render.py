@@ -18,6 +18,7 @@ from . import (
     route_map,
     sdwan,
     sonic,
+    sonic_qos,
     sonic_vxlan,
     vyos_macsec,
     xr_gateway,
@@ -295,8 +296,8 @@ def _vyos(system, interfaces, vlans, routing):
     return "".join(line + "\n" for line in lines)
 
 
-def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays):
-    result = {}
+def _sonic(system, interfaces, vlans, routing, vrfs, members, rules, filters, overlays, qos):
+    result = sonic_qos.render(qos)
     if filters:
         filter_native.render("sonic", filters, result)
     policy.render("sonic", rules, result)
@@ -474,6 +475,8 @@ def translate(platform, candidate):
             raise ConfigError("Target discard behavior requires an explicit mapping")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
+    if "sonic-qos" in device and platform != "sonic":
+        raise ConfigError("QoS maps require the SONiC renderer")
     if "sd-wan" in device and platform != "iosxe_sdwan":
         raise ConfigError("SD-WAN data requires the managed IOS XE target")
     policies = device.get("macsec", {}).get("policy", [])
@@ -512,6 +515,7 @@ def translate(platform, candidate):
             rules,
             filters,
             device.get("overlays", {}),
+            device.get("sonic-qos", {}),
         )
     elif platform == "vyos":
         result = "".join(

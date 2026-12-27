@@ -131,16 +131,7 @@ def _nested_map_status(record: dict[str, Any], key: Any, value: Any) -> str:
     if not isinstance(value, str):
         return "invalid_value"
     value_kind = spec["value_kind"]
-    if value_kind == "tc":
-        if (
-            len(value) > 2
-            or not value.isascii()
-            or not value.isdecimal()
-            or str(int(value)) != value
-            or not spec["value_min"] <= int(value) <= spec["value_max"]
-        ):
-            return "invalid_value"
-    elif value_kind == "dscp":
+    if value_kind in {"tc", "dscp"}:
         if (
             len(value) > 2
             or not value.isascii()

@@ -82,7 +82,7 @@ def validate(candidate):
     for options in system.get("ntp-options", []):
         if not options.get("config") or options["address"] not in system.get("ntp-server", []):
             raise ConfigError("NTP options require an associated server and attributes")
-    from . import dhcp_relay, fhrp, vyos_macsec, xr_gateway
+    from . import dhcp_relay, fhrp, sonic_qos, vyos_macsec, xr_gateway
     from .acl import validate_lists
     from .bgp import validate_bgp
     from .encapsulation import validate as validate_tags
@@ -94,6 +94,7 @@ def validate(candidate):
     from .switching import allowed_vlans
 
     validate_management(system)
+    sonic_qos.validate(device.get("sonic-qos", {}))
     relay = device.get("dhcp-relay")
     if relay:
         relay_model = {
@@ -266,6 +267,9 @@ KEYS = {
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "vlan-priority": ("vlan-id",),
+    "qos-map": ("kind", "name"),
+    "map-entry": ("input",),
+    "qos-binding": ("port",),
     "member": ("vlan-id", "interface"),
     "static-peer": ("name",),
     "neighbor": ("address",),
@@ -282,6 +286,8 @@ def merge(candidate, running):
     """Return a validated full candidate. Keyed lists merge, leaf lists replace atomically."""
 
     def overlay(old, new, member=None):
+        if member in {"pfc-priority", "watchdog-priority"}:
+            return new
         if member == "access-list":
             existing = {row["name"]: row for row in old}
             if any(row["name"] in existing and row != existing[row["name"]] for row in new):

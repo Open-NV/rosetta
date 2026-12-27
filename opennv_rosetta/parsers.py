@@ -17,6 +17,7 @@ from . import (
     ospf,
     sdwan,
     sonic,
+    sonic_qos,
     sonic_vxlan,
     vyos_macsec,
     xr_gateway,
@@ -75,6 +76,7 @@ class Projection:
     peers: dict = field(default_factory=dict)
     peer_families: dict = field(default_factory=dict)
     members: list = field(default_factory=list)
+    qos: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
@@ -258,6 +260,8 @@ class Projection:
             for row in relay.get("relay", []):
                 row["family"] = "ipv4" if row["family"] == 4 else "ipv6"
             device["dhcp-relay"] = relay
+        if self.qos:
+            device["sonic-qos"] = self.qos
         if filters := self.filters.data():
             device["packet-filters"] = filters
         if self.access_lists.groups:
@@ -784,6 +788,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if sonic_qos.consume(self.qos, table, key, fields):
+            return True
         vxlan_tables = {
             "VXLAN_TUNNEL",
             "VXLAN_TUNNEL_MAP",

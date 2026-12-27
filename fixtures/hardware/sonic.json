@@ -124,5 +124,32 @@
     "native": "{\"CRM\":{\"Config\":{\"ipv4_route_threshold_type\":\"PERCENTAGE\",\"ipv4_route_high_threshold\":\"80\",\"ipv4_route_low_threshold\":\"70\"}}}",
     "scope": "Upstream SONiC CONFIG_DB IPv4 route resource monitoring on a supported ASIC, pinned sonic-buildimage model at 07b0b1a0c25e",
     "verification": "show crm resources and CRM threshold events report route use and crossing/clearing of configured thresholds on the target ASIC."
+  },
+  {
+    "id": "sonic-hw-pfc-priorities",
+    "feature": "Lossless Ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "The software watchdog mask and pause mask are distinct. Check buffer profiles, queue mapping and watchdog prerequisites on the target.",
+    "native": "{\"PORT_QOS_MAP\":{\"Ethernet0\":{\"pfc_enable\":\"3,5\",\"pfcwd_sw_enable\":\"3\"}}}",
+    "scope": "An ASIC-backed SONiC Ethernet port with priorities 3 and 5 and suitable ingress headroom.",
+    "verification": "Use an isolated link and traffic source. Verify per-priority pause counters, paused queues and watchdog action and recovery without affecting the management path."
+  },
+  {
+    "id": "sonic-hw-pfc-disable-masks",
+    "feature": "Lossless Ethernet",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "An explicit empty string disables every priority for that property. Omission means no setting was supplied and must survive a merge.",
+    "native": "{\"PORT_QOS_MAP\":{\"Ethernet0\":{\"pfc_enable\":\"\",\"pfcwd_sw_enable\":\"\"}}}",
+    "scope": "SONiC on a lab switch with a reversible per-port PFC test configuration.",
+    "verification": "Compare CONFIG_DB before and after the change. Verify the hardware mask, loss counters and watchdog recovery before restoring the previous masks."
+  },
+  {
+    "id": "sonic-hw-tc-queue-high",
+    "feature": "Shaping and scheduling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
+    "assumption": "The model allows traffic class 15 and queue index 9. Hardware queues may have lower limits, different capabilities or reserved roles.",
+    "native": "{\"TC_TO_QUEUE_MAP\":{\"LAB_UPPER\":{\"0\":\"0\",\"15\":\"9\"}},\"PORT_QOS_MAP\":{\"Ethernet4\":{\"tc_to_queue_map\":\"LAB_UPPER\"}}}",
+    "scope": "SONiC model syntax at upper class and queue bounds on a release-matched lab switch.",
+    "verification": "Verify the queue exists on this ASIC before applying anything. Record the programmed classifier and compare per-queue counters under bounded traffic."
   }
 ]

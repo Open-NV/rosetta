@@ -801,7 +801,7 @@
     "id": "sonic-more-qos-portchannel-map",
     "feature": "classification",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port-qos-map.yang",
-    "assumption": "Pinned upstream PORT_QOS_MAP can attach maps to a port-channel name. PortChannel1 must exist and map/queue support is target-specific. Numeric map keys represent members of a nested keyed list in the pinned model. Verify the active port and ASIC maps separately.",
+    "assumption": "An early hypothesis allowed an aggregate as the target. The pinned PORT_QOS_MAP key permits global or a PORT reference. CONFIG_DB retained the PortChannel1 row, but the strict model rejects this assumption pending release-specific evidence.",
     "native": "{\n  \"PORT_QOS_MAP\": {\n    \"PortChannel1\": {\n      \"tc_to_queue_map\": \"LAB_TC_QUEUE_PC\"\n    }\n  },\n  \"TC_TO_QUEUE_MAP\": {\n    \"LAB_TC_QUEUE_PC\": {\n      \"0\": \"0\",\n      \"5\": \"5\"\n    }\n  }\n}"
   },
   {
