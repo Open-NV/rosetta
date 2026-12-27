@@ -34,3 +34,18 @@ The API recognizes selected system, interface, VRF, BGP, route map, SD-WAN trans
 - The [17.x segmentation guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/segmentation/ios-xe-17/segmentation-book-xe/segmentation.pdf#page=12) includes service IDs through 65535. The [26.x routing guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=157) stops at 65530. This add-on profile accepts 1–511 and 513–65530. It permits references to the existing `Mgmt-intf` and rejects declaring it. The less restrictive running-configuration reader preserves `iosxe-sdwan-service-vrf-high` for comparison.
 - The [system command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html) specifies a 5–60 minute upgrade confirmation window. The YANG leaf records that limit. A successful parse gives no evidence of successful upgrades or automatic recovery.
 - [Add-on tests](../tests/opennv/test_cli_addon.py) cover both nested and flattened input, ambiguity, the confirmation window and management isolation. Controller acceptance remains unverified.
+
+## Explicit route export
+
+Under `sdwan` → `omp` → `address-family`, the model accepts positive
+LISP, IS-IS and EIGRP advertisements for IPv4 and IPv6. The
+[qualified OMP examples](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html)
+also show `advertise ospf external` for IPv4. This implementation leaves
+IPv6 OSPF external syntax and negation of these additions outside the
+profile. Absence of an advertisement is preserved as absence.
+
+The [redistribution guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-route-redistribution.html)
+distinguishes explicitly exported routes from defaults. These settings
+cannot create LISP mappings, start an IGP or validate a service VPN.
+Compare Manager preview and post-attachment state, then check permitted
+and denied prefixes at a remote site, including withdrawal and rollback.

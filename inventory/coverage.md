@@ -8,12 +8,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [139](../fixtures/typed/ios.json) | [194](../fixtures/research/ios.json) | 112 | 0 | 129 |
 | iosxe | [152](../fixtures/typed/iosxe.json) | [221](../fixtures/research/iosxe.json) | 109 | 0 | 142 |
-| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [133](../fixtures/research/iosxe_sdwan.json) | 95 | 0 | 73 |
-| nxos | [139](../fixtures/typed/nxos.json) | [226](../fixtures/research/nxos.json) | 115 | 0 | 134 |
+| iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [140](../fixtures/research/iosxe_sdwan.json) | 102 | 0 | 74 |
+| nxos | [139](../fixtures/typed/nxos.json) | [227](../fixtures/research/nxos.json) | 115 | 0 | 134 |
 | iosxr | [98](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 56 | 28 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [182](../fixtures/research/eos.json) | 81 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [193](../fixtures/research/sonic.json) | 125 | 0 | 102 |
-| vyos | [85](../fixtures/typed/vyos.json) | [188](../fixtures/research/vyos.json) | 75 | 0 | 133 |
+| vyos | [85](../fixtures/typed/vyos.json) | [192](../fixtures/research/vyos.json) | 75 | 0 | 135 |
 
 ## ios
 
@@ -577,6 +577,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-bgp-relax-and-tie-break | path-selection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) |
 | iosxe-sdwan-relay6-server-vpn-1 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98) |
 | iosxe-sdwan-relay6-server-vpn-100 | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98) |
+| iosxe-sdwan-lisp-omp-advertise-ipv4 | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-lisp-omp-advertise-ipv6 | lisp-and-fabric-access | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-omp-advertise-eigrp-ipv4 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-omp-advertise-eigrp-ipv6 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-omp-advertise-isis-ipv4 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-omp-advertise-isis-ipv6 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
+| iosxe-sdwan-omp-advertise-ospf-external-ipv4 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 
 ## nxos
 
@@ -808,6 +815,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-static-fdb-access | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
 | nxos-static-fdb-trunk | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
 | nxos-static-fdb-aggregate | bridging-and-fdb | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
+| nxos-ripng-interface-multipath | rip-and-ripng | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html) |
 
 ## iosxr
 
@@ -1592,3 +1600,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bgp-dual-stack-multipath | path-selection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-relay6-hops | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
 | vyos-relay6-id | dhcpv6 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html) |
+| vyos-aaa-radius-server-failover-local-fallback | aaa-method-lists | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
+| vyos-aaa-tacacs-optional-reject-fallback | aaa-method-lists | Inspect only | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in) |
+| vyos-update-check-rolling-url | boot-and-upgrade | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/updates.html) |
+| vyos-aaa-tacacs-mandatory-reject | aaa-method-lists | Inspect only | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in) |

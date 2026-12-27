@@ -1537,3 +1537,15 @@ eos-static-fdb-access|Bridging and FDB
 eos-static-fdb-trunk|Bridging and FDB
 sonic-pac-db-example|802.1X and MAB
 sonic-pac-db-fields|802.1X and MAB
+nxos-ripng-interface-multipath|RIP and RIPng
+vyos-aaa-radius-server-failover-local-fallback|AAA method lists
+vyos-aaa-tacacs-optional-reject-fallback|AAA method lists
+vyos-update-check-rolling-url|Boot and upgrade
+vyos-aaa-tacacs-mandatory-reject|AAA method lists
+iosxe-sdwan-lisp-omp-advertise-ipv4|LISP and fabric access
+iosxe-sdwan-lisp-omp-advertise-ipv6|LISP and fabric access
+iosxe-sdwan-omp-advertise-eigrp-ipv4|OMP
+iosxe-sdwan-omp-advertise-eigrp-ipv6|OMP
+iosxe-sdwan-omp-advertise-isis-ipv4|OMP
+iosxe-sdwan-omp-advertise-isis-ipv6|OMP
+iosxe-sdwan-omp-advertise-ospf-external-ipv4|OMP

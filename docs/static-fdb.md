@@ -2,7 +2,7 @@
 
 The typed `static-fdb` subset models an explicit static unicast destination MAC, one existing VLAN, and one existing Layer 2 access or trunk interface for IOS, IOS XE, NX-OS, and EOS. It uses Cisco dotted hexadecimal MAC notation and stores the canonical lowercase form.
 
-A candidate must define the VLAN and interface. The interface must explicitly be Layer 2 (`switchport`), have explicit access VLAN membership matching the FDB VLAN, or explicitly allow that VLAN on a trunk. The subset rejects routed interfaces, addresses/VRFs, port-channel members, multicast/broadcast/zero MAC addresses, duplicate `(VLAN, MAC)` entries, drop actions, and other destinations. To target an EtherChannel, model and name the port-channel interface itself with its explicit Layer 2 membership.
+A candidate must define the VLAN and interface. A complete port declaration needs `switchport`, explicit mode and matching access or allowed trunk membership. The subset rejects routed interfaces, addresses/VRFs, port-channel members, multicast/broadcast/zero MAC addresses, duplicate `(VLAN, MAC)` entries, drop actions, and other destinations. To target an EtherChannel, model and name the port-channel interface itself with its explicit Layer 2 membership.
 
 This is a static forwarding mapping, so it can override a dynamically learned entry for the same VLAN/MAC. Apply only after checking the forwarding intent and existing topology. The offline model does not prove interface existence on a particular device, VLAN operational state, hardware resource support, or data-plane forwarding. NX-OS release documentation lists platform exclusions for static entries, and vPC peers need matching static entries. Check the SKU and peer state separately. MACsec configuration on the same interface is not semantically validated by this subset. Platform and hardware compatibility remains outside its scope.
 
@@ -11,6 +11,19 @@ For NX-OS the renderer distinguishes `interface ethernet 1/2` from
 destinations with different MAC addresses. Reusing a MAC across VLANs
 produces independent entries. Review changes to the complete table before
 replacing it. Partial merges cannot move an existing destination.
+
+## EOS readback projections
+
+The [cEOSarm trial](../fixtures/captures/eos/switching-features/#trial-two)
+captured static MAC statements with compact Ethernet identifiers. The
+selected lines retain the VLAN membership but omit `switchport`. One
+case also omits `switchport mode access`. For EOS Ethernet ports of this
+form the parser preserves explicit access VLAN membership or trunk mode
+and allowed list without inventing any missing attributes. It rejects
+explicit routed state, an address, an incompatible VLAN or a channel
+member. The full-device gate reports `eos-fdb-port-state-unverified`
+until both layer and mode are explicit. Exact selected lines cannot
+establish operational mode.
 
 ## Vendor references
 

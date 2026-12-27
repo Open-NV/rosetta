@@ -1,0 +1,243 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-routing-native-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "bfd-loopback-intervals",
+      "expected_readback": [
+        "interface Loopback30",
+        "bfd interval 200 min-rx 250 multiplier 5"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Loopback30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "bfd interval 200 min-rx 250 multiplier 5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback30",
+        "bfd interval 200 min-rx 250 multiplier 5"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "isis-passive-loopback",
+      "expected_readback": [
+        "router isis EOS-ISIS-LAB",
+        "net 49.0001.1920.0000.0031.00",
+        "is-type level-2",
+        "address-family ipv4 unicast",
+        "interface Loopback31",
+        "ip address 192.0.2.31/32",
+        "isis enable EOS-ISIS-LAB",
+        "isis passive"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "net 49.0001.1920.0000.0031.00",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "is-type level-2",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "exit",
+          "mode": "isis",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "interface Loopback31",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "ip address 192.0.2.31/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "isis passive",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback31",
+        "ip address 192.0.2.31/32",
+        "isis enable EOS-ISIS-LAB",
+        "isis passive",
+        "router isis EOS-ISIS-LAB",
+        "net 49.0001.1920.0000.0031.00",
+        "is-type level-2",
+        "address-family ipv4 unicast"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "nat44-profile-definition",
+      "expected_readback": [
+        "ip access-list EOS-NAT44-SOURCES",
+        "10 permit ip 192.0.2.0/24 any",
+        "ip nat profile EOS-NAT44-LAB",
+        "ip nat source dynamic access-list EOS-NAT44-SOURCES overload"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip access-list EOS-NAT44-SOURCES",
+          "mode": "acl4-routing",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit ip 192.0.2.0/24 any",
+          "mode": "acl4-routing",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip nat profile EOS-NAT44-LAB",
+          "mode": "nat",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 5,
+          "command": "ip nat source dynamic access-list EOS-NAT44-SOURCES overload",
+          "mode": "nat",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "ip access-list EOS-NAT44-SOURCES",
+        "10 permit ip 192.0.2.0/24 any"
+      ],
+      "missing": [
+        "ip nat profile EOS-NAT44-LAB",
+        "ip nat source dynamic access-list EOS-NAT44-SOURCES overload"
+      ],
+      "failed_command_index": 4,
+      "failed_command": "ip nat profile EOS-NAT44-LAB",
+      "failure_category": "cli_rejected",
+      "prompt_family": "global_config",
+      "prompt_has_target": false,
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-27T22:58:51.417148+00:00"
+}

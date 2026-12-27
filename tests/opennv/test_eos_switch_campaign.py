@@ -185,3 +185,83 @@ def test_all_switch_commands_have_a_full_typed_projection_and_private_port():
                 assert port in available and port not in consumed
                 consumed.add(port)
     assert consumed == available
+
+
+def test_first_live_switch_readbacks_and_rejections():
+    from pathlib import Path
+
+    from opennv_rosetta import parse, translate
+
+    root = Path(__file__).parents[2] / "fixtures/captures/eos/switching-features"
+    report = root / "trial-1.json"
+    assert [r[1] for r in validate_report.validate_report(report)] == [
+        "readback_mismatch",
+        "cli_rejected",
+        "passed",
+        "readback_mismatch",
+        "cli_rejected",
+    ]
+    snoop, dai, relay, fdb, guard = json.loads(report.read_text())["cases"]
+    assert snoop["missing"] == ["switchport mode access"]
+    assert fdb["missing"] == [
+        "switchport mode access",
+        "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6",
+    ]
+    for case, failed in [(dai, "ip arp inspection vlan 211"), (guard, "ip verify source")]:
+        assert case["failed_command"] == failed
+        idx = case["failed_command_index"]
+        assert case["commands"][idx]["cli_reason"] == "unavailable_command"
+        assert all(row["status"] == "not_run" for row in case["commands"][idx + 1 : -1])
+    assert len(relay["readback"]) == 5 and not relay["missing"]
+
+    def project(lines):
+        return parse(
+            "eos",
+            "".join(
+                (" " if parent else "") + line + "\n"
+                for parent, line in campaign.expected_scopes(lines)
+            ),
+        )
+
+    model = project(relay["readback"])
+    assert model == project(relay["expected_readback"])
+    assert parse("eos", translate("eos", model)) == model
+
+
+def test_trunk_and_access_followup_preserves_the_selected_scope_only():
+    from pathlib import Path
+
+    from opennv_rosetta import ROOT, check_device, parse, translate
+
+    path = Path(__file__).parents[2] / "fixtures/captures/eos/switching-features/trial-2.json"
+    summary = validate_report.validate_report(path)
+    assert [(r[1], r[4]) for r in summary] == [("passed", "roundtrip")] * 3
+    data = json.loads(path.read_text())
+    assert data["case_set_id"] == "eos-switch-targets-v1"
+    for i, case in enumerate(data["cases"]):
+        assert not case["missing"]
+        assert all(cmd["status"] == "accepted" for cmd in case["commands"])
+
+        def native(lines):
+            return "".join(
+                (" " if parent else "") + line + "\n"
+                for parent, line in campaign.expected_scopes(lines)
+            )
+
+        observed = native(case["readback"])
+        model = parse("eos", observed)
+        assert model == parse("eos", native(case["expected_readback"]))
+        rendered = translate("eos", model)
+        assert parse("eos", rendered) == model
+        if i == 0:
+            assert model[ROOT]["l2-protection"]["dhcp-vlan"] == [221]
+            continue
+        (row,) = model[ROOT]["static-fdb"]["entry"]
+        assert row["interface"] == f"Ethernet{2 + i}"
+        assert row["vlan"] == 221 + i
+        assert " switchport" not in rendered.splitlines()
+        assert (" switchport mode trunk" in rendered) == (i == 1)
+        full = check_device("eos", observed, readback=observed)
+        assert full.comparison == "identical"
+        assert not full.passed_offline_checks
+        assert full.candidate.issues == ("eos-fdb-port-state-unverified",)

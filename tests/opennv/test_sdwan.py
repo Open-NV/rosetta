@@ -176,3 +176,40 @@ def test_tracker_declared_bounds_take_precedence_over_conflicting_examples(setti
     text = "endpoint-tracker PROBE\n tracker-type static-route\n endpoint-ip 192.0.2.53 udp 53\n "
     with pytest.raises(ConfigError):
         parse(EDGE, text + setting)
+
+
+@pytest.mark.parametrize(
+    "family,protocol",
+    [(family, name) for family in ("ipv4", "ipv6") for name in ("eigrp", "isis", "lisp")]
+    + [("ipv4", "ospf external")],
+)
+def test_qualified_route_sources_preserve_family_in_manager_addon(family, protocol):
+    from opennv_rosetta import parse_cli_addon, render_cli_addon
+
+    native = f"sdwan\n omp\n  address-family {family}\n   advertise {protocol}\n"
+    candidate = parse(EDGE, native)
+    (row,) = candidate[ROOT]["sd-wan"]["omp"]["omp-family"]
+    key = "advertise-" + protocol.replace(" ", "-")
+    assert row == {"family": family, key: True}
+    assert parse(EDGE, translate(EDGE, candidate)) == candidate
+    assert parse_cli_addon(render_cli_addon(candidate)) == candidate
+    with pytest.raises(ConfigError):
+        translate("iosxe", candidate)
+    row[key] = False
+    with pytest.raises(ConfigError):
+        translate(EDGE, candidate)
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "advertise ospf external",
+        "advertise ospfv3 external",
+        "no advertise lisp",
+        "advertise isis route-map UNKNOWN",
+        "advertise eigrp\n   advertise eigrp",
+    ],
+)
+def test_unqualified_v6_omp_spelling_and_duplicates_are_rejected(statement):
+    with pytest.raises(ConfigError):
+        parse(EDGE, "sdwan\n omp\n  address-family ipv6\n   " + statement + "\n")

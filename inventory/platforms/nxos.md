@@ -10,11 +10,11 @@ Of 215 feature families, **157** have primary examples, **70** have strict offli
 |---|---:|---|
 | T | 9 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 72 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 56 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 21 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | X | 2 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 15 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 14 | Unresolved applicability or lab path. Do not assume support. |
 | - | 40 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -162,7 +162,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Inspect 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 2](../../fixtures/research/nxos.json#L899) · [Inspect 2](../../fixtures/research/nxos.json#L983) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | ? | — | — | [Inspect 4](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive, offset and timers |
+| RIP and RIPng | P | [documented 395](#source-395) | — | [Inspect 5](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 2](../../fixtures/research/nxos.json#L941) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -419,3 +419,9 @@ Licensed MPLS PE and remote pseudowire peer. A Nexus 9000v cannot qualify this c
 **documented** · [Nexus 7000 8.x](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/mpls/config/cisco_mpls_config_guide_8x/mp_te_RSVP.html)
 
 Licensed MPLS traffic engineering with a compatible IGP and explicit reservable bandwidth. Check admission, path and failure handling on a multi-node lab.
+
+### Source 395
+
+**documented** · [Nexus 9300 and 9500 NX-OS 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html)
+
+RIPng on these families from 10.2(3)F. Check IPv6 interface activation, multipath selection and actual peer exchange on the target. The physical guide does not confirm the virtual image.

@@ -1,0 +1,5 @@
+set interfaces ethernet eth0 address '192.0.2.1/24'
+set interfaces tunnel tun10 encapsulation 'gre'
+set interfaces tunnel tun10 source-address '192.0.2.1'
+set interfaces tunnel tun10 remote '192.0.2.2'
+set interfaces tunnel tun10 address '198.51.100.1/30'

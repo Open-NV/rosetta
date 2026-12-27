@@ -1314,5 +1314,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-relay.html",
     "assumption": "Two isolated ports with one named upstream. Verify relay startup, the Interface-ID option or hop limit, and a real DHCPv6 exchange separately.",
     "native": "set interfaces ethernet eth0 address 2001:db8:1::1/64\nset interfaces ethernet eth1 address 2001:db8:2::1/64\nset service dhcpv6-relay listen-interface eth1\nset service dhcpv6-relay upstream-interface eth0 address 2001:db8:1::53\nset service dhcpv6-relay use-interface-id-option\n"
+  },
+  {
+    "id": "vyos-aaa-radius-server-failover-local-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Two RADIUS endpoints with timeouts illustrate documented fallback to local authentication on timeout. No server priority, named method list, fallback on rejection or successful login is implied. Shared keys are omitted. Confirm fallback policy and recovery access separately.",
+    "native": "set system login radius server 192.0.2.10 port '1812'\nset system login radius server 192.0.2.10 timeout '5'\nset system login radius server 192.0.2.11 port '1812'\nset system login radius server 192.0.2.11 timeout '5'\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-optional-reject-fallback",
+    "feature": "aaa-method-lists",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "The optional TACACS+ mode can try the next method after a reject. Review downgrade and recovery risks before use. Server key and remaining authentication methods are deliberately omitted. No general named method list is asserted.",
+    "native": "set system login tacacs server 192.0.2.20 port 49\nset system login tacacs security-mode optional\n"
+  },
+  {
+    "id": "vyos-update-check-rolling-url",
+    "feature": "boot-and-upgrade",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/updates.html",
+    "assumption": "The update checker uses the documented rolling metadata URL. This offline example makes no request and never installs, selects or reboots an image. Verify the channel and egress policy before use.",
+    "native": "set system update-check auto-check\nset system update-check url 'https://raw.githubusercontent.com/vyos/vyos-nightly-build/rolling/version.json'\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-mandatory-reject",
+    "feature": "aaa-method-lists",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "The mandatory TACACS+ mode denies access on an explicit reject. Timeouts and recovery logins need independent tests. No shared key or complete login configuration is included.",
+    "native": "set system login tacacs server 192.0.2.20 port 49\nset system login tacacs security-mode mandatory\n"
   }
 ]

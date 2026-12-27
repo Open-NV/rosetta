@@ -412,6 +412,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         return DEFAULT_CASE_SET_ID, CASES, ()
     if case_set_id == "eos-routing-native-v1":
         manifest_path = ROUTING_CASE_SET_PATH
+    elif case_set_id == "eos-switch-targets-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("switch-targets-v1.json")
     elif case_set_id == "eos-l2-services-v1":
         manifest_path = SWITCH_CASE_SET_PATH
     else:
@@ -726,7 +728,7 @@ def run_campaign(
         # EOS can coalesce snooping VLAN selections across cases. Match
         # each target immediately after its own CLI session and discard
         # the rest of the response before moving to the next case.
-        per_case = case_set_id == "eos-l2-services-v1"
+        per_case = case_set_id in {"eos-l2-services-v1", "eos-switch-targets-v1"}
         for case in cases:
             result = new_case_report(case)
             results.append(result)

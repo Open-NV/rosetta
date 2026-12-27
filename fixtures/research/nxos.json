@@ -1580,5 +1580,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html",
     "assumption": "Use the logical NX-OS aggregate as the destination. Member configuration, vPC consistency, switch model and live bundle state require separate checks.",
     "native": "vlan 120\n!\ninterface port-channel20\n switchport\n switchport mode access\n switchport access vlan 120\n!\nmac address-table static 0200.0000.00a1 vlan 120 port-channel 20\n"
+  },
+  {
+    "id": "nxos-ripng-interface-multipath",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html",
+    "assumption": "Cisco documents RIPng on Nexus 9300 and 9500 starting in 10.2(3)F. Verify feature activation, IPv6 reachability, neighboring routers and multipath limits on the specific switch and release.",
+    "native": "feature rip\nrouter rip LAB-V6\n address-family ipv6 unicast\n  maximum-paths 8\n!\ninterface Ethernet1/18\n no switchport\n ipv6 address 2001:db8:18::1/64\n ipv6 router rip LAB-V6\n"
   }
 ]

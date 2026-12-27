@@ -48,3 +48,22 @@ def test_verified_routing_readback_is_model_equivalent(index):
     observed = parse("eos", native(case["readback"]))
     assert normalized(observed) == normalized(expected)
     assert normalized(parse("eos", translate("eos", observed))) == normalized(expected)
+
+
+def test_trial_two_reproduces_routing_readbacks_and_identifies_a_real_nat_rejection():
+    trial = BASE / "trial-2.json"
+    assert [row[1] for row in validate_report(trial)] == ["passed", "passed", "cli_rejected"]
+    previous = json.loads(TRIAL.read_text())
+    report = json.loads(trial.read_text())
+    assert report["case_set_id"] == previous["case_set_id"]
+    for before, after in zip(previous["cases"], report["cases"], strict=True):
+        assert before["expected_readback"] == after["expected_readback"]
+        assert before["readback"] == after["readback"]
+    nat = report["cases"][-1]
+    assert nat["failed_command"] == "ip nat profile EOS-NAT44-LAB"
+    failure = nat["commands"][nat["failed_command_index"]]
+    assert failure["status"] == "cli_rejected"
+    assert failure["cli_reason"] == "unavailable_command"
+    assert nat["prompt_family"] == "global_config" and nat["prompt_has_target"] is False
+    assert nat["commands"][nat["failed_command_index"] + 1]["status"] == "not_run"
+    assert nat["missing"] == nat["expected_readback"][2:]

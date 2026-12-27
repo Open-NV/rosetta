@@ -60,3 +60,13 @@ Use `bash lab/eos/run.sh campaign-routing` with a fresh isolated container.
 [Trial one](../../fixtures/captures/eos/routing-features/) confirmed BFD
 timer settings and passive IS-IS, with an unexpected prompt during NAT
 configuration. The three cases have independent outcomes.
+
+[Trial two](../../fixtures/captures/eos/routing-features/#trial-two) repeated both successful cases. The CLI reported that the NAT profile command was unavailable at the global prompt. No overload command was sent.
+
+### Switching and DHCPv6
+
+[Two isolated trials](../../fixtures/captures/eos/switching-features/)
+cover snooping, DAI, IP source guard, DHCPv6 relay and static forwarding.
+The VLAN DAI and interface source guard commands returned unavailable.
+The routed DHCPv6 case matched five lines. The follow-up matched snooping
+on a trunk and both static MAC cases. Forwarding remains untested.

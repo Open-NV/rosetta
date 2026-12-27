@@ -1872,6 +1872,44 @@
     "syntax_sha256": "20229f1fb413dc602718098cd14241523de2a63ea9a2dd861526c9e77f765086",
     "typed": null
   },
+  "iosxe-sdwan-lisp-omp-advertise-ipv4": {
+    "native_sha256": "7c61ed28e7951f22757f24780bb252facfea0265cdc764b907b346dea74ea659",
+    "statements": 4,
+    "syntax_sha256": "60c1a7eb449c432650e0e54fb5993f2e706dcaa263b068d225ce6b752985296d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-lisp": true,
+                "family": "ipv4"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-lisp-omp-advertise-ipv6": {
+    "native_sha256": "f220a4086008330e93be0d592ae5f517a6249c9bf0bbfac19519cdd600d853fc",
+    "statements": 4,
+    "syntax_sha256": "83aa30aa86779bfd34105b686bd970e0ca90e95592494caa9296971a90413843",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-lisp": true,
+                "family": "ipv6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-local-view-privilege": {
     "native_sha256": "9c734534a9e1660cda2a42de18053f2c823676e388e5439f488d3dcf7f3ad500",
     "statements": 1,
@@ -1918,6 +1956,101 @@
     "statements": 2,
     "syntax_sha256": "8005b67b65d83aaa929b64c88f313d1df84b2025689a301ef01cecd74d342a2d",
     "typed": null
+  },
+  "iosxe-sdwan-omp-advertise-eigrp-ipv4": {
+    "native_sha256": "fc342de5664ec98a858fa093bcfef1806cd894e99dcdd2e169f4d56ca0c09338",
+    "statements": 4,
+    "syntax_sha256": "7ed158ae31f080e141344ed8d21a3e691e73db5a25918eb3d31f278104c83b83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-eigrp": true,
+                "family": "ipv4"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-omp-advertise-eigrp-ipv6": {
+    "native_sha256": "cce31747923d02dd2826632a730ce468a12bd8847966f2b8a5843abcaead79c2",
+    "statements": 4,
+    "syntax_sha256": "574c9de6e0f75d169f4ebae08e124d76b31135c79ff40c3e67d7e5936889e5f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-eigrp": true,
+                "family": "ipv6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-omp-advertise-isis-ipv4": {
+    "native_sha256": "d5be24d8680559341c68024cd89025f4314677b247d9aea25e5bc6c48c7ef642",
+    "statements": 4,
+    "syntax_sha256": "63627e86b556460d6277e7b9adb7bdc99f1a2b1dadf39b6d2d4509398fc2a354",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-isis": true,
+                "family": "ipv4"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-omp-advertise-isis-ipv6": {
+    "native_sha256": "805dd37d258681eb56280adbcd25929490769fa332cea25dfbc2066184a56cd4",
+    "statements": 4,
+    "syntax_sha256": "7f89858c901f0f64da767b29887d04f4ac3cab35fac257ba1425a4a93c9e7112",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-isis": true,
+                "family": "ipv6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-omp-advertise-ospf-external-ipv4": {
+    "native_sha256": "86180477e1f48b920631b72896552c28c9374296b4476e985d5be6804ce0f02f",
+    "statements": 4,
+    "syntax_sha256": "04f52d7c11798049ed3bbb2d019f02e25424972e66f3b6132d635bf43d7aed86",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "omp": {
+            "omp-family": [
+              {
+                "advertise-ospf-external": true,
+                "family": "ipv4"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-omp-bgp-policy": {
     "native_sha256": "f1e2b84c4d78e9d23315d2c23a294d1fd4833bb2581ddd35210170dd985468d8",

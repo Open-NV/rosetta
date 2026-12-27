@@ -17,3 +17,14 @@ and 3 GiB, with no host networking. It shut down before the next OS started.
 The third case is incomplete. A prompt mismatch alone gives no evidence
 of a vendor rejection. The running configuration projection stores only
 allowlisted, scope-checked lines. The report keeps no raw prompt or transcript.
+
+## Trial two
+
+The [second report](trial-2.json) uses the same fixed plan on a fresh
+4.35.8M guest with runner revision `45bdaa0`. BFD and IS-IS retained
+the same lines. The diagnostic now distinguishes a positive CLI error
+from a mode mismatch. The profile command returned
+`unavailable_command` at the global configuration prompt. The ACL
+was present, and the runner skipped the overload command. Profile
+attachment and NAT traffic were never exercised. Keep this result
+specific to the image and command tested.

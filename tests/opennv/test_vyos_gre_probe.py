@@ -270,3 +270,40 @@ print("ROSETTA_EXIT")
     assert output.returncode == int(fail)
     assert (dest / "running-readback.set").read_text() == probe.CANDIDATE
     assert json.loads((dest / "gre.json").read_text())["probe_sha256"] == sha
+
+
+def test_signed_guest_gre_readback_and_two_way_counters():
+    from opennv_rosetta import check_device
+
+    saved = ROOT_DIR / "fixtures/captures/vyos/gre"
+    candidate = (saved / "candidate.set").read_text()
+    observed = (saved / "running-readback.set").read_text()
+    record = json.loads((saved / "trial-1.json").read_text())
+    assert record["case_id"] == report.CASE_ID
+    assert record["container"] == {"network": "none", "cpus": 1, "memory_gib": 3}
+    assert record["iso"] == {
+        "name": report.ISO_NAME,
+        "sha256": report.ISO_SHA256,
+        "signature_verified": True,
+    }
+    assert record["status"] == "pass" and record["last_step"] == "complete"
+    assert candidate == probe.CANDIDATE
+    assert (
+        hashlib.sha256(candidate.encode()).hexdigest()
+        == record["native_sha256"]
+        == report.NATIVE_SHA256
+    )
+    assert (
+        record["probe_sha256"] == "245f3f2151febd0815acb6429f39a3537a630b1777664c2d5f608ab33708afb5"
+    )
+    assert report.decode_readback(probe.encode_readback(observed.splitlines())) == observed
+    comparison = check_device("vyos", candidate, readback=observed)
+    assert comparison.passed_offline_checks and comparison.comparison == "equivalent-model"
+    assert comparison.candidate.statements == comparison.readback.statements == 5
+    changed = observed.replace("192.0.2.2'", "192.0.2.3'")
+    assert check_device("vyos", candidate, readback=changed).comparison == "different"
+    metrics = record["metrics"]
+    assert set(metrics) == set(report.FIELDS)
+    assert all(metrics[name] == 3 for name in report.FIELDS[:4])
+    assert metrics["peer_gre_rx_delta"] == metrics["vyos_gre_tx_delta"] == 6
+    assert metrics["vyos_gre_rx_delta"] == metrics["peer_gre_tx_delta"] == 7

@@ -23,6 +23,7 @@ Commands:
   routing  run an isolated cEOS routing/BGP configuration readback variant
   campaign run additional VLAN, routing, ACL and gateway readbacks on a fresh guest
   campaign-routing run the separate BFD, passive IS-IS and NAT profile definition cases
+  campaign-targets check snooping and static MAC entries with explicit trunk mode
   campaign-switch run separate DHCP snooping, DAI, DHCPv6 relay and static FDB cases
   peer     run routing mode with one isolated local BGP speaker and withdrawal
   policy   run a fresh isolated two-way BGP prefix-policy peer campaign
@@ -205,10 +206,14 @@ run_configuration() {
       return "$campaign_status"
     fi
   fi
-  if [[ "$mode" == 'campaign-switch' ]]; then
+  if [[ "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' ]]; then
+    local case_set='eos-l2-services-v1'
+    if [[ "$mode" == 'campaign-targets' ]]; then
+      case_set='eos-switch-targets-v1'
+    fi
     local campaign_log="$CACHE_ROOT/switch-campaign-session.log"
     if run_bounded 600 "$campaign_log" python3 \
-      "$SCRIPT_DIR/campaign/run.py" "$cid" eos-l2-services-v1; then
+      "$SCRIPT_DIR/campaign/run.py" "$cid" "$case_set"; then
       echo 'EOS switching service readbacks matched the fixed allowlists.'
       return 0
     else
@@ -276,7 +281,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'policy' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -299,7 +304,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'policy' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -334,7 +339,7 @@ exec /sbin/init "$@"'
   local campaign_env=()
   if [[ "$mode" == 'campaign' ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
-  elif [[ "$mode" == "campaign-switch" ]]; then
+  elif [[ "$mode" == "campaign-switch" || "$mode" == "campaign-targets" ]]; then
     campaign_env+=(--env ROSETTA_EOS_SWITCH=1)
   fi
   OWNED_CID="$(docker create \
@@ -395,7 +400,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'policy' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -432,6 +437,7 @@ case "$command_name" in
   policy) start_container policy ;;
   campaign) start_container campaign ;;
   campaign-routing) start_container campaign-routing ;;
+  campaign-targets) start_container campaign-targets ;;
   campaign-switch) start_container campaign-switch ;;
   status)
     need_cmd docker

@@ -1,0 +1,350 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-switch-targets-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "switch-target-snooping-trunk",
+      "expected_readback": [
+        "vlan 221",
+        "name LAB_TARGET_221",
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 221",
+        "interface Ethernet2",
+        "description LAB_TARGET_221",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 221"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 221",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_TARGET_221",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip dhcp snooping",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "ip dhcp snooping information option",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "ip dhcp snooping vlan 221",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "description LAB_TARGET_221",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "switchport trunk allowed vlan 221",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 13,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 221",
+        "vlan 221",
+        "name LAB_TARGET_221",
+        "interface Ethernet2",
+        "description LAB_TARGET_221",
+        "switchport trunk allowed vlan 221",
+        "switchport mode trunk"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "switch-target-static-trunk",
+      "expected_readback": [
+        "vlan 222",
+        "name LAB_TARGET_222",
+        "interface Ethernet3",
+        "description LAB_TARGET_222",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 222",
+        "mac address-table static 0200.0000.0222 vlan 222 interface Ethernet3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 222",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_TARGET_222",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "description LAB_TARGET_222",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "switchport trunk allowed vlan 222",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "mac address-table static 0200.0000.0222 vlan 222 interface Ethernet3",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 222",
+        "name LAB_TARGET_222",
+        "interface Ethernet3",
+        "description LAB_TARGET_222",
+        "switchport trunk allowed vlan 222",
+        "switchport mode trunk",
+        "mac address-table static 0200.0000.0222 vlan 222 interface Ethernet3"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "switch-target-static-access",
+      "expected_readback": [
+        "vlan 223",
+        "name LAB_TARGET_223",
+        "interface Ethernet4",
+        "description LAB_TARGET_223",
+        "switchport access vlan 223",
+        "mac address-table static 0200.0000.0223 vlan 223 interface Ethernet4"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 223",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_TARGET_223",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Ethernet4",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "description LAB_TARGET_223",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "switchport access vlan 223",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "mac address-table static 0200.0000.0223 vlan 223 interface Ethernet4",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 223",
+        "name LAB_TARGET_223",
+        "interface Ethernet4",
+        "description LAB_TARGET_223",
+        "switchport access vlan 223",
+        "mac address-table static 0200.0000.0223 vlan 223 interface Ethernet4"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-27T23:02:25.369660+00:00"
+}

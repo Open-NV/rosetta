@@ -20,6 +20,7 @@ TUNNEL_NUMBERS = (
     "vmanage-connection-preference",
 )
 TUNNEL_SWITCHES = ("last-resort-circuit", "low-bandwidth-link", "port-hop")
+OMP_EXPORTS = ("eigrp", "lisp", "isis", "ospf external")
 OMP_LIMITS = ("ecmp-limit", "send-path-limit")
 PROBE_NUMBERS = ("threshold", "interval", "multiplier")
 
@@ -163,6 +164,10 @@ def parse_statement(state, stmt):
                 return False
             return True
         if len(parents) == 3 and (af := re.fullmatch(r"address-family (ipv4|ipv6)", parents[2])):
+            if line.startswith("advertise ") and line.removeprefix("advertise ") in OMP_EXPORTS:
+                protocol = line.removeprefix("advertise ").replace(" ", "-")
+                set_once(omp["omp-family"][af[1]], "advertise-" + protocol, True)
+                return True
             if m := re.fullmatch(r"(no )?advertise (connected|static|bgp)", line):
                 cfg = omp["omp-family"][af[1]]
                 set_once(cfg, "advertise-" + m[2], not m[1])
@@ -227,6 +232,13 @@ def data(state):
 
 
 def validate_wan(wan):
+    for af in wan.get("omp", {}).get("omp-family", []):
+        for protocol in OMP_EXPORTS:
+            key = "advertise-" + protocol.replace(" ", "-")
+            if key in af and (
+                af[key] is not True or (protocol == "ospf external" and af["family"] != "ipv4")
+            ):
+                raise ConfigError("Unqualified OMP address family or advertisement form")
     for probe in wan.get("endpoint-tracker", []):
         if probe.get("tracked") is False:
             raise ConfigError("A candidate only models an explicit track object")
@@ -330,6 +342,9 @@ def lines(wan):
                     result.append(
                         "   " + toggle("advertise " + protocol, af["advertise-" + protocol])
                     )
+            for protocol in OMP_EXPORTS:
+                if af.get("advertise-" + protocol.replace(" ", "-")):
+                    result.append("   advertise " + protocol)
             result.append("  !")
         result.append(" !")
     return result + ["!"]

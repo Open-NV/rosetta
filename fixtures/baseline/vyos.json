@@ -1,4 +1,22 @@
 {
+  "vyos-aaa-radius-server-failover-local-fallback": {
+    "native_sha256": "61c43f6d05f1711c29659e82f3d17694fd8774107f963c1a864f95fdade9598b",
+    "statements": 4,
+    "syntax_sha256": "9485313d059c33c502de0485bfc240ae0f857056793fad1d863dfa95a298e4f2",
+    "typed": null
+  },
+  "vyos-aaa-tacacs-mandatory-reject": {
+    "native_sha256": "3e6e15d147a05c40fc30b927bb4ab6dfe68a78e41aabf962673a472cbf84ab59",
+    "statements": 2,
+    "syntax_sha256": "80d79542d5c5dc8367ec26a97ae049a4738ac9cb3dd3954e08021a3026e6a2db",
+    "typed": null
+  },
+  "vyos-aaa-tacacs-optional-reject-fallback": {
+    "native_sha256": "08a9d9861409b8b1763c4e0c0c2231a2a213f30cb49f2d2cfd87a588ca548371",
+    "statements": 2,
+    "syntax_sha256": "ef49e150cc5c83281d50ae5d51212e7e568f7ed7222335542e9465ff8501de26",
+    "typed": null
+  },
   "vyos-acl-extended-icmp-filter": {
     "native_sha256": "10158dd9705d3236bbc6d51df26e587742a91b42d9c40e82dccd5365ef148734",
     "statements": 4,
@@ -2579,6 +2597,12 @@
     "native_sha256": "95fb29d1f53d135262d5bc6db820dc97f9bb9f72f0995193e749ddafac2ceefd",
     "statements": 4,
     "syntax_sha256": "e8bf6f967cb17f6a55b1bcdb0d5d3741ddb0cabd5ad80fbcc087ecc78619510f",
+    "typed": null
+  },
+  "vyos-update-check-rolling-url": {
+    "native_sha256": "7c445d24791fe955a2f2c837767ae70972d4721dee949aa9465fd73c17f134ca",
+    "statements": 2,
+    "syntax_sha256": "5d2cef80803d78d92df3e052c3e92cbb53efcf1adb20f02da3fd9380ea33a9d7",
     "typed": null
   },
   "vyos-v4-local-preference": {

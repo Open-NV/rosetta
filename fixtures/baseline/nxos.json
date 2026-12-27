@@ -3639,6 +3639,12 @@
     "syntax_sha256": "9d57c946f0e778cef18437c82d633424e9c15af1dd5cf39f257e9ddfbdcdbe1a",
     "typed": null
   },
+  "nxos-ripng-interface-multipath": {
+    "native_sha256": "3b57a47f2bb205a4b7af416319878f82742cd98fe8494d92c0e096d362040cfb",
+    "statements": 8,
+    "syntax_sha256": "c764f5b378cbe0fa2c0b11fdf8b0e3289a7eaf1e8efb5982c5f402c5396b29cc",
+    "typed": null
+  },
   "nxos-rmon-interface-counter-alarm": {
     "native_sha256": "14db7fe3ed2028864d4fd620712eb95c7981a2f15043cdaae9b585825b9b804f",
     "statements": 1,

@@ -128,3 +128,27 @@ def test_same_mac_reusable_in_different_vlans():
     model = parse("eos", text)
     assert len(model[ROOT]["static-fdb"]["entry"]) == 2
     assert parse("eos", translate("eos", model)) == model
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe", "nxos"])
+def test_omitted_layer_is_specific_to_eos(platform):
+    with pytest.raises(ConfigError):
+        parse(platform, native(platform, "Ethernet1/1").replace(" switchport\n", ""))
+
+
+def test_omitted_mode_is_never_a_routed_or_mismatched_fdb_port():
+    original = (
+        native("eos", "Ethernet3")
+        .replace(" switchport\n", "")
+        .replace(" switchport mode access\n", "")
+    )
+    for mutation in [
+        " no switchport",
+        " ip address 192.0.2.1/24",
+        " switchport mode trunk",
+        " channel-group 1 mode active",
+    ]:
+        with pytest.raises(ConfigError):
+            parse("eos", original.replace(" switchport access", mutation + "\n switchport access"))
+    with pytest.raises(ConfigError):
+        parse("eos", original.replace("access vlan 100", "access vlan 200"))

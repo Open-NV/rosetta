@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 215 feature families, **140** have primary examples, **66** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **141** have primary examples, **67** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -229,7 +229,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-evpn) | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-evpn-multihoming) | — | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
-| LISP and fabric access | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lisp-and-fabric-access) | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
+| LISP and fabric access | C | — | [Path](../schema/search.md#match-iosxe_sdwan-lisp-and-fabric-access) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L934) | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-otv) | — | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
@@ -281,7 +281,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Transport VPN | C | [documented 196](#source-196) | — | [Vector 29](../../fixtures/typed/iosxe_sdwan.json#L1022) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L10) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L192) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L12) | VPN 0 underlay, tunnels, colors, encapsulation, NAT, allow-service and restrict |
 | Management VPN | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L682) | VPN 512, management VRF, DNS, default route, SSH source and reachability |
 | Service VPNs | C | [documented 213](#source-213) | — | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L24) | Tenant VRFs, VLAN/subinterface, default route, NAT, DHCP and import/export |
-| OMP | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 18](../../fixtures/typed/iosxe_sdwan.json#L843) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L38) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L794) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
+| OMP | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-omp) | [Vector 18](../../fixtures/typed/iosxe_sdwan.json#L843) · [Strict 7](../../fixtures/research/iosxe_sdwan.json#L38) · [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L794) | vRoutes, TLOCs, services, preferences, path limits, graceful restart and redistribution |
 | TLOC extension | C | [documented 194](#source-194) | — | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L1644) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L21) | Physical and virtual extension, loopback transport, redundancy and path selection |
 | Overlay BFD | C | [documented 110](#source-110) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L895) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L228) | Color timers, app route probes, loss, jitter, latency and tunnel failure |
 | Application-aware routing | C | [documented 111](#source-111) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L30) | SLA classes, app lists, preferred colors, fallback, loss and restoration |

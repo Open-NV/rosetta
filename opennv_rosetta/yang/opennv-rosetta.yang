@@ -1778,6 +1778,10 @@ module opennv-rosetta {
           leaf advertise-connected { type boolean; }
           leaf advertise-static { type boolean; }
           leaf advertise-bgp { type boolean; }
+          leaf advertise-eigrp { type boolean; }
+          leaf advertise-lisp { type boolean; }
+          leaf advertise-isis { type boolean; }
+          leaf advertise-ospf-external { type boolean; }
         }
       }
       container config {

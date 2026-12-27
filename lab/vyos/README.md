@@ -95,3 +95,5 @@ commit validation for a missing IPv6 source address. After correction,
 The [GRE trial](gre/) uses two isolated guest ports, a VyOS tunnel and
 a Linux namespace peer. Run `./lab/vyos/run.sh gre` to test configuration
 readback and six echo exchanges inside the guest.
+
+[Trial 1](gre/#captured-trial-1) matched the five committed statements and all six echo exchanges. Both pairs of tunnel counters agreed.

@@ -1,0 +1,653 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-l2-services-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "switch-dhcp-snooping",
+      "expected_readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 210",
+        "vlan 210",
+        "name EOS_SWITCH_DHCP",
+        "interface Ethernet3",
+        "description EOS_SWITCH_DHCP",
+        "switchport mode access",
+        "switchport access vlan 210"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip dhcp snooping",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip dhcp snooping information option",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip dhcp snooping vlan 210",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "vlan 210",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "name EOS_SWITCH_DHCP",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "description EOS_SWITCH_DHCP",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "switchport access vlan 210",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 210",
+        "vlan 210",
+        "name EOS_SWITCH_DHCP",
+        "interface Ethernet3",
+        "description EOS_SWITCH_DHCP",
+        "switchport access vlan 210"
+      ],
+      "missing": [
+        "switchport mode access"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "switch-dai",
+      "expected_readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 211",
+        "ip arp inspection vlan 211",
+        "vlan 211",
+        "name EOS_SWITCH_DAI",
+        "interface Ethernet2",
+        "description EOS_SWITCH_DAI_UPLINK",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 211",
+        "ip arp inspection trust",
+        "interface Ethernet4",
+        "description EOS_SWITCH_DAI_CLIENT",
+        "switchport mode access",
+        "switchport access vlan 211",
+        "ip arp inspection limit rate 20 burst interval 5"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip dhcp snooping",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip dhcp snooping information option",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip dhcp snooping vlan 211",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip arp inspection vlan 211",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 5,
+          "command": "vlan 211",
+          "mode": "vlan",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 6,
+          "command": "name EOS_SWITCH_DAI",
+          "mode": "vlan",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "description EOS_SWITCH_DAI_UPLINK",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 11,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 12,
+          "command": "switchport trunk allowed vlan 211",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 13,
+          "command": "ip arp inspection trust",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 14,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 15,
+          "command": "interface Ethernet4",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 16,
+          "command": "description EOS_SWITCH_DAI_CLIENT",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 17,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 18,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 19,
+          "command": "switchport access vlan 211",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 20,
+          "command": "ip arp inspection limit rate 20 burst interval 5",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 21,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "interface Ethernet2",
+        "interface Ethernet4"
+      ],
+      "missing": [
+        "ip dhcp snooping vlan 211",
+        "ip arp inspection vlan 211",
+        "vlan 211",
+        "name EOS_SWITCH_DAI",
+        "description EOS_SWITCH_DAI_UPLINK",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 211",
+        "ip arp inspection trust",
+        "description EOS_SWITCH_DAI_CLIENT",
+        "switchport mode access",
+        "switchport access vlan 211",
+        "ip arp inspection limit rate 20 burst interval 5"
+      ],
+      "failed_command_index": 4,
+      "failed_command": "ip arp inspection vlan 211",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "switch-dhcpv6-relay",
+      "expected_readback": [
+        "interface Ethernet5",
+        "description EOS_SWITCH_DHCPV6",
+        "no switchport",
+        "ipv6 address 2001:db8:210::1/64",
+        "ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:210::1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet5",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description EOS_SWITCH_DHCPV6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 address 2001:db8:210::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:210::1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet5",
+        "description EOS_SWITCH_DHCPV6",
+        "no switchport",
+        "ipv6 dhcp relay destination 2001:db8::53 source-address 2001:db8:210::1",
+        "ipv6 address 2001:db8:210::1/64"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "switch-static-fdb",
+      "expected_readback": [
+        "vlan 213",
+        "name EOS_SWITCH_FDB",
+        "interface Ethernet6",
+        "description EOS_SWITCH_FDB",
+        "switchport mode access",
+        "switchport access vlan 213",
+        "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 213",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name EOS_SWITCH_FDB",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Ethernet6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "description EOS_SWITCH_FDB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "switchport access vlan 213",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 213",
+        "name EOS_SWITCH_FDB",
+        "interface Ethernet6",
+        "description EOS_SWITCH_FDB",
+        "switchport access vlan 213"
+      ],
+      "missing": [
+        "switchport mode access",
+        "mac address-table static 0200.0000.0213 vlan 213 interface ethernet 6"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "switch-source-guard",
+      "expected_readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 215",
+        "vlan 215",
+        "name EOS_SWITCH_IPSG",
+        "interface Ethernet7",
+        "description EOS_SWITCH_IPSG",
+        "switchport mode access",
+        "switchport access vlan 215",
+        "ip verify source"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip dhcp snooping",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip dhcp snooping information option",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip dhcp snooping vlan 215",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "vlan 215",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "name EOS_SWITCH_IPSG",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "interface Ethernet7",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "description EOS_SWITCH_IPSG",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 9,
+          "command": "switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 10,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 11,
+          "command": "switchport access vlan 215",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 12,
+          "command": "ip verify source",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 13,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "vlan 215",
+        "name EOS_SWITCH_IPSG",
+        "interface Ethernet7",
+        "description EOS_SWITCH_IPSG",
+        "switchport access vlan 215"
+      ],
+      "missing": [
+        "ip dhcp snooping vlan 215",
+        "switchport mode access",
+        "ip verify source"
+      ],
+      "failed_command_index": 12,
+      "failed_command": "ip verify source",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-27T23:00:06.922479+00:00"
+}

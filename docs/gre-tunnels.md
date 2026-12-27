@@ -32,3 +32,9 @@ to missing tunnel definitions. Check VLAN membership, underlay routes, path
 MTU, fragmentation, failover, policy and hardware encapsulation on the target.
 The standalone IOS keepalive fragment is still native-only because it omits
 the tunnel endpoints and mode.
+
+The [VyOS IPv4 GRE trial](../lab/vyos/gre/#captured-trial-1) matched five
+committed statements and delivered three echo replies in each direction.
+The Linux peer used a separate network namespace inside the same guest.
+Independent implementations, an IPv6 underlay and path MTU behavior
+still need separate verification.

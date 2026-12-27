@@ -25,3 +25,15 @@ The checker requires per-interface counters and successful cleanup.
 The Linux peer shares the guest kernel. This experiment leaves independent
 implementation interoperability, IPv6, fragmentation, path MTU discovery,
 failover and physical forwarding open.
+
+## Captured trial 1
+
+On 2026-12-27, the signed 2026.12.24-0014 rolling image committed the
+[five inputs](../../../fixtures/captures/vyos/gre/candidate.set).
+[Readback](../../../fixtures/captures/vyos/gre/running-readback.set)
+matched all five after normalizing the CLI quotes.
+[The measured run](../../../fixtures/captures/vyos/gre/trial-1.json)
+returned 3/3 replies from each direction. VyOS sent six GRE packets and
+received seven. The Linux peer received six and sent seven. The counter
+deltas include all tunnel packets during the measurement interval. The
+extra packet was not classified. The guest was removed after the run.

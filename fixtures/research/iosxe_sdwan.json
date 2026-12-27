@@ -929,5 +929,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide.pdf#page=98",
     "assumption": "Modeled CLI add-on body for a source in service VPN 2. The separate server VPN and its egress must exist at the site. Verify Manager preview, attachment and inter-VPN policy.",
     "native": "interface GigabitEthernet8\n vrf forwarding 2\n ipv6 address 2001:db8:2::1/64\n ipv6 dhcp relay destination vrf 100 2001:db8:100::53 GigabitEthernet2\n!\n"
+  },
+  {
+    "id": "iosxe-sdwan-lisp-omp-advertise-ipv4",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Qualified OMP export of existing LISP routes only. Check the address family and service VPN in Manager preview. This does not configure an xTR, EID mappings or a fabric controller.",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise lisp\n"
+  },
+  {
+    "id": "iosxe-sdwan-lisp-omp-advertise-ipv6",
+    "feature": "lisp-and-fabric-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Qualified OMP export of existing LISP routes only. Check the address family and service VPN in Manager preview. This does not configure an xTR, EID mappings or a fabric controller.",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise lisp\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-advertise-eigrp-ipv4",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise eigrp\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-advertise-eigrp-ipv6",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise eigrp\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-advertise-isis-ipv4",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise isis\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-advertise-isis-ipv6",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
+    "native": "sdwan\n omp\n  address-family ipv6\n   advertise isis\n"
+  },
+  {
+    "id": "iosxe-sdwan-omp-advertise-ospf-external-ipv4",
+    "feature": "omp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
+    "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
+    "native": "sdwan\n omp\n  address-family ipv4\n   advertise ospf external\n"
   }
 ]

@@ -54,3 +54,12 @@ The CLI explicitly selects switchport mode where required. The readback
 selection omits the default `switchport` command. A missing prerequisite
 in the selected lines can leave the projected fragment outside the strict
 model even when the full command sequence round-trips offline.
+
+### Focused trunk and static MAC follow-up
+
+`bash lab/eos/run.sh campaign-targets` uses a separate
+[manifest](switch-targets-v1.json) with collision checks for the test
+MACs, VLANs and existing DHCP snooping. [The two reports](../../../fixtures/captures/eos/switching-features/)
+keep the original incomplete and rejected outcomes separate from the
+three matched projections. A passing line selection is insufficient
+to verify effective switchport state or traffic.

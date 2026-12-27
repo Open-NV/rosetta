@@ -1,0 +1,30 @@
+{
+  "case_id": "vyos-gre-ipv4-two-way-packet-path",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "metrics": {
+    "forward_ping_rx": 3,
+    "forward_ping_tx": 3,
+    "peer_gre_rx_delta": 6,
+    "peer_gre_tx_delta": 7,
+    "reverse_ping_rx": 3,
+    "reverse_ping_tx": 3,
+    "vyos_gre_rx_delta": 7,
+    "vyos_gre_tx_delta": 6
+  },
+  "native_sha256": "7bd6ca2a3779b4026bf21352cbdafac94893bcd434c6414b362c70d6bd88b626",
+  "observed_utc": "2026-12-27T22:57:42.396819+00:00",
+  "probe_sha256": "245f3f2151febd0815acb6429f39a3537a630b1777664c2d5f608ab33708afb5",
+  "schema": "opennv-gre-packet-lab/v1",
+  "status": "pass",
+  "topology": "one VyOS live guest; two guest-only virtio ports on an isolated QEMU hub; Linux GRE peer in guest network namespace"
+}

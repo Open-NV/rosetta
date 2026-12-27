@@ -19,13 +19,17 @@ These facts describe one local campaign. They are not software support statement
 
 [Arista cEOSarm](eos/) ran with a private cgroup namespace and container-local cgroup2 mount. The guest needed extra capabilities to initialize its services. The [successful command stream](../fixtures/captures/eos/candidate.txt) is also available as an [indented candidate](../fixtures/captures/eos/candidate.cfg). The [filtered running configuration](../fixtures/captures/eos/running-readback.cfg) confirmed the hostname, loopback, description, /32 and NTP server. Explicit `no shutdown` was omitted. The test keeps this difference and makes no operational state assertion. A separate [BGP attempt](../fixtures/captures/eos/bgp-unavailable.txt) returned an unavailable-command error before a process could be created. The [follow-up trial](../fixtures/captures/eos/routing/) reached the routing agents and confirmed 16 selected lines including BGP configuration after guest-local networking changes. A [third configuration trial](eos/peer/) added an isolated IPv4 BGP peer. Both sides exchanged prefixes. EOS selected the peer path, then removed it after withdrawal while retaining its own route. Forwarding, time sync and reboot remain untested.
 
-The [cEOS routing feature trial](../fixtures/captures/eos/routing-features/) confirmed BFD timers and passive IS-IS configuration. The NAT profile command returned an unexpected prompt, leaving that case incomplete.
+The [cEOS switching trials](../fixtures/captures/eos/switching-features/) verified selected DHCPv6 relay, snooping and static MAC readbacks. DAI and IP source guard returned unavailable. The earlier access-mode and static entry mismatches are retained.
+
+The [cEOS routing trials](../fixtures/captures/eos/routing-features/) confirmed BFD timers and passive IS-IS twice. The second run identified an unavailable NAT profile command on cEOSarm 4.35.8M. The overload child was never sent.
 
 [VyOS](vyos/) booted from a verified live ISO. The candidate changed the hostname, Ethernet description, IPv4 and IPv6 addresses, IPv6 loopback, two static routes and NTP server. All eight survived commit in the same running session. The [candidate](../fixtures/captures/vyos/candidate.set) and [readback](../fixtures/captures/vyos/running-readback.set) retain their separate quoting. Readback includes only the allowlisted commands, arranged in candidate order. The [expected model](../fixtures/captures/vyos/expected.json) is an independent offline assertion. The [two-commit campaign](vyos/README-extra.md) added a routing and management trial and exposed an ICMPv6 selector rejection. No external peer, packet forwarding, time synchronization, restart or persistent installation was tested.
 
 The [VyOS BGP controls run](vyos/README-bgp.md) matched all 15 allowlisted statements after commit. The candidate includes dual-stack limits for two eBGP neighbors and two iBGP reflector clients. No live BGP neighbor was present in this trial.
 
 The [VyOS IGP run](../fixtures/captures/vyos/igp/) matched all 21 settings after the first candidate failed commit. Supplying the IPv6 peer's local address fixed the BFD validation error. IS-IS was passive on both interfaces. No live adjacency was measured.
+
+The [VyOS GRE trial](vyos/gre/#captured-trial-1) matched all five statements and returned three echo replies in each direction over an isolated link to a Linux namespace peer. Both endpoints shared the guest kernel.
 
 The [VyOS NAT44 trial](vyos/nat44/) matched all 11 committed settings. Three TCP exchanges verified the intended masquerade, the unchanged neighboring client and inbound address and port translation on two isolated links.
 

@@ -174,7 +174,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policy-based routing | V | V | C | P | P | P | P | V | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | P | C | P | P | P | P | P | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | V | C | ? | V | V | ? | V | Versions, default origination, authentication, passive, offset and timers |
+| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive, offset and timers |
 | EIGRP | V | V | C | V | P | ? | ? | - | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | T | C | V | V | V | V | V | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | V | C | V | V | V | P | V | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |

@@ -89,7 +89,16 @@ def validate(profile, entries, *, vlan_rows=(), interface_rows=()):
             r"(?i)(?:Ethernet[0-9]+/[0-9]+(?:/[0-9]+)?|port-channel[0-9]+)", interface_name
         ):
             _fail("Use the full NX-OS Ethernet or port-channel identifier")
-        if cfg.get("routed") is not False or "address" in cfg or "vrf" in cfg:
+        # EOS can supply selected VLAN and FDB statements without the
+        # switchport declaration. Preserve the omission. A device check
+        # flags the unresolved state even on a byte-identical readback.
+        partial_eos = profile == "eos" and re.fullmatch(r"Ethernet[0-9]+", interface_name)
+        if (
+            cfg.get("routed") is True
+            or ("routed" not in cfg and not partial_eos)
+            or "address" in cfg
+            or "vrf" in cfg
+        ):
             _fail("Static FDB target must be an explicit Layer 2 interface")
         if cfg.get("channel-group"):
             _fail("Static FDB cannot target a port-channel member")
@@ -101,7 +110,7 @@ def validate(profile, entries, *, vlan_rows=(), interface_rows=()):
                 _fail("Static FDB VLAN must be explicitly allowed on the trunk")
         elif cfg.get("access-vlan") is not None:
             if (
-                cfg.get("mode") != "access"
+                (cfg.get("mode") != "access" and not (partial_eos and "mode" not in cfg))
                 or cfg.get("trunk-allowed") is not None
                 or cfg["access-vlan"] != row.vlan
             ):

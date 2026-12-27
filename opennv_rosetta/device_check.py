@@ -51,6 +51,12 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if profile == "eos" and "static-fdb" in device:
+        ports = {entry["interface"] for entry in device["static-fdb"]["entry"]}
+        for row in device["interfaces"]["interface"]:
+            cfg = row["config"]
+            if row["name"] in ports and (cfg.get("routed") is not False or "mode" not in cfg):
+                issues.add("eos-fdb-port-state-unverified")
     aaa = device.get("aaa-servers", {})
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.

@@ -1,0 +1,202 @@
+{
+  "case_set_id": "eos-switch-targets-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "LAB_TARGET_221",
+    "vlan 221",
+    "ip dhcp snooping",
+    "LAB_TARGET_222",
+    "vlan 222",
+    "0200.0000.0222",
+    "LAB_TARGET_223",
+    "vlan 223",
+    "0200.0000.0223"
+  ],
+  "cases": [
+    {
+      "id": "switch-target-snooping-trunk",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "An explicit trunk replaces the implicit access mode of the earlier guest. Verify one snooped VLAN and Option 82. No client lease or relay test.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 221",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_TARGET_221",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping information option",
+          "mode": "global"
+        },
+        {
+          "command": "ip dhcp snooping vlan 221",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB_TARGET_221",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 221",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vlan 221",
+        "name LAB_TARGET_221",
+        "ip dhcp snooping",
+        "ip dhcp snooping information option",
+        "ip dhcp snooping vlan 221",
+        "interface Ethernet2",
+        "description LAB_TARGET_221",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 221"
+      ]
+    },
+    {
+      "id": "switch-target-static-trunk",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "An explicit trunk and a compact interface identifier test a static unicast entry on a different VLAN and port. No evidence of forwarding or resource limits.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 222",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_TARGET_222",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB_TARGET_222",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 222",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "mac address-table static 0200.0000.0222 vlan 222 interface Ethernet3",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vlan 222",
+        "name LAB_TARGET_222",
+        "interface Ethernet3",
+        "description LAB_TARGET_222",
+        "switchport mode trunk",
+        "switchport trunk allowed vlan 222",
+        "mac address-table static 0200.0000.0222 vlan 222 interface Ethernet3"
+      ]
+    },
+    {
+      "id": "switch-target-static-access",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "The guest may omit the access-mode default. This test sets only the access VLAN, with no mode assertion, and checks a different static MAC. A full device check still requires explicit mode.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 223",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_TARGET_223",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet4",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB_TARGET_223",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport access vlan 223",
+          "mode": "interface"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "mac address-table static 0200.0000.0223 vlan 223 interface Ethernet4",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vlan 223",
+        "name LAB_TARGET_223",
+        "interface Ethernet4",
+        "description LAB_TARGET_223",
+        "switchport access vlan 223",
+        "mac address-table static 0200.0000.0223 vlan 223 interface Ethernet4"
+      ]
+    }
+  ]
+}

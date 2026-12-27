@@ -69,3 +69,12 @@ A [live ISO trial](../lab/vyos/nat44/) verified the committed settings and
 three TCP request/reply exchanges over isolated links. The server checked
 the translated source on one flow, the unchanged address on an adjacent
 control flow and the translated inbound destination and port on the third.
+
+## cEOS 4.35.8M limitation
+
+In the [second routing feature trial](../fixtures/captures/eos/routing-features/#trial-two)
+the cEOSarm CLI reported the NAT profile command unavailable and remained
+at the global configuration prompt. The ACL alone appeared in the selected
+readback. Offline translation of the documented profile cannot establish
+its availability on an EOS image. Verify the exact release, platform,
+profile attachment and translated traffic before use.
