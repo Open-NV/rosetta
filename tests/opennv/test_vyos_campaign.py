@@ -16,6 +16,7 @@ BASE = Path(__file__).parents[2]
 RUNNER = BASE / "lab/vyos"
 FIXTURES = BASE / "fixtures/captures/vyos"
 PHASES = ("routing", "services")
+POLICY = FIXTURES / "policy"
 CONSOLE = r"""#!/usr/bin/env python3
 import os
 import sys
@@ -66,6 +67,113 @@ def test_combined_vyos_candidate():
     output = translate("vyos", expected)
     assert parse("vyos", output) == expected
     assert len(require_valid(output).commands) == 68
+
+
+def test_policy_candidate_preflight_and_expected_model():
+    source = (POLICY / "candidate.set").read_text()
+    cases = json.loads((POLICY / "cases.json").read_text())
+    expected = json.loads((POLICY / "expected.json").read_text())
+    assert len(require_valid(source).commands) == 34
+    assert all(line.startswith("set policy ") for line in source.splitlines())
+    assert "set protocols bgp neighbor" not in source
+    assert all(case["source"].startswith("https://docs.vyos.io/") for case in cases)
+    assert "\n".join(case["native"] for case in cases) + "\n" == source
+    model = parse("vyos", source)
+    assert model == expected
+    assert parse("vyos", translate("vyos", model)) == expected
+    assert len(require_valid(translate("vyos", model)).commands) == 34
+
+
+POLICY_CONSOLE = r"""#!/usr/bin/env python3
+import os
+import sys
+
+def prompt(label):
+    print(label, end="", flush=True)
+    return input()
+
+assert prompt("VYOS login: ") == "vyos"
+assert prompt("Password: ") == "DO_NOT_EXPORT"
+op, cfg = "vyos@unit:~$ ", "vyos@unit# "
+assert prompt(op) == "set terminal length 0"
+case = os.environ["VYOS_POLICY_CASE"]
+assert prompt(op) == "configure"
+lines = []
+while True:
+    line = prompt(cfg)
+    if line == "commit":
+        break
+    assert line.startswith("set policy ")
+    if case == "invalid-value" and "LAB-V6-OUT" in line and "ge 56" in line:
+        print("Invalid value\nValue validation failed\nSet failed")
+        print(cfg, end="", flush=True)
+        sys.exit(8)
+    lines.append(line)
+if case == "reject":
+    print("Commit failed")
+    print(cfg, end="", flush=True)
+    sys.exit(8)
+print(cfg, end="", flush=True)
+assert prompt(cfg) == "run show version"
+print("Version: VyOS 2026.12.24-0014-rolling")
+assert prompt(cfg) == "exit"
+assert prompt(op) == "show configuration commands"
+print("set system login user synthetic full-name DO_NOT_EXPORT")
+for line in (lines[:-1] if case == "missing" else lines):
+    print(line)
+if case == "duplicate":
+    print(lines[-1])
+assert prompt(op) == "sudo poweroff"
+"""
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")
+@pytest.mark.parametrize("case", ["success", "reject", "invalid-value", "missing", "duplicate"])
+def test_policy_campaign_with_synthetic_console(tmp_path, case):
+    fake = tmp_path / "qemu-system-x86_64"
+    fake.write_text(POLICY_CONSOLE)
+    fake.chmod(0o700)
+    (tmp_path / "vyos-password").write_text("DO_NOT_EXPORT")
+    shutil.copyfile(POLICY / "candidate.set", tmp_path / "policy.set")
+    result = subprocess.run(
+        ["expect", "-f", str(RUNNER / "run-vyos-policy.exp"), "unused.iso", str(tmp_path)],
+        env={
+            **os.environ,
+            "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+            "VYOS_POLICY_CASE": case,
+        },
+        capture_output=True,
+        text=True,
+        timeout=8,
+    )
+    assert "DO_NOT_EXPORT" not in result.stdout + result.stderr
+    assert result.returncode == int(case in {"reject", "invalid-value"}), result.stderr
+    capture = tmp_path / "capture"
+    sanitized = subprocess.run(
+        [
+            sys.executable,
+            str(RUNNER / "sanitize-policy-capture.py"),
+            str(tmp_path),
+            str(capture),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    success = case == "success"
+    assert sanitized.returncode == int(not success), sanitized.stderr
+    assert "DO_NOT_EXPORT" not in sanitized.stdout + sanitized.stderr
+    assert (tmp_path / "policy.raw.txt").exists() != success
+    if success:
+        assert (capture / "running-readback.set").read_text() == (
+            POLICY / "candidate.set"
+        ).read_text()
+        evidence = json.loads((capture / "provenance.json").read_text())
+        assert evidence["phase"] == "policy"
+        assert evidence["readback_statement_count"] == 34
+        assert all("DO_NOT_EXPORT" not in path.read_text() for path in capture.iterdir())
+    else:
+        assert not capture.exists()
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")

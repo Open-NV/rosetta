@@ -14,4 +14,7 @@ printf '%s  %s\n' "$expected" "$iso" | sha256sum --check -
 if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
+if [ "${1:-basic}" = policy ]; then
+    exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-policy.exp "$iso" /scratch
+fi
 exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos.exp "$iso" "$capture"

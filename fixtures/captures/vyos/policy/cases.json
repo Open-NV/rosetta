@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vyos-policy-dual-stack-prefix-lists",
+    "feature": "Prefix sets",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html",
+    "assumption": "Offline VyOS rolling candidate checked against the pinned VyOS 1.x path model. IPv4 and IPv6 prefix-list rules with synthetic documentation prefixes and bounded prefix lengths. No neighbor policy attachment is included. No credentials, services, peer changes, shell actions or persistent commits are included.",
+    "native": "set policy prefix-list LAB-V4-OUT rule 10 action permit\nset policy prefix-list LAB-V4-OUT rule 10 prefix 198.51.100.0/24\nset policy prefix-list LAB-V4-OUT rule 10 ge 25\nset policy prefix-list LAB-V4-OUT rule 10 le 32\nset policy prefix-list LAB-V4-OUT rule 20 action deny\nset policy prefix-list LAB-V4-OUT rule 20 prefix 203.0.113.0/24\nset policy prefix-list LAB-V4-OUT rule 30 action permit\nset policy prefix-list LAB-V4-OUT rule 30 prefix 192.0.2.0/24\nset policy prefix-list6 LAB-V6-OUT rule 10 action permit\nset policy prefix-list6 LAB-V6-OUT rule 10 prefix 2001:db8:100::/48\nset policy prefix-list6 LAB-V6-OUT rule 10 ge 56\nset policy prefix-list6 LAB-V6-OUT rule 10 le 64\nset policy prefix-list6 LAB-V6-OUT rule 20 action deny\nset policy prefix-list6 LAB-V6-OUT rule 20 prefix 2001:db8:200::/48\nset policy prefix-list6 LAB-V6-OUT rule 30 action permit\nset policy prefix-list6 LAB-V6-OUT rule 30 prefix 2001:db8:300::/48"
+  },
+  {
+    "id": "vyos-policy-community-list",
+    "feature": "Community sets",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/community-list.html",
+    "assumption": "Offline VyOS rolling candidate checked against the pinned VyOS 1.x path model. Standalone permit-only community-list rules using synthetic private-AS communities. They are not attached to a route map or BGP peer. No credentials, services, peer changes, shell actions or persistent commits are included.",
+    "native": "set policy community-list LAB-COMMUNITY rule 10 action permit\nset policy community-list LAB-COMMUNITY rule 10 regex 64512:100\nset policy community-list LAB-COMMUNITY rule 20 action permit\nset policy community-list LAB-COMMUNITY rule 20 regex 64512:200"
+  },
+  {
+    "id": "vyos-policy-as-path-list",
+    "feature": "AS path lists",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/as-path-list.html",
+    "assumption": "Offline VyOS rolling candidate checked against the pinned VyOS 1.x path model. Standalone AS-path deny and permit filters using synthetic private ASNs. They are not attached to a route map or BGP peer. No credentials, services, peer changes, shell actions or persistent commits are included.",
+    "native": "set policy as-path-list LAB-ASPATH rule 10 action deny\nset policy as-path-list LAB-ASPATH rule 10 regex _64513_\nset policy as-path-list LAB-ASPATH rule 20 action permit\nset policy as-path-list LAB-ASPATH rule 20 regex _64514_"
+  },
+  {
+    "id": "vyos-policy-dual-stack-route-maps",
+    "feature": "Route maps",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route-map.html",
+    "assumption": "Offline VyOS rolling candidate checked against the pinned VyOS 1.x path model. Unattached IPv4 and IPv6 route maps reference only their matching prefix lists and set synthetic route attributes. No route-map is applied to a routing protocol. No credentials, services, peer changes, shell actions or persistent commits are included.",
+    "native": "set policy route-map LAB-V4-OUT rule 10 action permit\nset policy route-map LAB-V4-OUT rule 10 match ip address prefix-list LAB-V4-OUT\nset policy route-map LAB-V4-OUT rule 10 set local-preference 175\nset policy route-map LAB-V4-OUT rule 20 action deny\nset policy route-map LAB-V6-OUT rule 10 action permit\nset policy route-map LAB-V6-OUT rule 10 match ipv6 address prefix-list LAB-V6-OUT\nset policy route-map LAB-V6-OUT rule 10 set community add 64512:300\nset policy route-map LAB-V6-OUT rule 10 set local-preference 185\nset policy route-map LAB-V6-OUT rule 20 action deny\nset policy route-map LAB-V6-OUT rule 20 match ipv6 address prefix-list LAB-V6-OUT"
+  }
+]

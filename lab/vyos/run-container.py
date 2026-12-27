@@ -18,6 +18,7 @@ def main() -> int:
     capture_dir = Path(sys.argv[2]).resolve()
     image_name, container_name = sys.argv[3:5]
     extra = sys.argv[5:] == ["extra"]
+    policy = sys.argv[5:] == ["policy"]
     phases = ("routing", "services") if extra else ()
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
     iso_path = cache_dir / iso_name
@@ -55,6 +56,14 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
+        if policy:
+            candidate = (
+                Path(__file__).resolve().parents[2]
+                / "fixtures/captures/vyos/policy/candidate.set"
+            )
+            scratch_file = scratch_dir / "policy.set"
+            shutil.copyfile(candidate, scratch_file)
+            scratch_file.chmod(0o600)
         password = getpass.getpass("VyOS live ISO console password (hidden input): ")
         fd = os.open(password_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as secret_file:
@@ -88,7 +97,7 @@ def main() -> int:
             "--volume",
             f"{scratch_dir}:/scratch:rw",
             image_name,
-            *(["extra"] if extra else []),
+            *(["extra"] if extra else ["policy"] if policy else []),
         ]
         container_id = subprocess.run(
             create, check=True, capture_output=True, text=True
@@ -121,6 +130,23 @@ def main() -> int:
                 if result.returncode:
                     return return_code or result.returncode
             print(f"Verified captures under {capture_dir.name}.")
+        elif policy and return_code == 0:
+            policy_raw = scratch_dir / "policy.raw.txt"
+            if not policy_raw.is_file():
+                print("Guest finished without a fresh policy transcript.", file=sys.stderr)
+                return 2
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).with_name("sanitize-policy-capture.py")),
+                    str(scratch_dir),
+                    str(capture_dir),
+                ],
+                check=False,
+            )
+            if result.returncode:
+                return result.returncode
+            print(f"Verified policy capture under {capture_dir.name}.")
         elif return_code == 0 and raw_path.is_file():
             sanitize = Path(__file__).with_name("sanitize-capture.py")
             result = subprocess.run(
@@ -153,6 +179,8 @@ def main() -> int:
         if raw_path.is_file():
             raw_path.chmod(0o600)
         else:
+            if policy and not (scratch_dir / "policy.raw.txt").is_file():
+                (scratch_dir / "policy.set").unlink(missing_ok=True)
             for phase in phases:
                 (scratch_dir / f"{phase}.set").unlink(missing_ok=True)
             if not any(scratch_dir.iterdir()):

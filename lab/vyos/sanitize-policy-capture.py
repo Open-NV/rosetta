@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Save only allowlisted policy statements from a private VyOS transcript."""
+
+from __future__ import annotations
+
+import json
+import re
+import shlex
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ISO_NAME = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"
+ISO_URL = (
+    "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/"
+    + ISO_NAME
+)
+ISO_SHA256 = "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
+START_MARKER = "ROSETTA_POLICY_READBACK_START"
+END_MARKER = "ROSETTA_POLICY_READBACK_END"
+
+
+def normalize(line: str) -> tuple[str, ...]:
+    try:
+        return tuple(shlex.split(line))
+    except ValueError:
+        return ()
+
+
+def write_private(path: Path, content: str) -> None:
+    path.write_text(content, encoding="utf-8")
+    path.chmod(0o600)
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print("Usage: sanitize-policy-capture.py SCRATCH CAPTURE_DIR", file=sys.stderr)
+        return 2
+    scratch_dir = Path(sys.argv[1]).resolve()
+    capture_dir = Path(sys.argv[2]).resolve()
+    candidate_path = scratch_dir / "policy.set"
+    raw_path = scratch_dir / "policy.raw.txt"
+    if not candidate_path.is_file() or not raw_path.is_file() or raw_path.stat().st_size == 0:
+        print("No fresh private policy transcript was produced.", file=sys.stderr)
+        return 1
+    raw_path.chmod(0o600)
+    source = re.sub(
+        r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw_path.read_text(encoding="utf-8", errors="replace")
+    ).replace("\r", "\n")
+    expected = [line.strip() for line in candidate_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    versions = re.findall(r"(?m)^\s*Version:\s*(.*?)\s*$", source)
+    start_count, end_count = source.count(START_MARKER), source.count(END_MARKER)
+    start_index = source.rfind(START_MARKER)
+    end_index = source.rfind(END_MARKER)
+    show_index = source.rfind("show configuration commands", 0, end_index)
+    if (
+        versions != ["VyOS 2026.12.24-0014-rolling"]
+        or start_count != 1
+        or end_count != 1
+        or not (start_index < show_index < end_index)
+    ):
+        print("A complete release-matched policy readback was not captured.", file=sys.stderr)
+        return 1
+
+    allowed = {normalize(line): line for line in expected}
+    if not expected or len(allowed) != len(expected) or () in allowed:
+        print("The policy allowlist is invalid.", file=sys.stderr)
+        return 1
+    observed: dict[tuple[str, ...], str] = {}
+    for line in source[show_index:end_index].splitlines():
+        canonical = normalize(line)
+        if canonical in allowed:
+            if canonical in observed or not line.isprintable():
+                print("Policy readback contains an ambiguous allowed statement.", file=sys.stderr)
+                return 1
+            observed[canonical] = line.strip()
+    if len(observed) != len(expected):
+        print(
+            f"Policy readback is missing {len(expected) - len(observed)} expected statements.",
+            file=sys.stderr,
+        )
+        return 1
+
+    capture_dir.mkdir(parents=True, exist_ok=True)
+    capture_dir.chmod(0o700)
+    write_private(capture_dir / "candidate.set", "\n".join(expected) + "\n")
+    write_private(
+        capture_dir / "running-readback.set",
+        "\n".join(observed[normalize(line)] for line in expected) + "\n",
+    )
+    write_private(capture_dir / "vyos-iso.sha256", f"{ISO_SHA256}  /inputs/{ISO_NAME}\n")
+    write_private(
+        capture_dir / "vyos-iso-verification.txt",
+        "Minisign signature verification succeeded with the official VyOS rolling key.\n",
+    )
+    provenance = {
+        "guest_version": versions[0],
+        "phase": "policy",
+        "prerequisites": [],
+        "iso_filename": ISO_NAME,
+        "iso_url": ISO_URL,
+        "iso_sha256": ISO_SHA256,
+        "minisign_verified": True,
+        "capture_time_utc": datetime.now(timezone.utc).isoformat(),
+        "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+        "guest_resources": {"vcpus": 1, "memory_mib": 2048},
+        "container_limits": {"memory_gib": 3, "cpus": 1, "network": "none"},
+        "qemu_network": "internal hub only; no host uplink",
+        "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+        "commit_readback_confirmed": True,
+        "readback_command": "show configuration commands",
+        "readback_statement_count": len(expected),
+        "raw_transcript_removed_after_sanitization": True,
+    }
+    write_private(capture_dir / "provenance.json", json.dumps(provenance, indent=2) + "\n")
+    raw_path.unlink()
+    print(f"Saved sanitized readback for {len(expected)} policy statements.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

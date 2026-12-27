@@ -1,0 +1,136 @@
+{
+  "opennv-rosetta:device": {
+    "routing-policy": {
+      "prefix-list": [
+        {
+          "name": "LAB-V4-OUT",
+          "family": "ipv4",
+          "rule": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "prefix": "198.51.100.0/24",
+              "ge": 25,
+              "le": 32
+            },
+            {
+              "sequence": 20,
+              "action": "deny",
+              "prefix": "203.0.113.0/24"
+            },
+            {
+              "sequence": 30,
+              "action": "permit",
+              "prefix": "192.0.2.0/24"
+            }
+          ]
+        },
+        {
+          "name": "LAB-V6-OUT",
+          "family": "ipv6",
+          "rule": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "prefix": "2001:db8:100::/48",
+              "ge": 56,
+              "le": 64
+            },
+            {
+              "sequence": 20,
+              "action": "deny",
+              "prefix": "2001:db8:200::/48"
+            },
+            {
+              "sequence": 30,
+              "action": "permit",
+              "prefix": "2001:db8:300::/48"
+            }
+          ]
+        }
+      ],
+      "bgp-filter": [
+        {
+          "kind": "community",
+          "name": "LAB-COMMUNITY",
+          "profile": "vyos",
+          "filter-rule": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "member": [
+                "64512:100"
+              ],
+              "position": 1
+            },
+            {
+              "sequence": 20,
+              "action": "permit",
+              "member": [
+                "64512:200"
+              ],
+              "position": 2
+            }
+          ]
+        },
+        {
+          "kind": "as-path",
+          "name": "LAB-ASPATH",
+          "profile": "vyos",
+          "filter-rule": [
+            {
+              "sequence": 10,
+              "action": "deny",
+              "member": [
+                "_64513_"
+              ],
+              "position": 1
+            },
+            {
+              "sequence": 20,
+              "action": "permit",
+              "member": [
+                "_64514_"
+              ],
+              "position": 2
+            }
+          ]
+        }
+      ],
+      "route-map": [
+        {
+          "name": "LAB-V4-OUT",
+          "statement": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "match-ipv4-prefix-list": "LAB-V4-OUT",
+              "local-preference": 175
+            },
+            {
+              "sequence": 20,
+              "action": "deny"
+            }
+          ]
+        },
+        {
+          "name": "LAB-V6-OUT",
+          "statement": [
+            {
+              "sequence": 10,
+              "action": "permit",
+              "match-ipv6-prefix-list": "LAB-V6-OUT",
+              "add-community": "64512:300",
+              "local-preference": 185
+            },
+            {
+              "sequence": 20,
+              "action": "deny",
+              "match-ipv6-prefix-list": "LAB-V6-OUT"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

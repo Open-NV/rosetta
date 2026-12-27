@@ -26,6 +26,20 @@ The serial transcript is suppressed from host terminal output and written under 
 
 The [two-commit campaign](README-extra.md) extends this lab with routing, policy and service commands and preserves a real rejected firewall setting.
 
+## Independent policy campaign
+
+After other network OS guests are finished, run the policy-only campaign from the repository root:
+
+```sh
+./lab/vyos/run-policy.sh
+```
+
+This starts a fresh VyOS live ISO guest under the same fixed-container refusal, CPU and memory limits, network isolation, read-only ISO mount, private scratch directory, hidden password prompt, bounded runner, and owned-container cleanup described above. It uses the already cached and pinned ISO when present and verifies its signature and SHA-256 before QEMU starts. The candidate is preflighted offline before the runner proceeds.
+
+The campaign applies 34 dual-stack prefix-list, community-list, AS-path-list, and route-map statements in one commit. The route maps are not attached to BGP peers, and the policy sets do not create routes or traffic. Sanitization requires every candidate statement exactly once in the running-config readback. Sanitized results are written under `.lab-cache/vyos-policy/<run-id>/`; the raw serial transcript stays in the private cache scratch directory on failure and is removed after successful sanitization. The existing `run.sh extra` two-phase campaign remains separate.
+
+Offline candidate, source references, and expected typed model are in [fixtures/captures/vyos/policy](../../fixtures/captures/vyos/policy/). The synthetic console and readback failure tests are in `tests/opennv/test_vyos_campaign.py`.
+
 ## Evidence
 
 The latest successful capture is in [fixtures/captures/vyos](../../fixtures/captures/vyos/).
