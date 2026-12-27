@@ -1374,6 +1374,12 @@
     "syntax_sha256": "4c2fe6eb0551d6f003b3d68f9a881b4b83eb4e82064cb08e8cbbceea21351a00",
     "typed": null
   },
+  "iosxe-flexvpn-authorization-pool": {
+    "native_sha256": "dc363d2d8e1c0f236b64edbcd13a6464e11c74e10c09a7f204836b18a3989b0a",
+    "statements": 3,
+    "syntax_sha256": "12817d5d7f56d6399780540b381770bfd11090249445c38619f83beba851134e",
+    "typed": null
+  },
   "iosxe-glbp-host-dependent": {
     "native_sha256": "497e71b8e0c24bfe16994147eb8cf6882902259dd47b68736e6302e452a8514f",
     "statements": 7,

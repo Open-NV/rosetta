@@ -939,7 +939,7 @@
   },
   {
     "id": "iosxe-remote-access-ssh-vty",
-    "feature": "remote-access",
+    "feature": "console-and-vty",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html",
     "assumption": "VTY access-list binding limits remote management source addresses to TEST-NET lab subnet. No user or secret is created.",
     "native": "ip access-list standard LAB-MGMT-SOURCES\n permit 192.0.2.0 0.0.0.255\nline vty 0 4\n transport input ssh\n access-class LAB-MGMT-SOURCES in"
@@ -1366,7 +1366,7 @@
   },
   {
     "id": "iosxe-persistent-vty-ssh-source-filter",
-    "feature": "remote-access",
+    "feature": "console-and-vty",
     "source": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
     "assumption": "Cisco IOS XE router with VTY lines 0 through 15, a previously configured SSH host key, and an existing local or AAA authentication method. ACL 99 permits only the RFC 5737 documentation subnet. Verify the VTY range and substitute the intended management source range before deployment. No account or authentication secret is configured here.",
     "native": "ip ssh version 2\naccess-list 99 permit 192.0.2.0 0.0.0.255\nline vty 0 15\n access-class 99 in\n transport input ssh\n"
@@ -1412,5 +1412,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html",
     "assumption": "Separate global neighbor definition and IPv4 activation. This autonomous IOS XE profile uses logging at the configured threshold. Check target release limits and session behavior.",
     "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n address-family ipv4\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 maximum-prefix 100 80 warning-only\n"
+  },
+  {
+    "id": "iosxe-flexvpn-authorization-pool",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html",
+    "assumption": "Autonomous IOS XE 17 FlexVPN server, local authorization subset. Bind the authorization policy to the correct IKEv2 profile and supply AAA, address routing and tunnel security separately. Pool allocation and session teardown need a test client.",
+    "native": "ip local pool LAB-RA 192.0.2.65 192.0.2.110\ncrypto ikev2 authorization policy LAB-REMOTE\n pool LAB-RA\n"
   }
 ]

@@ -6,11 +6,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [139](../fixtures/typed/ios.json) | [179](../fixtures/research/ios.json) | 85 | 0 | 129 |
-| iosxe | [152](../fixtures/typed/iosxe.json) | [202](../fixtures/research/iosxe.json) | 79 | 0 | 141 |
+| ios | [139](../fixtures/typed/ios.json) | [180](../fixtures/research/ios.json) | 85 | 0 | 129 |
+| iosxe | [152](../fixtures/typed/iosxe.json) | [203](../fixtures/research/iosxe.json) | 79 | 0 | 141 |
 | iosxe_sdwan | [193](../fixtures/typed/iosxe_sdwan.json) | [123](../fixtures/research/iosxe_sdwan.json) | 82 | 0 | 70 |
-| nxos | [139](../fixtures/typed/nxos.json) | [210](../fixtures/research/nxos.json) | 88 | 0 | 132 |
-| iosxr | [98](../fixtures/typed/iosxr.json) | [191](../fixtures/research/iosxr.json) | 40 | 26 | 124 |
+| nxos | [139](../fixtures/typed/nxos.json) | [211](../fixtures/research/nxos.json) | 88 | 0 | 133 |
+| iosxr | [98](../fixtures/typed/iosxr.json) | [193](../fixtures/research/iosxr.json) | 40 | 26 | 126 |
 | eos | [118](../fixtures/typed/eos.json) | [174](../fixtures/research/eos.json) | 60 | 0 | 136 |
 | sonic | [91](../fixtures/typed/sonic.json) | [184](../fixtures/research/sonic.json) | 109 | 0 | 101 |
 | vyos | [85](../fixtures/typed/vyos.json) | [181](../fixtures/research/vyos.json) | 57 | 0 | 132 |
@@ -194,10 +194,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-eigrp-stub-receive | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-persistent-autoinstall-network-config | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html) |
 | ios-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html) |
-| ios-persistent-vty-ssh-source-filter | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
+| ios-persistent-vty-ssh-source-filter | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 | ios-bgp-limit-ebgp-restart-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
 | ios-bgp-limit-ebgp-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
 | ios-bgp-rr-ipv4-af-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
+| ios-vpdn-ppp-client-address-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156) |
 
 ## iosxe
 
@@ -337,7 +338,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-qos-policing | policing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html) |
 | iosxe-qos-shaping | shaping-and-scheduling | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-plcshp-oview-0.html) |
 | iosxe-acl-binding | acl-bindings | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html) |
-| iosxe-remote-access-ssh-vty | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html) |
+| iosxe-remote-access-ssh-vty | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html) |
 | iosxe-pppoe-bba | pppoe-and-subscribers | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-limit-legcfg-xe.html) |
 | iosxe-cdp-suppression | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) |
 | iosxe-cdp-v1-edge | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/nmgmt/b_1715_nmgmt_9300_cg.pdf#page=75) |
@@ -398,13 +399,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-eigrp-named-interface | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-eigrp-named-topology | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-persistent-cns-initial-no-persist | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18) |
-| iosxe-persistent-vty-ssh-source-filter | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
+| iosxe-persistent-vty-ssh-source-filter | console-and-vty | Inspect only | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 | iosxe-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76) |
 | iosxe-persistent-dual-supervisor-sso | redundancy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19) |
 | iosxe-bgp-limit-vrf-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
 | iosxe-bgp-rr-ipv6-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1143) |
 | iosxe-prefix-limit-default-af | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
+| iosxe-flexvpn-authorization-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html) |
 
 ## iosxe_sdwan
 
@@ -748,6 +750,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-bgp-limit-ipv4-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
 | nxos-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
 | nxos-bgp-rr-ipv4-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html) |
+| nxos-bgp-graceful-restart-issu | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-advanced-bgp-102x.pdf#page=95) |
 
 ## iosxr
 
@@ -944,6 +947,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-limit-ipv4-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/b-ncs5500-bgp-cli-reference/b-ncs5500-bgp-cli-reference_chapter_01.html) |
 | iosxr-bgp-rr-ipv4-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html) |
+| iosxr-ppp-subscriber-remote-pool | remote-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html) |
+| iosxr-dci-evpn-stitching-rt | dc-interconnect | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l3vpn-cg-ncs5500-26xx/implementing-dci-vxlan-l3gw.html) |
 
 ## eos
 

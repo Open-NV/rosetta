@@ -3073,6 +3073,12 @@
       }
     }
   },
+  "ios-vpdn-ppp-client-address-pool": {
+    "native_sha256": "81dc5159162a7fa82b69e3a630b90c2720c8988058af021f8880543a44248fdd",
+    "statements": 2,
+    "syntax_sha256": "ddbce3352f5c5da6939c603a167c95855f5559a3bdafbfb71d36e0230f1bed2c",
+    "typed": null
+  },
   "ios-vrf-lite": {
     "native_sha256": "fc5a458003bfe4eba5272b06597c466f0517e5873668c02646a08477f6c516a5",
     "statements": 5,

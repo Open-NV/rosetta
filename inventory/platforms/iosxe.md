@@ -32,7 +32,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NTP | V | — | [Path](../schema/search.md#match-iosxe-ntp) | [Vector 5](../../fixtures/typed/iosxe.json#L1888) · [Strict 1](../../fixtures/research/iosxe.json#L143) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | [Path](../schema/search.md#match-iosxe-ptp-and-synce) | [Plan 1](../../fixtures/hardware/iosxe.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L1011) | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Inspect 2](../../fixtures/research/iosxe.json#L1018) | Line ranges, timeout, access-class, transport and terminal settings |
+| Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Inspect 4](../../fixtures/research/iosxe.json#L941) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Inspect 1](../../fixtures/research/iosxe.json#L1032) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Inspect 2](../../fixtures/research/iosxe.json#L1039) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | [Path](../schema/search.md#match-iosxe-radius) | [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
@@ -249,7 +249,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | — | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L941) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1417) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | — | [Path](../schema/search.md#match-iosxe-trustsec) | [Plan 1](../../fixtures/hardware/iosxe.json#L102) | SGT classification, exchange, inline tagging, SGACL and counters |

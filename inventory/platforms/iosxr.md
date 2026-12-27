@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 215 feature families, **147** have primary examples, **39** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 215 feature families, **149** have primary examples, **39** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -229,7 +229,7 @@ Example links open the first case in each group. Vector includes independent exp
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxr-vxlan) | [Inspect 1](../../fixtures/research/iosxr.json#L1116) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | — | [Path](../schema/search.md#match-iosxr-evpn) | [Inspect 5](../../fixtures/research/iosxr.json#L605) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | V | — | [Path](../schema/search.md#match-iosxr-evpn-multihoming) | [Inspect 2](../../fixtures/research/iosxr.json#L633) | ESI, DF election, aliasing, mass withdrawal and split horizon |
-| DC interconnect | P | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
+| DC interconnect | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1347) | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | ? | — | [Path](../schema/search.md#match-iosxr-lisp-and-fabric-access) | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
@@ -249,7 +249,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxr-macsec-policy) | [Vector 14](../../fixtures/typed/iosxr.json#L397) · [Candidate 3](../../fixtures/research/iosxr.json#L101) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxr.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | P | — | [Path](../schema/search.md#match-iosxr-ipsec-and-ike) | [Inspect 1](../../fixtures/research/iosxr.json#L1137) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | — | — | — | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1340) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | ? | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |

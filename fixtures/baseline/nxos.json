@@ -646,6 +646,12 @@
     "syntax_sha256": "e5c0cf76821e5f58bca16fe613ba7b5ca7852087691892550d3dd5c8bbda0518",
     "typed": null
   },
+  "nxos-bgp-graceful-restart-issu": {
+    "native_sha256": "966c3971878a936c2fd1091932e74fc7cd92a4411cec70d2a60c9cdc26ed537d",
+    "statements": 4,
+    "syntax_sha256": "768a836593f2bce1df8d5d62a7b7b881e51d38b9edd29f9dcf9796c4d09c5bde",
+    "typed": null
+  },
   "nxos-bgp-instance-as": {
     "native_sha256": "7acd31348256b570c2b0d41133ae7e9213bbdeeb20a658d29d75333ec910879d",
     "statements": 3,

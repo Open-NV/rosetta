@@ -1335,5 +1335,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/bgp/26xx/configuration/guide/b-bgp-cg-ncs5500-26xx/implementing-bgp.html",
     "assumption": "Cisco IOS XR NCS 5500 IOS XR 26.1+ route reflector client in IPv4 unicast neighbor AF. The peer has the same AS as the local BGP process, so it is an iBGP client. Configure only on a designated route reflector. The snippet remains an uncommitted candidate because XR requires commit for activation.",
     "native": "router bgp 64512\n neighbor 192.0.2.83\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n"
+  },
+  {
+    "id": "iosxr-ppp-subscriber-remote-pool",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
+    "assumption": "ASR 9000 BNG, IOS XR 26.x. IPCP peer allocation on a dynamic PPP template. A pre-existing IPv4 pool and the subscriber policy select the actual session. L2TP control, authentication, line cards and service licensing must be qualified independently.",
+    "native": "dynamic-template type ppp LAB-REMOTE\n ppp ipcp peer-address pool LAB-CLIENTS\n!\n"
+  },
+  {
+    "id": "iosxr-dci-evpn-stitching-rt",
+    "feature": "dc-interconnect",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l3vpn-cg-ncs5500-26xx/implementing-dci-vxlan-l3gw.html",
+    "assumption": "NCS 5500 IOS XR 26.x DCI gateway. Keep separate regular VPNv4 and EVPN stitching route targets for the same VRF. Configure route re-origination, peer policy, RD, transport and loop prevention separately before testing both directions.",
+    "native": "vrf LAB-DCI\n address-family ipv4 unicast\n  import route-target\n   64512:170\n   64512:171 stitching\n  !\n  export route-target\n   64512:170\n   64512:171 stitching\n  !\n !\n!\n"
   }
 ]

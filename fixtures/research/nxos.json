@@ -1468,5 +1468,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/Unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-102x/m-n9k-configuring-advanced-bgp-102x.html",
     "assumption": "Cisco Nexus 9000 NX-OS 10.2 neighbor-specific IPv4 unicast AF. The neighbor remote AS matches the local BGP AS, making this an iBGP client. Applying route-reflector-client can reset/notify the BGP session. Configure only on a designated reflector with planned peer impact.",
     "native": "router bgp 64512\n neighbor 192.0.2.73\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n"
+  },
+  {
+    "id": "nxos-bgp-graceful-restart-issu",
+    "feature": "failure-and-upgrade-behavior",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-advanced-bgp-102x.pdf#page=95",
+    "assumption": "Nexus 9000 NX-OS 10.3 BGP graceful restart timer settings in seconds. Assumes BGP feature and peer support. Check stale route lifetime, BFD interaction and actual ISSU behavior with a live peer. No image installation or reload is included.",
+    "native": "router bgp 64512\n graceful-restart\n graceful-restart restart-time 300\n graceful-restart stalepath-time 450\n"
   }
 ]

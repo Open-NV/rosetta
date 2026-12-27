@@ -997,6 +997,12 @@
     "syntax_sha256": "d6d24f7c08aef2accecc93b3c47638c97540d414f2b4619565fdec592e599fc5",
     "typed": null
   },
+  "iosxr-dci-evpn-stitching-rt": {
+    "native_sha256": "db0643ce458e50a088ed978116a8a3968c45dca1f28e9189f8656c2b7d8f55fa",
+    "statements": 8,
+    "syntax_sha256": "a2eb846d5db53613093026710b91028361cbb10bebac711c6751716820aed9c9",
+    "typed": null
+  },
   "iosxr-destination-set-med-extension": {
     "native_sha256": "a6a58677ad25090be3d8ba04b71b60899bc98bdbd88d0c4a0a0294f038fb6794",
     "statements": 8,
@@ -2026,6 +2032,12 @@
     "native_sha256": "0aa24005e91be3da1df182f3deff738b090963da7ac2fab14b494e755ec2319a",
     "statements": 5,
     "syntax_sha256": "11f6f02aeeebbbdf275bff0428018ce0365c32f951d9905e716b0584e84c2b99",
+    "typed": null
+  },
+  "iosxr-ppp-subscriber-remote-pool": {
+    "native_sha256": "89948773dd80c675d82ea0d57ae2ebe2ea8c9150ab0c4ff443781eecdfb119da",
+    "statements": 2,
+    "syntax_sha256": "636dc74ef4891db845d0e93683298c10ff1bc91e63347f25ba94397028d18a50",
     "typed": null
   },
   "iosxr-pppoe-access-dynamic-template": {

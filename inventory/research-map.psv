@@ -815,7 +815,7 @@ iosxe-qos-marking|Marking and trust
 iosxe-qos-policing|Policing
 iosxe-qos-shaping|Shaping and scheduling
 iosxe-acl-binding|ACL bindings
-iosxe-remote-access-ssh-vty|Remote access
+iosxe-remote-access-ssh-vty|Console and VTY
 iosxe-pppoe-bba|PPPoE and subscribers
 iosxe-sdwan-evc-name|QinQ and EVC
 iosxe-sdwan-cts-manual|TrustSec
@@ -1405,9 +1405,9 @@ sonic-restconf-listener-port|RESTCONF
 sonic-clock-timezone-configdb|Clock
 ios-persistent-autoinstall-network-config|Zero-touch provisioning
 ios-persistent-config-archive|Failure and upgrade behavior
-ios-persistent-vty-ssh-source-filter|Remote access
+ios-persistent-vty-ssh-source-filter|Console and VTY
 iosxe-persistent-cns-initial-no-persist|Zero-touch provisioning
-iosxe-persistent-vty-ssh-source-filter|Remote access
+iosxe-persistent-vty-ssh-source-filter|Console and VTY
 iosxe-persistent-config-archive|Failure and upgrade behavior
 iosxe-persistent-dual-supervisor-sso|Redundancy
 sonic-vrrp-dual-vip-v2|FHRP VRRP
@@ -1443,3 +1443,8 @@ sonic-bgp-af-max-prefix-restart-seconds|Prefix limits
 sonic-bgp-af-max-prefix-warning-only|Prefix limits
 sonic-bgp-af-route-reflector-client-ipv4|Route reflection
 sonic-bgp-af-route-reflector-client-ipv6|Route reflection
+ios-vpdn-ppp-client-address-pool|Remote access
+iosxe-flexvpn-authorization-pool|Remote access
+iosxr-ppp-subscriber-remote-pool|Remote access
+iosxr-dci-evpn-stitching-rt|DC interconnect
+nxos-bgp-graceful-restart-issu|Failure and upgrade behavior

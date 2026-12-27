@@ -1226,7 +1226,7 @@
   },
   {
     "id": "ios-persistent-vty-ssh-source-filter",
-    "feature": "remote-access",
+    "feature": "console-and-vty",
     "source": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html",
     "assumption": "Cisco IOS router with VTY lines 0 through 15, a previously configured SSH host key, and an existing local or AAA authentication method. ACL 99 permits only the RFC 5737 documentation subnet. Verify the VTY range and substitute the intended management source range before deployment. No account or authentication secret is configured here.",
     "native": "ip ssh version 2\naccess-list 99 permit 192.0.2.0 0.0.0.255\nline vty 0 15\n access-class 99 in\n transport input ssh\n"
@@ -1251,5 +1251,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
     "assumption": "Classic Cisco IOS BGP route-reflector client configured in IPv4 unicast address-family mode. The client remote AS equals the local AS, so this is iBGP. Explicit activation and client marking are AF-scoped. Configure only where this router is intended to reflect routes to the client.",
     "native": "router bgp 64512\n neighbor 192.0.2.41 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.41 activate\n  neighbor 192.0.2.41 route-reflector-client\n exit-address-family\n"
+  },
+  {
+    "id": "ios-vpdn-ppp-client-address-pool",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156",
+    "assumption": "IOS 15M&T VPDN virtual template for an L2TP endpoint with a pre-existing pool. Configure the VPDN binding, authentication, local addressing and policy separately. Verify per-user overrides on the NAS.",
+    "native": "interface Virtual-Template30\n peer default ip address pool LAB-REMOTE-PPP\n"
   }
 ]

@@ -33,7 +33,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NTP | V | [documented 2](#source-2) | — | [Vector 5](../../fixtures/typed/ios.json#L1688) · [Strict 1](../../fixtures/research/ios.json#L122) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L138) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L906) | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L913) | Line ranges, timeout, access-class, transport and terminal settings |
+| Console and VTY | V | — | — | [Inspect 2](../../fixtures/research/ios.json#L913) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | — | [Inspect 1](../../fixtures/research/ios.json#L920) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | [documented 2](#source-2) | — | [Inspect 2](../../fixtures/research/ios.json#L927) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [documented 2](#source-2) | — | [Inspect 1](../../fixtures/research/ios.json#L143) | Servers, groups, ports, retransmit, source, VRF and failover |
@@ -250,7 +250,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L899) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [documented 3](#source-3) | — | [Inspect 1](../../fixtures/research/ios.json#L759) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1228) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1256) | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L183) | SGT classification, exchange, inline tagging, SGACL and counters |
