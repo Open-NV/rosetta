@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [177](../fixtures/typed/ios.json) | [216](../fixtures/research/ios.json) | 169 | 0 | 132 |
-| iosxe | [190](../fixtures/typed/iosxe.json) | [250](../fixtures/research/iosxe.json) | 176 | 0 | 142 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [142](../fixtures/research/iosxe_sdwan.json) | 116 | 0 | 74 |
-| nxos | [166](../fixtures/typed/nxos.json) | [241](../fixtures/research/nxos.json) | 170 | 0 | 135 |
-| iosxr | [133](../fixtures/typed/iosxr.json) | [224](../fixtures/research/iosxr.json) | 123 | 30 | 125 |
-| eos | [158](../fixtures/typed/eos.json) | [212](../fixtures/research/eos.json) | 149 | 0 | 140 |
-| sonic | [108](../fixtures/typed/sonic.json) | [252](../fixtures/research/sonic.json) | 202 | 0 | 107 |
-| vyos | [145](../fixtures/typed/vyos.json) | [225](../fixtures/research/vyos.json) | 156 | 0 | 137 |
+| ios | [179](../fixtures/typed/ios.json) | [219](../fixtures/research/ios.json) | 172 | 0 | 132 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [253](../fixtures/research/iosxe.json) | 179 | 0 | 142 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [143](../fixtures/research/iosxe_sdwan.json) | 117 | 0 | 74 |
+| nxos | [172](../fixtures/typed/nxos.json) | [243](../fixtures/research/nxos.json) | 174 | 0 | 135 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [228](../fixtures/research/iosxr.json) | 128 | 30 | 125 |
+| eos | [160](../fixtures/typed/eos.json) | [213](../fixtures/research/eos.json) | 151 | 0 | 140 |
+| sonic | [119](../fixtures/typed/sonic.json) | [258](../fixtures/research/sonic.json) | 215 | 0 | 108 |
+| vyos | [147](../fixtures/typed/vyos.json) | [227](../fixtures/research/vyos.json) | 159 | 0 | 137 |
 
 ## ios
 
@@ -235,6 +235,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vpn-targets-ipv4-receive | l3vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html) |
 | ios-dhcpv4-excluded-range-options-20 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-server.html) |
 | ios-dhcpv4-voice-option-150-21 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-server.html) |
+| ios-partner-ospf-static | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-partner-ospf-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
+| ios-dhcp-vrf-pool-reference | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-cr-book_chapter_01000.html) |
 
 ## iosxe
 
@@ -490,6 +493,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-rpki-ipv6-cache | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1547) |
 | iosxe-dhcpv4-multi-dns-22 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) |
 | iosxe-dhcpv4-excluded-and-lease-23 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html) |
+| iosxe-partner-ospf-static | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757) |
+| iosxe-partner-ospf-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757) |
+| iosxe-dhcp-vrf-pool-exclusion | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/Provisioning.html) |
 
 ## iosxe_sdwan
 
@@ -637,6 +643,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-telemetry-cxp-visibility | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 | iosxe-sdwan-service-vpn-dhcp-24 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html) |
 | iosxe-sdwan-standalone-service-vpn-25 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html) |
+| iosxe-sdwan-dhcp-service-vpn-option | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 
 ## nxos
 
@@ -783,7 +790,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-isis-level-instance | is-is | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-interface-attach | is-is | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-ecmp-path-limit | ecmp-and-hashing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
-| nxos-ospf-redistribute-static | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-ospf-redistribute-static | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 | nxos-rip-passive-interface | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
 | nxos-eigrp-passive-interface | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-eigrp-93x.html) |
 | nxos-bfd-short-interface | bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x.pdf#page=181) |
@@ -804,7 +811,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-isis-interface-metric | is-is | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-netflow-monitor-attach | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-netflow-104x.html) |
 | nxos-ospfv2-passive-default | ospf-areas | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
-| nxos-ipv4-rip-redistribute-connected | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
+| nxos-ipv4-rip-redistribute-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) |
 | nxos-sla-icmp-schedule | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/ip-sla/cisco-nexus-9000-series-nx-os-ip-slas-configuration-guide.pdf#page=56) |
 | nxos-ipv4-static-blackhole | static-routes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html) |
 | nxos-ipv6-static-route | static-routes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_static_routing.html) |
@@ -883,6 +890,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-evpn-esi-port-channel-11 | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/vxlan/cisco-nexus-9000-series-nx-os-vxlan-configuration-guide-release-106x/configuring-esi-tx.html) |
 | nxos-rpki-local-cache-intervals | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
 | nxos-rpki-ipv6-default-port | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| nxos-partner-ospf-static | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| nxos-partner-ospf-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
 
 ## iosxr
 
@@ -1038,7 +1047,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospfv3-area-interface | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=193) |
 | iosxr-ospf-spf-throttle | ospf-convergence | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=193) |
 | iosxr-ospf-fast-reroute-lfa | igp-fast-reroute | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ospf-cg/ospf-config-guide-cisco8000/ospf-optimization-scale-and-fast-reroute-w/configuring-ip-fast-reroute-loop-free-alternate.html) |
-| iosxr-ospf-redistribute-connected | redistribution | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html) |
+| iosxr-ospf-redistribute-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html) |
 | iosxr-community-set-standard | community-sets | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html) |
 | iosxr-as-path-set-private-asn | as-path-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/routing-policy-language-wrapper/routing-policy-language-structure.html) |
 | iosxr-bgp-session-group-template | templates | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/cumulative/command/reference/b-bgp-cr-cisco8000/m-bgp-commands-8k.html) |
@@ -1112,6 +1121,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-rpki-two-caches | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-session-security-mechanisms/c-bgp-prefix-origin-validation-mechanisms.html) |
 | iosxr-dhcpv4-daps-service-profile-26 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/24xx/b-ip-addresses-cg-24xx-ncs540/implementing-dhcp-relay.html) |
 | iosxr-dhcpv4-multi-daps-vrf-27 | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/24xx/b-ip-addresses-cg-24xx-ncs540/implementing-dhcp-relay.html) |
+| iosxr-partner-ospf-static | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l3vpn/configuration/guide/b-l3vpn-cg-asr9000-24xx.pdf#page=54) |
+| iosxr-partner-ospf-connected | redistribution | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l3vpn/configuration/guide/b-l3vpn-cg-asr9000-24xx.pdf#page=54) |
+| iosxr-dhcp-daps-default-router-exclusion | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/710x/b-ip-addresses-cg-710x-ncs540.pdf#page=197) |
+| iosxr-dhcp-server-profile-lease | dhcp-server | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_0100.pdf#page=40) |
 
 ## eos
 
@@ -1240,7 +1253,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-ospfv3-stub-area | ospf-areas | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
 | eos-isis-net-and-interface | is-is | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-isis-ti-lfa-link-protection | igp-fast-reroute | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
-| eos-isis-redistribute-connected | redistribution | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-redistribute-connected | redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-bgp-community-list | community-sets | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432) |
 | eos-bgp-as-path-list | as-path-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-flowspec-family | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
@@ -1329,6 +1342,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-dhcp4-subnet-lease | dhcp-server | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
 | eos-dhcp4-global-options | dhcp-server | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
 | eos-dhcp4-independent-subnets | dhcp-server | Typed | [Source](https://www.arista.com/en/um-eos/eos-dhcp-overview) |
+| eos-isis-redistribute-static | redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 
 ## sonic
 
@@ -1430,12 +1444,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-more-dns-nameserver-v4 | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
 | sonic-more-dns-nameserver-v6 | domain-and-resolver | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
 | sonic-more-dns-resolver-options | domain-and-resolver | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang) |
-| sonic-more-dhcp-server-interface-address | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang) |
-| sonic-more-dhcp-server-vlan-pool | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-range | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-port-ranges | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-option60-match | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
-| sonic-more-dhcp-server-custom-option | dhcp-server | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-interface-address | dhcp-relay | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang) |
+| sonic-more-dhcp-server-vlan-pool | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-port-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-option60-match | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-more-dhcp-server-custom-option | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-more-qos-dscp-to-tc | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-tc-map.yang) |
 | sonic-more-qos-dscp-default-classes | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dscp-tc-map.yang) |
 | sonic-more-qos-dot1p-to-tc | classification | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dot1p-tc-map.yang) |
@@ -1466,7 +1480,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-fast-linkup-port | link-detection | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang) |
 | sonic-static-route-bfd-v4 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-static-route-bfd-v6 | bfd | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
-| sonic-redistribute-static-bgp | redistribution | Inspect only | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-common.yang) |
+| sonic-redistribute-static-bgp | redistribution | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-common.yang) |
 | sonic-mpls-interface-enable | mpls-forwarding | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang) |
 | sonic-static-ecmp4 | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
 | sonic-static-ecmp6 | static-routes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-route.yang) |
@@ -1586,6 +1600,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-sag-gateway-alternate | anycast-gateway | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-static-anycast-gateway.yang) |
 | sonic-evpn-mh-global-startup-delay | evpn-multihoming | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang) |
 | sonic-evpn-mh-global-default-delay | evpn-multihoming | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang) |
+| sonic-dhcp4-port-ips | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-port-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-option60-address | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-and-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-circuit-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-dhcp4-custom-port | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 
 ## vyos
 
@@ -1709,7 +1729,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-static-ecmp | ecmp-and-hashing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
 | vyos-more-ospf-interface-timers | ospf-convergence | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-more-ospfv3-area-range | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
-| vyos-more-ospf-redistribute-static | redistribution | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-more-ospf-redistribute-static | redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
 | vyos-more-isis-fast-reroute | igp-fast-reroute | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/isis.html) |
 | vyos-more-bgp-community-list | community-sets | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-more-bgp-as-path-filter | as-path-lists | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
@@ -1816,3 +1836,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-dhcp4-lease-dns-domain-options | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
 | vyos-dhcp4-static-mapping | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
 | vyos-dhcp4-authoritative-separate-network | dhcp-server | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html) |
+| vyos-partner-ospf-static | redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-partner-ospf-connected | redistribution | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |

@@ -1510,5 +1510,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book/config-dhcp-server.html",
     "assumption": "Cisco IOS 15S DHCP pool option example for a synthetic voice network. Option 150 contains lab TFTP server addresses only. Confirm client behavior and local pool address plan.",
     "native": "ip dhcp pool LAB-VOICE\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n option 150 ip 198.51.100.10 198.51.100.11\n"
+  },
+  {
+    "id": "ios-partner-ospf-static",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf 100\n redistribute static route-map LAB-STATIC subnets\n"
+  },
+  {
+    "id": "ios-partner-ospf-connected",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf 100\n redistribute connected route-map LAB-CONNECTED subnets\n"
+  },
+  {
+    "id": "ios-dhcp-vrf-pool-reference",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-cr-book_chapter_01000.html",
+    "assumption": "The vrf DHCP pool command is documented from IOS 12.2(8)T for association with a named VRF. This CLI shape is a scoped candidate, not proof that all classic IOS platforms implement ordinary dynamic host-address allocation from a VRF pool. Verify the target image's server behavior, VRF interface, and pool selection before use.",
+    "native": "ip dhcp pool LAB-RED\n vrf RED\n network 192.0.2.0 255.255.255.0\n default-router 192.0.2.1\n"
   }
 ]

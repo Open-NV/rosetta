@@ -1998,6 +1998,244 @@
     }
   },
   {
+    "id": "redistribute-static-bgp",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-REDIST|10\": {\n      \"match_protocol\": \"static\",\n      \"route_operation\": \"permit\"\n    }\n  },\n  \"ROUTE_MAP_SET\": {\n    \"LAB-REDIST\": {\n      \"name\": \"LAB-REDIST\"\n    }\n  },\n  \"ROUTE_REDISTRIBUTE\": {\n    \"default|static|bgp|ipv4\": {\n      \"route_map\": [\n        \"LAB-REDIST\"\n      ]\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "redistribution": [
+            {
+              "address-family": "ipv4",
+              "destination-protocol": "bgp",
+              "route-map": "LAB-REDIST",
+              "source-protocol": "static",
+              "vrf": "default"
+            }
+          ],
+          "route-map-set": [
+            {
+              "name": "LAB-REDIST"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "match-protocol": "static",
+              "name": "LAB-REDIST",
+              "sequence": 10
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-connected-ipv4",
+    "native": "{\n  \"ROUTE_REDISTRIBUTE\": {\n    \"default|connected|bgp|ipv4\": {\n      \"metric\": \"120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "redistribution": [
+            {
+              "vrf": "default",
+              "source-protocol": "connected",
+              "destination-protocol": "bgp",
+              "address-family": "ipv4",
+              "metric": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-connected-ipv6",
+    "native": "{\n  \"ROUTE_REDISTRIBUTE\": {\n    \"default|connected|bgp|ipv6\": {\n      \"metric\": \"120\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "redistribution": [
+            {
+              "vrf": "default",
+              "source-protocol": "connected",
+              "destination-protocol": "bgp",
+              "address-family": "ipv6",
+              "metric": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcp-sonic-target",
+    "native": "{\n  \"DHCP_SERVER\": {\n    \"192.0.2.1\": {}\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "relay-target": [
+            {
+              "address": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-vlan-pool",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-range",
+    "native": "{\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"LAB_RANGE\": {\n      \"range\": \"192.0.2.100,192.0.2.199\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "range": [
+            {
+              "addresses": [
+                "192.0.2.100",
+                "192.0.2.199"
+              ],
+              "name": "LAB_RANGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-port-ranges",
+    "native": "{\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ranges\": \"LAB_RANGE\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "name": "Vlan100",
+              "port": "Ethernet0",
+              "ranges": [
+                "LAB_RANGE"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-option60-match",
+    "native": "{\n  \"DHCP_SERVER_IPV4_MATCH\": {\n    \"LAB-OPTION60\": {\n      \"type\": \"option60\",\n      \"value\": \"lab-client\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "match-condition": [
+            {
+              "name": "LAB-OPTION60",
+              "type": "option60",
+              "value": "lab-client"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-custom-option",
+    "native": "{\n  \"DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS\": {\n    \"LAB-OPT\": {\n      \"always_send\": \"false\",\n      \"id\": \"224\",\n      \"type\": \"string\",\n      \"value\": \"lab-value\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": false,
+              "id": 224,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "lab-value"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-match-ips",
+    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"ips\": \"192.0.2.50,192.0.2.51\",\n      \"matches\": \"CLASS,CIRCUIT\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "match-binding": [
+            {
+              "name": "Vlan100",
+              "binding": "PARTNER",
+              "matches": [
+                "CLASS",
+                "CIRCUIT"
+              ],
+              "ips": [
+                "192.0.2.50",
+                "192.0.2.51"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dhcpserver-match-ranges",
+    "native": "{\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|PARTNER\": {\n      \"matches\": \"CLASS,CIRCUIT\",\n      \"ranges\": \"GUEST,VOICE\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "match-binding": [
+            {
+              "name": "Vlan100",
+              "binding": "PARTNER",
+              "matches": [
+                "CLASS",
+                "CIRCUIT"
+              ],
+              "ranges": [
+                "GUEST",
+                "VOICE"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "sflow-rx-0",
     "native": "{\n  \"SFLOW\": {\n    \"global\": {\n      \"admin_state\": \"up\",\n      \"polling_interval\": \"0\",\n      \"sample_direction\": \"rx\"\n    }\n  }\n}\n",
     "expected": {

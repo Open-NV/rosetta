@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from . import redistribution
 from .model import ConfigError
 
 PROFILES = {"ios", "iosxe", "nxos", "eos", "iosxr", "vyos"}
@@ -113,6 +114,8 @@ class Projection:
         # IOS/IOS XE, NX-OS and EOS process-level commands.
         if len(full) == 2:
             command = full[1]
+            if redistribution.consume(self.profile, process, command, isis=True):
+                return True
             if command.startswith("net "):
                 net, system_id = _net(command[4:])
                 if any(_net(old)[1] != system_id for old in process["net"]):
@@ -358,6 +361,7 @@ def settings(profile: str, processes: list[dict]) -> list[str]:
             out.append(f"{indent}is-type {native_level}")
         if profile in {"ios", "iosxe"} and process.get("metric-style") == "wide":
             out.append(f"{indent}metric-style wide")
+        out.extend(redistribution.lines(profile, process, isis=True))
         if profile in {"eos", "nxos", "iosxr"}:
             for af in process.get("address-family", []):
                 native_af = af.replace("-", " ")
@@ -425,6 +429,7 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
         if profile not in PROFILES or process["id"] in seen_ids:
             raise ConfigError("Invalid IS-IS profile or duplicate process")
         seen_ids.add(process["id"])
+        redistribution.validate(process, isis=True)
         if profile != processes[0]["profile"]:
             raise ConfigError("Mixed IS-IS native profiles")
         nets = process.get("net", [])

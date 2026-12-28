@@ -893,6 +893,301 @@
       }
     }
   },
+  "sonic-dhcp4-and-ranges": {
+    "native_sha256": "5596db3a2a0048c8505adbeeb05eb818b40b932bf1f54dadc4693a06972aaae9",
+    "statements": 6,
+    "syntax_sha256": "852a42477035070d25ed0d77b085f11d25d7e43343aebf1b4c43f503a7ad1ab0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "match-binding": [
+            {
+              "binding": "DEVICES",
+              "matches": [
+                "CIRCUIT",
+                "CLASS"
+              ],
+              "name": "Vlan100",
+              "ranges": [
+                "GUEST",
+                "VOICE"
+              ]
+            }
+          ],
+          "match-condition": [
+            {
+              "name": "CLASS",
+              "type": "option60",
+              "value": "opennv-lab"
+            },
+            {
+              "name": "CIRCUIT",
+              "type": "circuit_id",
+              "value": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "range": [
+            {
+              "addresses": [
+                "192.0.2.100",
+                "192.0.2.130"
+              ],
+              "name": "GUEST"
+            },
+            {
+              "addresses": [
+                "192.0.2.140",
+                "192.0.2.160"
+              ],
+              "name": "VOICE"
+            }
+          ],
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "MATCH",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-circuit-range": {
+    "native_sha256": "90e55c55a75228f9f0425a31d94f336f0c53aecf07154d59402410ac66db5c27",
+    "statements": 6,
+    "syntax_sha256": "765fd95c55216028aa769e1c4d64d3b3c7bfeeb616aadc028c74ecdcbc282d0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "match-binding": [
+            {
+              "binding": "DEVICES",
+              "matches": [
+                "CIRCUIT"
+              ],
+              "name": "Vlan100",
+              "ranges": [
+                "VOICE"
+              ]
+            }
+          ],
+          "match-condition": [
+            {
+              "name": "CLASS",
+              "type": "option60",
+              "value": "opennv-lab"
+            },
+            {
+              "name": "CIRCUIT",
+              "type": "circuit_id",
+              "value": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "range": [
+            {
+              "addresses": [
+                "192.0.2.100",
+                "192.0.2.130"
+              ],
+              "name": "GUEST"
+            },
+            {
+              "addresses": [
+                "192.0.2.140",
+                "192.0.2.160"
+              ],
+              "name": "VOICE"
+            }
+          ],
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "MATCH",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-custom-port": {
+    "native_sha256": "86633795f74054b09980f9fa4639955c327288bc1d27a06645770c4102af9623",
+    "statements": 3,
+    "syntax_sha256": "2240d7e309fe88a3df8613151f86948cff23124f0f6744d08015690ba51a8e21",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": false,
+              "id": 224,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "lab-value"
+            }
+          ],
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.55"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "customized-options": [
+                "LAB-OPT"
+              ],
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-option60-address": {
+    "native_sha256": "445e2ea4343b0c2305ced047f74d01c4271ed854fe4f9f00374a6b8cd7aef747",
+    "statements": 4,
+    "syntax_sha256": "6b7c9e0070eff6e8ae355f039cdfaaae87f02c55d7e6ac4e5619eeb57b7c0852",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "match-binding": [
+            {
+              "binding": "DEVICES",
+              "ips": [
+                "192.0.2.60"
+              ],
+              "matches": [
+                "CLASS"
+              ],
+              "name": "Vlan100"
+            }
+          ],
+          "match-condition": [
+            {
+              "name": "CLASS",
+              "type": "option60",
+              "value": "opennv-lab"
+            },
+            {
+              "name": "CIRCUIT",
+              "type": "circuit_id",
+              "value": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "MATCH",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-port-ips": {
+    "native_sha256": "1afb54a90697e1814663c7dd7fd4545945f3b0fcb08b957451ece3d033c8d32b",
+    "statements": 2,
+    "syntax_sha256": "8f912fd579834c6f5394dfce2de98df7d20cb56c162573feabe3239da44b21c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "ips": [
+                "192.0.2.51",
+                "192.0.2.52"
+              ],
+              "name": "Vlan100",
+              "port": "Ethernet0"
+            }
+          ],
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-dhcp4-port-ranges": {
+    "native_sha256": "e97e5c4a79f259f25c15b8320abff3744a7b11eb7fd836721edafec4023f8e50",
+    "statements": 4,
+    "syntax_sha256": "4145d6824e67ee1d8fc4f396a033856bd1f6a8e30066cc1a0659673212cffb78",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "name": "Vlan100",
+              "port": "Ethernet0",
+              "ranges": [
+                "GUEST",
+                "VOICE"
+              ]
+            }
+          ],
+          "profile": "sonic",
+          "range": [
+            {
+              "addresses": [
+                "192.0.2.100",
+                "192.0.2.130"
+              ],
+              "name": "GUEST"
+            },
+            {
+              "addresses": [
+                "192.0.2.140",
+                "192.0.2.160"
+              ],
+              "name": "VOICE"
+            }
+          ],
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-erspan-capture": {
     "native_sha256": "f80c630ce9718589c57b166042f3d11b10a29b17f03b28c1e0723d901abad033",
     "statements": 1,
@@ -2542,37 +2837,122 @@
     "native_sha256": "1416d2fb27b28371c5df7aa9e507ed4bd2b875abf8b1ca7bca5a31b5b28475cd",
     "statements": 1,
     "syntax_sha256": "f7cdb101c7bc946fc50cb8f0a03018525553a8f06f5e29c8b441e3b3eacaf239",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "custom-option": [
+            {
+              "always-send": false,
+              "id": 224,
+              "name": "LAB-OPT",
+              "type": "string",
+              "value": "lab-value"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-interface-address": {
     "native_sha256": "0a7bea0081022562f1b36223d100f0927a7abd50ed94d5679342116e29396409",
     "statements": 1,
     "syntax_sha256": "2255920e870045e7319534083d544800a2c7924264ab08c16fd8b32df8669e50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "relay-target": [
+            {
+              "address": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-option60-match": {
     "native_sha256": "03124525bcea4c99541d39c74fcf227876ff88bc8fba39a6a89adcb9cf46cb35",
     "statements": 1,
     "syntax_sha256": "0d746d4795660b580d483bc87a31f48169d20fbf8365d4ecea7141dcb92f7dc6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "match-condition": [
+            {
+              "name": "LAB-OPTION60",
+              "type": "option60",
+              "value": "lab-client"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-port-ranges": {
     "native_sha256": "ddbe89fb30339708f50194b3c5900f8b18d08c4ac7fab5661c0d3ba1ef6efd93",
     "statements": 1,
     "syntax_sha256": "68c8a8e3530491d4b7bc31d9f74ea5f7ce92a6bcbac492cf25a64bbe18f56419",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "port-binding": [
+            {
+              "name": "Vlan100",
+              "port": "Ethernet0",
+              "ranges": [
+                "LAB_RANGE"
+              ]
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-range": {
     "native_sha256": "4eca8b0629d9af771622cd3bd09d120cf686abf88c086e1c7a6a078be00ab981",
     "statements": 1,
     "syntax_sha256": "5d73b23160e05fbf2ff51ac16bbcbd5764d42ccef29a818521e84cce71706e82",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "range": [
+            {
+              "addresses": [
+                "192.0.2.100",
+                "192.0.2.199"
+              ],
+              "name": "LAB_RANGE"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-more-dhcp-server-vlan-pool": {
     "native_sha256": "54c8685eddfadecd432bbd37d49270404f4950b37f35c27ce6dacd5e42188313",
     "statements": 1,
     "syntax_sha256": "a3898685a05f515812f1a872085723e7a54af69d90c3e0e9611c41fc3df4eb04",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-dhcp": {
+          "profile": "sonic",
+          "vlan-server": [
+            {
+              "gateway": "192.0.2.1",
+              "lease-time": 3600,
+              "mode": "PORT",
+              "name": "Vlan100",
+              "netmask": "255.255.255.0",
+              "state": "up"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-more-dns-nameserver-v4": {
     "native_sha256": "b7b6a1c46b9865d70a631fe0b52f79be20f33042cf1d156ff8551a317fcb1f57",
@@ -4065,7 +4445,35 @@
     "native_sha256": "4cc0e0593a24a63026f02d1dc7ef64734e0cb7e6e31d25a95ba49038d1264fe3",
     "statements": 3,
     "syntax_sha256": "7a55895e3359dff02227be73e4a7d1cd6c15fd234d6ece1f0cf1b3bd06f0d0ef",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-redistribution": {
+          "profile": "sonic",
+          "redistribution": [
+            {
+              "address-family": "ipv4",
+              "destination-protocol": "bgp",
+              "route-map": "LAB-REDIST",
+              "source-protocol": "static",
+              "vrf": "default"
+            }
+          ],
+          "route-map-set": [
+            {
+              "name": "LAB-REDIST"
+            }
+          ],
+          "route-map-statement": [
+            {
+              "action": "permit",
+              "match-protocol": "static",
+              "name": "LAB-REDIST",
+              "sequence": 10
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-relay6-interface-id-false": {
     "native_sha256": "b3d3dc2287a23bf6cb638532d7be3fe9fbad4781d3877fdef9acac32957cedc3",

@@ -26,3 +26,18 @@ def test_server_campaign_readback_is_scoped_and_requires_review(case):
         if case["id"] == "bgp-rpki"
         else "dhcp-server-allocation-and-binding-review-required"
     ) in result.candidate.issues
+
+
+def test_pinned_server_trial_matches_candidates_and_roundtrips():
+    import json
+    from pathlib import Path
+
+    from lab.eos.campaign.validate_report import validate_report
+
+    trial = Path(__file__).parents[2] / "fixtures/captures/eos/servers/trial-1.json"
+    assert validate_report(trial) == [(case["id"], "passed", [], [], "roundtrip") for case in CASES]
+    for case in json.loads(trial.read_text())["cases"]:
+        before = parse("eos", "\n".join(case["expected_readback"]) + "\n")
+        after = parse("eos", "\n".join(case["readback"]) + "\n")
+        assert before == after
+        assert parse("eos", translate("eos", after)) == after

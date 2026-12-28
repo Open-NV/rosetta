@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-dhcp-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-dhcp4-port-ips",
+      "status": "passed",
+      "input_sha256": "1afb54a90697e1814663c7dd7fd4545945f3b0fcb08b957451ece3d033c8d32b"
+    },
+    {
+      "case_id": "sonic-dhcp4-port-ranges",
+      "status": "passed",
+      "input_sha256": "e97e5c4a79f259f25c15b8320abff3744a7b11eb7fd836721edafec4023f8e50"
+    },
+    {
+      "case_id": "sonic-dhcp4-option60-address",
+      "status": "passed",
+      "input_sha256": "445e2ea4343b0c2305ced047f74d01c4271ed854fe4f9f00374a6b8cd7aef747"
+    },
+    {
+      "case_id": "sonic-dhcp4-and-ranges",
+      "status": "passed",
+      "input_sha256": "5596db3a2a0048c8505adbeeb05eb818b40b932bf1f54dadc4693a06972aaae9"
+    },
+    {
+      "case_id": "sonic-dhcp4-circuit-range",
+      "status": "passed",
+      "input_sha256": "90e55c55a75228f9f0425a31d94f336f0c53aecf07154d59402410ac66db5c27"
+    },
+    {
+      "case_id": "sonic-dhcp4-custom-port",
+      "status": "passed",
+      "input_sha256": "86633795f74054b09980f9fa4639955c327288bc1d27a06645770c4102af9623"
+    }
+  ]
+}

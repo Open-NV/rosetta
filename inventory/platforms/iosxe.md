@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **111** have strict offline cases and **10** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **112** have strict offline cases and **10** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -32,7 +32,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NTP | V | — | [Path](../schema/search.md#match-iosxe-ntp) | [Vector 5](../../fixtures/typed/iosxe.json#L1888) · [Strict 1](../../fixtures/research/iosxe.json#L143) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | [Path](../schema/search.md#match-iosxe-ptp-and-synce) | [Plan 1](../../fixtures/hardware/iosxe.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L997) | Out-of-band address, IPv6, gateway, source selection and leakage |
-| Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4110) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
+| Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4160) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe.json#L1018) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 2](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | [Path](../schema/search.md#match-iosxe-radius) | [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | P | — | [Path](../schema/search.md#match-iosxe-port-security) | [Strict 1](../../fixtures/research/iosxe.json#L570) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L3852) · [Strict 3](../../fixtures/research/iosxe.json#L108) · [Inspect 3](../../fixtures/research/iosxe.json#L115) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | — | [Path](../schema/search.md#match-iosxe-802-1x-and-mab) | [Vector 3](../../fixtures/typed/iosxe.json#L3902) · [Strict 3](../../fixtures/research/iosxe.json#L108) · [Inspect 3](../../fixtures/research/iosxe.json#L115) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | — | [Path](../schema/search.md#match-iosxe-dhcp-snooping) | [Strict 1](../../fixtures/research/iosxe.json#L1480) · [Inspect 2](../../fixtures/research/iosxe.json#L136) | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | [Path](../schema/search.md#match-iosxe-arp-inspection-and-ip-source-guard) | [Strict 2](../../fixtures/research/iosxe.json#L1487) · [Inspect 1](../../fixtures/research/iosxe.json#L591) | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L598) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -131,7 +131,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IPv6 addressing | V | — | [Path](../schema/search.md#match-iosxe-ipv6-addressing) | [Vector 2](../../fixtures/typed/iosxe.json#L2203) | Link-local, global, /127, /128, EUI-64, SLAAC and DAD |
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxe-neighbor-discovery) | [Strict 6](../../fixtures/research/iosxe.json#L1200) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-vrf-and-route-leaking) | [Vector 8](../../fixtures/typed/iosxe.json#L2245) · [Strict 2](../../fixtures/research/iosxe.json#L3) | RD, import/export RTs, address families, shared services, default VRF |
-| DHCP server | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-dhcp-server) | [Vector 1](../../fixtures/typed/iosxe.json#L3466) · [Strict 3](../../fixtures/research/iosxe.json#L619) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
+| DHCP server | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-dhcp-server) | [Vector 1](../../fixtures/typed/iosxe.json#L3516) · [Strict 4](../../fixtures/research/iosxe.json#L619) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-iosxe-dhcp-relay) | [Vector 1](../../fixtures/typed/iosxe.json#L3219) · [Strict 2](../../fixtures/research/iosxe.json#L129) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | [Path](../schema/search.md#match-iosxe-dhcpv6) | [Strict 2](../../fixtures/research/iosxe.json#L1501) · [Inspect 1](../../fixtures/research/iosxe.json#L633) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L640) | Listen addresses, conditional forwarding, cache and static mappings |
@@ -143,17 +143,17 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | [local-readback 530](#source-530) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Vector 6](../../fixtures/typed/iosxe.json#L3654) · [Strict 1](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Vector 6](../../fixtures/typed/iosxe.json#L3704) · [Strict 1](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2403) · [Strict 1](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | V | — | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Vector 3](../../fixtures/typed/iosxe.json#L3758) · [Strict 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
+| Policy-based routing | V | — | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Vector 3](../../fixtures/typed/iosxe.json#L3808) · [Strict 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L682) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 1](../../fixtures/research/iosxe.json#L689) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | [local-incomplete 497](#source-497) · [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Vector 4](../../fixtures/typed/iosxe.json#L3996) · [Strict 6](../../fixtures/research/iosxe.json#L696) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | V | [local-incomplete 497](#source-497) · [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Vector 4](../../fixtures/typed/iosxe.json#L4046) · [Strict 6](../../fixtures/research/iosxe.json#L696) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-iosxe-eigrp) | [Strict 4](../../fixtures/research/iosxe.json#L703) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-ospfv2) | [Vector 7](../../fixtures/typed/iosxe.json#L743) · [Strict 1](../../fixtures/research/iosxe.json#L17) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | — | [Path](../schema/search.md#match-iosxe-ospfv3) | [Vector 5](../../fixtures/typed/iosxe.json#L638) · [Strict 1](../../fixtures/research/iosxe.json#L710) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -161,7 +161,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/iosxe.json#L185) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | — | [Path](../schema/search.md#match-iosxe-is-is) | [Strict 1](../../fixtures/research/iosxe.json#L717) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | — | [Path](../schema/search.md#match-iosxe-igp-fast-reroute) | [Inspect 1](../../fixtures/research/iosxe.json#L724) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
-| Redistribution | V | — | [Path](../schema/search.md#match-iosxe-redistribution) | [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
+| Redistribution | V | — | [Path](../schema/search.md#match-iosxe-redistribution) | [Vector 2](../../fixtures/typed/iosxe.json#L3440) · [Strict 2](../../fixtures/research/iosxe.json#L1753) · [Inspect 1](../../fixtures/research/iosxe.json#L731) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-prefix-sets) | [Vector 7](../../fixtures/typed/iosxe.json#L1038) · [Strict 4](../../fixtures/research/iosxe.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
 | Community sets | V | — | [Path](../schema/search.md#match-iosxe-community-sets) | [Strict 2](../../fixtures/research/iosxe.json#L969) | Standard, expanded, extended, large, regex, exact and additive |
 | AS path lists | V | — | [Path](../schema/search.md#match-iosxe-as-path-lists) | [Strict 2](../../fixtures/research/iosxe.json#L983) | Regex, AS sets, dotted notation, private AS and ordering |
@@ -173,7 +173,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Instance and AS | V | — | [Path](../schema/search.md#match-iosxe-instance-and-as) | [Strict 1](../../fixtures/research/iosxe.json#L1102) | 16/32-bit, asdot, local AS, router ID, VRF, confederation and defaults |
-| Neighbors | V | — | [Path](../schema/search.md#match-iosxe-neighbors) | [Vector 3](../../fixtures/typed/iosxe.json#L2939) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
+| Neighbors | V | [local-incomplete 566](#source-566) | [Path](../schema/search.md#match-iosxe-neighbors) | [Vector 3](../../fixtures/typed/iosxe.json#L2939) | iBGP/eBGP, numbered/unnumbered, dynamic ranges, passive and transport family |
 | Templates | V | — | [Path](../schema/search.md#match-iosxe-templates) | [Strict 4](../../fixtures/research/iosxe.json#L1109) | Peer groups, session/policy templates, inheritance order and overrides |
 | Address families | V | — | [Path](../schema/search.md#match-iosxe-address-families) | [Strict 1](../../fixtures/research/iosxe.json#L24) | IPv4/v6 unicast, multicast, VPNv4/v6, labeled unicast, activation and teardown |
 | Session protection | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L3037) | TTL security, multihop, password reference, update source and allowed AS |
@@ -183,7 +183,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Origination | V | — | — | [Vector 3](../../fixtures/typed/iosxe.json#L3118) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | [Path](../schema/search.md#match-iosxe-path-selection) | [Strict 5](../../fixtures/research/iosxe.json#L1123) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 3](../../fixtures/research/iosxe.json#L745) | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | P | — | [Path](../schema/search.md#match-iosxe-rpki) | [Vector 1](../../fixtures/typed/iosxe.json#L3440) · [Strict 3](../../fixtures/research/iosxe.json#L752) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| RPKI | P | — | [Path](../schema/search.md#match-iosxe-rpki) | [Vector 1](../../fixtures/typed/iosxe.json#L3490) · [Strict 3](../../fixtures/research/iosxe.json#L752) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1214) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Inspect 1](../../fixtures/research/iosxe.json#L759) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1144) | BGP-LS, topology export, traffic engineering attributes and policy |
@@ -193,8 +193,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | V | — | [Path](../schema/search.md#match-iosxe-igmp-and-mld) | [Strict 1](../../fixtures/research/iosxe.json#L773) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | P | — | [Path](../schema/search.md#match-iosxe-snooping) | [Vector 3](../../fixtures/typed/iosxe.json#L4231) · [Strict 3](../../fixtures/research/iosxe.json#L1529) · [Inspect 1](../../fixtures/research/iosxe.json#L766) | VLAN overrides, static router ports, fast leave, querier and flooding |
-| PIM | V | — | [Path](../schema/search.md#match-iosxe-pim) | [Vector 3](../../fixtures/typed/iosxe.json#L4164) · [Strict 1](../../fixtures/research/iosxe.json#L780) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
+| Snooping | P | — | [Path](../schema/search.md#match-iosxe-snooping) | [Vector 3](../../fixtures/typed/iosxe.json#L4281) · [Strict 3](../../fixtures/research/iosxe.json#L1529) · [Inspect 1](../../fixtures/research/iosxe.json#L766) | VLAN overrides, static router ports, fast leave, querier and flooding |
+| PIM | V | — | [Path](../schema/search.md#match-iosxe-pim) | [Vector 3](../../fixtures/typed/iosxe.json#L4214) · [Strict 1](../../fixtures/research/iosxe.json#L780) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | V | — | [Path](../schema/search.md#match-iosxe-msdp-and-anycast-rp) | [Strict 1](../../fixtures/research/iosxe.json#L787) | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | P | — | [Path](../schema/search.md#match-iosxe-vpn-multicast) | [Strict 1](../../fixtures/research/iosxe.json#L794) | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
@@ -207,7 +207,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RSVP-TE | P | — | [Path](../schema/search.md#match-iosxe-rsvp-te) | [Inspect 1](../../fixtures/research/iosxe.json#L815) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Inspect 1](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
-| L3VPN | V | — | [Path](../schema/search.md#match-iosxe-l3vpn) | [Vector 4](../../fixtures/typed/iosxe.json#L3490) · [Strict 6](../../fixtures/research/iosxe.json#L1648) · [Inspect 1](../../fixtures/research/iosxe.json#L836) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
+| L3VPN | V | — | [Path](../schema/search.md#match-iosxe-l3vpn) | [Vector 4](../../fixtures/typed/iosxe.json#L3540) · [Strict 6](../../fixtures/research/iosxe.json#L1648) · [Inspect 1](../../fixtures/research/iosxe.json#L836) | VRF label policy, RD/RT, MP-BGP, CE routing and VPN import/export |
 | SR-MPLS | P | — | [Path](../schema/search.md#match-iosxe-sr-mpls) | [Inspect 1](../../fixtures/research/iosxe.json#L843) | SRGB, local block, prefix/adjacency SID, IGP, mapping and MSD |
 | SRv6 | P | — | [Path](../schema/search.md#match-iosxe-srv6) | [Inspect 1](../../fixtures/research/iosxe.json#L857) | Locator, micro-SID, endpoint behaviors, encapsulation, VPN service and MTU |
 | SR policy and PCEP | P | — | [Path](../schema/search.md#match-iosxe-sr-policy-and-pcep) | [Inspect 1](../../fixtures/research/iosxe.json#L850) | Color, binding SID, preference, segment lists, dynamic path and failover |
@@ -220,7 +220,7 @@ Example links open the first case in each group. Vector includes independent exp
 | GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | V | — | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Inspect 1](../../fixtures/research/iosxe.json#L871) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
-| EVPN | P | — | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3258) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
+| EVPN | P | [local-incomplete 566](#source-566) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3258) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | — | [Path](../schema/search.md#match-iosxe-lisp-and-fabric-access) | [Inspect 1](../../fixtures/research/iosxe.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
@@ -234,7 +234,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Standard IPv4 ACLs | V | — | [Path](../schema/search.md#match-iosxe-standard-ipv4-acls) | [Strict 2](../../fixtures/research/iosxe.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | [Path](../schema/search.md#match-iosxe-extended-ipv4-acls) | [Vector 4](../../fixtures/typed/iosxe.json#L3) · [Strict 3](../../fixtures/research/iosxe.json#L283) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | — | [Path](../schema/search.md#match-iosxe-ipv6-acls) | [Vector 4](../../fixtures/typed/iosxe.json#L200) · [Strict 3](../../fixtures/research/iosxe.json#L171) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
-| MAC ACLs | P | — | [Path](../schema/search.md#match-iosxe-mac-acls) | [Vector 2](../../fixtures/typed/iosxe.json#L3940) · [Strict 1](../../fixtures/research/iosxe.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| MAC ACLs | P | — | [Path](../schema/search.md#match-iosxe-mac-acls) | [Vector 2](../../fixtures/typed/iosxe.json#L3990) · [Strict 1](../../fixtures/research/iosxe.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L927) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Inspect 2](../../fixtures/research/iosxe.json#L423) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
@@ -428,3 +428,9 @@ Eight lines matched, including the IPv4 /31 on GigabitEthernet1 and strict IPv4 
 **local-rejection** · [Catalyst 8000V 17.18.5 trial 9](../../fixtures/captures/iosxe/c8000v-trial-9/result.json)
 
 The interface mpls ip and global LDP router ID commands were individually rejected and absent from their readback scopes. Cause unresolved on this image and guest state.
+
+### Source 566
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 trial 10](../../fixtures/captures/iosxe/c8000v-trial-10/result.json)
+
+The runner confirmed 17 prompts and timed out on the EVPN address family. No explicit rejection or running configuration was obtained. The NVE probes were not reached.

@@ -1748,5 +1748,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-dhcp-server-xe.html",
     "assumption": "Autonomous Cisco IOS XE 17.x pool with a bounded eight-hour lease and a reserved gateway range. Check subnet ownership, exclusions, and the router's DHCP server capability before use.",
     "native": "ip dhcp excluded-address 203.0.113.1 203.0.113.30\nip dhcp pool LAB-GUEST\n network 203.0.113.0 255.255.255.0\n default-router 203.0.113.1\n lease 0 8\n"
+  },
+  {
+    "id": "iosxe-partner-ospf-static",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf 100\n redistribute static route-map LAB-STATIC subnets\n"
+  },
+  {
+    "id": "iosxe-partner-ospf-connected",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=2757",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf 100\n redistribute connected route-map LAB-CONNECTED subnets\n"
+  },
+  {
+    "id": "iosxe-dhcp-vrf-pool-exclusion",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/Provisioning.html",
+    "assumption": "Cisco IOS XE 17.18 documentation shows the VRF-qualified global excluded-address command and a pool using the same named VRF. The excluded interval is within the pool subnet. Configure an interface in Mgmt-vrf with a matching subnet and ensure the excluded addresses cover any statically assigned gateway or reserved hosts.",
+    "native": "ip dhcp excluded-address vrf Mgmt-vrf 198.51.100.1 198.51.100.20\nip dhcp pool LAB-MGMT\n vrf Mgmt-vrf\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n"
   }
 ]

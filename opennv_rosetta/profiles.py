@@ -21,9 +21,11 @@ from . import (
     rpki,
     sflow,
     sonic_access,
+    sonic_dhcp,
     sonic_fabric,
     sonic_flex,
     sonic_mac,
+    sonic_redistribution,
     sonic_storm,
     vyos_bridge_filter,
     vyos_vpn,
@@ -43,6 +45,8 @@ FEATURES = {
     "cisco-nve": cisco_nve,
     "eos-vxlan": eos_vxlan,
     "vyos-vxlan": vyos_vxlan,
+    "sonic-dhcp": sonic_dhcp,
+    "sonic-redistribution": sonic_redistribution,
     "sonic-fabric": sonic_fabric,
     "sonic-access": sonic_access,
     "sonic-mac": sonic_mac,
@@ -83,6 +87,8 @@ def projections(platform):
 def validate(device):
     for key, module in FEATURES.items():
         if key in device:
+            if key == "sonic-redistribution":
+                sonic_redistribution.validate_ownership(device)
             if key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
             else:
@@ -119,6 +125,13 @@ def render(profile, device, native):
                 if key == "sonic-mac" and table in {"ACL_TABLE", "ACL_RULE"}:
                     if set(tables.get(table, {})) & set(rows):
                         raise ConfigError("Conflicting MAC and IP ACL rows")
+                    tables.setdefault(table, {}).update(rows)
+                    continue
+                if key == "sonic-redistribution" and table == "ROUTE_MAP":
+                    existing = tables.get(table, {})
+                    claimed = {name.partition("|")[0] for name in existing}
+                    if any(name.partition("|")[0] in claimed for name in rows):
+                        raise ConfigError("Conflicting SONiC route-map ownership")
                     tables.setdefault(table, {}).update(rows)
                     continue
                 if table in tables:

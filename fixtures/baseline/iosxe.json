@@ -1629,6 +1629,35 @@
     "syntax_sha256": "97b82f53e608032c7e550f6401ac47f1ed2682ce3adfe068c8bfb7bc31e31bd7",
     "typed": null
   },
+  "iosxe-dhcp-vrf-pool-exclusion": {
+    "native_sha256": "ba16722418ec8d0e87ef3031134ed6569eaecddc129202eff69636720680f610",
+    "statements": 5,
+    "syntax_sha256": "da2fc8cddc82547b723478af7ec5fffc2a9c273cab3a8fa65a6dddc479913ce3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "198.51.100.1"
+              ],
+              "name": "LAB-MGMT",
+              "network": "198.51.100.0/24",
+              "vrf": "Mgmt-vrf"
+            }
+          ],
+          "profile": "iosxe",
+          "vrf-excluded-address": [
+            {
+              "end": "198.51.100.20",
+              "start": "198.51.100.1",
+              "vrf": "Mgmt-vrf"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dhcpv4-excluded-and-lease-23": {
     "native_sha256": "b25cf021591b2de7a795fdba0f8c820fff9fce71656131c462213bede0f6037d",
     "statements": 5,
@@ -4071,6 +4100,58 @@
     "statements": 3,
     "syntax_sha256": "0bfcf559cc6dfda3b1c108da23ad990ed38257d6ee0f7f06588cf7baa53bf75f",
     "typed": null
+  },
+  "iosxe-partner-ospf-connected": {
+    "native_sha256": "320486b13163132fc6f6a7d83ddfc9e4b734910be131228094a1bc6b42b559cb",
+    "statements": 2,
+    "syntax_sha256": "31c174c9fc9f9bfc5886dcdeec0df0b16d42e5504be8963988233942820ad9e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "100",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-CONNECTED",
+                    "subnets": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-partner-ospf-static": {
+    "native_sha256": "388ed34d966757815f575aeeee4d49dab3e368710b48a90cf8eedbfbfc03e53d",
+    "statements": 2,
+    "syntax_sha256": "fc7e5db72561f9bc76ccc0b8252c3ad27bacf84b4c56e99c00bd2513ce1937c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "100",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-STATIC",
+                    "subnets": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-pbr-track": {
     "native_sha256": "3911fa8bf0aba5f35e4c50578917821f869239a027b0f2931b72bff274da3f77",

@@ -394,8 +394,8 @@ class Projection:
         if m := re.fullmatch(r"maximum-paths ([1-9][0-9]{0,1})", cmd):
             _put(row, "maximum-paths", int(m[1]))
             return True
-        if m := re.fullmatch(r"redistribute static route-map (\S+)", cmd):
-            _put(row, "redistribute-static-map", _name(m[1]))
+        if m := re.fullmatch(r"redistribute (static|direct) route-map (\S+)", cmd):
+            _put(row, f"redistribute-{m[1]}-map", _name(m[2]))
             return True
         return False
 
@@ -517,6 +517,7 @@ def validate(data):
             "distance",
             "maximum-paths",
             "redistribute-static-map",
+            "redistribute-direct-map",
             "timeout",
             "garbage-collection",
             "enabled",
@@ -725,12 +726,11 @@ def validate(data):
         if "distance" in row or "maximum-paths" in row:
             if syntax != "nxos":
                 _fail("Unsupported RIP address-family setting")
-        if "redistribute-static-map" in row and (
-            syntax != "nxos"
-            or not isinstance(row["redistribute-static-map"], str)
-            or not _IDENT.fullmatch(row["redistribute-static-map"])
-        ):
-            _fail("Unsupported RIP redistribution")
+        for key in ("redistribute-static-map", "redistribute-direct-map"):
+            if key in row and (
+                syntax != "nxos" or not isinstance(row[key], str) or not _IDENT.fullmatch(row[key])
+            ):
+                _fail("Unsupported RIP redistribution")
         if ("timeout" in row or "garbage-collection" in row) and syntax != "set":
             _fail("Unsupported RIP timers")
     return data
@@ -860,8 +860,9 @@ def render(platform, data):
                 lines.append(f"  distance {row['distance']}")
             if "maximum-paths" in row:
                 lines.append(f"  maximum-paths {row['maximum-paths']}")
-            if "redistribute-static-map" in row:
-                lines.append(f"  redistribute static route-map {row['redistribute-static-map']}")
+            for protocol in ("static", "direct"):
+                if policy := row.get(f"redistribute-{protocol}-map"):
+                    lines.append(f"  redistribute {protocol} route-map {policy}")
             for link in row.get("rip-interface", []):
                 lines.append(
                     f"interface {link['name']}\n {'ip' if family == 'ipv4' else 'ipv6'} router rip {row['id']}"

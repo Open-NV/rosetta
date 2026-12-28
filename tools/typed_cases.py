@@ -701,6 +701,224 @@ def vpn_vectors(platform, case):
             yield case(f"l3vpn-{family}-{variant}", "\n".join(lines), **expected)
 
 
+def redistribution_vectors(platform, case):
+    if platform == "sonic":
+        yield case(
+            "redistribute-static-bgp",
+            {
+                "ROUTE_MAP": {
+                    "LAB-REDIST|10": {"match_protocol": "static", "route_operation": "permit"}
+                },
+                "ROUTE_MAP_SET": {"LAB-REDIST": {"name": "LAB-REDIST"}},
+                "ROUTE_REDISTRIBUTE": {"default|static|bgp|ipv4": {"route_map": ["LAB-REDIST"]}},
+            },
+            **{
+                "sonic-redistribution": {
+                    "profile": "sonic",
+                    "redistribution": [
+                        {
+                            "address-family": "ipv4",
+                            "destination-protocol": "bgp",
+                            "route-map": "LAB-REDIST",
+                            "source-protocol": "static",
+                            "vrf": "default",
+                        }
+                    ],
+                    "route-map-set": [{"name": "LAB-REDIST"}],
+                    "route-map-statement": [
+                        {
+                            "action": "permit",
+                            "match-protocol": "static",
+                            "name": "LAB-REDIST",
+                            "sequence": 10,
+                        }
+                    ],
+                }
+            },
+        )
+        for family in ("ipv4", "ipv6"):
+            policy = {
+                "vrf": "default",
+                "source-protocol": "connected",
+                "destination-protocol": "bgp",
+                "address-family": family,
+                "metric": 120,
+            }
+            yield case(
+                "redistribute-connected-" + family,
+                {"ROUTE_REDISTRIBUTE": {f"default|connected|bgp|{family}": {"metric": "120"}}},
+                **{"sonic-redistribution": {"profile": "sonic", "redistribution": [policy]}},
+            )
+    if platform not in {"ios", "iosxe", "nxos", "iosxr", "vyos", "eos"}:
+        return
+    process = {"ios": "10", "iosxe": "10", "vyos": "default"}.get(platform, "LAB")
+    for protocol in ("connected", "static"):
+        export = {"protocol": protocol}
+        binding = "route-policy" if platform == "iosxr" else "route-map"
+        export[binding] = "LAB-REDIST"
+        if platform in {"ios", "iosxe"}:
+            export["subnets"] = True
+        instance = {
+            "id": process,
+            "igp-redistribution": {"profile": platform, "source-protocol": [export]},
+        }
+        command = "direct" if protocol == "connected" and platform == "nxos" else protocol
+        native = f"redistribute {command} {binding} LAB-REDIST"
+        if platform == "eos":
+            instance.update(
+                {
+                    "net": ["49.0001.0000.0000.0001.00"],
+                    "profile": "eos",
+                    "address-family": ["ipv4-unicast"],
+                }
+            )
+            text = (
+                "router isis LAB\n net 49.0001.0000.0000.0001.00\n "
+                + native
+                + "\n address-family ipv4 unicast"
+            )
+            key = "isis-process"
+        else:
+            key = "ospfv2-process"
+            if platform == "vyos":
+                text = "set protocols ospf " + native
+            else:
+                text = f"router ospf {process}\n " + native
+                if platform in {"ios", "iosxe"}:
+                    text += " subnets"
+        yield case("redistribute-igp-" + protocol, text, routing={key: [instance]})
+        if platform == "nxos":
+            for family in ["ipv4", "ipv6"]:
+                text = f"router rip LAB\n address-family {family} unicast\n  " + native
+                opts = {
+                    "id": "LAB",
+                    "family": family,
+                    "vrf": "default",
+                    "syntax": "nxos",
+                    f"redistribute-{command}-map": "LAB-REDIST",
+                }
+                yield case(
+                    f"redistribute-rip-{family}-{protocol}",
+                    text,
+                    rip={"profile": "nxos", "rip-process": [opts]},
+                )
+
+
+def sonic_address_vectors(platform, case):
+    if platform != "sonic":
+        return
+    yield case(
+        "dhcp-sonic-target",
+        {"DHCP_SERVER": {"192.0.2.1": {}}},
+        **{"sonic-dhcp": {"profile": "sonic", "relay-target": [{"address": "192.0.2.1"}]}},
+    )
+    yield case(
+        "dhcpserver-vlan-pool",
+        {
+            "DHCP_SERVER_IPV4": {
+                "Vlan100": {
+                    "gateway": "192.0.2.1",
+                    "lease_time": "3600",
+                    "mode": "PORT",
+                    "netmask": "255.255.255.0",
+                    "state": "up",
+                }
+            }
+        },
+        **{
+            "sonic-dhcp": {
+                "profile": "sonic",
+                "vlan-server": [
+                    {
+                        "gateway": "192.0.2.1",
+                        "lease-time": 3600,
+                        "mode": "PORT",
+                        "name": "Vlan100",
+                        "netmask": "255.255.255.0",
+                        "state": "up",
+                    }
+                ],
+            }
+        },
+    )
+    yield case(
+        "dhcpserver-range",
+        {"DHCP_SERVER_IPV4_RANGE": {"LAB_RANGE": {"range": "192.0.2.100,192.0.2.199"}}},
+        **{
+            "sonic-dhcp": {
+                "profile": "sonic",
+                "range": [{"addresses": ["192.0.2.100", "192.0.2.199"], "name": "LAB_RANGE"}],
+            }
+        },
+    )
+    yield case(
+        "dhcpserver-port-ranges",
+        {"DHCP_SERVER_IPV4_PORT": {"Vlan100|Ethernet0": {"ranges": "LAB_RANGE"}}},
+        **{
+            "sonic-dhcp": {
+                "port-binding": [{"name": "Vlan100", "port": "Ethernet0", "ranges": ["LAB_RANGE"]}],
+                "profile": "sonic",
+            }
+        },
+    )
+    yield case(
+        "dhcpserver-option60-match",
+        {"DHCP_SERVER_IPV4_MATCH": {"LAB-OPTION60": {"type": "option60", "value": "lab-client"}}},
+        **{
+            "sonic-dhcp": {
+                "match-condition": [
+                    {"name": "LAB-OPTION60", "type": "option60", "value": "lab-client"}
+                ],
+                "profile": "sonic",
+            }
+        },
+    )
+    yield case(
+        "dhcpserver-custom-option",
+        {
+            "DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS": {
+                "LAB-OPT": {
+                    "always_send": "false",
+                    "id": "224",
+                    "type": "string",
+                    "value": "lab-value",
+                }
+            }
+        },
+        **{
+            "sonic-dhcp": {
+                "custom-option": [
+                    {
+                        "always-send": False,
+                        "id": 224,
+                        "name": "LAB-OPT",
+                        "type": "string",
+                        "value": "lab-value",
+                    }
+                ],
+                "profile": "sonic",
+            }
+        },
+    )
+    for leaf, items in (("ips", ["192.0.2.50", "192.0.2.51"]), ("ranges", ["GUEST", "VOICE"])):
+        db = {
+            "DHCP_SERVER_IPV4_BINDING": {
+                "Vlan100|PARTNER": {"matches": "CLASS,CIRCUIT", leaf: ",".join(items)}
+            }
+        }
+        expected = {
+            "name": "Vlan100",
+            "binding": "PARTNER",
+            "matches": ["CLASS", "CIRCUIT"],
+            leaf: items,
+        }
+        yield case(
+            "dhcpserver-match-" + leaf,
+            db,
+            **{"sonic-dhcp": {"profile": "sonic", "match-binding": [expected]}},
+        )
+
+
 def server_vectors(platform, case):
     """Expected BGP parents and address scopes independent of the parser."""
     if platform == "iosxe":
@@ -2784,6 +3002,8 @@ def vectors(platform):
                 )
 
     yield from fabric_vectors(platform, case)
+    yield from redistribution_vectors(platform, case)
+    yield from sonic_address_vectors(platform, case)
     yield from server_vectors(platform, case)
     yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)

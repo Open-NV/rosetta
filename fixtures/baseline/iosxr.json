@@ -1350,6 +1350,71 @@
     "syntax_sha256": "ad1229763a2be893e6c8495ee1acdbb9604d4dbeb909efa44e5cbe543da9f18c",
     "typed": null
   },
+  "iosxr-dhcp-daps-default-router-exclusion": {
+    "native_sha256": "0480cdf53d2b3958694c76861dddb1bfc74b80a4f2bad6a06f0dd1a955334dbd",
+    "statements": 6,
+    "syntax_sha256": "a25e48b224d47e9a160018c176235b25ccf58f9d6f78e935c7e6da675d610aa8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "daps-pool": [
+            {
+              "daps-exclusion": [
+                {
+                  "end": "203.0.113.20",
+                  "start": "203.0.113.1"
+                }
+              ],
+              "default-router": "203.0.113.1",
+              "name": "LAB-POOL",
+              "network": "203.0.113.0/24",
+              "vrf": "LAB-RED"
+            }
+          ],
+          "enabled": true,
+          "profile": "iosxr",
+          "server-profile": [
+            {
+              "name": "LAB-SERVER",
+              "pool": [
+                "LAB-POOL"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-dhcp-server-profile-lease": {
+    "native_sha256": "c7e4dc39cd1660207ecf56a7e9d9bad3a35dc6ee4eb7cb0713f8b95ab8eeb204",
+    "statements": 6,
+    "syntax_sha256": "d2866fcb86f0cd1daea806fa403ac89928bd6fcc25d333484b9718d3e61ce691",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "daps-pool": [
+            {
+              "default-router": "198.51.100.1",
+              "name": "LAB-LEASE",
+              "network": "198.51.100.0/24",
+              "vrf": "LAB-RED"
+            }
+          ],
+          "enabled": true,
+          "profile": "iosxr",
+          "server-profile": [
+            {
+              "lease": "0 12 0",
+              "name": "LAB-LEASE-SERVER",
+              "pool": [
+                "LAB-LEASE"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-dhcp-snooping-bridge-domain": {
     "native_sha256": "948a5d2212fd455d6eaa5cab7a73d5b48a2e5e9f660ffb1202f6c98f9cf36349",
     "statements": 11,
@@ -3376,7 +3441,26 @@
     "native_sha256": "c0af5ea9cdc7e95c6f52f8c6b1b0b35b5771806c9f02c1af8fb50986d66ded3e",
     "statements": 2,
     "syntax_sha256": "e4b49941d35945968096b025c92659ec3f4d2c3166c99b9a74f86f3b2d13c71d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB-OSPF",
+              "igp-redistribution": {
+                "profile": "iosxr",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-policy": "LAB-CONNECTED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ospf-spf-throttle": {
     "native_sha256": "8d7cf991035d255db07f791a3e5e34af31b6826cd1b8a765efafd6dd836c0be0",
@@ -3407,6 +3491,56 @@
               "profile": "iosxr",
               "router-id": "192.0.2.101",
               "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-partner-ospf-connected": {
+    "native_sha256": "a95d624828eb5b5cf756f8c83a7e6fc6638192b2d75bbeca50c6fef40e51b628",
+    "statements": 2,
+    "syntax_sha256": "268b9c1c69ebea3908351362f417eb6bbbc0d908fc2beebd6df162a02f0776b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "PARTNER",
+              "igp-redistribution": {
+                "profile": "iosxr",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-policy": "LAB-CONNECTED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-partner-ospf-static": {
+    "native_sha256": "a961528406e9b601dfcec92043662ea8adc305f62bad6a3b27653c09ecba08f9",
+    "statements": 2,
+    "syntax_sha256": "989db075d049b856b8edf04881d0fc3563f37a7a8d59912694341a1dffcb383e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "PARTNER",
+              "igp-redistribution": {
+                "profile": "iosxr",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-policy": "LAB-STATIC"
+                  }
+                ]
+              }
             }
           ]
         }

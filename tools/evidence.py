@@ -30,6 +30,7 @@ VECTOR_FEATURE = {
     "brvif": "SVI and IRB",
     "brtrunk": "Trunk VLANs",
     "rpki": "RPKI",
+    "redistribute": "Redistribution",
     "dhcpserver": "DHCP server",
     "rip": "RIP and RIPng",
     "pim": "PIM",

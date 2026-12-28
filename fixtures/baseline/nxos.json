@@ -2687,7 +2687,22 @@
     "native_sha256": "b3b9ca0b4c299b353431b67781714620e1862734387e83fa36bab4d4f75382aa",
     "statements": 3,
     "syntax_sha256": "a0578fc91ccf20796ee166a8cf61b68bc09cb685a50fbf9df1328749602c779c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB",
+              "redistribute-direct-map": "LAB-REDIST",
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ipv4-standard-acl": {
     "native_sha256": "a8762229ac890eb59343f722a91af706455e6a1ff8ee253d18fdd8c7b94b305a",
@@ -3741,7 +3756,26 @@
     "native_sha256": "dac92089d861e1f2becfa7a4b791693a81c7cb166d9fcbfd5cbd4d133984f2f1",
     "statements": 2,
     "syntax_sha256": "6ffe60bfeb4c97496ebf551008342f3b76b084f638fd35a437e91968f305d9ae",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "nxos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ospfv2-area-filter-list": {
     "native_sha256": "a6892442301288853b3279a51447ed04df4848abe2cce5e13bc1ee23f1becc18",
@@ -3934,6 +3968,56 @@
     "statements": 5,
     "syntax_sha256": "bc2f759c0a1061ed4d4c41afd49ce3ed3a5f8477d63c9d9db7ab37508e8a5f44",
     "typed": null
+  },
+  "nxos-partner-ospf-connected": {
+    "native_sha256": "9b7973fcb6da064ca5f22bc4e5c606b6285ef2715fb0453403f2178b10c8d8d4",
+    "statements": 2,
+    "syntax_sha256": "e743a1bce6766c2cc6d6227134e487d558fea1b83170fdaa6b511f7f865e98d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "PARTNER",
+              "igp-redistribution": {
+                "profile": "nxos",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-CONNECTED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-partner-ospf-static": {
+    "native_sha256": "a448e0a06ee42ef2e7c77886dd33fb0d32079abbe107052b571f2251527392f0",
+    "statements": 2,
+    "syntax_sha256": "128d888a72307cebaa5a5e76f430f6616952e5faded42822e207156b19c2fdc5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "PARTNER",
+              "igp-redistribution": {
+                "profile": "nxos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-STATIC"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-pbr-ipv4-next-hop": {
     "native_sha256": "c2e2fc98b6b29972ab80af3b32ec4ebdad41f1a375c50a5d512d026f585a46ba",

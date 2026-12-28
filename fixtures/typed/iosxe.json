@@ -3437,6 +3437,56 @@
     }
   },
   {
+    "id": "redistribute-igp-connected",
+    "native": "router ospf 10\n redistribute connected route-map LAB-REDIST subnets\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-REDIST",
+                    "subnets": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-igp-static",
+    "native": "router ospf 10\n redistribute static route-map LAB-REDIST subnets\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "10",
+              "igp-redistribution": {
+                "profile": "iosxe",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-REDIST",
+                    "subnets": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rpki-iosxe-basic",
     "native": "router bgp 64512\n bgp rpki server tcp 192.0.2.90 port 323 refresh 600\n",
     "expected": {

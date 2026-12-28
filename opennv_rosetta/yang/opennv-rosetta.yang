@@ -56,6 +56,26 @@ module opennv-rosetta {
       enum GCM-AES-XPN-256;
     }
   }
+  grouping igp-exports {
+    container igp-redistribution {
+      presence "Explicit, profile-specific export into this routing process.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; enum vyos; }
+        mandatory true;
+      }
+      list source-protocol {
+        key "protocol";
+        min-elements 1;
+        ordered-by user;
+        leaf protocol { type enumeration { enum static; enum connected; } }
+        leaf subnets { type boolean; }
+        choice policy {
+          leaf route-map { type identifier; }
+          leaf route-policy { type identifier; }
+        }
+      }
+    }
+  }
   grouping classic-rip-offset {
     leaf access-list {
       type string { length "1..32"; pattern '[a-zA-Z][a-zA-Z0-9_.-]*|[0-9]{1,4}'; }
@@ -1161,6 +1181,104 @@ module opennv-rosetta {
         }
       }
     }
+    container sonic-redistribution {
+      presence "SONiC redistribution and bounded route-map rows are modeled";
+      leaf profile {
+        type enumeration { enum sonic; }
+        mandatory true;
+      }
+      list route-map-set {
+        key name;
+        leaf name { type string { pattern '[A-Za-z0-9_.:-]{1,128}'; } }
+      }
+      list route-map-statement {
+        key "name sequence";
+        leaf name { type string { pattern '[A-Za-z0-9_.:-]{1,128}'; } }
+        leaf sequence { type uint16 { range '1..65535'; } }
+        leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+        leaf match-protocol {
+          type enumeration { enum bgp; enum connected; enum ospf; enum ospf3; enum static; }
+        }
+      }
+      list redistribution {
+        key "vrf source-protocol destination-protocol address-family";
+        leaf vrf { type string { pattern 'default|[A-Za-z0-9_.:-]{1,128}'; } }
+        leaf source-protocol {
+          type enumeration { enum connected; enum ospf; enum ospf3; enum static; }
+        }
+        leaf destination-protocol { type enumeration { enum bgp; } }
+        leaf address-family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf route-map {
+          type string { pattern '[A-Za-z0-9_.:-]{1,128}'; }
+        }
+        leaf metric { type uint32; }
+      }
+    }
+    container sonic-dhcp {
+      presence "SONiC DHCP CONFIG_DB rows are modeled";
+      leaf profile {
+        type enumeration { enum sonic; }
+        mandatory true;
+      }
+      list relay-target {
+        key address;
+        leaf address { type ip-literal; }
+      }
+      list vlan-server {
+        key name;
+        leaf name {
+          type string { pattern 'Vlan([1-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-4])'; }
+        }
+        leaf gateway { type ip-literal; }
+        leaf lease-time { type uint32 { range '1..4294967295'; } mandatory true; }
+        leaf mode { type enumeration { enum PORT; enum MATCH; } mandatory true; }
+        leaf netmask { type ip-literal; mandatory true; }
+        leaf state { type enumeration { enum up; enum down; } mandatory true; }
+        leaf-list customized-options { type string; ordered-by user; }
+      }
+      list custom-option {
+        key name;
+        leaf name { type string; }
+        leaf id { type uint8 { range '1..254'; } mandatory true; }
+        leaf type {
+          type enumeration { enum string; enum ipv4-address; enum uint8; enum uint16; enum uint32; }
+        }
+        leaf value { type string; mandatory true; }
+        leaf always-send { type boolean; }
+      }
+      list range {
+        key name;
+        leaf name { type string; }
+        leaf-list addresses { type ip-literal; min-elements 1; ordered-by user; max-elements 2; }
+      }
+      list port-binding {
+        key "name port";
+        leaf name { type string; }
+        leaf port { type string; }
+        choice assignment {
+          mandatory true;
+          leaf-list ips { type ip-literal; min-elements 1; ordered-by user; }
+          leaf-list ranges { type string; min-elements 1; ordered-by user; }
+        }
+      }
+      list match-binding {
+        key "name binding";
+        leaf name { type identifier; }
+        leaf binding { type string { length "1..255"; } }
+        leaf-list matches { type string; min-elements 1; max-elements 2; ordered-by user; }
+        choice assignment {
+          mandatory true;
+          leaf-list ips { type ip-literal; min-elements 1; ordered-by user; }
+          leaf-list ranges { type string; min-elements 1; ordered-by user; }
+        }
+      }
+      list match-condition {
+        key name;
+        leaf name { type string; }
+        leaf type { type enumeration { enum circuit_id; enum option60; } mandatory true; }
+        leaf value { type string; mandatory true; }
+      }
+    }
     container sonic-fabric {
       presence "SONiC static anycast gateway or EVPN global settings are present";
       leaf profile { type string { pattern 'sonic'; } mandatory true; }
@@ -1419,6 +1537,7 @@ module opennv-rosetta {
         leaf distance { type uint8 { range "1..255"; } }
         leaf maximum-paths { type uint8 { range "1..64"; } }
         leaf redistribute-static-map { type identifier; }
+        leaf redistribute-direct-map { type identifier; }
         leaf timeout { type uint16 { range "1..65535"; } }
         leaf garbage-collection { type uint16 { range "1..65535"; } }
         container basic-timers {
@@ -1880,6 +1999,13 @@ module opennv-rosetta {
         leaf start { type ip-literal; }
         leaf end { type ip-literal; }
       }
+      list vrf-excluded-address {
+        key "vrf start end";
+        ordered-by user;
+        leaf vrf { type string; }
+        leaf start { type ip-literal; }
+        leaf end { type ip-literal; }
+      }
       leaf enabled {
         when "../profile = 'iosxr'";
         type boolean;
@@ -1892,6 +2018,12 @@ module opennv-rosetta {
         leaf name { type string; }
         leaf network { type prefix; mandatory true; }
         leaf default-router { type ip-literal; }
+        list daps-exclusion {
+          key "start end";
+          ordered-by user;
+          leaf start { type ip-literal; }
+          leaf end { type ip-literal; }
+        }
       }
       list server-profile {
         key "name";
@@ -3593,6 +3725,7 @@ module opennv-rosetta {
         }
       }
       list isis-process {
+        uses igp-exports;
         key id;
         description "Profile-bound native IS-IS subset; NET contents are validated by opennv_rosetta.isis.";
         leaf id { type identifier; }
@@ -3627,6 +3760,7 @@ module opennv-rosetta {
         }
       }
       list ospfv2-process {
+        uses igp-exports;
         key "id";
         leaf id { type identifier; }
         leaf vrf { type identifier; }

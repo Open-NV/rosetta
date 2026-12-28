@@ -2260,6 +2260,54 @@
     }
   },
   {
+    "id": "redistribute-igp-connected",
+    "native": "router ospf LAB\n redistribute connected route-policy LAB-REDIST\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "iosxr",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-policy": "LAB-REDIST"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-igp-static",
+    "native": "router ospf LAB\n redistribute static route-policy LAB-REDIST\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "iosxr",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-policy": "LAB-REDIST"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rpki-iosxr-basic",
     "native": "router bgp 64512\n rpki server 192.0.2.50\n  transport tcp port 3323\n  preference 1\n",
     "expected": {

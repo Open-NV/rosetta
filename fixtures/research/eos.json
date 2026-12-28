@@ -864,8 +864,8 @@
     "id": "eos-isis-redistribute-connected",
     "feature": "redistribution",
     "source": "https://www.arista.com/en/um-eos/eos-is-is",
-    "assumption": "EOS supports redistribution in protocol address-family configuration. This candidate uses a named route-map to constrain the export. Confirm exact source protocol and direction on the target release.",
-    "native": "route-map LAB-REDIST permit 10\n   match ip address prefix-list LAB-PREFIXES\nip prefix-list LAB-PREFIXES seq 10 permit 192.0.2.0/24\nrouter isis LAB\n   address-family ipv4 unicast\n      redistribute connected route-map LAB-REDIST\n"
+    "assumption": "Process-level connected export follows the EOS IS-IS example. Synthetic NET and explicit IPv4 family supply the routing context. Confirm level, policy selection and loop prevention on the intended release.",
+    "native": "route-map LAB-REDIST permit 10\n   match ip address prefix-list LAB-PREFIXES\nip prefix-list LAB-PREFIXES seq 10 permit 192.0.2.0/24\nrouter isis LAB\n   net 49.0001.0000.0000.0001.00\n   redistribute connected route-map LAB-REDIST\n   address-family ipv4 unicast\n"
   },
   {
     "id": "eos-bgp-community-list",
@@ -1482,5 +1482,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-dhcp-overview",
     "assumption": "EOS 4.37 permits multiple non-overlapping subnets. Keep the synthetic scopes separate and confirm each matching interface and platform support before activation.",
     "native": "dhcp server\n   subnet 192.0.2.0/24\n      range 192.0.2.100 192.0.2.149\n      default-gateway 192.0.2.1\n   subnet 198.51.100.0/24\n      range 198.51.100.100 198.51.100.149\n      default-gateway 198.51.100.1\n"
+  },
+  {
+    "id": "eos-isis-redistribute-static",
+    "feature": "redistribution",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "IS-IS process-level export with a referenced route map. Review the default level and allow only approved prefixes.",
+    "native": "router isis LAB\n   net 49.0001.0000.0000.0002.00\n   redistribute static route-map LAB-STATIC\n   address-family ipv4 unicast\n"
   }
 ]

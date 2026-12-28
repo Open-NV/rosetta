@@ -1498,6 +1498,37 @@
     "syntax_sha256": "c6f19cd6c0f33fe905a813b3c46e65959493a8d211c0a000ac900c1c33fdda56",
     "typed": null
   },
+  "iosxe-sdwan-dhcp-service-vpn-option": {
+    "native_sha256": "1deaeaac02a46d7022552f28f08e0260276ae36acafcfcb44b92503a93a2b9ed",
+    "statements": 7,
+    "syntax_sha256": "5affb6969cc45499154ba71b871abb947231cc165caf136eecb872c09bffa9a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-dhcp": {
+          "pool": [
+            {
+              "default-router": [
+                "203.0.113.1"
+              ],
+              "dns-server": [
+                "192.0.2.53",
+                "192.0.2.54"
+              ],
+              "lease": "1 0 0",
+              "name": "LAB-SERVICE-25",
+              "network": "203.0.113.0/24",
+              "option-150": [
+                "192.0.2.10",
+                "192.0.2.11"
+              ],
+              "vrf": "25"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-dot1q-cos": {
     "native_sha256": "b445acb999f4c0616dfe78185340aef68d3f76bf9b4ee2a21ae7ebdc63cf0f4d",
     "statements": 3,

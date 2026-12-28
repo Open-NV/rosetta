@@ -1385,6 +1385,7 @@ def parse(platform, text):
         extensions["flow-export"].prepare(statements)
     if platform == "sonic":
         extensions["sonic-mac"].prepare(statements)
+        extensions["sonic-redistribution"].prepare(statements)
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")

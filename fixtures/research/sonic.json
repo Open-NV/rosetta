@@ -673,7 +673,7 @@
   },
   {
     "id": "sonic-more-dhcp-server-interface-address",
-    "feature": "dhcp-server",
+    "feature": "dhcp-relay",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server.yang",
     "assumption": "Pinned upstream DHCP_SERVER table holds server IP addresses. This does not create a pool. DHCP service behavior depends on the DHCP server feature being installed and enabled.",
     "native": "{\n  \"DHCP_SERVER\": {\n    \"192.0.2.1\": {}\n  }\n}"
@@ -1762,5 +1762,47 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-evpn.yang",
     "assumption": "Community SONiC pinned to 07b0b1a. This variant configures only explicit hold timers and leaves startup_delay omitted, allowing the upstream YANG default of 300 seconds to apply. Check default handling in the selected CONFIG_DB consumer and verify physical EVPN-MH peers separately.",
     "native": "{\n  \"EVPN_MH_GLOBAL\": {\n    \"default\": {\n      \"mac_holdtime\": \"1080\",\n      \"neigh_holdtime\": \"900\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-port-ips",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ips\": \"192.0.2.51,192.0.2.52\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-port-ranges",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"GUEST\": {\n      \"range\": \"192.0.2.100,192.0.2.130\"\n    },\n    \"VOICE\": {\n      \"range\": \"192.0.2.140,192.0.2.160\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ranges\": \"GUEST,VOICE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-option60-address",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"MATCH\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_MATCH\": {\n    \"CLASS\": {\n      \"type\": \"option60\",\n      \"value\": \"opennv-lab\"\n    },\n    \"CIRCUIT\": {\n      \"type\": \"circuit_id\",\n      \"value\": \"Ethernet0\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|DEVICES\": {\n      \"matches\": \"CLASS\",\n      \"ips\": \"192.0.2.60\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-and-ranges",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"MATCH\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_MATCH\": {\n    \"CLASS\": {\n      \"type\": \"option60\",\n      \"value\": \"opennv-lab\"\n    },\n    \"CIRCUIT\": {\n      \"type\": \"circuit_id\",\n      \"value\": \"Ethernet0\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"GUEST\": {\n      \"range\": \"192.0.2.100,192.0.2.130\"\n    },\n    \"VOICE\": {\n      \"range\": \"192.0.2.140,192.0.2.160\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|DEVICES\": {\n      \"matches\": \"CIRCUIT,CLASS\",\n      \"ranges\": \"GUEST,VOICE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-circuit-range",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"MATCH\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_MATCH\": {\n    \"CLASS\": {\n      \"type\": \"option60\",\n      \"value\": \"opennv-lab\"\n    },\n    \"CIRCUIT\": {\n      \"type\": \"circuit_id\",\n      \"value\": \"Ethernet0\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_RANGE\": {\n    \"GUEST\": {\n      \"range\": \"192.0.2.100,192.0.2.130\"\n    },\n    \"VOICE\": {\n      \"range\": \"192.0.2.140,192.0.2.160\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_BINDING\": {\n    \"Vlan100|DEVICES\": {\n      \"matches\": \"CIRCUIT\",\n      \"ranges\": \"VOICE\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-dhcp4-custom-port",
+    "feature": "dhcp-server",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
+    "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
+    "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\",\n      \"customized_options\": \"LAB-OPT\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS\": {\n    \"LAB-OPT\": {\n      \"always_send\": \"false\",\n      \"id\": \"224\",\n      \"type\": \"string\",\n      \"value\": \"lab-value\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ips\": \"192.0.2.55\"\n    }\n  }\n}\n"
   }
 ]

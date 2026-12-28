@@ -992,5 +992,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/cisco-catalyst-sd-wan-dhcp-high-availability.html",
     "assumption": "Controller-mode Catalyst SD-WAN IOS XE cEdge standalone DHCPv4 pool scoped to service VPN 100. It has no redundancy group and therefore does not participate in DHCP server HA. Confirm service VPN/interface configuration separately.",
     "native": "ip dhcp pool LAB-EDGE\n vrf 100\n network 198.51.100.0 255.255.255.0\n default-router 198.51.100.1\n"
+  },
+  {
+    "id": "iosxe-sdwan-dhcp-service-vpn-option",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Use IOS XE cEdge CLI and a numeric service VPN ID. VPN 25 is in the service-VPN range; configure the matching VPN and routed Ethernet interface elsewhere. This qualified command guide supports the pool/VRF/option shape, while Manager DHCP Server feature templates have their own interface-bound controls. This is DHCPv4; it does not imply vEdge vpn syntax or cEdge VRF-qualified global exclusion support.",
+    "native": "ip dhcp pool LAB-SERVICE-25\n vrf 25\n network 203.0.113.0 255.255.255.0\n default-router 203.0.113.1\n dns-server 192.0.2.53 192.0.2.54\n option 150 ip 192.0.2.10 192.0.2.11\n lease 1 0 0\n"
   }
 ]

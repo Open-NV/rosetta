@@ -151,7 +151,9 @@ FLEX = json.loads((ROOT / "lab/sonic/campaign-flex-30.json").read_text())
 WAN = json.loads((ROOT / "lab/sonic/campaign-wan-6.json").read_text())
 FABRIC = json.loads((ROOT / "lab/sonic/campaign-fabric-6.json").read_text())
 FABRIC_GLOBALS = json.loads((ROOT / "lab/sonic/campaign-fabric-globals-3.json").read_text())
+DHCP_SERVER = json.loads((ROOT / "lab/sonic/campaign-dhcp-6.json").read_text())
 CAMPAIGNS = [
+    (DHCP_SERVER, 6, 0),
     (FABRIC, 6, 0),
     (FABRIC_GLOBALS, 3, 0),
     (WAN, 6, 0),
@@ -275,8 +277,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 247
-    assert sum(row["status"] == "passed" for row in results) == 243
+    assert len(results) == len({row["case_id"] for row in results}) == 253
+    assert sum(row["status"] == "passed" for row in results) == 249
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

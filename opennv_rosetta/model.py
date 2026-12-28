@@ -202,6 +202,7 @@ def validate(candidate):
         nat44,
         neighbor_discovery,
         ospfv3,
+        redistribution,
         sonic_frr,
         sonic_mirror,
         sonic_qos,
@@ -491,7 +492,16 @@ def validate(candidate):
             )
         ):
             raise ConfigError("OSPFv3 process and interface dialects do not agree")
+    export_profiles = {
+        row["igp-redistribution"]["profile"]
+        for kind in ("ospfv2-process", "isis-process")
+        for row in routing.get(kind, [])
+        if "igp-redistribution" in row
+    }
+    if len(export_profiles) > 1:
+        raise ConfigError("Cannot combine different IGP redistribution profiles")
     for process in routing.get("ospfv2-process", []):
+        redistribution.validate(process)
         if "iosxr-mpls-te-router-id" in process:
             ip(process["iosxr-mpls-te-router-id"], family=4)
         if "ios-lfa" in process:
@@ -662,6 +672,7 @@ KEYS = {
     "eigrp-passive": ("name",),
     "nxos-eigrp": ("family",),
     "ospfv2-process": ("id",),
+    "source-protocol": ("protocol",),
     "passive-interface": ("name",),
     "network-match": ("prefix",),
     "area": ("id",),
@@ -746,6 +757,8 @@ def merge(candidate, running):
             and old != new
         ):
             raise ConfigError("Review replacement of interface controls separately")
+        if member == "igp-redistribution" and old != new:
+            raise ConfigError("Review changes to IGP redistribution separately")
         if member == "ospfv3" and old.get("profile") != new.get("profile"):
             raise ConfigError("Cannot merge different OSPFv3 interface profiles")
         if member in {"ospfv3-process", "eigrp-process"}:

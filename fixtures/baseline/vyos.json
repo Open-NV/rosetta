@@ -2473,7 +2473,25 @@
     "native_sha256": "e2f1a75fca277c730a87a4aff004ad24c3b17f5efbe02a4315ea2de68375125d",
     "statements": 1,
     "syntax_sha256": "0e16512b387df16c9ba73ab7092b9f7af503f2e584a9918fb20c73e10f7b3ee9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "igp-redistribution": {
+                "profile": "vyos",
+                "source-protocol": [
+                  {
+                    "protocol": "static"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-ospfv3-area-range": {
     "native_sha256": "491b20297ff573754ddb133c832333f6946143a6fb56072b66a76e25f11a4e29",
@@ -2946,6 +2964,56 @@
               "profile": "vyos",
               "router-id": "192.0.2.10",
               "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-partner-ospf-connected": {
+    "native_sha256": "d61d76bd85ba5961ff9ddd8216879025d3cd1ce36a7a0e3ce5b1ec007739065e",
+    "statements": 1,
+    "syntax_sha256": "fe15432ea351362cf55c0dd298120567791c54ed8fa21bba99564971adee3852",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "igp-redistribution": {
+                "profile": "vyos",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-CONNECTED"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-partner-ospf-static": {
+    "native_sha256": "c9d7135847632ed32744ef541162bb4611d687841352c787ee4fe46fa57dad71",
+    "statements": 1,
+    "syntax_sha256": "6dd64cafadb625ec2835995335d7f4559b8851276df2a63e33a531b4a48c0459",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "igp-redistribution": {
+                "profile": "vyos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-STATIC"
+                  }
+                ]
+              }
             }
           ]
         }

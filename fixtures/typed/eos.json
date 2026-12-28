@@ -2925,6 +2925,68 @@
     }
   },
   {
+    "id": "redistribute-igp-connected",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0001.00\n redistribute connected route-map LAB-REDIST\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "eos",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              },
+              "net": [
+                "49.0001.0000.0000.0001.00"
+              ],
+              "profile": "eos",
+              "address-family": [
+                "ipv4-unicast"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-igp-static",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0001.00\n redistribute static route-map LAB-REDIST\n address-family ipv4 unicast\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "eos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              },
+              "net": [
+                "49.0001.0000.0000.0001.00"
+              ],
+              "profile": "eos",
+              "address-family": [
+                "ipv4-unicast"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rpki-eos-basic",
     "native": "router bgp 64512\n   rpki cache LAB-RPKI\n      host 192.0.2.60\n",
     "expected": {

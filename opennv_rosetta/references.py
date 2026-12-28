@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
@@ -260,6 +261,15 @@ def check_references(
             ref("route-policy-prefix-set", index, row["prefix-set-ref"] in prefix_sets)
 
     bgp = routing.get("bgp", {})
+    for key in ("ospfv2-process", "isis-process"):
+        for index, process in enumerate(routing.get(key, []), 1):
+            for row in process.get("igp-redistribution", {}).get("source-protocol", []):
+                for kind, definitions in (
+                    ("route-map", route_maps),
+                    ("route-policy", route_policies),
+                ):
+                    if kind in row:
+                        ref(f"{key}-{kind}", index, row[kind] in definitions)
     for index, cache in enumerate(device.get("rpki", {}).get("cache", []), 1):
         if "vrf" in cache:
             ref("rpki-cache-vrf", index, cache["vrf"] in vrfs | {"default", "management"})
@@ -269,6 +279,14 @@ def check_references(
     for index, scope in enumerate(dhcp.get("pool", []) + dhcp.get("daps-pool", []), 1):
         if "vrf" in scope:
             ref("dhcp-server-vrf", index, scope["vrf"] in vrfs | {"default"})
+    exports = device.get("sonic-redistribution", {})
+    definitions = {r["name"] for r in exports.get("route-map-set", [])}
+    rules = {r["name"] for r in exports.get("route-map-statement", [])}
+    for index, rule in enumerate(exports.get("redistribution", []), 1):
+        ref("redistribution-vrf", index, rule["vrf"] in vrfs | {"default"})
+        if "route-map" in rule:
+            ref("redistribution-map-set", index, rule["route-map"] in definitions)
+            ref("redistribution-map-statement", index, rule["route-map"] in rules)
     for index, row in enumerate(bgp.get("peer-templates", {}).get("definition", []), start=1):
         config = row["config"]
         for field in ("route-map-in", "route-map-out"):
@@ -438,6 +456,32 @@ def check_references(
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
 
+    server_data = device.get("sonic-dhcp", {})
+    servers = {row["name"] for row in server_data.get("vlan-server", [])}
+    options = {row["name"] for row in server_data.get("custom-option", [])}
+    ranges = {row["name"] for row in server_data.get("range", [])}
+    matches = {row["name"] for row in server_data.get("match-condition", [])}
+    for index, row in enumerate(server_data.get("vlan-server", []), 1):
+        ref("dhcp-server-vlan", index, int(row["name"][4:]) in vlans)
+        ref("dhcp-server-option", index, set(row.get("customized-options", [])) <= options)
+    if server_data.get("match-condition"):
+        circuit_ids = Counter(
+            row["config"].get("alias", row["name"])
+            if row["name"].startswith("Ethernet")
+            else row["name"]
+            for row in interfaces
+            if row["name"].startswith(("Ethernet", "PortChannel")) and "." not in row["name"]
+        )
+        for index, row in enumerate(server_data["match-condition"], 1):
+            if row["type"] == "circuit_id":
+                ref("dhcp-binding-circuit-id", index, circuit_ids[row["value"]] == 1)
+    for binding in ("port-binding", "match-binding"):
+        for index, row in enumerate(server_data.get(binding, []), 1):
+            ref("dhcp-binding-server", index, row["name"] in servers)
+            ref("dhcp-binding-range", index, set(row.get("ranges", [])) <= ranges)
+            ref("dhcp-binding-condition", index, set(row.get("matches", [])) <= matches)
+            if "port" in row:
+                ref("dhcp-binding-port", index, row["port"] in interface_names)
     protection = device.get("l2-protection", {})
     for index, vlan in enumerate(protection.get("dhcp-vlan", []), start=1):
         ref("snooping-vlan", index, vlan in vlans)
@@ -533,8 +577,9 @@ def check_references(
         for interface in process.get("rip-passive-interface", []):
             if interface["name"] != "default":
                 ref("rip-interface", index, interface["name"] in interface_names)
-        if "redistribute-static-map" in process:
-            ref("rip-route-map", index, process["redistribute-static-map"] in route_maps)
+        for key in ("redistribute-static-map", "redistribute-direct-map"):
+            if key in process:
+                ref("rip-route-map", index, process[key] in route_maps)
 
     multicast = device.get("multicast", {})
     multicast_profile = multicast.get("profile")

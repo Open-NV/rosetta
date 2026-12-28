@@ -1934,6 +1934,54 @@
     }
   },
   {
+    "id": "redistribute-igp-connected",
+    "native": "set protocols ospf redistribute connected route-map LAB-REDIST\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "igp-redistribution": {
+                "profile": "vyos",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "redistribute-igp-static",
+    "native": "set protocols ospf redistribute static route-map LAB-REDIST\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "default",
+              "igp-redistribution": {
+                "profile": "vyos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "rpki-vyos-basic",
     "native": "set protocols rpki cache '192.0.2.20' port '3323'\nset protocols rpki cache '192.0.2.20' preference '100'\nset protocols rpki polling-period '600'\n",
     "expected": {

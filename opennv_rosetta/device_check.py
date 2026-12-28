@@ -82,6 +82,15 @@ def _check(profile, text, implicit_vrfs):
             issues.add("dhcp-subnet-id-review-required")
         if profile == "iosxe_sdwan":
             issues.add("dhcp-manager-delivery-review-required")
+    if exports := device.get("sonic-redistribution"):
+        issues.add("redistribution-route-export-review-required")
+        if any("route-map" not in row for row in exports.get("redistribution", [])):
+            issues.add("unfiltered-redistribution-review-required")
+    if sonic_dhcp := device.get("sonic-dhcp"):
+        if "relay-target" in sonic_dhcp:
+            issues.add("dhcp-relay-target-review-required")
+        if sonic_dhcp.keys() - {"profile", "relay-target"}:
+            issues.add("dhcp-server-allocation-and-binding-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
     if "icmp" in system:
@@ -175,7 +184,15 @@ def _check(profile, text, implicit_vrfs):
             issues.add("mlag-control-endpoint-missing")
         if mc["profile"] == "nxos" and "keepalive" not in mc:
             issues.add("vpc-keepalive-missing")
+    for key in ("ospfv2-process", "isis-process"):
+        for process in device.get("routing", {}).get(key, []):
+            for row in process.get("igp-redistribution", {}).get("source-protocol", []):
+                issues.add("redistribution-route-export-review-required")
+                if not row.keys() & {"route-map", "route-policy"}:
+                    issues.add("unfiltered-redistribution-review-required")
     for process in device.get("rip", {}).get("rip-process", []):
+        if process.keys() & {"redistribute-static-map", "redistribute-direct-map"}:
+            issues.add("redistribution-route-export-review-required")
         if "default-originate" in process:
             issues.add("rip-default-export-review-required")
         if timers := process.get("basic-timers"):

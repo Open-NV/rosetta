@@ -3,6 +3,7 @@
 import re
 from ipaddress import IPv4Address, IPv4Network
 
+from . import redistribution
 from .model import ConfigError, ip
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
@@ -98,6 +99,8 @@ def cli(platform, processes, statement):
             process["vrf"] = match[2]
         return True
     if len(tail) == 1:
+        if redistribution.consume(platform, process, tail[0]):
+            return True
         if platform == "iosxr" and (
             m := re.fullmatch(r"mpls traffic-eng router-id ([0-9.]+)", tail[0])
         ):
@@ -156,6 +159,10 @@ def attachment(platform, line):
 
 def vyos(processes, fields):
     process = processes.setdefault("default", {"id": "default"})
+    if fields and fields[0] == "redistribute":
+        if any(not field or len(field.split()) != 1 or field != field.strip() for field in fields):
+            return False
+        return redistribution.consume("vyos", process, " ".join(fields))
     match fields:
         case ("parameters", "router-id", address):
             insert(process, "router-id", ip(address, family=4))
@@ -229,6 +236,7 @@ def settings(platform, processes):
                 )
             else:
                 raise ConfigError("Target requires different OSPF selection syntax")
+        lines.extend(redistribution.lines(platform, process))
         if "ios-lfa" in process:
             lines.extend(lfa_lines(platform, process["ios-lfa"]))
         for block in process.get("area", []):

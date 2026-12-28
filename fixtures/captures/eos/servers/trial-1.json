@@ -1,0 +1,241 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-servers-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "dhcp-defaults",
+      "expected_readback": [
+        "dhcp server",
+        "   dns server ipv4 192.0.2.53",
+        "   dns domain name ipv4 lab.example.invalid"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "dns server ipv4 192.0.2.53",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "dns domain name ipv4 lab.example.invalid",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   dns domain name ipv4 lab.example.invalid",
+        "   dns server ipv4 192.0.2.53"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dhcp-range",
+      "expected_readback": [
+        "dhcp server",
+        "   subnet 198.51.100.0/24",
+        "      range 198.51.100.100 198.51.100.180"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "subnet 198.51.100.0/24",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "range 198.51.100.100 198.51.100.180",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   subnet 198.51.100.0/24",
+        "      range 198.51.100.100 198.51.100.180"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dhcp-options",
+      "expected_readback": [
+        "dhcp server",
+        "   subnet 203.0.113.0/24",
+        "      range 203.0.113.50 203.0.113.100",
+        "      dns server 192.0.2.54",
+        "      default-gateway 203.0.113.1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dhcp server",
+          "mode": "dhcp-server",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "subnet 203.0.113.0/24",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "range 203.0.113.50 203.0.113.100",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dns server 192.0.2.54",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "default-gateway 203.0.113.1",
+          "mode": "dhcp-ipv4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dhcp server",
+        "   subnet 203.0.113.0/24",
+        "      range 203.0.113.50 203.0.113.100",
+        "      dns server 192.0.2.54",
+        "      default-gateway 203.0.113.1"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bgp-rpki",
+      "expected_readback": [
+        "router bgp 64512",
+        "   rpki cache LAB-RTR",
+        "      host 192.0.2.60"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "rpki cache LAB-RTR",
+          "mode": "rpki-cache",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "host 192.0.2.60",
+          "mode": "rpki-cache",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   rpki cache LAB-RTR",
+        "      host 192.0.2.60"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T04:21:23.809164+00:00"
+}

@@ -894,7 +894,7 @@ sonic-more-ztp-profile-default|Zero-touch provisioning
 sonic-more-dns-nameserver-v4|Domain and resolver
 sonic-more-dns-nameserver-v6|Domain and resolver
 sonic-more-dns-resolver-options|Domain and resolver
-sonic-more-dhcp-server-interface-address|DHCP server
+sonic-more-dhcp-server-interface-address|DHCP relay
 sonic-more-dhcp-server-vlan-pool|DHCP server
 sonic-more-dhcp-server-range|DHCP server
 sonic-more-dhcp-server-port-ranges|DHCP server
@@ -1761,3 +1761,25 @@ vyos-dhcp4-two-ranges-and-exclusion|DHCP server
 vyos-dhcp4-lease-dns-domain-options|DHCP server
 vyos-dhcp4-static-mapping|DHCP server
 vyos-dhcp4-authoritative-separate-network|DHCP server
+ios-partner-ospf-static|Redistribution
+ios-partner-ospf-connected|Redistribution
+iosxe-partner-ospf-static|Redistribution
+iosxe-partner-ospf-connected|Redistribution
+iosxr-partner-ospf-static|Redistribution
+iosxr-partner-ospf-connected|Redistribution
+nxos-partner-ospf-static|Redistribution
+nxos-partner-ospf-connected|Redistribution
+vyos-partner-ospf-static|Redistribution
+vyos-partner-ospf-connected|Redistribution
+eos-isis-redistribute-static|Redistribution
+sonic-dhcp4-port-ips|DHCP server
+sonic-dhcp4-port-ranges|DHCP server
+sonic-dhcp4-option60-address|DHCP server
+sonic-dhcp4-and-ranges|DHCP server
+sonic-dhcp4-circuit-range|DHCP server
+sonic-dhcp4-custom-port|DHCP server
+ios-dhcp-vrf-pool-reference|DHCP server
+iosxe-dhcp-vrf-pool-exclusion|DHCP server
+iosxe-sdwan-dhcp-service-vpn-option|DHCP server
+iosxr-dhcp-daps-default-router-exclusion|DHCP server
+iosxr-dhcp-server-profile-lease|DHCP server

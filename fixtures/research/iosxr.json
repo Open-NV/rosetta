@@ -1566,5 +1566,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/24xx/b-ip-addresses-cg-24xx-ncs540/implementing-dhcp-relay.html",
     "assumption": "Cisco IOS XR NCS 540 24.x DAPS pools in two explicit VRFs with matching server profiles. DAPS network scope and profile option scope remain separate. Validate VRF definitions and server attachment to the intended interfaces independently.",
     "native": "pool vrf LAB-A ipv4 POOL-A\n network 198.51.100.0/24 default-router 198.51.100.1\n !\npool vrf LAB-B ipv4 POOL-B\n network 203.0.113.0/24 default-router 203.0.113.1\n !\ndhcp ipv4\n profile SERVER-A server\n  dns-server 192.0.2.53\n  pool POOL-A\n !\n profile SERVER-B server\n  dns-server 192.0.2.54\n  pool POOL-B\n !\n"
+  },
+  {
+    "id": "iosxr-partner-ospf-static",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l3vpn/configuration/guide/b-l3vpn-cg-asr9000-24xx.pdf#page=54",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf PARTNER\n redistribute static route-policy LAB-STATIC\n"
+  },
+  {
+    "id": "iosxr-partner-ospf-connected",
+    "feature": "redistribution",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l3vpn/configuration/guide/b-l3vpn-cg-asr9000-24xx.pdf#page=54",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "router ospf PARTNER\n redistribute connected route-policy LAB-CONNECTED\n"
+  },
+  {
+    "id": "iosxr-dhcp-daps-default-router-exclusion",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/710x/b-ip-addresses-cg-710x-ncs540.pdf#page=197",
+    "assumption": "Cisco documents IPv4 DAPS pool VRF selection, CIDR network with inline default-router, exclusion range, and server profile pool reference. The profile and pool are independent configuration scopes. Use a supported platform with DHCPv4 server/DAPS feature availability and an Ethernet client segment in the matching VRF; the synthetic excluded range includes the gateway.",
+    "native": "pool vrf LAB-RED ipv4 LAB-POOL\n network 203.0.113.0/24 default-router 203.0.113.1\n exclude 203.0.113.1 203.0.113.20\n!\ndhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n !\n"
+  },
+  {
+    "id": "iosxr-dhcp-server-profile-lease",
+    "feature": "dhcp-server",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/ip-addresses/command/reference/b-ip-addresses-cr-asr9000/b-ipaddr-cr-asr9k_chapter_0100.pdf#page=40",
+    "assumption": "The IOS XR DHCPv4 Server command reference documents lease { infinite | days minutes seconds } in server-profile mode, but publishes no numeric range and describes the tuple inconsistently as hours/minutes/seconds. The finite 0 12 0 tuple follows the documented positional form and means a 12-hour duration by the unit convention in the command description. Verify exact release parser semantics. Keep the DAPS network and router option in their documented pool scope.",
+    "native": "pool vrf LAB-RED ipv4 LAB-LEASE\n network 198.51.100.0/24 default-router 198.51.100.1\n!\ndhcp ipv4\n profile LAB-LEASE-SERVER server\n  lease 0 12 0\n  pool LAB-LEASE\n !\n"
   }
 ]

@@ -1573,5 +1573,19 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/dhcp-server.html",
     "assumption": "VyOS rolling authoritative mode is a network-wide behavior and sends DHCPNAK for clients invalid for that network. Enable only after verifying this router is authoritative for the isolated subnet.",
     "native": "set service dhcp-server shared-network-name LAB-D authoritative\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 subnet-id 23\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 range 2 start 203.0.113.140\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 range 2 stop 203.0.113.180\nset service dhcp-server shared-network-name LAB-D subnet 203.0.113.128/25 option default-router 203.0.113.129\n"
+  },
+  {
+    "id": "vyos-partner-ospf-static",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "set protocols ospf redistribute static route-map LAB-STATIC\n"
+  },
+  {
+    "id": "vyos-partner-ospf-connected",
+    "feature": "redistribution",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Scoped OSPFv2 export. The referenced policy is external. Verify route selection, tagging, reverse redistribution filters, metrics and withdrawal before any partner exchange. No service VPN is implied.",
+    "native": "set protocols ospf redistribute connected route-map LAB-CONNECTED\n"
   }
 ]

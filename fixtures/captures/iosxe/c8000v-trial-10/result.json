@@ -1,0 +1,110 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "date_utc": "2026-12-28",
+  "runner_commit": "f6551ed50f8d476a8aec3401ec2070564e1679fd",
+  "evidence": "incomplete",
+  "planned_input": "lab/c8000v/fabric.cfg",
+  "method": "The runner verified the image and observed the expected prompt after each of the first 17 inputs, including a repeated hostname. No running configuration was collected.",
+  "failure": "evpn-address-family-prompt-timeout",
+  "commands": [
+    {
+      "index": 0,
+      "command": "configure terminal",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 1,
+      "command": "hostname ROSETTA-C8000V",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 2,
+      "command": "hostname ROSETTA-C8000V",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 3,
+      "command": "interface GigabitEthernet1",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 4,
+      "command": "description LAB-EVPN-UNDERLAY",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 5,
+      "command": "ip address 192.0.2.0 255.255.255.254",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 6,
+      "command": "no shutdown",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 7,
+      "command": "exit",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 8,
+      "command": "interface Loopback103",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 9,
+      "command": "description LAB-EVPN-VTEP",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 10,
+      "command": "ip address 198.51.100.103 255.255.255.255",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 11,
+      "command": "no shutdown",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 12,
+      "command": "exit",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 13,
+      "command": "router bgp 64512",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 14,
+      "command": "bgp router-id 198.51.100.103",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 15,
+      "command": "neighbor 192.0.2.1 remote-as 64513",
+      "confirmation": "prompt-confirmed"
+    },
+    {
+      "index": 16,
+      "command": "neighbor 192.0.2.1 update-source GigabitEthernet1",
+      "confirmation": "prompt-confirmed"
+    }
+  ],
+  "readback": {
+    "outcome": "not-attempted",
+    "verified_lines": []
+  },
+  "limitations": "The expected EVPN prompt did not arrive within 60 seconds. No explicit CLI rejection was reported. The guest stopped before the EVPN and NVE readback checks. Acceptance, persistence, route exchange and forwarding are unresolved.",
+  "unconfirmed_command": {
+    "index": 17,
+    "command": "address-family l2vpn evpn"
+  }
+}

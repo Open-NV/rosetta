@@ -161,3 +161,10 @@ and their exact-match totals.
 invalid inputs. All three relevant daemon binaries were present with startup
 flags off in the packaged file. The image check leaves runtime integration,
 route installation and forwarding open.
+
+## DHCP server and binding combinations
+
+Run `bash lab/sonic/run.sh campaign lab/sonic/campaign-dhcp-6.json` with the pinned
+artifact and a fresh campaign cache. The six fixed configurations use
+`DHCP_SERVER_IPV4` with port or match-based assignments. They test exact field
+readback only. See the [field and reference model](../../docs/sonic-dhcp.md).

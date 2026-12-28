@@ -2326,10 +2326,95 @@
     "typed": null
   },
   "eos-isis-redistribute-connected": {
-    "native_sha256": "9447fafcefcc11411c1452b4e4b076db3853314357eee91c871265e3ff903060",
-    "statements": 6,
-    "syntax_sha256": "c478f663486181a72b2fd745b497d43d18c4b9bf95c6b8240088d77f54955cac",
-    "typed": null
+    "native_sha256": "5f7b8409d265fee4d09d53cf0ff7e8a0d20bf753a4a7f8434390f8a786eb316d",
+    "statements": 7,
+    "syntax_sha256": "bbbb54d0f6a72fd5b381887cfe4ceb04d83b2ab13526632d4e043c74af320b4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "eos",
+                "source-protocol": [
+                  {
+                    "protocol": "connected",
+                    "route-map": "LAB-REDIST"
+                  }
+                ]
+              },
+              "net": [
+                "49.0001.0000.0000.0001.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "LAB-PREFIXES",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "192.0.2.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "LAB-REDIST",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "LAB-PREFIXES",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-isis-redistribute-static": {
+    "native_sha256": "6e97822e767b843ebbc95eef58d7e341f1652293dc6842b62addad294dd25f3e",
+    "statements": 4,
+    "syntax_sha256": "316ecc3dfd0154be92f5df754931291185dc4ec419cbb853a18a095e38b3a608",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "LAB",
+              "igp-redistribution": {
+                "profile": "eos",
+                "source-protocol": [
+                  {
+                    "protocol": "static",
+                    "route-map": "LAB-STATIC"
+                  }
+                ]
+              },
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-isis-sr-mpls": {
     "native_sha256": "f84c4854a81ef23fe296f51e265975dbfc8f3d2011c899077d5a86ae37f3628d",

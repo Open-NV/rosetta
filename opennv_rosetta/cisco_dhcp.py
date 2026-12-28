@@ -59,6 +59,20 @@ def _add_subnet(index, pool):
     return network
 
 
+def _pool_lease(profile, value):
+    if value == "infinite" and profile in {"ios", "iosxe"}:
+        return value
+    match = isinstance(value, str) and re.fullmatch(
+        r"(0|[1-9][0-9]{0,3})(?: (0|[1-9][0-9]?)(?: (0|[1-9][0-9]?))?)?", value
+    )
+    if not match:
+        raise ConfigError("Invalid DHCP lease")
+    days, hours, minutes = (int(part or "0") for part in match.groups())
+    if days > 3650 or hours > 23 or minutes > 59 or not any((days, hours, minutes)):
+        raise ConfigError("DHCP lease is outside supported bounds")
+    return value
+
+
 def _routers(network, addresses):
     for address in addresses:
         if (
@@ -111,14 +125,25 @@ class Projection:
         line, parents, p = statement.command, statement.parents, self.profile
         if p in {"ios", "iosxe", "iosxe_sdwan"}:
             if not parents and (
-                m := re.fullmatch(r"ip dhcp excluded-address (\S+)(?: (\S+))?", line)
+                m := re.fullmatch(
+                    r"ip dhcp excluded-address (?:(?:vrf (\S+) )?)(\S+)(?: (\S+))?", line
+                )
             ):
-                start = _ip(m[1])
-                end = _ip(m[2] or m[1])
+                vrf, raw_start, raw_end = m[1], m[2], m[3]
+                if vrf and p != "iosxe":
+                    raise ConfigError("VRF-qualified DHCP exclusions are IOS XE-only")
+                if vrf:
+                    _name(vrf)
+                start = _ip(raw_start)
+                end = _ip(raw_end or raw_start)
                 if int(ipaddress.ip_address(start)) > int(ipaddress.ip_address(end)):
                     raise ConfigError("DHCP excluded range is reversed")
-                rows = self.config.setdefault("excluded-address", [])
-                _append_once(rows, {"start": start, "end": end}, "excluded range")
+                key = "vrf-excluded-address" if vrf else "excluded-address"
+                rows = self.config.setdefault(key, [])
+                row = {"start": start, "end": end}
+                if vrf:
+                    row["vrf"] = vrf
+                _append_once(rows, row, "excluded range")
                 return True
             if not parents and (m := re.fullmatch(r"ip dhcp pool (\S+)", line)):
                 _name(m[1])
@@ -147,6 +172,9 @@ class Projection:
                         raise ConfigError("DHCP pool VRF must be a service VPN")
                     self._assign(row, "vrf", m[1])
                     return True
+                if p in {"ios", "iosxe"} and (m := re.fullmatch(r"vrf (\S+)", line)):
+                    self._assign(row, "vrf", _name(m[1]))
+                    return True
                 if p == "iosxe_sdwan" and (m := re.fullmatch(r"redundancy ([1-9])", line)):
                     number = int(m[1])
                     if number > 2:
@@ -163,26 +191,15 @@ class Projection:
                     for address in m[1].split():
                         _append_once(values, _ip(address), "DNS server")
                     return True
-                if p in {"ios", "iosxe"} and (
+                if p in {"ios", "iosxe", "iosxe_sdwan"} and (
                     m := re.fullmatch(r"option 150 ip ((?:[0-9.]+)(?: [0-9.]+){0,7})", line)
                 ):
                     values = row.setdefault("option-150", [])
                     for address in m[1].split():
                         _append_once(values, _ip(address), "option 150 address")
                     return True
-                if p != "iosxe_sdwan" and (
-                    m := re.fullmatch(r"lease ([0-9]{1,4}) ([0-9]{1,2})(?: ([0-9]{1,2}))?", line)
-                ):
-                    values = [m[1], m[2]] + ([m[3]] if m[3] is not None else [])
-                    if any(len(v) > 1 and v.startswith("0") for v in values):
-                        raise ConfigError("Noncanonical DHCP lease value")
-                    if (
-                        int(values[0]) > 3650
-                        or int(values[1]) > 23
-                        or (len(values) == 3 and int(values[2]) > 59)
-                    ):
-                        raise ConfigError("DHCP lease value is outside supported bounds")
-                    self._assign(row, "lease", " ".join(values))
+                if line.startswith("lease "):
+                    self._assign(row, "lease", _pool_lease(p, line[6:]))
                     return True
                 if line.startswith(
                     (
@@ -230,7 +247,10 @@ class Projection:
                     for address in m2[1].split():
                         _append_once(values, _ip(address), "default router")
                     return True
-                if m2 := re.fullmatch(r"lease ([0-9]{1,4}) ([0-9]{1,2}) ([0-9]{1,2})", line):
+                if line == "lease infinite":
+                    self._assign(row, "lease", "infinite")
+                    return True
+                if m2 := re.fullmatch(r"lease (0|[1-9][0-9]{0,3}) ([0-9]{1,2}) ([0-9]{1,2})", line):
                     self._assign(row, "lease", " ".join(m2.groups()))
                     return True
                 if line.startswith(("pool ", "dns-server ", "default-router ", "lease ")):
@@ -253,8 +273,17 @@ class Projection:
                     if n[3]:
                         self._assign(pool, "default-router", _ip(n[3]))
                     return True
+                if n := re.fullmatch(r"exclude ([0-9.]+) ([0-9.]+)", line):
+                    start, end = _ip(n[1]), _ip(n[2])
+                    if int(ipaddress.ip_address(start)) > int(ipaddress.ip_address(end)):
+                        raise ConfigError("Reversed IOS XR DAPS exclusion")
+                    rows = pool.setdefault("daps-exclusion", [])
+                    _append_once(rows, {"start": start, "end": end}, "DAPS exclusion")
+                    return True
                 if line.startswith("network "):
                     raise ConfigError("Malformed IOS XR DAPS network")
+                if line.startswith("exclude "):
+                    raise ConfigError("Malformed IOS XR DAPS exclusion")
                 raise ConfigError("Unsupported command in IOS XR DAPS pool scope")
         return False
 
@@ -279,7 +308,7 @@ def validate(data):
         raise ConfigError("Expected profile-bound Cisco DHCP configuration")
     p = data["profile"]
     allowed = (
-        {"profile", "pool", "excluded-address"}
+        {"profile", "pool", "excluded-address", "vrf-excluded-address"}
         if p != "iosxr"
         else {"profile", "enabled", "server-profile", "daps-pool"}
     )
@@ -298,7 +327,7 @@ def validate(data):
         for pool in pools:
             if not isinstance(pool, dict):
                 raise ConfigError("Invalid IOS XR DAPS pool")
-            if set(pool) - {"name", "vrf", "network", "default-router"} or not {
+            if set(pool) - {"name", "vrf", "network", "default-router", "daps-exclusion"} or not {
                 "name",
                 "vrf",
                 "network",
@@ -312,6 +341,28 @@ def validate(data):
             by_name[pool["name"]] = network
             if "default-router" in pool:
                 _routers(network, [pool["default-router"]])
+            exclusions = pool.get("daps-exclusion", [])
+            if not isinstance(exclusions, list):
+                raise ConfigError("Invalid IOS XR DAPS exclusions")
+            normalized_exclusions = []
+            for exclusion in exclusions:
+                if not isinstance(exclusion, dict) or set(exclusion) != {"start", "end"}:
+                    raise ConfigError("Invalid IOS XR DAPS exclusion")
+                start, end = _ip(exclusion["start"]), _ip(exclusion["end"])
+                start_int, end_int = (
+                    int(ipaddress.ip_address(start)),
+                    int(ipaddress.ip_address(end)),
+                )
+                if start_int > end_int:
+                    raise ConfigError("Reversed IOS XR DAPS exclusion")
+                if start_int < int(network.network_address) or end_int > int(
+                    network.broadcast_address
+                ):
+                    raise ConfigError("IOS XR DAPS exclusion falls outside its network")
+                normalized_exclusions.append((start_int, end_int))
+            normalized_exclusions.sort()
+            if any(a[1] >= b[0] for a, b in zip(normalized_exclusions, normalized_exclusions[1:])):
+                raise ConfigError("Overlapping IOS XR DAPS exclusions")
             names.add(pool["name"])
         for profile in profiles:
             if not isinstance(profile, dict):
@@ -330,10 +381,15 @@ def validate(data):
             for name in profile["pool"]:
                 _routers(by_name[name], profile.get("default-router", []))
             if "lease" in profile:
-                match = re.fullmatch(
-                    r"(0|[1-9][0-9]{0,3}) (0|[1-9][0-9]?) (0|[1-9][0-9]?)", profile["lease"]
+                lease = profile["lease"]
+                match = (
+                    re.fullmatch(r"(0|[1-9][0-9]{0,3}) (0|[1-9][0-9]?) (0|[1-9][0-9]?)", lease)
+                    if isinstance(lease, str) and lease != "infinite"
+                    else None
                 )
-                if not match or int(match[1]) > 3650 or int(match[2]) > 59 or int(match[3]) > 59:
+                if lease != "infinite" and (
+                    not match or int(match[1]) > 3650 or int(match[2]) > 59 or int(match[3]) > 59
+                ):
                     raise ConfigError("Invalid IOS XR DHCP lease")
             if "default-router" in profile and any(
                 "default-router" in pool for pool in pools if pool["name"] in profile["pool"]
@@ -341,8 +397,10 @@ def validate(data):
                 raise ConfigError("Default-router is configured at both DAPS and profile scope")
         return
     pools = data.get("pool", [])
-    if not isinstance(pools, list) or not pools:
-        raise ConfigError("At least one DHCP pool is required")
+    global_excluded = data.get("excluded-address", [])
+    vrf_excluded = data.get("vrf-excluded-address", [])
+    if not isinstance(pools, list) or (not pools and not global_excluded and not vrf_excluded):
+        raise ConfigError("A DHCP pool or exclusion is required")
     names = set()
     networks = {}
     for pool in pools:
@@ -372,47 +430,56 @@ def validate(data):
             if len(canonical) != len(set(canonical)):
                 raise ConfigError("Duplicate DHCP address value")
         _routers(network, pool.get("default-router", []))
-        if "option-150" in pool and p not in {"ios", "iosxe"}:
-            raise ConfigError("Option 150 projection is limited to IOS and autonomous IOS XE")
+        if "option-150" in pool and p not in {"ios", "iosxe", "iosxe_sdwan"}:
+            raise ConfigError("Option 150 is unsupported on this profile")
         if p == "iosxe_sdwan":
             if not is_service_vpn(pool.get("vrf")):
                 raise ConfigError("Managed DHCP server pool requires a service VPN")
-            if "lease" in pool:
-                raise ConfigError("Managed DHCP lease is controlled by the template")
-        elif "vrf" in pool or "redundancy" in pool:
-            raise ConfigError("Pool VRF and redundancy are cEdge-only")
+        elif "redundancy" in pool:
+            raise ConfigError("Pool redundancy is cEdge-only")
+        elif "vrf" in pool and p not in {"ios", "iosxe"}:
+            raise ConfigError("Pool VRF is unsupported on this profile")
+        elif "vrf" in pool:
+            _name(pool["vrf"])
         if "redundancy" in pool and not re.fullmatch(r"[1-2]", pool["redundancy"]):
             raise ConfigError("Managed DHCP supports redundancy groups 1 and 2")
         if "lease" in pool:
-            if not isinstance(pool["lease"], str):
-                raise ConfigError("Invalid DHCP lease")
-            match = re.fullmatch(
-                r"(0|[1-9][0-9]{0,3}) (0|[1-9][0-9]?)(?: (0|[1-9][0-9]?))?", pool["lease"]
-            )
-            if (
-                not match
-                or int(match[1]) > 3650
-                or int(match[2]) > 23
-                or (match[3] is not None and int(match[3]) > 59)
-            ):
-                raise ConfigError("Invalid DHCP lease")
-    excluded = data.get("excluded-address", [])
+            _pool_lease(p, pool["lease"])
+    excluded = global_excluded
     if not isinstance(excluded, list) or (excluded and p == "iosxe_sdwan"):
         raise ConfigError("Invalid or unsupported DHCP exclusions")
     for row in excluded:
-        if not isinstance(row, dict):
-            raise ConfigError("Invalid DHCP exclusion")
-        if set(row) != {"start", "end"}:
+        if not isinstance(row, dict) or set(row) != {"start", "end"}:
             raise ConfigError("Invalid DHCP exclusion")
         start, end = _ip(row["start"]), _ip(row["end"])
         if int(ipaddress.ip_address(start)) > int(ipaddress.ip_address(end)):
             raise ConfigError("Reversed DHCP exclusion")
-    ranges = sorted(
-        (int(ipaddress.ip_address(row["start"])), int(ipaddress.ip_address(row["end"])))
-        for row in excluded
-    )
-    if any(left[1] >= right[0] for left, right in zip(ranges, ranges[1:])):
-        raise ConfigError("Overlapping DHCP exclusion ranges")
+    if not isinstance(vrf_excluded, list) or (vrf_excluded and p != "iosxe"):
+        raise ConfigError("VRF-qualified exclusions are autonomous IOS XE-only")
+    for row in vrf_excluded:
+        if not isinstance(row, dict) or set(row) != {"vrf", "start", "end"}:
+            raise ConfigError("Invalid VRF-qualified DHCP exclusion")
+        _name(row["vrf"])
+        start, end = _ip(row["start"]), _ip(row["end"])
+        if int(ipaddress.ip_address(start)) > int(ipaddress.ip_address(end)):
+            raise ConfigError("Reversed DHCP exclusion")
+    ranges_by_scope = {"default": []}
+    for row in excluded:
+        ranges_by_scope["default"].append(
+            (int(ipaddress.ip_address(row["start"])), int(ipaddress.ip_address(row["end"])))
+        )
+    for row in vrf_excluded:
+        ranges_by_scope.setdefault(row["vrf"], []).append(
+            (int(ipaddress.ip_address(row["start"])), int(ipaddress.ip_address(row["end"])))
+        )
+    for ranges in ranges_by_scope.values():
+        ranges.sort()
+        if any(left[1] >= right[0] for left, right in zip(ranges, ranges[1:])):
+            raise ConfigError("Overlapping DHCP exclusion ranges in a routing context")
+    if p == "iosxe":
+        pool_vrfs = {pool.get("vrf") for pool in pools if pool.get("vrf")}
+        if any(row["vrf"] not in pool_vrfs for row in vrf_excluded):
+            raise ConfigError("VRF-qualified exclusion has no DHCP pool in that VRF")
 
 
 def render(platform, data):
@@ -422,18 +489,18 @@ def render(platform, data):
     lines = []
     if platform == "iosxr":
         for pool in data["daps-pool"]:
-            lines.extend(
-                [
-                    f"pool vrf {pool['vrf']} ipv4 {pool['name']}",
-                    f" network {pool['network']}"
-                    + (
-                        f" default-router {pool['default-router']}"
-                        if pool.get("default-router")
-                        else ""
-                    ),
-                    " !",
-                ]
+            lines.append(f"pool vrf {pool['vrf']} ipv4 {pool['name']}")
+            lines.append(
+                f" network {pool['network']}"
+                + (
+                    f" default-router {pool['default-router']}"
+                    if pool.get("default-router")
+                    else ""
+                )
             )
+            for exclusion in pool.get("daps-exclusion", []):
+                lines.append(f" exclude {exclusion['start']} {exclusion['end']}")
+            lines.append(" !")
         lines.append("dhcp ipv4")
         for profile in data["server-profile"]:
             lines.append(f" profile {profile['name']} server")
@@ -450,9 +517,12 @@ def render(platform, data):
         for row in data.get("excluded-address", []):
             suffix = f" {row['end']}" if row["end"] != row["start"] else ""
             lines.append(f"ip dhcp excluded-address {row['start']}{suffix}")
-        for pool in data["pool"]:
+        for row in data.get("vrf-excluded-address", []):
+            suffix = f" {row['end']}" if row["end"] != row["start"] else ""
+            lines.append(f"ip dhcp excluded-address vrf {row['vrf']} {row['start']}{suffix}")
+        for pool in data.get("pool", []):
             lines.append(f"ip dhcp pool {pool['name']}")
-            if platform == "iosxe_sdwan":
+            if "vrf" in pool:
                 lines.append(f" vrf {pool['vrf']}")
             network = ipaddress.ip_network(pool["network"])
             lines.append(f" network {network.network_address} {network.netmask}")

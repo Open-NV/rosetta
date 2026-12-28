@@ -83,3 +83,9 @@ Run a single command on an idle lab host. Wait for cleanup of `opennv-rosetta-la
 | `lab/eos/run.sh campaign-compat` | [Canonicalization and QoS](../fixtures/captures/eos/compat/) checks the expanded hierarchy and captures the outcomes of CLI mode and action checks. |
 
 The last two campaigns retain negative cases. A nonzero result requires review of the sanitized report. Run `python lab/eos/campaign/validate_report.py FILE` to verify recorded commands, status, scopes and typed projection against the fixed plan. An interrupted prompt check establishes no verdict for any skipped child.
+
+## EVPN checkpoint and DHCP selections
+
+- [C8000V 17.18.5 trial 10](../fixtures/captures/iosxe/c8000v-trial-10/result.json) reached the BGP process and timed out waiting for the EVPN prompt. The first 17 commands received matching prompts. No configuration readback, NVE probe or operating session resulted.
+- [SONiC VS DHCP selections](../fixtures/captures/sonic/campaigns/sonic-dhcp-6/manifest.json) returned all six combined sets of CONFIG_DB rows exactly. The assignments cover explicit addresses, named ranges, port bindings, option 60, circuit ID, and both conditions together. Client leases and hardware handling remain open.
+- [Arista cEOSarm-lab 4.35.8M](../fixtures/captures/eos/servers/trial-1.json) returned all four expected scopes, including DHCP defaults, separate address ranges, subnet options and a named RPKI host. This single isolated boot had no DHCP client or RPKI validator.
