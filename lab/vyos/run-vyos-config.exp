@@ -28,7 +28,7 @@ if {$phase eq "policy"} {
     set raw_file "$work/bgpcontrols.raw.txt"
     set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
     set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
-} elseif {$phase in {transit v3links rings segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+} elseif {$phase in {offload transit v3links rings segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     set candidate_file "$work/$phase.set"
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
@@ -101,7 +101,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {transit v3links rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
+if {$phase in {offload transit v3links rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy monitoring conntrack}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"
@@ -110,6 +110,10 @@ if {$phase eq "dhcp-rpki"} {
     send_log "\nROSETTA_DHCP_RPKI_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_DHCP_RPKI_INITIAL_END\n"
+}
+if {$phase eq "offload"} {
+    issue {echo NIC0BEGIN; sudo ethtool -k eth0 && echo NIC0END} $op_prompt
+    issue {echo NFT0BEGIN; sudo nft -j list flowtables && echo NFT0END} $op_prompt
 }
 if {$phase eq "rings"} {
     issue {echo RING0BEGIN; sudo ethtool -g eth0 && echo RING0END} $op_prompt
@@ -127,6 +131,10 @@ issue "exit" $op_prompt
 send_log "\n$readback_start\n"
 issue "show configuration commands" $op_prompt
 send_log "\n$readback_end\n"
+if {$phase eq "offload"} {
+    issue {echo NIC1BEGIN; sudo ethtool -k eth0 && echo NIC1END} $op_prompt
+    issue {echo NFT1BEGIN; sudo nft -j list flowtables && echo NFT1END} $op_prompt
+}
 if {$phase eq "rings"} {
     issue {echo RING1BEGIN; sudo ethtool -g eth0 && echo RING1END} $op_prompt
 }

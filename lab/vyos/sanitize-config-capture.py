@@ -228,6 +228,7 @@ def write_private(path: Path, content: str) -> None:
 
 # Bounded single-NIC trials, each in a separate live session.
 EDGE_PHASES = {
+    "offload": 7,
     "rings": 3,
     "nat64": 7,
     "cgnat": 9,
@@ -272,6 +273,82 @@ PHASES["v3links"] = {
         "set protocols ospfv3 ",
     ),
 }
+
+
+def _offload_frame(text, marker):
+    rows = [line.strip() for line in text.splitlines() if line.strip()]
+    start, end = marker + "BEGIN", marker + "END"
+    if rows.count(start) != 1 or rows.count(end) != 1 or rows.index(start) >= rows.index(end):
+        return None
+    return rows[rows.index(start) + 1 : rows.index(end)]
+
+
+def nic_features(text, marker):
+    """Keep requested driver flags only. Reject partial or ambiguous evidence."""
+    rows = _offload_frame(text, marker)
+    if (
+        not rows
+        or rows[0] != "Features for eth0:"
+        or sum(row.startswith("Features for ") for row in rows) != 1
+    ):
+        return None
+    keys = {
+        "scatter-gather": "sg",
+        "tcp-segmentation-offload": "tso",
+        "generic-segmentation-offload": "gso",
+        "generic-receive-offload": "gro",
+    }
+    found = {}
+    for row in rows[1:]:
+        name, _, value = row.partition(":")
+        if name not in keys:
+            continue
+        key = keys[name]
+        match = re.fullmatch(r"(on|off)( \[fixed\])?", value.strip())
+        if key in found or not match:
+            return None
+        found[key] = {"enabled": match[1] == "on", "fixed": bool(match[2])}
+    return found if set(found) == set(keys.values()) else None
+
+
+def offload_tables(text, marker):
+    """Count only the expected ingress flowtable with an exact device set."""
+    rows = _offload_frame(text, marker)
+    if not rows:
+        return None
+
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            if k in result:
+                raise ValueError
+            result[k] = v
+        return result
+
+    try:
+        items = json.loads("\n".join(rows), object_pairs_hook=unique)["nftables"]
+        if not isinstance(items, list):
+            return None
+        result = []
+        for item in items:
+            if not isinstance(item, dict):
+                return None
+            if set(item) == {"metainfo"}:
+                continue
+            if set(item) != {"flowtable"} or not isinstance(item["flowtable"], dict):
+                return None
+            entry = item["flowtable"]
+            if (
+                entry.get("family") not in {"ip", "ip6", "inet"}
+                or entry.get("name") != "LABFLOW"
+                or entry.get("hook") != "ingress"
+                or entry.get("dev") != ["eth0"]
+            ):
+                return None
+            result.append(entry["family"])
+        return sorted(result) if len(set(result)) == len(result) else None
+    except (ValueError, TypeError, KeyError, RecursionError):
+        return None
 
 
 def ring_state(source, marker):
@@ -499,8 +576,8 @@ def main() -> int:
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
-            if phase == "rings" and tokens[:3] == ("set", "system", "host-name"):
-                # The ring trial leaves the guest hostname untouched. A single
+            if phase in {"rings","offload"} and tokens[:3] == ("set", "system", "host-name"):
+                # Each of these trials leaves the guest hostname untouched. A single
                 # boot default must recur verbatim and never enters the export.
                 if len(tokens) != 4 or any(t[:3] == tokens[:3] for t in boot_defaults):
                     return 1
@@ -647,7 +724,7 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
-    if phase in EDGE_PHASES and phase != "rings":
+    if phase in EDGE_PHASES and phase not in {"rings","offload"}:
         provenance.update(
             {
                 "readback_scope": "Ethernet, host name and exact firewall or address translation settings in candidate order",
@@ -744,6 +821,24 @@ def main() -> int:
                 "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
+            }
+        )
+    if phase == "offload":
+        early = source[last + len(after) : start_index]
+        late = source[end_index + len(end_marker) :]
+        provenance.update(
+            {
+                "readback_scope": "Exact eth0 address, four packet offloads and software flowtable configuration",
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "eth0_before": nic_features(early, "NIC0"),
+                "eth0_after": nic_features(late, "NIC1"),
+                "flowtable_families_before": offload_tables(early, "NFT0"),
+                "flowtable_families_after": offload_tables(late, "NFT1"),
+                "hardware_acceleration_asserted": False,
+                "test_traffic_generated": False,
+                "flow_enrollment_asserted": False,
+                "forwarding_asserted": False,
+                "bare_ethernet_parent_replaced_by_addresses": populated,
             }
         )
     if phase == "rings":

@@ -1,0 +1,39 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "offload",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T21:41:33.071142+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 7,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Exact eth0 address, four packet offloads and software flowtable configuration",
+  "candidate_sha256": "2d5bc2665d8e73f59a793a0e1bf37cc5e21df4055f376e2729540054d1f25a92",
+  "eth0_before": null,
+  "eth0_after": null,
+  "flowtable_families_before": [],
+  "flowtable_families_after": null,
+  "hardware_acceleration_asserted": false,
+  "test_traffic_generated": false,
+  "flow_enrollment_asserted": false,
+  "forwarding_asserted": false,
+  "bare_ethernet_parent_replaced_by_addresses": true
+}

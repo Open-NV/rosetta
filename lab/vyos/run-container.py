@@ -26,6 +26,7 @@ def main() -> int:
         "policy",
         "ospfv3",
         "bgpcontrols",
+        "offload",
         "rings",
         "segment",
         "igp",
@@ -98,6 +99,7 @@ def main() -> int:
             "policy",
             "ospfv3",
             "bgpcontrols",
+            "offload",
             "rings",
             "segment",
             "igp",
@@ -219,6 +221,7 @@ def main() -> int:
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
             elif config_phase in {
+                "offload",
                 "rings",
                 "mgmt",
                 "nat64",
@@ -264,7 +267,12 @@ def main() -> int:
             scratch_file = scratch_dir / f"{config_phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-            if config_phase == "monitoring":
+            if config_phase == "offload":
+                subprocess.run(
+                    [sys.executable, str(Path(__file__).parent / "offload/validate.py"), str(scratch_file)],
+                    check=True,
+                )
+            elif config_phase == "monitoring":
                 subprocess.run(
                     [sys.executable, str(Path(__file__).parent / "monitoring/validate.py"), str(scratch_file)],
                     check=True,
