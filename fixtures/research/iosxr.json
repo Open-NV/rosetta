@@ -2084,5 +2084,89 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196",
     "assumption": "Synthetic OSPF area/interface. Per-link LFA only protects links for which a valid alternate is computed. Verify coverage and BFD behavior for the platform and topology.",
     "native": "router ospf BACKBONE\n area 100\n  interface TenGigE0/0/0/6\n   fast-reroute per-link enable\n"
+  },
+  {
+    "id": "iosxr-wred-dscp-default",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-WRED\n class class-default\n  random-detect dscp 0 100 packets 300 packets\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-dscp-af11",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-WRED\n class class-default\n  random-detect dscp 10 1000 packets 4000 packets\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-dscp-ef",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-VOICE\n class VOICE\n  random-detect dscp 46 64 packets 256 packets\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-dscp-byte-thresholds",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-BULK\n class BULK\n  random-detect dscp 8 65536 bytes 262144 bytes\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-dscp-high-mark",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-HIGH\n class class-default\n  random-detect dscp 48 512 packets 2048 packets\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-default-units",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp cs1 44 88\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-three-dscp-values",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp af11 200 packets 400 packets\n  random-detect dscp af12 180 packets 360 packets\n  random-detect dscp af13 160 packets 320 packets\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-microseconds",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp 14 150 us 300 us\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-milliseconds",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp cs2 2 ms 6 ms\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-kilobytes",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp 32 300 kbytes 500 kbytes\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-megabytes",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp af31 1 mbytes 2 mbytes\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-wred-gigabytes",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
+    "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
+    "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp 16 1 gbytes 2 gbytes\n !\nend-policy-map\n"
   }
 ]

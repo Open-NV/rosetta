@@ -1769,5 +1769,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
     "assumption": "A repeated label at distinct stack depths must not be collapsed. Verify label meaning and loop freedom at all hops before any use.",
     "native": "router traffic-engineering\n   segment-routing\n      policy endpoint 192.0.2.20 color 100\n         binding-sid 16020\n         path-group preference 100\n            segment-list label-stack 16001 16002 16001\n"
+  },
+  {
+    "id": "eos-queue-ecn-delay-q3-10ms",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 3\n  random-detect ecn delay threshold 10 milliseconds"
+  },
+  {
+    "id": "eos-queue-ecn-delay-q2-20ms",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 2\n  random-detect ecn delay threshold 20 milliseconds"
+  },
+  {
+    "id": "eos-queue-ecn-delay-q4-25ms",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 4\n  random-detect ecn delay threshold 25 milliseconds"
+  },
+  {
+    "id": "eos-queue-ecn-delay-q5-50ms",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 5\n  random-detect ecn delay threshold 50 milliseconds"
+  },
+  {
+    "id": "eos-queue-ecn-delay-q6-100ms",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 6\n  random-detect ecn delay threshold 100 milliseconds"
+  },
+  {
+    "id": "eos-queue-ecn-delay-mixed-units-one-port",
+    "feature": "buffers-and-wred",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
+    "native": "interface Ethernet1\n tx-queue 3\n  random-detect ecn delay threshold 33 milliseconds\n tx-queue 4\n  random-detect ecn delay threshold 450 microseconds"
   }
 ]

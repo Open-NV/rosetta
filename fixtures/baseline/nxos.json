@@ -5534,7 +5534,265 @@
     "native_sha256": "e9bbce20df8f7e9b72a81b307a7338749a23bc977ac536871e48cc3d84732c5a",
     "statements": 3,
     "syntax_sha256": "4320265bb6b19a4fb553b449954e708c55ecc7e364ffc74183bdfca91923313d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-maximum": 1000,
+                      "nx-minimum": 10,
+                      "nx-unit": "bytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-1024": {
+    "native_sha256": "4e9e361a2816ab6bf602413e07baffe9f4c600b19263c0c35e5825892878e1cb",
+    "statements": 3,
+    "syntax_sha256": "247453fa8a47f8b8ef813376d600e7f8b87dac1f47147b3cfef74631a0015b07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-1024",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 100,
+                      "nx-maximum": 2048,
+                      "nx-minimum": 1024,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-256": {
+    "native_sha256": "f51dde6d008c71f622ed6f011cbd59430789ee919c617516c161bc7b613f3c32",
+    "statements": 3,
+    "syntax_sha256": "0029651329eb3bc15ade2ab31cfc88bdb27c3a1459657d07f96ed62010ca66ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-256",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 90,
+                      "nx-maximum": 512,
+                      "nx-minimum": 256,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-512": {
+    "native_sha256": "9a059d9d52166e6e3c70d4ef1b815bd636b8d5fe0066202983c4ac8585d7e39b",
+    "statements": 3,
+    "syntax_sha256": "936b7116894f8c83c06a2cea78c7cc118b1049ab9541670eca3cee74e159bdd2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-512",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 100,
+                      "nx-maximum": 1024,
+                      "nx-minimum": 512,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-64": {
+    "native_sha256": "5f84cb6697e4bd299dd3544e1b5cc9be70c125b15d68bf421b544f3a0ab8eba5",
+    "statements": 3,
+    "syntax_sha256": "7269c7e274ff02a8064fd98fbe9221283741f6ea3fbfd4256b62847a36c82eed",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-64",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 50,
+                      "nx-maximum": 128,
+                      "nx-minimum": 64,
+                      "nx-unit": "packets"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-768": {
+    "native_sha256": "5ffa653aa2473281d68e6fbb5bccc0cc229031f573e2393d82dbd944a76e388b",
+    "statements": 3,
+    "syntax_sha256": "919a45e1766972e8027662465fb78d9005d7d81fc9794651482bbd91069b14ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-768",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 75,
+                      "nx-maximum": 1536,
+                      "nx-minimum": 768,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "nxos-queue-wred-pair": {
+    "native_sha256": "9737e181f12bd92a1bcd34e868fbe6441dd01de69cb431fd290d40e258805698",
+    "statements": 5,
+    "syntax_sha256": "f372caa6394e03e3298bf706853e254d8aee023f5b332f91dd26326f2f3066eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MULTI",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 20,
+                      "nx-maximum": 250,
+                      "nx-minimum": 125,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                },
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q2",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 40,
+                      "nx-maximum": 2,
+                      "nx-minimum": 1,
+                      "nx-unit": "mbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-ra-guard": {
     "native_sha256": "0ac9d5c77adcabef1b889915cca467bf06d24ab5e3a4dd37759fa7289a9e6ab2",

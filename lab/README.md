@@ -134,3 +134,9 @@ the successful offline parse. No policy or peer negotiation was tested.
 - [Autonomous XE traffic engineering](../docs/ios-te.md#catalyst-8000v-171805-observations) records one incomplete boot and a second run with eight matches and eleven rejected commands.
 - [VyOS IS-IS segment routing](../docs/vyos-segment.md#isolated-commit-and-readback) covers seven settings on passive Ethernet.
 - [SONiC packaged FRR](sonic/segment/) records six parser results for experimental IS-IS SR-MPLS commands.
+
+## Ethernet queues and descriptor rings
+
+- [VyOS ring sizes](vyos/rings/) matched configuration and driver queries on two isolated boots.
+- [EOS transmit queues](eos/campaign-queues.md) remained unavailable after bounded retries on cEOSarm.
+- [SONiC buffer tables](sonic/README.md) have isolated CONFIG_DB readbacks.

@@ -2070,5 +2070,40 @@
     "native": "router ospf 7\n distribute link-state instance-id 77 throttle 20\nrouter ospf 8\n distribute link-state instance-id 78\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html",
     "assumption": "Each OSPF process has its own instance identifier. Check controller support for both domains."
+  },
+  {
+    "id": "iosxe-qos-wred-dscp-mode",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html",
+    "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
+    "native": "policy-map LAB-WRED-A\n class class-default\n  random-detect dscp-based\n"
+  },
+  {
+    "id": "iosxe-qos-wred-af11-threshold",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html",
+    "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
+    "native": "policy-map LAB-WRED-B\n class class-default\n  random-detect dscp-based\n  random-detect dscp af11 percent 10 40\n"
+  },
+  {
+    "id": "iosxe-qos-wred-ef-threshold",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html",
+    "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
+    "native": "policy-map LAB-WRED-C\n class class-default\n  random-detect dscp-based\n  random-detect dscp ef percent 20 60\n"
+  },
+  {
+    "id": "iosxe-qos-dscp-queue-limit",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html",
+    "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
+    "native": "policy-map LAB-QUEUE-A\n class class-default\n  bandwidth percent 20\n  queue-limit dscp 3 percent 100\n"
+  },
+  {
+    "id": "iosxe-wred-two-dscp-thresholds",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html",
+    "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
+    "native": "policy-map LAB-AF\n class class-default\n  random-detect dscp-based\n  random-detect dscp cs1 percent 10 20\n  random-detect dscp af11 percent 30 55\n"
   }
 ]

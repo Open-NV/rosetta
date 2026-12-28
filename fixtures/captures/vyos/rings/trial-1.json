@@ -1,0 +1,55 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "rings",
+  "prerequisites": [
+    "eth0"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T13:27:33.417745+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 3,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Ethernet /32 and RX/TX ring settings on a single isolated virtio NIC",
+  "candidate_sha256": "b7fc0fd5a8d23a12a95f1991a8100594c07da284d2686b0c8a6848242489b6fa",
+  "source_case": "vyos-rings-virtio-128",
+  "source_url": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+  "ring_observation_before": {
+    "maximum": {
+      "rx": 256,
+      "tx": 256
+    },
+    "current": {
+      "rx": 256,
+      "tx": 256
+    }
+  },
+  "ring_observation_after": {
+    "maximum": {
+      "rx": 256,
+      "tx": 256
+    },
+    "current": {
+      "rx": 128,
+      "tx": 128
+    }
+  },
+  "requested_sizes_observed": true,
+  "physical_nic_tested": false,
+  "traffic_generated": false
+}

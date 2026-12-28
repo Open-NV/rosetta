@@ -428,7 +428,41 @@
     "native_sha256": "5ab15967dcdfe33de141fdae52583f62011f17833c07c3e1a7033ffeb289bfb0",
     "statements": 4,
     "syntax_sha256": "f4090132ec6cdc70655c48bcc940d399e48ae95559d41332021923884daeea0c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-DROP",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 2000,
+                          "maximum-unit": "packets",
+                          "minimum": 1000,
+                          "minimum-unit": "packets",
+                          "value": "1"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxr-asr9k-hardware-cgnat-nat44-vrf-map": {
     "native_sha256": "45bb3a10c3548b3c232bb1ca5f030205b533c5712dc1b8066e541ba2c54eaf7b",

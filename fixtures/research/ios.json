@@ -1706,5 +1706,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/12-4t/mp-te-path-setup-12-4t-book/mp-te-interarea-tun.pdf#page=18",
     "assumption": "Tunnel uses a named explicit RSVP-TE path and loopback unnumbered source as in Cisco's configuration example.",
     "native": "mpls traffic-eng tunnels\nip explicit-path name LAB-PATH\n next-address strict 192.0.2.2\ninterface Tunnel10\n ip unnumbered Loopback0\n tunnel destination 192.0.2.9\n tunnel mode mpls traffic-eng\n tunnel mpls traffic-eng bandwidth 5000\n tunnel mpls traffic-eng path-option 1 explicit name LAB-PATH\n"
+  },
+  {
+    "id": "ios-qos-wred-default",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33",
+    "assumption": "This policy defines WRED on an Ethernet egress class. Confirm precedence or DSCP classification and the active drop profile on the intended IOS release.",
+    "native": "policy-map LAB-WRED-A\n class class-default\n  random-detect\n"
+  },
+  {
+    "id": "ios-qos-wred-dscp",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33",
+    "assumption": "This policy defines WRED on an Ethernet egress class. Confirm precedence or DSCP classification and the active drop profile on the intended IOS release.",
+    "native": "policy-map LAB-WRED-B\n class class-default\n  random-detect dscp-based\n"
+  },
+  {
+    "id": "ios-qos-wred-precedence",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33",
+    "assumption": "This policy defines WRED on an Ethernet egress class. Confirm precedence or DSCP classification and the active drop profile on the intended IOS release.",
+    "native": "policy-map LAB-WRED-C\n class class-default\n  random-detect precedence-based\n"
   }
 ]

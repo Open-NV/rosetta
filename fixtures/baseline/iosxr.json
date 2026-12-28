@@ -8650,6 +8650,500 @@
       }
     }
   },
+  "iosxr-wred-default-units": {
+    "native_sha256": "1fd20f8f84d9aaffc533c1d2513fb02279514250bd65eb1168b3d97f9914750f",
+    "statements": 4,
+    "syntax_sha256": "e148bd580ceb7691f6d951241db5f9d211e86e0408437ca0c7983b6838e5f4b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 88,
+                          "maximum-unit": "packets",
+                          "minimum": 44,
+                          "minimum-unit": "packets",
+                          "value": "cs1"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-dscp-af11": {
+    "native_sha256": "80658d40338bf21e39d95614536d7c9add185a295c932507ddb1b57687063d8e",
+    "statements": 4,
+    "syntax_sha256": "d6a69aa2740229fa36d79d001565d6d7db86a7923ac6fe1ffb8758b4c544d0fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 4000,
+                          "maximum-unit": "packets",
+                          "minimum": 1000,
+                          "minimum-unit": "packets",
+                          "value": "10"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-dscp-byte-thresholds": {
+    "native_sha256": "36b1bd75746a4f578b223fc26a1f193587e9abf3f284de7b6f46ad0f0226c064",
+    "statements": 4,
+    "syntax_sha256": "419394f0e7ef6450e987f4e74f71100fe1a19589012175bf7469512253e986e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-BULK",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "BULK",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 262144,
+                          "maximum-unit": "bytes",
+                          "minimum": 65536,
+                          "minimum-unit": "bytes",
+                          "value": "8"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-dscp-default": {
+    "native_sha256": "5b537393c5016306f588a4b20ac69a21781dde047058121cce62f88f320980cd",
+    "statements": 4,
+    "syntax_sha256": "b838b8b539eb65038525d6c46e58d79ba484f81ab60b5412532bf1202aeff358",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 300,
+                          "maximum-unit": "packets",
+                          "minimum": 100,
+                          "minimum-unit": "packets",
+                          "value": "0"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-dscp-ef": {
+    "native_sha256": "151b8609fb4cec4f127bb4adda3aeaaaa05b9eb2efb36123e50e03e2181280b8",
+    "statements": 4,
+    "syntax_sha256": "a432538af25ea4de8d7fd84008d9c7da4d339a100ad866e2a6ce08d57edbb2e1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-VOICE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "VOICE",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 256,
+                          "maximum-unit": "packets",
+                          "minimum": 64,
+                          "minimum-unit": "packets",
+                          "value": "46"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-dscp-high-mark": {
+    "native_sha256": "68a5928f9685b3e12d4a004ed001ece22450a7eaecb480a2238d3dd8b3653b5b",
+    "statements": 4,
+    "syntax_sha256": "fe31aa501ccfe320c27858b7391fd0feacc0a31d0c4495866ee94136e6d31f0c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-HIGH",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 2048,
+                          "maximum-unit": "packets",
+                          "minimum": 512,
+                          "minimum-unit": "packets",
+                          "value": "48"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-gigabytes": {
+    "native_sha256": "e2e04f71d51a32d5443cd6576e92598aec9e43e4f123b8c7f251d6b3e497a17c",
+    "statements": 4,
+    "syntax_sha256": "b7d159c87368f1f71c81fe3d0f9584c2b4051207229b8c963ed8dff5e9a68894",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 2,
+                          "maximum-unit": "gbytes",
+                          "minimum": 1,
+                          "minimum-unit": "gbytes",
+                          "value": "16"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-kilobytes": {
+    "native_sha256": "925a57cca6d832d6323b5a3f2d9a52b3d89b1a168c550501988634abb6f89092",
+    "statements": 4,
+    "syntax_sha256": "09971f5710f735a3c5cc88701851839649d7be20f2730205a5f8a9ee06ca15d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 500,
+                          "maximum-unit": "kbytes",
+                          "minimum": 300,
+                          "minimum-unit": "kbytes",
+                          "value": "32"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-megabytes": {
+    "native_sha256": "0af545bfdb35a837e26e963cc38aa7b686210cdb04a0ad2293fa4e0b392fce27",
+    "statements": 4,
+    "syntax_sha256": "718d743d67bf4e736fed39c2ff2dceb608d9f87e83e6fc256f8ecc1900bce6e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 2,
+                          "maximum-unit": "mbytes",
+                          "minimum": 1,
+                          "minimum-unit": "mbytes",
+                          "value": "af31"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-microseconds": {
+    "native_sha256": "cb14f1c31e24e903045f481dcc2c81f2be2623d74391b760abb9b87880792dfb",
+    "statements": 4,
+    "syntax_sha256": "11e2035ed27e8f561b539dd9309b49525f8466c3dbcabe4ab1f584f49c34a2e9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 300,
+                          "maximum-unit": "us",
+                          "minimum": 150,
+                          "minimum-unit": "us",
+                          "value": "14"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-milliseconds": {
+    "native_sha256": "1b982dab675da1322b5b91c4dc9b49240cd9c2b8f146001f1d937e16a49dd2eb",
+    "statements": 4,
+    "syntax_sha256": "d46f1644cc8302042a5efc12d284c55d085291fac161172565cbcc92617e606f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 6,
+                          "maximum-unit": "ms",
+                          "minimum": 2,
+                          "minimum-unit": "ms",
+                          "value": "cs2"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxr-wred-three-dscp-values": {
+    "native_sha256": "5c472ad352cf370aafee35922acc7c43d1402cce1de99c5c3d394d967575fd2e",
+    "statements": 6,
+    "syntax_sha256": "0db7e887510a0d675e4bc906959d9db23aa4b41bcf2baa71eaf874b8c4ddfb6c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-XR-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 400,
+                          "maximum-unit": "packets",
+                          "minimum": 200,
+                          "minimum-unit": "packets",
+                          "value": "af11"
+                        },
+                        {
+                          "maximum": 360,
+                          "maximum-unit": "packets",
+                          "minimum": 180,
+                          "minimum-unit": "packets",
+                          "value": "af12"
+                        },
+                        {
+                          "maximum": 320,
+                          "maximum-unit": "packets",
+                          "minimum": 160,
+                          "minimum-unit": "packets",
+                          "value": "af13"
+                        }
+                      ],
+                      "kind": "wred-dscp-threshold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
   "iosxr-xrlag-hot-standby-single-active": {
     "native_sha256": "9abb360f0f4d13e2c6c8a9e885c29a3379e5ffa0aea93bef025510e114113199",
     "statements": 7,

@@ -192,7 +192,33 @@
     "native_sha256": "3692acee4fa27491c70782b155f4518210678d8ffdff7a075674020d95c15351",
     "statements": 3,
     "syntax_sha256": "607365c214407c82fc7e21a6322f4ba7633e2b14d8032bbbf7d38e9b4d4452ed",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "ios",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "dscp-based"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "ios-ethernet-link-discovery": {
     "native_sha256": "47ab246663d2ee3b87ac465a77b0d440abbc6a3f64f2c27d389ce09746ce3f35",

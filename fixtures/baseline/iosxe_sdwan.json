@@ -3080,6 +3080,110 @@
     "syntax_sha256": "a4aa486bbbb9989a468464e3ddddb93f5052516f024d72da74841f015d3e4e37",
     "typed": null
   },
+  "iosxe-sdwan-qos-wred-class-default": {
+    "native_sha256": "dfacfb625139608fee51d701e971f6cd19c2f0783d34ba2a6be97ca82f75f2a0",
+    "statements": 3,
+    "syntax_sha256": "c846090df186638b54d1a0b828d1b5c439a3d6fcc198a9aa69361160e87713f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-B",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "default"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-qos-wred-default": {
+    "native_sha256": "29d322b543b5732545662803a9193bc6a141d9e8a2d370f3f757b3198d88b4a1",
+    "statements": 4,
+    "syntax_sha256": "838a87d8114f5a57838f9e5377778583f7b082722370dd2b30d7e4939bcb85c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-A",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-LOW",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "20"
+                    },
+                    {
+                      "kind": "wred-mode",
+                      "mode": "default"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-qos-wred-precedence": {
+    "native_sha256": "07c281b7294bf77f4540796fbaac6597e0a7d5c8ab6878f927a05bc6f36d3239",
+    "statements": 4,
+    "syntax_sha256": "aaa931082e651baa12bf5005ab5776c76f1f1f87dab8fb08d5f9b71e1b5fa0d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-C",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-LOW",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "10"
+                    },
+                    {
+                      "kind": "wred-mode",
+                      "mode": "precedence-based"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
   "iosxe-sdwan-relay6-server-vpn-1": {
     "native_sha256": "ab5ce841f645e876bbe2e84672c7b909242e4dee93578093868e76deccee003c",
     "statements": 4,

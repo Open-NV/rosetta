@@ -1923,5 +1923,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-with-bgp-egress-peer-engineering/configure-the-bgp-link-state-address-family.html",
     "assumption": "NX-OS 10.7 Nexus 9000 BGP Link-State AF example. Controller peer and AS are synthetic. Feature exchange is not verified.",
     "native": "interface Ethernet1/14\n no switchport\n ip address 192.0.2.28/31\n no shutdown\nrouter bgp 64512\n address-family link-state\n neighbor 192.0.2.50\n  remote-as 64513\n  address-family link-state\n"
+  },
+  {
+    "id": "nxos-queue-wred-256",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-WRED-256\n class type queuing c-out-q1\n  random-detect minimum-threshold 256 kbytes maximum-threshold 512 kbytes drop-probability 90"
+  },
+  {
+    "id": "nxos-queue-wred-512",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-WRED-512\n class type queuing c-out-q1\n  random-detect minimum-threshold 512 kbytes maximum-threshold 1024 kbytes drop-probability 100"
+  },
+  {
+    "id": "nxos-queue-wred-64",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-WRED-64\n class type queuing c-out-q1\n  random-detect minimum-threshold 64 packets maximum-threshold 128 packets drop-probability 50"
+  },
+  {
+    "id": "nxos-queue-wred-768",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-WRED-768\n class type queuing c-out-q1\n  random-detect minimum-threshold 768 kbytes maximum-threshold 1536 kbytes drop-probability 75"
+  },
+  {
+    "id": "nxos-queue-wred-1024",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-WRED-1024\n class type queuing c-out-q1\n  random-detect minimum-threshold 1024 kbytes maximum-threshold 2048 kbytes drop-probability 100"
+  },
+  {
+    "id": "nxos-queue-wred-pair",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
+    "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
+    "native": "policy-map type queuing LAB-MULTI\n class type queuing c-out-q1\n  random-detect minimum-threshold 125 kbytes maximum-threshold 250 kbytes drop-probability 20\n class type queuing c-out-q2\n  random-detect minimum-threshold 1 mbytes maximum-threshold 2 mbytes drop-probability 40\n"
   }
 ]

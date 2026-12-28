@@ -6566,6 +6566,112 @@
     "syntax_sha256": "8d86e0c120205e4ecfa089c449bc817079cad879ba746a8a574a8c0db142428a",
     "typed": null
   },
+  "vyos-ring-asymmetric": {
+    "native_sha256": "761ecef80e3f97ea5034a33c23a656c20ba2578bcd2c393127db173238fa115f",
+    "statements": 2,
+    "syntax_sha256": "f5f2629f9733d0e6eca89ff7c26c69ab7458be6497baa1ff91996270be5ae343",
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth3",
+              "rx": 1024,
+              "tx": 256
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ring-high-capacity": {
+    "native_sha256": "e0dd7d03c24344a0db47bde935c4fda1f577fa9ccf5e8e250b526d3381ee3b38",
+    "statements": 2,
+    "syntax_sha256": "b8aabe8f6a098d339f4fcc153b0f7a2442d95525e53ffc91ea6059821226428b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth4",
+              "rx": 4096,
+              "tx": 4096
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ring-rx-only": {
+    "native_sha256": "4b4abf23ee285d01c1d8e06f8b406749fce1fca6cac81a61c212e539bc1c746d",
+    "statements": 1,
+    "syntax_sha256": "1641d2fa6d380db53ee1a04d8633dc87b9f8ac03a8a05a8dc20895d4f5d02784",
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth1",
+              "rx": 256
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ring-tx-only": {
+    "native_sha256": "47bd8c24ac1d40b675e0f45c81ed3af30066f9f8ef70c651e92280ece2250db6",
+    "statements": 1,
+    "syntax_sha256": "c257cb1ae5d6e8167b84c612d6aeed72ea3daf69f5d5590cbb4d9669fe1f1b8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth2",
+              "tx": 512
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-rings-virtio-128": {
+    "native_sha256": "b7fc0fd5a8d23a12a95f1991a8100594c07da284d2686b0c8a6848242489b6fa",
+    "statements": 3,
+    "syntax_sha256": "b1e22db5151771d79e71a7b5a3d9c250f9d0fd8f059ec401d94ca6cf71bd1735",
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth0",
+              "rx": 128,
+              "tx": 128
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.61/32"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-rip-network-auth-and-timers": {
     "native_sha256": "80b1d7ea53f4a7a76c7b96e01beb336bb8ede4bc76908e4ef3df5df076731fd9",
     "statements": 5,

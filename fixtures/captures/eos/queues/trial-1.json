@@ -1,0 +1,125 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-queues-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "queue-3-milliseconds",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   tx-queue 3",
+        "      random-detect ecn delay threshold 33 milliseconds"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "tx-queue 3",
+          "mode": "tx-queue",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "random-detect ecn delay threshold 33 milliseconds",
+          "mode": "tx-queue",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   tx-queue 3",
+        "      random-detect ecn delay threshold 33 milliseconds"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "tx-queue 3",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "queue-4-microseconds",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   tx-queue 4",
+        "      random-detect ecn delay threshold 450 microseconds"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "tx-queue 4",
+          "mode": "tx-queue",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "random-detect ecn delay threshold 450 microseconds",
+          "mode": "tx-queue",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   tx-queue 4",
+        "      random-detect ecn delay threshold 450 microseconds"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "tx-queue 4",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T13:17:39.163909+00:00"
+}

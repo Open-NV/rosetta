@@ -470,7 +470,35 @@
     "native_sha256": "c50e011f6eee2f3edb8c2e2ffa8718232084ea9c61e037900e657470f998cd63",
     "statements": 3,
     "syntax_sha256": "8f0ab172586d2105eb4fca28936937212d3494fc6affd7d48e099776896d0638",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 33,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 3
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-ethernet-oam-symbol-lfs": {
     "native_sha256": "21d5cb3ead90dfbb023e602bae69f1d97622da09f8e6780ac4acc38c3ae64964",

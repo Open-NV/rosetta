@@ -1174,5 +1174,26 @@
     "native": "ethernet evc LAB-BRANCH-24\nethernet evc LAB-BRANCH-27\n",
     "assumption": "Two isolated service names on qualified managed XE. No service instance, maintenance point, Manager preview or service reachability is inferred.",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html"
+  },
+  {
+    "id": "iosxe-sdwan-qos-wred-default",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13",
+    "assumption": "The qualified WAN policy is a cEdge example. Resolve the class in Manager and check the device template preview and effective Ethernet queue before attachment.",
+    "native": "policy-map LAB-WRED-A\n class LAB-LOW\n  bandwidth percent 20\n  random-detect\n"
+  },
+  {
+    "id": "iosxe-sdwan-qos-wred-class-default",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13",
+    "assumption": "The qualified WAN policy is a cEdge example. Resolve the class in Manager and check the device template preview and effective Ethernet queue before attachment.",
+    "native": "policy-map LAB-WRED-B\n class class-default\n  random-detect\n"
+  },
+  {
+    "id": "iosxe-sdwan-qos-wred-precedence",
+    "feature": "buffers-and-wred",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13",
+    "assumption": "The qualified WAN policy is a cEdge example. Resolve the class in Manager and check the device template preview and effective Ethernet queue before attachment.",
+    "native": "policy-map LAB-WRED-C\n class LAB-LOW\n  bandwidth percent 10\n  random-detect precedence-based\n"
   }
 ]

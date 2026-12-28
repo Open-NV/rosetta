@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **151** have primary examples, **101** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **102** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -261,7 +261,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Marking and trust | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1151) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-iosxr-policing) | [Strict 1](../../fixtures/research/iosxr.json#L1158) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Strict 12](../../fixtures/research/iosxr.json#L2089) · [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 1](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 

@@ -220,6 +220,23 @@ module opennv-rosetta {
   }
 
   container device {
+    container dc-queues {
+      presence "Typed Ethernet egress congestion-management settings.";
+      leaf profile { type enumeration { enum eos; } mandatory true; }
+      list interface {
+        min-elements 1;
+        key "name";
+        leaf name { type string; }
+        list queue {
+          min-elements 1;
+          key "id";
+          leaf id { type uint8 { range "0..7"; } }
+          leaf ecn-delay { mandatory true; type uint32 { range "1..4294967"; } }
+          must "ecn-delay-unit != 'milliseconds' or ecn-delay <= 4294";
+          leaf ecn-delay-unit { mandatory true; type enumeration { enum milliseconds; enum microseconds; } }
+        }
+      }
+    }
     container vyos-segment {
       presence "Typed VyOS SR-MPLS, SR-TE segment lists, SRv6 static routes, and TI-LFA.";
       must "profile = 'vyos' and (global-block or local-block or maximum-label-depth or prefix-sid or database-import-protocol or segment-list or srv6-static-route or ti-lfa)";
@@ -3352,6 +3369,11 @@ module opennv-rosetta {
                 enum shape-average;
                 enum shape-percent;
                 enum shape-range;
+                enum wred-mode;
+                enum wred-dscp-threshold;
+                enum wred-dscp-percent;
+                enum queue-limit-dscp-percent;
+                enum wred;
               }
             }
             leaf value { type string; }
@@ -3366,6 +3388,22 @@ module opennv-rosetta {
             leaf conform { type string; }
             leaf exceed { type string; }
             leaf violate { type string; }
+            leaf mode { type enumeration { enum default; enum dscp-based; enum precedence-based; } }
+            list dscp-entry {
+              key "value";
+              ordered-by user;
+              leaf value { type string; }
+              leaf minimum { type uint32 { range "0..2097151"; } }
+              leaf minimum-unit { type enumeration { enum packets; enum bytes; enum gbytes; enum kbytes; enum mbytes; enum ms; enum us; } }
+              leaf maximum { type uint32 { range "1..2097151"; } }
+              leaf maximum-unit { type enumeration { enum packets; enum bytes; enum gbytes; enum kbytes; enum mbytes; enum ms; enum us; } }
+              leaf percent { type uint8 { range "1..100"; } units percent; }
+            }
+            must "(kind = 'wred-dscp-threshold' and dscp-entry) or (kind = 'wred-dscp-percent' and dscp-entry) or (kind = 'queue-limit-dscp-percent' and dscp-entry) or (kind != 'wred-dscp-threshold' and kind != 'wred-dscp-percent' and kind != 'queue-limit-dscp-percent' and not(dscp-entry))";
+            leaf nx-minimum { type uint32 { range "1..52428800"; } }
+            leaf nx-maximum { type uint32 { range "2..52428800"; } }
+            leaf nx-unit { type enumeration { enum packets; enum bytes; enum kbytes; enum mbytes; } }
+            leaf nx-drop-probability { type uint8 { range "1..100"; } }
           }
         }
       }
@@ -3384,6 +3422,18 @@ module opennv-rosetta {
         leaf trust { type enumeration { enum cos; enum dscp; } }
         leaf shape-rate-kbps { type uint32; }
       }
+    }
+    container edge-queues {
+      presence "Profile-bound Ethernet ring settings.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list vyos-ring-buffer {
+        key "interface";
+        leaf interface { type string { pattern 'eth[0-9]+(\.[0-9]+)?'; } }
+        leaf rx { type uint32 { range "80..16384"; } }
+        leaf tx { type uint32 { range "80..16384"; } }
+        must "rx or tx";
+      }
+      must "profile = 'vyos' and vyos-ring-buffer";
     }
     container pfc {
       presence "Ethernet Priority Flow Control settings are configured.";

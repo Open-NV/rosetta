@@ -10,8 +10,10 @@ from . import (
     cisco_ptp,
     cisco_trustsec,
     console,
+    dc_queues,
     dhcp_scopes,
     dns,
+    edge_queues,
     eos_ptp,
     eos_segment,
     eos_vxlan,
@@ -116,6 +118,7 @@ FEATURES = {
     "ethernet-oam": ethernet_oam,
     "ethernet-services": ethernet_services,
     "pbr-policy": pbr_policy,
+    "dc-queues": dc_queues,
     "qos": qos,
     "active-probes": active_probes,
     "console": console,
@@ -135,6 +138,7 @@ FEATURES = {
     "vyos-management": vyos_management,
     "vyos-nat": vyos_nat,
     "vyos-qos": vyos_qos,
+    "edge-queues": edge_queues,
     "vyos-segment": vyos_segment,
     "vyos-vpn": vyos_vpn,
     "xr-evpn": xr_evpn,
@@ -234,6 +238,7 @@ EMBEDDED = (
     "xr-mirroring",
     "cisco-nve",
     "eos-vxlan",
+    "dc-queues",
 )
 
 

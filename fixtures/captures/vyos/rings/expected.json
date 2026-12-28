@@ -1,0 +1,27 @@
+{
+  "opennv-rosetta:device": {
+    "edge-queues": {
+      "profile": "vyos",
+      "vyos-ring-buffer": [
+        {
+          "interface": "eth0",
+          "rx": 128,
+          "tx": 128
+        }
+      ]
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "192.0.2.61/32"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import getpass
+import hashlib
 import os
 import shutil
 import signal
@@ -25,6 +26,7 @@ def main() -> int:
         "policy",
         "ospfv3",
         "bgpcontrols",
+        "rings",
         "segment",
         "igp",
         "multicast",
@@ -86,6 +88,7 @@ def main() -> int:
             "policy",
             "ospfv3",
             "bgpcontrols",
+            "rings",
             "segment",
             "igp",
             "multicast",
@@ -174,7 +177,15 @@ def main() -> int:
                 candidate = Path(__file__).parent / "pbr/candidate.set"
             elif config_phase == "edge-services":
                 candidate = Path(__file__).parent / "edge-services/candidate.set"
-            elif config_phase in {"mgmt", "nat64", "cgnat", "filter", "ipsec", "bgppolicy"}:
+            elif config_phase in {
+                "rings",
+                "mgmt",
+                "nat64",
+                "cgnat",
+                "filter",
+                "ipsec",
+                "bgppolicy",
+            }:
                 candidate = Path(__file__).parent / config_phase / "candidate.set"
             elif config_phase == "fabric":
                 candidate = (
@@ -192,6 +203,12 @@ def main() -> int:
                     / config_phase
                     / "candidate.set"
                 )
+            if (
+                config_phase == "rings"
+                and hashlib.sha256(candidate.read_bytes()).hexdigest()
+                != "b7fc0fd5a8d23a12a95f1991a8100594c07da284d2686b0c8a6848242489b6fa"
+            ):
+                raise ValueError("Unexpected ring buffer input")
             if config_phase == "segment":
                 subprocess.run(
                     [

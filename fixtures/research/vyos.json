@@ -1958,5 +1958,40 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html",
     "assumption": "A passive IS-IS Ethernet interface holds the synthetic /32. The release validator requires an IS-IS interface and an index that fits the configured SRGB. No adjacency or label installation is assumed.",
     "native": "set interfaces ethernet eth0 address '192.0.2.60/32'\nset protocols isis interface eth0 passive\nset protocols isis net '49.0001.1920.0200.2010.00'\nset protocols isis segment-routing global-block low-label-value '16000'\nset protocols isis segment-routing global-block high-label-value '23999'\nset protocols isis segment-routing maximum-label-depth '8'\nset protocols isis segment-routing prefix '192.0.2.60/32' index value '60'\n"
+  },
+  {
+    "id": "vyos-rings-virtio-128",
+    "feature": "buffers-and-wred",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The Ethernet driver controls ring limits. Compare the live RX and TX counts with ethtool before and after commit. The virtual trial covered eth0 at 128 descriptors in each direction only.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.61/32'\nset interfaces ethernet eth0 ring-buffer rx '128'\nset interfaces ethernet eth0 ring-buffer tx '128'\n"
+  },
+  {
+    "id": "vyos-ring-rx-only",
+    "feature": "buffers-and-wred",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The Ethernet driver controls ring limits. Compare the live RX and TX counts with ethtool before and after commit. The virtual trial covered eth0 at 128 descriptors in each direction only.",
+    "native": "set interfaces ethernet eth1 ring-buffer rx 256\n"
+  },
+  {
+    "id": "vyos-ring-tx-only",
+    "feature": "buffers-and-wred",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The Ethernet driver controls ring limits. Compare the live RX and TX counts with ethtool before and after commit. The virtual trial covered eth0 at 128 descriptors in each direction only.",
+    "native": "set interfaces ethernet eth2 ring-buffer tx 512\n"
+  },
+  {
+    "id": "vyos-ring-asymmetric",
+    "feature": "buffers-and-wred",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The Ethernet driver controls ring limits. Compare the live RX and TX counts with ethtool before and after commit. The virtual trial covered eth0 at 128 descriptors in each direction only.",
+    "native": "set interfaces ethernet eth3 ring-buffer rx 1024\nset interfaces ethernet eth3 ring-buffer tx 256\n"
+  },
+  {
+    "id": "vyos-ring-high-capacity",
+    "feature": "buffers-and-wred",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The Ethernet driver controls ring limits. Compare the live RX and TX counts with ethtool before and after commit. The virtual trial covered eth0 at 128 descriptors in each direction only.",
+    "native": "set interfaces ethernet eth4 ring-buffer rx 4096\nset interfaces ethernet eth4 ring-buffer tx 4096\n"
   }
 ]

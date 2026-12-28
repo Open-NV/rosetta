@@ -2170,3 +2170,43 @@ sonic-passwh-history-max|Local users and RBAC
 sonic-passwh-complexity-selective|Local users and RBAC
 sonic-passwh-disabled|Local users and RBAC
 sonic-passwh-expiration-max|Local users and RBAC
+eos-queue-ecn-delay-q3-10ms|Buffers and WRED
+eos-queue-ecn-delay-q2-20ms|Buffers and WRED
+eos-queue-ecn-delay-q4-25ms|Buffers and WRED
+eos-queue-ecn-delay-q5-50ms|Buffers and WRED
+eos-queue-ecn-delay-q6-100ms|Buffers and WRED
+eos-queue-ecn-delay-mixed-units-one-port|Buffers and WRED
+ios-qos-wred-default|Buffers and WRED
+ios-qos-wred-dscp|Buffers and WRED
+ios-qos-wred-precedence|Buffers and WRED
+iosxe-qos-wred-dscp-mode|Buffers and WRED
+iosxe-qos-wred-af11-threshold|Buffers and WRED
+iosxe-qos-wred-ef-threshold|Buffers and WRED
+iosxe-qos-dscp-queue-limit|Buffers and WRED
+iosxe-wred-two-dscp-thresholds|Buffers and WRED
+iosxe-sdwan-qos-wred-default|Buffers and WRED
+iosxe-sdwan-qos-wred-class-default|Buffers and WRED
+iosxe-sdwan-qos-wred-precedence|Buffers and WRED
+iosxr-wred-dscp-default|Buffers and WRED
+iosxr-wred-dscp-af11|Buffers and WRED
+iosxr-wred-dscp-ef|Buffers and WRED
+iosxr-wred-dscp-byte-thresholds|Buffers and WRED
+iosxr-wred-dscp-high-mark|Buffers and WRED
+iosxr-wred-default-units|Buffers and WRED
+iosxr-wred-three-dscp-values|Buffers and WRED
+iosxr-wred-microseconds|Buffers and WRED
+iosxr-wred-milliseconds|Buffers and WRED
+iosxr-wred-kilobytes|Buffers and WRED
+iosxr-wred-megabytes|Buffers and WRED
+iosxr-wred-gigabytes|Buffers and WRED
+nxos-queue-wred-256|Buffers and WRED
+nxos-queue-wred-512|Buffers and WRED
+nxos-queue-wred-64|Buffers and WRED
+nxos-queue-wred-768|Buffers and WRED
+nxos-queue-wred-1024|Buffers and WRED
+nxos-queue-wred-pair|Buffers and WRED
+vyos-rings-virtio-128|Buffers and WRED
+vyos-ring-rx-only|Buffers and WRED
+vyos-ring-tx-only|Buffers and WRED
+vyos-ring-asymmetric|Buffers and WRED
+vyos-ring-high-capacity|Buffers and WRED

@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **118** have strict offline cases and **75** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **119** have strict offline cases and **76** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -261,7 +261,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Marking and trust | V | [local-readback 630](#source-630) · [local-readback 644](#source-644) · [local-software-forwarding 645](#source-645) | — | [Strict 7](../../fixtures/research/vyos.json#L906) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | V | [local-mismatch 670](#source-670) · [local-mismatch 672](#source-672) · [local-readback 673](#source-673) | — | [Strict 3](../../fixtures/research/vyos.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | V | [local-mismatch 670](#source-670) · [local-readback 671](#source-671) · [local-readback 673](#source-673) | [Path](../schema/search.md#match-vyos-shaping-and-scheduling) | [Strict 5](../../fixtures/research/vyos.json#L1760) · [Inspect 2](../../fixtures/research/vyos.json#L633) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | P | — | [Path](../schema/search.md#match-vyos-buffers-and-wred) | [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Buffers and WRED | P | [local-readback 717](#source-717) · [local-readback 718](#source-718) | [Path](../schema/search.md#match-vyos-buffers-and-wred) | [Strict 5](../../fixtures/research/vyos.json#L1963) · [Plan 1](../../fixtures/hardware/vyos.json#L12) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | ? | — | — | — | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | - | — | — | — | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
@@ -812,3 +812,15 @@ All 15 statements matched independently by port. The guest reported cake, sfq, p
 **local-readback** · [VyOS rolling 2026.12.24-0014 segment routing](../../fixtures/captures/vyos/segment/provenance.json)
 
 Seven statements committed and matched on passive Ethernet, including a NET, SRGB, maximum label depth and a Prefix-SID index. No adjacency, label programming or forwarding was checked.
+
+### Source 717
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 rings trial 1](../../fixtures/captures/vyos/rings/trial-1.json)
+
+The initial sanitizer stopped on an unchanged factory hostname. Replaying the same isolated guest record confirmed both virtual Ethernet rings changed from 256 to 128. No traffic or physical NIC test.
+
+### Source 718
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 rings trial 2](../../fixtures/captures/vyos/rings/trial-2.json)
+
+A second guest matched the Ethernet address and both ring settings. Independent ethtool queries showed 256 before and 128 after on both RX and TX. No ASIC buffer, WRED or traffic test.

@@ -343,7 +343,37 @@
     "native_sha256": "11a5ba67fd46cda9ba3afc93df09d1852eb17a5158f43dc0ab7f3bef53871714",
     "statements": 4,
     "syntax_sha256": "9d5da02d5da5148bd58c25a77c7fd6f7348879a196f87aa0606255d77871d467",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-EDGE-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-LOW",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "20"
+                    },
+                    {
+                      "kind": "wred-mode",
+                      "mode": "default"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-console-idle": {
     "native_sha256": "419182057ec2359ad2d49e1e09752808687f4398332e11fa298a1b490c0db131",

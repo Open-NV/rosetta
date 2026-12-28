@@ -374,6 +374,9 @@ MODES = {
     "patch-lab": r"\(config-patch-LABPATCH\)#",
     "mpls-ldp": r"\(config-mpls-ldp\)#",
     "global": r"\(config\)#",
+    "tx-queue-3": r"\(config-if-Et1-(?:txq|tx-queue)-?3\)#",
+    "tx-queue-4": r"\(config-if-Et1-(?:txq|tx-queue)-?4\)#",
+    "tx-queue": r"\(config-if-Et1-txq-[0-7]\)#",
     "interface": r"\(config-if-[^)]*\)#",
     "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
     "route-map": r"\(config-route-map-[^)]*\)#",
@@ -556,6 +559,12 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-queues-v3":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("queues-v3.json")
+    elif case_set_id == "eos-queues-v2":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("queues-v2.json")
+    elif case_set_id == "eos-queues-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("queues-v1.json")
     elif case_set_id == "eos-segment-v3":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("segment-v3.json")
     elif case_set_id == "eos-segment-v2":
@@ -863,6 +872,18 @@ class CampaignCli:
                         if family == "global_config":
                             raise StepError("cli_rejected", reason, family, has_target)
                         raise StepError("unexpected_prompt", None, family, has_target)
+                    if (
+                        mode in {"tx-queue-3", "tx-queue-4"}
+                        and command == f"tx-queue {mode[-1]}"
+                        and prompt.rstrip() == self.hostname + "(config-if-Et1)#"
+                    ):
+                        if reason == "unavailable_command" and attempt < retries:
+                            wait = min(retry_delay, max(0, self.deadline - time.monotonic()))
+                            if wait <= 0:
+                                raise StepError("deadline_expired")
+                            time.sleep(wait)
+                            continue
+                        raise StepError("cli_rejected", reason)
                     if mode in {"patch-lab", "fabric-af"}:
                         raise StepError("unexpected_prompt", reason)
                     raise StepError("unexpected_prompt")
@@ -973,6 +994,9 @@ def run_campaign(
             "eos-dhcpv6-server-v1",
             "eos-segment-v1",
             "eos-segment-v2",
+            "eos-queues-v3",
+            "eos-queues-v2",
+            "eos-queues-v1",
             "eos-segment-v3",
             "eos-carrier-v1",
             "eos-dhcpv6-server-v2",

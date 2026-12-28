@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **127** have strict offline cases and **16** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **128** have strict offline cases and **16** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -261,7 +261,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Marking and trust | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L906) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-iosxe-policing) | [Strict 1](../../fixtures/research/iosxe.json#L913) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxe-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxe.json#L920) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe-buffers-and-wred) | [Plan 2](../../fixtures/hardware/iosxe.json#L48) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxe-buffers-and-wred) | [Strict 5](../../fixtures/research/iosxe.json#L2075) · [Plan 2](../../fixtures/hardware/iosxe.json#L48) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L165) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/iosxe.json#L147) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 

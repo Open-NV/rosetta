@@ -58,7 +58,7 @@ case "${1:-basic}" in
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/edge-services/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-edge-services/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
-    mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
+    rings|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
         export PYTHONPATH="$rosetta_root"
         launcher_python="$rosetta_root/.venv/bin/python"
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/$1/candidate.set"
@@ -133,7 +133,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|segment|igp|multicast|discovery|wan|links|bond|failover|qos|qinq|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|dhcp-lease|dns-probe|rip|rip-tagged]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|rings|segment|igp|multicast|discovery|wan|links|bond|failover|qos|qinq|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|dhcp-lease|dns-probe|rip|rip-tagged]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab

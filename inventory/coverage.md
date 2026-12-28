@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [244](../fixtures/research/ios.json) | 209 | 0 | 136 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [296](../fixtures/research/iosxe.json) | 241 | 0 | 149 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [168](../fixtures/research/iosxe_sdwan.json) | 147 | 0 | 83 |
-| nxos | [172](../fixtures/typed/nxos.json) | [275](../fixtures/research/nxos.json) | 229 | 0 | 137 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [298](../fixtures/research/iosxr.json) | 215 | 35 | 127 |
-| eos | [160](../fixtures/typed/eos.json) | [253](../fixtures/research/eos.json) | 214 | 0 | 144 |
+| ios | [179](../fixtures/typed/ios.json) | [247](../fixtures/research/ios.json) | 212 | 0 | 137 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [301](../fixtures/research/iosxe.json) | 246 | 0 | 150 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [171](../fixtures/research/iosxe_sdwan.json) | 150 | 0 | 84 |
+| nxos | [172](../fixtures/typed/nxos.json) | [281](../fixtures/research/nxos.json) | 236 | 0 | 137 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [310](../fixtures/research/iosxr.json) | 227 | 35 | 128 |
+| eos | [160](../fixtures/typed/eos.json) | [259](../fixtures/research/eos.json) | 221 | 0 | 144 |
 | sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
-| vyos | [147](../fixtures/typed/vyos.json) | [280](../fixtures/research/vyos.json) | 242 | 0 | 145 |
+| vyos | [147](../fixtures/typed/vyos.json) | [285](../fixtures/research/vyos.json) | 247 | 0 | 146 |
 
 ## ios
 
@@ -263,6 +263,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-te-explicit-loose-hop | mpls-rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/12-4t/mp-te-path-setup-12-4t-book/mp-te-interarea-tun.pdf#page=18) |
 | ios-te-explicit-multi-hop | mpls-rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/12-4t/mp-te-path-setup-12-4t-book/mp-te-interarea-tun.pdf#page=18) |
 | ios-te-rsvp-tunnel-explicit | mpls-rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/12-4t/mp-te-path-setup-12-4t-book/mp-te-interarea-tun.pdf#page=18) |
+| ios-qos-wred-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
+| ios-qos-wred-dscp | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
+| ios-qos-wred-precedence | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
 
 ## iosxe
 
@@ -564,6 +567,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-link-state-min-boundary | link-state | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
 | iosxe-link-state-max-boundary | link-state | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
 | iosxe-link-state-two-sources | link-state | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
+| iosxe-qos-wred-dscp-mode | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
+| iosxe-qos-wred-af11-threshold | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
+| iosxe-qos-wred-ef-threshold | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
+| iosxe-qos-dscp-queue-limit | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
+| iosxe-wred-two-dscp-thresholds | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html) |
 
 ## iosxe_sdwan
 
@@ -737,6 +745,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-capture-filter-v6-host-bidirectional | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187) |
 | iosxe-sdwan-capture-filter-v6-ingress | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book.pdf#page=187) |
 | iosxe-sdwan-evc-two-names | named-ethernet-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html) |
+| iosxe-sdwan-qos-wred-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
+| iosxe-sdwan-qos-wred-class-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
+| iosxe-sdwan-qos-wred-precedence | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
 
 ## nxos
 
@@ -840,7 +851,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-qos-policing | policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-policing/policing-configurations.html) |
 | nxos-qos-shaping-scheduling | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/configuration-examples-for-queuing-and-scheduling.html) |
 | nxos-qos-lossless | lossless-ethernet | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-network-qos/network-qos-policy-configurations.html) |
-| nxos-qos-wred | buffers-and-wred | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-qos-wred | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 | nxos-management-mgmt0-vrf | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-103x/m-configuring-segment-routing.pdf#page=13) |
 | nxos-console-line-timeout | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/fundamentals/cisco-nexus-9000-nx-os-fundamentals-configuration-guide-102x/m-configuring-terninal-settings.html) |
 | nxos-rbac-bgp-reader | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/92x/security/configuration/guide/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x/b-cisco-nexus-9000-nx-os-security-configuration-guide-92x_chapter_01000.html) |
@@ -1017,6 +1028,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-srgb-srte-policy | segment-routing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html) |
 | nxos-srte-pcep-ondemand | segment-routing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/ospf-segment-routing-configuration/segment-routing-for-traffic-engineering-configurations.html) |
 | nxos-bgp-link-state-peer | link-state | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/segment-routing-with-bgp-egress-peer-engineering/configure-the-bgp-link-state-address-family.html) |
+| nxos-queue-wred-256 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-queue-wred-512 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-queue-wred-64 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-queue-wred-768 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-queue-wred-1024 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-queue-wred-pair | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 
 ## iosxr
 
@@ -1320,6 +1337,18 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ospf-lfa-area10-b | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196) |
 | iosxr-ospf-lfa-multiple-links | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196) |
 | iosxr-ospf-lfa-second-process | igp-fast-reroute | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/78x/b-routing-cg-cisco8000-78x.pdf#page=196) |
+| iosxr-wred-dscp-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-dscp-af11 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-dscp-ef | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-dscp-byte-thresholds | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-dscp-high-mark | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-default-units | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-three-dscp-values | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-microseconds | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-milliseconds | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-kilobytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-megabytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-wred-gigabytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
 
 ## eos
 
@@ -1412,7 +1441,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-qos-trust | marking-and-trust | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-police | policing | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-port-shaping | shaping-and-scheduling | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
-| eos-qos-queue-shaping | buffers-and-wred | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-qos-queue-shaping | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-qos-pfc | lossless-ethernet | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control) |
 | eos-management-vrf-http-api | management-vrf | Typed | [Source](https://anta.arista.com/v1.11.0/getting-started/) |
 | eos-console-ssh-idle-timeout | console-and-vty | Typed | [Source](https://www.arista.com/en/um-eos/eos-connection-management) |
@@ -1578,6 +1607,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-core-srte-v6-peer | sr-te | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-core-srte-multipath | sr-te | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
 | eos-core-srte-repeat-label | sr-te | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
+| eos-queue-ecn-delay-q3-10ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-queue-ecn-delay-q2-20ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-queue-ecn-delay-q4-25ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-queue-ecn-delay-q5-50ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-queue-ecn-delay-q6-100ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-queue-ecn-delay-mixed-units-one-port | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 
 ## sonic
 
@@ -2225,3 +2260,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ls-source | link-state | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/isis/protocol-common-config.xml.i#L52-L64) |
 | vyos-ls-isis-to-bgp | link-state | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/isis/protocol-common-config.xml.i#L52-L64) |
 | vyos-sr-passive-ethernet-prefix | sr-mpls | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/segment-routing.html) |
+| vyos-rings-virtio-128 | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-ring-rx-only | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-ring-tx-only | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-ring-asymmetric | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-ring-high-capacity | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |

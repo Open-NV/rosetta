@@ -80,7 +80,20 @@
     "native_sha256": "15655e5ffebe71c029358a9635c168bfa8e16fdb5a55f7ec36722a6980af0419",
     "statements": 2,
     "syntax_sha256": "0350173e8ec86d0d006f07f1986d08d33494dd0d4abe9ac5601c005e3a21c654",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "edge-queues": {
+          "profile": "vyos",
+          "vyos-ring-buffer": [
+            {
+              "interface": "eth0",
+              "rx": 2048,
+              "tx": 2048
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ethernet-switchdev-mode": {
     "native_sha256": "5bbc3cef0942d71148d2963b7f325a9b8722bca964737e7f5e21b265dd6a3f52",

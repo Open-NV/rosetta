@@ -1,0 +1,71 @@
+{
+  "case_set_id": "eos-queues-v3",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "tx-queue 3",
+    "tx-queue 4",
+    "random-detect ecn delay threshold"
+  ],
+  "cases": [
+    {
+      "id": "queue-3-milliseconds",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Probe one detached port and one transmit queue. Check the full interface and queue ancestry. A persisted delay does not establish ASIC support, latency or marking. Retry the queue selector only on an explicit unavailable response in the original Ethernet context.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "tx-queue 3",
+          "mode": "tx-queue-3",
+          "retries": 5,
+          "retry_delay": 15
+        },
+        {
+          "command": "random-detect ecn delay threshold 33 milliseconds",
+          "mode": "tx-queue-3"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   tx-queue 3",
+        "      random-detect ecn delay threshold 33 milliseconds"
+      ]
+    },
+    {
+      "id": "queue-4-microseconds",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Probe one detached port and one transmit queue. Check the full interface and queue ancestry. A persisted delay does not establish ASIC support, latency or marking. Retry the queue selector only on an explicit unavailable response in the original Ethernet context.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "tx-queue 4",
+          "mode": "tx-queue-4",
+          "retries": 5,
+          "retry_delay": 15
+        },
+        {
+          "command": "random-detect ecn delay threshold 450 microseconds",
+          "mode": "tx-queue-4"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   tx-queue 4",
+        "      random-detect ecn delay threshold 450 microseconds"
+      ]
+    }
+  ]
+}

@@ -170,7 +170,7 @@ ios,QoS,Classification,P,IOSv (caveat),6,,ios-qos-class,,,
 ios,QoS,Marking and trust,P,,,,ios-qos-mark,,,
 ios,QoS,Policing,P,,,,ios-qos-police,,,
 ios,QoS,Shaping and scheduling,P,,,,ios-qos-shape,,,ios-3750x-egress-queue-shape
-ios,QoS,Buffers and WRED,H,,,,,,,ios-egress-dscp-wred
+ios,QoS,Buffers and WRED,H,,,,ios-qos-wred-default ios-qos-wred-dscp ios-qos-wred-precedence,,,ios-egress-dscp-wred
 ios,QoS,Lossless Ethernet,?,,,,,,,
 ios,QoS,TCAM and hardware profiles,H,,,,,,,ios-3750x-sdm-access-profile
 ios,SD-WAN,Mode and onboarding,-,,,,,,,
@@ -378,7 +378,7 @@ iosxe,QoS,Classification,P,,,,iosxe-qos-class-map iosxe-qos-classification,,,
 iosxe,QoS,Marking and trust,P,,,,iosxe-qos-marking,,,
 iosxe,QoS,Policing,P,,,,iosxe-qos-policing,,,
 iosxe,QoS,Shaping and scheduling,P,,,,iosxe-qos-shaping,,,
-iosxe,QoS,Buffers and WRED,H,,,,,,,iosxe-c9300-egress-queue-view iosxe-lab-c9300-wred-policy
+iosxe,QoS,Buffers and WRED,H,,,,iosxe-qos-dscp-queue-limit iosxe-qos-wred-af11-threshold iosxe-qos-wred-dscp-mode iosxe-qos-wred-ef-threshold iosxe-wred-two-dscp-thresholds,,,iosxe-c9300-egress-queue-view iosxe-lab-c9300-wred-policy
 iosxe,QoS,Lossless Ethernet,H,,,,,,,iosxe-c9500-receive-pause
 iosxe,QoS,TCAM and hardware profiles,H,,,,,,,iosxe-c9500-sdm-core
 iosxe,SD-WAN,Mode and onboarding,-,,,,,,,
@@ -586,7 +586,7 @@ iosxe_sdwan,QoS,Classification,C,cEdge qualified CLI guide (documented),124,,ios
 iosxe_sdwan,QoS,Marking and trust,C,cEdge qualified CLI guide (documented),178,,iosxe-sdwan-dot1q-cos,,,
 iosxe_sdwan,QoS,Policing,C,cEdge qualified CLI guide (documented),180,,,,,iosxe-sdwan-sdwan-police
 iosxe_sdwan,QoS,Shaping and scheduling,C,cEdge qualified CLI guide (documented),179,,,,,iosxe-sdwan-qos-scheduling
-iosxe_sdwan,QoS,Buffers and WRED,H,cEdge qualified CLI guide (documented),181,,,,,iosxe-sdwan-class-wred
+iosxe_sdwan,QoS,Buffers and WRED,H,cEdge qualified CLI guide (documented),181,,iosxe-sdwan-qos-wred-class-default iosxe-sdwan-qos-wred-default iosxe-sdwan-qos-wred-precedence,,,iosxe-sdwan-class-wred
 iosxe_sdwan,QoS,Lossless Ethernet,?,,,,,,,
 iosxe_sdwan,QoS,TCAM and hardware profiles,?,,,,,,,
 iosxe_sdwan,SD-WAN,Mode and onboarding,C,,,system-identity system-validator-192-0-2-1 system-validator-validator-lab-example,iosxe-sdwan-system-identity,,,iosxe-sdwan-c8200-system-identity
@@ -794,7 +794,7 @@ nxos,QoS,Classification,P,,,,nxos-qos-classification,,,
 nxos,QoS,Marking and trust,P,,,,nxos-qos-marking,,,
 nxos,QoS,Policing,P,,,,nxos-qos-policing,,,
 nxos,QoS,Shaping and scheduling,P,,,,nxos-qos-shaping-scheduling,,,
-nxos,QoS,Buffers and WRED,H,,,,,,nxos-qos-wred,nxos-n9k-wred-queue-policy
+nxos,QoS,Buffers and WRED,H,,,,nxos-qos-wred nxos-queue-wred-1024 nxos-queue-wred-256 nxos-queue-wred-512 nxos-queue-wred-64 nxos-queue-wred-768 nxos-queue-wred-pair,,,nxos-n9k-wred-queue-policy
 nxos,QoS,Lossless Ethernet,H,,,,,,nxos-qos-lossless,nxos-n9k-pfc-dcbx-auto nxos-n9k-pfc-on
 nxos,QoS,TCAM and hardware profiles,H,,,,,,,nxos-n9k-tcam-egress-racl
 nxos,SD-WAN,Mode and onboarding,-,,,,,,,
@@ -1002,7 +1002,7 @@ iosxr,QoS,Classification,P,,,,,iosxr-qos-policy-map,,
 iosxr,QoS,Marking and trust,P,,,,iosxr-qos-marking-class-policy,,,
 iosxr,QoS,Policing,P,,,,iosxr-qos-police-policy,,,
 iosxr,QoS,Shaping and scheduling,P,,,,iosxr-qos-egress-shape-policy-map,,,
-iosxr,QoS,Buffers and WRED,H,,,,,,,iosxr-asr9k-dscp-thresholds
+iosxr,QoS,Buffers and WRED,H,,,,iosxr-wred-default-units iosxr-wred-dscp-af11 iosxr-wred-dscp-byte-thresholds iosxr-wred-dscp-default iosxr-wred-dscp-ef iosxr-wred-dscp-high-mark iosxr-wred-gigabytes iosxr-wred-kilobytes iosxr-wred-megabytes iosxr-wred-microseconds iosxr-wred-milliseconds iosxr-wred-three-dscp-values,,,iosxr-asr9k-dscp-thresholds
 iosxr,QoS,Lossless Ethernet,H,,,,,,,iosxr-cisco8000-pfc iosxr-ncs5500-pfc-100g-interface
 iosxr,QoS,TCAM and hardware profiles,H,,,,,,,iosxr-ncs5500-tcam-ipv4-qualifiers
 iosxr,SD-WAN,Mode and onboarding,-,,,,,,,
@@ -1210,7 +1210,7 @@ eos,QoS,Classification,P,cEOSarm-lab 4.35.8M compatibility trial 1 (local-incomp
 eos,QoS,Marking and trust,P,cEOSarm-lab 4.35.8M services trial 1 (local-readback) / cEOSarm-lab 4.35.8M compatibility trial 1 (local-incomplete) / cEOSarm-lab 4.35.8M compatibility trial 2 (local-incomplete) / cEOSarm-lab 4.35.8M compatibility trial 3 (local-incomplete) / cEOSarm-lab 4.35.8M compatibility trial 4 (local-readback),416 420 422 424 425,,eos-qos-trust eos-qos-trust-dscp,,,
 eos,QoS,Policing,P,,,,eos-qos-police,,,
 eos,QoS,Shaping and scheduling,P,cEOSarm-lab 4.35.8M services trial 1 (local-readback),416,,eos-qos-port-shaping,,,
-eos,QoS,Buffers and WRED,H,,,,,,eos-qos-queue-shaping,eos-hw-egress-queue-ecn-delay-threshold
+eos,QoS,Buffers and WRED,H,cEOSarm 4.35.8M queue trial 1 (local-mismatch) / cEOSarm 4.35.8M queue trial 2 (local-rejection) / cEOSarm 4.35.8M queue trial 3 (local-rejection),714 715 716,,eos-qos-queue-shaping eos-queue-ecn-delay-mixed-units-one-port eos-queue-ecn-delay-q2-20ms eos-queue-ecn-delay-q3-10ms eos-queue-ecn-delay-q4-25ms eos-queue-ecn-delay-q5-50ms eos-queue-ecn-delay-q6-100ms,,,eos-hw-egress-queue-ecn-delay-threshold
 eos,QoS,Lossless Ethernet,H,,,,,,eos-qos-pfc,eos-7050-pfc-priority eos-dcs7050-pfc-priority5
 eos,QoS,TCAM and hardware profiles,H,,,,,,,eos-7280-tcam-copy eos-hw-tcam-ifp-alert-threshold
 eos,SD-WAN,Mode and onboarding,-,,,,,,,
@@ -1626,7 +1626,7 @@ vyos,QoS,Classification,V,Rolling 2026.12.24-0014 QoS trial 1 (local-mismatch) /
 vyos,QoS,Marking and trust,V,VyOS rolling 2026.12.24-0014 firewall trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 forwarding trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 forwarding trial 1 (local-software-forwarding),630 644 645,,vyos-firewall-v4-mark-tcp vyos-firewall-v4-mark-udp vyos-firewall-v4-mark-zero vyos-firewall-v6-mark-tcp vyos-firewall-v6-mark-udp vyos-firewall-v6-mark-zero vyos-more-qos-mark-dscp,,,
 vyos,QoS,Policing,V,Rolling 2026.12.24-0014 QoS trial 1 (local-mismatch) / Rolling 2026.12.24-0014 QoS trial 2 (local-mismatch) / Rolling 2026.12.24-0014 QoS trial 3 (local-readback),670 672 673,,vyos-more-qos-limiter vyos-qos-limiter-dscp vyos-qos-limiter-single-attachment,,,
 vyos,QoS,Shaping and scheduling,V,Rolling 2026.12.24-0014 QoS trial 1 (local-mismatch) / Rolling 2026.12.24-0014 QoS trial 2 (local-readback) / Rolling 2026.12.24-0014 QoS trial 3 (local-readback),670 671 673,,vyos-qos-cake-percentage vyos-qos-cake-single-attachment vyos-qos-fair-limits vyos-qos-fair-single-attachment vyos-qos-four-policy-interfaces,,vyos-qos-cake-fq-policy vyos-qos-fair-queue-policy,
-vyos,QoS,Buffers and WRED,P,,,,,,,vyos-ethernet-ring-buffers
+vyos,QoS,Buffers and WRED,P,VyOS rolling 2026.12.24-0014 rings trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 rings trial 2 (local-readback),717 718,,vyos-ring-asymmetric vyos-ring-high-capacity vyos-ring-rx-only vyos-ring-tx-only vyos-rings-virtio-128,,,vyos-ethernet-ring-buffers
 vyos,QoS,Lossless Ethernet,?,,,,,,,
 vyos,QoS,TCAM and hardware profiles,-,,,,,,,
 vyos,SD-WAN,Mode and onboarding,-,,,,,,,

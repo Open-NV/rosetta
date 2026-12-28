@@ -222,7 +222,66 @@ def _police_action(platform: str, line: str) -> dict | None:
 def _action(platform: str, line: str) -> dict | None:
     if action := _police_action(platform, line):
         return action
+    if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        if line == "random-detect":
+            return {"kind": "wred-mode", "mode": "default"}
+        if line in {"random-detect dscp-based", "random-detect precedence-based"}:
+            return {"kind": "wred-mode", "mode": line.split()[-1]}
+        match = re.fullmatch(r"random-detect dscp (\S+) percent ([0-9]+) ([0-9]+)", line)
+        if match and platform == "iosxe":
+            value = match[1].lower()
+            if value not in DSCP_NAMES:
+                value = str(_uint(value, 0, 63, label="WRED DSCP"))
+            minimum = _uint(match[2], 1, 100, label="WRED minimum percent")
+            maximum = _uint(match[3], 1, 100, label="WRED maximum percent")
+            if minimum > maximum:
+                raise ConfigError("WRED minimum exceeds maximum")
+            return {
+                "kind": "wred-dscp-percent",
+                "dscp-entry": [{"value": value, "minimum": minimum, "maximum": maximum}],
+            }
+        match = re.fullmatch(r"queue-limit dscp (\S+) percent ([0-9]+)", line)
+        if match and platform == "iosxe":
+            value = match[1].lower()
+            if value not in DSCP_NAMES:
+                value = str(_uint(value, 0, 63, label="queue-limit DSCP"))
+            return {
+                "kind": "queue-limit-dscp-percent",
+                "dscp-entry": [
+                    {
+                        "value": value,
+                        "percent": _uint(match[2], 1, 100, label="queue-limit percent"),
+                    }
+                ],
+            }
     if platform == "iosxr":
+        m = re.fullmatch(
+            r"random-detect dscp (\S+) ([0-9]+)(?: (bytes|gbytes|kbytes|mbytes|ms|packets|us))? "
+            r"([0-9]+)(?: (bytes|gbytes|kbytes|mbytes|ms|packets|us))?",
+            line,
+        )
+        if m:
+            value = m[1].lower()
+            if value not in DSCP_NAMES:
+                value = str(_uint(value, 0, 63, label="WRED DSCP"))
+            minimum = _uint(m[2], 0, 2_097_151, label="WRED minimum")
+            maximum = _uint(m[4], 1, 2_097_151, label="WRED maximum")
+            minimum_unit = m[3] or "packets"
+            maximum_unit = m[5] or "packets"
+            if minimum >= maximum or minimum_unit != maximum_unit:
+                raise ConfigError("Invalid IOS XR WRED threshold range or units")
+            return {
+                "kind": "wred-dscp-threshold",
+                "dscp-entry": [
+                    {
+                        "value": value,
+                        "minimum": minimum,
+                        "minimum-unit": minimum_unit,
+                        "maximum": maximum,
+                        "maximum-unit": maximum_unit,
+                    }
+                ],
+            }
         m = re.fullmatch(r"shape average percent ([0-9]+)", line)
         if m:
             return {"kind": "shape-percent", "value": str(_uint(m[1], 1, 100))}
@@ -283,6 +342,7 @@ class Projection:
         self.policies: dict[str, dict] = {}
         self.bindings: dict[tuple[str, str, str], dict] = {}
         self.interface_settings: dict[str, dict] = {}
+        self._declared_nxos_policy_classes: set[tuple[str, str]] = set()
         self._xr_class_map_open = False
         self._xr_policy_open = False
         self._xr_policy_class_open = False
@@ -317,9 +377,55 @@ class Projection:
         if policy is None:
             raise ConfigError("QoS class has no policy map")
         row = self._policy_class(policy, class_name)
-        action = _action(self.platform, line)
+        action = None
+        if self.platform == "nxos":
+            match = re.fullmatch(
+                r"random-detect minimum-threshold ([0-9]+) (packets|bytes|kbytes|mbytes) "
+                r"maximum-threshold ([0-9]+) (packets|bytes|kbytes|mbytes)(?: drop-probability ([0-9]+))?",
+                line,
+            )
+            if match:
+                minimum, min_unit, maximum, max_unit, probability = match.groups()
+                if policy["policy-type"] != "queuing" or row.get("class-type") != "queuing":
+                    raise ConfigError("WRED requires an NX-OS queuing class")
+                minimum = _uint(minimum, 1, 52_428_800, label="NX-OS minimum threshold")
+                maximum = _uint(maximum, 1, 52_428_800, label="NX-OS maximum threshold")
+                if min_unit != max_unit or not 1 <= minimum < maximum <= 52_428_800:
+                    raise ConfigError("Invalid NX-OS WRED threshold")
+                action = {
+                    "kind": "wred",
+                    "nx-minimum": minimum,
+                    "nx-maximum": maximum,
+                    "nx-unit": min_unit,
+                }
+                if probability is not None:
+                    action["nx-drop-probability"] = _uint(
+                        probability, 1, 100, label="NX-OS drop probability"
+                    )
+        if action is None:
+            action = _action(self.platform, line)
         if action is None:
             return False
+        repeated_dscp_kinds = {
+            "wred-dscp-threshold",
+            "wred-dscp-percent",
+            "queue-limit-dscp-percent",
+        }
+        if action["kind"] in repeated_dscp_kinds:
+            incoming = action["dscp-entry"][0]
+            existing = next(
+                (item for item in row["action"] if item["kind"] == action["kind"]), None
+            )
+            if existing is None:
+                row["action"].append(action)
+                return True
+            if any(
+                _dscp_key(item["value"]) == _dscp_key(incoming["value"])
+                for item in existing["dscp-entry"]
+            ):
+                raise ConfigError("Duplicate QoS DSCP action")
+            existing["dscp-entry"].append(incoming)
+            return True
         if action["kind"] in {item["kind"] for item in row["action"]}:
             raise ConfigError("Duplicate QoS action")
         row["action"].append(action)
@@ -425,6 +531,11 @@ class Projection:
                     raise ConfigError("Unsupported QoS policy class")
                 class_type, class_name = None, _name(match[1])
             policy = self._policy(header[1], header[0])
+            if self.platform == "nxos":
+                policy_class = (header[1], class_name)
+                if policy_class in self._declared_nxos_policy_classes:
+                    raise ConfigError("Duplicate NX-OS QoS policy class header")
+                self._declared_nxos_policy_classes.add(policy_class)
             self._policy_class(policy, class_name, class_type)
             if self.platform == "iosxr":
                 self._xr_policy_class_open = True
@@ -438,6 +549,14 @@ class Projection:
                     return True
                 return False
             return False
+
+        if self.platform == "nxos" and line.startswith("random-detect "):
+            if (
+                len(parents) != 2
+                or not parents[0].startswith("policy-map type queuing ")
+                or not re.fullmatch(r"class type queuing \S+", parents[1])
+            ):
+                raise ConfigError("NX-OS WRED must be a direct queuing-class action")
 
         if (
             len(parents) >= 2
@@ -460,7 +579,17 @@ class Projection:
                 class_name = _name(class_match[1])
             if self._consume_action(header[1], class_name, line):
                 return True
-            if line.startswith(("police ", "shape ", "set ", "priority ", "bandwidth ")):
+            if line.startswith(
+                (
+                    "police ",
+                    "shape ",
+                    "set ",
+                    "priority ",
+                    "bandwidth ",
+                    "random-detect",
+                    "queue-limit ",
+                )
+            ):
                 raise ConfigError("Unsupported QoS class action")
             return False
 
@@ -713,11 +842,24 @@ def validate(data: dict) -> None:
                 if classes[cname]["map-type"] != expected_class_type:
                     raise ConfigError("QoS policy class references a different class-map type")
             action_kinds = set()
+            actions = item["qos-action"]
             for action in item["qos-action"]:
                 _validate_action(platform, action)
+                if action["kind"] == "wred" and (
+                    platform != "nxos"
+                    or row["policy-type"] != "queuing"
+                    or item.get("class-type") != "queuing"
+                ):
+                    raise ConfigError("WRED requires an NX-OS queuing class")
                 if action["kind"] in action_kinds:
                     raise ConfigError("Duplicate QoS action")
                 action_kinds.add(action["kind"])
+            wred_modes = [a["mode"] for a in actions if a["kind"] == "wred-mode"]
+            if (
+                any(a["kind"] == "wred-dscp-percent" for a in actions)
+                and "dscp-based" not in wred_modes
+            ):
+                raise ConfigError("DSCP WRED thresholds require DSCP-based WRED")
         policies[name] = row
     seen_bindings = set()
     for row in data["qos-service-policy-binding"]:
@@ -793,6 +935,7 @@ def _validate_action(platform: str, action: dict) -> None:
     if not isinstance(kind, str):
         raise ConfigError("Invalid QoS action")
     schemas = {
+        "wred": {"kind", "nx-minimum", "nx-maximum", "nx-unit", "nx-drop-probability"},
         "set-dscp": {"kind", "value"},
         "set-cos": {"kind", "value"},
         "set-qos-group": {"kind", "value"},
@@ -802,6 +945,10 @@ def _validate_action(platform: str, action: dict) -> None:
         "shape-percent": {"kind", "value"},
         "shape-average": {"kind", "rate", "unit"},
         "shape-range": {"kind", "rate", "unit", "maximum-rate", "maximum-unit"},
+        "wred-mode": {"kind", "mode"},
+        "wred-dscp-percent": {"kind", "dscp-entry"},
+        "wred-dscp-threshold": {"kind", "dscp-entry"},
+        "queue-limit-dscp-percent": {"kind", "dscp-entry"},
         "police": {
             "kind",
             "rate",
@@ -827,16 +974,91 @@ def _validate_action(platform: str, action: dict) -> None:
             "conform",
             "exceed",
             "violate",
+            "nx-drop-probability",
         }
         <= set(action)
     ):
         raise ConfigError("Invalid QoS action shape")
+    if kind == "wred":
+        if platform != "nxos":
+            raise ConfigError("WRED is only supported in NX-OS queue policies")
+        if (
+            type(action["nx-minimum"]) is not int
+            or type(action["nx-maximum"]) is not int
+            or not 1 <= action["nx-minimum"] < action["nx-maximum"] <= 52_428_800
+            or not isinstance(action["nx-unit"], str)
+            or action["nx-unit"] not in {"packets", "bytes", "kbytes", "mbytes"}
+            or (
+                "nx-drop-probability" in action
+                and (
+                    type(action["nx-drop-probability"]) is not int
+                    or not 1 <= action["nx-drop-probability"] <= 100
+                )
+            )
+        ):
+            raise ConfigError("Invalid NX-OS WRED action")
+        return
     if kind in {"set-dscp"}:
         value = action["value"]
         if not isinstance(value, str) or (
             value not in DSCP_NAMES and not re.fullmatch(r"(?:[0-9]|[1-5][0-9]|6[0-3])", value)
         ):
             raise ConfigError("Invalid DSCP value")
+    elif kind == "wred-mode":
+        modes = {"default", "precedence-based"}
+        if platform != "iosxe_sdwan":
+            modes.add("dscp-based")
+        if (
+            platform not in {"ios", "iosxe", "iosxe_sdwan"}
+            or not isinstance(action["mode"], str)
+            or action["mode"] not in modes
+        ):
+            raise ConfigError("Unsupported WRED mode")
+    elif kind in {"wred-dscp-percent", "wred-dscp-threshold", "queue-limit-dscp-percent"}:
+        expected_profile = "iosxr" if kind == "wred-dscp-threshold" else "iosxe"
+        if platform != expected_profile:
+            raise ConfigError("DSCP WRED settings require their supported profile")
+        entries = action["dscp-entry"]
+        if not isinstance(entries, list) or not entries:
+            raise ConfigError("DSCP WRED actions require entries")
+        seen_dscp = set()
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise ConfigError("Invalid DSCP WRED entry")
+            if kind == "wred-dscp-percent":
+                required = {"value", "minimum", "maximum"}
+            elif kind == "queue-limit-dscp-percent":
+                required = {"value", "percent"}
+            else:
+                required = {"value", "minimum", "minimum-unit", "maximum", "maximum-unit"}
+            if set(entry) != required:
+                raise ConfigError("Invalid DSCP WRED entry shape")
+            value = entry["value"]
+            if not isinstance(value, str) or (
+                value not in DSCP_NAMES and not re.fullmatch(r"(?:[0-9]|[1-5][0-9]|6[0-3])", value)
+            ):
+                raise ConfigError("Invalid WRED DSCP")
+            normalized = _dscp_key(value)
+            if normalized in seen_dscp:
+                raise ConfigError("Duplicate QoS DSCP entry")
+            seen_dscp.add(normalized)
+            if kind == "wred-dscp-percent":
+                _leaf_uint(entry["minimum"], 1, 100, label="WRED minimum percent")
+                _leaf_uint(entry["maximum"], 1, 100, label="WRED maximum percent")
+                if entry["minimum"] > entry["maximum"]:
+                    raise ConfigError("WRED minimum exceeds maximum")
+            elif kind == "queue-limit-dscp-percent":
+                _leaf_uint(entry["percent"], 1, 100, label="queue-limit percent")
+            else:
+                _leaf_uint(entry["minimum"], 0, 2_097_151, label="WRED minimum")
+                _leaf_uint(entry["maximum"], 1, 2_097_151, label="WRED maximum")
+                units = {"packets", "bytes", "gbytes", "kbytes", "mbytes", "ms", "us"}
+                if (
+                    entry["minimum"] >= entry["maximum"]
+                    or entry["minimum-unit"] != entry["maximum-unit"]
+                    or entry["minimum-unit"] not in units
+                ):
+                    raise ConfigError("Invalid IOS XR WRED thresholds or units")
     elif kind in {"set-cos", "set-qos-group"}:
         if not isinstance(action["value"], str):
             raise ConfigError("Invalid QoS marking")
@@ -1008,12 +1230,41 @@ def render(platform: str, data: dict) -> str:
 
 def _render_action(platform: str, action: dict) -> list[str]:
     kind = action["kind"]
+    if kind == "wred":
+        return [
+            "    random-detect minimum-threshold "
+            f"{action['nx-minimum']} {action['nx-unit']} maximum-threshold "
+            f"{action['nx-maximum']} {action['nx-unit']}"
+            + (
+                f" drop-probability {action['nx-drop-probability']}"
+                if "nx-drop-probability" in action
+                else ""
+            )
+        ]
     if kind == "set-dscp":
         return [f"    set dscp {action['value']}"]
     if kind == "set-cos":
         return [f"    set cos {action['value']}"]
     if kind == "set-qos-group":
         return [f"    set qos-group {action['value']}"]
+    if kind == "wred-mode":
+        return ["    random-detect" + ("" if action["mode"] == "default" else f" {action['mode']}")]
+    if kind == "wred-dscp-threshold":
+        return [
+            f"    random-detect dscp {entry['value']} {entry['minimum']} {entry['minimum-unit']} "
+            f"{entry['maximum']} {entry['maximum-unit']}"
+            for entry in action["dscp-entry"]
+        ]
+    if kind == "wred-dscp-percent":
+        return [
+            f"    random-detect dscp {entry['value']} percent {entry['minimum']} {entry['maximum']}"
+            for entry in action["dscp-entry"]
+        ]
+    if kind == "queue-limit-dscp-percent":
+        return [
+            f"    queue-limit dscp {entry['value']} percent {entry['percent']}"
+            for entry in action["dscp-entry"]
+        ]
     if kind in {"priority-level", "priority-percent", "bandwidth-percent"}:
         verb = {
             "priority-level": "priority level",

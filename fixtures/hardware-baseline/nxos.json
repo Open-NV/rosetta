@@ -878,7 +878,37 @@
     "native_sha256": "f2e30b6cd679e91491f65edd7ccb74bcb2a85f6f169d6def52265990d18780e6",
     "statements": 3,
     "syntax_sha256": "bae54968faf498a5f74d5040bbc570486cafd9caf79c4a176fc0474357c4d349",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-q1",
+                  "qos-action": [
+                    {
+                      "kind": "wred",
+                      "nx-drop-probability": 100,
+                      "nx-maximum": 200,
+                      "nx-minimum": 100,
+                      "nx-unit": "kbytes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-poe-auto-policing": {
     "native_sha256": "8d9aa2ebf3077a45166ef78642615d1b2d30b7ac85d8a3ed6c090a8504aea96c",

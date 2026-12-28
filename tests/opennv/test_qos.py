@@ -96,6 +96,27 @@ RESEARCH_CASES = (
     ]
     + [("iosxe_sdwan", "iosxe-sdwan-service-qos")]
     + [
+        ("ios", case)
+        for case in ("ios-qos-wred-default", "ios-qos-wred-dscp", "ios-qos-wred-precedence")
+    ]
+    + [
+        ("iosxe", case)
+        for case in (
+            "iosxe-qos-wred-dscp-mode",
+            "iosxe-qos-wred-af11-threshold",
+            "iosxe-qos-wred-ef-threshold",
+            "iosxe-qos-dscp-queue-limit",
+        )
+    ]
+    + [
+        ("iosxe_sdwan", case)
+        for case in (
+            "iosxe-sdwan-qos-wred-default",
+            "iosxe-sdwan-qos-wred-class-default",
+            "iosxe-sdwan-qos-wred-precedence",
+        )
+    ]
+    + [
         ("eos", case)
         for case in (
             "eos-qos-trust-dscp",
@@ -415,3 +436,49 @@ def test_duplicate_named_and_numeric_dscp_match_is_rejected():
     text = "class-map match-any C\n match dscp ef\n match dscp 46\n"
     with pytest.raises(ConfigError, match="Duplicate QoS class match"):
         project("ios", text)
+
+
+@pytest.mark.parametrize("platform", ["ios", "iosxe", "iosxe_sdwan"])
+def test_hardware_wred_fixtures_round_trip(platform):
+    root = Path(__file__).parents[2] / "fixtures" / "hardware" / f"{platform}.json"
+    rows = json.loads(root.read_text())
+    cases = [row for row in rows if row["feature"] == "Buffers and WRED"]
+    assert cases
+    for case in cases:
+        projection, unconsumed = project(platform, case["native"])
+        assert not unconsumed, (case["id"], unconsumed)
+        data = projection.data()
+        assert data is not None, case["id"]
+        validate(data)
+        rendered = render(platform, data)
+        again, remaining = project(platform, rendered)
+        assert not remaining, (case["id"], remaining)
+        assert again.data() == data
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "policy-map P\n class class-default\n  random-detect dscp af11 percent 20 10\n",
+        "policy-map P\n class class-default\n  random-detect dscp-based\n  random-detect dscp 64 percent 10 20\n",
+        "policy-map P\n class class-default\n  random-detect dscp af11 percent 10 20\n",
+        "policy-map P\n class class-default\n  queue-limit dscp 2 percent 0\n",
+    ],
+)
+def test_invalid_wred_thresholds_are_rejected(native):
+    with pytest.raises(ConfigError):
+        projection, unconsumed = project("iosxe", native)
+        assert not unconsumed
+        validate(projection.data())
+
+
+def test_managed_wred_rejects_thresholds_and_unqualified_dscp_mode():
+    from opennv_rosetta import parse
+
+    for command in (
+        "random-detect dscp-based",
+        "queue-limit dscp 5 percent 70",
+        "random-detect dscp af11 percent 10 30",
+    ):
+        with pytest.raises(ConfigError):
+            parse("iosxe_sdwan", f"policy-map LAB\n class class-default\n  {command}\n")

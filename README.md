@@ -18,6 +18,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Managed IOS XE LAN switching](docs/managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
 - [EOS management services](docs/eos-management-services.md) covers SSH limits, service ACLs and HTTP Commands API scope.
+- [Ethernet queue controls](docs/ios-queues.md) cover IOS and both XE profiles, with separate guides for [NX-OS and EOS](docs/dc-queues.md) and [IOS XR and VyOS](docs/edge-queues.md). Compare [SONiC buffer readbacks](lab/sonic/README.md).
 - [SONiC password policy](docs/sonic-passwh.md) models global complexity and expiration fields without user credentials.
 - [SONiC management](docs/sonic-management.md) and [switching](docs/sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
 - [VyOS management routing](docs/vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.

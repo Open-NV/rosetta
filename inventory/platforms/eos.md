@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **123** have strict offline cases and **77** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **124** have strict offline cases and **77** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -260,7 +260,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Marking and trust | P | [local-readback 416](#source-416) · [local-incomplete 420](#source-420) · [local-incomplete 422](#source-422) · [local-incomplete 424](#source-424) · [local-readback 425](#source-425) | — | [Strict 2](../../fixtures/research/eos.json#L199) | DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation |
 | Policing | P | — | [Path](../schema/search.md#match-eos-policing) | [Strict 1](../../fixtures/research/eos.json#L598) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [local-readback 416](#source-416) | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/eos.json#L605) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
-| Buffers and WRED | H | — | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Inspect 1](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
+| Buffers and WRED | H | [local-mismatch 714](#source-714) · [local-rejection 715](#source-715) · [local-rejection 716](#source-716) | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Strict 7](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
 | Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
@@ -1027,3 +1027,21 @@ The harness did not recognize the two policy prompts and the link-state prompt. 
 **local-readback** · [cEOSarm 4.35.8M segment routing trial 3](../../fixtures/captures/eos/segment/trial-3.json)
 
 Twelve cases matched including TI-LFA, node and prefix SIDs, RSVP activation, SRv6 local address, static label stacks and peer activation. No PCEP session, adjacency, reservation, forwarding or repair measured.
+
+### Source 714
+
+**local-mismatch** · [cEOSarm 4.35.8M queue trial 1](../../fixtures/captures/eos/queues/trial-1.json)
+
+The expected prompt was absent for transmit queues 3 and 4. Only the parent Ethernet1 header matched. Neither latency threshold was sent.
+
+### Source 715
+
+**local-rejection** · [cEOSarm 4.35.8M queue trial 2](../../fixtures/captures/eos/queues/trial-2.json)
+
+Each queue selector returned unavailable at the original interface prompt. Neither ECN threshold was attempted.
+
+### Source 716
+
+**local-rejection** · [cEOSarm 4.35.8M queue trial 3](../../fixtures/captures/eos/queues/trial-3.json)
+
+Six attempts per transmit queue returned unavailable. The 33 ms and 450 microsecond commands could not run on this image. No ASIC or marking result.

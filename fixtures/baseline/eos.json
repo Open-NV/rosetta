@@ -5590,7 +5590,35 @@
     "native_sha256": "7a0c36868b06d806e62218f543db9ed6484c0f2a841a7523d530c86f8214c301",
     "statements": 3,
     "syntax_sha256": "8f0ab172586d2105eb4fca28936937212d3494fc6affd7d48e099776896d0638",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 33,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 3
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-qos-trust": {
     "native_sha256": "f819940487f645665693e675173f27224f7fedb79d71987dafb3effea348c678",
@@ -5650,6 +5678,215 @@
           ],
           "qos-policy-map": [],
           "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-mixed-units-one-port": {
+    "native_sha256": "eadbf879dc18191ed56752d025f1a8f62f56f053ebd9e4bdd73be3d49829d91c",
+    "statements": 5,
+    "syntax_sha256": "d338e294ff839d2412b4673b70d583b00639c83f633bed85d52a44943b4107d8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 33,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 3
+                },
+                {
+                  "ecn-delay": 450,
+                  "ecn-delay-unit": "microseconds",
+                  "id": 4
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-q2-20ms": {
+    "native_sha256": "25cb45b147f75bb0d90306cfbff0475680ffcc8fcd1ec624520ea6e875243dda",
+    "statements": 3,
+    "syntax_sha256": "2a682365a4b55255a84a7d5c42e537515b593b972eb55c64dc4e2b035430cb2c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 20,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 2
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-q3-10ms": {
+    "native_sha256": "0a3dbfbe7ff9d48b5442305513d65cbfc715b431fce411a0ce2a09c8227039d3",
+    "statements": 3,
+    "syntax_sha256": "ea7ef23cda1ebf14d029164b370891cc65606f03370b6d0a9742bfcab3503019",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 10,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 3
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-q4-25ms": {
+    "native_sha256": "c6074120e1c1be191765fd00cec0ad95d61d05f5fc41bba46ad55c2d5ff353bf",
+    "statements": 3,
+    "syntax_sha256": "4e5022da2f6ba71c203e1e7294eb8582361f834aff011819eef59e25d0b9b306",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 25,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 4
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-q5-50ms": {
+    "native_sha256": "065afca14d80e3779bb02c62e3b100ceb3455b802bad35cb4fbfd6dfdab4a3b2",
+    "statements": 3,
+    "syntax_sha256": "7c85099919460dd6de3c6b25c239b7fd53f3e3103d878e251f7fea2c4b5f4fd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 50,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 5
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-queue-ecn-delay-q6-100ms": {
+    "native_sha256": "ab80b5a23bdf214b038ed0c577fb5c349178da645996e015adaf8c8dda053050",
+    "statements": 3,
+    "syntax_sha256": "9fae545caeabf3d9057d2d07b00455bee52182e58d4a1ffa1de6f79c077a31e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dc-queues": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "queue": [
+                {
+                  "ecn-delay": 100,
+                  "ecn-delay-unit": "milliseconds",
+                  "id": 6
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
         }
       }
     }

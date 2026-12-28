@@ -28,7 +28,7 @@ if {$phase eq "policy"} {
     set raw_file "$work/bgpcontrols.raw.txt"
     set readback_start "ROSETTA_BGPCONTROLS_READBACK_START"
     set readback_end "ROSETTA_BGPCONTROLS_READBACK_END"
-} elseif {$phase in {segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy}} {
+} elseif {$phase in {rings segment igp multicast discovery wan links access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy}} {
     set candidate_file "$work/$phase.set"
     set raw_file "$work/$phase.raw.txt"
     set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"
@@ -101,7 +101,7 @@ set op_prompt {vyos@[^\r\n]+\$ *$}
 set cfg_prompt {vyos@[^\r\n]+# *$}
 issue "set terminal length 0" $op_prompt
 log_file -a -noappend $raw_file
-if {$phase in {segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy}} {
+if {$phase in {rings segment igp multicast discovery wan links bond access pbr fabric edge-services mgmt nat64 cgnat filter ipsec bgppolicy}} {
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_[string toupper $phase]_INITIAL_END\n"
@@ -110,6 +110,9 @@ if {$phase eq "dhcp-rpki"} {
     send_log "\nROSETTA_DHCP_RPKI_INITIAL_START\n"
     issue "show configuration commands" $op_prompt
     send_log "\nROSETTA_DHCP_RPKI_INITIAL_END\n"
+}
+if {$phase eq "rings"} {
+    issue {echo RING0BEGIN; sudo ethtool -g eth0 && echo RING0END} $op_prompt
 }
 issue "configure" $cfg_prompt
 set source_file [open $candidate_file r]
@@ -124,6 +127,9 @@ issue "exit" $op_prompt
 send_log "\n$readback_start\n"
 issue "show configuration commands" $op_prompt
 send_log "\n$readback_end\n"
+if {$phase eq "rings"} {
+    issue {echo RING1BEGIN; sudo ethtool -g eth0 && echo RING1END} $op_prompt
+}
 if {$phase eq "mgmt"} {
     # Read only the exact guest prefixes. Never send traffic or attach an uplink.
     issue "sleep 8" $op_prompt

@@ -5252,6 +5252,102 @@
       }
     }
   },
+  "ios-qos-wred-default": {
+    "native_sha256": "be957517b4d13bab44ca11830b8fe5e6d4250480aa41970f1421ea43261ec934",
+    "statements": 3,
+    "syntax_sha256": "cdbdd539778727fc3b2c53f9516078399db9333dec0709bb3c8584d2772b32d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "ios",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-A",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "default"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "ios-qos-wred-dscp": {
+    "native_sha256": "6d362af7436b75c6483789e4571a38e1c019d445885c71190a40ce08f644df45",
+    "statements": 3,
+    "syntax_sha256": "326c3212794f0a43182bbf9042f2ba831919b1ce872c7a4ee02f4436d8a2b2a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "ios",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-B",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "dscp-based"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "ios-qos-wred-precedence": {
+    "native_sha256": "64fb11d070c02481034f14a5f6b7380da8b72d17e1cb8a5ed85a3a8f2858ba6e",
+    "statements": 3,
+    "syntax_sha256": "820f8cc225805b601f7ef6dcf3d6c14520dfe0a87aebe2198943a2231b72a30d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "ios",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED-C",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "precedence-based"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
   "ios-range-access-ports": {
     "native_sha256": "1280bb55b29cc2c3d0a0aa665af58a76f6e5cf7ab97bd33abe648587d32095f2",
     "statements": 5,

@@ -209,7 +209,7 @@ def write_private(path: Path, content: str) -> None:
 
 
 # Bounded single-NIC trials, each in a separate live session.
-EDGE_PHASES = {"nat64": 7, "cgnat": 9, "filter": 12, "ipsec": 13, "bgppolicy": 26}
+EDGE_PHASES = {"rings": 3, "nat64": 7, "cgnat": 9, "filter": 12, "ipsec": 13, "bgppolicy": 26}
 for label, count in EDGE_PHASES.items():
     PHASES[label] = {
         "candidate": f"{label}.set",
@@ -229,6 +229,37 @@ for label, count in EDGE_PHASES.items():
             "set policy ",
         ),
     }
+
+
+def ring_state(source, marker):
+    """Return only complete RX/TX readings from the selected eth0 section."""
+    rows = [line.strip() for line in source.splitlines() if line.strip()]
+    start, end = marker + "BEGIN", marker + "END"
+    if rows.count(start) != 1 or rows.count(end) != 1:
+        return None
+    body = rows[rows.index(start) + 1 : rows.index(end)]
+    headings = ("Ring parameters for eth0:", "Pre-set maximums:", "Current hardware settings:")
+    if any(body.count(h) != 1 for h in headings) or tuple(body[:2]) != headings[:2]:
+        return None
+    split = body.index(headings[-1])
+    result = {}
+    for section, lines in (("maximum", body[2:split]), ("current", body[split + 1 :])):
+        readings = {}
+        for line in lines:
+            m = re.fullmatch(r"(RX|TX):\s+([0-9]{1,8})", line)
+            if m:
+                direction, value = m[1].lower(), int(m[2])
+                if direction in readings or not value:
+                    return None
+                readings[direction] = value
+            elif line.startswith(("RX:", "TX:")):
+                return None
+        if set(readings) != {"rx", "tx"}:
+            return None
+        result[section] = readings
+    if any(result["current"][d] > result["maximum"][d] for d in ("rx", "tx")):
+        return None
+    return result
 
 
 def management_state(text):
@@ -369,6 +400,13 @@ def main() -> int:
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
+            if phase == "rings" and tokens[:3] == ("set", "system", "host-name"):
+                # The ring trial leaves the guest hostname untouched. A single
+                # boot default must recur verbatim and never enters the export.
+                if len(tokens) != 4 or any(t[:3] == tokens[:3] for t in boot_defaults):
+                    return 1
+                boot_defaults.add(tokens)
+                continue
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
                 phase
@@ -492,7 +530,7 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
-    if phase in EDGE_PHASES:
+    if phase in EDGE_PHASES and phase != "rings":
         provenance.update(
             {
                 "readback_scope": "Ethernet, host name and exact firewall or address translation settings in candidate order",
@@ -552,6 +590,24 @@ def main() -> int:
                 "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
+            }
+        )
+    if phase == "rings":
+        before = ring_state(source[:start_index], "RING0")
+        after = ring_state(source[end_index + len(end_marker) :], "RING1")
+        provenance.update(
+            {
+                "readback_scope": "Ethernet /32 and RX/TX ring settings on a single isolated virtio NIC",
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "source_case": "vyos-rings-virtio-128",
+                "source_url": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+                "ring_observation_before": before,
+                "ring_observation_after": after,
+                "requested_sizes_observed": None
+                if after is None
+                else after["current"] == {"rx": 128, "tx": 128},
+                "physical_nic_tested": False,
+                "traffic_generated": False,
             }
         )
     if phase == "segment":

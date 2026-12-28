@@ -114,7 +114,38 @@
     "native_sha256": "41c9bb3d916511cfc5bd5383c087b13a4f089c1203248121174c3a9dc1f2c83d",
     "statements": 3,
     "syntax_sha256": "4e0995c29b1cdbc8cbf290dd6af927927906224af88f3b60e6e7370ace8ec5bb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-QUEUE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "dscp-entry": [
+                        {
+                          "percent": 100,
+                          "value": "3"
+                        }
+                      ],
+                      "kind": "queue-limit-dscp-percent"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-c9300-envmon-selected-variant": {
     "native_sha256": "36fec07edb612df213d43f96d46c0bbcb9adab2cad209f20429a5d13b362a5c7",
@@ -537,7 +568,73 @@
     "native_sha256": "a5b5589e1a3f72a621ae28fef03b2a90e21eb2f9394b939c1754edd797b5f944",
     "statements": 8,
     "syntax_sha256": "da3f7dce60aa33136c8dd56a4467d661b94776866f1f0dcea21572ca2d8fdab4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/5"
+              },
+              "name": "GigabitEthernet1/0/5"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-WRED",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "af11"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-WRED",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-WRED",
+                  "qos-action": [
+                    {
+                      "kind": "wred-mode",
+                      "mode": "dscp-based"
+                    },
+                    {
+                      "dscp-entry": [
+                        {
+                          "maximum": 20,
+                          "minimum": 10,
+                          "value": "af11"
+                        }
+                      ],
+                      "kind": "wred-dscp-percent"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "output",
+              "policy-name": "LAB-WRED",
+              "policy-type": "class-based",
+              "target": "GigabitEthernet1/0/5",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-lab-c9400-sso-redundancy": {
     "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
