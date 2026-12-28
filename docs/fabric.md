@@ -43,6 +43,7 @@ Missing BGP neighbors in configuration fragments, missing VTEP sources and unres
 - SONiC VS matched six [tunnel and mapping](../fixtures/captures/sonic/campaigns/sonic-fabric-6/manifest.json) inputs and three [global](../fixtures/captures/sonic/campaigns/sonic-fabric-globals-3/manifest.json) inputs. The older cases that omitted the required VLAN field remain available to reproduce the gap.
 
 The lab entry points are `bash lab/eos/run.sh campaign-fabric-canonical`, `bash lab/vyos/run.sh fabric` and `bash lab/sonic/run.sh campaign lab/sonic/campaign-fabric-6.json`. Use an empty lab slot for each run. A separate directory for a fresh trial keeps existing evidence intact.
+- [VyOS unicast VXLAN](../lab/vyos/vxlan/) separately exercised an addressed VTEP and an in-guest Linux peer on VNI 10120. The two endpoints exchanged six successful inner echo requests and replies. This static tunnel test does not exercise the EVPN configuration above.
 
 ## Before rollout
 

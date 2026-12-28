@@ -195,7 +195,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IGMP and MLD | V | [local-rejection 414](#source-414) · [local-readback 415](#source-415) | [Path](../schema/search.md#match-vyos-igmp-and-mld) | [Vector 3](../../fixtures/typed/vyos.json#L3281) · [Strict 6](../../fixtures/research/vyos.json#L500) · [Inspect 1](../../fixtures/research/vyos.json#L528) | Version, source filters, joins, querier, timers, last member and groups |
 | Snooping | P | — | [Path](../schema/search.md#match-vyos-snooping) | [Strict 1](../../fixtures/research/vyos.json#L682) | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | V | [local-readback 415](#source-415) · [local-readback 446](#source-446) | [Path](../schema/search.md#match-vyos-pim) | [Vector 3](../../fixtures/typed/vyos.json#L3203) · [Strict 8](../../fixtures/research/vyos.json#L493) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
-| MSDP and anycast RP | P | — | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
+| MSDP and anycast RP | P | [caveat 556](#source-556) | — | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | N | [platform-limit 218](#source-218) | — | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
 
 ## Transport
@@ -219,7 +219,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | GRE and IP tunnels | V | [local-readback 385](#source-385) · [local-software-forwarding 386](#source-386) | [Path](../schema/search.md#match-vyos-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/vyos.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
 | DMVPN and NHRP | P | — | [Path](../schema/search.md#match-vyos-dmvpn-and-nhrp) | [Inspect 2](../../fixtures/research/vyos.json#L1081) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
-| VXLAN | V | [local-readback 552](#source-552) | [Path](../schema/search.md#match-vyos-vxlan) | [Vector 2](../../fixtures/typed/vyos.json#L1825) · [Strict 4](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
+| VXLAN | V | [local-readback 552](#source-552) · [local-readback 563](#source-563) · [local-software-forwarding 564](#source-564) | [Path](../schema/search.md#match-vyos-vxlan) | [Vector 2](../../fixtures/typed/vyos.json#L1825) · [Strict 4](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 219](#source-219) · [local-readback 552](#source-552) | [Path](../schema/search.md#match-vyos-evpn) | [Vector 2](../../fixtures/typed/vyos.json#L1849) · [Strict 4](../../fixtures/research/vyos.json#L472) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | — | [Strict 2](../../fixtures/research/vyos.json#L1172) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
@@ -596,3 +596,21 @@ All 12 committed statements matched for eth0, source filters, table selection an
 **local-readback** · [VyOS rolling 2026.12.24-0014 fabric trial 1](../../fixtures/captures/vyos/fabric/provenance.json)
 
 All 11 statements matched after commit. Verified the isolated Ethernet underlay, single VXLAN device with a VLAN mapping, bridge membership, BGP AS, EVPN replication and explicit VNI RD and route targets. No peer, MAC exchange or packet test.
+
+### Source 556
+
+**caveat** · [VyOS rolling PIM and native command paths](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html)
+
+The PIM guide and indexed PIM paths describe static RP group assignments. The indexed CLI has no MSDP or anycast RP path. Static RP readback and upstream FRR options leave this VyOS feature unverified.
+
+### Source 563
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 VXLAN trial 1](../../fixtures/captures/vyos/vxlan/running-readback.set)
+
+All six committed statements matched including VNI, source, unicast remote, explicit UDP port and an inner /30. No BGP EVPN setup or persistence.
+
+### Source 564
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 VXLAN trial 1](../../fixtures/captures/vyos/vxlan/trial-1.json)
+
+Three inner echo requests each way received replies. VyOS transmitted seven packets and received twelve, matching the opposite endpoint counters. The Linux peer shares the guest kernel. No hardware or EVPN control-plane test.

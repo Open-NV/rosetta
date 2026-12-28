@@ -1,0 +1,15 @@
+{
+  "case_id": "vyos-vxlan-ipv4-two-way-packet-path",
+  "profile": "vyos",
+  "expected": {
+    "forward_ping_tx": 3,
+    "forward_ping_rx": 3,
+    "reverse_ping_tx": 3,
+    "reverse_ping_rx": 3,
+    "vyos_vxlan_tx_delta_min": 6,
+    "vyos_vxlan_rx_delta_min": 6,
+    "peer_vxlan_tx_delta_min": 6,
+    "peer_vxlan_rx_delta_min": 6
+  },
+  "native_sha256": "33860dc98f5efe8a44fcd21f927e4e0687539ee68f2411ae62a22ceeba8a5336"
+}

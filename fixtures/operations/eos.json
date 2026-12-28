@@ -33,5 +33,12 @@
     "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.20.1F-Manual.pdf#page=191",
     "assumption": "Bounded read operation syntax for EOS native tcpdump. Captures can contain sensitive payloads and reveal addresses. This example is not to be executed or saved without explicit scope and authorization. Ethernet1 and packet-count support vary by platform.",
     "native": "tcpdump interface Ethernet1 packet-count 10"
+  },
+  {
+    "id": "eos-show-zerotouch",
+    "feature": "Zero-touch provisioning",
+    "source": "https://anta.arista.com/v0.5.0/api/tests.configuration/",
+    "assumption": "Arista ANTA uses this operational command to inspect zero-touch state on EOS. This fixture does not initiate provisioning, serve a boot file or change startup settings.",
+    "native": "show zerotouch"
   }
 ]

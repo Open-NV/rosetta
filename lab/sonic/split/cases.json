@@ -1,0 +1,65 @@
+[
+  {
+    "id": "split-ospfv3-interface",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 30\n!\nrouter ospf6\n ospf6 router-id 192.0.2.10\n!\n"
+  },
+  {
+    "id": "split-ospfv3-passive-loopback",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst",
+    "native": "interface Loopback0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.11\n!\n"
+  },
+  {
+    "id": "split-ospfv3-invalid-child",
+    "feature": "OSPFv3",
+    "expect_syntax": false,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst",
+    "native": "interface Ethernet0\n ipv6 ospf6 rosetta-invalid\n!\nrouter ospf6\n ospf6 router-id 192.0.2.12\n!\n"
+  },
+  {
+    "id": "split-isis-level2-p2p",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "split-isis-ipv6-topology",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst",
+    "native": "interface Ethernet0\n ipv6 router isis LAB6\n isis network point-to-point\n!\nrouter isis LAB6\n net 49.0001.0000.0000.0002.00\n topology ipv6-unicast\n metric-style wide\n!\n"
+  },
+  {
+    "id": "split-isis-invalid-child",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst",
+    "native": "router isis LAB\n net 49.0001.0000.0000.0001.00\n rosetta-invalid-option\n!\n"
+  },
+  {
+    "id": "split-pbr-ipv4-source-group",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst",
+    "native": "nexthop-group LAB-NH\n nexthop 192.0.2.1 Ethernet0\n!\npbr-map LAB-IN seq 10\n match src-ip 198.51.100.0/24\n set nexthop-group LAB-NH\n!\ninterface Ethernet0\n pbr-policy LAB-IN\n!\n"
+  },
+  {
+    "id": "split-pbr-ipv6-destination-hop",
+    "feature": "Policy-based routing",
+    "expect_syntax": true,
+    "source": "https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst",
+    "native": "pbr-map LAB6 seq 20\n match dst-ip 2001:db8:100::/64\n set nexthop 2001:db8:1::1 Ethernet0\n!\ninterface Ethernet0\n pbr-policy LAB6\n!\n"
+  },
+  {
+    "id": "split-pbr-invalid-sequence",
+    "feature": "Policy-based routing",
+    "expect_syntax": false,
+    "source": "https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst",
+    "native": "pbr-map LAB-IN seq 701\n match src-ip 198.51.100.0/24\n set nexthop 192.0.2.1 Ethernet0\n!\n"
+  }
+]

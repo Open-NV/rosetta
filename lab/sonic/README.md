@@ -154,3 +154,10 @@ All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/
 The [packaged FRR dry run](rip/) uses a dedicated single-process entry point
 with the network disabled. It is independent of the CONFIG_DB campaigns
 and their exact-match totals.
+
+## Separate OSPFv3, IS-IS and PBR grammar checks
+
+[Split-mode FRR syntax](split/) covers six documented configurations and three
+invalid inputs. All three relevant daemon binaries were present with startup
+flags off in the packaged file. The image check leaves runtime integration,
+route installation and forwarding open.

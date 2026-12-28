@@ -29,6 +29,10 @@ The [VyOS BGP controls run](vyos/README-bgp.md) matched all 15 allowlisted state
 
 The [VyOS IGP run](../fixtures/captures/vyos/igp/) matched all 21 settings after the first candidate failed commit. Supplying the IPv6 peer's local address fixed the BFD validation error. IS-IS was passive on both interfaces. No live adjacency was measured.
 
+The [VyOS VXLAN packet trial](vyos/vxlan/#captured-trial-1) matched all six committed settings and delivered all three echo replies each way on VNI 10120. Both tunnel packet counters agreed with their counterparts. The peer was a Linux namespace in the same isolated guest.
+
+[SONiC split-mode FRR](sonic/split/) accepted six OSPFv3, IS-IS and policy routing fragments and rejected the three deliberate errors. These parser checks left the daemons stopped.
+
 The [VyOS GRE trial](vyos/gre/#captured-trial-1) matched all five statements and returned three echo replies in each direction over an isolated link to a Linux namespace peer. Both endpoints shared the guest kernel.
 
 The [VyOS NAT44 trial](vyos/nat44/) matched all 11 committed settings. Three TCP exchanges verified the intended masquerade, the unchanged neighboring client and inbound address and port translation on two isolated links.

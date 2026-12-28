@@ -1,0 +1,80 @@
+{
+  "captured_utc": "2026-12-28T03:53:47.655895+00:00",
+  "results": {
+    "split-ospfv3-interface": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-ospfv3-passive-loopback": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-ospfv3-invalid-child": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "split-isis-level2-p2p": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-isis-ipv6-topology": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-isis-invalid-child": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "split-pbr-ipv4-source-group": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-pbr-ipv6-destination-hop": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "split-pbr-invalid-sequence": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "fc5848bde0d5530d3eddaa294003687b8688c9e865cf433cb14a3f6fecfe87ce",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "mode": "split-frr-file-syntax-only",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "ospf6d": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "isisd": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "pbrd": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

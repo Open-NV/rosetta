@@ -15,6 +15,7 @@ The [gap report](gaps.csv) lists these IDs separately from configuration example
 | Failure and upgrade behavior | `show reload cause` | Read-only inspection of the most recent reset/reload cause on EOS. Availability and detail depend on platform and release. Review output for identifiers before exporting. [Reference](https://www.arista.com/en/um-eos/eos-system-reset) |
 | Licensing | `show license` | CloudEOS/vEOS Router license inspection only. This product-specific command is not evidence that every EOS switch platform uses this licensing model. Output can reveal serial/MAC/license information. [Reference](https://www.arista.com/en/cg-veos-router/veos-router-license-management) |
 | Packet capture | `tcpdump interface Ethernet1 packet-count 10` | Bounded read operation syntax for EOS native tcpdump. Captures can contain sensitive payloads and reveal addresses. This example is not to be executed or saved without explicit scope and authorization. Ethernet1 and packet-count support vary by platform. [Reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.20.1F-Manual.pdf#page=191) |
+| Zero-touch provisioning | `show zerotouch` | Arista ANTA uses this operational command to inspect zero-touch state on EOS. This fixture does not initiate provisioning, serve a boot file or change startup settings. [Reference](https://anta.arista.com/v0.5.0/api/tests.configuration/) |
 
 ## [ios](../fixtures/operations/ios.json)
 

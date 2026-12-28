@@ -40,10 +40,10 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | C | [documented 125](#source-125) | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L500) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L591) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [documented 136](#source-136) | [Path](../schema/search.md#match-iosxe_sdwan-redundancy) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L84) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | C | — | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | C | [documented 558](#source-558) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | C | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L363) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | C | [documented 128](#source-128) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | C | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | C | [documented 559](#source-559) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | C | [documented 196](#source-196) | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L766) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L354) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -51,7 +51,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | NETCONF | C | — | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L724) | Capabilities, candidate, edit-config, locks, error handling and rollback |
-| RESTCONF | C | [caveat 490](#source-490) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
+| RESTCONF | C | [caveat 490](#source-490) · [caveat 557](#source-557) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
 | Telemetry | C | [documented 503](#source-503) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
@@ -192,7 +192,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4030) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | C | [caveat 515](#source-515) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | C | [caveat 515](#source-515) · [caveat 560](#source-560) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -1033,3 +1033,27 @@ IGMP multicast participation and platform-specific flooding caveats do not demon
 **caveat** · [Catalyst SD-WAN Cyber Vision integration](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/integrations/integrations-guide.pdf#page=8)
 
 The Manager generates monitoring sessions on supported IR hardware. L2 and L3 monitoring together requires IR8340 in this guide. No generic cEdge CLI or ERSPAN capability is inferred.
+
+### Source 557
+
+**caveat** · [C8500 IOS XE 26.2.x release notes](https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8500/release-notes/releasenotes-c8500-edge-26-2-x.pdf)
+
+The platform guide requires explicit HTTPS enablement for RESTCONF. It does not qualify restconf in an attached Manager template. Verify managed mode, access controls, preview and rollback independently.
+
+### Source 558
+
+**documented** · [Catalyst SD-WAN Manager maintenance](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/maintain.html)
+
+Manager selects, distributes and activates an image. A maintenance workflow and post-reboot verification are required. No persistent device stanza is inferred.
+
+### Source 559
+
+**documented** · [Catalyst SD-WAN onboarding](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/hardware-and-software-installation.html)
+
+Generic bootstrap is a Manager-generated artifact. Enrollment, device identity and trust verification still require a controller lab. Keep bootstrap contents private.
+
+### Source 560
+
+**caveat** · [Catalyst SD-WAN multicast overlay](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html)
+
+IGMP routing on a service VPN does not establish Ethernet snooping. Check the exact integrated switch, VLAN, release and configuration template.

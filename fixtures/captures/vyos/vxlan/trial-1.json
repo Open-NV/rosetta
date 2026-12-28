@@ -1,0 +1,33 @@
+{
+  "case_id": "vyos-vxlan-ipv4-two-way-packet-path",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "evpn_control_plane_tested": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "metrics": {
+    "forward_ping_rx": 3,
+    "forward_ping_tx": 3,
+    "peer_vxlan_rx_delta": 7,
+    "peer_vxlan_tx_delta": 12,
+    "reverse_ping_rx": 3,
+    "reverse_ping_tx": 3,
+    "vyos_vxlan_rx_delta": 12,
+    "vyos_vxlan_tx_delta": 7
+  },
+  "native_sha256": "33860dc98f5efe8a44fcd21f927e4e0687539ee68f2411ae62a22ceeba8a5336",
+  "observed_utc": "2026-12-28T03:53:40.927061+00:00",
+  "probe_sha256": "9e572daad3b81666694a43e3932f9172f77737c387aef18e90f3d26c2d51b466",
+  "schema": "opennv-vxlan-packet-lab/v1",
+  "status": "pass",
+  "topology": "One VyOS guest with two virtio ports on an isolated QEMU hub and a Linux VXLAN peer in a guest namespace",
+  "udp_port": 4789,
+  "vni": 10120
+}

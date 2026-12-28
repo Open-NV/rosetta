@@ -15,8 +15,8 @@ Each count is a platform and feature pair. The working set excludes only the N a
 | [iosxr](platforms/iosxr.md) | 171 | 18 | 20 | 61 | 90 | 0 | 0 | 0 | 0 |
 | [eos](platforms/eos.md) | 170 | 16 | 18 | 47 | 105 | 60 | 8 | 0 | 26 |
 | [sonic](platforms/sonic.md) | 167 | 37 | 53 | 33 | 81 | 95 | 0 | 0 | 8 |
-| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 50 | 91 | 51 | 0 | 5 | 3 |
-| Total | 1386 | 183 | 219 | 382 | 785 | 216 | 8 | 5 | 39 |
+| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 50 | 91 | 51 | 0 | 6 | 3 |
+| Total | 1386 | 183 | 219 | 382 | 785 | 216 | 8 | 6 | 39 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

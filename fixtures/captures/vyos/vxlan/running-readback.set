@@ -1,0 +1,6 @@
+set interfaces ethernet eth0 address '192.0.2.1/24'
+set interfaces vxlan vxlan10 vni '10120'
+set interfaces vxlan vxlan10 port '4789'
+set interfaces vxlan vxlan10 source-address '192.0.2.1'
+set interfaces vxlan vxlan10 remote '192.0.2.2'
+set interfaces vxlan vxlan10 address '198.51.100.1/30'

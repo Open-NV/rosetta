@@ -30,7 +30,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | P | [local-readback 85](#source-85) | [Path](../schema/search.md#match-sonic-banners) | [Strict 1](../../fixtures/research/sonic.json#L332) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | [local-readback 347](#source-347) | [Path](../schema/search.md#match-sonic-clock) | [Strict 1](../../fixtures/research/sonic.json#L1221) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 44](#source-44) · [local-readback 84](#source-84) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-ntp) | [Vector 5](../../fixtures/typed/sonic.json#L1144) · [Strict 2](../../fixtures/research/sonic.json#L157) · [Inspect 1](../../fixtures/research/sonic.json#L871) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | [caveat 562](#source-562) | — | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 222](#source-222) | — | [Inspect 1](../../fixtures/research/sonic.json#L353) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | ? | [local-readback 259](#source-259) · [local-readback 260](#source-260) · [local-readback 261](#source-261) | [Path](../schema/search.md#match-sonic-console-and-vty) | [Vector 4](../../fixtures/typed/sonic.json#L2145) · [Strict 3](../../fixtures/research/sonic.json#L612) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | P | — | — | — | Privilege, groups, command roles, password references and SSH keys |
@@ -150,16 +150,16 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Static routes | V | [local-readback 35](#source-35) · [local-readback 310](#source-310) | [Path](../schema/search.md#match-sonic-static-routes) | [Vector 9](../../fixtures/typed/sonic.json#L645) · [Strict 8](../../fixtures/research/sonic.json#L94) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
-| Policy-based routing | P | — | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
+| Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Inspect 1](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
 | RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | P | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | P | [local-readback 324](#source-324) · [local-readback 325](#source-325) · [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-mismatch 342](#source-342) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | P | [local-readback 318](#source-318) · [local-readback 319](#source-319) · [local-readback 320](#source-320) · [local-readback 321](#source-321) · [local-readback 334](#source-334) · [local-mismatch 409](#source-409) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | P | — | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 310](#source-310) | — | [Inspect 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 4](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -1742,3 +1742,21 @@ sonic-evpn-mh-global-startup-delay. Exact singleton fields after loading an isol
 **local-readback** · [SONiC VS 70edc086 fabric globals](../../fixtures/captures/sonic/campaigns/sonic-fabric-globals-3/sonic-evpn-mh-global-default-delay.json)
 
 sonic-evpn-mh-global-default-delay. Exact singleton fields after loading an isolated CONFIG_DB. No daemon processing, timer behavior, election or gateway traffic tested.
+
+### Source 561
+
+**caveat** · [Community SONiC DEVICE_METADATA](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-device_metadata.yang)
+
+Split and split-unified allow FRR configuration outside CONFIG_DB. Verify individual packaged daemons, their startup settings, route programming and hardware before attributing upstream FRR functionality to a switch image.
+
+### Source 562
+
+**caveat** · [Community SONiC PTP](https://github.com/sonic-net/SONiC/blob/master/doc/ptp/ptp.md)
+
+LinuxPTP requires platform clock and timestamp support for hardware validation. Verify PHC, supported ports and SyncE separately. A software clock cannot qualify line timing.
+
+### Source 565
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 packaged FRR](../../fixtures/captures/sonic/split/vtysh.json)
+
+The bundled vtysh dry run accepted two cases and rejected one deliberate error per family. All three daemon binaries exist with startup flags off. No CONFIG_DB path, route installation or traffic tested.

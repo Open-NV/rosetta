@@ -1,0 +1,9 @@
+[
+  {
+    "id": "vyos-vxlan-ipv4-two-way-packet-path",
+    "feature": "VXLAN",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/vxlan.html",
+    "assumption": "One private QEMU hub connects the guest ports. A Linux namespace on the second port terminates the same unicast VXLAN segment. Measure bidirectional inner IPv4 ICMP and packet counter increases after both VTEPs report the expected VNI, source and UDP port. No EVPN, separate peer implementation, offload or persistent installation.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/24\nset interfaces vxlan vxlan10 vni 10120\nset interfaces vxlan vxlan10 port 4789\nset interfaces vxlan vxlan10 source-address 192.0.2.1\nset interfaces vxlan vxlan10 remote 192.0.2.2\nset interfaces vxlan vxlan10 address 198.51.100.1/30\n"
+  }
+]

@@ -107,3 +107,10 @@ a Linux namespace peer. Run `./lab/vyos/run.sh gre` to test configuration
 readback and six echo exchanges inside the guest.
 
 [Trial 1](gre/#captured-trial-1) matched the five committed statements and all six echo exchanges. Both pairs of tunnel counters agreed.
+
+### Unicast VXLAN
+
+The [VXLAN packet trial](vxlan/) binds each set of pings to an inner
+interface after checking both VTEPs. Run `./lab/vyos/run.sh vxlan` for
+the six-command scenario. The earlier [fabric readback](../../fixtures/captures/vyos/fabric/)
+covers a separate, externally controlled VXLAN device.

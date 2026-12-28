@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec nat44 gre failover}} { exit 2 }
+if {$phase ni {{} macsec nat44 gre failover vxlan}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -15,7 +15,7 @@ set qemu [list qemu-system-x86_64 -machine pc,accel=tcg -cpu qemu64 -smp 1 -m 20
     -drive "if=none,id=probe,file=$disk,format=raw,readonly=on" \
     -device virtio-blk-pci,drive=probe,serial=rosetta-probe \
     -display none -serial stdio -monitor none -no-reboot]
-# MACsec and GRE endpoints use one isolated link. NAT and bond probes
+# MACsec, GRE and VXLAN endpoints use one isolated link. NAT and bond probes
 # pair 0 with 2 and 1 with 3 on separate guest-only hubs. No user networking, bridge, tap or host uplink.
 set count [expr {$phase in {nat44 failover} ? 4 : 2}]
 for {set index 0} {$index < $count} {incr index} {
@@ -128,6 +128,25 @@ if {$phase eq "gre"} {
             exit 0
         }
         -re {(^|\n)ROSETTA_GRE status=FAIL reason=(preflight|preflight_interfaces|preflight_routes|preflight_namespace|preflight_tunnel|namespace|peer_setup|configure|commit|readback|ping_forward|ping_reverse|counter_read|counter_validation|cleanup|internal)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { puts $out "fail internal"; exit 1 }
+        timeout { puts $out "fail internal"; exit 124 }
+        eof { puts $out "fail internal"; exit 1 }
+    }
+}
+if {$phase eq "vxlan"} {
+    expect {
+        -re {(^|\n)ROSETTA_VXLAN_READBACK ([0-9,]{1,30})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)(ROSETTA_VXLAN status=PASS forward_ping_tx=3 forward_ping_rx=3 reverse_ping_tx=3 reverse_ping_rx=3 vyos_vxlan_tx_delta=[1-9][0-9]{0,9} vyos_vxlan_rx_delta=[1-9][0-9]{0,9} peer_vxlan_tx_delta=[1-9][0-9]{0,9} peer_vxlan_rx_delta=[1-9][0-9]{0,9})\r*\n} {
+            puts $out $expect_out(2,string)
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_VXLAN status=FAIL reason=(preflight|preflight_interfaces|preflight_routes|preflight_namespace|preflight_tunnel|vtep_validation|namespace|peer_setup|configure|commit|readback|ping_forward|ping_reverse|counter_read|counter_validation|cleanup|internal)\r*\n} {
             puts $out "fail $expect_out(2,string)"
             exit 1
         }
