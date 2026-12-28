@@ -15,6 +15,7 @@ from . import (
     bgp_paths,
     bgp_templates,
     bmp,
+    campus_switch,
     dhcp_relay,
     dhcpv6,
     dot1x,
@@ -32,6 +33,7 @@ from . import (
     isis,
     l2_protection,
     local_access,
+    managed_lan,
     managed_nat,
     managed_switching,
     management,
@@ -154,12 +156,14 @@ class Projection:
     aaa: aaa_servers.AAAConfig | None = None
     translations: nat44.Parser = field(default_factory=nat44.Parser)
     managed_nat_state: dict = field(default_factory=dict)
+    managed_lan_state: dict = field(default_factory=dict)
     bfd_config: bfd.BFD = field(default_factory=bfd.BFD)
     templates: bgp_templates.Templates = field(default_factory=bgp_templates.Templates)
     fdb_config: static_fdb.Projection = field(init=False)
     l2_protection: l2_protection.Projection = field(init=False)
     eos_chassis_config: eos_chassis.Projection = field(init=False)
     netconf_config: netconf.Projection = field(init=False)
+    campus: campus_switch.Projection = field(init=False)
 
     def __post_init__(self):
         self.fdb_config = static_fdb.Projection.create(self.platform)
@@ -168,6 +172,7 @@ class Projection:
         self.l2_protection = l2_protection.Projection(self.platform)
         self.eos_chassis_config = eos_chassis.Projection(self.platform)
         self.netconf_config = netconf.Projection(self.platform)
+        self.campus = campus_switch.Projection(self.platform)
         self.relay_parser = (
             dhcp_relay.RelayParser(self.platform) if self.platform in dhcp_relay.PROFILES else None
         )
@@ -407,6 +412,13 @@ class Projection:
             device.setdefault("routing", {})["bfd"] = bfd_data
         if self.managed_nat_state:
             device[managed_nat.KEY] = self.managed_nat_state
+        if self.platform in campus_switch.PROFILES:
+            if campus := self.campus.finish():
+                self.system.update(campus)
+            for name, values in self.campus.interfaces.items():
+                self.interface(name).update(values)
+        if self.managed_lan_state:
+            device[managed_lan.KEY] = self.managed_lan_state
         if self.translations.data:
             device["nat44"] = {"profile": self.platform, **self.translations.data}
         if self.nvgre:
@@ -586,6 +598,8 @@ class Projection:
             return True
         if not s.parents and managed_nat.global_command(os, line, self.managed_nat_state):
             return True
+        if not s.parents and managed_lan.global_command(os, line, self.managed_lan_state):
+            return True
         if ethernet.global_command(os, s, self.system):
             return True
         if self.fdb_config.cli(s):
@@ -593,6 +607,8 @@ class Projection:
         if self.dhcpv6_config.cli(s):
             return True
         if self.l2_protection.cli(s):
+            return True
+        if os in campus_switch.PROFILES and self.campus.global_command(line, s.parents):
             return True
         if self.access.cli(os, s):
             return True
@@ -800,6 +816,8 @@ class Projection:
                 return True
             if managed_nat.interface_command(os, line, cfg):
                 return True
+            if managed_lan.interface_command(os, line, cfg):
+                return True
             if storm_control.consume(os, interface_name, line, cfg):
                 return True
             if ethernet.consume(os, interface_name, line, cfg) or urpf.consume(
@@ -817,6 +835,11 @@ class Projection:
                     assign(member, setting, value)
                 return True
             if irb.consume(os, interface_name, line, cfg):
+                return True
+            if os in campus_switch.PROFILES and self.campus.interface_command(interface_name, line):
+                if cfg.get("routed") is True:
+                    raise ConfigError("DTP on a routed port")
+                cfg["routed"] = False
                 return True
             if tunnels.cli(os, interface_name, line, cfg):
                 return True
@@ -980,6 +1003,8 @@ class Projection:
             assign(self.vlan(m[1]), "name", line[5:])
             return True
         if os == "iosxe_sdwan" and s.parents == ("system",):
+            if managed_lan.system_command(os, line, self.managed_lan_state):
+                return True
             if sdwan.system_option(self.wan, line):
                 return True
             if m := re.fullmatch(r"vbond (\S+)", line):

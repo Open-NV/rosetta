@@ -143,6 +143,15 @@ def check_references(
         ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
     for index, vpn in enumerate(routing.get("bgp", {}).get("vpn-instance", []), 1):
         ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
+    for index, rp in enumerate(
+        device.get("iosxe-sdwan-lan-ip", {}).get("rp-candidate", []), start=1
+    ):
+        ref("managed-rp-candidate-interface", index, rp["interface"] in interface_names)
+        ref("managed-rp-candidate-vrf", index, rp["vrf"] in vrfs)
+    for index, group in enumerate(settings.get("vrrp-group", []), start=1):
+        ref("vrrp-group-interface", index, group["interface"] in interface_names)
+        for tracked in group.get("track-interface", []):
+            ref("vrrp-track-interface", index, tracked in interface_names)
     object_names = {row["name"] for row in settings.get("eos-track", [])}
     for index, track in enumerate(settings.get("eos-track", []), start=1):
         ref("eos-track-interface", index, track["interface"] in interface_names)
@@ -879,6 +888,12 @@ def check_references(
 
     relay = device.get("dhcp-relay", {}).get("relay", [])
     for index, row in enumerate(relay, start=1):
+        for helper in row.get("helpers", []):
+            ref(
+                "dhcp-relay-vrf",
+                index,
+                helper["server-vrf"] == "default" or helper["server-vrf"] in vrfs,
+            )
         if row.get("interface") != "service":
             ref("dhcp-relay-interface", index, row.get("interface") in interface_names)
         for field, code in (

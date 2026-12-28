@@ -16,6 +16,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Virtual gateway testing](docs/virtual-gateways.md) records readback, local state and routed packets before, during and after a VRRP shutdown.
+- [Campus switching](docs/campus-switching.md), [IOS XR gateway and relay profiles](docs/xr-gateways.md) and [managed XE LAN IP services](docs/managed-gateways.md) document the supported command forms and remaining checks.
 - [Managed IOS XE LAN switching](docs/managed-lan-switching.md) covers Ethernet bundles, VLANs, trunks, SVIs and spanning-tree controls on supported cEdge modules.
 - [EOS management services](docs/eos-management-services.md) covers SSH limits, service ACLs and HTTP Commands API scope.
 - [Ethernet queue controls](docs/ios-queues.md) cover IOS and both XE profiles, with separate guides for [NX-OS and EOS](docs/dc-queues.md) and [IOS XR and VyOS](docs/edge-queues.md). Compare [SONiC buffer readbacks](lab/sonic/README.md).

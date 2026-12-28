@@ -7528,6 +7528,103 @@
     "syntax_sha256": "57a22b73e157f50acef2a6e24777dcdb27c0161c0ac7449b6e6fda10b1fc23d7",
     "typed": null
   },
+  "eos-vrrp-ethernet-disabled": {
+    "native_sha256": "db6e0165833c0315444f46485c1b9a6cd943733e332890819d8df577b0f559a3",
+    "statements": 10,
+    "syntax_sha256": "1a89721d4caa97278e59aabe2356d91bdca4023d1051df8da93011e2883b5b67",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "gateway-group": [
+                  {
+                    "disabled": true,
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.100",
+                    "priority": 120,
+                    "profile": "eos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-vrrp-ethernet-enabled": {
+    "native_sha256": "d0311d6202c133c97c9683a9193002110e96f99fe8bb2b1ef6ddc69e93eb8a62",
+    "statements": 9,
+    "syntax_sha256": "0f68aba1992cd78fb3c0516b75fed4b311781b13d51a8f5d173aa9a46b467137",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "gateway-group": [
+                  {
+                    "family": "shared",
+                    "group-id": 42,
+                    "ipv4-address": "192.0.2.100",
+                    "priority": 120,
+                    "profile": "eos",
+                    "protocol": "vrrp"
+                  }
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "Ethernet2",
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-vrrp-tracked-object-decrement": {
     "native_sha256": "bd53512504ba14e897bceb8df1582cf1901ddf8e0d1a856020db5ba9a5efc7ea",
     "statements": 6,

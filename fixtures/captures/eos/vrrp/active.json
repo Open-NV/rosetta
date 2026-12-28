@@ -1,0 +1,43 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "ipv4-routing": true
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "config": {
+            "name": "Ethernet1",
+            "routed": true,
+            "address": [
+              "192.0.2.101/29"
+            ],
+            "gateway-group": [
+              {
+                "protocol": "vrrp",
+                "group-id": 42,
+                "family": "shared",
+                "profile": "eos",
+                "priority": 120,
+                "ipv4-address": "192.0.2.100"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ethernet2",
+          "config": {
+            "name": "Ethernet2",
+            "routed": true,
+            "address": [
+              "198.51.100.1/30"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

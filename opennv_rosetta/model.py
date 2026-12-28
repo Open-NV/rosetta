@@ -213,6 +213,7 @@ def validate(candidate):
     from . import (
         bfd,
         bmp,
+        campus_switch,
         dhcp_relay,
         dhcpv6,
         eigrp,
@@ -220,6 +221,7 @@ def validate(candidate):
         irb,
         isis,
         local_access,
+        managed_lan,
         managed_nat,
         nat44,
         neighbor_discovery,
@@ -255,8 +257,13 @@ def validate(candidate):
         local_access.render(access["profile"], access)
     nat44.validate(device)
     managed_nat.validate_interfaces(device.get("interfaces", {}).get("interface", []))
+    if campus_switch.KEY in system:
+        campus_switch.validate(system[campus_switch.KEY])
+    campus_switch.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     if managed_nat.KEY in device:
         managed_nat.validate(device[managed_nat.KEY])
+    managed_lan.validate(device.get(managed_lan.KEY, {}))
+    managed_lan.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     isis.validate(
         device.get("routing", {}).get("isis-process", []),
         nxos_feature="isis" in system.get("nxos-feature", []),
@@ -883,6 +890,11 @@ KEYS = {
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
     "mst-priority": ("instance",),
+    "mst-instance": ("id",),
+    "mst-vlan-map": ("instance",),
+    "helpers": ("server-vrf", "address"),
+    "rp-candidate": ("vrf", "interface"),
+    "prefix": ("prefix",),
     "vlan-priority": ("vlan-id",),
     "policer": ("name",),
     "sonic-macsec-profile": ("name",),

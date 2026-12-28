@@ -2210,3 +2210,70 @@ vyos-ring-rx-only|Buffers and WRED
 vyos-ring-tx-only|Buffers and WRED
 vyos-ring-asymmetric|Buffers and WRED
 vyos-ring-high-capacity|Buffers and WRED
+ios-vtp-transparent-explicit|VTP and DTP
+ios-vtp-transparent-domain|VTP and DTP
+ios-vtp-version-one|VTP and DTP
+ios-dtp-auto|VTP and DTP
+ios-dtp-desirable|VTP and DTP
+ios-dtp-fixed-trunk-suppressed|VTP and DTP
+ios-mst-region-map|STP
+ios-mst-priority|STP
+iosxe-vtp-transparent-explicit|VTP and DTP
+iosxe-vtp-domain-transparent|VTP and DTP
+iosxe-vtp-version-3|VTP and DTP
+iosxe-dtp-auto|VTP and DTP
+iosxe-dtp-desirable|VTP and DTP
+iosxe-dtp-suppressed-trunk|VTP and DTP
+iosxe-mst-region-map|STP
+iosxe-mst-instance-priority|STP
+nxos-vtp-version-one|VTP and DTP
+nxos-vtp-version-two|VTP and DTP
+nxos-vtp-named-version-two|VTP and DTP
+nxos-mst-region-map|STP
+nxos-mst-region-second-map|STP
+nxos-mst-instance-priority|STP
+nxos-fixed-access|Access VLAN
+nxos-fixed-trunk|Trunk VLANs
+iosxr-hsrp-v1-default-group|FHRP HSRP
+iosxr-hsrp-v2-group-255|FHRP HSRP
+iosxr-hsrp-v2-group-256|FHRP HSRP
+iosxr-hsrp-preempt-delay-zero|FHRP HSRP
+iosxr-hsrp-priority-200|FHRP HSRP
+iosxr-hsrp-track-one|FHRP HSRP
+iosxr-hsrp-track-two|FHRP HSRP
+iosxr-hsrp-ipv6-autoconfig|FHRP HSRP
+iosxr-vrrp-ipv4-min-priority|FHRP VRRP
+iosxr-vrrp-ipv4-max-priority|FHRP VRRP
+iosxr-vrrpv3-explicit-version|FHRP VRRP
+iosxr-vrrp-advertisement-one|FHRP VRRP
+iosxr-vrrp-advertisement-10|FHRP VRRP
+iosxr-vrrp-preempt-delay|FHRP VRRP
+iosxr-vrrp-track-interface|FHRP VRRP
+iosxr-vrrp-ipv6-linklocal|FHRP VRRP
+iosxr-dhcpv4-relay-vrf-helper|DHCP relay
+iosxr-dhcpv4-relay-giaddr|DHCP relay
+iosxr-dhcpv4-relay-multiple-helpers|DHCP relay
+iosxr-dhcpv4-relay-profile-shared-binding|DHCP relay
+iosxr-dhcpv4-relay-mixed-vrfs|DHCP relay
+iosxe-sdwan-lan-ipv6-unicast-routing|Global IPv6 unicast routing
+iosxe-sdwan-lan-dns-server|DNS proxy and forwarding
+iosxe-sdwan-lan-dns-server-disable|DNS proxy and forwarding
+iosxe-sdwan-lan-dns-proxy|DNS proxy and forwarding
+iosxe-sdwan-lan-dns-proxy-disable|DNS proxy and forwarding
+iosxe-sdwan-lan-pim-rp-candidate|PIM
+iosxe-sdwan-lan-pim-rp-candidate-7|PIM
+iosxe-sdwan-lan-pim-rp-candidate-8|PIM
+iosxe-sdwan-lan-pim-rp-candidate-9|PIM
+iosxe-sdwan-lan-pim-rp-candidate-10|PIM
+iosxe-sdwan-lan-pim-rp-candidate-11|PIM
+iosxe-sdwan-lan-pim-rp-candidate-12|PIM
+iosxe-sdwan-lan-pim-rp-candidate-13|PIM
+iosxe-sdwan-lan-nd-prefix|Neighbor discovery
+iosxe-sdwan-lan-nd-prefix-suppress|Neighbor discovery
+iosxe-sdwan-lan-nd-flags|Neighbor discovery
+iosxe-sdwan-lan-nd-prefix-and-flags|Neighbor discovery
+iosxe-sdwan-lan-bfd-state-syslog|Overlay BFD
+eos-vrrp-ethernet-enabled|FHRP VRRP
+eos-vrrp-ethernet-disabled|FHRP VRRP
+vyos-vrrp-ethernet-enabled|FHRP VRRP
+vyos-vrrp-ethernet-disabled|FHRP VRRP

@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [247](../fixtures/research/ios.json) | 212 | 0 | 137 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [301](../fixtures/research/iosxe.json) | 246 | 0 | 150 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [171](../fixtures/research/iosxe_sdwan.json) | 150 | 0 | 84 |
-| nxos | [172](../fixtures/typed/nxos.json) | [281](../fixtures/research/nxos.json) | 236 | 0 | 137 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [310](../fixtures/research/iosxr.json) | 227 | 35 | 128 |
-| eos | [160](../fixtures/typed/eos.json) | [259](../fixtures/research/eos.json) | 221 | 0 | 144 |
+| ios | [179](../fixtures/typed/ios.json) | [255](../fixtures/research/ios.json) | 222 | 0 | 140 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [309](../fixtures/research/iosxe.json) | 257 | 0 | 153 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [189](../fixtures/research/iosxe_sdwan.json) | 168 | 0 | 89 |
+| nxos | [172](../fixtures/typed/nxos.json) | [289](../fixtures/research/nxos.json) | 245 | 0 | 141 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [331](../fixtures/research/iosxr.json) | 232 | 51 | 128 |
+| eos | [160](../fixtures/typed/eos.json) | [261](../fixtures/research/eos.json) | 223 | 0 | 144 |
 | sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
-| vyos | [147](../fixtures/typed/vyos.json) | [285](../fixtures/research/vyos.json) | 247 | 0 | 146 |
+| vyos | [147](../fixtures/typed/vyos.json) | [287](../fixtures/research/vyos.json) | 249 | 0 | 146 |
 
 ## ios
 
@@ -79,8 +79,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-vrrp-route-tracking | fhrp-vrrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-vrrp.html) |
 | ios-glbp-weighted-tracking | fhrp-glbp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/Configuring-GLBP.html) |
 | ios-vlan-db | vlan-database | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
-| ios-trunk-allow-list | trunk-vlans | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
-| ios-vtp-transparent | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
+| ios-trunk-allow-list | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
+| ios-vtp-transparent | vtp-and-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
 | ios-pvlan | private-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_0110110.html) |
 | ios-stp-root | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
 | ios-stp-edge-guard | stp-edge-protection | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_2_e/consolidated_guide/configuration_guide/b_1522e_consolidated_2960xr_cg/b_1522e_consolidated_2960xr_cg_chapter_010001.pdf#page=14) |
@@ -266,6 +266,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-qos-wred-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
 | ios-qos-wred-dscp | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
 | ios-qos-wred-precedence | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33) |
+| ios-vtp-transparent-explicit | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
+| ios-vtp-transparent-domain | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
+| ios-vtp-version-one | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80) |
+| ios-dtp-auto | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html) |
+| ios-dtp-desirable | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html) |
+| ios-dtp-fixed-trunk-suppressed | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html) |
+| ios-mst-region-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf) |
+| ios-mst-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf) |
 
 ## iosxe
 
@@ -346,12 +354,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-gnmi-openconfig | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.pdf#page=266) |
 | iosxe-vendor-api-restconf-acl | vendor-apis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg.html) |
 | iosxe-ip-sla-jitter | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
-| iosxe-vtp-transparent | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
-| iosxe-dtp-disabled-access | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg.html) |
+| iosxe-vtp-transparent | vtp-and-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
+| iosxe-dtp-disabled-access | vtp-and-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg.html) |
 | iosxe-private-vlan-isolated | private-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-private-vlan.html) |
 | iosxe-private-vlan-promiscuous | private-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-private-vlan.html) |
 | iosxe-storm-control | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/flowcontrol-stormcontrol/flow-control-and-storm-control-configuration-guide/m-storm-control.html) |
-| iosxe-spanning-tree-mst | stp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg/configuring_spanning_tree_protocol.html) |
+| iosxe-spanning-tree-mst | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg/configuring_spanning_tree_protocol.html) |
 | iosxe-port-security-sticky | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/port_security.html) |
 | iosxe-dot1x-radius | 802-1x-and-mab | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/configuring_ieee_802_1x_port_based_authentication.html) |
 | iosxe-dhcp-snooping-alternate | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg.html) |
@@ -572,6 +580,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-qos-wred-ef-threshold | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
 | iosxe-qos-dscp-queue-limit | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/qos_commands.html) |
 | iosxe-wred-two-dscp-thresholds | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html) |
+| iosxe-vtp-transparent-explicit | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
+| iosxe-vtp-domain-transparent | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
+| iosxe-vtp-version-3 | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html) |
+| iosxe-dtp-auto | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html) |
+| iosxe-dtp-desirable | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html) |
+| iosxe-dtp-suppressed-trunk | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html) |
+| iosxe-mst-region-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html) |
+| iosxe-mst-instance-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html) |
 
 ## iosxe_sdwan
 
@@ -748,6 +764,24 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-qos-wred-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
 | iosxe-sdwan-qos-wred-class-default | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
 | iosxe-sdwan-qos-wred-precedence | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13) |
+| iosxe-sdwan-lan-ipv6-unicast-routing | lan-ipv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-dns-server | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-dns-server-disable | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-dns-proxy | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-dns-proxy-disable | lan-dns | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-7 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-8 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-9 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-10 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-11 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-12 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-pim-rp-candidate-13 | lan-pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-nd-prefix | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-nd-prefix-suppress | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-nd-flags | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-nd-prefix-and-flags | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
+| iosxe-sdwan-lan-bfd-state-syslog | bfd-alarms | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html) |
 
 ## nxos
 
@@ -870,7 +904,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-sla-dns-operation | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/102x/configuration/IP-SLAs/b-nexus-9000-series-nx-os-ip-slas-configuration-guide-102x/m-configuring-dns-operations.html) |
 | nxos-udld-aggressive-interface | link-detection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_basic_interface_parameters_93x.html) |
 | nxos-qinq-dot1q-tunnel | qinq-and-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html) |
-| nxos-vtp-transparent-domain | vtp-and-dtp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html) |
+| nxos-vtp-transparent-domain | vtp-and-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html) |
 | nxos-pvlan-isolated-and-promiscuous | private-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-private-vlans.html) |
 | nxos-static-mac-entry | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-layer-2-switching.html) |
 | nxos-storm-control-broadcast | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_q-in-q_vlan_tunnels_9x.html) |
@@ -1034,6 +1068,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-queue-wred-768 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 | nxos-queue-wred-1024 | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
 | nxos-queue-wred-pair | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html) |
+| nxos-vtp-version-one | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html) |
+| nxos-vtp-version-two | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html) |
+| nxos-vtp-named-version-two | switching-vtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html) |
+| nxos-mst-region-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf) |
+| nxos-mst-region-second-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf) |
+| nxos-mst-instance-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf) |
+| nxos-fixed-access | access-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html) |
+| nxos-fixed-trunk | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html) |
 
 ## iosxr
 
@@ -1349,6 +1391,27 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-wred-kilobytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
 | iosxr-wred-megabytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
 | iosxr-wred-gigabytes | buffers-and-wred | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65) |
+| iosxr-hsrp-v1-default-group | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-v2-group-255 | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-v2-group-256 | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-preempt-delay-zero | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-priority-200 | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-track-one | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-track-two | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-hsrp-ipv6-autoconfig | fhrp-hsrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html) |
+| iosxr-vrrp-ipv4-min-priority | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-ipv4-max-priority | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrpv3-explicit-version | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-advertisement-one | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-advertisement-10 | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-preempt-delay | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-track-interface | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-vrrp-ipv6-linklocal | fhrp-vrrp | Candidate only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172) |
+| iosxr-dhcpv4-relay-vrf-helper | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
+| iosxr-dhcpv4-relay-giaddr | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
+| iosxr-dhcpv4-relay-multiple-helpers | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
+| iosxr-dhcpv4-relay-profile-shared-binding | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
+| iosxr-dhcpv4-relay-mixed-vrfs | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
 
 ## eos
 
@@ -1613,6 +1676,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-queue-ecn-delay-q5-50ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-queue-ecn-delay-q6-100ms | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-queue-ecn-delay-mixed-units-one-port | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
+| eos-vrrp-ethernet-enabled | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-vrrp-ethernet-disabled | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 
 ## sonic
 
@@ -2265,3 +2330,5 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ring-tx-only | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-ring-asymmetric | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-ring-high-capacity | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-vrrp-ethernet-enabled | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/) |
+| vyos-vrrp-ethernet-disabled | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/) |

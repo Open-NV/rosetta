@@ -2168,5 +2168,152 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/qos/b-qos-cg-asr9k-79x.pdf#page=65",
     "assumption": "This IOS XR 7.9.x policy assumes an ASR 9000 egress queue. Check class mapping, supported threshold units and hardware programming for the target line card.",
     "native": "policy-map LAB-XR-WRED\n class class-default\n  random-detect dscp 16 1 gbytes 2 gbytes\n !\nend-policy-map\n"
+  },
+  {
+    "id": "iosxr-hsrp-v1-default-group",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "IPv4 HSRP group 1 uses the platform default version; target hardware and release must support the selected interface.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/1\n  address-family ipv4\n   hsrp 1\n    address 192.0.2.1\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-v2-group-255",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "IPv4 HSRPv2 syntax is explicit. Confirm address ownership and peer consistency before deployment.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/1\n  address-family ipv4\n   hsrp 255 version 2\n    address 192.0.2.254\n    priority 254\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-v2-group-256",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "High group ID requires HSRPv2; virtual address and minimum priority are illustrative.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/2\n  address-family ipv4\n   hsrp 256 version 2\n    address 198.51.100.1\n    priority 1\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-preempt-delay-zero",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Zero-second preemption delay is retained literally; verify operational policy and software support.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/3\n  address-family ipv4\n   hsrp 30 version 2\n    address 192.0.2.30\n    preempt delay 0\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-priority-200",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Priority is an explicit configured election preference, not a predicted active state.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/4\n  address-family ipv4\n   hsrp 40 version 2\n    address 192.0.2.40\n    priority 200\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-track-one",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Interface tracking decrement is a native HSRP configuration value; track target must exist.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/5\n  address-family ipv4\n   hsrp 50 version 2\n    address 192.0.2.50\n    track TenGigE 0/2/0/6 25\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-track-two",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Two distinct interface tracking targets are preserved in configured order.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/7\n  address-family ipv4\n   hsrp 70 version 2\n    address 192.0.2.70\n    track TenGigE 0/2/0/8 10\n    track TenGigE 0/2/0/9 20\ncommit\n"
+  },
+  {
+    "id": "iosxr-hsrp-ipv6-autoconfig",
+    "feature": "fhrp-hsrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "IPv6 HSRP uses link-local autoconfiguration; IPv6 virtual address semantics depend on platform release.",
+    "native": "router hsrp\n interface TenGigE 0/2/0/10\n  address-family ipv6\n   hsrp 10\n    address linklocal autoconfig\n    priority 130\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-ipv4-min-priority",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "IPv4 VRRP group and minimum priority values are representative native settings.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/1\n  address-family ipv4 vrrp 1\n   address 192.0.2.1\n   priority 1\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-ipv4-max-priority",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "Maximum modeled VRID and priority are explicit; this does not imply address-owner behavior.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/2\n  address-family ipv4 vrrp 255\n   address 192.0.2.254\n   priority 254\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrpv3-explicit-version",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "Explicit IPv4 VRRPv3 version selection is retained in the router-level configuration.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/3\n  address-family ipv4 vrrp 3 version 3\n   address 198.51.100.3\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-advertisement-one",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "Advertisement timer is expressed in seconds for this IOS XR VRRP profile.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/4\n  address-family ipv4 vrrp 4\n   address 192.0.2.4\n   timer 1\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-advertisement-10",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "Long advertisement interval is syntactically represented; validate convergence policy separately.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/5\n  address-family ipv4 vrrp 5\n   address 192.0.2.5\n   timer 10\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-preempt-delay",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "Preemption delay is preserved as configured, with no election-state inference.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/6\n  address-family ipv4 vrrp 6\n   address 192.0.2.6\n   preempt delay 60\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-track-interface",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "VRRP tracking uses the IOS XR track-interface command form and an explicit decrement.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/7\n  address-family ipv4 vrrp 7\n   address 192.0.2.7\n   track interface GigabitEthernet 0/0/0/8 30\ncommit\n"
+  },
+  {
+    "id": "iosxr-vrrp-ipv6-linklocal",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/ipaddress/25xx/b-ip-addresses-cg-25xx-ncs540.pdf#page=172",
+    "assumption": "IPv6 VRRP link-local autoconfiguration and timer are represented; validate release support.",
+    "native": "router vrrp\n interface GigabitEthernet 0/0/0/9\n  address-family ipv6 vrrp 9\n   address linklocal autoconfig\n   priority 125\n   timer 5\ncommit\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-vrf-helper",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
+    "assumption": "The client interface is Ethernet and the helper is explicitly in VRF BLUE; confirm the VRF and target release.",
+    "native": "dhcp ipv4\n profile CLIENTS relay\n  helper-address vrf BLUE 192.0.2.53\n !\n interface TenGigE0/0/0/1 relay profile CLIENTS\n!\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-giaddr",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
+    "assumption": "Explicit giaddr overrides interface-derived gateway address behavior; verify address ownership and server scope.",
+    "native": "dhcp ipv4\n profile GUEST relay\n  helper-address vrf default 198.51.100.53 giaddr 198.51.100.1\n !\n interface GigabitEthernet0/0/0/2 relay profile GUEST\n!\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-multiple-helpers",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
+    "assumption": "Two distinct helpers are retained in order; target hardware may limit helper count.",
+    "native": "dhcp ipv4\n profile REDUNDANT relay\n  helper-address vrf default 192.0.2.53\n  helper-address vrf default 192.0.2.54\n !\n interface HundredGigE0/0/0/3 relay profile REDUNDANT\n!\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-profile-shared-binding",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
+    "assumption": "One relay profile is attached to two Ethernet interfaces with identical helpers.",
+    "native": "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 203.0.113.53\n !\n interface TenGigE0/0/0/4 relay profile EDGE\n interface TenGigE0/0/0/5 relay profile EDGE\n!\n"
+  },
+  {
+    "id": "iosxr-dhcpv4-relay-mixed-vrfs",
+    "feature": "dhcp-relay",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
+    "assumption": "Per-helper VRF and giaddr values are preserved independently; verify route reachability and server policy.",
+    "native": "dhcp ipv4\n profile SERVICES relay\n  helper-address vrf default 192.0.2.53 giaddr 192.0.2.1\n  helper-address vrf BACKEND 198.51.100.53 giaddr 192.0.2.1\n !\n interface TenGigE0/0/0/6 relay profile SERVICES\n!\n"
   }
 ]

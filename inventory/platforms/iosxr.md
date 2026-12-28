@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **151** have primary examples, **102** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **103** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -132,11 +132,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Neighbor discovery | V | — | [Path](../schema/search.md#match-iosxr-neighbor-discovery) | [Strict 5](../../fixtures/research/iosxr.json#L962) | Static ARP/ND, proxy ARP, timeouts, RA interval, flags and prefix lifetimes |
 | VRF and route leaking | V | — | [Path](../schema/search.md#match-iosxr-vrf-and-route-leaking) | [Vector 2](../../fixtures/typed/iosxr.json#L1724) · [Candidate 1](../../fixtures/research/iosxr.json#L185) · [Inspect 1](../../fixtures/research/iosxr.json#L59) | RD, import/export RTs, address families, shared services, default VRF |
 | DHCP server | P | — | — | [Vector 1](../../fixtures/typed/iosxr.json#L2338) · [Strict 5](../../fixtures/research/iosxr.json#L969) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
-| DHCP relay | V | — | [Path](../schema/search.md#match-iosxr-dhcp-relay) | [Inspect 1](../../fixtures/research/iosxr.json#L976) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
+| DHCP relay | V | — | [Path](../schema/search.md#match-iosxr-dhcp-relay) | [Strict 5](../../fixtures/research/iosxr.json#L2285) · [Inspect 1](../../fixtures/research/iosxr.json#L976) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | P | — | [Path](../schema/search.md#match-iosxr-dhcpv6) | [Strict 2](../../fixtures/research/iosxr.json#L1382) · [Inspect 1](../../fixtures/research/iosxr.json#L983) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | ? | — | — | — | Listen addresses, conditional forwarding, cache and static mappings |
-| FHRP HSRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-hsrp) | [Candidate 2](../../fixtures/research/iosxr.json#L367) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-vrrp) | [Candidate 2](../../fixtures/research/iosxr.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP HSRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-hsrp) | [Candidate 10](../../fixtures/research/iosxr.json#L367) | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
+| FHRP VRRP | V | — | [Path](../schema/search.md#match-iosxr-fhrp-vrrp) | [Candidate 10](../../fixtures/research/iosxr.json#L381) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | [platform-limit 100](#source-100) · [platform-limit 649](#source-649) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L990) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1256) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |

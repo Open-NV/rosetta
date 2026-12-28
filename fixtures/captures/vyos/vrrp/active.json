@@ -1,0 +1,41 @@
+{
+  "opennv-rosetta:device": {
+    "system": {
+      "config": {
+        "vrrp-group": [
+          {
+            "name": "GATE",
+            "interface": "eth0",
+            "vrid": 42,
+            "priority": 120,
+            "address": [
+              "192.0.2.100/29"
+            ]
+          }
+        ]
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "192.0.2.101/29"
+            ]
+          }
+        },
+        {
+          "name": "eth1",
+          "config": {
+            "name": "eth1",
+            "address": [
+              "198.51.100.1/30"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

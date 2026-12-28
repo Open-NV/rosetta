@@ -7740,6 +7740,99 @@
       }
     }
   },
+  "vyos-vrrp-ethernet-disabled": {
+    "native_sha256": "5a31f08f9a511cbe08549740dedb9c588a2f1854c7c54c443ddae9f0b69bda25",
+    "statements": 7,
+    "syntax_sha256": "7bc45a3ddc7ab84fe1c23cec1b516515d75b012718e7b2df2d2da00621cf052c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "address": [
+                  "192.0.2.100/29"
+                ],
+                "disabled": true,
+                "interface": "eth0",
+                "name": "GATE",
+                "priority": 120,
+                "vrid": 42
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-vrrp-ethernet-enabled": {
+    "native_sha256": "5f54d780f6724e545cae7c1a96ccb9cee7f10036ade99370c27f638a06b1a22d",
+    "statements": 6,
+    "syntax_sha256": "e46408209b6a4f07580405dd2be1649558110319bab910c7c5c62c7ecc6fb949",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/29"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "vrrp-group": [
+              {
+                "address": [
+                  "192.0.2.100/29"
+                ],
+                "interface": "eth0",
+                "name": "GATE",
+                "priority": 120,
+                "vrid": 42
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-vrrp-tracked-delayed-preempt": {
     "native_sha256": "4f63bbfe0f8fe483cce17a0440c8bb2bd83f49c099fe696132928f2609af0abc",
     "statements": 6,

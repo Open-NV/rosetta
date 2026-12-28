@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **123** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **124** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -101,13 +101,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | VLAN database | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-vlan-database) | [Vector 3](../../fixtures/typed/nxos.json#L2008) | Single, list, range, name, suspension and reserved IDs |
-| Access VLAN | V | — | [Path](../schema/search.md#match-nxos-access-vlan) | [Vector 3](../../fixtures/typed/nxos.json#L2027) · [Strict 1](../../fixtures/research/nxos.json#L10) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
-| Trunk VLANs | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-trunk-vlans) | [Vector 9](../../fixtures/typed/nxos.json#L2125) · [Strict 2](../../fixtures/research/nxos.json#L17) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
+| Access VLAN | V | — | [Path](../schema/search.md#match-nxos-access-vlan) | [Vector 3](../../fixtures/typed/nxos.json#L2027) · [Strict 2](../../fixtures/research/nxos.json#L10) | Untagged PVID, voice, auxiliary, access fallback and default VLAN |
+| Trunk VLANs | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-trunk-vlans) | [Vector 9](../../fixtures/typed/nxos.json#L2125) · [Strict 3](../../fixtures/research/nxos.json#L17) | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | — | [Strict 2](../../fixtures/research/nxos.json#L3) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
-| VTP and DTP | P | [documented 296](#source-296) · [platform-limit 297](#source-297) | [Path](../schema/search.md#match-nxos-vtp-and-dtp) | [Inspect 1](../../fixtures/research/nxos.json#L822) | Version, domain, pruning, server/client/transparent and negotiation |
+| VTP and DTP | P | [documented 296](#source-296) · [platform-limit 297](#source-297) | [Path](../schema/search.md#match-nxos-vtp-and-dtp) | [Strict 4](../../fixtures/research/nxos.json#L822) | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | [Path](../schema/search.md#match-nxos-private-vlan) | [Strict 1](../../fixtures/research/nxos.json#L829) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | — | — | [Strict 3](../../fixtures/research/nxos.json#L1564) · [Inspect 1](../../fixtures/research/nxos.json#L836) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 2](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-stp) | [Strict 5](../../fixtures/research/nxos.json#L1207) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | — | [Path](../schema/search.md#match-nxos-stp-edge-protection) | [Vector 1](../../fixtures/typed/nxos.json#L2378) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-cdp) | [Strict 3](../../fixtures/research/nxos.json#L1179) | Version, timers, holdtime, global and per-interface overrides |

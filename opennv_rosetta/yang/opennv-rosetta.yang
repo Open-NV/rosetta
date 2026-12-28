@@ -4151,6 +4151,15 @@ module opennv-rosetta {
         choice relay-target {
           mandatory true;
           leaf-list servers { type ip-literal; min-elements 1; ordered-by user; }
+          list helpers {
+            key "server-vrf address";
+            min-elements 1;
+            max-elements 16;
+            must "../profile = 'iosxr'";
+            leaf server-vrf { type identifier; }
+            leaf address { type ip-literal; mandatory true; }
+            leaf giaddr { type ip-literal; }
+          }
           leaf local-guest {
             type boolean;
             must ". = 'true' and ../profile = 'nxos'";
@@ -4161,6 +4170,11 @@ module opennv-rosetta {
         leaf server-vrf { type identifier; }
         leaf source-interface { type string { length "1..64"; } }
         leaf source-address { type ip-literal; }
+        leaf relay-profile {
+          type identifier;
+          must "../profile = 'iosxr'";
+          description "IOS XR DHCPv4 relay profile attached to this Ethernet interface.";
+        }
         leaf-list listen-interface { type identifier; ordered-by user; }
         leaf-list upstream-interface { type identifier; ordered-by user; }
         leaf hop-count { type uint8 { range "1..255"; } }
@@ -4510,6 +4524,16 @@ module opennv-rosetta {
     }
     container system {
       container config {
+        container campus-switching {
+          presence "Explicit campus VTP and MST settings.";
+          leaf vtp-mode { type enumeration { enum transparent; enum off; } }
+          leaf vtp-domain { type string { length "1..32"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } }
+          leaf vtp-version { type uint8 { range "1..3"; } }
+          leaf mst-region { type string { length "1..32"; pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } }
+          leaf mst-revision { type uint16; }
+          list mst-instance { key "id"; leaf id { type uint16 { range "1..4094"; } } leaf priority { type uint16 { range "0..61440"; } } }
+          list mst-vlan-map { key "instance"; leaf instance { type uint16 { range "1..4094"; } } leaf-list vlans { type uint16 { range "1..4094"; } ordered-by user; } }
+        }
         leaf vyos-commit-confirm-action {
           type enumeration { enum reload; enum reboot; }
           description "VyOS commit-confirm fallback action; profile scoped.";
@@ -4636,7 +4660,7 @@ module opennv-rosetta {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
-            enum hsrp; enum vrrpv3; enum glbp;
+            enum hsrp; enum vrrpv3; enum glbp; enum vtp;
             enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe;
           }
           ordered-by user;
@@ -4662,6 +4686,7 @@ module opennv-rosetta {
           leaf hello-source-address { type ip-literal; }
           leaf preempt-delay { type uint16; }
           leaf no-preempt { type boolean; }
+          leaf disabled { type boolean; description "Configured VRRP group excluded from participation."; }
         }
         leaf banner-state { type enumeration { enum enabled; enum disabled; } }
         leaf-list domain-search { type string { length "1..253"; } ordered-by user; }
@@ -5074,6 +5099,17 @@ module opennv-rosetta {
             leaf outside { type boolean; must ". = 'true'"; }
             must "enabled or outside";
           }
+          container iosxe-sdwan-lan-ip-interface {
+            presence "Qualified managed cEdge LAN IPv6 router-advertisement prefix.";
+            leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+            leaf managed-address { type boolean; }
+            leaf other-configuration { type boolean; }
+            list prefix {
+              key prefix;
+              leaf prefix { type prefix; }
+              leaf advertise { type boolean; mandatory true; }
+            }
+          }
           container ip-tunnel {
             presence "Explicit GRE tunnel settings.";
             description "Outer endpoints and native encapsulation. Inner addresses belong to the parent interface.";
@@ -5117,6 +5153,7 @@ module opennv-rosetta {
               mandatory true;
             }
             leaf address-family-mode { type boolean; }
+            leaf disabled { type boolean; description "Explicit administrative stop of an EOS VRRP group."; }
             leaf ipv4-version { type uint8 { range "2..3"; } }
             leaf ipv4-address { type ip-literal; }
             leaf ipv6-address { type ip-literal; }
@@ -5605,6 +5642,8 @@ module opennv-rosetta {
                The offline profile operates over VLAN IDs 1 through 4094.
                Platform-specific reserved VLANs require a separate check.";
           }
+          leaf dtp-mode { type enumeration { enum auto; enum desirable; } }
+          leaf dtp-nonegotiate { type boolean; }
           leaf edge-port { type boolean; }
           leaf eos-portfast {
             type enumeration { enum enabled; enum edge; enum network; enum normal; enum auto; }
@@ -5767,6 +5806,22 @@ module opennv-rosetta {
         leaf vrf { type identifier; }
         leaf prefix { type prefix; }
       }
+    }
+    container iosxe-sdwan-lan-ip {
+      presence "Qualified managed cEdge LAN IP services.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      leaf ipv6-routing { type boolean; must ". = 'true'"; }
+      leaf dns-server { type boolean; }
+      leaf dns-proxy { type boolean; }
+      leaf bfd-syslog { type boolean; }
+      list rp-candidate {
+        key "vrf interface";
+        leaf vrf { type identifier; }
+        leaf interface { type identifier; }
+        leaf interval { type uint16 { range "1..16383"; } }
+        leaf priority { type uint8 { range "0..255"; } }
+      }
+      must "ipv6-routing or dns-server or dns-proxy or bfd-syslog or rp-candidate";
     }
     container nat44 {
       presence "Explicit IPv4 address translation rules, grouped by native profile.";
@@ -6342,8 +6397,19 @@ module opennv-rosetta {
         leaf priority { type uint8; }
         leaf address { type ip-literal; }
         leaf linklocal-autoconfig { type boolean; }
-        leaf preempt-delay { type uint16 { range "0..3600"; } units seconds; }
-        leaf advertisement-seconds { type uint8 { range "1..255"; } units seconds; }
+        leaf preempt-delay {
+          type uint16 { range "0..3600"; }
+          units seconds;
+          description "Configured native preemption delay; no runtime state is inferred.";
+        }
+        leaf advertisement-seconds {
+          type uint8 { range "1..255"; }
+          units seconds;
+          description "IOS XR VRRP advertisement interval.";
+        }
+        must "protocol != 'vrrp' or (group-id >= 1 and group-id <= 255)";
+        must "protocol != 'hsrp' or family != 'ipv4' or group-id <= 255 or version = 2";
+        must "family != 'ipv6' or linklocal-autoconfig = 'true'";
         list xr-track {
           key "interface";
           leaf interface { type identifier; }

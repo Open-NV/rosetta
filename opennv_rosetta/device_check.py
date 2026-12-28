@@ -116,6 +116,12 @@ def _check(profile, text, implicit_vrfs):
     ):
         issues.add("sdwan-lan-switching-manager-preview-and-topology-review-required")
     if profile == "iosxe_sdwan" and (
+        "iosxe-sdwan-lan-ip" in device
+        or any("iosxe-sdwan-lan-ip-interface" in cfg for cfg in port_configs)
+        or any("neighbor-discovery" in cfg for cfg in port_configs)
+    ):
+        issues.add("sdwan-lan-ip-manager-preview-and-service-review-required")
+    if profile == "iosxe_sdwan" and (
         "iosxe-sdwan-nat" in device
         or any("iosxe-sdwan-nat-interface" in cfg for cfg in port_configs)
     ):

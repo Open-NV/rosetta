@@ -135,7 +135,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCPv6 | P | [local-readback 391](#source-391) · [local-mismatch 642](#source-642) · [local-readback 643](#source-643) | [Path](../schema/search.md#match-eos-dhcpv6) | [Strict 7](../../fixtures/research/eos.json#L787) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | P | [documented 579](#source-579) | — | [Strict 1](../../fixtures/research/eos.json#L1039) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | ? | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 2](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | V | [documented 101](#source-101) · [local-mismatch 213](#source-213) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-mismatch 719](#source-719) · [local-mismatch 720](#source-720) · [local-readback 721](#source-721) · [local-control-plane 722](#source-722) · [local-software-forwarding 723](#source-723) | [Path](../schema/search.md#match-eos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/eos.json#L1134) · [Strict 4](../../fixtures/research/eos.json#L360) · [Inspect 1](../../fixtures/research/eos.json#L115) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | [local-mismatch 549](#source-549) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-anycast-gateway) | [Vector 2](../../fixtures/typed/eos.json#L2872) · [Strict 1](../../fixtures/research/eos.json#L1088) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
@@ -1045,3 +1045,33 @@ Each queue selector returned unavailable at the original interface prompt. Neith
 **local-rejection** · [cEOSarm 4.35.8M queue trial 3](../../fixtures/captures/eos/queues/trial-3.json)
 
 Six attempts per transmit queue returned unavailable. The 33 ms and 450 microsecond commands could not run on this image. No ASIC or marking result.
+
+### Source 719
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M VRRP trial 1](../../fixtures/captures/eos/vrrp/trial-1.json)
+
+Packet counts matched but the original parser could not identify the local role. No role credit.
+
+### Source 720
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M VRRP trial 2](../../fixtures/captures/eos/vrrp/trial-2.json)
+
+A second role check missed the extra column before the ID and the absence of the disabled group. Preserved as inconclusive.
+
+### Source 721
+
+**local-readback** · [cEOSarm-lab 4.35.8M VRRP trial 3](../../fixtures/captures/eos/vrrp/trial-3.json)
+
+Nine scoped lines, ten with disabled, then nine after restoration. No persistence or peer election check.
+
+### Source 722
+
+**local-control-plane** · [cEOSarm-lab 4.35.8M VRRP trial 3](../../fixtures/captures/eos/vrrp/trial-3.json)
+
+The local Ethernet1 VRRPv2 group 42 at priority 120 showed Master, no group row when disabled, then Master. One router only.
+
+### Source 723
+
+**local-software-forwarding** · [cEOSarm-lab 4.35.8M VRRP trial 3](../../fixtures/captures/eos/vrrp/trial-3.json)
+
+Two routed echo replies through the VIP, zero while disabled and two after restoration. Both direct controls returned two replies per phase on isolated software ports.

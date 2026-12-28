@@ -2327,11 +2327,91 @@
     "syntax_sha256": "2b360391dd74340c9c386ad0f0ee31e2ef32b7438e16b0bb6eb5af6e59bd5c8f",
     "typed": null
   },
+  "iosxe-dtp-auto": {
+    "native_sha256": "b00df145d3c55c71ab30365e686bfd2641f7cb1781406b7511a637befd76d484",
+    "statements": 2,
+    "syntax_sha256": "0e425d0c66ea6f23b2ca9ddc86ac07db58eda5ef13feff4dbbe13bcc2055d062",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dtp-mode": "auto",
+                "name": "GigabitEthernet1/0/10",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-dtp-desirable": {
+    "native_sha256": "14dec32ee5ad5a0d880dd04b0faeaef1ee7dae53c990482f5288e20e49717f54",
+    "statements": 2,
+    "syntax_sha256": "b2e34886aef0d7894c86b066ac2baee76f758b480f332dbc823add20d2a7bcde",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dtp-mode": "desirable",
+                "name": "GigabitEthernet1/0/11",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/11"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dtp-disabled-access": {
     "native_sha256": "a1380aae5a91353d775bc132fef7317d81061ad5f78a56019b4bff68e14119da",
     "statements": 3,
     "syntax_sha256": "59c48f450ac9c4ecabd168c042afc81dc82fa833ab2e1d6d9463076d6a53bb6e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dtp-nonegotiate": true,
+                "mode": "access",
+                "name": "GigabitEthernet1/0/10",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-dtp-suppressed-trunk": {
+    "native_sha256": "698439260e5b35d9ef68b45b030d3b511f6d6137ca67efefbd769b4d1985b261",
+    "statements": 3,
+    "syntax_sha256": "b2158c750821f3ae95810c7de3e5158b1e75de08ca04b65e8cd13211acd17260",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dtp-nonegotiate": true,
+                "mode": "trunk",
+                "name": "GigabitEthernet1/0/13",
+                "routed": false
+              },
+              "name": "GigabitEthernet1/0/13"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ecmp-max-paths": {
     "native_sha256": "df8bfa4b90377c3eedad071b6562c205e3e726e12c687ceaad252228c0022cb6",
@@ -4358,6 +4438,72 @@
             "originator-id": "Loopback0"
           },
           "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-mst-instance-priority": {
+    "native_sha256": "e86459a087bd51265e28351925276206c752f7a2d3298f64e1fc6edb0d4544f8",
+    "statements": 1,
+    "syntax_sha256": "05b0ed8ba55539010332d7b4381f8238c6a7566607ff743c76764fd737344972",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-instance": [
+                {
+                  "id": 2,
+                  "priority": 8192
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-mst-region-map": {
+    "native_sha256": "050e9cea033240bbde6ffa08055981959d1c41c982cf0933e1e5809609ae2838",
+    "statements": 5,
+    "syntax_sha256": "9ecdedfe861064d3a37603e27947bf58c052400383b2a41a8e2329d8934261b8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-region": "CAMPUS-XE",
+              "mst-revision": 22,
+              "mst-vlan-map": [
+                {
+                  "instance": 2,
+                  "vlans": [
+                    200,
+                    201,
+                    202,
+                    203,
+                    204,
+                    205,
+                    206,
+                    207,
+                    208,
+                    209,
+                    210,
+                    211,
+                    212,
+                    213,
+                    214,
+                    215,
+                    216,
+                    217,
+                    218,
+                    219
+                  ]
+                }
+              ]
+            },
+            "spanning-tree-mode": "mst"
+          }
         }
       }
     }
@@ -7304,7 +7450,28 @@
     "native_sha256": "73633253b63fd56d4ca9fc73bd4f4ecf743aa7d5c21155a881198545ff1df005",
     "statements": 5,
     "syntax_sha256": "8c4eadd0b422cb4246e29ab175e0491a6a2364d5aea316a5186d80eb06b533af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-region": "LAB-MST",
+              "mst-revision": 7,
+              "mst-vlan-map": [
+                {
+                  "instance": 1,
+                  "vlans": [
+                    10,
+                    20
+                  ]
+                }
+              ]
+            },
+            "spanning-tree-mode": "mst"
+          }
+        }
+      }
+    }
   },
   "iosxe-sr-mpls-global": {
     "native_sha256": "c0d4185f809051ab08f6ac884530736e859e2b4173e430b57c43b86721a7c0ec",
@@ -8831,11 +8998,73 @@
       }
     }
   },
+  "iosxe-vtp-domain-transparent": {
+    "native_sha256": "189773c22cdfd11ce39479fccf067962f565165972d3983bde949a9e40d21551",
+    "statements": 2,
+    "syntax_sha256": "0dd93f26f020e82414e5115f9944751ce5af6ee51f3fc171049a0aebb07ed621",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-domain": "CAMPUS-B",
+              "vtp-mode": "transparent"
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-vtp-transparent": {
     "native_sha256": "ef5f111027da4a024912a56d6517091b6ca6650cdbffb1f6972f5421ce68836a",
     "statements": 3,
     "syntax_sha256": "e8c8b87a6186d149021292b58e09938b13a780e422fe7b395f3d33f8d0336283",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-domain": "LAB-NET",
+              "vtp-mode": "transparent",
+              "vtp-version": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vtp-transparent-explicit": {
+    "native_sha256": "87d9a47ee3dc23dabfd70dba212ec900a80b9526688bf28093a659c6e4ac7bc6",
+    "statements": 1,
+    "syntax_sha256": "0c96294a953d060c05bcb83e1b9c91907178a6c1057b592f031f3846777e3a74",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-mode": "transparent"
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-vtp-version-3": {
+    "native_sha256": "17865399b967fc28c9751293be86bf212e214047c8a95dcf5ecdb2b47e27f32c",
+    "statements": 2,
+    "syntax_sha256": "5dbfa906089f3ac8ff2cc3d16af578bf6145783164b2a6f89ef72ebd0da554ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-mode": "transparent",
+              "vtp-version": 3
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-vty-ssh-only": {
     "native_sha256": "9e59b7755f765d637c10ae2e468bb758f6e6c3103f72926824f86f5bb52b8142",

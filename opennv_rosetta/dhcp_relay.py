@@ -16,12 +16,13 @@ from .model import ConfigError
 from .native import inspect
 from .sdwan import is_service_vpn
 
-PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "eos", "vyos", "sonic"}
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "iosxr", "nxos", "eos", "vyos", "sonic"}
 HELPER = {"ios", "iosxe", "iosxe_sdwan"}
 KIND = {
     "ios": "udp-broadcast-helper",
     "iosxe": "udp-broadcast-helper",
     "iosxe_sdwan": "udp-broadcast-helper",
+    "iosxr": "dhcpv4-relay",
     "eos": "dhcpv4-relay",
     "nxos": "dhcpv4-relay",
     "vyos": "dhcp-relay-service",
@@ -111,6 +112,7 @@ def validate(model):
         raise ConfigError("Relay list must be an array")
     seen = set()
     guest_vrfs = set()
+    xr_profiles = {}
     for row in rows:
         if not isinstance(row, dict):
             raise ConfigError("Relay record must be an object")
@@ -120,7 +122,63 @@ def validate(model):
         family = row.get("family")
         if family not in {4, 6}:
             raise ConfigError("Relay family must be IPv4 or IPv6")
-        if profile in HELPER | {"eos", "nxos", "sonic"}:
+        if profile == "iosxr":
+            allowed = {"profile", "kind", "interface", "family", "relay-profile", "helpers"}
+            if set(row) != allowed or family != 4:
+                raise ConfigError("Unsupported IOS XR DHCPv4 relay shape")
+            if not re.fullmatch(
+                r"(?:GigabitEthernet|TenGigE|HundredGigE)[0-9]+(?:/[0-9]+){3}(?:\.[0-9]+)?",
+                row["interface"],
+            ):
+                raise ConfigError(
+                    "IOS XR DHCP relay binding requires a supported Ethernet interface"
+                )
+            _name(row["relay-profile"])
+            helpers = row["helpers"]
+            if not isinstance(helpers, list) or not 1 <= len(helpers) <= 16:
+                raise ConfigError("IOS XR relay profile requires 1 through 16 helpers")
+            helper_keys = set()
+            for helper in helpers:
+                if not isinstance(helper, dict) or set(helper) - {
+                    "server-vrf",
+                    "address",
+                    "giaddr",
+                }:
+                    raise ConfigError("Unsupported IOS XR DHCP helper attributes")
+                _name(helper.get("server-vrf"))
+                if _address(helper.get("address"), 4) != helper["address"]:
+                    raise ConfigError("Use canonical IOS XR helper addresses")
+                address = ip_address(helper["address"])
+                if (
+                    address.is_multicast
+                    or address.is_unspecified
+                    or address.is_loopback
+                    or str(address) == "255.255.255.255"
+                ):
+                    raise ConfigError("IOS XR DHCP helper address must be unicast")
+                if "giaddr" in helper:
+                    gateway = ip_address(_address(helper["giaddr"], 4))
+                    if (
+                        gateway.is_multicast
+                        or gateway.is_unspecified
+                        or gateway.is_loopback
+                        or str(gateway) == "255.255.255.255"
+                    ):
+                        raise ConfigError("IOS XR giaddr must be unicast")
+                key = (helper["server-vrf"], helper["address"], helper.get("giaddr"))
+                if key in helper_keys:
+                    raise ConfigError("Duplicate IOS XR DHCP helper")
+                helper_keys.add(key)
+            normalized = tuple(
+                (item["server-vrf"], item["address"], item.get("giaddr")) for item in helpers
+            )
+            if (
+                row["relay-profile"] in xr_profiles
+                and xr_profiles[row["relay-profile"]] != normalized
+            ):
+                raise ConfigError("Inconsistent helpers for one IOS XR relay profile")
+            xr_profiles[row["relay-profile"]] = normalized
+        elif profile in HELPER | {"eos", "nxos", "sonic"}:
             allowed = {
                 "profile",
                 "kind",
@@ -279,10 +337,14 @@ class RelayParser:
         self.feature_dhcp = False
         self.vyos = {"listen-interface": [], "upstream-interface": [], "servers": []}
         self.sonic_rows = OrderedDict()
+        self.xr_profiles = OrderedDict()
+        self.xr_bindings = OrderedDict()
 
     def cli(self, statement):
         line, parents = statement.command, statement.parents
         platform = self.platform
+        if platform == "iosxr":
+            return self._iosxr(statement)
         if platform == "vyos":
             return self._vyos(statement.fields)
         if platform == "sonic":
@@ -386,6 +448,62 @@ class RelayParser:
             return True
         return False
 
+    def _iosxr(self, statement):
+        """Consume the IOS XR DHCPv4 profile and Ethernet attachment hierarchy."""
+        line, parents = statement.command, statement.parents
+        if not parents and line == "dhcp ipv4":
+            return True
+        if parents == ("dhcp ipv4",) and (
+            m := re.fullmatch(r"profile ([A-Za-z0-9_.-]{1,64}) relay", line)
+        ):
+            if m[1] in self.xr_profiles:
+                raise ConfigError("Duplicate IOS XR relay profile")
+            self.xr_profiles[m[1]] = []
+            return True
+        if (
+            len(parents) == 2
+            and parents[0] == "dhcp ipv4"
+            and (m := re.fullmatch(r"profile ([A-Za-z0-9_.-]{1,64}) relay", parents[1]))
+        ):
+            name = m[1]
+            if name not in self.xr_profiles:
+                return False
+            helper = re.fullmatch(
+                r"helper-address vrf ([A-Za-z0-9_.-]{1,64}) (\S+)(?: giaddr (\S+))?", line
+            )
+            if not helper:
+                return False
+            server = _address(helper[2], 4)
+            giaddr = _address(helper[3], 4) if helper[3] else None
+            parsed_server = ip_address(server)
+            if (
+                parsed_server.is_multicast
+                or parsed_server.is_unspecified
+                or parsed_server.is_loopback
+                or server == "255.255.255.255"
+            ):
+                raise ConfigError("XR DHCP helper address must be unicast")
+            item = {"server-vrf": _name(helper[1]), "address": server}
+            if giaddr:
+                item["giaddr"] = giaddr
+            if item in self.xr_profiles[name] or len(self.xr_profiles[name]) >= 16:
+                raise ConfigError("Duplicate or excessive XR DHCP helper address")
+            self.xr_profiles[name].append(item)
+            return True
+        if parents == ("dhcp ipv4",) and (
+            m := re.fullmatch(
+                r"interface ((?:GigabitEthernet|TenGigE|HundredGigE) ?[0-9]+(?:/[0-9]+){3}(?:\.[0-9]+)?) relay profile ([A-Za-z0-9_.-]{1,64})",
+                line,
+            )
+        ):
+            interface, name = m.groups()
+            interface = _name(interface.replace(" ", ""))
+            if interface in self.xr_bindings:
+                raise ConfigError("Duplicate XR DHCP relay interface binding")
+            self.xr_bindings[interface] = name
+            return True
+        return False
+
     def _vyos(self, fields):
         if not fields or fields[0] != "set":
             return False
@@ -469,6 +587,25 @@ class RelayParser:
         return self._sonic(Statement(1, (table,), key, fields))
 
     def data(self):
+        if self.platform == "iosxr":
+            rows = []
+            for interface, name in self.xr_bindings.items():
+                helpers = self.xr_profiles.get(name)
+                if not helpers:
+                    raise ConfigError("XR DHCP binding references a missing or empty relay profile")
+                rows.append(
+                    {
+                        "profile": "iosxr",
+                        "kind": KIND["iosxr"],
+                        "interface": interface,
+                        "family": 4,
+                        "relay-profile": name,
+                        "helpers": list(helpers),
+                    }
+                )
+            if set(self.xr_profiles) - set(self.xr_bindings.values()):
+                raise ConfigError("Unbound XR DHCP relay profile is outside this projection")
+            return {"relay": rows}
         if self.platform == "vyos":
             if (
                 not self.vyos["listen-interface"]
@@ -537,6 +674,27 @@ def render(platform, model):
     if model.get("global") and model["global"]["profile"] != platform:
         raise ConfigError("Relay source-interface scope cannot move between profiles")
     lines = []
+    if platform == "iosxr":
+        profiles = OrderedDict()
+        for row in rows:
+            name = row["relay-profile"]
+            helpers = row["helpers"]
+            prior = profiles.setdefault(name, helpers)
+            if prior != helpers:
+                raise ConfigError("Inconsistent helpers for one IOS XR relay profile")
+        lines.append("dhcp ipv4")
+        for name, helpers in profiles.items():
+            lines.append(f" profile {name} relay")
+            for helper in helpers:
+                line = f"  helper-address vrf {helper['server-vrf']} {helper['address']}"
+                if "giaddr" in helper:
+                    line += f" giaddr {helper['giaddr']}"
+                lines.append(line)
+            lines.append(" !")
+        for row in rows:
+            lines.append(f" interface {row['interface']} relay profile {row['relay-profile']}")
+        lines.append("!")
+        return "\n".join(lines) + "\n" if rows else ""
     if platform == "vyos":
         for row in rows:
             for interface in row["listen-interface"]:

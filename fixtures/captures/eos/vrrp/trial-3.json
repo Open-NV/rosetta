@@ -1,0 +1,135 @@
+{
+  "captured_utc": "2026-12-28T14:10:40.298884+00:00",
+  "candidate_sha256": "d0311d6202c133c97c9683a9193002110e96f99fe8bb2b1ef6ddc69e93eb8a62",
+  "network_mode": "none",
+  "tests_peer_election": false,
+  "stage": "observed",
+  "checks": {
+    "active": {
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/29",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/30",
+        "ip routing"
+      ],
+      "role_cells": [
+        [
+          "interface",
+          "?",
+          "id",
+          "ver",
+          "pri",
+          "time",
+          "state",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "et1",
+          "?",
+          "42",
+          "2",
+          "120",
+          "?",
+          "master",
+          "?",
+          "?",
+          "192.0.2.100"
+        ]
+      ],
+      "role": "master",
+      "direct_before": 2,
+      "virtual": 2,
+      "direct_after": 2
+    },
+    "disabled": {
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/29",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "   vrrp 42 disabled",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/30",
+        "ip routing"
+      ],
+      "role_cells": [
+        [
+          "interface",
+          "?",
+          "id",
+          "ver",
+          "pri",
+          "time",
+          "state",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ],
+      "role": "no-row",
+      "direct_before": 2,
+      "virtual": 0,
+      "direct_after": 2
+    },
+    "restored": {
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/29",
+        "   vrrp 42 priority-level 120",
+        "   vrrp 42 ipv4 192.0.2.100",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 198.51.100.1/30",
+        "ip routing"
+      ],
+      "role_cells": [
+        [
+          "interface",
+          "?",
+          "id",
+          "ver",
+          "pri",
+          "time",
+          "state",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "et1",
+          "?",
+          "42",
+          "2",
+          "120",
+          "?",
+          "master",
+          "?",
+          "?",
+          "192.0.2.100"
+        ]
+      ],
+      "role": "master",
+      "direct_before": 2,
+      "virtual": 2,
+      "direct_after": 2
+    }
+  },
+  "candidate_index": 8,
+  "matched": true
+}

@@ -2447,6 +2447,48 @@
       }
     }
   },
+  "nxos-fixed-access": {
+    "native_sha256": "3d7b9afc2119c10f354f0c06b4ff52d58a1c5d17f1cb37af067672a981119a44",
+    "statements": 3,
+    "syntax_sha256": "8284bfb8288b4f0481d17da91f9940025bc5a6f10eff8011ebe64a0c89ade8ec",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "access",
+                "name": "Ethernet1/10",
+                "routed": false
+              },
+              "name": "Ethernet1/10"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-fixed-trunk": {
+    "native_sha256": "b612aa3bb06bdf7dbfd083ffcc7d8c28dcf021c1280a2d65a9cc4cdddf8b9620",
+    "statements": 3,
+    "syntax_sha256": "27823d276feba134671ffcd7114bdfdf85f74c558613d8c6182da54cdce09124",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Ethernet1/11",
+                "routed": false
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-glbp-host-dependent": {
     "native_sha256": "0adc4acd3adc21907a5be5c97706aaa01f260c64c0f4d1c8c3964c4cbd6bd11a",
     "statements": 7,
@@ -3630,6 +3672,27 @@
       }
     }
   },
+  "nxos-mst-instance-priority": {
+    "native_sha256": "04bf986a68bc1e6b1005ae9947c443c397cbcd6c5f6068fdfee0dfb9838033b1",
+    "statements": 1,
+    "syntax_sha256": "4967273d3b7e2508f541653d1ad77ecc2687cd8442e1cc960f39c6a39176f751",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-instance": [
+                {
+                  "id": 3,
+                  "priority": 4096
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
   "nxos-mst-mode": {
     "native_sha256": "1f22f7b41131820b8bbc545ddbc67f92255c328edca702b52538b6920a5cd9f4",
     "statements": 1,
@@ -3639,6 +3702,85 @@
         "system": {
           "config": {
             "spanning-tree-mode": "mst"
+          }
+        }
+      }
+    }
+  },
+  "nxos-mst-region-map": {
+    "native_sha256": "35dea6da8e13249bde2846b20fca7d4a40459286360b5d25b1a24dd99beeef4f",
+    "statements": 5,
+    "syntax_sha256": "c36447fdc776b6349aba4237bdd03e447e672863d7a9c00b12085a887672c650",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-region": "DC-A",
+              "mst-revision": 12,
+              "mst-vlan-map": [
+                {
+                  "instance": 3,
+                  "vlans": [
+                    300,
+                    301,
+                    302,
+                    303,
+                    304,
+                    305,
+                    306,
+                    307,
+                    308,
+                    309,
+                    310,
+                    311,
+                    312,
+                    313,
+                    314,
+                    315,
+                    316,
+                    317,
+                    318,
+                    319
+                  ]
+                }
+              ]
+            },
+            "spanning-tree-mode": "mst"
+          }
+        }
+      }
+    }
+  },
+  "nxos-mst-region-second-map": {
+    "native_sha256": "b21b574ce4eb67a9e0adc25d1d54098e0860de96f1c63fc419aa9eb615b37e07",
+    "statements": 3,
+    "syntax_sha256": "076faf85cc2d93916df895e128ef4b9e1a40891b48f8ba9e14d2ab80398df879",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "mst-region": "DC-B",
+              "mst-vlan-map": [
+                {
+                  "instance": 4,
+                  "vlans": [
+                    400,
+                    410,
+                    411,
+                    412,
+                    413,
+                    414,
+                    415,
+                    416,
+                    417,
+                    418,
+                    419
+                  ]
+                }
+              ]
+            }
           }
         }
       }
@@ -8550,11 +8692,83 @@
       }
     }
   },
+  "nxos-vtp-named-version-two": {
+    "native_sha256": "3e23a8482c3b1e4f38348ef4ba61ca4333bcce16f0fb7d9af497db880da69b88",
+    "statements": 3,
+    "syntax_sha256": "77375b7ffcabec0b6da3314f6f5a70ed57b6be985921c3cfcc1a2cd12a4b8f33",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-domain": "NEXUS-LAB",
+              "vtp-version": 2
+            },
+            "nxos-feature": [
+              "vtp"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-vtp-transparent-domain": {
     "native_sha256": "550ea4fd9490eb5689076542c9cab7698820503e9f908d27dd8540bd55283d7a",
     "statements": 3,
     "syntax_sha256": "f8fbe0938771cc1bea3371bc2838ef42159d272f7f37defcc672a7df91076512",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-domain": "LAB-TRANSPARENT",
+              "vtp-mode": "transparent"
+            },
+            "nxos-feature": [
+              "vtp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vtp-version-one": {
+    "native_sha256": "02396e2ea27887740ca0c58346712681f12ea0c5f027192e34db043c3df68716",
+    "statements": 2,
+    "syntax_sha256": "8b6502a903d30a2e0f025c4198e3fab755983d6eb615b948ec5588b2aefe45f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-version": 1
+            },
+            "nxos-feature": [
+              "vtp"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vtp-version-two": {
+    "native_sha256": "aab5d455d2fc8361bebb8941f0cc46d581bf77921739a2bfc309f062da1e18fa",
+    "statements": 2,
+    "syntax_sha256": "803b384c7fe9674fe3fe29c48be53c4b5b7b0965264334430147e5a85fffdfbd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "campus-switching": {
+              "vtp-version": 2
+            },
+            "nxos-feature": [
+              "vtp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-vxlan-nve": {
     "native_sha256": "f09dde88224d543571470e86a717783f01dddc1bbd77181674ac7510cd726239",

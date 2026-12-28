@@ -1811,5 +1811,19 @@
     "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
     "assumption": "The latency threshold needs a supported Ethernet transmit queue. Check programmed delay and ECN counters under load. The local cEOS guest could not enter transmit queues 3 or 4.",
     "native": "interface Ethernet1\n tx-queue 3\n  random-detect ecn delay threshold 33 milliseconds\n tx-queue 4\n  random-detect ecn delay threshold 450 microseconds"
+  },
+  {
+    "id": "eos-vrrp-ethernet-enabled",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "Single eligible gateway with a non-owner address. Peer election and hardware forwarding require separate evidence.",
+    "native": "ip routing\ninterface Ethernet1\n   no switchport\n   ip address 192.0.2.101/29\n   vrrp 42 priority-level 120\n   vrrp 42 ipv4 192.0.2.100\ninterface Ethernet2\n   no switchport\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-vrrp-ethernet-disabled",
+    "feature": "fhrp-vrrp",
+    "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
+    "assumption": "Single gateway with explicit administrative disable.",
+    "native": "ip routing\ninterface Ethernet1\n   no switchport\n   ip address 192.0.2.101/29\n   vrrp 42 priority-level 120\n   vrrp 42 ipv4 192.0.2.100\n   vrrp 42 disabled\ninterface Ethernet2\n   no switchport\n   ip address 198.51.100.1/30\n"
   }
 ]

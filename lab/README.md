@@ -2,6 +2,8 @@
 
 Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
 
+See the [isolated VRRP runs](../docs/virtual-gateways.md) for comparable single-router checks and failure records.
+
 Recent Ethernet evidence includes [cEOS pseudowire and VPLS readback and QinQ frames](eos/qinq/README.md),
 [VyOS stacked VLAN routing](vyos/qinq/README.md), [VyOS queue disciplines](vyos/qos/README.md)
 and [SONiC resource and MCLAG database checks](sonic/README.md#resource-and-mclag-settings).

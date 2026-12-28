@@ -1,0 +1,6 @@
+set interfaces ethernet eth0 address 192.0.2.101/29
+set interfaces ethernet eth1 address 198.51.100.1/30
+set high-availability vrrp group GATE interface eth0
+set high-availability vrrp group GATE vrid 42
+set high-availability vrrp group GATE priority 120
+set high-availability vrrp group GATE address 192.0.2.100/29

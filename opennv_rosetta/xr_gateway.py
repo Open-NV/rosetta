@@ -71,9 +71,11 @@ def command(rows, statement, has_child):
     elif m := re.fullmatch(
         ("track interface " if proto == "vrrp" else "track ") + f"({PORT}) ([0-9]+)", line
     ):
-        row.setdefault("xr-track", []).append(
-            {"interface": m[1].replace(" ", ""), "decrement": decimal(m[2], 255)}
-        )
+        track = {"interface": m[1].replace(" ", ""), "decrement": decimal(m[2], 255)}
+        tracks = row.setdefault("xr-track", [])
+        if any(item["interface"] == track["interface"] for item in tracks):
+            raise ConfigError("Duplicate XR gateway tracking interface")
+        tracks.append(track)
     else:
         return False
     return True
@@ -102,9 +104,15 @@ def validate(rows):
             unicast(row["address"], 6 if ipv6 else 4)
             if ipv6 and ip_address(row["address"]).is_link_local:
                 raise ConfigError("Expected a global IPv6 virtual address")
+        seen_tracks = set()
         for track in row.get("xr-track", []):
-            if not re.fullmatch(PORT, track["interface"]):
+            if (
+                not re.fullmatch(PORT, track["interface"])
+                or track["interface"] in seen_tracks
+                or not 1 <= track["decrement"] <= 255
+            ):
                 raise ConfigError("Unsupported XR tracked interface")
+            seen_tracks.add(track["interface"])
 
 
 def lines(platform, rows):

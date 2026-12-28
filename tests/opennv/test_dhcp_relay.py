@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from opennv_rosetta import ConfigError, translate, validate
+from opennv_rosetta import ROOT, ConfigError, translate, validate
 from opennv_rosetta import parse as parse_config
 from opennv_rosetta.dhcp_relay import parse, render
 
@@ -24,6 +24,46 @@ def test_ios_helper_preserves_udp_broadcast_helper_semantics_and_repeated_server
         "family": 4,
         "servers": ["192.0.2.53", "192.0.2.54"],
     }
+
+
+def test_iosxr_dhcpv4_profile_keeps_helper_vrf_giaddr_and_ethernet_bindings():
+    native = (
+        "dhcp ipv4\n"
+        " profile EDGE relay\n"
+        "  helper-address vrf default 192.0.2.53 giaddr 192.0.2.1\n"
+        "  helper-address vrf SERVERS 198.51.100.53\n"
+        " !\n"
+        " interface TenGigE0/0/0/1 relay profile EDGE\n"
+        " interface TenGigE0/0/0/2 relay profile EDGE\n"
+        "!\n"
+    )
+    candidate = parse_config("iosxr", native)
+    rows = candidate[ROOT]["dhcp-relay"]["relay"]
+    assert len(rows) == 2
+    assert rows[0]["family"] == "ipv4"
+    assert rows[0]["helpers"] == [
+        {"server-vrf": "default", "address": "192.0.2.53", "giaddr": "192.0.2.1"},
+        {"server-vrf": "SERVERS", "address": "198.51.100.53"},
+    ]
+    rendered = translate("iosxr", candidate)
+    assert "commit" not in rendered.splitlines()
+    assert parse_config("iosxr", rendered) == candidate
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.53\n!\n",
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.53\n !\n interface TenGigE0/0/0/1 relay profile MISSING\n!\n",
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.256\n !\n interface TenGigE0/0/0/1 relay profile EDGE\n!\n",
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.53\n  helper-address vrf default 192.0.2.53\n !\n interface TenGigE0/0/0/1 relay profile EDGE\n!\n",
+        "dhcp ipv4\n profile EDGE server\n  pool MISSING\n!\n",
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.53\n !\n interface Loopback0 relay profile EDGE\n!\n",
+    ],
+)
+def test_iosxr_dhcpv4_rejects_wrong_parent_or_invalid_profile_and_values(native):
+    with pytest.raises(ConfigError):
+        parse_config("iosxr", native)
 
 
 def test_xe_preserves_server_vrf_client_interface_vrf_and_global_source():
@@ -193,3 +233,32 @@ def test_interface_context_does_not_leak_into_later_global_config():
     )
     with pytest.raises(ConfigError):
         parse_config("ios", native)
+
+
+@pytest.mark.parametrize("address", ["0.0.0.0", "127.0.0.1", "224.0.0.1", "255.255.255.255"])
+def test_xr_giaddr_must_be_unicast(address):
+    text = (
+        "dhcp ipv4\n profile EDGE relay\n  helper-address vrf default 192.0.2.53 giaddr "
+        + address
+        + "\n !\n interface TenGigE0/0/0/1 relay profile EDGE\n!\n"
+    )
+    with pytest.raises(ConfigError):
+        parse_config("iosxr", text)
+
+
+def test_xr_server_and_relay_share_context_and_support_spaced_ethernet():
+    text = (
+        "pool vrf LAB-CLIENTS ipv4 LAB-POOL\n network 192.0.2.0/24 default-router 192.0.2.1\n!\n"
+        "dhcp ipv4\n profile LAB-SERVER server\n  pool LAB-POOL\n !\n"
+        " profile EDGE relay\n  helper-address vrf default 203.0.113.53\n !\n"
+        " interface HundredGigE 0/0/0/4 relay profile EDGE\n!\n"
+    )
+    model = parse_config("iosxr", text)
+    rendered = translate("iosxr", model)
+    assert rendered.splitlines().count("dhcp ipv4") == 1
+    assert " interface HundredGigE0/0/0/4 relay profile EDGE" in rendered
+    assert parse_config("iosxr", rendered) == model
+    with pytest.raises(ConfigError):
+        parse_config(
+            "iosxr", text.replace(" profile EDGE relay", " profile EDGE relay\n profile EDGE relay")
+        )

@@ -1965,5 +1965,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configure-queuing-and-scheduling/congestion-avoidance-configurations.html",
     "assumption": "This example assumes a Nexus platform with configurable WRED thresholds. Check the ASIC, active queue template, release restrictions and tail-drop conflicts before attachment.",
     "native": "policy-map type queuing LAB-MULTI\n class type queuing c-out-q1\n  random-detect minimum-threshold 125 kbytes maximum-threshold 250 kbytes drop-probability 20\n class type queuing c-out-q2\n  random-detect minimum-threshold 1 mbytes maximum-threshold 2 mbytes drop-probability 40\n"
+  },
+  {
+    "id": "nxos-vtp-version-one",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html",
+    "assumption": "Nexus 9000 VTP activation with explicit version in the documented transparent mode. Verify release and peer handling before deployment.",
+    "native": "feature vtp\nvtp version 1\n"
+  },
+  {
+    "id": "nxos-vtp-version-two",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html",
+    "assumption": "Nexus 9000 VTP activation with explicit version in the documented transparent mode. Verify release and peer handling before deployment.",
+    "native": "feature vtp\nvtp version 2\n"
+  },
+  {
+    "id": "nxos-vtp-named-version-two",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-107x/m-configuring-vtp.html",
+    "assumption": "Nexus 9000 VTP activation with explicit version in the documented transparent mode. Verify release and peer handling before deployment.",
+    "native": "feature vtp\nvtp domain NEXUS-LAB\nvtp version 2\n"
+  },
+  {
+    "id": "nxos-mst-region-map",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf",
+    "assumption": "NX-OS MST configuration uses region name, revision and explicit instance VLAN map.",
+    "native": "spanning-tree mode mst\nspanning-tree mst configuration\n name DC-A\n revision 12\n instance 3 vlan 300-319\n exit\n"
+  },
+  {
+    "id": "nxos-mst-region-second-map",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf",
+    "assumption": "MST mapping may contain single VLANs and ranges without overlap.",
+    "native": "spanning-tree mst configuration\n name DC-B\n instance 4 vlan 400,410-419\n exit\n"
+  },
+  {
+    "id": "nxos-mst-instance-priority",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf",
+    "assumption": "MST bridge priority is configured per instance.",
+    "native": "spanning-tree mst 3 priority 4096\n"
+  },
+  {
+    "id": "nxos-fixed-access",
+    "feature": "access-vlan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html",
+    "assumption": "Fixed Layer 2 port mode on a Nexus Ethernet port. Verify VLAN membership and tagging separately.",
+    "native": "interface Ethernet1/10\n switchport\n switchport mode access\n"
+  },
+  {
+    "id": "nxos-fixed-trunk",
+    "feature": "trunk-vlans",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html",
+    "assumption": "Fixed Layer 2 port mode on a Nexus Ethernet port. Verify VLAN membership and tagging separately.",
+    "native": "interface Ethernet1/11\n switchport\n switchport mode trunk\n"
   }
 ]

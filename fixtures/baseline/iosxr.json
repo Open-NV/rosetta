@@ -2373,11 +2373,165 @@
       }
     }
   },
+  "iosxr-dhcpv4-relay-giaddr": {
+    "native_sha256": "90f20e5b61080f3a51e0bdca1ba895d0a3e25460b1b8b48a0dd3fdf83dec2eda",
+    "statements": 4,
+    "syntax_sha256": "f2de6beae158f71935046aab4ec083717e189d038616eeabb77340f809c9bb1d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "198.51.100.53",
+                  "giaddr": "198.51.100.1",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "GigabitEthernet0/0/0/2",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "GUEST"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-dhcpv4-relay-mixed-vrfs": {
+    "native_sha256": "52aab0bf902f4d50689a7d621b657418425f45b9381d2e923472a3ef7ed11285",
+    "statements": 5,
+    "syntax_sha256": "b3053108ae192ef076273da6e8094f1263901b73b9aee5fa608bbc5f72b83b7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "192.0.2.53",
+                  "giaddr": "192.0.2.1",
+                  "server-vrf": "default"
+                },
+                {
+                  "address": "198.51.100.53",
+                  "giaddr": "192.0.2.1",
+                  "server-vrf": "BACKEND"
+                }
+              ],
+              "interface": "TenGigE0/0/0/6",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "SERVICES"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-dhcpv4-relay-multiple-helpers": {
+    "native_sha256": "e0012ea99592a84df58f4553e804301dae3cc33e880b26397105d8925a643c59",
+    "statements": 5,
+    "syntax_sha256": "419237b04e812d0b154ac92b142c8ff0ddd2a613db042c555a3613ddba4899d7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "192.0.2.53",
+                  "server-vrf": "default"
+                },
+                {
+                  "address": "192.0.2.54",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "HundredGigE0/0/0/3",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "REDUNDANT"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-dhcpv4-relay-profile": {
     "native_sha256": "55790c2469b9909913dc7bfdc33b10474e9e0da6b7fc37a18677e5c7feb6c44a",
     "statements": 5,
     "syntax_sha256": "6a930f20882bff57d2b64f0e0ed747cbd545dd08845894d282985d3aa06088bd",
     "typed": null
+  },
+  "iosxr-dhcpv4-relay-profile-shared-binding": {
+    "native_sha256": "0e1d612eb0c97155c2d3c08034b80b41e0666acc76eb679191987ff59db1d8c1",
+    "statements": 5,
+    "syntax_sha256": "2041c97480acd1b27bcd728eaefab56de8aa442f7d3477818ded7c4ac4c681cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "203.0.113.53",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "TenGigE0/0/0/4",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "EDGE"
+            },
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "203.0.113.53",
+                  "server-vrf": "default"
+                }
+              ],
+              "interface": "TenGigE0/0/0/5",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "EDGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-dhcpv4-relay-vrf-helper": {
+    "native_sha256": "0bd403b74857a2a5b7e267206ca51bf0a768bdd783048de009fa4f9c9a6acd61",
+    "statements": 4,
+    "syntax_sha256": "2ef5593ee3c5c25276c8ce8f658cbf3eff0a9749f30561ac015aee4bfae88476",
+    "typed": {
+      "opennv-rosetta:device": {
+        "dhcp-relay": {
+          "relay": [
+            {
+              "family": "ipv4",
+              "helpers": [
+                {
+                  "address": "192.0.2.53",
+                  "server-vrf": "BLUE"
+                }
+              ],
+              "interface": "TenGigE0/0/0/1",
+              "kind": "dhcpv4-relay",
+              "profile": "iosxr",
+              "relay-profile": "CLIENTS"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-dhcpv4-server-profile": {
     "native_sha256": "6e1d5da4a7c5e55c1f70d2c71b42e43ddf139c8305a4c9d3deee4d895aa60cfc",
@@ -3444,6 +3598,31 @@
       }
     }
   },
+  "iosxr-hsrp-ipv6-autoconfig": {
+    "native_sha256": "23926c7cd78015e3b17e2ef313fba7f82a654a580ed4a0e39f04d0d1a19ece7f",
+    "statements": 7,
+    "syntax_sha256": "f40f2baf6f9b389194f36e5f2f2191caebc62f59ba30d281d41b8ef12a3ff727",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "family": "ipv6",
+                "group-id": 10,
+                "interface": "TenGigE0/2/0/10",
+                "linklocal-autoconfig": true,
+                "priority": 130,
+                "protocol": "hsrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-hsrp-ipv6-linklocal-global": {
     "native_sha256": "ab09b7c34a3ed631e5e2d9c38a1afb75316c95680d13f3c63652175ef488939a",
     "statements": 9,
@@ -3464,6 +3643,200 @@
                 "preempt-delay": 20,
                 "priority": 110,
                 "protocol": "hsrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-preempt-delay-zero": {
+    "native_sha256": "822b62542c719f8083eefc6b4be6a8044e91f5b5e1f42c19f874f9502ba57b3e",
+    "statements": 7,
+    "syntax_sha256": "2cd33ca177036709da2a5327058d76ec3ef359389874f0a704a924c2419996ae",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.30",
+                "family": "ipv4",
+                "group-id": 30,
+                "interface": "TenGigE0/2/0/3",
+                "preempt-delay": 0,
+                "protocol": "hsrp",
+                "version": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-priority-200": {
+    "native_sha256": "56b395859338a230f035ad565050564787c21d7afdfb122f5dafc2dcb15b6f1b",
+    "statements": 7,
+    "syntax_sha256": "8328f847103c005626a8cc7ab5debc5d690e8f82bf5eadd1d9c38893c25826dd",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.40",
+                "family": "ipv4",
+                "group-id": 40,
+                "interface": "TenGigE0/2/0/4",
+                "priority": 200,
+                "protocol": "hsrp",
+                "version": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-track-one": {
+    "native_sha256": "0b1def288e07cdfb07e36f7f4135d9169eaff596b1e008bf31baae23176d0848",
+    "statements": 7,
+    "syntax_sha256": "4ccbec334967882e69398e76ddca8c26cd23934826964d8eb43c0cba15b96a0d",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.50",
+                "family": "ipv4",
+                "group-id": 50,
+                "interface": "TenGigE0/2/0/5",
+                "protocol": "hsrp",
+                "version": 2,
+                "xr-track": [
+                  {
+                    "decrement": 25,
+                    "interface": "TenGigE0/2/0/6"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-track-two": {
+    "native_sha256": "2a79a1809242dc17a95d6f05cab237112ed366ee618f4a97979e3b3f58ebf1e6",
+    "statements": 8,
+    "syntax_sha256": "457a61b4845e809a1391b6c3f8a53c50473a6279a9f4a37e42773079e10b92c6",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.70",
+                "family": "ipv4",
+                "group-id": 70,
+                "interface": "TenGigE0/2/0/7",
+                "protocol": "hsrp",
+                "version": 2,
+                "xr-track": [
+                  {
+                    "decrement": 10,
+                    "interface": "TenGigE0/2/0/8"
+                  },
+                  {
+                    "decrement": 20,
+                    "interface": "TenGigE0/2/0/9"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-v1-default-group": {
+    "native_sha256": "c2356dd45b7d1b043b5dd7f4df440132394cd1706861beaee066f0c7c859f955",
+    "statements": 6,
+    "syntax_sha256": "95533748f6aba2e4580d765c39ff961ea72baf39e77e0348adf05de4c9a93f4f",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.1",
+                "family": "ipv4",
+                "group-id": 1,
+                "interface": "TenGigE0/2/0/1",
+                "protocol": "hsrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-v2-group-255": {
+    "native_sha256": "20fe7f422c8c65bf85d793563d2e696974e625bdddbc57c3901570bd1bf5ea43",
+    "statements": 7,
+    "syntax_sha256": "68dcd0b4115ba820f0f42e53c1bac48d74476fbc1a09dff7278324dabe24f9a7",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.254",
+                "family": "ipv4",
+                "group-id": 255,
+                "interface": "TenGigE0/2/0/1",
+                "priority": 254,
+                "protocol": "hsrp",
+                "version": 2
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-hsrp-v2-group-256": {
+    "native_sha256": "a822752aab7c57cc8e30106daaf5a9450d512664c20ce73843b775cadb2ef76c",
+    "statements": 7,
+    "syntax_sha256": "dad35a29573f2fd99f599d1fa5c2f0466ead411106d33400d003464b8232eca8",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "198.51.100.1",
+                "family": "ipv4",
+                "group-id": 256,
+                "interface": "TenGigE0/2/0/2",
+                "priority": 1,
+                "protocol": "hsrp",
+                "version": 2
               }
             ]
           }
@@ -8511,6 +8884,106 @@
       }
     }
   },
+  "iosxr-vrrp-advertisement-10": {
+    "native_sha256": "9898ac766900b9a1253e724f8693fc68754d59790b88929131c1f17513dbaa08",
+    "statements": 6,
+    "syntax_sha256": "7caa8695985172987384b92ed4938bd89c38a588f46a40bf5d836435a741142c",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.5",
+                "advertisement-seconds": 10,
+                "family": "ipv4",
+                "group-id": 5,
+                "interface": "GigabitEthernet0/0/0/5",
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-advertisement-one": {
+    "native_sha256": "3f9bc469e2b4d758945b77ab92de6fdda15638fd2194e959b397f6ed53a23c20",
+    "statements": 6,
+    "syntax_sha256": "af2d46c438034c79febad6d8967d8a477c6446cd0b8e845195aabc39d7643d46",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.4",
+                "advertisement-seconds": 1,
+                "family": "ipv4",
+                "group-id": 4,
+                "interface": "GigabitEthernet0/0/0/4",
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-ipv4-max-priority": {
+    "native_sha256": "c3b20764b7685165c9c131b06eaf5d573230c321f4ac02c7ce4adbc31f7aa73e",
+    "statements": 6,
+    "syntax_sha256": "adcdbf12e30cb7b4526ec8e06a4dc35189f0d2ed299051082f591ec9df7bfd83",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.254",
+                "family": "ipv4",
+                "group-id": 255,
+                "interface": "GigabitEthernet0/0/0/2",
+                "priority": 254,
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-ipv4-min-priority": {
+    "native_sha256": "e931ad28a8b8074307f967142904362c4841ee6c9321ff2990303cad0dbaa06f",
+    "statements": 6,
+    "syntax_sha256": "11285c215b9fa81d790f024df1a4514f93d36665cf58cdb196a36eba0d9a6300",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.1",
+                "family": "ipv4",
+                "group-id": 1,
+                "interface": "GigabitEthernet0/0/0/1",
+                "priority": 1,
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-vrrp-ipv6-autoconfig": {
     "native_sha256": "8876723adfa26ce9c750c44cc53d3c6cc7d0f73af4938b3e4a4ac5d5691e5c5e",
     "statements": 9,
@@ -8537,6 +9010,112 @@
                     "interface": "GigabitEthernet0/0/0/3"
                   }
                 ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-ipv6-linklocal": {
+    "native_sha256": "26562a0d6c7ecf7ed71f172068f49de6ab603a28b86ec683a622a4fa5373428d",
+    "statements": 7,
+    "syntax_sha256": "293ca96f47bbe6ceca0a0799a4d01fe620e1885aac940fc0bdc3ec6be03e59a3",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "advertisement-seconds": 5,
+                "family": "ipv6",
+                "group-id": 9,
+                "interface": "GigabitEthernet0/0/0/9",
+                "linklocal-autoconfig": true,
+                "priority": 125,
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-preempt-delay": {
+    "native_sha256": "a0ae7ef767946ca0ea3addfb55a6bb7f483c481e4dfb21a8a6c295169c699b17",
+    "statements": 6,
+    "syntax_sha256": "e42e8a77161a4a4186cb6c88fd4321dca10f204a7c4ae213a637f166954166b2",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.6",
+                "family": "ipv4",
+                "group-id": 6,
+                "interface": "GigabitEthernet0/0/0/6",
+                "preempt-delay": 60,
+                "protocol": "vrrp"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrp-track-interface": {
+    "native_sha256": "0d9fa487c74e394d51d22d61ce3d3ec4c43b0e866359b080d35f65b222b47f47",
+    "statements": 6,
+    "syntax_sha256": "3bc2b3eb76a6268241582263a566393f2afb41be5e40f3fed22bab18201ea0f1",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "192.0.2.7",
+                "family": "ipv4",
+                "group-id": 7,
+                "interface": "GigabitEthernet0/0/0/7",
+                "protocol": "vrrp",
+                "xr-track": [
+                  {
+                    "decrement": 30,
+                    "interface": "GigabitEthernet0/0/0/8"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vrrpv3-explicit-version": {
+    "native_sha256": "2108c701a664acb3ac4aec6c984ac37fa52b0d9fafb6b918fa79530c2e644f53",
+    "statements": 5,
+    "syntax_sha256": "4150c0d49a491ea582866e6060aa7c8c648709d5d92ae8bc2c60597cd2554b3f",
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "routing": {
+            "xr-gateway": [
+              {
+                "address": "198.51.100.3",
+                "family": "ipv4",
+                "group-id": 3,
+                "interface": "GigabitEthernet0/0/0/3",
+                "protocol": "vrrp",
+                "version": 3
               }
             ]
           }

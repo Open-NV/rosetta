@@ -139,6 +139,44 @@ def test_xr_gateway_group_identity_and_commit_boundary():
         translate("iosxe", session.candidate)
 
 
+def test_xr_gateway_research_cases_keep_native_transaction_boundary_and_map():
+    mapping = dict(
+        row.split("|")
+        for row in (RESEARCH.parents[1] / "inventory/research-map.psv").read_text().splitlines()
+    )
+    fixtures = {row["id"]: row for row in json.loads((RESEARCH / "iosxr.json").read_text())}
+    mapped = {"fhrp-hsrp": "FHRP HSRP", "fhrp-vrrp": "FHRP VRRP", "dhcp-relay": "DHCP relay"}
+    for case_id, row in fixtures.items():
+        feature = row["feature"]
+        if feature not in mapped or case_id == "iosxr-dhcpv4-relay-profile":
+            continue
+        assert mapping[case_id] == mapped[feature]
+        if feature.startswith("fhrp-"):
+            assert row["native"].rstrip().endswith("commit")
+            session = parse_xr_session(row["native"])
+            rendered = translate("iosxr", session.candidate)
+            assert "commit" not in rendered.splitlines()
+            assert parse_xr_session(rendered + session.boundary).candidate == session.candidate
+        else:
+            candidate = parse("iosxr", row["native"])
+            rendered = translate("iosxr", candidate)
+            assert "commit" not in rendered.splitlines()
+            assert parse("iosxr", rendered) == candidate
+
+
+def test_xr_gateway_rejects_wrong_parent_duplicate_tracking_and_invalid_values():
+    invalid = (
+        "interface TenGigE 0/2/0/1\n  address-family ipv4\n   hsrp 10 version 2\n    address 192.0.2.1\n",
+        "router vrrp\n interface GigabitEthernet 0/0/0/1\n  address-family ipv4 vrrp 0\n   address 192.0.2.1\n",
+        "router vrrp\n interface GigabitEthernet 0/0/0/1\n  address-family ipv4 vrrp 1\n   address 192.0.2.1\n   priority 255\n",
+        "router vrrp\n interface GigabitEthernet 0/0/0/1\n  address-family ipv4 vrrp 1\n   address 192.0.2.1\n   timer 0\n",
+        "router hsrp\n interface TenGigE 0/2/0/1\n  address-family ipv4\n   hsrp 10 version 2\n    address 192.0.2.1\n    track TenGigE 0/2/0/2 20\n    track TenGigE 0/2/0/2 30\n",
+    )
+    for native in invalid:
+        with pytest.raises(ConfigError):
+            parse("iosxr", native)
+
+
 @pytest.mark.parametrize("number", [0, 1, 1023, 1024])
 def test_nexus_7000_uses_glbp_group_submode(number):
     native = f"feature glbp\ninterface Vlan220\n glbp {number}\n  load-balancing weighted\n  ip 192.0.2.254\n"

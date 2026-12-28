@@ -113,13 +113,20 @@ def test_independent_explicit_routing_flags(platform):
     assert "ipv4-routing" not in parse(platform, "ipv6 unicast-routing")[ROOT]["system"]["config"]
 
 
-@pytest.mark.parametrize("platform", ["iosxr", "nxos", "iosxe_sdwan", "sonic", "vyos"])
+@pytest.mark.parametrize("platform", ["iosxr", "nxos", "sonic", "vyos"])
 def test_no_implicit_routing_equivalence(platform):
     for native in ("no ip routing", "ipv6 unicast-routing"):
         with pytest.raises(ConfigError):
             parse(platform, native)
         with pytest.raises(ConfigError):
             translate(platform, parse("eos", native))
+
+
+def test_managed_sdwan_global_ipv6_routing_is_explicit_and_roundtrips():
+    model = parse("iosxe_sdwan", "ipv6 unicast-routing")
+    assert "ipv6 unicast-routing" in translate("iosxe_sdwan", model)
+    with pytest.raises(ConfigError):
+        translate("iosxe", model)
 
 
 @pytest.mark.parametrize(

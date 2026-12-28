@@ -134,6 +134,8 @@ def command(platform, interfaces, s):
                 for k, v in zip(("maximum", "lower", "upper"), m.groups(), strict=True)
             },
         )
+    elif eos and line == "disabled":
+        put(row, "disabled", True)
     elif eos and (m := re.fullmatch(r"ipv4 version ([23])", line)):
         put(row, "ipv4-version", int(m[1]))
     elif eos and (m := re.fullmatch(r"ipv([46]) (\S+)", line)):
@@ -182,6 +184,8 @@ def vyos(system, parts):
             put(row, "interface", device)
         case ("vrid" | "priority" | "preempt-delay") as key, value:
             put(row, key, decimal(value, 65535))
+        case ("disable",):
+            put(row, "disabled", True)
         case ("no-preempt",):
             put(row, "no-preempt", True)
         case ("track", "interface", device):
@@ -218,6 +222,7 @@ def validate_system(system):
         key = (row["interface"], row["vrid"])
         if (
             key in seen
+            or row.get("disabled") is False
             or row.get("no-preempt") is False
             or ("no-preempt" in row and "preempt-delay" in row)
         ):
@@ -245,6 +250,8 @@ def validate_interface(cfg):
         af = row.get("address-family-mode", False)
         if row.get("address-family-mode") is False or row.get("preempt") is False:
             raise ConfigError("Unsupported explicit disable")
+        if "disabled" in row and (p != "eos" or proto != "vrrp" or row["disabled"] is not True):
+            raise ConfigError("Disabled state requires an EOS VRRP group")
         if (p == "eos") != (family == "shared"):
             raise ConfigError("Invalid gateway family")
         if proto == "hsrp":
@@ -322,6 +329,8 @@ def global_lines(platform, system):
         for field in ("interface", "vrid", "priority", "preempt-delay", "hello-source-address"):
             if field in row:
                 output.append(base + field + " " + str(row[field]))
+        if row.get("disabled"):
+            output.append(base + "disable")
         if row.get("no-preempt"):
             output.append(base + "no-preempt")
         for key in ("address", "peer-address", "track-interface"):
@@ -353,6 +362,8 @@ def interface_lines(platform, cfg):
             lead = "  "
         else:
             lead = f" {'standby' if proto == 'hsrp' else proto} {n} "
+        if row.get("disabled"):
+            out.append(lead + "disabled")
         if "ipv4-version" in row:
             out.append(lead + f"ipv4 version {row['ipv4-version']}")
         if "priority" in row:

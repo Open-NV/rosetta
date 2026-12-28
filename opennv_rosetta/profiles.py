@@ -264,6 +264,17 @@ def render(profile, device, native):
         if key == "xr-segment" and profile == "iosxr":
             native += module.render(profile, data, include_isis=False)
             continue
+        if key == "cisco-dhcp" and profile == "iosxr" and "dhcp-relay" in device:
+            # Both features own children of one XR DHCPv4 stanza. Pools
+            # precede the server profiles and the relay interface bindings.
+            lines = native.splitlines(keepends=True)
+            server = module.render(profile, data).splitlines(keepends=True)
+            if lines.count("dhcp ipv4\n") != 1 or server.count("dhcp ipv4\n") != 1:
+                raise ConfigError("Ambiguous XR DHCPv4 parent")
+            root = lines.index("dhcp ipv4\n")
+            lines[root : root + 1] = server
+            native = "".join(lines)
+            continue
         if key == "dhcp-scopes" and profile == "eos" and "dhcp server" in native.splitlines():
             # Both address families share one server parent. Keep global
             # options ahead of both families' per-subnet children.

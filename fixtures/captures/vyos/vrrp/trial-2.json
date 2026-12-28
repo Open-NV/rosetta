@@ -1,0 +1,38 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "174ef2e9ac498627d43c8a3fb851f3f5142508ae0375ca6ee1fc0971cc5baaed",
+  "topology": "two internal QEMU hubs, one VyOS live ISO, two namespace peers",
+  "last_step": "restored-traffic",
+  "candidate_sha256": "5f54d780f6724e545cae7c1a96ccb9cee7f10036ade99370c27f638a06b1a22d",
+  "tests_peer_election": false,
+  "checks": [
+    {
+      "phase": "active",
+      "eth0_has_virtual_address": true,
+      "sent_per_path": 3,
+      "direct_before": 3,
+      "virtual": 3,
+      "direct_after": 3
+    },
+    {
+      "phase": "disabled",
+      "eth0_has_virtual_address": false,
+      "sent_per_path": 3,
+      "direct_before": 3,
+      "virtual": 0,
+      "direct_after": 3
+    },
+    {
+      "phase": "restored",
+      "eth0_has_virtual_address": true,
+      "sent_per_path": 3,
+      "direct_before": 3,
+      "virtual": 3,
+      "direct_after": 3
+    }
+  ],
+  "status": "pass",
+  "capture_time_utc": "2026-12-28T14:21:40.885192+00:00"
+}

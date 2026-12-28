@@ -2105,5 +2105,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html",
     "assumption": "This Catalyst 9300 egress policy assumes a supported wired port. Check queue mapping and effective thresholds on the target ASIC before attachment.",
     "native": "policy-map LAB-AF\n class class-default\n  random-detect dscp-based\n  random-detect dscp cs1 percent 10 20\n  random-detect dscp af11 percent 30 55\n"
+  },
+  {
+    "id": "iosxe-vtp-transparent-explicit",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html",
+    "assumption": "IOS XE transparent mode is local VLAN administration and forwarding behavior is platform/release specific.",
+    "native": "vtp mode transparent\n"
+  },
+  {
+    "id": "iosxe-vtp-domain-transparent",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html",
+    "assumption": "Transparent mode may carry a domain label; no password is included.",
+    "native": "vtp mode transparent\nvtp domain CAMPUS-B\n"
+  },
+  {
+    "id": "iosxe-vtp-version-3",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/vlan/b_1717_vlan_9500_cg/configuring_vtp.html",
+    "assumption": "VTP v3 syntax and feature availability are platform/release dependent.",
+    "native": "vtp mode transparent\nvtp version 3\n"
+  },
+  {
+    "id": "iosxe-dtp-auto",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html",
+    "assumption": "DTP auto is an autonomous Catalyst IOS XE mode.",
+    "native": "interface GigabitEthernet1/0/10\n switchport mode dynamic auto\n"
+  },
+  {
+    "id": "iosxe-dtp-desirable",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html",
+    "assumption": "DTP desirable actively negotiates trunking.",
+    "native": "interface GigabitEthernet1/0/11\n switchport mode dynamic desirable\n"
+  },
+  {
+    "id": "iosxe-dtp-suppressed-trunk",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html",
+    "assumption": "Cisco documents nonegotiate with fixed trunk mode; peer trunk must be configured consistently.",
+    "native": "interface GigabitEthernet1/0/13\n switchport mode trunk\n switchport nonegotiate\n"
+  },
+  {
+    "id": "iosxe-mst-region-map",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html",
+    "assumption": "MST region name, revision and VLAN mapping determine region membership.",
+    "native": "spanning-tree mode mst\nspanning-tree mst configuration\n name CAMPUS-XE\n revision 22\n instance 2 vlan 200-219\n exit\n"
+  },
+  {
+    "id": "iosxe-mst-instance-priority",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html",
+    "assumption": "Per-instance bridge priority is an explicit setting.",
+    "native": "spanning-tree mst 2 priority 8192\n"
   }
 ]

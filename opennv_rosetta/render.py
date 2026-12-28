@@ -14,6 +14,7 @@ from . import (
     bgp_paths,
     bgp_templates,
     bmp,
+    campus_switch,
     dhcp_relay,
     dhcpv6,
     dot1x,
@@ -31,6 +32,7 @@ from . import (
     l2_protection,
     local_access,
     mac_acl,
+    managed_lan,
     managed_nat,
     managed_switching,
     management,
@@ -110,6 +112,7 @@ def _cli(
     embedded=(),
     xr_sr=(),
     xr_repairs=(),
+    managed_ip=None,
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -127,7 +130,8 @@ def _cli(
             else:
                 bfd_processes["router ospf " + setting["process-id"]] = children
     if os == "iosxe_sdwan":
-        if wan or "hostname" in system:
+        managed_ip = managed_ip or {}
+        if wan or "hostname" in system or "bfd-syslog" in managed_ip:
             lines.append("system")
             if "hostname" in system:
                 lines.append(f" host-name {system['hostname']}")
@@ -135,6 +139,7 @@ def _cli(
                 if key in wan:
                     lines.append(f" {key} {wan[key]}")
             lines.extend(" " + s for s in sdwan.system_lines(wan))
+            lines.extend(managed_lan.system_lines(managed_ip))
             if "validator" in wan:
                 lines.append(" vbond " + wan["validator"])
             lines.append("!")
@@ -150,6 +155,7 @@ def _cli(
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
     lines.extend(managed_switching.global_lines(system))
+    lines.extend(campus_switch.render(os, system, interfaces))
     mac_ports = {entry["interface"] for entry in (mac_filters or {}).get("mac-binding", [])}
     sample_ports = (
         {entry["name"] for entry in (sampling or {}).get("interface", [])}
@@ -259,6 +265,7 @@ def _cli(
         if "nat44-role" in cfg:
             lines.append(" ip nat " + cfg["nat44-role"]["side"])
         lines.extend(managed_nat.interface_lines(cfg))
+        lines.extend(managed_lan.interface_lines(cfg))
         lines.extend(acl.attachments(os, cfg))
         if "cdp-enabled" in cfg:
             if os not in management.CDP:
@@ -311,6 +318,8 @@ def _cli(
             if cfg["mode"] == "dot1q-tunnel" and os not in {"ios", "iosxe", "nxos", "eos"}:
                 raise ConfigError("No dot1q tunnel switchport mapping for this target")
             lines.append(" switchport mode " + cfg["mode"])
+        elif cfg.get("dtp-mode"):
+            lines.append(" switchport mode dynamic " + cfg["dtp-mode"])
         if "vlan-mapping" in cfg:
             if os != "nxos":
                 raise ConfigError("Selective QinQ mapping requires NX-OS")
@@ -337,6 +346,8 @@ def _cli(
             lines.append(f" switchport trunk native vlan {cfg['native-vlan']}")
         if "trunk-allowed" in cfg:
             lines.extend(trunk_commands(cfg["trunk-allowed"]))
+        if cfg.get("dtp-nonegotiate"):
+            lines.append(" switchport nonegotiate")
         if "dot1x" in cfg:
             lines.extend(dot1x.lines(os, row["name"], cfg).splitlines())
         if "port-security" in cfg:
@@ -878,6 +889,8 @@ def translate(platform, candidate):
     ethernet.require_profile(platform, args[0], args[1])
     managed_switching.require_profile(platform, args[0], args[1], args[2])
     managed_nat.require_profile(platform, device)
+    if managed_lan.KEY in device and platform != managed_lan.PROFILE:
+        raise ConfigError("Managed LAN IP services require the original SD-WAN profile")
     if platform != "iosxr" and any(
         {"xr-efp", "xr-l2transport"} & row["config"].keys() for row in args[1]
     ):
@@ -1018,6 +1031,7 @@ def translate(platform, candidate):
             device.get("mac-acl"),
             device.get("sflow"),
             profiles.embedded(platform, device),
+            managed_ip=device.get(managed_lan.KEY),
             xr_sr={
                 (row["instance"], row["family"] + "-unicast")
                 for row in device.get("xr-segment", {}).get("isis", [])
@@ -1036,6 +1050,8 @@ def translate(platform, candidate):
             result += api_cli
     if device.get(managed_nat.KEY):
         result += "".join(line + "\n" for line in managed_nat.global_lines(device[managed_nat.KEY]))
+    if device.get(managed_lan.KEY):
+        result += "".join(line + "\n" for line in managed_lan.global_lines(device[managed_lan.KEY]))
     if translation:
         if platform == "sonic":
             result = (

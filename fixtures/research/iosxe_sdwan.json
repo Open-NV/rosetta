@@ -1195,5 +1195,131 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-qos-policy.pdf#page=13",
     "assumption": "The qualified WAN policy is a cEdge example. Resolve the class in Manager and check the device template preview and effective Ethernet queue before attachment.",
     "native": "policy-map LAB-WRED-C\n class LAB-LOW\n  bandwidth percent 10\n  random-detect precedence-based\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-ipv6-unicast-routing",
+    "feature": "lan-ipv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Enables global IPv6 forwarding only; it does not create a LAN prefix or route.",
+    "native": "ipv6 unicast-routing\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-dns-server",
+    "feature": "lan-dns",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Enables the local DNS server/proxy role; requires separately configured resolver behavior.",
+    "native": "ip dns server\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-dns-server-disable",
+    "feature": "lan-dns",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Explicitly disables local DNS server behavior.",
+    "native": "no ip dns server\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-dns-proxy",
+    "feature": "lan-dns",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Enables domain proxy behavior; verify name-server configuration and client use in Manager preview.",
+    "native": "ip domain proxy\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-dns-proxy-disable",
+    "feature": "lan-dns",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Explicitly disables domain proxy behavior.",
+    "native": "no ip domain proxy\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Service VPN 34 and PIM interface/multicast topology must exist; candidate advertisement does not create a BSR or RP reachability.",
+    "native": "ip pim vrf 34 rp-candidate GigabitEthernet3 interval 60 priority 10\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-7",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 7 rp-candidate GigabitEthernet7\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-8",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 8 rp-candidate GigabitEthernet8 interval 1\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-9",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 9 rp-candidate GigabitEthernet9 interval 16383\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-10",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 10 rp-candidate GigabitEthernet10 priority 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-11",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 11 rp-candidate GigabitEthernet11 priority 255\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-12",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 12 rp-candidate GigabitEthernet12 interval 1 priority 255\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-pim-rp-candidate-13",
+    "feature": "lan-pim",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Explicit RP candidate in a service VPN. Preserve omitted timer and priority fields. Verify the interface address, BSR and Manager preview on the target release.",
+    "native": "ip pim vrf 13 rp-candidate GigabitEthernet13 interval 16383 priority 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-nd-prefix",
+    "feature": "lan-ipv6-nd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Interface router advertisements and host SLAAC behavior depend on RA state and interface IPv6 addressing.",
+    "native": "interface GigabitEthernet3\n ipv6 nd prefix 2001:db8:34::/64\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-nd-prefix-suppress",
+    "feature": "lan-ipv6-nd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Prefix is configured but suppressed from advertisements.",
+    "native": "interface GigabitEthernet3\n ipv6 nd prefix 2001:db8:34::/64 no-advertise\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-nd-flags",
+    "feature": "lan-ipv6-nd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Existing ND flags indicate DHCPv6 address/other configuration; DHCPv6 service is not configured by these commands.",
+    "native": "interface GigabitEthernet3\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-nd-prefix-and-flags",
+    "feature": "lan-ipv6-nd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Synthetic Catalyst SD-WAN cEdge managed CLI example, qualified-command scope is IOS XE SD-WAN controller mode. Confirm target release and Manager CLI template preview before deployment; the line does not imply operational reachability. Separate RA prefix and DHCPv6 flags; validate the complete RA on the target.",
+    "native": "interface GigabitEthernet4\n ipv6 nd prefix 2001:db8:44::/64\n ipv6 nd managed-config-flag\n ipv6 nd other-config-flag\n"
+  },
+  {
+    "id": "iosxe-sdwan-lan-bfd-state-syslog",
+    "feature": "bfd-alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html",
+    "assumption": "Synthetic managed Catalyst SD-WAN cEdge system setting. Cisco qualified BFD commands document this syslog toggle from IOS XE 17.6.3 and say state changes generate a message per session. Check release, Manager template preview and syslog destination/volume. This reports events; it does not create BFD sessions or configure Manager alarms.",
+    "native": "system\n alarms alarm bfd-state-change syslog\n"
   }
 ]

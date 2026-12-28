@@ -136,7 +136,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCPv6 | V | — | [Path](../schema/search.md#match-vyos-dhcpv6) | [Strict 3](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
 | DNS proxy and forwarding | V | [local-readback 615](#source-615) · [local-readback 620](#source-620) · [local-control-plane 621](#source-621) | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Strict 2](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | - | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
-| FHRP VRRP | V | [local-readback 210](#source-210) | [Path](../schema/search.md#match-vyos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/vyos.json#L945) · [Strict 3](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
+| FHRP VRRP | V | [local-readback 210](#source-210) · [local-incomplete 724](#source-724) · [local-commit 725](#source-725) · [local-readback 726](#source-726) · [local-control-plane 727](#source-727) · [local-software-forwarding 728](#source-728) | [Path](../schema/search.md#match-vyos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/vyos.json#L945) · [Strict 5](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-vyos-anycast-gateway) | [Strict 1](../../fixtures/research/vyos.json#L1165) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | V | [local-readback 375](#source-375) · [local-software-forwarding 376](#source-376) | [Path](../schema/search.md#match-vyos-nat44) | [Strict 5](../../fixtures/research/vyos.json#L73) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
@@ -824,3 +824,33 @@ The initial sanitizer stopped on an unchanged factory hostname. Replaying the sa
 **local-readback** · [VyOS rolling 2026.12.24-0014 rings trial 2](../../fixtures/captures/vyos/rings/trial-2.json)
 
 A second guest matched the Ethernet address and both ring settings. Independent ethtool queries showed 256 before and 128 after on both RX and TX. No ASIC buffer, WRED or traffic test.
+
+### Source 724
+
+**local-incomplete** · [VyOS rolling 2026.12.24-0014 VRRP trial 1](../../fixtures/captures/vyos/vrrp/trial-1.json)
+
+Startup failed before configuration because the shared preflight expected a standalone file instead of a ZIP member.
+
+### Source 725
+
+**local-commit** · [VyOS rolling 2026.12.24-0014 VRRP trial 2](../../fixtures/captures/vyos/vrrp/trial-2.json)
+
+Three successful commits activated, disabled and restored a single group on Ethernet. No save or reboot.
+
+### Source 726
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 VRRP trial 2](../../fixtures/captures/vyos/vrrp/trial-2.json)
+
+Six scoped commands, seven including disable and the original six after restoration. Capture fields follow candidate order.
+
+### Source 727
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 VRRP trial 2](../../fixtures/captures/vyos/vrrp/trial-2.json)
+
+Kernel VIP ownership on eth0 was present, absent, then present in three consecutive samples per phase. No VRRP peer, packet exchange between routers or daemon role assertion.
+
+### Source 728
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 VRRP trial 2](../../fixtures/captures/vyos/vrrp/trial-2.json)
+
+Three routed echo replies through the virtual gateway, zero while disabled and three after restoration. Direct controls all passed. Two internal QEMU Ethernet hubs.

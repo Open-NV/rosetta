@@ -1727,5 +1727,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_conavd/configuration/15-mt/qos-conavd-15-mt-book.pdf#page=33",
     "assumption": "This policy defines WRED on an Ethernet egress class. Confirm precedence or DSCP classification and the active drop profile on the intended IOS release.",
     "native": "policy-map LAB-WRED-C\n class class-default\n  random-detect precedence-based\n"
+  },
+  {
+    "id": "ios-vtp-transparent-explicit",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "VTP transparent keeps local VLAN changes local; platform-specific database persistence applies.",
+    "native": "vtp mode transparent\n"
+  },
+  {
+    "id": "ios-vtp-transparent-domain",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "Domain is modeled as optional metadata with transparent mode.",
+    "native": "vtp mode transparent\nvtp domain CAMPUS-LAB\n"
+  },
+  {
+    "id": "ios-vtp-version-one",
+    "feature": "switching-vtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/vlan/configuration_guide/b_vlan_1522e_2960x_cg.pdf#page=80",
+    "assumption": "Explicit version one in transparent mode. A readback may suppress the default version.",
+    "native": "vtp mode transparent\nvtp version 1\n"
+  },
+  {
+    "id": "ios-dtp-auto",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html",
+    "assumption": "DTP auto is an IOS interface negotiation mode; use only on an intended switchport.",
+    "native": "interface GigabitEthernet1/0/10\n switchport mode dynamic auto\n"
+  },
+  {
+    "id": "ios-dtp-desirable",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html",
+    "assumption": "DTP desirable actively negotiates; peer and platform behavior must match.",
+    "native": "interface GigabitEthernet1/0/11\n switchport mode dynamic desirable\n"
+  },
+  {
+    "id": "ios-dtp-fixed-trunk-suppressed",
+    "feature": "switching-dtp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html",
+    "assumption": "IOS nonegotiate is explicit administrative DTP suppression on fixed mode.",
+    "native": "interface GigabitEthernet1/0/13\n switchport mode trunk\n switchport nonegotiate\n"
+  },
+  {
+    "id": "ios-mst-region-map",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf",
+    "assumption": "MST region identity and explicit VLAN-to-instance mapping are separate from per-instance bridge priority.",
+    "native": "spanning-tree mode mst\nspanning-tree mst configuration\n name CAMPUS-A\n revision 4\n instance 1 vlan 10-19,30\n exit\n"
+  },
+  {
+    "id": "ios-mst-priority",
+    "feature": "switching-mstp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf",
+    "assumption": "MST instance priority uses supported bridge priority increments.",
+    "native": "spanning-tree mst 1 priority 4096\n"
   }
 ]
