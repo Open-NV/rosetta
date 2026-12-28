@@ -62,3 +62,9 @@ The isolated [C8000V RIP runner](../lab/c8000v/rip.cfg) adds a second connected 
 ## Community SONiC
 
 RIP support remains unresolved for the selected distribution. No RIP process mapping appeared in the [reviewed FRR configuration handlers](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/frrcfgd/frrcfgd.py) or [indexed SONiC YANG snapshot](../inventory/schema/sonic.json). Those are different source revisions. The index has unresolved imports. Verify actual daemon packaging, enablement, configuration ownership, persistence and route exchange on the selected build before adding a CONFIG_DB mapping.
+
+[The SONiC VS dry run](../lab/sonic/rip/) found both FRR daemon executables in
+`master.1318746-cbd805516`. Their packaged settings were off. The bundled
+CLI recognized ten RIPv2 and RIPng examples and rejected four negative
+controls. `local-syntax` in the inventory records only this observation.
+The supported SONiC configuration workflow and route exchange remain open.

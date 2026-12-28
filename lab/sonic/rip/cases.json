@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rip-ethernet",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "router rip\n version 2\n network Ethernet0\n"
+  },
+  {
+    "id": "rip-prefix",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "router rip\n version 2\n network 192.0.2.0/24\n"
+  },
+  {
+    "id": "rip-passive-timers",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "router rip\n version 2\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n timers basic 30 180 120\n"
+  },
+  {
+    "id": "rip-partner-west",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "ip prefix-list PARTNER-IN seq 10 permit 192.0.2.0/24\nip prefix-list PARTNER-OUT seq 10 permit 198.51.100.0/24\nrouter rip\n version 2\n network Ethernet0\n distribute-list prefix PARTNER-IN in Ethernet0\n distribute-list prefix PARTNER-OUT out Ethernet0\n"
+  },
+  {
+    "id": "rip-partner-east",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24\nip prefix-list PARTNER-OUT seq 10 permit 192.0.2.0/24\nrouter rip\n version 2\n network Ethernet0\n distribute-list prefix PARTNER-IN in Ethernet0\n distribute-list prefix PARTNER-OUT out Ethernet0\n"
+  },
+  {
+    "id": "rip-invalid-tail",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "router rip\n version 2\n network Ethernet0\n rosetta-unsupported-tail\n"
+  },
+  {
+    "id": "rip-invalid-timer",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/ripd.html",
+    "native": "router rip\n version 2\n network Ethernet0\n timers basic 0 180 120\n"
+  },
+  {
+    "id": "ripng-ethernet",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "router ripng\n network Ethernet0\n"
+  },
+  {
+    "id": "ripng-prefix",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "router ripng\n network 2001:db8:1::/64\n"
+  },
+  {
+    "id": "ripng-passive-timers",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "router ripng\n network Ethernet0\n network Ethernet4\n passive-interface Ethernet4\n timers basic 30 180 120\n"
+  },
+  {
+    "id": "ripng-partner-west",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:1::/64\nipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:2::/64\nrouter ripng\n network Ethernet0\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n ipv6 distribute-list prefix PARTNER-OUT out Ethernet0\n"
+  },
+  {
+    "id": "ripng-partner-east",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "ipv6 prefix-list PARTNER-IN seq 10 permit 2001:db8:2::/64\nipv6 prefix-list PARTNER-OUT seq 10 permit 2001:db8:1::/64\nrouter ripng\n network Ethernet0\n ipv6 distribute-list prefix PARTNER-IN in Ethernet0\n ipv6 distribute-list prefix PARTNER-OUT out Ethernet0\n"
+  },
+  {
+    "id": "ripng-invalid-tail",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "router ripng\n network Ethernet0\n rosetta-unsupported-tail\n"
+  },
+  {
+    "id": "ripng-invalid-timer",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/ripngd.html",
+    "native": "router ripng\n network Ethernet0\n timers basic 0 180 120\n"
+  }
+]

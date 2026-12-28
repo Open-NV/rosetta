@@ -9,18 +9,18 @@ Each count is a platform and feature pair. The working set excludes only the N a
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [ios](platforms/ios.md) | 173 | 24 | 24 | 41 | 108 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 56 | 111 | 9 | 0 | 0 | 1 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 48 | 59 | 48 | 87 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 56 | 111 | 10 | 0 | 0 | 2 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 47 | 59 | 48 | 87 | 0 | 0 | 0 | 0 |
 | [nxos](platforms/nxos.md) | 173 | 12 | 15 | 54 | 104 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 22 | 24 | 66 | 81 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 51 | 101 | 54 | 8 | 0 | 23 |
+| [iosxr](platforms/iosxr.md) | 171 | 18 | 20 | 65 | 86 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 16 | 18 | 51 | 101 | 56 | 8 | 0 | 24 |
 | [sonic](platforms/sonic.md) | 167 | 37 | 53 | 37 | 77 | 95 | 0 | 0 | 8 |
-| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 53 | 88 | 48 | 0 | 5 | 3 |
-| Total | 1386 | 188 | 223 | 406 | 757 | 206 | 8 | 5 | 35 |
+| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 53 | 88 | 49 | 0 | 5 | 3 |
+| Total | 1386 | 183 | 219 | 405 | 762 | 210 | 8 | 5 | 37 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 
-Local columns overlap each other and the example counts. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
+Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.
 
 ## Before using a target configuration
 

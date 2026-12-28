@@ -70,6 +70,24 @@ def _iface(profile, value):
     return value
 
 
+_EOS_CLASS = re.compile(r"(?:([1-9][0-9]{0,9}) )?class (\S+)")
+_EOS_MATCH = re.compile(r"(?:([1-9][0-9]{0,9}) )?match (ip|ipv6) access-group (\S+)")
+
+
+def _sequence(profile, row, previous=0):
+    """Preserve explicit numbering. Implicit EOS steps advance by ten."""
+    if "sequence" in row and profile != "eos":
+        _fail("Rule numbering belongs to EOS PBR")
+    number = row.get("sequence", previous + 10)
+    if type(number) is not int or not previous < number <= 4294967295:
+        _fail("Invalid or unordered EOS PBR sequence")
+    return number
+
+
+def _number_prefix(row):
+    return f"{row['sequence']} " if "sequence" in row else ""
+
+
 def validate(data, access_lists=None):
     if not isinstance(data, dict) or data.get("profile") not in PROFILES:
         _fail("Invalid PBR profile")
@@ -149,8 +167,14 @@ def validate(data, access_lists=None):
     class_names = set()
     class_families = {}
     for row in classes:
-        if not isinstance(row, dict) or set(row) != {"name", "family", "acl", "match-mode"}:
+        if not isinstance(row, dict) or set(row) - {"sequence"} != {
+            "name",
+            "family",
+            "acl",
+            "match-mode",
+        }:
             _fail("Malformed PBR class map")
+        _sequence(profile, row)
         name = _name(row["name"])
         if (
             name in class_names
@@ -188,9 +212,11 @@ def validate(data, access_lists=None):
         if not isinstance(rows, list) or not rows:
             _fail("Empty PBR policy map")
         seen = set()
+        previous = 0
         for row in rows:
-            if not isinstance(row, dict) or set(row) != {"name", "action", "value"}:
+            if not isinstance(row, dict) or set(row) - {"sequence"} != {"name", "action", "value"}:
                 _fail("Malformed PBR policy class")
+            previous = _sequence(profile, row, previous)
             class_name = _name(row["name"])
             if (
                 class_name in seen
@@ -299,29 +325,34 @@ class Projection:
                 header = re.fullmatch(r"class-map type pbr (match-any|match-all) (\S+)", parents[0])
                 if not header:
                     _fail("Malformed PBR class map scope")
-                if m := re.fullmatch(r"match (ip|ipv6) access-group (\S+)", line):
-                    family = "ipv4" if m[1] == "ip" else "ipv6"
-                    self._class_row(_name(header[2]), header[1], family, _name(m[2]))
+                if m := _EOS_MATCH.fullmatch(line):
+                    family = "ipv4" if m[2] == "ip" else "ipv6"
+                    row = self._class_row(_name(header[2]), header[1], family, _name(m[3]))
+                    if m[1]:
+                        row["sequence"] = int(m[1])
                     return True
                 if line.startswith("match "):
                     _fail("Unsupported EOS PBR match form")
             if len(parents) == 1 and (m := re.fullmatch(r"policy-map type pbr (\S+)", parents[0])):
                 policy = self._policy_row(_name(m[1]))
-                if c := re.fullmatch(r"class (\S+)", line):
-                    name = _name(c[1])
+                if c := _EOS_CLASS.fullmatch(line):
+                    name = _name(c[2])
                     if any(r["name"] == name for r in policy["class"]):
                         _fail("Duplicate PBR policy class")
-                    policy["class"].append({"name": name, "action": None, "value": None})
+                    row = {"name": name, "action": None, "value": None}
+                    if c[1]:
+                        row["sequence"] = int(c[1])
+                    policy["class"].append(row)
                     return True
             if (
                 len(parents) == 2
                 and parents[0].startswith("policy-map type pbr ")
-                and parents[1].startswith("class ")
+                and (c := _EOS_CLASS.fullmatch(parents[1]))
             ):
                 policy = self._policy_row(parents[0].split()[-1])
-                name = parents[1][6:]
+                name = c[2]
                 row = next((x for x in policy["class"] if x["name"] == name), None)
-                if row is None:
+                if row is None or row.get("sequence") != (int(c[1]) if c[1] else None):
                     _fail("Orphan PBR policy class")
                 if m := re.fullmatch(r"set nexthop ([^ ]+)", line):
                     if row["action"] is not None:
@@ -506,7 +537,7 @@ def render(profile, data):
             lines.extend(
                 [
                     f"class-map type pbr {row['match-mode']} {row['name']}",
-                    f"   match {'ip' if row['family'] == 'ipv4' else 'ipv6'} access-group {row['acl']}",
+                    f"   {_number_prefix(row)}match {'ip' if row['family'] == 'ipv4' else 'ipv6'} access-group {row['acl']}",
                 ]
             )
         else:
@@ -521,7 +552,12 @@ def render(profile, data):
         lines.append(f"policy-map type pbr {policy['name']}")
         for row in policy["class"]:
             if profile == "eos":
-                lines.extend([f"   class {row['name']}", f"      set nexthop {row['value']}"])
+                lines.extend(
+                    [
+                        f"   {_number_prefix(row)}class {row['name']}",
+                        f"      set nexthop {row['value']}",
+                    ]
+                )
             else:
                 lines.append(f" class type traffic {row['name']}")
                 if row["action"] == "nexthop":

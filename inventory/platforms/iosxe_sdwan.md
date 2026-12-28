@@ -10,8 +10,8 @@ Of 208 feature families, **135** have primary examples, **78** have strict offli
 |---|---:|---|
 | P | 1 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | C | 136 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
-| H | 9 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 48 | Unresolved applicability or lab path. Do not assume support. |
+| H | 10 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 47 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -64,7 +64,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SNMP | C | [documented 197](#source-197) | [Path](../schema/search.md#match-iosxe_sdwan-snmp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2915) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L346) | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | C | — | [Path](../schema/search.md#match-iosxe_sdwan-netflow-and-ipfix) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L696) | Records, exporters, caches, sampling, templates and direction |
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | H | [caveat 541](#source-541) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | C | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L516) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [documented 134](#source-134) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
@@ -114,7 +114,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Sticky/static secure MAC, aging, violation actions and recovery |
+| Port security | C | [documented 192](#source-192) | [Path](../schema/search.md#match-iosxe_sdwan-port-security) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L584) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | C | [documented 191](#source-191) | [Path](../schema/search.md#match-iosxe_sdwan-802-1x-and-mab) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3979) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L577) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-dhcp-snooping) | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-arp-inspection-and-ip-source-guard) | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -1027,3 +1027,9 @@ BGP route-reflector-client is unverified for this profile. Controller OMP route 
 **caveat** · [Catalyst SD-WAN multicast overview](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html)
 
 IGMP multicast participation and platform-specific flooding caveats do not demonstrate a general switch snooping configuration template.
+
+### Source 541
+
+**caveat** · [Catalyst SD-WAN Cyber Vision integration](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/integrations/integrations-guide.pdf#page=8)
+
+The Manager generates monitoring sessions on supported IR hardware. L2 and L3 monitoring together requires IR8340 in this guide. No generic cEdge CLI or ERSPAN capability is inferred.

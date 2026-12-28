@@ -38,3 +38,14 @@ A run with 5,000 entries per document processes 80,000 entries across 16 indepen
 Run `python tools/scale_fleet.py --copies 128` from the repository root with the project installed. The [batch checker](fleet.md) processes each of 1,024 synthetic device pairs in sequence. The generator uses a different hostname for every device and changes the observed hostname in 64 pairs, spread across all eight profiles. All other pairs retain the alternate native formatting.
 
 The test verifies the row number, profile, comparison, issue code and result for every pair. It also requires the batch to fail when deliberate changes are present. The timer covers comparison, excluding input creation and cleanup. Temporary files are removed at the end. This measures repeated processing of eight configuration shapes. It cannot establish how often unseen production syntax will be supported.
+
+## Larger local run
+
+On revision `d2fcb87` with Python 3.12.8 on ARM64, the following checks passed.
+
+| Command | Observed result |
+|---|---|
+| `python tools/scale.py --size 10000` | All 16 independent documents retained 10,000 entries each. The parser rejected all 16 mutations of the final entry. |
+| `python tools/scale_fleet.py --copies 256` | Across eight profiles, 1,920 pairs compared equal and all 128 deliberate hostname changes were detected. No unexpected results in 2,048 pairs. |
+
+These generated inputs repeat known patterns. A deployment review still needs sanitized full configurations, expected changes beyond hostnames and device-specific capacity measurements.

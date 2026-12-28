@@ -148,3 +148,9 @@ bash lab/sonic/run.sh export-campaign lab/sonic/campaign-flex-30.json .lab-cache
 ```
 
 All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/sonic-flex.md) distinguish CONFIG_DB storage from polling and ASIC support.
+
+## Separate RIP and RIPng grammar check
+
+The [packaged FRR dry run](rip/) uses a dedicated single-process entry point
+with the network disabled. It is independent of the CONFIG_DB campaigns
+and their exact-match totals.

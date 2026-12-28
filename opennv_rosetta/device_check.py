@@ -110,6 +110,16 @@ def _check(profile, text, implicit_vrfs):
         or any("storm-control" in cfg for cfg in port_configs)
     ):
         issues.add("storm-control-hardware-review-required")
+    if "xr-mstp" in device:
+        issues.add("xr-mstp-topology-and-recovery-review-required")
+    if "xr-mab" in device:
+        issues.add("dot1x-aaa-and-access-policy-review-required")
+    for attachment in device.get("xr-services", {}).get("ethernet-service", []):
+        guard = attachment.get("attachment-security", {})
+        if "mac-limit" in guard:
+            issues.add("xr-mac-limit-action-and-recovery-review-required")
+        if {"dynamic-arp-inspection", "ip-source-guard"} & guard.keys():
+            issues.add("xr-attachment-binding-and-filter-review-required")
     if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
         issues.add("xr-ethernet-service-and-peer-review-required")
     if any("vyos-anycast" in cfg for cfg in port_configs):

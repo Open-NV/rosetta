@@ -14,7 +14,7 @@ The [matrix](../inventory/matrix.csv) lists each example under **Ethernet WAN** 
 | [Autonomous IOS XE](../fixtures/research/iosxe.json) | Routed outer 101 / inner 2001 tag pair. The separate service instance, rewrite and policer example is available for inspection. Validate EFP and policing support on the target hardware. |
 | [Managed IOS XE](../fixtures/research/iosxe_sdwan.json) | Ethernet tunnel interface, IPsec and transport color. Configure the actual VPN 0 underlay separately. Confirm the Manager preview, controller reachability and tunnel state. |
 | [NX-OS](../fixtures/research/nxos.json) | Routed /31 and a tagged /31. Check port mode, SKU and subinterface limits. |
-| [IOS XR](../fixtures/research/iosxr.json) | Routed dual stack /31 and /127. The Ethernet pseudowire case is inspection-only and needs a compatible peer and MPLS core. |
+| [IOS XR](../fixtures/research/iosxr.json) | Routed dual stack /31 and /127. The [Ethernet pseudowire example](xr-ethernet-services.md) passes typed replay. Traffic testing needs a compatible peer and MPLS core. |
 | [EOS](../fixtures/captures/eos/wan/) | cEOS retained a routed /31, a second dual-stack link on VLAN 410, partner VRF routing and a scoped RIP instance. |
 | [SONiC](../fixtures/captures/sonic/campaigns/sonic-wan-6/) | Six CONFIG_DB comparisons covered routed and tagged addresses, admin state and partner VRFs. A long-name subinterface takes its tag from the suffix. Address rows remain separate from base attributes. |
 | [VyOS](../fixtures/research/vyos.json) | [Eleven committed commands](../fixtures/captures/vyos/wan/) matched on Ethernet and VLAN 410, including independent IPv4 RIP and RIPng timers. Use the actual interface names and confirm that the parent allows the additional tag overhead. |

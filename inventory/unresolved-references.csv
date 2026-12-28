@@ -252,6 +252,7 @@ iosxr,research,iosxr-rip-v2-interface,rip-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
 iosxr,research,iosxr-sflow-sampler,sflow-exporter-source,1
 iosxr,research,iosxr-storm-control-broadcast,storm-attachment-circuit,1
+iosxr,research,iosxr-stp-bridge-domain-protection,xr-mstp-interface,1
 iosxr,research,iosxr-v4-destination-local-preference,route-policy-prefix-set,1
 iosxr,research,iosxr-v6-destination-community,route-policy-prefix-set,1
 iosxr,research,iosxr-vpn-multicast-mdt-data,multicast-interface,1
@@ -259,6 +260,12 @@ iosxr,research,iosxr-vpn-multicast-mdt-data,multicast-vrf,1
 iosxr,research,iosxr-vpn-multicast-mdt-default,multicast-interface,1
 iosxr,research,iosxr-vpn-multicast-mdt-default,multicast-vrf,1
 iosxr,research,iosxr-vpn-multicast-pim-vrf,multicast-vrf,1
+iosxr,hardware,iosxr-8000-mab-multi-auth,xr-mab-radius-server,1
+iosxr,hardware,iosxr-8000-mab-single-host,xr-mab-radius-server,1
+iosxr,hardware,iosxr-8000-mab-single-host-reauth,xr-mab-radius-server,1
+iosxr,hardware,iosxr-8000-mstp-edge-bpduguard,xr-mstp-interface,1
+iosxr,hardware,iosxr-8000-mstp-edge-bpduguard-root,xr-mstp-interface,1
+iosxr,hardware,iosxr-8000-mstp-ethernet-region,xr-mstp-interface,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-inside-vrf,1
 iosxr,hardware,iosxr-asr9k-hardware-cgnat-nat44-vrf-map,nat-outside-vrf,1
 eos,typed,aclbind-ipv4-in,interface-acl,1

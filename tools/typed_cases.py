@@ -510,6 +510,100 @@ def policy_probe_vectors(platform, port, case):
                 )
 
 
+def eos_pbr_vectors(platform, case):
+    """Independent expectations for fresh EOS policies and their numbered readbacks."""
+    if platform != "eos":
+        return
+    for version, port, protocol, source, hop, address, global_cmd, key in [
+        (
+            4,
+            "Ethernet2",
+            "ip",
+            "198.51.100.0/24",
+            "192.0.2.2",
+            "192.0.2.1/30",
+            "ip routing",
+            "ipv4-routing",
+        ),
+        (
+            6,
+            "Ethernet3",
+            "ipv6",
+            "2001:db8:123::/64",
+            "2001:db8:aa::2",
+            "2001:db8:aa::1/64",
+            "ipv6 unicast-routing",
+            "ipv6-unicast-routing",
+        ),
+    ]:
+        family = f"ipv{version}"
+        acl, cls, policy = (f"PBR{t}{version}" for t in "ACP")
+        for label, match_seq, class_seq in [
+            ("input", None, None),
+            ("auto", 10, 10),
+            ("explicit", 20, 30),
+        ]:
+            match = {"name": cls, "match-mode": "match-any", "family": family, "acl": acl}
+            action = {"name": cls, "action": "nexthop", "value": hop}
+            if match_seq:
+                match["sequence"] = match_seq
+                action["sequence"] = class_seq
+            commands = [
+                global_cmd,
+                f"{protocol} access-list {acl}",
+                f"   10 permit {protocol} {source} any",
+                f"class-map type pbr match-any {cls}",
+                "   "
+                + (f"{match_seq} " if match_seq else "")
+                + f"match {protocol} access-group {acl}",
+                f"policy-map type pbr {policy}",
+                "   " + (f"{class_seq} " if class_seq else "") + f"class {cls}",
+                f"      set nexthop {hop}",
+                f"interface {port}",
+                "   no switchport",
+                f"   {protocol} address {address}",
+                f"   service-policy type pbr input {policy}",
+            ]
+            expected = {
+                "pbr-policy": {
+                    "profile": "eos",
+                    "class-map": [match],
+                    "policy-map": [{"name": policy, "class": [action]}],
+                    "interface": [{"name": port, "policy": policy}],
+                },
+                "access-lists": {
+                    "cli-acl": [
+                        {
+                            "platform": "eos",
+                            "type": "extended",
+                            "family": family,
+                            "name": acl,
+                            "access-entry": [
+                                {
+                                    "position": 1,
+                                    "sequence": 10,
+                                    "action": "permit",
+                                    "protocol": protocol,
+                                    "source": {"prefix": source},
+                                    "destination": {"any": True},
+                                }
+                            ],
+                        }
+                    ]
+                },
+                "system": {"config": {key: True}},
+                "interfaces": {
+                    "interface": [
+                        {
+                            "name": port,
+                            "config": {"name": port, "routed": True, "address": [address]},
+                        }
+                    ]
+                },
+            }
+            yield case(f"pbr-{family}-{label}", "\n".join(commands), **expected)
+
+
 def vpn_vectors(platform, case):
     if platform not in {"ios", "iosxe", "nxos", "iosxr", "eos", "vyos"}:
         return
@@ -2244,6 +2338,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from eos_pbr_vectors(platform, case)
     yield from vpn_vectors(platform, case)
     yield from policy_probe_vectors(platform, port, case)
     yield from bridge_vectors(platform, case)

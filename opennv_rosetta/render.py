@@ -156,7 +156,10 @@ def _cli(
     embedded_ports = {}
     flow_commands = []
     for module, settings in embedded:
-        commands = module.render(os, settings).splitlines()
+        # Some standalone renderers include attachments. Emit only their
+        # definitions here so each binding stays inside its single port stanza.
+        definitions = getattr(module, "render_definitions", module.render)
+        commands = definitions(os, settings).splitlines()
         if os == "iosxe_sdwan" and "visibility" in settings:
             if not commands or commands[0] != "policy":
                 raise ConfigError("Expected managed flow visibility under policy")

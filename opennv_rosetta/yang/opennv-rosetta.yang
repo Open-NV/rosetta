@@ -625,6 +625,11 @@ module opennv-rosetta {
         leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
         leaf match-mode { type enumeration { enum match-any; enum match-all; } mandatory true; }
         leaf acl { type string; mandatory true; }
+        leaf sequence {
+          when "../../profile = 'eos'";
+          type uint32 { range "1..max"; }
+          description "Explicit EOS rule sequence.";
+        }
       }
       list policy-map {
         key "name";
@@ -635,6 +640,11 @@ module opennv-rosetta {
           leaf name { type string; }
           leaf action { type enumeration { enum nexthop; enum transmit; } mandatory true; }
           leaf value { type string; mandatory true; }
+          leaf sequence {
+            when "../../../profile = 'eos'";
+            type uint32 { range "1..max"; }
+            description "Explicit EOS rule sequence.";
+          }
         }
       }
       list interface {
@@ -975,6 +985,84 @@ module opennv-rosetta {
         }
       }
     }
+    container xr-mab {
+      presence "Cisco 8000 IOS XR MAB configuration is present.";
+      leaf profile {
+        type enumeration { enum iosxr; }
+        mandatory true;
+      }
+      leaf aaa-method {
+        type enumeration { enum radius; }
+        mandatory true;
+      }
+      list dot1x-profile {
+        key "name";
+        min-elements 1;
+        leaf name { type string { pattern "[A-Za-z][A-Za-z0-9_.-]{0,31}"; } }
+        leaf mab { type boolean; mandatory true; }
+        must "mab = 'true' and authenticator";
+        container authenticator {
+          presence "MAB authenticator settings are configured.";
+          leaf reauth-time { type uint32 { range "60..5184000"; } mandatory true; }
+          leaf mab-retry-time { type uint16 { range "60..300"; } mandatory true; }
+          leaf host-mode {
+            type enumeration { enum single-host; enum multi-auth; }
+            mandatory true;
+          }
+          leaf server-dead-action {
+            type enumeration { enum auth-retry; }
+            mandatory true;
+          }
+        }
+        leaf-list interface {
+          type string {
+            pattern "(GigabitEthernet|TenGigE|HundredGigE|FourHundredGigE)[0-9]+(/[0-9]+){3}";
+          }
+          min-elements 1;
+        }
+      }
+    }
+    container xr-mstp {
+      presence "IOS XR MSTP region, tree mappings and port controls.";
+      leaf profile {
+        type enumeration { enum iosxr; }
+        mandatory true;
+      }
+      list xr-mstp-instance {
+        key instance-name;
+        min-elements 1;
+        leaf instance-name { type string { length "1..25"; } }
+        leaf region-name { type string { length "1..32"; } }
+        leaf revision { type uint16; }
+        list mst-tree {
+          key "id";
+          leaf id { type uint16 { range "0..4094"; } }
+          leaf priority { type uint16 { range "0..61440"; } }
+          leaf vlan-command { type enumeration { enum vlan-id; enum vlan-ids; } }
+          list vlan-range {
+            key "first";
+            ordered-by user;
+            max-elements 4;
+            leaf first { type uint16 { range "1..4094"; } }
+            leaf last { type uint16 { range "1..4094"; } }
+            must "not(last) or last > first";
+          }
+          must "priority or vlan-range";
+          must "boolean(vlan-command) = boolean(vlan-range)";
+        }
+        list xr-mstp-port {
+          key interface-name;
+          min-elements 1;
+          leaf interface-name { type string { length "1..64"; } }
+          leaf portfast { type boolean; }
+          leaf bpduguard { type boolean; }
+          leaf root-guard { type boolean; }
+          leaf topology-change-guard { type boolean; }
+          must "../mst-tree or portfast = 'true' or root-guard = 'true' or topology-change-guard = 'true'";
+          must "not(bpduguard) or portfast = 'true'";
+        }
+      }
+    }
     container xr-services {
       presence "Explicit Layer 2 bindings to IOS XR Ethernet flow points.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
@@ -987,6 +1075,39 @@ module opennv-rosetta {
         leaf name { type identifier; mandatory true; }
         leaf neighbor { type string; }
         leaf pw-id { type uint32 { range "1..4294967295"; } }
+        container attachment-security {
+          presence "Explicit IOS XR bridge attachment security settings.";
+          container mac-limit {
+            presence "A learned MAC address limit is configured on this attachment.";
+            leaf maximum {
+              type uint32 { range "1..512000"; }
+              mandatory true;
+            }
+            leaf action {
+              type enumeration { enum flood; enum no-flood; enum shutdown; }
+            }
+            leaf notification {
+              type enumeration { enum both; enum none; enum trap; }
+            }
+          }
+          container dynamic-arp-inspection {
+            presence "Dynamic ARP inspection is enabled on this attachment.";
+            leaf logging { type boolean; }
+            container address-validation {
+              presence "Optional ARP source, destination, and IPv4 checks.";
+              leaf src-mac { type boolean; }
+              leaf dst-mac { type boolean; }
+              leaf ipv4 { type boolean; }
+              must "src-mac = 'true' or dst-mac = 'true' or ipv4 = 'true'";
+            }
+            must "logging = 'true' or address-validation";
+          }
+          container ip-source-guard {
+            presence "IP source guard is enabled on this attachment.";
+            leaf logging { type boolean; }
+            must "not(logging) or logging = 'true'";
+          }
+        }
       }
     }
     container xr-storm {

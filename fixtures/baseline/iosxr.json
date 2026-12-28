@@ -3810,7 +3810,36 @@
     "native_sha256": "48b938997ff1492c67cfc815a188a303b5be03d59d179b2dadb36cf78be0cead",
     "statements": 6,
     "syntax_sha256": "d3550eec316b7bc380e618225e71cffb1526e9c3b39d04c33bb6bf0a2521361c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-mstp": {
+          "profile": "iosxr",
+          "xr-mstp-instance": [
+            {
+              "instance-name": "LAB-MST",
+              "mst-tree": [
+                {
+                  "id": 1,
+                  "vlan-command": "vlan-ids",
+                  "vlan-range": [
+                    {
+                      "first": 100
+                    }
+                  ]
+                }
+              ],
+              "region-name": "LAB-REGION",
+              "revision": 1,
+              "xr-mstp-port": [
+                {
+                  "interface-name": "TenGigE0/0/0/0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-subinterface-dot1q": {
     "native_sha256": "fff1178ccfd570ea81fb065d7c132fa3bf6dd66448b93668b62a85dfc37ce002",

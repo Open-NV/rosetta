@@ -131,8 +131,10 @@ def validate(data):
         require(NAME.fullmatch(row["group"]) and NAME.fullmatch(row["name"]))
         if row["kind"] == "bridge":
             require("neighbor" not in row and "pw-id" not in row)
+            if "attachment-security" in row:
+                validate_attachment_security(row["attachment-security"])
             continue
-        require("neighbor" in row and "pw-id" in row)
+        require("neighbor" in row and "pw-id" in row and "attachment-security" not in row)
         try:
             peer = ipaddress.IPv4Address(row["neighbor"])
         except ValueError as exc:
@@ -147,6 +149,61 @@ def validate(data):
         circuits.add(circuit)
 
 
+def validate_attachment_security(data):
+    require(isinstance(data, dict) and data)
+    require(set(data) <= {"mac-limit", "dynamic-arp-inspection", "ip-source-guard"})
+    if "mac-limit" in data:
+        row = data["mac-limit"]
+        require(isinstance(row, dict) and set(row) <= {"maximum", "action", "notification"})
+        require(type(row.get("maximum")) is int and 1 <= row["maximum"] <= 512000)
+        require(row.get("action", "no-flood") in {"flood", "no-flood", "shutdown"})
+        require(row.get("notification", "none") in {"both", "none", "trap"})
+    if "dynamic-arp-inspection" in data:
+        row = data["dynamic-arp-inspection"]
+        require(isinstance(row, dict) and set(row) <= {"logging", "address-validation"})
+        require("logging" not in row or row["logging"] is True)
+        require("logging" in row or "address-validation" in row)
+        if "address-validation" in row:
+            checks = row["address-validation"]
+            require(
+                isinstance(checks, dict)
+                and set(checks) <= {"src-mac", "dst-mac", "ipv4"}
+                and checks
+                and all(value is True for value in checks.values())
+            )
+    if "ip-source-guard" in data:
+        row = data["ip-source-guard"]
+        require(isinstance(row, dict) and set(row) <= {"logging"})
+        require("logging" not in row or row["logging"] is True)
+
+
+def _attachment_security_lines(security):
+    output = []
+    if "mac-limit" in security:
+        limit = security["mac-limit"]
+        output.extend(["    mac", "     limit", f"      maximum {limit['maximum']}"])
+        if "action" in limit:
+            output.append(f"      action {limit['action']}")
+        if "notification" in limit:
+            output.append(f"      notification {limit['notification']}")
+    if "dynamic-arp-inspection" in security:
+        dai = security["dynamic-arp-inspection"]
+        output.append("    dynamic-arp-inspection")
+        if dai.get("logging"):
+            output.append("     logging")
+        if "address-validation" in dai:
+            output.append("     address-validation")
+            for check in ("src-mac", "dst-mac", "ipv4"):
+                if check in dai["address-validation"]:
+                    output.append(f"      {check}")
+    if "ip-source-guard" in security:
+        ipsg = security["ip-source-guard"]
+        output.append("    ip-source-guard")
+        if ipsg.get("logging"):
+            output.append("     logging")
+    return output
+
+
 class Projection:
     """The multicast handler dispatches the common l2vpn and bridge headings."""
 
@@ -155,6 +212,28 @@ class Projection:
         self.circuits = {}
         self.bridges = []
         self.group = None
+        self._pending_mac = set()
+
+    def _bridge(self, parents):
+        if (
+            len(parents) < 4
+            or parents[0] != "l2vpn"
+            or not parents[1].startswith("bridge group ")
+            or not parents[2].startswith("bridge-domain ")
+            or not parents[3].startswith("interface ")
+        ):
+            return None
+        group = parents[1][13:]
+        name = parents[2][14:]
+        interface = parents[3][10:]
+        for row in self.bridges:
+            if row["group"] == group and row["name"] == name and row["interface"] == interface:
+                return row
+        return None
+
+    @staticmethod
+    def _security(row):
+        return row.setdefault("attachment-security", {})
 
     def consume(self, statement):
         parents, line = statement.parents, statement.command
@@ -176,6 +255,74 @@ class Projection:
                 )
                 return True
             return False
+        bridge = self._bridge(parents)
+        if bridge is not None:
+            security = bridge.get("attachment-security", {})
+            base = parents[:4]
+            pending_key = (bridge["group"], bridge["name"], bridge["interface"])
+            if parents == base:
+                if line == "mac":
+                    require(pending_key not in self._pending_mac and "mac-limit" not in security)
+                    self._pending_mac.add(pending_key)
+                    return True
+                if line == "dynamic-arp-inspection":
+                    require("dynamic-arp-inspection" not in security)
+                    self._security(bridge)["dynamic-arp-inspection"] = {}
+                    return True
+                if line == "ip-source-guard":
+                    require("ip-source-guard" not in security)
+                    self._security(bridge)["ip-source-guard"] = {}
+                    return True
+            if parents == base + ("mac",):
+                if line == "limit":
+                    require(pending_key in self._pending_mac and "mac-limit" not in security)
+                    self._pending_mac.remove(pending_key)
+                    self._security(bridge)["mac-limit"] = {}
+                    return True
+            if parents == base + ("mac", "limit"):
+                limit = self._security(bridge).setdefault("mac-limit", {})
+                if match := re.fullmatch(r"maximum ([1-9][0-9]{0,5})", line):
+                    require("maximum" not in limit)
+                    limit["maximum"] = int(match[1])
+                    return True
+                if match := re.fullmatch(r"action (flood|no-flood|shutdown)", line):
+                    require("action" not in limit)
+                    limit["action"] = match[1]
+                    return True
+                if match := re.fullmatch(r"notification (both|none|trap)", line):
+                    require("notification" not in limit)
+                    limit["notification"] = match[1]
+                    return True
+                require(False)
+            if parents == base + ("dynamic-arp-inspection",):
+                dai = self._security(bridge).setdefault("dynamic-arp-inspection", {})
+                if line == "logging":
+                    require("logging" not in dai)
+                    dai["logging"] = True
+                    return True
+                if line == "address-validation":
+                    require("address-validation" not in dai)
+                    dai["address-validation"] = {}
+                    return True
+                require(False)
+            if parents == base + ("dynamic-arp-inspection", "address-validation"):
+                checks = (
+                    self._security(bridge)
+                    .setdefault("dynamic-arp-inspection", {})
+                    .setdefault("address-validation", {})
+                )
+                if line in {"src-mac", "dst-mac", "ipv4"}:
+                    require(line not in checks)
+                    checks[line] = True
+                    return True
+                require(False)
+            if parents == base + ("ip-source-guard",):
+                ipsg = self._security(bridge).setdefault("ip-source-guard", {})
+                if line == "logging":
+                    require("logging" not in ipsg)
+                    ipsg["logging"] = True
+                    return True
+                require(False)
         if len(parents) == 1 and line.startswith("xconnect group "):
             require(self.group is None)
             self.group = line
@@ -210,6 +357,7 @@ class Projection:
 
     def data(self):
         require(self.group is None)
+        require(not self._pending_mac)
         services = self.bridges + list(self.circuits.values())
         if services:
             return {"profile": "iosxr", "ethernet-service": services}
@@ -225,6 +373,8 @@ def render(profile, data):
         else:
             output.extend([f" xconnect group {row['group']}", f"  p2p {row['name']}"])
         output.append(f"   interface {row['interface']}")
+        if "attachment-security" in row:
+            output.extend(_attachment_security_lines(row["attachment-security"]))
         if "neighbor" in row:
             output.append(f"   neighbor {row['neighbor']} pw-id {row['pw-id']}")
     return "\n".join(output) + "\n"

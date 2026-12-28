@@ -79,7 +79,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | SNMP | V | V | C | V | V | V | V | V | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | P | C | P | P | P | ? | V | Records, exporters, caches, sampling, templates and direction |
 | sFlow | H | ? | ? | P | P | P | P | V | Collectors, polling, agent ID, ingress/egress and sample rates |
-| SPAN and ERSPAN | X | P | ? | P | P | P | P | P | Local, remote, tunnel session ID, filtering, truncation and replication |
+| SPAN and ERSPAN | X | P | H | P | P | P | P | P | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | V | C | P | P | P | P | V | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | V | C | P | V | P | ? | P | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | P | P | P | P | P | P | P | Counter width, refresh, clear, link transitions, rates and storms |
@@ -121,7 +121,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Private VLAN | X | P | ? | P | ? | P | ? | P | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | T | P | C | T | ? | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | P | C | V | ? | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP edge protection | V | P | C | V | P | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | T | C | T | V | P | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
@@ -129,10 +129,10 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | T | P | C | T | ? | P | P | ? | Sticky/static secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | P | C | P | ? | P | P | P | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| Port security | T | P | C | T | P | P | P | ? | Learned MAC limits, secure MAC, aging, violation actions and recovery |
+| 802.1X and MAB | P | P | C | P | H | P | P | P | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | T | P | ? | P | P | P | P | ? | Trust, rate limits, Option 82, bindings and persistence |
-| ARP inspection and IP source guard | V | P | ? | P | ? | P | P | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
+| ARP inspection and IP source guard | V | P | ? | P | P | P | P | ? | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | P | ? | P | ? | P | ? | P | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
 
 ## IP

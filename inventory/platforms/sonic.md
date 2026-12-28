@@ -115,7 +115,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
-| Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Strict 3](../../fixtures/research/sonic.json#L780) | Sticky/static secure MAC, aging, violation actions and recovery |
+| Port security | P | [local-readback 283](#source-283) · [local-readback 288](#source-288) · [local-readback 289](#source-289) | — | [Strict 3](../../fixtures/research/sonic.json#L780) | Learned MAC limits, secure MAC, aging, violation actions and recovery |
 | 802.1X and MAB | P | [local-mismatch 399](#source-399) · [local-readback 400](#source-400) | — | [Strict 4](../../fixtures/research/sonic.json#L1340) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | P | [caveat 496](#source-496) | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | P | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
@@ -153,7 +153,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | — | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Inspect 1](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 3](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | ? | [caveat 485](#source-485) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | — | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -1682,3 +1682,9 @@ The pinned YANG index did not establish a DHCP snooping CONFIG_DB table. The lin
 **caveat** · [Netberg Aurora 721 sonic-broadcom-202311.n0](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/)
 
 The vendor lists MAC qualifiers for L3 and L3V6. Both CONFIG_DB tables remain unverified in the pinned community index. Test ASIC capabilities and packet counters separately.
+
+### Source 542
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 packaged FRR](../../fixtures/captures/sonic/rip/vtysh.json)
+
+The bundled vtysh dry run accepted ten RIPv2 and RIPng inputs and rejected four deliberate errors. Both executables exist with packaged daemon settings off. No CONFIG_DB input, running daemon or route exchange test.

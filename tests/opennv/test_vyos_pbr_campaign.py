@@ -231,3 +231,37 @@ def test_runner_mode_is_literal_and_uses_one_isolated_port():
     assert "    pbr)" in run and "lab/vyos/pbr/validate.py" in run
     assert "igp multicast discovery wan links access pbr" in expect
     assert 'set readback_start "ROSETTA_[string toupper $phase]_READBACK_START"' in expect
+
+
+@pytest.mark.parametrize(
+    "change", ["none", "missing-ipv4", "missing-ipv6", "missing-mac", "extra-parent", "other-port"]
+)
+def test_bare_eth0_replaced_only_by_both_addresses_with_unchanged_identity(tmp_path, change):
+    scratch, capture = tmp_path / "scratch", tmp_path / "capture"
+    scratch.mkdir()
+    lines = candidate().splitlines()
+    initial, marker, final = raw_readback(lines).partition("ROSETTA_PBR_READBACK_START")
+    bare = "set interfaces ethernet eth0\n"
+    final = final.replace(bare, "")
+    if change == "missing-ipv4":
+        final = final.replace(lines[0] + "\n", "")
+    elif change == "missing-ipv6":
+        final = final.replace(lines[1] + "\n", "")
+    elif change == "missing-mac":
+        final = final.replace("set interfaces ethernet eth0 hw-id '02:00:00:00:00:01'\n", "")
+    elif change == "extra-parent":
+        final = final.replace(lines[0], bare + bare + lines[0])
+    elif change == "other-port":
+        final = final.replace(lines[0], lines[0].replace("eth0", "eth1"))
+    (scratch / "pbr.set").write_text(candidate())
+    (scratch / "pbr.raw.txt").write_text(initial + marker + final)
+    result = sanitize(scratch, capture)
+    if change == "none":
+        assert result.returncode == 0, result.stderr
+        assert json.loads((capture / "provenance.json").read_text())[
+            "bare_ethernet_parent_replaced_by_addresses"
+        ]
+        assert (capture / "running-readback.set").read_text() == candidate()
+    else:
+        assert result.returncode != 0
+        assert not capture.exists()

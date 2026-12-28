@@ -162,3 +162,60 @@ def test_mutated_data_and_profile_mismatch_fail_closed():
 def test_vyos_unmodeled_action_fails_closed():
     with pytest.raises(ConfigError):
         collect("vyos", VYOS + "set policy route LAB rule 10 set vrf default\n")
+
+
+@pytest.mark.parametrize("number", ["0", "-1", "01", "4294967296", "1.0", "10" * 12])
+@pytest.mark.parametrize("command", ["class LAB-PBR-CLASS", "match ip access-group"])
+def test_eos_rejects_malformed_or_out_of_range_numbers(number, command):
+    from opennv_rosetta import parse
+
+    with pytest.raises(ConfigError):
+        parse("eos", EOS.replace("   " + command, "   " + number + " " + command))
+
+
+@pytest.mark.parametrize("number", [True, False, 0, None, "1", 2**32, -1, 1.0])
+@pytest.mark.parametrize("classifier", [True, False])
+def test_eos_rejects_malformed_sequence_data(number, classifier):
+    data = collect("eos", EOS)
+    row = data["class-map"][0] if classifier else data["policy-map"][0]["class"][0]
+    row["sequence"] = number
+    with pytest.raises(ConfigError):
+        validate(data)
+
+
+@pytest.mark.parametrize("classifier", [True, False])
+def test_xr_cannot_borrow_eos_sequences(classifier):
+    data = collect("iosxr", XR)
+    row = data["class-map"][0] if classifier else data["policy-map"][0]["class"][0]
+    row["sequence"] = 10
+    with pytest.raises(ConfigError):
+        validate(data)
+
+
+@pytest.mark.parametrize(
+    "first,second,valid",
+    [
+        ("1 ", "4294967295 ", True),
+        ("20 ", "", True),
+        ("", "11 ", True),
+        ("", "10 ", False),
+        ("21 ", "20 ", False),
+        ("10 ", "10 ", False),
+        ("4294967290 ", "", False),
+    ],
+)
+def test_policy_sequence_order_with_implicit_increment(first, second, valid):
+    text = (
+        EOS.replace("   match ip", "   4294967295 match ip")
+        .replace("   class LAB-PBR-CLASS", f"   {first}class LAB-PBR-CLASS")
+        .replace(
+            "interface Ethernet1",
+            f"   {second}class class-default\n      set nexthop 192.0.2.3\ninterface Ethernet1",
+        )
+    )
+    if valid:
+        data = collect("eos", text)
+        assert render("eos", data) in text
+    else:
+        with pytest.raises(ConfigError):
+            collect("eos", text)

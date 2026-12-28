@@ -1,0 +1,101 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "date_utc": "2026-12-28",
+  "runner_commit": "961c191098f00256e145c6a7166957393ee3ee9e",
+  "evidence": "local-readback",
+  "planned_input": "lab/c8000v/ethernet.cfg",
+  "method": "A sanitized capture passed the fixed Ethernet replay verifier. Probe outcomes are recorded as confirmed or rejected, and only selected running-config lines were retained.",
+  "probe_outcomes": {
+    "urpf": "confirmed",
+    "mpls": "rejected",
+    "ldp": "rejected"
+  },
+  "commands": [
+    {
+      "command": "configure terminal",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "hostname ROSETTA-C8000V",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "interface Loopback102",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "description LAB-MPLS-LDP-ID",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "ip address 198.51.100.102 255.255.255.255",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "no shutdown",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "exit",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "interface GigabitEthernet1",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "description LAB-MPLS-URPF-DOCUMENTATION-LINK",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "ip address 192.0.2.0 255.255.255.254",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "no shutdown",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "ip verify unicast source reachable-via rx",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "exit",
+      "confirmation": "IOS XE prompt after input"
+    },
+    {
+      "command": "end",
+      "confirmation": "IOS XE prompt after input"
+    }
+  ],
+  "readback": {
+    "command": "show running-config",
+    "outcome": "matched-projection",
+    "verified_lines": [
+      "hostname ROSETTA-C8000V",
+      "interface Loopback102",
+      " description LAB-MPLS-LDP-ID",
+      " ip address 198.51.100.102 255.255.255.255",
+      "interface GigabitEthernet1",
+      " description LAB-MPLS-URPF-DOCUMENTATION-LINK",
+      " ip address 192.0.2.0 255.255.255.254",
+      " ip verify unicast source reachable-via rx"
+    ],
+    "full_candidate_comparison": "different",
+    "outside_projection": [
+      "interface Loopback102 / no shutdown",
+      "interface GigabitEthernet1 / no shutdown"
+    ]
+  },
+  "limitations": "The projection omits explicit no shutdown commands and any optional command reported rejected. No link, forwarding, route exchange, MPLS/LDP operation, saved configuration, or restart was verified.",
+  "filtered_artifact_sha256": "0a1dad4d580b3cd073f5a894402d69d5bd9edd1848286be8a55801b76c8c6c60",
+  "routing_exchange_verified": false,
+  "controller_delivery_verified": false,
+  "saved_configuration_verified": false,
+  "forwarding_verified": false
+}

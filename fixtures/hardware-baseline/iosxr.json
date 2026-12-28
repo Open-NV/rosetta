@@ -23,6 +23,226 @@
       }
     }
   },
+  "iosxr-8000-mab-multi-auth": {
+    "native_sha256": "1d880d780c265d7a85151323347ba24fa4551e4db281b21992dc6de0457cd7ec",
+    "statements": 10,
+    "syntax_sha256": "f44b7c2c59cc1d55cb316947c1fc4e8109ef198c488a5d439bd61858e898f057",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/2"
+              },
+              "name": "HundredGigE0/0/0/2"
+            }
+          ]
+        },
+        "xr-mab": {
+          "aaa-method": "radius",
+          "dot1x-profile": [
+            {
+              "authenticator": {
+                "host-mode": "multi-auth",
+                "mab-retry-time": 60,
+                "reauth-time": 3600,
+                "server-dead-action": "auth-retry"
+              },
+              "interface": [
+                "HundredGigE0/0/0/2"
+              ],
+              "mab": true,
+              "name": "MULTI-MAB"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-8000-mab-single-host": {
+    "native_sha256": "33d0c5c2bc38f55f4ddea938613c25c9891e5eea35fc2109ebfc52f494ff19c9",
+    "statements": 10,
+    "syntax_sha256": "874fa5cb0bec9865e5bbc5c90642538071cb6395bacb10235b359ade1ea376a6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/2"
+              },
+              "name": "HundredGigE0/0/0/2"
+            }
+          ]
+        },
+        "xr-mab": {
+          "aaa-method": "radius",
+          "dot1x-profile": [
+            {
+              "authenticator": {
+                "host-mode": "single-host",
+                "mab-retry-time": 60,
+                "reauth-time": 3600,
+                "server-dead-action": "auth-retry"
+              },
+              "interface": [
+                "HundredGigE0/0/0/2"
+              ],
+              "mab": true,
+              "name": "LAB-MAB"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-8000-mab-single-host-reauth": {
+    "native_sha256": "5f745cf90a2a000f153ee56033ef2e6dfb71fa90a1c6852928bb198f7e87a84b",
+    "statements": 10,
+    "syntax_sha256": "40e8c14ee885b16ad0cee9691ef9f5c61874695346f112db3ef308ea33e28f66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/2"
+              },
+              "name": "HundredGigE0/0/0/2"
+            }
+          ]
+        },
+        "xr-mab": {
+          "aaa-method": "radius",
+          "dot1x-profile": [
+            {
+              "authenticator": {
+                "host-mode": "single-host",
+                "mab-retry-time": 60,
+                "reauth-time": 60,
+                "server-dead-action": "auth-retry"
+              },
+              "interface": [
+                "HundredGigE0/0/0/2"
+              ],
+              "mab": true,
+              "name": "SHORT-MAB"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-8000-mstp-edge-bpduguard": {
+    "native_sha256": "8166fc49da162ec3f590d5f148e2694400e401acf1902581a02a66f5d43ed1d8",
+    "statements": 4,
+    "syntax_sha256": "e2ba1f49d8998af34578d36415a5a5525f50c637df27d9f0c3e8bc2d45a20572",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-mstp": {
+          "profile": "iosxr",
+          "xr-mstp-instance": [
+            {
+              "instance-name": "EDGE-LAB",
+              "xr-mstp-port": [
+                {
+                  "bpduguard": true,
+                  "interface-name": "HundredGigE0/0/0/2",
+                  "portfast": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-8000-mstp-edge-bpduguard-root": {
+    "native_sha256": "3e7abe4c4cc6bce3f1b3c33ce59cd1b70c906e646709c7ae524cdaf5c1f24aef",
+    "statements": 4,
+    "syntax_sha256": "7a7ae385dac8815551875595b5fead2badd845c576d0d20040afd8c38409d65a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-mstp": {
+          "profile": "iosxr",
+          "xr-mstp-instance": [
+            {
+              "instance-name": "EDGE-LAB",
+              "xr-mstp-port": [
+                {
+                  "interface-name": "HundredGigE0/0/0/2",
+                  "root-guard": true,
+                  "topology-change-guard": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-8000-mstp-ethernet-region": {
+    "native_sha256": "a8688f129426084155598b5fcf873ffd39d68908f706f02a8330b6446171405c",
+    "statements": 13,
+    "syntax_sha256": "9ab3eb55112548a0354f70d007ff88fe91d8f85a7ca397f3aff1fab88cb73296",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-mstp": {
+          "profile": "iosxr",
+          "xr-mstp-instance": [
+            {
+              "instance-name": "LAB-MST",
+              "mst-tree": [
+                {
+                  "id": 0,
+                  "priority": 28672
+                },
+                {
+                  "id": 11,
+                  "priority": 8192,
+                  "vlan-command": "vlan-id",
+                  "vlan-range": [
+                    {
+                      "first": 101,
+                      "last": 105
+                    },
+                    {
+                      "first": 111
+                    }
+                  ]
+                },
+                {
+                  "id": 12,
+                  "vlan-command": "vlan-id",
+                  "vlan-range": [
+                    {
+                      "first": 120,
+                      "last": 122
+                    }
+                  ]
+                }
+              ],
+              "region-name": "WEST",
+              "revision": 1,
+              "xr-mstp-port": [
+                {
+                  "interface-name": "Bundle-Ether10"
+                },
+                {
+                  "interface-name": "HundredGigE0/0/0/3",
+                  "root-guard": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-8000-single-down-delay": {
     "native_sha256": "9a61c4fc9b28b6e252f908972f4498933b4b0efa9f1fad992167636dea6f0bf0",
     "statements": 2,
@@ -51,6 +271,136 @@
     "statements": 1,
     "syntax_sha256": "6676ceaf8330889bc7289cc2cdce13b8daad0429c60e0192ff5e4da3089c6941",
     "typed": null
+  },
+  "iosxr-asr9k-dai-ipsg": {
+    "native_sha256": "8121792b72c7f8d8147eeadb5726a7d1c42b603ee809c50284d0f623fc632253",
+    "statements": 14,
+    "syntax_sha256": "56dc8e83e6acb7f2b070a0523d14186a13913fc7e4e626858ee4fb869b6d6a11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "dynamic-arp-inspection": {
+                  "address-validation": {
+                    "dst-mac": true,
+                    "ipv4": true,
+                    "src-mac": true
+                  },
+                  "logging": true
+                },
+                "ip-source-guard": {
+                  "logging": true
+                }
+              },
+              "group": "LAB-SECURITY",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-dai-ipsg-arp-only": {
+    "native_sha256": "dd6fac3947462e5d79be2e7487eecd1fde8a4ce4292f6d146ffc2364cc760304",
+    "statements": 12,
+    "syntax_sha256": "5721e1dd42cf353952821f631d2f886cd9dace4174da03f83bd0c9e737aca07d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "dynamic-arp-inspection": {
+                  "address-validation": {
+                    "dst-mac": true,
+                    "ipv4": true,
+                    "src-mac": true
+                  },
+                  "logging": true
+                }
+              },
+              "group": "LAB-SECURITY",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-dai-ipsg-source-only": {
+    "native_sha256": "de0eaff5480168c44a6f9e59b1e05fe52bceb8f7a27a271a974e40ee7e8a10af",
+    "statements": 8,
+    "syntax_sha256": "3c37b724923dcc837cf7ed32dead65d4d46cbaca61d3b7b5d633274f9fcea3a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "ip-source-guard": {
+                  "logging": true
+                }
+              },
+              "group": "LAB-SECURITY",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-asr9k-dscp-thresholds": {
     "native_sha256": "5ab15967dcdfe33de141fdae52583f62011f17833c07c3e1a7033ffeb289bfb0",
@@ -102,6 +452,129 @@
               "name": "TenGigE0/0/0/2"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-port-mac-limit": {
+    "native_sha256": "50ffa778217c23cb5ae28aed61fba1a29a9b3773ad33d9294685e425ee640e8b",
+    "statements": 11,
+    "syntax_sha256": "cfb45f4d6825bc54b125317cf01822aac957e2a4d98ac8455e6b48b6a0dad9df",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "mac-limit": {
+                  "action": "no-flood",
+                  "maximum": 32,
+                  "notification": "none"
+                }
+              },
+              "group": "LAB-EDGE",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-port-mac-limit-flood-trap": {
+    "native_sha256": "4bf318d1ac07b08d8d0e36d38e121de39521784d348f42aa10e6f37575c5d299",
+    "statements": 11,
+    "syntax_sha256": "4ce969910b0b200cbde7c836bbc0854434184fd490c3b55a44f2556d4a3613d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "mac-limit": {
+                  "action": "flood",
+                  "maximum": 16,
+                  "notification": "trap"
+                }
+              },
+              "group": "LAB-EDGE",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-asr9k-port-mac-limit-shutdown": {
+    "native_sha256": "0249178f35350d614830a23218dd8de621e5e9bd5d373930eec9fe5c769ea523",
+    "statements": 11,
+    "syntax_sha256": "8af29c0ca3922bdab14a5cf71236895a811b38114f666dec1f97b587bf44d907",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1.100",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-id": 100
+                }
+              },
+              "name": "HundredGigE0/0/0/1.100"
+            }
+          ]
+        },
+        "xr-services": {
+          "ethernet-service": [
+            {
+              "attachment-security": {
+                "mac-limit": {
+                  "action": "shutdown",
+                  "maximum": 8,
+                  "notification": "both"
+                }
+              },
+              "group": "LAB-EDGE",
+              "interface": "HundredGigE0/0/0/1.100",
+              "kind": "bridge",
+              "name": "CLIENTS"
+            }
+          ],
+          "profile": "iosxr"
         }
       }
     }

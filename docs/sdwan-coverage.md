@@ -19,3 +19,23 @@ No BGP route-reflector-client fixture is included. Cisco's [cEdge qualified BGP 
 ## Multicast snooping
 
 No cEdge snooping fixture is included. The [multicast overlay guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html) documents multicast roles and platform-specific behavior. For example, Cisco notes that Cisco 1000 Series ISR devices can flood multicast within a VLAN when IGMP snooping is enabled and no local receivers exist. This hardware behavior does not supply a persistent cEdge snooping configuration example.
+
+## Interface monitoring on industrial routers
+
+The [Cisco Catalyst SD-WAN integrations guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/integrations/integrations-guide.pdf#page=8)
+describes a Cyber Vision workflow. In a configuration group the operator
+selects the monitored interfaces under **Other** and **Cyber Vision**.
+Manager supplies a monitoring session. The guide also lists VLAN 2340 for
+Layer 2 monitoring. Check for an existing VLAN or session conflict before
+previewing the change.
+
+The platform table lists the IR1101, selected IR1800 models and the IR8340.
+Only the IR8340 entry covers simultaneous Layer 2 and Layer 3 monitoring.
+The table specifies different minimum controller releases. Check the exact
+device, Manager and sensor combination. Use synthetic traffic in an
+isolated lab. Record the redacted preview, attachment result, running
+session, sensor counters, detachment and restored state.
+
+The guide does not give the generated session commands. The inventory leaves
+the native sample open. Generic SPAN, ERSPAN and arbitrary autonomous XE
+monitor commands still need their own managed-mode references.

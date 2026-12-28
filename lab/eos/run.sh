@@ -26,6 +26,7 @@ Commands:
   rip-peer check isolated RIPv2 advertisement, learning and withdrawal
   campaign-stp test spanning-tree controls and Ethernet interface naming
   campaign-link-storm test tracking readback and broadcast / unknown unicast limits
+  campaign-pbr-numbered test explicit class and match sequences on routed Ethernet
   campaign-pbr    test IPv4 and IPv6 PBR on separate routed ports and ICMP redirects
   campaign-access test sFlow, MAC ACL, port security and 802.1X readbacks
   campaign-link-retry test routed strict uRPF, short track name, 100M and activated LDP
@@ -213,10 +214,12 @@ run_configuration() {
       return "$campaign_status"
     fi
   fi
-  if [[ "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-access' ]]; then
+  if [[ "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' ]]; then
     local variant="${mode#campaign-}"
     local campaign_log="$CACHE_ROOT/$variant-session.log"
-    run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" "eos-${variant}-v1" || return $?
+    local plan="eos-${variant}-v1"
+    if [[ "$mode" == 'campaign-pbr' ]]; then plan="eos-pbr-v2"; fi
+    run_bounded 600 "$campaign_log" python3 "$SCRIPT_DIR/campaign/run.py" "$cid" "$plan" || return $?
     echo "EOS $variant CLI readbacks matched."
     return 0
   fi
@@ -307,7 +310,7 @@ run_configuration() {
 
 start_container() {
   local mode="${1:-baseline}"
-  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]] || {
+  [[ "$mode" == 'baseline' || "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]] || {
     echo 'Unknown cEOS run mode.' >&2; exit 2;
   }
   need_cmd docker
@@ -330,7 +333,7 @@ start_container() {
   chmod 700 "$CACHE_ROOT" "$CAPTURE_DIR"
   local -a device_args=()
   local init_script='mount -t cgroup2 -o nsdelegate none /sys/fs/cgroup || exit 1; exec /sbin/init "$@"'
-  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
+  if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
     device_args+=(--device=/dev/net/tun:/dev/net/tun:rw)
     # Only the private guest network namespace needs IP stack sysctls.
     # Keep the enclosing /proc/sys mount read-only and fail on setup errors.
@@ -372,7 +375,7 @@ exec /sbin/init "$@"'
   local campaign_env=()
   if [[ "$mode" == 'campaign' ]]; then
     campaign_env+=(--env ROSETTA_EOS_CAMPAIGN=1)
-  elif [[ "$mode" == 'campaign-pbr' || "$mode" == 'campaign-access' ]]; then
+  elif [[ "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' ]]; then
     campaign_env+=(--env ROSETTA_EOS_ACCESS=1)
   elif [[ "$mode" == "campaign-switch" || "$mode" == "campaign-targets" ]]; then
     campaign_env+=(--env ROSETTA_EOS_SWITCH=1)
@@ -435,7 +438,7 @@ exec /sbin/init "$@"'
       fi
       exit 1
     fi
-    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
+    if [[ "$mode" == 'routing' || "$mode" == 'peer' || "$mode" == 'campaign' || "$mode" == 'campaign-routing' || "$mode" == 'campaign-multicast' || "$mode" == 'campaign-services' || "$mode" == 'campaign-compat' || "$mode" == 'campaign-wan' || "$mode" == 'campaign-stp' || "$mode" == 'campaign-link' || "$mode" == 'campaign-link-retry' || "$mode" == 'campaign-link-storm' || "$mode" == 'campaign-pbr' || "$mode" == 'campaign-pbr-numbered' || "$mode" == 'campaign-access' || "$mode" == 'rip-peer' || "$mode" == 'campaign-switch' || "$mode" == 'campaign-targets' || "$mode" == 'policy' ]]; then
       if run_bounded 25 /dev/null docker exec "$OWNED_CID" Cli -p 15 -c 'show version' >/dev/null 2>&1; then
         ready=1
         break
@@ -471,6 +474,7 @@ case "$command_name" in
   peer) start_container peer ;;
   policy) start_container policy ;;
   campaign) start_container campaign ;;
+  campaign-pbr-numbered) start_container campaign-pbr-numbered ;;
   campaign-pbr) start_container campaign-pbr ;;
   campaign-access) start_container campaign-access ;;
   campaign-routing) start_container campaign-routing ;;

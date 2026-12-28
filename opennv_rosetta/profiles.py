@@ -21,6 +21,8 @@ from . import (
     sonic_storm,
     vyos_bridge_filter,
     vyos_vpn,
+    xr_mab,
+    xr_mstp,
     xr_services,
     xr_storm,
 )
@@ -46,6 +48,8 @@ FEATURES = {
     "multicast": multicast,
     "vyos-bridge-filter": vyos_bridge_filter,
     "vyos-vpn": vyos_vpn,
+    "xr-mab": xr_mab,
+    "xr-mstp": xr_mstp,
     "xr-services": xr_services,
     "xr-storm": xr_storm,
     "multi-chassis": multichassis,
@@ -71,7 +75,7 @@ def validate(device):
 
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
-EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export")
+EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export", "xr-mab")
 
 
 def embedded(profile, device):

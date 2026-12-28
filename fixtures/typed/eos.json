@@ -2523,6 +2523,494 @@
     }
   },
   {
+    "id": "pbr-ipv4-input",
+    "native": "ip routing\nip access-list PBRA4\n   10 permit ip 198.51.100.0/24 any\nclass-map type pbr match-any PBRC4\n   match ip access-group PBRA4\npolicy-map type pbr PBRP4\n   class PBRC4\n      set nexthop 192.0.2.2\ninterface Ethernet2\n   no switchport\n   ip address 192.0.2.1/30\n   service-policy type pbr input PBRP4\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC4",
+              "match-mode": "match-any",
+              "family": "ipv4",
+              "acl": "PBRA4"
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP4",
+              "class": [
+                {
+                  "name": "PBRC4",
+                  "action": "nexthop",
+                  "value": "192.0.2.2"
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "policy": "PBRP4"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "PBRA4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ip",
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "config": {
+                "name": "Ethernet2",
+                "routed": true,
+                "address": [
+                  "192.0.2.1/30"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-auto",
+    "native": "ip routing\nip access-list PBRA4\n   10 permit ip 198.51.100.0/24 any\nclass-map type pbr match-any PBRC4\n   10 match ip access-group PBRA4\npolicy-map type pbr PBRP4\n   10 class PBRC4\n      set nexthop 192.0.2.2\ninterface Ethernet2\n   no switchport\n   ip address 192.0.2.1/30\n   service-policy type pbr input PBRP4\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC4",
+              "match-mode": "match-any",
+              "family": "ipv4",
+              "acl": "PBRA4",
+              "sequence": 10
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP4",
+              "class": [
+                {
+                  "name": "PBRC4",
+                  "action": "nexthop",
+                  "value": "192.0.2.2",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "policy": "PBRP4"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "PBRA4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ip",
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "config": {
+                "name": "Ethernet2",
+                "routed": true,
+                "address": [
+                  "192.0.2.1/30"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-explicit",
+    "native": "ip routing\nip access-list PBRA4\n   10 permit ip 198.51.100.0/24 any\nclass-map type pbr match-any PBRC4\n   20 match ip access-group PBRA4\npolicy-map type pbr PBRP4\n   30 class PBRC4\n      set nexthop 192.0.2.2\ninterface Ethernet2\n   no switchport\n   ip address 192.0.2.1/30\n   service-policy type pbr input PBRP4\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC4",
+              "match-mode": "match-any",
+              "family": "ipv4",
+              "acl": "PBRA4",
+              "sequence": 20
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP4",
+              "class": [
+                {
+                  "name": "PBRC4",
+                  "action": "nexthop",
+                  "value": "192.0.2.2",
+                  "sequence": 30
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "policy": "PBRP4"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv4",
+              "name": "PBRA4",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ip",
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet2",
+              "config": {
+                "name": "Ethernet2",
+                "routed": true,
+                "address": [
+                  "192.0.2.1/30"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-input",
+    "native": "ipv6 unicast-routing\nipv6 access-list PBRA6\n   10 permit ipv6 2001:db8:123::/64 any\nclass-map type pbr match-any PBRC6\n   match ipv6 access-group PBRA6\npolicy-map type pbr PBRP6\n   class PBRC6\n      set nexthop 2001:db8:aa::2\ninterface Ethernet3\n   no switchport\n   ipv6 address 2001:db8:aa::1/64\n   service-policy type pbr input PBRP6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC6",
+              "match-mode": "match-any",
+              "family": "ipv6",
+              "acl": "PBRA6"
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP6",
+              "class": [
+                {
+                  "name": "PBRC6",
+                  "action": "nexthop",
+                  "value": "2001:db8:aa::2"
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "policy": "PBRP6"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "PBRA6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:123::/64"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "config": {
+                "name": "Ethernet3",
+                "routed": true,
+                "address": [
+                  "2001:db8:aa::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-auto",
+    "native": "ipv6 unicast-routing\nipv6 access-list PBRA6\n   10 permit ipv6 2001:db8:123::/64 any\nclass-map type pbr match-any PBRC6\n   10 match ipv6 access-group PBRA6\npolicy-map type pbr PBRP6\n   10 class PBRC6\n      set nexthop 2001:db8:aa::2\ninterface Ethernet3\n   no switchport\n   ipv6 address 2001:db8:aa::1/64\n   service-policy type pbr input PBRP6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC6",
+              "match-mode": "match-any",
+              "family": "ipv6",
+              "acl": "PBRA6",
+              "sequence": 10
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP6",
+              "class": [
+                {
+                  "name": "PBRC6",
+                  "action": "nexthop",
+                  "value": "2001:db8:aa::2",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "policy": "PBRP6"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "PBRA6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:123::/64"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "config": {
+                "name": "Ethernet3",
+                "routed": true,
+                "address": [
+                  "2001:db8:aa::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-explicit",
+    "native": "ipv6 unicast-routing\nipv6 access-list PBRA6\n   10 permit ipv6 2001:db8:123::/64 any\nclass-map type pbr match-any PBRC6\n   20 match ipv6 access-group PBRA6\npolicy-map type pbr PBRP6\n   30 class PBRC6\n      set nexthop 2001:db8:aa::2\ninterface Ethernet3\n   no switchport\n   ipv6 address 2001:db8:aa::1/64\n   service-policy type pbr input PBRP6\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "eos",
+          "class-map": [
+            {
+              "name": "PBRC6",
+              "match-mode": "match-any",
+              "family": "ipv6",
+              "acl": "PBRA6",
+              "sequence": 20
+            }
+          ],
+          "policy-map": [
+            {
+              "name": "PBRP6",
+              "class": [
+                {
+                  "name": "PBRC6",
+                  "action": "nexthop",
+                  "value": "2001:db8:aa::2",
+                  "sequence": 30
+                }
+              ]
+            }
+          ],
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "policy": "PBRP6"
+            }
+          ]
+        },
+        "access-lists": {
+          "cli-acl": [
+            {
+              "platform": "eos",
+              "type": "extended",
+              "family": "ipv6",
+              "name": "PBRA6",
+              "access-entry": [
+                {
+                  "position": 1,
+                  "sequence": 10,
+                  "action": "permit",
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:123::/64"
+                  },
+                  "destination": {
+                    "any": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "config": {
+                "name": "Ethernet3",
+                "routed": true,
+                "address": [
+                  "2001:db8:aa::1/64"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "l3vpn-ipv4-symmetric",
     "native": "vrf instance OFFICE\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n  route-target import vpn-ipv4 64512:10\n  route-target export vpn-ipv4 64512:10\n",
     "expected": {

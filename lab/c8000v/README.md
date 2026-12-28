@@ -159,3 +159,12 @@ confirmed feature and exclude rejected ones. Replay a filtered artifact with
 `python -m lab.c8000v.replay_ethernet PATH`. The readback omits both
 `no shutdown` settings and returns the selected lines in a fixed order.
 Physical link state, forwarding, label exchange and uRPF drops require a peer.
+
+[Trial 9 on 17.18.5](../../fixtures/captures/iosxe/c8000v-trial-9/result.json)
+recorded 14 confirmed inputs and two explicit rejections. Strict IPv4 uRPF
+matched under GigabitEthernet1. Interface MPLS and the LDP router identifier
+were rejected and absent from their designated scopes. The eight selected
+lines matched the filtered model after those exclusions and the two
+administrative state omissions. The full requested candidate differs from
+the readback. The [replay test](../../tests/opennv/test_c8000v_ethernet_readback.py)
+reconstructs the approved artifact and checks its digest and model.

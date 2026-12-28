@@ -279,6 +279,17 @@ def main() -> int:
                 )
                 return 1
             observed[canonical] = line.strip()
+    # A populated VyOS node replaces its bare boot declaration. Require
+    # both exact candidate addresses and the complete scoped readback first.
+    bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
+    populated = (
+        phase == "pbr"
+        and bare_eth0 in boot_defaults
+        and observed.keys() == allowed.keys()
+        and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed) == 2
+    )
+    if populated:
+        boot_defaults.remove(bare_eth0)
     if boot_defaults:
         print("The boot interface identity changed.", file=sys.stderr)
         return 1
@@ -358,6 +369,7 @@ def main() -> int:
                 "readback_scope": "dual-stack source-prefix PBR attached only to eth0, exact candidate statements",
                 "traffic_generated": False,
                 "routing_tables_created": False,
+                "bare_ethernet_parent_replaced_by_addresses": populated,
                 "pbr_forwarding_asserted": False,
                 "next_hop_reachability_asserted": False,
             }

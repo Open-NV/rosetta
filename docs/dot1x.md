@@ -15,3 +15,24 @@ The extension does not define RADIUS server addresses, keys, AAA method lists, E
 - [Arista EOS 4.37.1F control-plane security guide](https://www.arista.com/en/um-eos/eos-control-plane-security) documents global system control, PAE and port control, RADIUS use, and per-interface MAC-based authentication.
 
 The API accepts parsed global lines through `global_command(profile, line, system)`, interface children through `consume(profile, name, command, config)`, then validates the system object and the complete list of interface entries with `validate(system, interfaces)`. `global_lines` returns newline-terminated global CLI. `lines` returns newline-terminated interface children without an `interface` header.
+
+## Cisco 8000 IOS XR standalone MAB
+
+The separate `xr-mab` model records the default RADIUS method, profile name,
+authenticator controls and physical Ethernet bindings. The
+[hardware examples](../fixtures/hardware/iosxr.json) use single-host and
+multi-auth modes. Multi-auth availability depends on the line card and
+release in the [Cisco 8000 authentication guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html).
+These examples cover standalone MAB. Fallback from 802.1X remains outside
+the projection.
+
+Both timers are explicit. The [command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/m-802-1-x-and-port-control-commands.html)
+gives a reauthentication interval of 60 through 5184000 seconds and a
+MAB retry interval of 60 through 300 seconds. The selected server outage
+action is `auth-retry`. Test previously authorized and new clients separately
+during a RADIUS outage. Verify the effect of restoration and retry timing.
+
+A missing RADIUS server is a dependency warning. A server definition in
+the input clears that warning only. The access-policy review remains open
+until reachability, identities, authorization and traffic have been
+verified on the selected hardware. No server keys are stored in the examples.

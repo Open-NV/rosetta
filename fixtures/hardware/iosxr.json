@@ -169,5 +169,113 @@
     "native": "interface HundredGigE0/0/0/4\n carrier-delay down 10\n",
     "scope": "Cisco 8000 IOS XR physical Ethernet under controlled link interruptions.",
     "verification": "Check the retained setting, obtain the effective up timer independently, and compare transitions with timestamped logs."
+  },
+  {
+    "id": "iosxr-asr9k-port-mac-limit",
+    "feature": "Port security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "An access bridge port limits learned addresses to 32. This tests the limit action on an attachment circuit. Verify the service and line-card limits first. Sticky secure MAC support is outside this example.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-EDGE\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    mac\n     limit\n      maximum 32\n      action no-flood\n      notification none\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "On a disposable link learn 32 distinct sources, then offer a 33rd. Inspect the learned count, unknown-unicast flooding and interface state. Confirm recovery after aging and rollback."
+  },
+  {
+    "id": "iosxr-asr9k-dai-ipsg",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "Dynamic checks require DHCP snooping with valid bindings in the attachment circuit. Static clients require separate ARP ACLs or source bindings. Use only an isolated test port.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-SECURITY\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    dynamic-arp-inspection\n     logging\n     address-validation\n      src-mac\n      dst-mac\n      ipv4\n    ip-source-guard\n     logging\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "Inspect per-attachment inspection and source guard state, verify a bound client and a mismatched test binding with separate ARP and IP counters. Check logging and service recovery after rollback."
+  },
+  {
+    "id": "iosxr-8000-mstp-edge-bpduguard",
+    "feature": "STP edge protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html",
+    "assumption": "Host-facing port with the supporting bridge domain, VLAN membership and MSTP instance already defined. Guard activation can disable the whole physical port and all subinterfaces.",
+    "native": "spanning-tree mst EDGE-LAB\n interface HundredGigE0/0/0/2\n  portfast\n  portfast bpduguard\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet port participating in an MSTP instance",
+    "verification": "Check the forwarding transition and confirm guard state on the intended physical interface. Exercise a BPDU from a lab peer and verify the expected error state and recovery, including all affected subinterfaces."
+  },
+  {
+    "id": "iosxr-8000-mab-single-host",
+    "feature": "802.1X and MAB",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html",
+    "assumption": "Single-host MAC authentication with a separately provisioned remote RADIUS server and authorized test identity. This example omits all keys and does not address fallback from 802.1X.",
+    "native": "aaa authentication dot1x default group radius\ndot1x profile LAB-MAB\n mab\n authenticator\n  timer reauth-time 3600\n  timer mab-retry-time 60\n  host-mode single-host\n  server dead action auth-retry\n!\ninterface HundredGigE0/0/0/2\n dot1x profile LAB-MAB\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet port on a release and line card supporting standalone MAB",
+    "verification": "Confirm profile attachment and test accepted and denied identities separately. Disconnect the isolated RADIUS peer, check the retry behavior and restore service. Verify unauthenticated traffic remains blocked."
+  },
+  {
+    "id": "iosxr-asr9k-port-mac-limit-flood-trap",
+    "feature": "Port security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "Use only an isolated attachment with a lab trap receiver and synthetic addresses. Verify configured MAC capacity and the permitted flood domain.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-EDGE\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    mac\n     limit\n      maximum 16\n      action flood\n      notification trap\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "Offer a seventeenth source after the first sixteen have been learned. Check the counter, trap receipt and unknown-unicast forwarding within this bridge only. Restore the baseline."
+  },
+  {
+    "id": "iosxr-asr9k-port-mac-limit-shutdown",
+    "feature": "Port security",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "Potentially disruptive. A dedicated spare attachment and independent management access are prerequisites. Confirm support for both notification channels.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-EDGE\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    mac\n     limit\n      maximum 8\n      action shutdown\n      notification both\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "Exercise the ninth source on the isolated attachment. Check service state and notifications. Restore the attachment and confirm traffic recovery after removing the additional source."
+  },
+  {
+    "id": "iosxr-asr9k-dai-ipsg-source-only",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "Source guard on one attachment with logging. Provision DHCP snooping and the test binding separately. No inspection parameters are configured here.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-SECURITY\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    ip-source-guard\n     logging\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "Compare traffic and logging for a valid binding and an unbound lab client. Ensure a neighboring attachment is unaffected, then restore the original policy."
+  },
+  {
+    "id": "iosxr-asr9k-dai-ipsg-arp-only",
+    "feature": "ARP inspection and IP source guard",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html",
+    "assumption": "An isolated Ethernet attachment uses three ARP address checks with logging. The lab must provide validated dynamic bindings or appropriate static ACL entries.",
+    "native": "interface HundredGigE0/0/0/1.100 l2transport\n encapsulation dot1q 100\n!\nl2vpn\n bridge group LAB-SECURITY\n  bridge-domain CLIENTS\n   interface HundredGigE0/0/0/1.100\n    dynamic-arp-inspection\n     logging\n     address-validation\n      src-mac\n      dst-mac\n      ipv4\n",
+    "scope": "ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card",
+    "verification": "Check inspection status for all three selectors. Compare accepted and denied ARP entries in the lab counters and ensure other interfaces retain their original policies."
+  },
+  {
+    "id": "iosxr-8000-mstp-edge-bpduguard-root",
+    "feature": "STP edge protection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html",
+    "assumption": "Use an isolated downstream port in a defined MSTP topology. The lab must have a known root and separate path for recovery.",
+    "native": "spanning-tree mst EDGE-LAB\n interface HundredGigE0/0/0/2\n  guard root\n  guard topology-change\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet port participating in an MSTP instance",
+    "verification": "Confirm the per-port guard flags without PortFast. Check root selection and topology notifications when the downstream lab peer changes, then restore baseline settings."
+  },
+  {
+    "id": "iosxr-8000-mab-single-host-reauth",
+    "feature": "802.1X and MAB",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html",
+    "assumption": "Short reauthentication interval for an isolated lab with one endpoint and a dedicated RADIUS server. No server credentials or account identifiers are included.",
+    "native": "aaa authentication dot1x default group radius\ndot1x profile SHORT-MAB\n mab\n authenticator\n  timer reauth-time 60\n  timer mab-retry-time 60\n  host-mode single-host\n  server dead action auth-retry\n!\ninterface HundredGigE0/0/0/2\n dot1x profile SHORT-MAB\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet port on a release and line card supporting standalone MAB",
+    "verification": "Measure reauthentication separately from retries during a controlled RADIUS outage. Confirm the short interval and restore normal timing after the test."
+  },
+  {
+    "id": "iosxr-8000-mab-multi-auth",
+    "feature": "802.1X and MAB",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html",
+    "assumption": "Separate authentication for two test clients on a shared Ethernet port with a dedicated remote RADIUS service. Confirm multi-auth availability and per-port capacity on the selected platform.",
+    "native": "aaa authentication dot1x default group radius\ndot1x profile MULTI-MAB\n mab\n authenticator\n  timer reauth-time 3600\n  timer mab-retry-time 60\n  host-mode multi-auth\n  server dead action auth-retry\n!\ninterface HundredGigE0/0/0/2\n dot1x profile MULTI-MAB\n",
+    "scope": "Cisco 8000 IOS XR multi-auth MAB on a supported hardware variant from the 24.4.1 or later release-specific feature table",
+    "verification": "Authorize one endpoint and deny another. Confirm the outcomes independently, then remove one endpoint and verify that the remaining session follows its own authorization state."
+  },
+  {
+    "id": "iosxr-8000-mstp-ethernet-region",
+    "feature": "STP",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html",
+    "assumption": "Every bridge in the test region needs the same name, revision and VLAN allocation. Preconfigure the isolated ports and the VLAN services independently.",
+    "native": "spanning-tree mst LAB-MST\n name WEST\n revision 1\n instance 0\n  priority 28672\n instance 11\n  priority 8192\n  vlan-id 101-105,111\n instance 12\n  vlan-id 120-122\n interface Bundle-Ether10\n interface HundredGigE0/0/0/3\n  guard root\n",
+    "scope": "Cisco 8000 IOS XR MSTP over physical Ethernet and a preconfigured Ethernet bundle",
+    "verification": "Compare region identifiers, VLAN mappings, digest and the elected root per tree. Check blocking and recovery using a controlled redundant topology."
   }
 ]

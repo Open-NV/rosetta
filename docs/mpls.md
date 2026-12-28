@@ -36,3 +36,9 @@ rejected the explicit LDP router ID after the loopback configuration. It
 stopped before the interface MPLS command. The result applies to that
 guest state and command sequence. The rejection alone cannot establish
 whether a license, prerequisite, platform difference or syntax caused it.
+
+[Trial 9](../fixtures/captures/iosxe/c8000v-trial-9/result.json) moved
+the Ethernet commands ahead of LDP and recorded the result for each probe.
+The device rejected `mpls ip` on GigabitEthernet1 and the LDP router ID
+under global configuration. Both were absent from the selected running
+configuration. Keep both findings scoped to this autonomous virtual image.

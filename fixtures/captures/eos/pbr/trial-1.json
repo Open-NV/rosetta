@@ -1,0 +1,378 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-pbr-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "icmp-redirect-disable",
+      "expected_readback": [
+        "no ip icmp redirect"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "no ip icmp redirect",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "no ip icmp redirect"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ipv4-pbr-routed",
+      "expected_readback": [
+        "ip routing",
+        "ip access-list PBRA4",
+        "   10 permit ip 198.51.100.0/24 any",
+        "class-map type pbr match-any PBRC4",
+        "   match ip access-group PBRA4",
+        "policy-map type pbr PBRP4",
+        "   class PBRC4",
+        "      set nexthop 192.0.2.2",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.1/30",
+        "   service-policy type pbr input PBRP4"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip access-list PBRA4",
+          "mode": "pbr-4-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "pbr-4-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "class-map type pbr match-any PBRC4",
+          "mode": "pbr-4-class",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "match ip access-group PBRA4",
+          "mode": "pbr-4-class",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "policy-map type pbr PBRP4",
+          "mode": "pbr-4-policy",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "class PBRC4",
+          "mode": "pbr-4-action",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "command": "set nexthop 192.0.2.2",
+          "mode": "pbr-4-action",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 11,
+          "command": "exit",
+          "mode": "pbr-4-policy",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 12,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 13,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 14,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 15,
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 16,
+          "command": "service-policy type pbr input PBRP4",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 17,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Ethernet2",
+        "ip access-list PBRA4",
+        "   10 permit ip 198.51.100.0/24 any",
+        "class-map type pbr match-any PBRC4",
+        "ip routing"
+      ],
+      "missing": [
+        "   match ip access-group PBRA4",
+        "policy-map type pbr PBRP4",
+        "   class PBRC4",
+        "      set nexthop 192.0.2.2",
+        "   no switchport",
+        "   ip address 192.0.2.1/30",
+        "   service-policy type pbr input PBRP4"
+      ],
+      "failed_command_index": 5,
+      "failed_command": "class-map type pbr match-any PBRC4",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "ipv6-pbr-routed",
+      "expected_readback": [
+        "ipv6 unicast-routing",
+        "ipv6 access-list PBRA6",
+        "   10 permit ipv6 2001:db8:123::/64 any",
+        "class-map type pbr match-any PBRC6",
+        "   match ipv6 access-group PBRA6",
+        "policy-map type pbr PBRP6",
+        "   class PBRC6",
+        "      set nexthop 2001:db8:aa::2",
+        "interface Ethernet3",
+        "   no switchport",
+        "   ipv6 address 2001:db8:aa::1/64",
+        "   service-policy type pbr input PBRP6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 unicast-routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv6 access-list PBRA6",
+          "mode": "pbr-6-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "10 permit ipv6 2001:db8:123::/64 any",
+          "mode": "pbr-6-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "class-map type pbr match-any PBRC6",
+          "mode": "pbr-6-class",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "match ipv6 access-group PBRA6",
+          "mode": "pbr-6-class",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 7,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 8,
+          "command": "policy-map type pbr PBRP6",
+          "mode": "pbr-6-policy",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 9,
+          "command": "class PBRC6",
+          "mode": "pbr-6-action",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 10,
+          "command": "set nexthop 2001:db8:aa::2",
+          "mode": "pbr-6-action",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 11,
+          "command": "exit",
+          "mode": "pbr-6-policy",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 12,
+          "command": "exit",
+          "mode": "global",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 13,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 14,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 15,
+          "command": "ipv6 address 2001:db8:aa::1/64",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 16,
+          "command": "service-policy type pbr input PBRP6",
+          "mode": "interface",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 17,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "interface Ethernet3",
+        "ipv6 access-list PBRA6",
+        "   10 permit ipv6 2001:db8:123::/64 any",
+        "class-map type pbr match-any PBRC6",
+        "ipv6 unicast-routing"
+      ],
+      "missing": [
+        "   match ipv6 access-group PBRA6",
+        "policy-map type pbr PBRP6",
+        "   class PBRC6",
+        "      set nexthop 2001:db8:aa::2",
+        "   no switchport",
+        "   ipv6 address 2001:db8:aa::1/64",
+        "   service-policy type pbr input PBRP6"
+      ],
+      "failed_command_index": 5,
+      "failed_command": "class-map type pbr match-any PBRC6",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T02:53:08.058489+00:00"
+}

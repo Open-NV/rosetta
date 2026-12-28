@@ -29,7 +29,7 @@ Visibility|Syslog|Buffer, severity, facility, remote transport, VRF, timestamps 
 Visibility|SNMP|v2c/v3, views, groups, contexts, trap targets, informs and source|V|V|C|V|V|V|V|V
 Visibility|NetFlow and IPFIX|Records, exporters, caches, sampling, templates and direction|P|P|C|P|P|P|?|V
 Visibility|sFlow|Collectors, polling, agent ID, ingress/egress and sample rates|H|?|?|P|P|P|P|V
-Visibility|SPAN and ERSPAN|Local, remote, tunnel session ID, filtering, truncation and replication|X|P|?|P|P|P|P|P
+Visibility|SPAN and ERSPAN|Local, remote, tunnel session ID, filtering, truncation and replication|X|P|H|P|P|P|P|P
 Visibility|Packet capture|Embedded capture, direction, circular buffer, ACL and export|P|V|C|P|P|P|P|V
 Visibility|Active probes|IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds|V|V|C|P|V|P|?|P
 Visibility|Counters and thresholds|Counter width, refresh, clear, link transitions, rates and storms|P|P|P|P|P|P|P|P
@@ -61,7 +61,7 @@ Switching|VTP and DTP|Version, domain, pruning, server/client/transparent and ne
 Switching|Private VLAN|Isolated, community, promiscuous, associations and trunk mapping|X|P|?|P|?|P|?|P
 Switching|Bridging and FDB|Bridge groups, STP domains, aging, static MAC and unknown unicast|P|P|C|V|V|V|V|V
 Switching|STP|Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST|T|P|C|T|?|V|P|V
-Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|?|V|P|P
+Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard and recovery|V|P|C|V|P|V|P|P
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
 Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|P|?|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
@@ -69,10 +69,10 @@ Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP,
 Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|-|?|-|H|?|?|-|-
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
-Switching|Port security|Sticky/static secure MAC, aging, violation actions and recovery|T|P|C|T|?|P|P|?
-Switching|802.1X and MAB|Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL|P|P|C|P|?|P|P|P
+Switching|Port security|Learned MAC limits, secure MAC, aging, violation actions and recovery|T|P|C|T|P|P|P|?
+Switching|802.1X and MAB|Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL|P|P|C|P|H|P|P|P
 Switching|DHCP snooping|Trust, rate limits, Option 82, bindings and persistence|T|P|?|P|P|P|P|?
-Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|?|P|P|?
+Switching|ARP inspection and IP source guard|Trust, ARP ACL, validation modes, static/dynamic bindings and logging|V|P|?|P|P|P|P|?
 Switching|IPv6 first-hop security|RA guard, DHCPv6 guard, ND inspection, source guard and device tracking|P|P|?|P|?|P|?|P
 IP|Global IPv4 routing|Enable, disable, omission, default VRF, route retention and hardware prerequisites|V|V|?|?|?|V|?|?
 IP|Global IPv6 unicast routing|Independent activation, route removal, resource template and router advertisements|V|V|C|?|?|V|?|?

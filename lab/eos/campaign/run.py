@@ -321,12 +321,12 @@ MODES = {
     "exec": r"#",
     "pbr-4-acl": r"\(config-acl-PBRA4\)#",
     "pbr-6-acl": r"\(config-ipv6-acl-PBRA6\)#",
-    "pbr-4-class": r"\(config-cmap-PBR-PBRC4\)#",
-    "pbr-6-class": r"\(config-cmap-PBR-PBRC6\)#",
-    "pbr-4-policy": r"\(config-pmap-PBRP4\)#",
-    "pbr-6-policy": r"\(config-pmap-PBRP6\)#",
-    "pbr-4-action": r"\(config-pmap-c-PBRP4-PBRC4\)#",
-    "pbr-6-action": r"\(config-pmap-c-PBRP6-PBRC6\)#",
+    "pbr-4-class": r"\(config-cmap-(?i:pbr)-PBRC4\)#",
+    "pbr-6-class": r"\(config-cmap-(?i:pbr)-PBRC6\)#",
+    "pbr-4-policy": r"\(config-pmap-(?:(?i:pbr)-)?PBRP4\)#",
+    "pbr-6-policy": r"\(config-pmap-(?:(?i:pbr)-)?PBRP6\)#",
+    "pbr-4-action": r"\(config-pmap-c-(?:(?i:pbr)-)?PBRP4-PBRC4\)#",
+    "pbr-6-action": r"\(config-pmap-c-(?:(?i:pbr)-)?PBRP6-PBRC6\)#",
     "qos-acl": r"\(config-acl-LAB-QOS-ACL\)#",
     "qos-map": r"\(config-cmap-qos-LAB-CLASS\)#",
     "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
@@ -431,6 +431,23 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id in ("eos-pbr-v2", "eos-pbr-numbered-v1"):
+        # The input and the readback are distinct. Preserve v1 so older
+        # unmatched reports can always be checked against their original plan.
+        _, cases, markers = get_case_set("eos-pbr-v1")
+        explicit = case_set_id == "eos-pbr-numbered-v1"
+        for case in cases:
+            replacements = {}
+            for step in case["steps"]:
+                command = step["command"]
+                if command.startswith(("match ", "class ")):
+                    number = (20 if command.startswith("match ") else 30) if explicit else 10
+                    replacements["   " + command] = f"   {number} {command}"
+                    if explicit:
+                        step["command"] = f"{number} {command}"
+            case["expected"] = [replacements.get(line, line) for line in case["expected"]]
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == DEFAULT_CASE_SET_ID:
         validate_cases(CASES)
         return DEFAULT_CASE_SET_ID, CASES, ()
@@ -838,6 +855,8 @@ def run_campaign(
             "eos-link-retry-v1",
             "eos-link-storm-v1",
             "eos-pbr-v1",
+            "eos-pbr-v2",
+            "eos-pbr-numbered-v1",
             "eos-access-v1",
         }
         for case in cases:

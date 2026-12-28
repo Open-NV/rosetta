@@ -301,6 +301,13 @@ def check_references(
 
     aaa = device.get("aaa-servers", {})
     configured = {server["protocol"] for server in aaa.get("server", [])}
+    if "xr-mab" in device:
+        ref("xr-mab-radius-server", 1, "radius" in configured)
+        for index, policy in enumerate(device["xr-mab"]["dot1x-profile"], 1):
+            ref("xr-mab-interface", index, set(policy["interface"]) <= interface_names)
+    for index, instance in enumerate(device.get("xr-mstp", {}).get("xr-mstp-instance", []), 1):
+        for port in instance["xr-mstp-port"]:
+            ref("xr-mstp-interface", index, port["interface-name"] in interface_names)
     for index, row in enumerate(aaa.get("method-list", []), 1):
         if row["profile"] in {"ios", "iosxe"}:
             ref("aaa-new-model", index, aaa.get("enabled") is True)

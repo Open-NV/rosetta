@@ -33,8 +33,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers CLI replay, two CONFIG_DB encodings and MAC move guard.
 - [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.
-- [802.1X and MAB](docs/dot1x.md) covers global enablement and supported authenticator settings.
-- [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains and Ethernet pseudowires.
+- [802.1X and MAB](docs/dot1x.md) covers global enablement, supported authenticator settings and Cisco 8000 IOS XR standalone MAB.
+- [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains, attachment security, spanning-tree regions and Ethernet pseudowires.
 - [VyOS bridges and anycast](docs/vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
 - [Port security](docs/port-security.md) covers limits, learning and violation actions.
@@ -108,6 +108,8 @@ python -m pip install -e '.[dev]'
 make check
 make explorer
 ```
+
+The [offline regression workflow](.github/workflows/ci.yml) runs the suite and installed-wheel checks on Python 3.11, 3.12 and 3.13. It accepts pushes, pull requests and a manual **Run workflow** request from the Actions tab. It uses synthetic consoles and saved evidence, with no guest image downloads or device access.
 
 Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence, then open a row to review configurations, assumptions and sources. Run `make explorer` again after updating cases.
 

@@ -19,3 +19,20 @@ VyOS route and route6 policy rules can match source or destination addresses and
 For EOS and XR, ACL declarations stay with the existing ACL projection. PBR stores only the named ACL reference. `validate(data, access_lists)` checks each reference and its address family against the same profile's typed ACL data. QoS must not consume the EOS or IOS XR `service-policy type pbr input NAME` attachment before this projection.
 
 The projection does not imply that a next hop resolves, that the platform has required TCAM or ASIC resources, or that the rule forwards traffic as intended. The data model preserves names and explicit match/action fields and rejects unmodeled forms.
+
+## EOS sequence numbers
+
+For the selected single ACL match and ordered policy classes, EOS accepts
+a leading sequence from 1 through 4294967295. Each map has an independent
+sequence space. An omitted number advances by ten from the preceding rule
+or zero on a new map. See the class and match command sections of the
+[Arista traffic management guide](https://www.arista.com/en/um-eos/eos-traffic-management).
+
+Rosetta keeps the optional `sequence` on each typed class match and policy
+class. It rejects duplicate, decreasing or overflowing policy sequences
+rather than guessing the device's insertion order. A fresh device may
+write an implicit number back explicitly. Review that difference when
+comparing intent with a running configuration. [Two cEOS readbacks](../lab/eos/campaign/README.md#ceosarm-4358m-trials)
+exercise both forms. Neither proves packet forwarding. The
+[VyOS dual-stack case](../lab/vyos/pbr/) separately checks route and route6
+table selection.

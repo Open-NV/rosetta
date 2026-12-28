@@ -10,8 +10,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [183](../fixtures/typed/iosxe.json) | [241](../fixtures/research/iosxe.json) | 160 | 0 | 141 |
 | iosxe_sdwan | [199](../fixtures/typed/iosxe_sdwan.json) | [140](../fixtures/research/iosxe_sdwan.json) | 113 | 0 | 74 |
 | nxos | [157](../fixtures/typed/nxos.json) | [236](../fixtures/research/nxos.json) | 161 | 0 | 135 |
-| iosxr | [126](../fixtures/typed/iosxr.json) | [213](../fixtures/research/iosxr.json) | 104 | 30 | 125 |
-| eos | [138](../fixtures/typed/eos.json) | [202](../fixtures/research/eos.json) | 130 | 0 | 139 |
+| iosxr | [126](../fixtures/typed/iosxr.json) | [213](../fixtures/research/iosxr.json) | 105 | 30 | 125 |
+| eos | [144](../fixtures/typed/eos.json) | [202](../fixtures/research/eos.json) | 130 | 0 | 139 |
 | sonic | [104](../fixtures/typed/sonic.json) | [243](../fixtures/research/sonic.json) | 191 | 0 | 105 |
 | vyos | [139](../fixtures/typed/vyos.json) | [213](../fixtures/research/vyos.json) | 137 | 0 | 137 |
 
@@ -1002,7 +1002,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-trunk-vlan-bridge-efp | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-24xx/carrier-ethernet-model.html) |
 | iosxr-bvi-irb-bridge-domain | svi-and-irb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html) |
 | iosxr-bridge-domain-mac-learning | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/interfaces-and-hardware-component/configuration-guide/interfaces-and-hardware-component-config-cisco8000/configure-integrated-routing-and-bridging-overview/irb-configuration-examples.html) |
-| iosxr-stp-bridge-domain-protection | stp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html) |
+| iosxr-stp-bridge-domain-protection | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html) |
 | iosxr-storm-control-broadcast | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/traffic-storm-control.html) |
 | iosxr-cdp-interface-enable | cdp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
 | iosxr-iccp-multichassis-bundle | multichassis-aggregation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html) |

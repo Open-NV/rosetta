@@ -119,6 +119,7 @@ def image_evidence(rows):
                 "vendor-pass",
                 "platform-limit",
                 "excluded",
+                "local-syntax",
                 "local-incomplete",
                 "local-readback",
                 "local-control-plane",

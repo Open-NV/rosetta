@@ -1262,6 +1262,102 @@ Only the down timer is explicit. The operational up timer depends on release def
 
 **Verification required**  Check the retained setting, obtain the effective up timer independently, and compare transitions with timestamped logs.
 
+### iosxr-asr9k-port-mac-limit
+
+**Port security** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+An access bridge port limits learned addresses to 32. This tests the limit action on an attachment circuit. Verify the service and line-card limits first. Sticky secure MAC support is outside this example.
+
+**Verification required**  On a disposable link learn 32 distinct sources, then offer a 33rd. Inspect the learned count, unknown-unicast flooding and interface state. Confirm recovery after aging and rollback.
+
+### iosxr-asr9k-dai-ipsg
+
+**ARP inspection and IP source guard** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+Dynamic checks require DHCP snooping with valid bindings in the attachment circuit. Static clients require separate ARP ACLs or source bindings. Use only an isolated test port.
+
+**Verification required**  Inspect per-attachment inspection and source guard state, verify a bound client and a mismatched test binding with separate ARP and IP counters. Check logging and service recovery after rollback.
+
+### iosxr-8000-mstp-edge-bpduguard
+
+**STP edge protection** · Cisco 8000 IOS XR physical Ethernet port participating in an MSTP instance · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html)
+
+Host-facing port with the supporting bridge domain, VLAN membership and MSTP instance already defined. Guard activation can disable the whole physical port and all subinterfaces.
+
+**Verification required**  Check the forwarding transition and confirm guard state on the intended physical interface. Exercise a BPDU from a lab peer and verify the expected error state and recovery, including all affected subinterfaces.
+
+### iosxr-8000-mab-single-host
+
+**802.1X and MAB** · Cisco 8000 IOS XR physical Ethernet port on a release and line card supporting standalone MAB · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html)
+
+Single-host MAC authentication with a separately provisioned remote RADIUS server and authorized test identity. This example omits all keys and does not address fallback from 802.1X.
+
+**Verification required**  Confirm profile attachment and test accepted and denied identities separately. Disconnect the isolated RADIUS peer, check the retry behavior and restore service. Verify unauthenticated traffic remains blocked.
+
+### iosxr-asr9k-port-mac-limit-flood-trap
+
+**Port security** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+Use only an isolated attachment with a lab trap receiver and synthetic addresses. Verify configured MAC capacity and the permitted flood domain.
+
+**Verification required**  Offer a seventeenth source after the first sixteen have been learned. Check the counter, trap receipt and unknown-unicast forwarding within this bridge only. Restore the baseline.
+
+### iosxr-asr9k-port-mac-limit-shutdown
+
+**Port security** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+Potentially disruptive. A dedicated spare attachment and independent management access are prerequisites. Confirm support for both notification channels.
+
+**Verification required**  Exercise the ninth source on the isolated attachment. Check service state and notifications. Restore the attachment and confirm traffic recovery after removing the additional source.
+
+### iosxr-asr9k-dai-ipsg-source-only
+
+**ARP inspection and IP source guard** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+Source guard on one attachment with logging. Provision DHCP snooping and the test binding separately. No inspection parameters are configured here.
+
+**Verification required**  Compare traffic and logging for a valid binding and an unbound lab client. Ensure a neighboring attachment is unaffected, then restore the original policy.
+
+### iosxr-asr9k-dai-ipsg-arp-only
+
+**ARP inspection and IP source guard** · ASR 9000 IOS XR 25.x Ethernet attachment circuit on a supported line card · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-25xx/implementing-multipoint-layer-2-services.html)
+
+An isolated Ethernet attachment uses three ARP address checks with logging. The lab must provide validated dynamic bindings or appropriate static ACL entries.
+
+**Verification required**  Check inspection status for all three selectors. Compare accepted and denied ARP entries in the lab counters and ensure other interfaces retain their original policies.
+
+### iosxr-8000-mstp-edge-bpduguard-root
+
+**STP edge protection** · Cisco 8000 IOS XR physical Ethernet port participating in an MSTP instance · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html)
+
+Use an isolated downstream port in a defined MSTP topology. The lab must have a known root and separate path for recovery.
+
+**Verification required**  Confirm the per-port guard flags without PortFast. Check root selection and topology notifications when the downstream lab peer changes, then restore baseline settings.
+
+### iosxr-8000-mab-single-host-reauth
+
+**802.1X and MAB** · Cisco 8000 IOS XR physical Ethernet port on a release and line card supporting standalone MAB · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html)
+
+Short reauthentication interval for an isolated lab with one endpoint and a dedicated RADIUS server. No server credentials or account identifiers are included.
+
+**Verification required**  Measure reauthentication separately from retries during a controlled RADIUS outage. Confirm the short interval and restore normal timing after the test.
+
+### iosxr-8000-mab-multi-auth
+
+**802.1X and MAB** · Cisco 8000 IOS XR multi-auth MAB on a supported hardware variant from the 24.4.1 or later release-specific feature table · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/802-1x-and-mac-based-port-authentication/port-based-authentication-methods.html)
+
+Separate authentication for two test clients on a shared Ethernet port with a dedicated remote RADIUS service. Confirm multi-auth availability and per-port capacity on the selected platform.
+
+**Verification required**  Authorize one endpoint and deny another. Confirm the outcomes independently, then remove one endpoint and verify that the remaining session follows its own authorization state.
+
+### iosxr-8000-mstp-ethernet-region
+
+**STP** · Cisco 8000 IOS XR MSTP over physical Ethernet and a preconfigured Ethernet bundle · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/l2-bridging-loop-free-protection-w/l2-bridging-loop-free-protection.html)
+
+Every bridge in the test region needs the same name, revision and VLAN allocation. Preconfigure the isolated ports and the VLAN services independently.
+
+**Verification required**  Compare region identifiers, VLAN mappings, digest and the elected root per tree. Check blocking and recovery using a controlled redundant topology.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock

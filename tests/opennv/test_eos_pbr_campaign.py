@@ -54,3 +54,38 @@ def test_class_action_prompt_is_scoped_to_exact_policy_and_family(v):
     assert campaign.prompt_matches("EOS", prompt, mode)
     assert not campaign.prompt_matches("EOS", prompt.replace(f"PBRP{v}", "OTHER"), mode)
     assert not campaign.prompt_matches("EOS", "EOS(config)#", mode)
+
+
+@pytest.mark.parametrize("v", [4, 6])
+def test_pbr_prompt_variants_require_exact_objects_and_command_level(v):
+    for level, suffix in [
+        ("class", f"cmap-pbr-PBRC{v}"),
+        ("policy", f"pmap-pbr-PBRP{v}"),
+        ("action", f"pmap-c-pbr-PBRP{v}-PBRC{v}"),
+    ]:
+        mode = f"pbr-{v}-{level}"
+        prompt = f"EOS(config-{suffix})#"
+        assert campaign.prompt_matches("EOS", prompt, mode)
+        assert not campaign.prompt_matches("EOS", prompt.replace("pbr", "qos"), mode)
+        assert not campaign.prompt_matches("EOS", prompt.replace(str(v), "7"), mode)
+        assert not campaign.prompt_matches("EOS", prompt.replace("PB", "pb"), mode)
+        assert not campaign.prompt_matches("EOS", prompt, f"pbr-{v}-acl")
+
+
+@pytest.mark.parametrize(
+    "identifier,match_id,class_id", [("eos-pbr-v2", 10, 10), ("eos-pbr-numbered-v1", 20, 30)]
+)
+@pytest.mark.parametrize("idx,af", [(1, "ip"), (2, "ipv6")])
+def test_numbered_eos_policy_readback_retains_ancestors(identifier, match_id, class_id, idx, af):
+    _, cases, _ = campaign.get_case_set(identifier)
+    expected = cases[idx]["expected"]
+    inputs = [step["command"] for step in cases[idx]["steps"]]
+    assert expected[4].startswith(f"   {match_id} match {af} ")
+    assert expected[6].startswith(f"   {class_id} class ")
+    for i in (4, 6):
+        assert (expected[i].strip() in inputs) == (identifier == "eos-pbr-numbered-v1")
+    observed = "\n".join(expected)
+    assert campaign.filter_readback(observed, expected) == (expected, [])
+    wrong_scope = observed.replace(f"{class_id} class ", "99 class ")
+    assert campaign.filter_readback(wrong_scope, expected)[1] == expected[6:8]
+    assert check_device("eos", observed).candidate.round_trip

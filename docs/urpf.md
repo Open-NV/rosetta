@@ -36,3 +36,11 @@ The IOS XE Catalyst SD-WAN qualified [IP command reference](https://www.cisco.co
 The cEdge BGP qualified [command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html) likewise has no `route-reflector-client` entry. Cisco documents the SD-WAN Controller as acting like a route reflector for OMP routes in its [SD-WAN design guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html?dtid=osscdc000283); that describes controller behavior and does not establish an edge BGP route-reflector configuration.
 
 For snooping, Cisco's cEdge [multicast overlay guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html) documents IGMPv2/v3 participation and notes that on 1000 Series ISRs, enabled IGMP snooping with no local receiver causes multicast flooding to all VLAN ports. This is a behavior caveat, not a cEdge snooping configuration example. The qualified [global command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html) documents a static multicast MAC entry that can disable snooping for that particular MAC, but does not establish a general IGMP snooping template for managed cEdge. No general snooping fixture is included.
+
+## Catalyst virtual readback
+
+[Autonomous XE 17.18.5 trial 9](../fixtures/captures/iosxe/c8000v-trial-9/running-readback.cfg)
+retained `ip verify unicast source reachable-via rx` and the Ethernet /31
+in the same interface block. The guest had no remote peer. Check symmetric
+and asymmetric paths, default-route treatment and actual drop counters
+separately before using strict source validation.

@@ -134,3 +134,23 @@ use the synthetic names in the [Arista PBR command forms](https://www.arista.com
 Every selected line must appear under its original ancestors. The internal
 ports have no uplink. The experiment does not test a neighbor, forwarding,
 redirect generation, hardware programming or traffic counters.
+
+### cEOSarm 4.35.8M trials
+
+Each [report](../../../fixtures/captures/eos/pbr/) came from a fresh guest.
+All five returned the global ICMP redirect setting. They used the same
+ACLs, policy objects and ingress ports.
+
+| Trial | Plan | Policy outcome |
+|---|---|---|
+| 1 | `eos-pbr-v1` | The prompt guard stopped at the two class-map headers. No actions or bindings were sent. |
+| 2 and 3 | `eos-pbr-v1` | The guard accepted the PBR mode spelling with the exact synthetic object names. Both CLI sessions completed. Each unnumbered readback plan missed the match, class and nested next hop. |
+| 4 | `eos-pbr-v2` | The same inputs matched all 24 expected policy lines with the first match and class each numbered 10 by EOS. |
+| 5 | `eos-pbr-numbered-v1` | Explicit match 20 and class 30 survived on each port. Both next hops remained beneath the intended numbered classes. |
+
+`bash lab/eos/run.sh campaign-pbr` now requests the trial 4 plan.
+`bash lab/eos/run.sh campaign-pbr-numbered` requests the trial 5 plan.
+Wait for cleanup between runs. Both plans derive from the fixed v1 manifest.
+The [offline replay](../../../tests/opennv/test_pbr_readbacks.py) verifies the
+original expectations, including earlier mismatches. No earlier report
+has been rescored with later expectations.
