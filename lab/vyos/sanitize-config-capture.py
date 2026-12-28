@@ -43,6 +43,15 @@ PHASES: dict[str, dict[str, Any]] = {
         "end": "ROSETTA_BGPCONTROLS_READBACK_END",
         "count": 15,
     },
+    "monitoring": {
+        "candidate": "monitoring.set",
+        "raw": "monitoring.raw.txt",
+        "fixture": "monitoring/candidate.set",
+        "start": "ROSETTA_MONITORING_READBACK_START",
+        "end": "ROSETTA_MONITORING_READBACK_END",
+        "count": 3,
+        "strict_prefixes": ("set service monitoring ",),
+    },
     "segment": {
         "candidate": "segment.set",
         "raw": "segment.raw.txt",
@@ -451,6 +460,7 @@ def main() -> int:
         "edge-services",
         "mgmt",
         "v3links",
+        "monitoring",
         *EDGE_PHASES,
     }:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
@@ -466,6 +476,12 @@ def main() -> int:
             return 1
         for line in source[initial_show:last].splitlines():
             tokens = normalize(line)
+            if phase == "monitoring" and (
+                line.strip().startswith("set service monitoring ")
+                or tokens[:3] == ("set", "service", "monitoring")
+            ):
+                print("The candidate overlaps boot monitoring configuration.", file=sys.stderr)
+                return 1
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
@@ -653,6 +669,15 @@ def main() -> int:
             {
                 "readback_scope": "Host name, one dual-stack Ethernet port, BGP neighbors, AF attachments and local routing policies",
                 "peer_exchange_asserted": False,
+            }
+        )
+    if phase == "monitoring":
+        provenance.update(
+            {
+                "readback_scope": "exact three monitoring configuration statements; unrelated configuration discarded",
+                "node_exporter_listener_behavior_asserted": False,
+                "network_event_delivery_asserted": False,
+                "external_collector_contacted": False,
             }
         )
     if phase == "ipsec":

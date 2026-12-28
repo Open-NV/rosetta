@@ -20,6 +20,13 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ospfv3 ]; then
     rm -f /captures/c8000v-ospfv3-status.txt /captures/c8000v-ospfv3-status.txt.part
 fi
 
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = nat64 ]; then
+    export ROSETTA_C8000V_SETTLE=1
+    timeout --signal=TERM --kill-after=30s 50m expect -f /lab/run-c8000v.exp "$image" "$capture"
+    test -s "$capture"
+    exit 0
+fi
+
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
     status=/captures/c8000v-aaa-status.txt
     export ROSETTA_C8000V_SETTLE=1

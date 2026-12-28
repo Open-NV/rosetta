@@ -6,12 +6,14 @@ import json
 from dataclasses import dataclass
 
 from . import (
+    nat64_checks,
     sonic_management,
     sonic_ops,
     sonic_paths,
     vyos_firewall_base,
     vyos_ipsec,
     vyos_management,
+    vyos_monitoring,
     vyos_paths,
 )
 from .model import PLATFORMS, ROOT, ConfigError
@@ -131,6 +133,32 @@ def _check(profile, text, implicit_vrfs):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
+    issues.update(nat64_checks.review(device))
+    if "vyos-monitoring" in device:
+        issues.update(vyos_monitoring.review(device["vyos-monitoring"], device))
+    if "sdwan-low-watermark" in system:
+        issues.add("sdwan-processor-memory-capacity-and-template-review-required")
+    if "eos-counters" in device:
+        issues.add("eos-counter-asic-and-forwarding-review-required")
+        if any(
+            row["enabled"] and row["direction"] == "out"
+            for row in device["eos-counters"]["ip-layer3"]
+        ):
+            issues.add("eos-egress-counter-dedicated-arp-review-required")
+    if "rmon" in device:
+        issues.add("rmon-oid-sampling-and-event-delivery-review-required")
+    if "xr-reactions" in device:
+        issues.add("xr-ipsla-reaction-threshold-and-trigger-review-required")
+        if any(
+            "threshold-type" not in entry
+            for operation in device["xr-reactions"]["operation"]
+            for entry in operation["reaction"]
+        ):
+            issues.add("xr-ipsla-threshold-type-unverified")
+    if "cisco-zones" in device or any("zone-member" in cfg for cfg in port_configs):
+        issues.add("zone-firewall-policy-direction-and-session-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-zone-manager-preview-and-vpn-review-required")
     if "eem-applet" in device:
         issues.add("eem-syslog-matching-and-feedback-review-required")
     if "config-archive" in device:

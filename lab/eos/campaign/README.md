@@ -193,3 +193,13 @@ A client lease, a live cache and route-origin policy all require separate tests.
 Run `bash lab/eos/run.sh campaign-management` first. In [trial 1](../../../fixtures/captures/eos/management/trial-1.json), the guest rejected `connection limit 20 per-host 4`. Five other cases matched. After cleanup, run `bash lab/eos/run.sh campaign-management-retry` in a fresh guest. [Trial 2](../../../fixtures/captures/eos/management/trial-2.json) matched all seven cases, including separate commands for those two settings as in [Arista's SSH template](https://github.com/aristanetworks/avd/blob/v6.1.0/python-avd/pyavd/_eos_cli_config_gen/j2templates/eos/management-ssh.j2#L39-L44).
 
 The reports contain per-case projections. Replay combines the observed sections to exercise the [typed model](../../../docs/eos-management-services.md). It leaves SSH enforcement, TLS negotiation and API availability open.
+
+## Routed Layer 3 counter commands
+
+`bash lab/eos/run.sh campaign-counters` checks the fixed
+[ingress and egress plan](counters-v1.json). Both commands were unavailable
+in [the 4.35.8M trial](../../../fixtures/captures/eos/counters/trial-1.json).
+The [archive and runner record](../../../fixtures/captures/eos/counters/provenance.json)
+binds the result to the two-case plan. This negative result applies
+only to that guest. Verify the ASIC and dedicated ARP prerequisite in
+[the qualification notes](../../../docs/counters-and-events.md).

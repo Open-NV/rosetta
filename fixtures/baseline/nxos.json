@@ -7858,7 +7858,57 @@
     "native_sha256": "14db7fe3ed2028864d4fd620712eb95c7981a2f15043cdaae9b585825b9b804f",
     "statements": 1,
     "syntax_sha256": "ac9f4693475e3c8e4e3830828552f625cd08e497289481cc8e3949f873ef1a5b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-threshold": 0,
+              "index": 20,
+              "interval": 60,
+              "mib-object": "1.3.6.1.2.1.2.2.1.10.1",
+              "owner": "rosetta-lab",
+              "rising-event": 1,
+              "rising-threshold": 1000000,
+              "sample-type": "delta"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-rmon-local-error-log": {
+    "native_sha256": "4b81da5452651d72755d3e0c4becd20bbc7b70d0f3ffa85a5957095d6f446f8c",
+    "statements": 2,
+    "syntax_sha256": "898cea73a813cfbe10aa81b6e2aa738d48f0816a4d3ea96a11791de96511ddc9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-event": 6,
+              "falling-threshold": 0,
+              "index": 22,
+              "interval": 300,
+              "mib-object": "1.3.6.1.2.1.2.2.1.14.1",
+              "owner": "rosetta-lab",
+              "rising-event": 6,
+              "rising-threshold": 50,
+              "sample-type": "delta"
+            }
+          ],
+          "event": [
+            {
+              "index": 6,
+              "log": true,
+              "owner": "rosetta-lab"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-route-map-redistribute-eigrp": {
     "native_sha256": "ff6957780241b600411a991da11df14d686675a9b45de1845e837b3dbe557f67",

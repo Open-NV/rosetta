@@ -1,4 +1,134 @@
 {
+  "ios-151s-zbf-web-inspect-drop-default": {
+    "native_sha256": "07152ed1db46e167903b4c49352bf42285a64cb312a74fb09fbd220481034535",
+    "statements": 11,
+    "syntax_sha256": "0fb0621d39824f2725b8bf4195bfb732648b87e35f4b1a048fa445b49476712e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-HTTP",
+              "protocol": [
+                "http"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-HTTP"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-EDGE"
+            }
+          ],
+          "profile": "ios",
+          "zone": [
+            {
+              "name": "LAB-INSIDE"
+            },
+            {
+              "name": "LAB-OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "LAB-OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-EDGE",
+              "source": "LAB-INSIDE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-1542t-nat64-dynamic-one-to-one": {
+    "native_sha256": "fe1a18467c4d647a2d3364fe8628073e277a2e0fa23f79e730a415eaca6b981e",
+    "statements": 3,
+    "syntax_sha256": "5e9d8a0498e65074b64660cab01086269104092123748240eba31ca61d21668d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "nat64-dynamic-acl",
+              "pool": "pool2"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.95",
+              "name": "pool2",
+              "start": "198.51.100.64"
+            }
+          ],
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          }
+        }
+      }
+    }
+  },
+  "ios-1542t-nat64-dynamic-pat": {
+    "native_sha256": "53ce7ceae41051dc5582e9da0660db4d394094187886f828fdbf3c333278353d",
+    "statements": 3,
+    "syntax_sha256": "7bf975ba6a2fb03e8605eabe95b7d5ffc546112651065caebe20b8b59bdde9ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "nat64-acl",
+              "overload": true,
+              "pool": "pool1"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.55",
+              "name": "pool1",
+              "start": "198.51.100.40"
+            }
+          ],
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          }
+        }
+      }
+    }
+  },
+  "ios-1542t-nat64-static-v6v4": {
+    "native_sha256": "501ec2ceba83b75a42520b8bc151b9c8bcccc901526d8b654afdce3d43450454",
+    "statements": 2,
+    "syntax_sha256": "c27a72d2f0efa7a42458b9bb8288a1037420f9e1159c1fb52d060c997986f362",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:65::/96"
+          },
+          "static-mapping": [
+            {
+              "ipv4": "198.51.100.100",
+              "ipv6": "2001:db8:6100::100"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-15s-bmp-server-and-client": {
     "native_sha256": "9252f9b454396fc502449e5ecd0a20dfa30fbe285c354afe32b207e102f95317",
     "statements": 7,
@@ -4695,11 +4825,203 @@
       }
     }
   },
+  "ios-nat64-ethernet-translation": {
+    "native_sha256": "ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113",
+    "statements": 13,
+    "syntax_sha256": "8dcfd2afcd776c449332c9cc656cd0b248e3fc2f4ebde8c1d83eecd45e0813c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:6100::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-NAT64",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6100::1/64"
+                ],
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "ios"
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "LAB-NAT64",
+              "overload": true,
+              "pool": "LAB-V4"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.30",
+              "name": "LAB-V4",
+              "start": "198.51.100.20"
+            }
+          ],
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          },
+          "static-mapping": [
+            {
+              "ipv4": "198.51.100.77",
+              "ipv6": "2001:db8:6100::77"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
+  },
   "ios-nat64-stateful-prefix": {
     "native_sha256": "dc39852255ec5a92950d1870551e27e8b668a130a339f3924a364b86bd2bb940",
     "statements": 1,
     "syntax_sha256": "dfda70373394fc5d6b0cd04208964bd0180757b0f1d192b8fe06b9312372efb8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-32": {
+    "native_sha256": "b0b8cb9160a2c5b3a0e3df7319f419e67292ae55a97f4fb9a9d2e7a386cb025f",
+    "statements": 1,
+    "syntax_sha256": "6185b115150692927ea646247431947a9753b10530ccf2d0aaa37d5aed424b2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8::/32"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-40": {
+    "native_sha256": "d8c2bc08cb087708615db9864464656374c39fd624594f0d6b6dad5a250a1f32",
+    "statements": 1,
+    "syntax_sha256": "c89c0d24233ddd2363461cee3eb9fc9cce54175a34c378c652e2aea2c451feb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:ab00::/40"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-48": {
+    "native_sha256": "25212549537479cdc05baaeb475859a1908dfca3e96216621a511f82234b6a7c",
+    "statements": 1,
+    "syntax_sha256": "4689c02e487b026fbbb6ba364d956b80d500cc55163b5adeffbd666cdbba7de4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd::/48"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-56": {
+    "native_sha256": "357696a7fb34dee07a5eaaab5f287efa4d476d6405ed5834253536abef391e5b",
+    "statements": 1,
+    "syntax_sha256": "198d770cbf1eb9ee582d9b440627fda12478438ac9d9bc110970bfef9019aea7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1200::/56"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-64": {
+    "native_sha256": "5300987dbdedf28a495ad8ee8e7a9fb273eabf458d9e960f4d038643e0fae248",
+    "statements": 1,
+    "syntax_sha256": "9c624f3606e154811498b43262c205ef4388b4c3b41ba32e7da4cd6bcfcb9ace",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1234::/64"
+          }
+        }
+      }
+    }
+  },
+  "ios-nat64-synthesis-96": {
+    "native_sha256": "f139edffc7d98054349147012a852cc4171309d75b29264b5916e2590c90a137",
+    "statements": 1,
+    "syntax_sha256": "aac8e9a8e2d791e4a37aa83259cddd1eab568a7e7ddbd5138ae23f8e93abf323",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "ios",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1234:5678:9012::/96"
+          }
+        }
+      }
+    }
   },
   "ios-nd-advertisement-window": {
     "native_sha256": "b6c346f454f4c00411c6dbfbb61c2c12181bf74bde31c3c0dd66ff2c01fc7180",
@@ -7089,11 +7411,62 @@
       }
     }
   },
+  "ios-rmon-absolute-threshold": {
+    "native_sha256": "6e0c31eb7428976d54a857fb8c852d7693a132e1bc312645a6a0b00bca3ef702",
+    "statements": 2,
+    "syntax_sha256": "e232f883b536cdf00706d50f470ebaf506a629bab2c23f3f261ab452f6334b7b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-event": 3,
+              "falling-threshold": 50000,
+              "index": 30,
+              "interval": 60,
+              "mib-object": "ifInOctets",
+              "owner": "LAB",
+              "rising-event": 3,
+              "rising-threshold": 200000,
+              "sample-type": "absolute"
+            }
+          ],
+          "event": [
+            {
+              "description": "Octet threshold",
+              "index": 3,
+              "log": true,
+              "owner": "LAB"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-rmon-delta-sample": {
     "native_sha256": "7489f0a1300d1e5d638c6318da8b55d2098ac2e123de371764a2eef1451d3a3c",
     "statements": 1,
     "syntax_sha256": "8b8986054728b0d17a2169bc02cfab2eae6c3558dc43ead757ff4ad9cd8dd699",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-threshold": 5,
+              "index": 21,
+              "interval": 30,
+              "mib-object": "ifEntry.20.1",
+              "owner": "LAB",
+              "rising-event": 2,
+              "rising-threshold": 45,
+              "sample-type": "delta"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-route-map-prefix-match": {
     "native_sha256": "92a0a1b30a861776372101fba9d73256021dedfc125e8d6c7aa7fb350592159d",
@@ -8677,10 +9050,132 @@
       }
     }
   },
+  "ios-zbf-ethernet-membership": {
+    "native_sha256": "a9bc92ca81269a26685768cdec04e848dbb3a67ded3f0e1a1fcabc3f2c05d952",
+    "statements": 15,
+    "syntax_sha256": "f533b3654d9fd9e2748bc200d55a588404b3747e160b6b6fccab802fa6998cec",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-TCP",
+              "protocol": [
+                "tcp"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-TCP"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSPECT"
+            }
+          ],
+          "profile": "ios",
+          "zone": [
+            {
+              "name": "LAB-INSIDE"
+            },
+            {
+              "name": "LAB-OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "LAB-OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSPECT",
+              "source": "LAB-INSIDE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0",
+                "zone-member": {
+                  "profile": "ios",
+                  "zone": "LAB-INSIDE"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/1",
+                "zone-member": {
+                  "profile": "ios",
+                  "zone": "LAB-OUTSIDE"
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-zbf-lab-zone-policy": {
     "native_sha256": "ed44838a800139b77c383d726899458a45c610c87e1ce45f6f34da3cf371499e",
     "statements": 11,
     "syntax_sha256": "f4a2d817c6a6a03f3e588fa6dac938193082ba93894c9740fd675857a26d92b0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-TCP",
+              "protocol": [
+                "tcp"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-TCP"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSPECT"
+            }
+          ],
+          "profile": "ios",
+          "zone": [
+            {
+              "name": "LAB-INSIDE"
+            },
+            {
+              "name": "LAB-OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "LAB-OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSPECT",
+              "source": "LAB-INSIDE"
+            }
+          ]
+        }
+      }
+    }
   }
 }

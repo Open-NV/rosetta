@@ -975,8 +975,8 @@
   {
     "id": "ios-nat64-stateful-prefix",
     "feature": "nat64-and-nptv6",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr/command/ipaddr-cr-book/ipaddr-l1.html",
-    "assumption": "Cisco IOS IP Addressing Services command reference documents a stateful NAT64 prefix. NAT64 feature and hardware support are platform/release dependent. This defines only the RFC 6052-style documentation prefix.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Classic IOS 15.4(2)T guide. Explicit synthesis prefix only. Verify image support, IPv6 routing, Ethernet attachments and translation mappings.",
     "native": "nat64 prefix stateful 2001:db8:64::/96\n"
   },
   {
@@ -2014,5 +2014,96 @@
     "native": "router bgp 65000\n bmp server 1\n  activate\n  address 192.0.2.20 port-number 5000\n exit-bmp-server-mode\n bmp server 2\n  activate\n  address 2001:db8::20 port-number 5001\n exit-bmp-server-mode\n neighbor 192.0.2.2 remote-as 65001\n neighbor 192.0.2.2 bmp-activate server 1\n neighbor 192.0.2.3 remote-as 65002\n neighbor 192.0.2.3 bmp-activate server 2\n",
     "assumption": "IOS 15.4(1)S synthetic composition with distinct collectors and one selected target per neighbor. Actual export and connectivity require a lab collector and established sessions.",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf"
+  },
+  {
+    "id": "ios-1542t-nat64-dynamic-pat",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:64::/96\nnat64 v4 pool pool1 198.51.100.40 198.51.100.55\nnat64 v6v4 list nat64-acl pool pool1 overload\n",
+    "assumption": "Classic Cisco IOS 15.4(2)T NAT guide syntax. Synthetic RFC 5737 addresses and ACL name. This case covers global prefix, pool, and dynamic PAT statements only. Interface activation, IPv6 ACL body, routing, DNS64, and platform/image support remain separate dependencies.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123"
+  },
+  {
+    "id": "ios-1542t-nat64-dynamic-one-to-one",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:64::/96\nnat64 v4 pool pool2 198.51.100.64 198.51.100.95\nnat64 v6v4 list nat64-dynamic-acl pool pool2\n",
+    "assumption": "Classic Cisco IOS 15.4(2)T NAT guide dynamic mapping example without overload. It models one-to-one dynamic allocation from an IPv4 pool. ACL definition, interface activation, routing, DNS64, and hardware/image support are not claimed.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123"
+  },
+  {
+    "id": "ios-1542t-nat64-static-v6v4",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:65::/96\nnat64 v6v4 static 2001:db8:6100::100 198.51.100.100\n",
+    "assumption": "Classic Cisco IOS 15.4(2)T NAT guide static mapping syntax. Synthetic addresses only. Interface activation, routing, DNS64, and platform/image support are outside this fragment.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123"
+  },
+  {
+    "id": "ios-nat64-ethernet-translation",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Dual Ethernet fragment with an IPv6 permit entry, PAT and a static binding outside the synthesis prefix. Synthetic addresses use separate inside, synthesis, IPv4 link and translated ranges. Verify the static versus PAT selection, routing and DNS64 on the target. The same CLI plan is used for the autonomous XE guest only.",
+    "native": "ipv6 unicast-routing\ninterface GigabitEthernet1\n ipv6 address 2001:DB8:6100::1/64\n nat64 enable\n exit\ninterface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.0\n nat64 enable\n exit\nipv6 access-list LAB-NAT64\n permit ipv6 2001:DB8:6100::/64 any\n exit\nnat64 prefix stateful 2001:DB8:64::/96\nnat64 v4 pool LAB-V4 198.51.100.20 198.51.100.30\nnat64 v6v4 list LAB-NAT64 pool LAB-V4 overload\nnat64 v6v4 static 2001:DB8:6100::77 198.51.100.77\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-32",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /32 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8::/32\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-40",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /40 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:ab00::/40\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-48",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /48 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd::/48\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-56",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /56 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1200::/56\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-64",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /64 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1234::/64\n"
+  },
+  {
+    "id": "ios-nat64-synthesis-96",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123",
+    "assumption": "Explicit /96 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1234:5678:9012::/96\n"
+  },
+  {
+    "id": "ios-rmon-absolute-threshold",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/rmon/command/RMON-Sup-Com-Ref.pdf#page=8",
+    "assumption": "Classic IOS absolute RMON alarm on a named MIB object. Its object and index must resolve on the target, and event 3 is a local log event. Values are synthetic.",
+    "native": "rmon alarm 30 ifInOctets 60 absolute rising-threshold 200000 3 falling-threshold 50000 3 owner LAB\nrmon event 3 log description \"Octet threshold\" owner LAB\n"
+  },
+  {
+    "id": "ios-151s-zbf-web-inspect-drop-default",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
+    "assumption": "Classic IOS 15.1S router. This candidate defines zones, HTTP inspect classification, an inspect action, explicit class-default drop and one directional zone pair. It deliberately omits interface zone membership, so no forwarding effect is asserted.",
+    "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-HTTP\n match protocol http\npolicy-map type inspect LAB-EDGE\n class type inspect LAB-HTTP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-EDGE\n"
+  },
+  {
+    "id": "ios-zbf-ethernet-membership",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
+    "assumption": "Routed Ethernet ports bound to the existing directional inspection policy. No live flows, zone default or return-path behavior is inferred.",
+    "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-TCP\n match protocol tcp\npolicy-map type inspect LAB-INSPECT\n class type inspect LAB-TCP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-INSPECT\ninterface GigabitEthernet0/0\n zone-member security LAB-INSIDE\ninterface GigabitEthernet0/1\n zone-member security LAB-OUTSIDE\n"
   }
 ]

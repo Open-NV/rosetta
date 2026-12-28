@@ -235,6 +235,7 @@ def validate(candidate):
         managed_lan,
         managed_nat,
         nat44,
+        nat64_checks,
         neighbor_discovery,
         ospfv3,
         redistribution,
@@ -299,6 +300,8 @@ def validate(candidate):
     from . import profiles
 
     profiles.validate(device)
+    nat64_checks.validate_device(device)
+    profiles.zones.validate_interfaces(device)
     dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
     xr_services.validate_cfm(
         device.get("interfaces", {}).get("interface", []),
@@ -537,6 +540,8 @@ def validate(candidate):
             or "nxos-ospf-timers" in cfg
             or "ospfv2" in cfg
             or "ios-ospf-lfa" in cfg
+            or "ios-nat64-interface" in cfg
+            or "zone-member" in cfg
             or "ospfv3" in cfg
         ) and (
             cfg.get("routed") is False
@@ -1098,6 +1103,13 @@ def merge(candidate, running):
                 raise ConfigError("Cannot merge different IS-IS process profiles")
         if member == "bfd" and isinstance(new, dict) and old != new:
             raise ConfigError("Review BFD session changes separately")
+        if (
+            member in {"ios-nat64-interface", "iosxe-sdwan-nat", "iosxe-sdwan-nat-interface"}
+            and old != new
+        ):
+            raise ConfigError("Review replacement of translation settings separately")
+        if member == "zone-member" and old != new:
+            raise ConfigError("Review replacement of firewall zone membership separately")
         if member in {"nat44", "nat44-role"} and old != new:
             raise ConfigError("Review replacement of NAT44 policy separately")
         if member == "nvgre" and old != new:

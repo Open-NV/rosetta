@@ -1,0 +1,20 @@
+{
+  "profile": "eos",
+  "tag": "opennv-rosetta-eos:4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "archive_checksum_verified": true,
+  "archive_filename": "cEOSarm-lab-4.35.8M.tar.xz",
+  "captured_utc": "2026-12-28T20:19:57.639025+00:00",
+  "report_sha256": "ae85645cf84b57e99f50c1ce3fb541a116cfd8cfa5875d26a690f980e4b8dc8c",
+  "case_set_id": "eos-counters-v1",
+  "case_set_sha256": "b88b318b7458685b5d7eee1767c4270f220cd5d1b1b1b2533da68c1f8c6139f1",
+  "network_mode": "none",
+  "scope": "The launcher verified the archive and used an existing local ARM64 image tag. The running image was not independently attested. This report covers CLI acceptance and scoped readback only.",
+  "runner_sha256": {
+    "lab/eos/run.sh": "96017ef1953d7be69c1bfc42c70c09122da6e053dd2b54324605093e7379036c",
+    "lab/eos/cli_session.py": "3d0dcd9c549fe6cd2981902713841fbdf0cba3533456c7da00807579540ece38",
+    "lab/eos/campaign/run.py": "ef870db16c651d13f07304b4ac3581d6778a512ac54d476e3c731a793996ae4d",
+    "lab/eos/campaign/validate_report.py": "ed615afceee843de619c51e8d990aa70c40b1bc2ed29863f4c1eb633754b1553",
+    "lab/eos/campaign/counters-v1.json": "b88b318b7458685b5d7eee1767c4270f220cd5d1b1b1b2533da68c1f8c6139f1"
+  }
+}

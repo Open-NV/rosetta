@@ -234,6 +234,10 @@ def cli(platform, cfg, line):
             store(cfg, "nxos-ssh-source-interface", m[1])
     elif line == SSH.get(platform):
         store(cfg, "ssh-version", 2)
+    elif platform == "iosxe_sdwan" and (
+        m := re.fullmatch(r"memory free low-watermark processor ([0-9]+)", line)
+    ):
+        store(cfg, "sdwan-low-watermark", decimal(m[1], 4294967295))
     elif platform in ROUTING_PLATFORMS and line.removeprefix("no ") in ROUTING_FLAGS:
         store(cfg, ROUTING_FLAGS[line.removeprefix("no ")], not line.startswith("no "))
     elif platform == "ios" and (m := re.fullmatch(r"netconf ssh(?: acl ([0-9]+))?", line)):
@@ -432,6 +436,8 @@ def lines(platform, cfg):
         out.append(SSH[platform])
     if "ssh-port" in cfg and vy:
         out.append(f"set service ssh port {cfg['ssh-port']}")
+    if "sdwan-low-watermark" in cfg:
+        out.append(f"memory free low-watermark processor {cfg['sdwan-low-watermark']}")
     for command, key in ROUTING_FLAGS.items():
         if key in cfg:
             if platform not in ROUTING_PLATFORMS:

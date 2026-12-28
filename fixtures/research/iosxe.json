@@ -422,15 +422,15 @@
   {
     "id": "iosxe-firewall-zone-pair",
     "feature": "firewall",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
-    "assumption": "IOS XE 17 router zone-based firewall. Zone interfaces need a deliberate full policy. Only this direction is shown. Confirm platform feature support and attach interfaces in a separately reviewed change.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-data-zbf-xe-16-9-book_chapter_0100100.html",
+    "assumption": "IOS XE Fuji 16.9 application-aware firewall example includes both HTTP and HTTPS in a match-any class. Verify platform support, forwarding behavior and classification. No decryption or encrypted payload inspection is assumed.",
     "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\n match protocol https\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT"
   },
   {
     "id": "iosxe-firewall-zone-self",
     "feature": "firewall",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
-    "assumption": "Router self-zone policy example for an isolated management lab. Review all required control-plane protocols before applying. Unmatched traffic is dropped by the explicit class default.",
+    "source": "https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/98628-zone-design-guide.html",
+    "assumption": "The general Cisco zone design guide shows SSH protocol classification. The specific autonomous XE image and self-zone combination are unverified. Keep this native case separate from supported inspection protocols.",
     "native": "zone security MGMT\nclass-map type inspect match-any LAB-SSH\n match protocol ssh\npolicy-map type inspect LAB-SELF-IN\n class type inspect LAB-SSH\n  pass\n class class-default\n  drop\nzone-pair security LAB-MGMT-SELF source MGMT destination self\n service-policy type inspect LAB-SELF-IN"
   },
   {
@@ -667,8 +667,8 @@
   {
     "id": "iosxe-nat64-prefix",
     "feature": "nat64-and-nptv6",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing.html",
-    "assumption": "IOS XE NAT64 stateless prefix skeleton for a router platform. Confirm license/feature support and complete translation mappings before use.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Negative research variant. The intended mode is stateful. Cisco's 17.x example ends the pool command at the last IPv4 address. The C8000V 17.18.5 trial rejected a separate pool with this suffix and read back the clean pool. Retain the original negative input to prevent silent token loss.",
     "native": "nat64 prefix stateful 2001:db8:64::/96\nnat64 v4 pool LAB-V4 198.51.100.20 198.51.100.30 prefix-length 24"
   },
   {
@@ -2385,5 +2385,131 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html",
     "assumption": "Autonomous IOS XE ASR 900 install-mode local boot path. The packages.conf file must already exist at the stated bootflash path and match the installed package set. This offline fragment sets a boot variable only and does not copy images or reload.",
     "native": "boot system bootflash:lab/packages.conf\n"
+  },
+  {
+    "id": "iosxe-17-nat64-dynamic-pat",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:64::/96\nnat64 v4 pool pool1 198.51.100.40 198.51.100.55\nnat64 v6v4 list nat64-acl pool pool1 overload\n",
+    "assumption": "Autonomous IOS XE 17.x routing-platform guide syntax. Synthetic addresses and ACL name. Interface activation, IPv6 ACL body, routing, DNS64 and platform/image support remain separate. No controller-managed XE scope is implied.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html"
+  },
+  {
+    "id": "iosxe-17-nat64-vrf-aware-pat",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:77::/96 vrf 77\nnat64 v4 pool pool77 198.51.100.64 198.51.100.79\nnat64 v6v4 list nat64-acl pool pool77 vrf 77 overload match-in-vrf\n",
+    "assumption": "Autonomous IOS XE 17.x guide VRF-aware NAT64 form. VRF 77 is a synthetic placeholder. The guide's documented VRF command form includes overload and match-in-vrf. This does not establish classic IOS VRF-aware support or controller-managed XE applicability.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html"
+  },
+  {
+    "id": "iosxe-17-nat64-static-v6v4",
+    "feature": "nat64-and-nptv6",
+    "native": "nat64 prefix stateful 2001:db8:65::/96\nnat64 v6v4 static 2001:db8:6100::100 198.51.100.100\n",
+    "assumption": "Autonomous IOS XE 17.x routing-platform guide static mapping form. Synthetic addresses only. Interface activation, routing, DNS64 and supported hardware/image are not included.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html"
+  },
+  {
+    "id": "iosxe-nat64-ethernet-translation",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Dual Ethernet fragment with an IPv6 permit entry, PAT and a static binding outside the synthesis prefix. Synthetic addresses use separate inside, synthesis, IPv4 link and translated ranges. Verify the static versus PAT selection, routing and DNS64 on the target. The same CLI plan is used for the autonomous XE guest only.",
+    "native": "ipv6 unicast-routing\ninterface GigabitEthernet1\n ipv6 address 2001:DB8:6100::1/64\n nat64 enable\n exit\ninterface GigabitEthernet2\n ip address 192.0.2.1 255.255.255.0\n nat64 enable\n exit\nipv6 access-list LAB-NAT64\n permit ipv6 2001:DB8:6100::/64 any\n exit\nnat64 prefix stateful 2001:DB8:64::/96\nnat64 v4 pool LAB-V4 198.51.100.20 198.51.100.30\nnat64 v6v4 list LAB-NAT64 pool LAB-V4 overload\nnat64 v6v4 static 2001:DB8:6100::77 198.51.100.77\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-32",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /32 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8::/32\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-40",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /40 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:ab00::/40\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-48",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /48 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd::/48\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-56",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /56 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1200::/56\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-64",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /64 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1234::/64\n"
+  },
+  {
+    "id": "iosxe-nat64-synthesis-96",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Explicit /96 network at the prefix boundary. The address is synthetic. Check supported prefix lengths for the image and network-specific address synthesis under RFC 6052. No router default or DNS64 response is inferred.",
+    "native": "nat64 prefix stateful 2001:db8:abcd:1234:5678:9012::/96\n"
+  },
+  {
+    "id": "iosxe-nat64-ethernet-vrf-tagged",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html",
+    "assumption": "Autonomous XE 17.x VRF section. Both 802.1Q ports and the overload policy use the same synthetic VRF. Routing, per-image VRF support and return reachability require separate verification. The general restrictions and the dedicated VRF instructions differ.",
+    "native": "vrf definition 77\n address-family ipv4\n exit-address-family\n address-family ipv6\n exit-address-family\n!\nipv6 unicast-routing\ninterface GigabitEthernet1.177\n encapsulation dot1Q 177\n vrf forwarding 77\n ipv6 address 2001:db8:6100::1/64\n nat64 enable\n!\ninterface GigabitEthernet2.277\n encapsulation dot1Q 277\n vrf forwarding 77\n ip address 192.0.2.1 255.255.255.0\n nat64 enable\n!\nipv6 access-list nat64-acl\n sequence 10 permit ipv6 2001:db8:6100::/64 any\n!\nnat64 prefix stateful 2001:db8:77::/96 vrf 77\nnat64 v4 pool pool77 198.51.100.64 198.51.100.79\nnat64 v6v4 list nat64-acl pool pool77 vrf 77 overload match-in-vrf\n"
+  },
+  {
+    "id": "iosxe-rmon-local-error-log",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ncs4200/configuration/guide/netmgmt/17-1-1/b-rmon-17-1-1-ncs4200.html",
+    "assumption": "IOS XE 17.1.1 NCS 4200 RMON command form. This sample requests local event logging only. Confirm the platform image includes RMON alarm and event groups and that the MIB object resolves.",
+    "native": "rmon alarm 11 ifEntry.20.1 30 delta rising-threshold 25 4 falling-threshold 0 4 owner LAB\nrmon event 4 log description \"Output error threshold\" owner LAB\n"
+  },
+  {
+    "id": "iosxe-rmon-absolute-if-counter",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/rmon/configuration/xe-16-6/rmon-xe-16-6-book/Configuring_RMON_Support.html",
+    "assumption": "Autonomous IOS XE 16.6 ASR 1000 RMON syntax. The interface-indexed object must exist on the platform. This is a local log configuration without SNMP trap community settings.",
+    "native": "rmon alarm 12 ifInOctets.1 60 absolute rising-threshold 800000 5 falling-threshold 100000 5 owner LAB\nrmon event 5 log description \"Input octet threshold\" owner LAB\n"
+  },
+  {
+    "id": "iosxe-17-zbf-http-inspect-default-drop",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Autonomous IOS XE 17.x router. HTTP is in the documented Layer 3 and Layer 4 inspect protocol list. Explicit default drop and a single directed zone pair are modeled. No interface membership or complete control-plane policy is included.",
+    "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT\n"
+  },
+  {
+    "id": "iosxe-17-zbf-self-zone-pass",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Autonomous IOS XE 17.x router. Demonstrates a self-zone direction with an explicit pass for a documented HTTP protocol class and explicit default drop. This is not a complete management-plane policy.",
+    "native": "zone security LAB-MGMT\nclass-map type inspect match-all LAB-HTTP\n match protocol http\npolicy-map type inspect LAB-SELF-IN\n class type inspect LAB-HTTP\n  pass\n class class-default\n  drop\nzone-pair security LAB-MGMT-SELF source LAB-MGMT destination self\n service-policy type inspect LAB-SELF-IN\n"
+  },
+  {
+    "id": "iosxe-17-zbf-class-default-pass",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html",
+    "assumption": "Autonomous IOS XE 17.x router. Documents an explicit pass on class-default, the only pass/drop actions allowed for class-default. This policy object is not attached to interfaces or applied in a live configuration.",
+    "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-DNS\n match protocol dns\npolicy-map type inspect LAB-PASS-DEFAULT\n class type inspect LAB-DNS\n  drop\n class class-default\n  pass\nzone-pair security LAB-DEFAULT-PASS source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-PASS-DEFAULT\n"
+  },
+  {
+    "id": "iosxe-zbf-ethernet-membership",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-zone-pol-fw.html",
+    "assumption": "Routed Ethernet attachment to both sides. The declared HTTP match is directional. Return sessions, forwarding and a separate management path need testing.",
+    "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT\n\ninterface GigabitEthernet1\n zone-member security INSIDE\ninterface GigabitEthernet2\n zone-member security OUTSIDE\n"
+  },
+  {
+    "id": "iosxe-zbf-tagged-membership",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-zone-pol-fw.html",
+    "assumption": "Two routed Ethernet handoffs with synthetic 802.1Q IDs. Review the default drop and each subinterface policy before deployment.",
+    "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT\n\ninterface GigabitEthernet1.210\n encapsulation dot1Q 210\n zone-member security INSIDE\ninterface GigabitEthernet2.220\n encapsulation dot1Q 220\n zone-member security OUTSIDE\n"
   }
 ]

@@ -854,6 +854,16 @@ class Projection:
                 return True
             if managed_switching.port_command(os, line, cfg):
                 return True
+            if os in {"ios", "iosxe"} and (
+                member := re.fullmatch(r"zone-member security (\S+)", line)
+            ):
+                assign(cfg, "zone-member", {"profile": os, "zone": member[1]})
+                return True
+            if os in {"ios", "iosxe"} and line == "nat64 enable":
+                if "ios-nat64-interface" in cfg:
+                    raise ConfigError("Repeated NAT64 interface activation")
+                cfg["ios-nat64-interface"] = {"profile": os, "enabled": True}
+                return True
             if managed_nat.interface_command(os, line, cfg):
                 return True
             if managed_lan.interface_command(os, line, cfg):
@@ -1656,6 +1666,8 @@ def parse(platform, text):
         extensions["ios-te"].prepare(statements)
     if "flow-export" in extensions:
         extensions["flow-export"].prepare(statements)
+    if "xr-nat64" in extensions:
+        extensions["xr-nat64"].prepare(statements)
     if "xr-services" in extensions:
         extensions["xr-services"].prepare(statements)
     if "private-vlan" in extensions:

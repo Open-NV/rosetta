@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **141** have strict offline cases and **20** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **143** have strict offline cases and **21** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Strict 3](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | — | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 2](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | — | — | [Strict 3](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | P | — | [Path](../schema/search.md#match-iosxe-fhrp-glbp) | [Vector 3](../../fixtures/typed/iosxe.json#L1487) · [Strict 2](../../fixtures/research/iosxe.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-iosxe-anycast-gateway) | [Strict 2](../../fixtures/research/iosxe.json#L1158) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 4](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | P | [caveat 793](#source-793) · [local-readback 802](#source-802) · [local-mismatch 803](#source-803) · [local-rejection 804](#source-804) | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Strict 11](../../fixtures/research/iosxe.json#L2390) · [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | [local-readback 530](#source-530) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Vector 6](../../fixtures/typed/iosxe.json#L3704) · [Strict 1](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -237,7 +237,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | P | — | [Path](../schema/search.md#match-iosxe-mac-acls) | [Vector 2](../../fixtures/typed/iosxe.json#L3990) · [Strict 1](../../fixtures/research/iosxe.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | [Path](../schema/search.md#match-iosxe-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe.json#L148) · [Strict 1](../../fixtures/research/iosxe.json#L927) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Inspect 2](../../fixtures/research/iosxe.json#L423) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Strict 6](../../fixtures/research/iosxe.json#L423) · [Inspect 1](../../fixtures/research/iosxe.json#L430) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
@@ -542,3 +542,27 @@ Fresh guest without sending aaa new-model. All six declarations returned invalid
 **local-readback** · [Catalyst 8000V 17.18.5 AAA trial 3](../../fixtures/captures/iosxe/c8000v-aaa/trial-3.json)
 
 Explicit aaa new-model confirmed. All 26 endpoint and group steps accepted and 20 scoped lines matched, including group order. No live server, authentication or persistence check.
+
+### Source 793
+
+**caveat** · [Autonomous IOS XE 17.x stateful NAT64](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-stateful-nat64.html)
+
+The dedicated VRF procedure requires release and platform qualification. Its same-VRF overload settings differ from the general restrictions. Do not infer NPTv6 or managed mode.
+
+### Source 802
+
+**local-readback** · [Catalyst 8000V 17.18.5 NAT64 trial 1](../../fixtures/captures/iosxe/c8000v-nat64/trial-1.json)
+
+Ten new scoped settings including both Ethernet activations, prefix, pool, overload and static mapping. Only the IPv6 ACL header matched. No forwarding or NPTv6 test.
+
+### Source 803
+
+**local-mismatch** · [Catalyst 8000V 17.18.5 NAT64 trial 1](../../fixtures/captures/iosxe/c8000v-nat64/trial-1.json)
+
+Step 11 produced a diagnostic and no exact permit entry match. One unexpected scoped line remained. Effective ACL behavior is unresolved.
+
+### Source 804
+
+**local-rejection** · [Catalyst 8000V 17.18.5 NAT64 trial 1](../../fixtures/captures/iosxe/c8000v-nat64/trial-1.json)
+
+The additional pool command with a trailing prefix-length 24 returned invalid input. The pool without that suffix matched.

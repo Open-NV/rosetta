@@ -1,0 +1,89 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-counters-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "ip-in-layer3",
+      "expected_readback": [
+        "hardware counter feature ip in layer3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "hardware counter feature ip in layer3",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "hardware counter feature ip in layer3"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "hardware counter feature ip in layer3",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "ip-out-layer3",
+      "expected_readback": [
+        "hardware counter feature ip out layer3"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "hardware counter feature ip out layer3",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "hardware counter feature ip out layer3"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "hardware counter feature ip out layer3",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T20:19:57.639025+00:00"
+}

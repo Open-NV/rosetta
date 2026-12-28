@@ -562,6 +562,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("stp-v1.json")
+    elif case_set_id == "eos-counters-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("counters-v1.json")
     elif case_set_id == "eos-mlag-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("mlag-v1.json")
     elif case_set_id == "eos-wan-v1":
@@ -719,6 +721,7 @@ def _global_statement(line: str) -> bool:
         "mpls ip",
     } or line.startswith(
         (
+            "hardware counter feature ip ",
             "ip routing vrf ",
             "ip prefix-list ",
             "ip community-list ",
@@ -1032,6 +1035,7 @@ def run_campaign(
             "eos-wan-v1",
             "eos-stp-v1",
             "eos-mlag-v1",
+            "eos-counters-v1",
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",

@@ -7,8 +7,8 @@ repeat the case option, for example
 
 | Profile | Generated data |
 |---|---|
-| Classic IOS | A standard BGP community list and a separate RIP passive-interface list |
-| Autonomous IOS XE | Separate documents for BGP neighbors, IPv4 host routes, ordered prefix lists, classic EIGRP network statements, extended IPv4 ACL entries, per-interface RIP prefix filters and named explicit paths |
+| Classic IOS | A standard BGP community list, a RIP passive-interface list and named firewall inspection classes |
+| Autonomous IOS XE | Separate documents for BGP neighbors, IPv4 host routes, ordered prefix lists, classic EIGRP network statements, extended IPv4 ACL entries, per-interface RIP prefix filters, named explicit paths and one-to-one NAT64 bindings |
 | Controller-managed IOS XE | IPv4 host routes scoped to service VRF 25 |
 | NX-OS, IOS XR | Nested BGP neighbor address families with distinct export policy references and separate BGP-LS neighbor documents |
 | EOS | IPv6 prefix-list submode with ordered host matches and IPv4 RIP network selectors |

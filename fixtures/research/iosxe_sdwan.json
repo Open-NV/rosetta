@@ -1433,5 +1433,54 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
     "assumption": "Manager CLI template on Catalyst SD-WAN IOS XE 17.14.1a. Assume an existing transport EtherChannel. Check member eligibility and on-wire path selection. The dual-stack combination is a synthetic composition of the two family commands.",
     "native": "port-channel load-balance-hash-algo sdwan\nsdwan\n ip load-sharing algorithm ip-and-ports\n ipv6 load-sharing algorithm src-ip-only\n"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-vpn-4",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html",
+    "assumption": "Managed service-side overload. The ACL and tagged LAN are synthetic dependencies. Verify the preview, VPN declaration, numeric Manager input and generated name. The qualified number-VPN interpretation is provisional. No controller or forwarding test.",
+    "native": "ipv6 access-list LAB-V6\n sequence 10 permit ipv6 2001:db8:6100::/64 any\n!\ninterface GigabitEthernet4.117\n encapsulation dot1Q 117\n vrf forwarding 4\n ipv6 address 2001:db8:6100::1/64\n nat64 enable\n!\nnat64 v4 pool 1-4 198.51.100.40 198.51.100.55\nnat64 v6v4 list LAB-V6 pool 1-4 vrf 4 overload\n"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-vpn-55",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html",
+    "assumption": "Managed service-side overload. The ACL and tagged LAN are synthetic dependencies. Verify the preview, VPN declaration, numeric Manager input and generated name. The qualified number-VPN interpretation is provisional. No controller or forwarding test.",
+    "native": "ipv6 access-list LAB-V6\n sequence 10 permit ipv6 2001:db8:6100::/64 any\n!\ninterface GigabitEthernet4.117\n encapsulation dot1Q 117\n vrf forwarding 55\n ipv6 address 2001:db8:6100::1/64\n nat64 enable\n!\nnat64 v4 pool 32 198.51.100.40 198.51.100.55\nnat64 v6v4 list LAB-V6 pool 32 vrf 55 overload\n"
+  },
+  {
+    "id": "iosxe-sdwan-nat64-vpn-77",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/nat/nat-book-xe-sdwan/configure-nat64.html",
+    "assumption": "Managed service-side overload. The ACL and tagged LAN are synthetic dependencies. Verify the preview, VPN declaration, numeric Manager input and generated name. The qualified number-VPN interpretation is provisional. No controller or forwarding test.",
+    "native": "ipv6 access-list LAB-V6\n sequence 10 permit ipv6 2001:db8:6100::/64 any\n!\ninterface GigabitEthernet4.117\n encapsulation dot1Q 117\n vrf forwarding 77\n ipv6 address 2001:db8:6100::1/64\n nat64 enable\n!\nnat64 v4 pool pool10 198.51.100.40 198.51.100.55\nnat64 v6v4 list LAB-V6 pool pool10 vrf 77 overload\n"
+  },
+  {
+    "id": "iosxe-sdwan-zbf-zone-vpn-association",
+    "feature": "firewall",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-zone-based-firewall-commands.html",
+    "assumption": "Managed IOS XE Catalyst SD-WAN 17.2.1v qualified CLI. The guide demonstrates associating VPN IDs 2 and 0 with LAN and WAN zones. No numeric range is inferred from this example.",
+    "native": "zone security LAN\n vpn 2\nzone security WAN\n vpn 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-low-watermark-0",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Qualified global CLI template from Catalyst SD-WAN 17.2.1v. Processor threshold in kilobytes. Synthetic range check only. Do not derive production memory thresholds from this value.",
+    "native": "memory free low-watermark processor 0\n"
+  },
+  {
+    "id": "iosxe-sdwan-low-watermark-70694",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Qualified global CLI template from Catalyst SD-WAN 17.2.1v. Processor threshold in kilobytes. Synthetic range check only. Do not derive production memory thresholds from this value.",
+    "native": "memory free low-watermark processor 70694\n"
+  },
+  {
+    "id": "iosxe-sdwan-low-watermark-4294967295",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-global-configuration-commands.html",
+    "assumption": "Qualified global CLI template from Catalyst SD-WAN 17.2.1v. Processor threshold in kilobytes. Synthetic range check only. Do not derive production memory thresholds from this value.",
+    "native": "memory free low-watermark processor 4294967295\n"
   }
 ]

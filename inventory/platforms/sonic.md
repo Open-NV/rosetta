@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | [local-readback 239](#source-239) · [local-readback 553](#source-553) | — | [Strict 2](../../fixtures/research/sonic.json#L472) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-readback 240](#source-240) · [local-readback 241](#source-241) · [local-readback 371](#source-371) · [local-readback 372](#source-372) · [local-readback 373](#source-373) · [local-readback 374](#source-374) | [Path](../schema/search.md#match-sonic-nat44) | [Strict 6](../../fixtures/research/sonic.json#L479) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | ? | [caveat 800](#source-800) · [caveat 801](#source-801) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -2108,3 +2108,15 @@ Level 2 adjacencies and all four remote IPv4 and IPv6 host routes were checked b
 **local-reachability** · [SONiC VS direct FRR 10.7.1 level 2 endpoints](../../fixtures/captures/sonic/split/interior/isis.json)
 
 Twenty-four IPv4 and IPv6 echo replies across the two endpoints before and after recovery. Endpoints were in the same guest. No transit forwarding or hardware qualification.
+
+### Source 800
+
+**caveat** · [Community SONiC NAT design](https://github.com/sonic-net/SONiC/blob/master/doc/nat/nat_design_spec.md)
+
+The documented NAT pool and translation schema uses IPv4 addresses. A CONFIG_DB readback cannot establish NAT64 or NPTv6 support on VS or on an ASIC.
+
+### Source 801
+
+**caveat** · [Dell Enterprise SONiC NAT](https://www.dell.com/support/kbdoc/en-ca/000220835/dell-networking-sonic-network-address-translation-nat?lang=en)
+
+The illustrated IPv4 translations do not establish IPv6 translation support. Check the software bundle, switch family and exact CLI.

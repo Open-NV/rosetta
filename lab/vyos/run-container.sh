@@ -22,7 +22,7 @@ case "${1:-basic}" in
         sum=$(sha256sum "$probe" | cut -d ' ' -f 1)
         dd if="$probe" of=/tmp/probe.disk bs=512 conv=sync status=none
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/macsec/run.exp "$iso" /scratch /tmp/probe.disk "$n" "$sum" "$1" ;;
-    transit|v3links|rings|policy|ospfv3|bgpcontrols|segment|igp|multicast|discovery|wan|links|bond|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
+    transit|v3links|rings|policy|ospfv3|bgpcontrols|segment|igp|multicast|discovery|wan|links|bond|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|monitoring)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
     aaa|aaa-radius)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/aaa/run.exp "$iso" /scratch "$1" ;;

@@ -5504,11 +5504,210 @@
       }
     }
   },
+  "iosxr-ipsla-jitter-average-threshold": {
+    "native_sha256": "4516f489f7710b5a20cba69cc8484bbcad10399f6ddf00b50cd91c1ecd08eb4f",
+    "statements": 6,
+    "syntax_sha256": "cb43af9c0523b1d12bd4830c1b8197efce9f8ed35fd70ea73a7420f7ccb2be3c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 432,
+              "reaction": [
+                {
+                  "action": [
+                    "logging"
+                  ],
+                  "threshold": {
+                    "lower-limit": 8000,
+                    "upper-limit": 10000
+                  },
+                  "threshold-type": {
+                    "probes": 8,
+                    "type": "average"
+                  },
+                  "type": "jitter-average source-to-dest"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ipsla-reaction-consecutive": {
+    "native_sha256": "d4f87dedb651a64a5c07f930edc7608f0974078ecdb8b1f0a0c3ed8bfc4512a9",
+    "statements": 5,
+    "syntax_sha256": "0740a915daf9f4f80cf4c718f7cf9d80f327dadec5def6afaefceea8fdb8a257",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 433,
+              "reaction": [
+                {
+                  "action": [
+                    "logging"
+                  ],
+                  "threshold-type": {
+                    "occurrences": 4,
+                    "type": "consecutive"
+                  },
+                  "type": "connection-loss"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ipsla-reaction-trigger-target": {
+    "native_sha256": "b31a88606eddb0a4cb8057eb08a512683ddc3158676e3aba49ca854e0f99cfe9",
+    "statements": 6,
+    "syntax_sha256": "e49ab254648ad00f31985b5668ec0138fb6b5bb6cc87fb4c10fa3eacefb2a070",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 101,
+              "reaction": [
+                {
+                  "action": [
+                    "trigger"
+                  ],
+                  "threshold-type": {
+                    "type": "immediate"
+                  },
+                  "type": "timeout"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr",
+          "trigger": [
+            {
+              "source-operation": 101,
+              "target-operation": 102
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-ipsla-threshold-reaction": {
     "native_sha256": "fa6b3740abbfb4125a10b24dfce9b6108754b63f78c25b169461ffbbdb482ce3",
     "statements": 4,
     "syntax_sha256": "6240f01212850cde084702a12fe36a71e61b0e3e7eaf333d307f3e2e5ec48da0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 101,
+              "reaction": [
+                {
+                  "action": [
+                    "trigger"
+                  ],
+                  "threshold-type": {
+                    "type": "immediate"
+                  },
+                  "type": "timeout"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ipsla-threshold-reaction-hierarchical": {
+    "native_sha256": "2d9555214abca5950bbbe940e4b4bdd1dbbcdf91def3766d0ec8dd0464d2cd54",
+    "statements": 5,
+    "syntax_sha256": "14e154e3c25b81b69c534b684597fbebd854d3e38704b249bdacd4e94e968715",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 101,
+              "reaction": [
+                {
+                  "action": [
+                    "trigger"
+                  ],
+                  "threshold-type": {
+                    "type": "immediate"
+                  },
+                  "type": "timeout"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-ipsla-two-operation-timeout-trigger": {
+    "native_sha256": "298f5a9544f34864a84ac5f3134ac439fa9d7ea389d666fd699c0a704a68f28a",
+    "statements": 16,
+    "syntax_sha256": "37a7d7ba1493c5d15cab573fd2eb5d5f4e436d9a7e087d60a2960ed5ccdc1540",
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 101,
+              "target": "192.0.2.10",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            },
+            {
+              "frequency": 30,
+              "id": 102,
+              "target": "192.0.2.11",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "xr-reactions": {
+          "operation": [
+            {
+              "id": 101,
+              "reaction": [
+                {
+                  "action": [
+                    "trigger"
+                  ],
+                  "threshold-type": {
+                    "type": "immediate"
+                  },
+                  "type": "timeout"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr",
+          "trigger": [
+            {
+              "source-operation": 101,
+              "target-operation": 102
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ipv6-neighbor-discovery-ra": {
     "native_sha256": "89a3092bb10bc6bef44d12b083f2bcd597b58f1a4de1afa83b8a0fe6dc184ef3",
@@ -6698,11 +6897,178 @@
       }
     }
   },
+  "iosxr-nat64-eight-pools": {
+    "native_sha256": "730f2887c3508f87d3e2f17cbd48fd673e8bd763d8d9c08e70420265ced65c57",
+    "statements": 11,
+    "syntax_sha256": "1741100157f0745430d1fff4dbfa58a0b050575744f23d845d2ade0a2875c257",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-nat64": {
+          "cgn-service": [
+            {
+              "name": "LAB-EDGE",
+              "nat64-stateful": [
+                {
+                  "ipv4-address-pool": [
+                    "198.51.100.0/28",
+                    "198.51.100.16/28",
+                    "198.51.100.32/28",
+                    "198.51.100.48/28",
+                    "198.51.100.64/28",
+                    "198.51.100.80/28",
+                    "198.51.100.96/28",
+                    "198.51.100.112/28"
+                  ],
+                  "ipv6-prefix": "2001:db8:80::/96",
+                  "name": "XLAT"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-nat64-stateful-default-prefix": {
+    "native_sha256": "2972554b192cbd4c3e795fb50f98f6e9fc296d2141a6e0dc1601cead4c730fe4",
+    "statements": 3,
+    "syntax_sha256": "356847db8a593b603bd242ad06dc63fb478ab7d8cc7da69d63e2bfc4df9eb69e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-nat64": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "nat64-stateful": [
+                {
+                  "ipv4-address-pool": [
+                    "192.0.2.64/28"
+                  ],
+                  "name": "LAB-Xlat"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-nat64-stateful-multiple-pools": {
+    "native_sha256": "1cc93b26579347cd529927eb677385e38480d5cce7f81f14b5adc7e2a70fb0ae",
+    "statements": 4,
+    "syntax_sha256": "9e36ce79cd9822b81886ea2ed2d0ffa6eb98cbda87d7c0fe672c837c8b54b0eb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-nat64": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN",
+              "nat64-stateful": [
+                {
+                  "ipv4-address-pool": [
+                    "198.51.100.0/28",
+                    "203.0.113.64/27"
+                  ],
+                  "name": "LAB-Xlat"
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-nat64-stateful-pools": {
     "native_sha256": "2841de7652fc8af160d562d66109bda63ac636fe77fb82b0560b3dae78387b87",
     "statements": 8,
     "syntax_sha256": "1f4d9d2edd30db5063c9739880a36c303132e6eac593dd817d05f33e009db0ba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-nat64": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN64",
+              "nat64-stateful": [
+                {
+                  "ipv4-address-pool": [
+                    "192.0.2.32/28"
+                  ],
+                  "ipv6-prefix": "2001:db8:64::/96",
+                  "name": "LAB-NAT64",
+                  "serviceapp-ipv4": [
+                    2
+                  ],
+                  "serviceapp-ipv6": [
+                    1
+                  ]
+                }
+              ]
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-nat64-stateful-serviceapps": {
+    "native_sha256": "4e75f3b41c8de858043c1c924f8d4ce961d30b5ca63faa10988446fcb5e7c28b",
+    "statements": 15,
+    "syntax_sha256": "f86f0621d322299027ca22850c7fa52dbaaef98ac8d09b62372f26fcc0720c4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6100::1/96"
+                ],
+                "name": "ServiceApp1",
+                "vrf": "LAB-IN"
+              },
+              "name": "ServiceApp1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "ServiceApp2",
+                "vrf": "LAB-OUT"
+              },
+              "name": "ServiceApp2"
+            }
+          ]
+        },
+        "xr-nat64": {
+          "cgn-service": [
+            {
+              "name": "LAB-CGN64",
+              "nat64-stateful": [
+                {
+                  "ipv4-address-pool": [
+                    "192.0.2.32/28"
+                  ],
+                  "ipv6-prefix": "2001:db8:64::/96",
+                  "name": "LAB-NAT64",
+                  "serviceapp-ipv4": [
+                    2
+                  ],
+                  "serviceapp-ipv6": [
+                    1
+                  ]
+                }
+              ],
+              "service-location-preferred-active": "0/3/CPU0"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-nd-advertisement-window": {
     "native_sha256": "3aeb2cfa76e14ed3a710027316839531cc57ad42400f3a1553757fa8d5c2584d",

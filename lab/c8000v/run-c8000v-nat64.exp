@@ -1,0 +1,195 @@
+# The two sealed files are the only possible command inputs. Preserve only
+# command outcomes and exact scoped presence, never device output.
+proc translation_fail {reason} {
+    puts stderr "C8000V stage: stopped at NAT64 $reason"
+    exit 1
+}
+
+proc translation_step {line scope index} {
+    global terms_prompt_pattern timeout command_timeout_seconds
+    set_stage_timeout "NAT64 command" $command_timeout_seconds "step $index"
+    set result accepted
+    send -- "$line\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { translation_fail terms }
+        -nocase -re {% invalid input} { set result invalid; exp_continue -continue_timer }
+        -nocase -re {% incomplete command} { set result incomplete; exp_continue -continue_timer }
+        -nocase -re {% ambiguous command} { set result ambiguous; exp_continue -continue_timer }
+        -nocase -re {(%[ \t]*[a-z][a-z0-9_/-]*[: ]|unknown command|not supported|unsupported)} {
+            if {$result eq "accepted"} { set result diagnostic }
+            exp_continue -continue_timer
+        }
+        -re {ROSETTA-C8000V\(config(-if|-ipv6-acl)?\)# *$} {
+            set actual ""
+            if {[info exists expect_out(1,string)]} { set actual $expect_out(1,string) }
+            if {$actual ne $scope} {
+                if {$actual eq "" && $index in {2 6 10} && $result ne "accepted"} { return $result }
+                translation_fail "mode-$index"
+            }
+            if {$index in {2 5 6 9 10 12} && $result ne "accepted"} {
+                translation_fail "ambiguous-mode-$index"
+            }
+            return $result
+        }
+        -re {ROSETTA-C8000V\([a-zA-Z0-9+_-]+\)# *$} { translation_fail "prompt-$index" }
+        timeout { translation_fail "timeout-$index" }
+        eof { qemu_failure "NAT64 command" }
+    }
+}
+
+proc translation_frame {phase keys} {
+    global terms_prompt_pattern readback_timeout_seconds timeout
+    set frame 0
+    set ends 0
+    set hosts 0
+    set unmodeled 0
+    set banner ""
+    set block ""
+    set matches {}
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+        after 25000
+    }
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable NAT64 $phase pagination"
+    set_stage_timeout "NAT64 $phase" $readback_timeout_seconds "read scoped settings"
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { translation_fail terms }
+        -re {([^\r\n]*)[\r\n]+} {
+            set raw $expect_out(1,string)
+            regsub -all {\x1b\[[0-9;]*m} $raw "" raw
+            if {[regexp -nocase {% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key} $raw]} {
+                translation_fail "diagnostic-$phase"
+            }
+            if {!$frame} {
+                if {[regexp {^Current configuration[ \t]*:[ \t]+[0-9]+ bytes[ \t]*$} $raw]} {
+                    set frame 1
+                } elseif {[regexp -nocase {^[ \t]*(banner |hostname |nat64 |interface |ipv6 access-list |end$)} $raw]} {
+                    translation_fail "preamble-$phase"
+                }
+                exp_continue -continue_timer
+            }
+            if {$banner ne ""} {
+                if {$raw eq $banner} { set banner "" }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(\^.|[^\r\n\t ])$} $raw -> marker]} {
+                if {$ends} { translation_fail "banner-$phase" }
+                set banner $marker
+                set block ""
+                exp_continue -continue_timer
+            }
+            if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $raw]} { translation_fail "controls-$phase" }
+            regsub -all {[ \t]+} [string trim $raw] { } line
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$ends || [regexp -nocase {^banner |^Current configuration} $line]} {
+                translation_fail "framing-$phase"
+            }
+            if {$line eq "!"} { set block ""; exp_continue -continue_timer }
+            if {$line eq "end"} { incr ends; exp_continue -continue_timer }
+            if {$line eq "hostname ROSETTA-C8000V"} { incr hosts }
+            # Canonicalize only IPv6 hex in literal-address tokens. Names
+            # and other characters retain their case and spelling.
+            set normalized {}
+            foreach token [split $line] {
+                if {[regexp {^[a-fA-F0-9]*:[a-fA-F0-9:]+(/[0-9]+)?$} $token]} {
+                    set token [string toupper $token]
+                }
+                lappend normalized $token
+            }
+            set line [join $normalized]
+            if {[string index $raw 0] ni {" " "\t"}} {
+                set block ""
+                set key [list "" $line]
+                if {[regexp {^(interface |ipv6 access-list )} $line]} { set block $line }
+            } else {
+                set key [list $block $line]
+                if {$block eq ""} {
+                    # An indented global command must not count as a match.
+                    set key [list "unknown" $line]
+                }
+            }
+            if {[dict exists $keys $key]} {
+                if {[dict exists $matches $key]} { translation_fail "duplicate-$phase" }
+                dict set matches $key 1
+                if {$phase eq "pre" && ![regexp {^interface GigabitEthernet[12]$|^ipv6 unicast-routing$} $line]} {
+                    translation_fail preexisting
+                }
+            } elseif {[regexp -nocase {^nat64( |$)} $line] || $block eq "ipv6 access-list LAB-NAT64"} {
+                if {$phase eq "pre"} { translation_fail preexisting }
+                incr unmodeled
+            }
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {}
+        timeout { translation_fail "readback-$phase" }
+        eof { qemu_failure "NAT64 readback" }
+    }
+    if {$frame != 1 || $ends != 1 || $hosts != 1 || $banner ne ""} { translation_fail "incomplete-$phase" }
+    set bits ""
+    foreach key [dict keys $keys] { append bits [dict exists $matches $key] }
+    return [list $bits $unmodeled]
+}
+
+proc translation_probe {} {
+    global capture
+    set files {
+        nat64.cfg ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113
+        nat64-pool-variant.cfg d68a39df87bff95e078539b03bad7115c69715fa582ccb477bc6e63f960be4b7
+    }
+    set commands {}
+    set keys {}
+    set owner ""
+    foreach {file digest} $files {
+        set path [file join [file dirname [info script]] $file]
+        if {[lindex [exec sha256sum $path] 0] ne $digest} { translation_fail digest }
+        set fd [open $path r]
+        set rows [split [string trimright [read $fd] "\n"] "\n"]
+        close $fd
+        foreach row $rows {
+            set line [string trim $row]
+            lappend commands $line
+            if {$line eq "exit"} { set owner ""; continue }
+            if {[string index $row 0] eq " "} {
+                dict set keys [list $owner $line] 1
+            } else {
+                dict set keys [list "" $line] 1
+                set owner $line
+            }
+        }
+    }
+    if {[llength $commands] != 17 || [dict size $keys] != 14} { translation_fail plan }
+    checked_command "end" {ROSETTA-C8000V# *$} "start NAT64 preflight"
+    lassign [translation_frame pre $keys] before extras
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "configure isolated NAT64"
+    set outcomes {}
+    set index 0
+    set rejected 0
+    foreach command $commands {
+        incr index
+        set mode ""
+        if {$index in {2 3 4 6 7 8}} { set mode -if }
+        if {$index in {10 11}} { set mode -ipv6-acl }
+        if {$index in {2 6 10}} { set rejected 0 }
+        if {$rejected} {
+            lappend outcomes skipped
+            if {$command eq "exit"} { set rejected 0 }
+            continue
+        }
+        set result [translation_step $command $mode $index]
+        puts stderr "C8000V stage: NAT64 command $index $result"
+        if {$index in {2 6 10} && $result ne "accepted"} { set rejected 1 }
+        lappend outcomes $result
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "end NAT64 configuration"
+    lassign [translation_frame post $keys] after extras
+    set fd [open "$capture.part" w]
+    puts $fd "C8000V NAT64 projection v1"
+    foreach {file digest} $files { puts $fd "$file $digest" }
+    puts $fd "before $before"
+    puts $fd "outcomes [join $outcomes]"
+    puts $fd "after $after"
+    puts $fd "unmodeled $extras"
+    close $fd
+    file rename -force -- "$capture.part" $capture
+}
+translation_probe

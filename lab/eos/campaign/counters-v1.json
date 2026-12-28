@@ -1,0 +1,45 @@
+{
+  "case_set_id": "eos-counters-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "hardware counter feature ip"
+  ],
+  "cases": [
+    {
+      "id": "ip-in-layer3",
+      "source": "https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters",
+      "assumption": "Check global command acceptance and running configuration only. No ASIC, packet accounting or dedicated hardware ARP programming is exercised.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "hardware counter feature ip in layer3",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "hardware counter feature ip in layer3"
+      ]
+    },
+    {
+      "id": "ip-out-layer3",
+      "source": "https://www.arista.com/en/um-eos/eos-ingress-and-egress-per-port-for-ipv4-and-ipv6-counters",
+      "assumption": "Check global command acceptance and running configuration only. No ASIC, packet accounting or dedicated hardware ARP programming is exercised.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "hardware counter feature ip out layer3",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "hardware counter feature ip out layer3"
+      ]
+    }
+  ]
+}

@@ -126,6 +126,9 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Boot and provisioning settings](docs/boot-settings.md) covers local Cisco and EOS image selectors, console rates and Cisco 8000 Bootz configuration.
 - [AAA server configuration](docs/aaa-servers.md) covers RADIUS and TACACS+ endpoint identity, ordered groups, managed XE private members and VyOS commit checks. See the [isolated readbacks](docs/aaa-servers.md#reproduce-the-observations).
 - [VyOS NAT64 and CGNAT](docs/vyos-nat64-cgnat.md) cover translation pools and subscriber capacity. [VyOS base firewall filters](docs/vyos-firewall-base.md) cover IPv4 and IPv6 input and forwarding rules.
+- [Counters, thresholds and events](docs/counters-and-events.md) describe RMON, IP SLA reactions, memory alarms, hardware counters and telemetry collection.
+- [Cisco zone-based firewall](docs/cisco-zones.md) covers ordered inspection policies, directional pairs and Ethernet membership.
+- [Cisco stateful NAT64](docs/cisco-nat64.md) covers Ethernet attachments, pool mappings and IOS XR service bindings. [Managed IOS XE](docs/managed-iosxe-nat.md) has separate service VPN and NAT66 settings.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
 - [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.

@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **152** have primary examples, **122** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **124** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxr-span-and-erspan) | [Strict 2](../../fixtures/research/iosxr.json#L857) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Strict 6](../../fixtures/research/iosxr.json#L1165) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | — | [Path](../schema/search.md#match-iosxr-active-probes) | [Strict 1](../../fixtures/research/iosxr.json#L864) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L871) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | — | — | [Strict 6](../../fixtures/research/iosxr.json#L871) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/iosxr.json#L147) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | ? | [platform-limit 100](#source-100) · [platform-limit 649](#source-649) | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Strict 2](../../fixtures/research/iosxr.json#L990) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1256) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxr.json#L1263) | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | P | [caveat 794](#source-794) · [caveat 795](#source-795) | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Strict 5](../../fixtures/research/iosxr.json#L1263) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxr-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxr.json#L84) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | [Path](../schema/search.md#match-iosxr-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxr.json#L997) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | [Path](../schema/search.md#match-iosxr-icmp-and-path-discovery) | [Vector 3](../../fixtures/typed/iosxr.json#L2586) · [Strict 3](../../fixtures/research/iosxr.json#L1431) · [Inspect 1](../../fixtures/research/iosxr.json#L1004) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -440,3 +440,15 @@ Check LDP reachability, peer synchronization, backbone isolation, dual-homed par
 **caveat** · [Cisco 8000 IOS XR 24.3.1 and 24.4.1](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html)
 
 Bootz server metadata and management VRF configuration are release specific. Device onboarding and standby card provisioning remain untested.
+
+### Source 794
+
+**caveat** · [ASR 9000 CGv6 over VSM 26.1.x](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx/cgipv6-over-vsm.html)
+
+ServiceApp bindings and IPv4 pools use a VSM placement. Neither the XRd candidate nor an XRv parser run would qualify that hardware or its translation capacity.
+
+### Source 795
+
+**caveat** · [ASR 9000 CGv6 command reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/cgnat/command/reference/b-cgnat-cr-asr9000/b-cgnat-cr-asr9000_chapter_01.html)
+
+Stateful NAT64 permits up to eight IPv4 pools per instance and documents a default IPv6 prefix. Verify effective configuration, platform and resources separately.

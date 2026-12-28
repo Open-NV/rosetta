@@ -27,6 +27,7 @@ Commands:
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
+  nat64    probe two isolated Ethernet attachments, scoped NAT64 mappings and a pool variant
   aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
   aaa-enabled   repeat the same probe with aaa new-model in the disposable guest
   status   inspect only the recorded container after ownership checks
@@ -167,6 +168,8 @@ start_container() {
   elif [[ "$readback_mode" == 'ipsec' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ipsec-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ipsec)
+  elif [[ "$readback_mode" == 'nat64' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=nat64)
   elif [[ "$readback_mode" == 'ospfv3' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ospfv3-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ospfv3)
@@ -338,6 +341,11 @@ PY
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
   chmod 600 "$capture_file"
+  if [[ "$readback_mode" == 'nat64' ]]; then
+    python3 "$SCRIPT_DIR/replay_nat64.py" "$capture_file" || return 1
+    echo 'C8000V NAT64 evidence verified. Inspect each command outcome and match bit.'
+    return 0
+  fi
   if [[ "$readback_mode" == 'aaa-enabled' ]]; then
     PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_aaa.py" --model "$capture_file" || return 1
   elif [[ "$readback_mode" == 'aaa' ]]; then
@@ -372,6 +380,7 @@ case "$command_name" in
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;
   ospfv3) start_container ospfv3 ;;
+  nat64) start_container nat64 ;;
   aaa) start_container aaa ;;
   aaa-enabled) start_container aaa-enabled ;;
   status)

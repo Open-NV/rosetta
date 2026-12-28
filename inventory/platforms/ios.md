@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **151** have primary examples, **126** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **129** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | X | [excluded 11](#source-11) | — | [Strict 1](../../fixtures/research/ios.json#L1536) · [Plan 1](../../fixtures/hardware/ios.json#L75) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [documented 3](#source-3) | — | [Strict 2](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | P | [caveat 6](#source-6) | — | [Vector 3](../../fixtures/typed/ios.json#L1287) · [Strict 1](../../fixtures/research/ios.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L717) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | P | [caveat 792](#source-792) | — | [Strict 11](../../fixtures/research/ios.json#L976) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | — | — | [Strict 1](../../fixtures/research/ios.json#L766) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 7](#source-7) | — | [Vector 6](../../fixtures/typed/ios.json#L3393) · [Strict 1](../../fixtures/research/ios.json#L983) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -238,7 +238,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/ios.json#L3641) · [Strict 1](../../fixtures/research/ios.json#L731) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | — | — | [Vector 4](../../fixtures/typed/ios.json#L148) · [Strict 1](../../fixtures/research/ios.json#L738) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L745) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | P | [caveat 6](#source-6) | — | [Inspect 1](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | P | [caveat 6](#source-6) | — | [Strict 3](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L201) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
@@ -447,3 +447,9 @@ The 15.2S documentation covers explicit cache connections. Verify the actual IOS
 **caveat** · [Classic IOS 15.4(1)S](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf#page=15)
 
 The IOS 15S guide documents BMP collectors and peer monitoring. IOSv acceptance and collector interoperability remain unverified.
+
+### Source 792
+
+**caveat** · [Classic IOS 15.4(2)T stateful NAT64](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123)
+
+The guide covers IPv6 to IPv4 stateful mapping. Do not share the same interface with NAT44. Verify IOSv support, return routing and DNS64 separately.

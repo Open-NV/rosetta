@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **143** have primary examples, **101** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **143** have primary examples, **103** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | H | [caveat 541](#source-541) · [caveat 589](#source-589) | [Path](../schema/search.md#match-iosxe_sdwan-span-and-erspan) | — | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | C | — | — | [Inspect 3](../../fixtures/research/iosxe_sdwan.json#L1151) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | C | [documented 175](#source-175) | [Path](../schema/search.md#match-iosxe_sdwan-active-probes) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L570) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | [documented 134](#source-134) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | [documented 134](#source-134) | — | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L514) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe_sdwan-environmental-alarms) | — | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -139,7 +139,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | ? | [caveat 98](#source-98) | [Path](../schema/search.md#match-iosxe_sdwan-fhrp-glbp) | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | ? | — | — | — | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | C | [documented 652](#source-652) · [documented 657](#source-657) | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L1067) | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | C | [documented 652](#source-652) · [documented 657](#source-657) | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | [Strict 9](../../fixtures/research/iosxe_sdwan.json#L1067) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L1053) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3944) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L345) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -236,7 +236,7 @@ Example links open the first case in each group. Vector includes independent exp
 | MAC ACLs | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-mac-acls) | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | C | [documented 194](#source-194) | [Path](../schema/search.md#match-iosxe_sdwan-acl-bindings) | [Vector 4](../../fixtures/typed/iosxe_sdwan.json#L148) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | C | [documented 182](#source-182) | [Path](../schema/search.md#match-iosxe_sdwan-control-plane-policing) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L597) | Class maps, system policies, ACL match, exception rates and punt paths |
-| Firewall | C | [documented 207](#source-207) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L626) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
+| Firewall | C | [documented 207](#source-207) | [Path](../schema/search.md#match-iosxe_sdwan-firewall) | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L626) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | C | [documented 203](#source-203) | — | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L619) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
 | MACsec policy | C | [caveat 53](#source-53) · [caveat 779](#source-779) | [Path](../schema/search.md#match-iosxe_sdwan-macsec-policy) | [Plan 7](../../fixtures/hardware/iosxe_sdwan.json#L57) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | [caveat 53](#source-53) · [caveat 779](#source-779) | — | [Plan 5](../../fixtures/hardware/iosxe_sdwan.json#L66) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |

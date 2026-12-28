@@ -149,7 +149,42 @@ def check_references(
             ref("sdwan-ha-service-vpn", index, str(vpn) in vrfs)
     for index, row in enumerate(managed_ha.get("rii", []), 1):
         ref("sdwan-ha-rii-interface", index, row["interface"] in interface_names)
+    zones = device.get("cisco-zones", {})
+    declared = {row["name"] for row in zones.get("zone", [])}
+    for index, row in enumerate(interfaces, 1):
+        if member := row["config"].get("zone-member"):
+            ref("zone-member-declaration", index, member["zone"] in declared)
+    for index, row in enumerate(zones.get("zone", []), 1):
+        if row.get("vpn"):
+            ref("managed-zone-service-vpn", index, str(row["vpn"]) in vrfs)
+    if rmon := device.get("rmon"):
+        events = {e["index"] for e in rmon.get("event", [])}
+        for index, row in enumerate(rmon.get("alarm", []), 1):
+            for field in ("rising-event", "falling-event"):
+                if field in row:
+                    ref("rmon-" + field, index, row[field] in events)
+    if monitoring := device.get("vyos-monitoring"):
+        for index, kind in enumerate(("node-exporter", "frr-exporter", "vpp-exporter"), 1):
+            if "vrf" in monitoring.get(kind, {}):
+                ref("vyos-exporter-vrf", index, monitoring[kind]["vrf"] in vrfs)
+    if reactions := device.get("xr-reactions"):
+        probes = device.get("active-probes", {})
+        operations = {
+            row["id"] for row in probes.get("operation", []) if probes.get("profile") == "iosxr"
+        }
+        sources = {row["source-operation"] for row in reactions.get("trigger", [])}
+        for index, row in enumerate(reactions["operation"], 1):
+            ref("xr-reaction-operation", index, row["id"] in operations)
+            if any("trigger" in rec["action"] for rec in row["reaction"]):
+                ref("xr-reaction-trigger", index, row["id"] in sources)
+        for index, row in enumerate(reactions.get("trigger", []), 1):
+            ref("xr-reaction-target-operation", index, row["target-operation"] in operations)
     managed_nat = device.get("iosxe-sdwan-nat", {})
+    mapped_vpns = {row["vrf"] for row in managed_nat.get("nat64-mapping", [])}
+    for index, port in enumerate(interfaces, 1):
+        cfg = port["config"]
+        if cfg.get("iosxe-sdwan-nat-interface", {}).get("enabled"):
+            ref("managed-nat64-interface-mapping", index, cfg.get("vrf") in mapped_vpns)
     for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
         ref("managed-nat64-vrf", index, row["vrf"] in vrfs)
     for index, row in enumerate(managed_nat.get("nat66-prefix", []), 1):
@@ -353,6 +388,37 @@ def check_references(
         (row["platform"], row["family"], row["name"]): row
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    if nat64 := device.get("ios-nat64"):
+        prefix = nat64.get("stateful-prefix", {})
+        if "vrf" in prefix:
+            ref("ios-nat64-prefix-vrf", 1, prefix["vrf"] in vrfs)
+        for index, row in enumerate(nat64.get("dynamic-mapping", []), 1):
+            ref("ios-nat64-ipv6-list", index, (nat64["profile"], "ipv6", row["acl"]) in acl_rows)
+            if "vrf" in row:
+                ref("ios-nat64-mapping-vrf", index, row["vrf"] in vrfs)
+    xr_services = device.get("xr-nat64", {}).get("cgn-service", [])
+    service_ports = {}
+    if xr_services:
+        service_ports = {
+            row["name"]: row["config"] for row in interfaces if row["name"].startswith("ServiceApp")
+        }
+    for family in ("ipv4", "ipv6"):
+        position = 0
+        for service in xr_services:
+            for instance in service["nat64-stateful"]:
+                for number in instance.get("serviceapp-" + family, []):
+                    position += 1
+                    config = service_ports.get(f"ServiceApp{number}")
+                    ref("xr-nat64-serviceapp-" + family, position, config is not None)
+                    if config is not None:
+                        ref(
+                            "xr-nat64-serviceapp-address-" + family,
+                            position,
+                            any(
+                                ip_interface(address).version == int(family[-1])
+                                for address in config.get("address", [])
+                            ),
+                        )
     for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
         ref("managed-nat64-ipv6-list", index, ("iosxe_sdwan", "ipv6", row["list"]) in acl_rows)
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))

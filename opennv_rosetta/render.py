@@ -414,6 +414,10 @@ def _cli(
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        if member := cfg.get("zone-member"):
+            lines.append(" zone-member security " + member["zone"])
+        if "ios-nat64-interface" in cfg:
+            lines.append(" nat64 enable")
         lines.extend(embedded_ports.pop(row["name"], ()))
         lines.extend(pbr.interface_lines(os, cfg))
         if row["name"] in label_ports:
@@ -919,6 +923,18 @@ def translate(platform, candidate):
     ethernet.require_profile(platform, args[0], args[1])
     managed_switching.require_profile(platform, args[0], args[1], args[2])
     managed_nat.require_profile(platform, device)
+    if "sdwan-low-watermark" in args[0] and platform != "iosxe_sdwan":
+        raise ConfigError("Processor free memory threshold requires managed IOS XE")
+    if any(
+        row["config"].get("zone-member", {}).get("profile", platform) != platform for row in args[1]
+    ):
+        raise ConfigError("Firewall zone membership requires its source profile")
+    if any(
+        setting["profile"] != platform
+        for row in args[1]
+        if (setting := row["config"].get("ios-nat64-interface"))
+    ):
+        raise ConfigError("NAT64 interface activation requires its source profile")
     if managed_lan.KEY in device and platform != managed_lan.PROFILE:
         raise ConfigError("Managed LAN IP services require the original SD-WAN profile")
     if platform != "iosxr" and any(

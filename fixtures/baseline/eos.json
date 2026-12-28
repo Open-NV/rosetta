@@ -3313,7 +3313,95 @@
     "native_sha256": "4a5e5b0c21a7035c5584adb3c4a74bab324813ffe378105d56e02f4ee6933169",
     "statements": 1,
     "syntax_sha256": "a16823c875cbe7679801f72ad9e993eb7a5f5c60af6e9098138b34f463c1d221",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-counters": {
+          "ip-layer3": [
+            {
+              "direction": "in",
+              "enabled": true
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-ip-counters-layer3-disable-in": {
+    "native_sha256": "e707fe6c406039f6defa1d0cc4c06efeab06e17674ab9c060530c507dd9cc4af",
+    "statements": 1,
+    "syntax_sha256": "eca5308183b16c1e802c7884eead8f0e21bac59fc3cd7cb7db73def7cc85a0a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-counters": {
+          "ip-layer3": [
+            {
+              "direction": "in",
+              "enabled": false
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-ip-counters-layer3-disable-out": {
+    "native_sha256": "d9b54dcfcb17bc5f233eaa5561fbaa2faeabcd07dc32cf4c257072452184be43",
+    "statements": 1,
+    "syntax_sha256": "292dde284073b7443bcc74aa0b755ba6fb321d8617b2340ac96f8f779bd5fa9d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-counters": {
+          "ip-layer3": [
+            {
+              "direction": "out",
+              "enabled": false
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-ip-counters-layer3-out": {
+    "native_sha256": "7fcba6cc5c368802c32f8eba64158d08982353d4fef9c9be32b9d3e0b9643943",
+    "statements": 1,
+    "syntax_sha256": "b47c7d1c38dd79083a92ee6941ce7c6620eeb822ab2c2d0844b95a4c0f40637a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-counters": {
+          "ip-layer3": [
+            {
+              "direction": "out",
+              "enabled": true
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-ip-counters-layer3-pair": {
+    "native_sha256": "4f47bd67e44b236a76fa1f80dd25ab13feb13530d8f1988fa7682f55c701a94a",
+    "statements": 2,
+    "syntax_sha256": "efe1f670da6f4e4311ee69267123a00b33f07996f80307f170a1f6f16f6f3be6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-counters": {
+          "ip-layer3": [
+            {
+              "direction": "in",
+              "enabled": true
+            },
+            {
+              "direction": "out",
+              "enabled": true
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-ip-source-guard": {
     "native_sha256": "c7396cfb33fa6e0e29fc006cbe54cb141f73ab512fd542f98e6d88f070283606",

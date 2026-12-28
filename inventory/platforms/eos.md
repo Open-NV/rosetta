@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **127** have strict offline cases and **83** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **128** have strict offline cases and **83** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | [local-incomplete 593](#source-593) · [local-mismatch 596](#source-596) · [local-readback 600](#source-600) | — | [Strict 3](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) | — | [Strict 2](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | [local-rejection 805](#source-805) | — | [Strict 5](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1130) · [Plan 1](../../fixtures/hardware/eos.json#L282) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -139,7 +139,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | ? | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | [local-mismatch 549](#source-549) · [local-readback 551](#source-551) | [Path](../schema/search.md#match-eos-anycast-gateway) | [Vector 2](../../fixtures/typed/eos.json#L2872) · [Strict 1](../../fixtures/research/eos.json#L1088) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | ? | [caveat 798](#source-798) · [caveat 799](#source-799) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | [local-rejection 511](#source-511) · [local-rejection 520](#source-520) | — | [Strict 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [local-readback 532](#source-532) · [local-readback 535](#source-535) · [local-readback 537](#source-537) · [local-readback 539](#source-539) · [local-readback 540](#source-540) | — | [Vector 1](../../fixtures/typed/eos.json#L3733) · [Strict 1](../../fixtures/research/eos.json#L1116) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -1225,3 +1225,21 @@ Five scoped reads matched 16 lines. VLAN and port-channel trunk group, SVI no au
 **caveat** · [EOS IPv4 configuration guide](https://www.arista.com/en/um-eos/eos-ipv4)
 
 The GRE tunnel section excludes MLAG and VXLAN coexistence. Verify the target release and platform before combining services.
+
+### Source 798
+
+**caveat** · [EOS 4.24.0F MAP-T border relay](https://www.arista.com/en/support/toi/eos-4-24-0f)
+
+Arista describes stateless translation on Tofino for MAP-T. Verify target ASIC, profile and license. General stateful NAT64 and NPTv6 remain unresolved.
+
+### Source 799
+
+**caveat** · [EOS 4.31.0F PREF64](https://www.arista.com/en/support/toi/eos-4-31-0f)
+
+The IPv6 router advertisement option communicates the NAT64 prefix. Advertising the prefix does not establish translation on that device.
+
+### Source 805
+
+**local-rejection** · [cEOSarm-lab 4.35.8M routed IP counters](../../fixtures/captures/eos/counters/trial-1.json)
+
+Both configured ingress and egress Layer 3 IP counter commands were unavailable on this image. Neither counter line appeared. Use supported ASICs for packet accounting.

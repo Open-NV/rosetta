@@ -2868,5 +2868,68 @@
     "native": "vrf LAB-BOOTZ\n!\ninterface MgmtEth0/RP0/CPU0/0\n vrf LAB-BOOTZ\n ipv4 address 192.0.2.22 255.255.255.0\n!\nztp bootz-server ip 192.0.2.60 port 5000 trust-anchor /misc/disk1/lab-bootz-ca.pem\nztp bootz\n vrf LAB-BOOTZ\n interface MgmtEth 0/RP0/CPU0/0\n!\n",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
     "assumption": "Synthetic composition of a Cisco 8000 Bootz management VRF and stored server on the same IPv4 subnet. Assumes 24.4.1 or later, compatible chassis and a provisioned trust anchor. This fragment does not perform bootstrap or verify reachability."
+  },
+  {
+    "id": "iosxr-nat64-stateful-serviceapps",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cgnat/configuration/guide/b-cgnat-cg-asr9k-26xx/cgipv6-over-vsm.html",
+    "assumption": "ASR 9000 26.1.x over VSM. Synthetic ServiceApp addresses and distinct inside and outside VRFs follow the documented families. The slot, VRFs, routing, service activation and physical cards must be provisioned independently. This persistent fragment omits commit boundaries.",
+    "native": "interface ServiceApp1\n vrf LAB-IN\n ipv6 address 2001:db8:6100::1/96\n!\ninterface ServiceApp2\n vrf LAB-OUT\n ipv4 address 192.0.2.1 255.255.255.0\n!\nservice cgn LAB-CGN64\n service-location preferred-active 0/3/CPU0\n service-type nat64 stateful LAB-NAT64\n  ipv6-prefix 2001:db8:64::/96\n  ipv4 address-pool 192.0.2.32/28\n  address-family ipv4\n   interface ServiceApp2\n  address-family ipv6\n   interface ServiceApp1\n"
+  },
+  {
+    "id": "iosxr-nat64-stateful-multiple-pools",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/cgnat/command/reference/b-cgnat-cr-asr9000/b-cgnat-cr-asr9000_chapter_01.html",
+    "assumption": "Cisco ASR 9000 IOS XR CGv6 stateful NAT64 command reference. Up to eight address pools are documented per instance. The selected 198.51.100.0/28 and 203.0.113.64/27 ranges are RFC 5737 examples and must be replaced for deployment.",
+    "native": "service cgn LAB-CGN\n service-type nat64 stateful LAB-Xlat\n  ipv4 address-pool 198.51.100.0/28\n  ipv4 address-pool 203.0.113.64/27\n"
+  },
+  {
+    "id": "iosxr-nat64-stateful-default-prefix",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/cgnat/command/reference/b-cgnat-cr-asr9000/b-cgnat-cr-asr9000_chapter_01.html",
+    "assumption": "Cisco ASR 9000 IOS XR CGv6 stateful NAT64 command reference documents 64:ff9b::/96 as the default prefix. The native fragment omits ipv6-prefix to preserve that default and does not model or infer deployment topology.",
+    "native": "service cgn LAB-CGN\n service-type nat64 stateful LAB-Xlat\n  ipv4 address-pool 192.0.2.64/28\n"
+  },
+  {
+    "id": "iosxr-nat64-eight-pools",
+    "feature": "nat64-and-nptv6",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/cgnat/command/reference/b-cgnat-cr-asr9000/b-cgnat-cr-asr9000_chapter_01.html",
+    "assumption": "Eight pools exercise the documented upper bound in one instance. The values are synthetic networks. Verify VSM resources and the omitted ServiceApp topology on the target.",
+    "native": "service cgn LAB-EDGE\n service-type nat64 stateful XLAT\n  ipv6-prefix 2001:db8:80::/96\n  ipv4 address-pool 198.51.100.0/28\n  ipv4 address-pool 198.51.100.16/28\n  ipv4 address-pool 198.51.100.32/28\n  ipv4 address-pool 198.51.100.48/28\n  ipv4 address-pool 198.51.100.64/28\n  ipv4 address-pool 198.51.100.80/28\n  ipv4 address-pool 198.51.100.96/28\n  ipv4 address-pool 198.51.100.112/28\n"
+  },
+  {
+    "id": "iosxr-ipsla-threshold-reaction-hierarchical",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "Cisco 8000 IOS XR 7.11.x. Reaction for existing IP SLA operation 101. Timeout generates a trigger reaction immediately. The 1-2048 operation-number bounds are documented.",
+    "native": "ipsla\n reaction operation 101\n  react timeout\n   action trigger\n   threshold type immediate"
+  },
+  {
+    "id": "iosxr-ipsla-jitter-average-threshold",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/b-system-monitoring-cr-cisco8k/m-ip-service-level-agreement-commands-Cisco8000.html",
+    "assumption": "Cisco 8000 IOS XR 7.11.x. Jitter average from source to destination with an eight-probe averaging window and lower/upper values. Average window supports 1-16. Lower threshold supports 1-4294967295 and upper threshold 5000-4294967295.",
+    "native": "ipsla\n reaction operation 432\n  react jitter-average source-to-dest\n   action logging\n   threshold type average 8\n   threshold lower-limit 8000 upper-limit 10000"
+  },
+  {
+    "id": "iosxr-ipsla-reaction-consecutive",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "Cisco 8000 IOS XR 7.11.x. Connection-loss logs after four consecutive violations. Cisco documents a consecutive occurrence range of 1-16.",
+    "native": "ipsla\n reaction operation 433\n  react connection-loss\n   action logging\n   threshold type consecutive 4"
+  },
+  {
+    "id": "iosxr-ipsla-reaction-trigger-target",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "Cisco 8000 IOS XR 7.11.x. Operation 101 has an action trigger and can activate separately configured pending operation 102. The source and target IDs must both be configured operations and the target must be pending.",
+    "native": "ipsla\n reaction operation 101\n  react timeout\n   action trigger\n   threshold type immediate\n reaction trigger 101 102"
+  },
+  {
+    "id": "iosxr-ipsla-two-operation-timeout-trigger",
+    "feature": "counters-and-thresholds",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-monitoring/711x/configuration/guide/b-system-monitoring-cg-cisco8k-711x/implementing-ip-service-level-agreements.html",
+    "assumption": "Two synthetic ICMP echo operations under one IP SLA root. Timeout triggers the second operation. Confirm its pending state, schedule and lifetime separately.",
+    "native": "ipsla\n operation 101\n  type icmp echo\n  destination address 192.0.2.10\n  frequency 30\n  timeout 1000\n operation 102\n  type icmp echo\n  destination address 192.0.2.11\n  frequency 30\n  timeout 1000\n reaction operation 101\n  react timeout\n   action trigger\n   threshold type immediate\n reaction trigger 101 102\n"
   }
 ]

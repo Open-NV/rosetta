@@ -17,6 +17,7 @@ from . import (
     dns,
     edge_queues,
     eos_boot,
+    eos_counters,
     eos_ptp,
     eos_segment,
     eos_vlan_controls,
@@ -26,6 +27,7 @@ from . import (
     ethernet_services,
     flow_export,
     flowspec,
+    ios_nat64,
     ios_te,
     ipsec_policy,
     ipv6_fhs,
@@ -42,6 +44,7 @@ from . import (
     private_vlan,
     qos,
     rip,
+    rmon,
     rpki,
     sdwan_l2vpn,
     sflow,
@@ -68,6 +71,7 @@ from . import (
     vyos_firewall_base,
     vyos_ipsec,
     vyos_management,
+    vyos_monitoring,
     vyos_nat,
     vyos_qos,
     vyos_segment,
@@ -80,14 +84,22 @@ from . import (
     xr_mab,
     xr_mirror,
     xr_mstp,
+    xr_nat64,
+    xr_reactions,
     xr_segment,
     xr_services,
     xr_storm,
     xr_te,
+    zones,
 )
 from .model import ConfigError
 
 FEATURES = {
+    "rmon": rmon,
+    "eos-counters": eos_counters,
+    "cisco-zones": zones,
+    "ios-nat64": ios_nat64,
+    "xr-nat64": xr_nat64,
     "xr-config-groups": xr_config_groups,
     "xr-bootz": xr_bootz,
     "cisco-boot": cisco_boot,
@@ -141,6 +153,7 @@ FEATURES = {
     "dc-queues": dc_queues,
     "qos": qos,
     "active-probes": active_probes,
+    "xr-reactions": xr_reactions,
     "console": console,
     "rip": rip,
     "mac-acl": mac_acl,
@@ -156,6 +169,7 @@ FEATURES = {
     "vyos-ipsec": vyos_ipsec,
     "vyos-firewall-base": vyos_firewall_base,
     "vyos-management": vyos_management,
+    "vyos-monitoring": vyos_monitoring,
     "vyos-nat": vyos_nat,
     "vyos-qos": vyos_qos,
     "edge-queues": edge_queues,
@@ -287,6 +301,22 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key == "xr-reactions" and "active-probes" in device:
+            # Both syntaxes own one XR IP SLA root. Keep the operation first.
+            parent, separator, children = module.render(profile, data).partition("\n")
+            if (
+                parent != "ipsla"
+                or not separator
+                or not native.endswith("\n")
+                or native.splitlines().count("ipsla") != 1
+            ):
+                raise ConfigError("Ambiguous IOS XR IP SLA root")
+            native += children
+            continue
+        if key == "cisco-zones":
+            # Declare named security zones and policies before attaching ports.
+            native = module.render(profile, data) + native
+            continue
         if key == "chassis-control" and profile == "iosxe":
             native = module.render(profile, data) + native
             continue

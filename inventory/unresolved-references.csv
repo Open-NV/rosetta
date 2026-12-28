@@ -25,6 +25,8 @@ ios,typed,rip-extranet-out,rip-interface,1
 ios,typed,rip-extranet-out,rip-prefix-list,1
 ios,typed,rip-extranet-in-out,rip-interface,1
 ios,typed,rip-extranet-in-out,rip-prefix-list,1
+ios,research,ios-1542t-nat64-dynamic-one-to-one,ios-nat64-ipv6-list,1
+ios,research,ios-1542t-nat64-dynamic-pat,ios-nat64-ipv6-list,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
 ios,research,ios-c1000-sflow-interface-sampling,sflow-counter-sampling-collector,1
 ios,research,ios-c1000-sflow-interface-sampling,sflow-input-collector,1
@@ -50,6 +52,7 @@ ios,research,ios-partner-ospf-static,ospfv2-process-route-map,1
 ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
 ios,research,ios-rip-conditional-default,rip-default-route-map,1
 ios,research,ios-rip-partner-key-reference,rip-external-key-chain,1
+ios,research,ios-rmon-delta-sample,rmon-rising-event,1
 ios,research,ios-span-vlan-rx,mirror-destination-interface,1
 ios,research,ios-span-vlan-rx,mirror-source-vlan,1
 ios,research,ios-te-rsvp-tunnel-explicit,ios-te-unnumbered-source,1
@@ -94,6 +97,10 @@ iosxe,typed,rip-extranet-in-out,rip-prefix-list,1
 iosxe,typed,snoop-version-1-vlan-120,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-700,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-1006,snooping-vlan,1
+iosxe,research,iosxe-17-nat64-dynamic-pat,ios-nat64-ipv6-list,1
+iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-ipv6-list,1
+iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-mapping-vrf,1
+iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-prefix-vrf,1
 iosxe,research,iosxe-aaa-exec-authorization-list,aaa-tacacs-servers,1
 iosxe,research,iosxe-active-probe-icmp,probe-source-interface,1
 iosxe,research,iosxe-bgp-flowspec,flowspec-neighbor,2
@@ -216,6 +223,12 @@ iosxe_sdwan,research,iosxe-sdwan-nat64-pool10-service-vrf,managed-nat64-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-nat64-service-pool,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-nat64-service-pool,managed-nat64-ipv6-list,1
 iosxe_sdwan,research,iosxe-sdwan-nat64-service-pool,managed-nat64-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-4,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-4,managed-nat64-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-55,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-55,managed-nat64-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-77,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-nat64-vpn-77,managed-nat64-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-nat66-equal-prefixes-vrf34,managed-nat66-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-nat66-prefix-vrf,managed-nat66-route-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-nat66-prefix-vrf,managed-nat66-vrf,1
@@ -250,6 +263,7 @@ iosxe_sdwan,research,iosxe-sdwan-service-vpn-dhcp-24,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-standalone-service-vpn-25,dhcp-server-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-static-route-service-vrf,static-route-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-vrf-interface-svi,interface-vrf,1
+iosxe_sdwan,research,iosxe-sdwan-zbf-zone-vpn-association,managed-zone-service-vpn,1
 iosxe_sdwan,hardware,iosxe-sdwan-class-wred,qos-policy-class-map,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-asymmetric-routing,sdwan-ha-asymmetric-interface,1
 iosxe_sdwan,hardware,iosxe-sdwan-ha-group-control-data,sdwan-ha-control-interface,1
@@ -341,6 +355,7 @@ nxos,research,nxos-relay6-egress,dhcpv6-outgoing-interface,1
 nxos,research,nxos-relay6-vrf,dhcpv6-server-vrf,1
 nxos,research,nxos-rip-redistribution-filter,rip-nxos-feature,1
 nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
+nxos,research,nxos-rmon-interface-counter-alarm,rmon-rising-event,1
 nxos,research,nxos-sflow-collector-interface,sflow-data-source,1
 nxos,research,nxos-span-local-rx,mirror-destination-interface,1
 nxos,research,nxos-span-local-rx,mirror-source-interface,1
@@ -416,6 +431,14 @@ iosxr,research,iosxr-iccp-backbone-ethernet-monitor,xr-iccp-member-neighbor,1
 iosxr,research,iosxr-iccp-isolation-recovery-delay,xr-iccp-member-neighbor,1
 iosxr,research,iosxr-igmp-group-cap,multicast-interface,1
 iosxr,research,iosxr-igmp-static-group-membership,multicast-interface,1
+iosxr,research,iosxr-ipsla-jitter-average-threshold,xr-reaction-operation,1
+iosxr,research,iosxr-ipsla-reaction-consecutive,xr-reaction-operation,1
+iosxr,research,iosxr-ipsla-reaction-trigger-target,xr-reaction-operation,1
+iosxr,research,iosxr-ipsla-reaction-trigger-target,xr-reaction-target-operation,1
+iosxr,research,iosxr-ipsla-threshold-reaction,xr-reaction-operation,1
+iosxr,research,iosxr-ipsla-threshold-reaction,xr-reaction-trigger,1
+iosxr,research,iosxr-ipsla-threshold-reaction-hierarchical,xr-reaction-operation,1
+iosxr,research,iosxr-ipsla-threshold-reaction-hierarchical,xr-reaction-trigger,1
 iosxr,research,iosxr-l2vpn-bridge-domain-access-vfi,xr-l2vpn-attachment-interface,1
 iosxr,research,iosxr-l2vpn-bridge-domain-access-vfi,xr-vpls-vfi-pw-class,1
 iosxr,research,iosxr-l2vpn-pseudowire-xconnect,xr-l2vpn-attachment-interface,1
@@ -432,6 +455,10 @@ iosxr,research,iosxr-mpls-te-numbered-tunnel-dynamic,xr-te-unnumbered-source,1
 iosxr,research,iosxr-msdp-peer-originator-id,multicast-interface,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
+iosxr,research,iosxr-nat64-stateful-pools,xr-nat64-serviceapp-ipv4,1
+iosxr,research,iosxr-nat64-stateful-pools,xr-nat64-serviceapp-ipv6,1
+iosxr,research,iosxr-nat64-stateful-serviceapps,interface-vrf,1
+iosxr,research,iosxr-nat64-stateful-serviceapps,interface-vrf,2
 iosxr,research,iosxr-netconf-ssh-agent,netconf-ssh-vrf,1
 iosxr,research,iosxr-netflow-exporter-sampler,flow-exporter-source,1
 iosxr,research,iosxr-ospf-redistribute-connected,ospfv2-process-route-policy,1

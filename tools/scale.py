@@ -20,6 +20,8 @@ PROFILES = {
     "eos-rip-networks": "eos",
     "iosxe-rip-partners": "iosxe",
     "ios-rip-passive": "ios",
+    "ios-firewall-classes": "ios",
+    "iosxe-nat64-bindings": "iosxe",
     "classic-communities": "ios",
     "managed-vrf-routes": "iosxe_sdwan",
     "eos-ipv6-prefixes": "eos",
@@ -32,6 +34,16 @@ PROFILES = {
     "sonic-fg-members": "sonic",
 }
 CASES = {
+    "ios-firewall-classes": (
+        "",
+        "class-map type inspect match-any HTTP-{index}\n match protocol http",
+        ("cisco-zones", "inspect-class"),
+    ),
+    "iosxe-nat64-bindings": (
+        "nat64 prefix stateful 2001:db8:64::/96",
+        "nat64 v6v4 static {v6} {addr}",
+        ("ios-nat64", "static-mapping"),
+    ),
     "nxos-link-state": (
         "router bgp 64501\n address-family link-state",
         " neighbor {addr}\n  remote-as 64512\n  address-family link-state",

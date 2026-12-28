@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **124** have strict offline cases and **82** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **128** have strict offline cases and **85** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -43,7 +43,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Redundancy | - | — | — | — | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1319) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-vyos-configuration-transactions) | [Strict 1](../../fixtures/research/vyos.json#L927) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | [Path](../schema/search.md#match-vyos-event-automation) | [Inspect 2](../../fixtures/research/vyos.json#L710) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | [local-readback 806](#source-806) | [Path](../schema/search.md#match-vyos-event-automation) | [Strict 2](../../fixtures/research/vyos.json#L710) · [Inspect 1](../../fixtures/research/vyos.json#L983) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | - | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -55,7 +55,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RESTCONF | - | — | — | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | ? | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | V | — | — | [Inspect 1](../../fixtures/research/vyos.json#L703) | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | P | [local-readback 806](#source-806) | — | [Strict 2](../../fixtures/research/vyos.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-vyos-span-and-erspan) | [Strict 2](../../fixtures/research/vyos.json#L1039) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | — | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-vyos-active-probes) | [Strict 1](../../fixtures/research/vyos.json#L976) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1109) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | [local-readback 806](#source-806) | — | [Strict 5](../../fixtures/research/vyos.json#L1109) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | ? | — | — | — | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -301,7 +301,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SONiC persistence | - | — | — | — | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
 | SONiC ASIC namespaces | - | — | — | — | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | V | — | — | [Strict 1](../../fixtures/research/vyos.json#L1179) | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
-| VyOS VPP | P | — | [Path](../schema/search.md#match-vyos-vyos-vpp) | [Plan 1](../../fixtures/hardware/vyos.json#L57) | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
+| VyOS VPP | P | — | [Path](../schema/search.md#match-vyos-vyos-vpp) | [Strict 1](../../fixtures/research/vyos.json#L2320) · [Plan 1](../../fixtures/hardware/vyos.json#L57) | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
 | SONiC counter polling | - | — | — | — | Flex counter groups, enable state, startup delay, polling interval, bulk size and ASIC support |
 
 ## Scale
@@ -914,3 +914,9 @@ One active and one disabled endpoint, request source, global timeout and mandato
 **local-readback** · [VyOS 2026.12.24-0014 rolling RADIUS login controls](../../fixtures/captures/vyos/aaa-radius/running-readback.set)
 
 Eleven scoped settings matched after commit. Both address families, request sources, port, priority, timeout and mandatory mode were retained. The test used no remote service.
+
+### Source 806
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 monitoring trial 1](../../fixtures/captures/vyos/monitoring/provenance.json)
+
+All three settings matched after commit. Node Exporter was configured for loopback and a link event was selected. No scrape, link transition, event delivery or forwarding check.

@@ -158,7 +158,18 @@ def test_model_trial_archived_plan_and_immutable_prerequisite():
         trial["prerequisite"],
         "lab/c8000v/replay_aaa.py",
     }
+    # Shared launchers gained a separate NAT64 mode after the AAA collection.
+    # Their original bytes remain available in Open-NV/rosetta at 7323d4dbdfc4.
+    archived = {
+        "lab/c8000v/Dockerfile": "b1c70cd0fb1084003b153381799bf43dae2fceaa278fd99a1a50317952e12303",
+        "lab/c8000v/run.sh": "7a92de6cbd1128f68c8a6cd4e3a4db38b65c1284e0b7e6580eaf30817f20ec13",
+        "lab/c8000v/run-container.sh": "a3e2675c297966636af8a4cbf52b89492105e5af2d1cc0835762291cf93d1b10",
+        "lab/c8000v/run-c8000v.exp": "e9d067e3f89ccfd93a199eba81c4a376efe64dc3b54a5fd85e1a704dcba73e42",
+    }
     for name, digest in trial["input_sha256"].items():
+        if name in archived:
+            assert digest == archived[name]
+            continue
         data = (ROOT / name).read_bytes()
         if name == "lab/c8000v/run-c8000v-aaa.exp":
             # The launcher at collection time had an extra blank line at EOF.

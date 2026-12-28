@@ -2535,3 +2535,62 @@ ios-15s-two-rpki-servers|RPKI
 ios-15s-bmp-server-and-client|BGP monitoring
 ios-15s-ipv6-bmp-target|BGP monitoring
 ios-15s-bmp-two-servers|BGP monitoring
+ios-1542t-nat64-dynamic-pat|NAT64 and NPTv6
+ios-1542t-nat64-dynamic-one-to-one|NAT64 and NPTv6
+ios-1542t-nat64-static-v6v4|NAT64 and NPTv6
+ios-nat64-ethernet-translation|NAT64 and NPTv6
+ios-nat64-synthesis-32|NAT64 and NPTv6
+ios-nat64-synthesis-40|NAT64 and NPTv6
+ios-nat64-synthesis-48|NAT64 and NPTv6
+ios-nat64-synthesis-56|NAT64 and NPTv6
+ios-nat64-synthesis-64|NAT64 and NPTv6
+ios-nat64-synthesis-96|NAT64 and NPTv6
+iosxe-17-nat64-dynamic-pat|NAT64 and NPTv6
+iosxe-17-nat64-vrf-aware-pat|NAT64 and NPTv6
+iosxe-17-nat64-static-v6v4|NAT64 and NPTv6
+iosxe-nat64-ethernet-translation|NAT64 and NPTv6
+iosxe-nat64-synthesis-32|NAT64 and NPTv6
+iosxe-nat64-synthesis-40|NAT64 and NPTv6
+iosxe-nat64-synthesis-48|NAT64 and NPTv6
+iosxe-nat64-synthesis-56|NAT64 and NPTv6
+iosxe-nat64-synthesis-64|NAT64 and NPTv6
+iosxe-nat64-synthesis-96|NAT64 and NPTv6
+iosxe-nat64-ethernet-vrf-tagged|NAT64 and NPTv6
+iosxr-nat64-stateful-serviceapps|NAT64 and NPTv6
+iosxr-nat64-stateful-multiple-pools|NAT64 and NPTv6
+iosxr-nat64-stateful-default-prefix|NAT64 and NPTv6
+iosxr-nat64-eight-pools|NAT64 and NPTv6
+iosxe-sdwan-nat64-vpn-4|NAT64 and NPTv6
+iosxe-sdwan-nat64-vpn-55|NAT64 and NPTv6
+iosxe-sdwan-nat64-vpn-77|NAT64 and NPTv6
+ios-rmon-absolute-threshold|Counters and thresholds
+iosxe-rmon-local-error-log|Counters and thresholds
+iosxe-rmon-absolute-if-counter|Counters and thresholds
+nxos-rmon-local-error-log|Counters and thresholds
+ios-151s-zbf-web-inspect-drop-default|Firewall
+ios-zbf-ethernet-membership|Firewall
+iosxe-17-zbf-http-inspect-default-drop|Firewall
+iosxe-17-zbf-self-zone-pass|Firewall
+iosxe-17-zbf-class-default-pass|Firewall
+iosxe-zbf-ethernet-membership|Firewall
+iosxe-zbf-tagged-membership|Firewall
+iosxe-sdwan-zbf-zone-vpn-association|Firewall
+eos-ip-counters-layer3-out|Counters and thresholds
+eos-ip-counters-layer3-disable-in|Counters and thresholds
+eos-ip-counters-layer3-disable-out|Counters and thresholds
+eos-ip-counters-layer3-pair|Counters and thresholds
+iosxr-ipsla-threshold-reaction-hierarchical|Counters and thresholds
+iosxr-ipsla-jitter-average-threshold|Counters and thresholds
+iosxr-ipsla-reaction-consecutive|Counters and thresholds
+iosxr-ipsla-reaction-trigger-target|Counters and thresholds
+iosxr-ipsla-two-operation-timeout-trigger|Counters and thresholds
+iosxe-sdwan-low-watermark-0|Counters and thresholds
+iosxe-sdwan-low-watermark-70694|Counters and thresholds
+iosxe-sdwan-low-watermark-4294967295|Counters and thresholds
+vyos-monitoring-host-loopback-link|Counters and thresholds
+vyos-monitoring-host-textfile|Counters and thresholds
+vyos-monitoring-frr-peers|Counters and thresholds
+vyos-monitoring-frr-routing|Counters and thresholds
+vyos-monitoring-events|Event automation
+vyos-monitoring-tenant|Telemetry
+vyos-monitoring-vpp-stats|VyOS VPP

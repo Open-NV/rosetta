@@ -56,7 +56,10 @@ def test_managed_nat64_global_pool_and_interface_enable_roundtrip():
 
 
 def test_managed_commands_are_not_accepted_in_autonomous_iosxe():
-    for native in (NAT64, NAT66, "interface GigabitEthernet1\n nat64 enable\n"):
+    for native in (
+        "nat64 enable\n",
+        "nat64 v4 pool 1-34 198.51.100.40 198.51.100.55\n",
+    ):
         with pytest.raises(ConfigError):
             parse("iosxe", native)
 
@@ -75,6 +78,29 @@ def test_nat64_enable_only_in_interface_and_invalid_pool_reference_rejected():
     assert normalized(
         parse("iosxe_sdwan", translate("iosxe_sdwan", range_candidate))
     ) == normalized(range_candidate)
+
+
+@pytest.mark.parametrize(
+    "pool",
+    ("33", "pool33", "pool10-11", "1-512", "1-65531"),
+)
+def test_nat64_pool_identifiers_reject_out_of_bounds_or_unsupported_forms(pool):
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", f"nat64 v4 pool {pool} 198.51.100.40 198.51.100.55\n")
+
+
+def test_nat64_pool_qualified_name_must_match_its_service_vpn():
+    native = NAT64.replace("vrf 34 overload", "vrf 35 overload").replace("pool 10", "pool 1-34")
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+
+
+def test_nat64_pool_limit_is_31_even_when_pool_numbers_are_valid():
+    native = "".join(
+        f"nat64 v4 pool {number} 198.51.100.40 198.51.100.55\n" for number in range(1, 33)
+    )
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
 
 
 def test_nat66_prefix_family_and_length_are_checked():

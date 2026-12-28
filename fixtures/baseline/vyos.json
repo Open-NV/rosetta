@@ -4343,6 +4343,192 @@
       }
     }
   },
+  "vyos-monitoring-events": {
+    "native_sha256": "f9c88e378f7c3ad6f51680e9a923d739f0f3d328d8f5e97d384919a1f27f51d5",
+    "statements": 5,
+    "syntax_sha256": "38197bbac7042f4b900b29dadc38a21e507389f147171cb44e2f5f9cf4efaa7e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "network-event": [
+            "link",
+            "addr",
+            "route",
+            "neigh",
+            "rule"
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-frr-peers": {
+    "native_sha256": "e71d7fca9c1098416d939d8cb41aa52e135b4fd954a44fbc67e1f9c812528f3a",
+    "statements": 8,
+    "syntax_sha256": "126fd0ffe9d97f5be48e366e9e68616b18b7e1993aba1faff60e82fad8ca5189",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "frr-exporter": {
+            "bgp-collector": [
+              "advertised-prefixes",
+              "accept-filtered-prefixes",
+              "peer-type",
+              "peer-hostname",
+              "peer-group"
+            ],
+            "listen-address": [
+              "127.0.0.1"
+            ],
+            "peer-description": "json",
+            "port": 9343
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-frr-routing": {
+    "native_sha256": "b580e4a3c19c0e2c3b28e4115b1c437206d910250da1327cd204096f652026e5",
+    "statements": 6,
+    "syntax_sha256": "202ec5c0d844ba08d99aa03d9826360ccbe317557b75cb6d909b111084d1da77",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "frr-exporter": {
+            "collector": [
+              "detailed-routes",
+              "bgp-l2-vpn",
+              "pim"
+            ],
+            "listen-address": [
+              "::1"
+            ],
+            "ospf-instance": [
+              1,
+              100
+            ]
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-host-loopback-link": {
+    "native_sha256": "7dc11a688b84cffdaad28ccb5d8fe6d836c89221314c2289d6fc7bfc44dd2e43",
+    "statements": 3,
+    "syntax_sha256": "15679f50aba72254c2763a7500bb5a9d0fd2060db9b8683fe79b49498fdc5a3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "network-event": [
+            "link"
+          ],
+          "node-exporter": {
+            "listen-address": [
+              "127.0.0.1"
+            ],
+            "port": 9102
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-host-textfile": {
+    "native_sha256": "01cea14207dfe9f309c4a09c8861cd12242c45b8092df1d02f35b3445e6f89dd",
+    "statements": 4,
+    "syntax_sha256": "1b2ff255b68483ac3156a17e0adb5833a505492a2d6834a2cc2d310a7141ee23",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "node-exporter": {
+            "listen-address": [
+              "127.0.0.1",
+              "::1"
+            ],
+            "port": 9101,
+            "textfile": true
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-tenant": {
+    "native_sha256": "458a917a32ff0bbfc66f06ff0a63239dab1614fe424dd180ee82e3b5299d06a5",
+    "statements": 9,
+    "syntax_sha256": "ae7c602c357a9ff6de65675e941f75f3744d5518be396d3f8e724e6388da6a58",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/24"
+                ],
+                "name": "eth1",
+                "vrf": "METRICS"
+              },
+              "name": "eth1"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "METRICS",
+                "table": 405
+              },
+              "name": "METRICS"
+            }
+          ]
+        },
+        "vyos-monitoring": {
+          "frr-exporter": {
+            "listen-address": [
+              "192.0.2.2"
+            ],
+            "peer-description": "plain-text",
+            "vrf": "METRICS"
+          },
+          "node-exporter": {
+            "listen-address": [
+              "192.0.2.2"
+            ],
+            "port": 9102,
+            "vrf": "METRICS"
+          },
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-monitoring-vpp-stats": {
+    "native_sha256": "abaf6689c8df04fe6a3ff4572bd883a701daae9826e7f67fe057dcecdd0061c1",
+    "statements": 7,
+    "syntax_sha256": "c645a4e1488253f27dd8a6ddf9cc555d6ed6a6bb181d4323a768b9b71e187049",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "profile": "vyos",
+          "vpp-exporter": {
+            "port": 9482,
+            "stat-group": [
+              "system",
+              "interfaces",
+              "buffer-pools",
+              "nodes",
+              "nat44",
+              "acl"
+            ]
+          }
+        }
+      }
+    }
+  },
   "vyos-more-bgp-as-path-filter": {
     "native_sha256": "9758fbd5a556b0c15ec2570ce50ecf25369903c129ea04c5c7af423477e09ad7",
     "statements": 2,
@@ -4944,13 +5130,34 @@
     "native_sha256": "ad00bf8e079196d5362edf5d4e0f7337e66d65d1ba4dad3ae98f0a0cd3617fec",
     "statements": 1,
     "syntax_sha256": "e725bc3fed715a623a93c80c739c9a4a13924c2f71ab69c7feafd277869c3613",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "network-event": [
+            "link"
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-node-exporter": {
     "native_sha256": "e2f879cfd624b4ce38f5c59bc8ef8601b0f95ccb38acbf85722cf8d4e6f6006b",
     "statements": 2,
     "syntax_sha256": "6919f7b0f18e776dd0cfef83c638d54ef468f98fed5f26da945d7c65ccd857c3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "node-exporter": {
+            "listen-address": [
+              "192.0.2.60"
+            ],
+            "port": 9102
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-operator-group": {
     "native_sha256": "b841607cebba4578e2dc8d24d610818d76b409c9e58423ed39648af624a7d70a",
@@ -6267,7 +6474,19 @@
     "native_sha256": "3fde77bd2033e4742310bad2608e570a568d39a2cc7df06c22eaf6948d6a205e",
     "statements": 2,
     "syntax_sha256": "4a24e0a8aa98ded9dd520e87e988451c500fe6be667c0275f71afcd5c715cc04",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-monitoring": {
+          "node-exporter": {
+            "listen-address": [
+              "127.0.0.1"
+            ],
+            "port": 9100
+          },
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-phase3-radius-server-transport": {
     "native_sha256": "1eaa87d9516bace9080f57348777d4f51672283fd128f54e56fc4a2a5756b177",

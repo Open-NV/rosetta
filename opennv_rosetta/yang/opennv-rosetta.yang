@@ -13,7 +13,11 @@ module opennv-rosetta {
        membership from the source. Add selected chassis and Ethernet
        redundancy settings, managed MACsec attachments and IOS XR
        monitoring controls, IOS XR groups and Bootz settings, IOS XE
-       OSPF path limits, managed load sharing and local Cisco and EOS boot settings.";
+       OSPF path limits, managed load sharing and local Cisco and EOS boot settings.
+       Add selected IOS, autonomous IOS XE and IOS XR stateful NAT64
+       settings and constrain managed IOS XE NAT64 pool identifiers.
+       Add selected Cisco zone firewall, RMON, XR IP SLA, managed
+       memory, EOS counter and VyOS exporter and event settings.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -5327,6 +5331,11 @@ module opennv-rosetta {
           type boolean;
           description "Explicit global IPv4 routing selection. Omission leaves the state unspecified.";
         }
+        leaf sdwan-low-watermark {
+          type uint32;
+          units kilobytes;
+          description "Explicit processor free memory threshold in a managed IOS XE template.";
+        }
         leaf ipv6-unicast-routing {
           type boolean;
           description "Explicit global IPv6 unicast routing selection. Omission leaves the state unspecified.";
@@ -5697,6 +5706,17 @@ module opennv-rosetta {
             leaf profile { type enumeration { enum iosxe; enum iosxr; } mandatory true; }
             leaf mac-address { type string { pattern '[0-9a-f]{4}(\.[0-9a-f]{4}){2}'; } }
             leaf vlan { type uint16 { range "1..4094"; } }
+          }
+          container zone-member {
+            presence "A routed interface assigned to one Cisco security zone.";
+            leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+            leaf zone { type identifier; mandatory true; }
+          }
+          container ios-nat64-interface {
+            presence "Explicit stateful translation on an Ethernet interface.";
+            leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+            leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
+            must "not(../nat44-role) and not(../iosxe-sdwan-nat-interface)";
           }
           container iosxe-sdwan-nat-interface {
             presence "Qualified managed IOS XE SD-WAN NAT interface role.";
@@ -6455,7 +6475,8 @@ module opennv-rosetta {
       must "nat64-pool or nat64-mapping or nat66-prefix or nat66-route";
       list nat64-pool {
         key number;
-        leaf number { type string { length "1..15"; pattern '(pool)?[1-9][0-9]{0,4}(-[1-9][0-9]{0,4})?'; } description "Native CLI pool identifier, including Manager-derived names."; }
+        max-elements 31;
+        leaf number { type string { length "1..15"; pattern '(pool([1-9]|[12][0-9]|3[0-2])|([1-9]|[12][0-9]|3[0-2])(-[1-9][0-9]{0,4})?)'; } description "Native CLI pool identifier, including Manager-derived names."; }
         leaf first { type ip-literal; mandatory true; }
         leaf last { type ip-literal; mandatory true; }
       }
@@ -6493,6 +6514,324 @@ module opennv-rosetta {
         leaf priority { type uint8 { range "0..255"; } }
       }
       must "ipv6-routing or dns-server or dns-proxy or bfd-syslog or rp-candidate";
+    }
+    container cisco-zones {
+      presence "Cisco zone firewall objects are configured";
+      leaf profile {
+        type enumeration {
+          enum ios;
+          enum iosxe;
+          enum iosxe_sdwan;
+        }
+        mandatory true;
+      }
+      must "zone or inspect-class or inspect-policy or zone-pair";
+      list zone {
+        key name;
+        ordered-by user;
+        leaf name { type string; }
+        leaf vpn {
+          when "../../profile = 'iosxe_sdwan'";
+          type uint32;
+        }
+      }
+      list inspect-class {
+        key name;
+        ordered-by user;
+        leaf name { type string; }
+        leaf match { type enumeration { enum all; enum any; } mandatory true; }
+        leaf-list protocol { type identifier; min-elements 1; ordered-by user; }
+      }
+      list inspect-policy {
+        key name;
+        ordered-by user;
+        leaf name { type string; }
+        list inspect-rule {
+          key "class";
+          min-elements 1;
+          ordered-by user;
+          leaf class { type string; mandatory true; }
+          leaf action { type enumeration { enum inspect; enum pass; enum drop; } mandatory true; }
+        }
+      }
+      list zone-pair {
+        key name;
+        ordered-by user;
+        leaf name { type string; }
+        leaf source { type string; mandatory true; }
+        leaf destination { type string; mandatory true; }
+        leaf policy { type string; mandatory true; }
+      }
+    }
+    container eos-counters {
+      presence "EOS IPv4 and IPv6 routed Layer 3 hardware counter configuration";
+      leaf profile {
+        type enumeration {
+          enum eos;
+        }
+        mandatory true;
+      }
+      list ip-layer3 {
+        key "direction";
+        ordered-by user;
+        min-elements 1;
+        leaf direction {
+          type enumeration {
+            enum in;
+            enum out;
+          }
+        }
+        leaf enabled {
+          type boolean;
+          mandatory true;
+        }
+      }
+    }
+    container rmon {
+      presence "RMON rows are present";
+      leaf profile {
+        type enumeration {
+          enum ios;
+          enum iosxe;
+          enum nxos;
+        }
+        mandatory true;
+      }
+      must "alarm or event";
+      list alarm {
+        key "index";
+        leaf index { type uint16 { range "1..65535"; } }
+        leaf mib-object { type string; mandatory true; }
+        leaf interval { type uint32 { range "1..2147483647"; } mandatory true; }
+        leaf sample-type { type enumeration { enum absolute; enum delta; } mandatory true; }
+        leaf rising-threshold { type uint32 { range "0..2147483647"; } mandatory true; }
+        leaf rising-event { type uint16 { range "1..65535"; } }
+        leaf falling-threshold { type uint32 { range "0..2147483647"; } mandatory true; }
+        leaf falling-event { type uint16 { range "1..65535"; } }
+        leaf owner { type string; }
+      }
+      list event {
+        key "index";
+        leaf index { type uint16 { range "1..65535"; } }
+        leaf log { type boolean; must ". = 'true'"; mandatory true; }
+        leaf description { type string; }
+        leaf owner { type string; }
+      }
+    }
+    container xr-reactions {
+      presence "IOS XR IP SLA threshold reaction configuration";
+      leaf profile {
+        type enumeration {
+          enum iosxr;
+        }
+        mandatory true;
+      }
+      list operation {
+        key "id";
+        min-elements 1;
+        leaf id {
+          type uint16 {
+            range "1..2048";
+          }
+        }
+        list reaction {
+          key "type";
+          min-elements 1;
+          leaf type {
+            type string {
+              pattern "connection-loss|jitter-average( dest-to-source| source-to-dest)?|packet-loss( dest-to-source| source-to-dest)?|rtt|timeout|verify-error";
+            }
+          }
+          leaf-list action {
+            ordered-by user;
+            type enumeration {
+              enum logging;
+              enum trigger;
+            }
+            min-elements 1;
+          }
+          container threshold-type {
+            presence "Explicit IP SLA threshold selector.";
+            leaf type {
+              type enumeration {
+                enum immediate;
+                enum consecutive;
+                enum xofy;
+                enum average;
+              }
+              mandatory true;
+            }
+            leaf occurrences {
+              type uint8 {
+                range "1..16";
+              }
+            }
+            leaf x {
+              type uint8 {
+                range "1..16";
+              }
+            }
+            leaf y {
+              type uint8 {
+                range "1..16";
+              }
+            }
+            leaf probes {
+              type uint8 {
+                range "1..16";
+              }
+            }
+          }
+          container threshold {
+            presence "Explicit IP SLA threshold bounds.";
+            leaf lower-limit {
+              type uint32 {
+                range "1..4294967295";
+              }
+            }
+            leaf upper-limit {
+              type uint32 {
+                range "5000..4294967295";
+              }
+            }
+          }
+        }
+      }
+      list trigger {
+        key "source-operation target-operation";
+        leaf source-operation {
+          type uint16 {
+            range "1..2048";
+          }
+        }
+        leaf target-operation {
+          type uint16 {
+            range "1..2048";
+          }
+        }
+      }
+    }
+    container vyos-monitoring {
+      presence "Explicit kernel network notifications or Prometheus exporters.";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      must "network-event or node-exporter or frr-exporter or vpp-exporter";
+      leaf-list network-event {
+        type enumeration { enum link; enum route; enum addr; enum neigh; enum rule; }
+        ordered-by user;
+      }
+      grouping exporter-socket {
+        leaf port { type uint16 { range "1..65535"; } }
+        leaf vrf { type identifier; }
+      }
+      grouping exporter-listener {
+        uses exporter-socket;
+        leaf-list listen-address { type ip-literal; ordered-by user; }
+      }
+      container node-exporter {
+        presence "Host metrics.";
+        uses exporter-listener;
+        leaf textfile { type boolean; must ". = 'true'"; }
+        must "port or vrf or listen-address or textfile";
+      }
+      container frr-exporter {
+        presence "FRRouting metrics.";
+        uses exporter-listener;
+        leaf-list bgp-collector {
+          type enumeration {
+            enum accept-filtered-prefixes; enum advertised-prefixes;
+            enum peer-group; enum peer-hostname; enum peer-type;
+          }
+          ordered-by user;
+        }
+        leaf peer-description { type enumeration { enum json; enum plain-text; } }
+        leaf-list collector {
+          type enumeration { enum bgp-l2-vpn; enum pim; enum detailed-routes; }
+          ordered-by user;
+        }
+        leaf-list ospf-instance { type uint16 { range "1..65535"; } ordered-by user; }
+        must "port or vrf or listen-address or bgp-collector or peer-description or collector or ospf-instance";
+      }
+      container vpp-exporter {
+        presence "VPP shared memory statistics.";
+        uses exporter-socket;
+        leaf-list stat-group {
+          type enumeration {
+            enum interfaces; enum err; enum buffer-pools; enum system; enum workers;
+            enum nodes; enum memory; enum nat44; enum acl;
+          }
+          ordered-by user;
+        }
+        must "port or vrf or stat-group";
+      }
+    }
+    container ios-nat64 {
+      presence "Classic IOS or autonomous IOS XE stateful NAT64 configuration.";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      must "stateful-prefix or pool or dynamic-mapping or static-mapping";
+      container stateful-prefix {
+        presence "An explicit synthesis prefix, without inferring platform defaults.";
+        leaf network { type prefix; mandatory true; }
+        leaf vrf { type string { pattern '[A-Za-z0-9_.-]{1,32}'; } }
+        must "not(vrf) or ../profile = 'iosxe'";
+      }
+      list pool {
+        key "name";
+        ordered-by user;
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,62}'; } }
+        leaf start { type ip-literal; mandatory true; }
+        leaf end { type ip-literal; mandatory true; }
+      }
+      list dynamic-mapping {
+        key "acl";
+        ordered-by user;
+        leaf acl { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,62}'; } }
+        leaf pool { type leafref { path "../../pool/name"; } mandatory true; }
+        leaf overload { type boolean; must ". = 'true'"; }
+        leaf vrf { type string { pattern '[A-Za-z0-9_.-]{1,32}'; } }
+        leaf match-in-vrf { type boolean; must ". = 'true'"; }
+        must "not(vrf) or (../profile = 'iosxe' and overload and match-in-vrf)";
+        must "not(match-in-vrf) or vrf";
+      }
+      list static-mapping {
+        key "ipv6";
+        ordered-by user;
+        unique "ipv4";
+        leaf ipv6 { type ip-literal; }
+        leaf ipv4 { type ip-literal; mandatory true; }
+      }
+    }
+    container xr-nat64 {
+      presence "IOS XR ASR 9000 stateful NAT64 service configuration.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list cgn-service {
+        key "name";
+        ordered-by user;
+        min-elements 1;
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; } }
+        leaf service-location-preferred-active { type string { pattern '[0-9]+/[0-9]+/CPU[0-9]+'; } }
+        list nat64-stateful {
+          key "name";
+          ordered-by user;
+          min-elements 1;
+          leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_-]{0,31}'; } }
+          must "ipv6-prefix or ipv4-address-pool or serviceapp-ipv4 or serviceapp-ipv6";
+          leaf ipv6-prefix { type prefix; }
+          leaf-list ipv4-address-pool {
+            type prefix;
+            max-elements 8;
+            ordered-by user;
+            description "IPv4 address and prefix length in declaration order.";
+          }
+          leaf-list serviceapp-ipv4 {
+            type uint16 { range "1..2000"; }
+            ordered-by user;
+          }
+          leaf-list serviceapp-ipv6 {
+            type uint16 { range "1..2000"; }
+            ordered-by user;
+          }
+        }
+      }
     }
     container nat44 {
       presence "Explicit IPv4 address translation rules, grouped by native profile.";

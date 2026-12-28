@@ -59,6 +59,7 @@ def main() -> int:
         "v3links",
         "aaa",
         "aaa-radius",
+        "monitoring",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
@@ -118,6 +119,7 @@ def main() -> int:
             "v3links",
             "aaa",
             "aaa-radius",
+            "monitoring",
         }
         else None
     )
@@ -260,6 +262,11 @@ def main() -> int:
             scratch_file = scratch_dir / f"{config_phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
+            if config_phase == "monitoring":
+                subprocess.run(
+                    [sys.executable,str(Path(__file__).parent/"monitoring/validate.py"),str(scratch_file)],
+                    check=True,
+                )
         password = getpass.getpass("VyOS live ISO console password (hidden input): ")
         fd = os.open(password_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as secret_file:

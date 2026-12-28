@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **131** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **132** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SPAN and ERSPAN | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L780) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L1480) · [Inspect 1](../../fixtures/research/nxos.json#L1487) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-nxos-active-probes) | [Strict 3](../../fixtures/research/nxos.json#L794) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1298) | Counter width, refresh, clear, link transitions, rates and storms |
+| Counters and thresholds | P | — | — | [Strict 2](../../fixtures/research/nxos.json#L1298) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | P | — | — | [Strict 4](../../fixtures/research/nxos.json#L1305) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L1662) · [Inspect 1](../../fixtures/research/nxos.json#L1312) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | P | — | — | [Strict 3](../../fixtures/research/nxos.json#L871) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | ? | [caveat 796](#source-796) · [caveat 797](#source-797) | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | P | — | [Path](../schema/search.md#match-nxos-reverse-path-validation) | [Strict 1](../../fixtures/research/nxos.json#L1060) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | [Vector 1](../../fixtures/typed/nxos.json#L3533) · [Strict 1](../../fixtures/research/nxos.json#L1361) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -453,3 +453,15 @@ A local Guest Shell or Docker server can be a relay destination under specific c
 **caveat** · [Nexus 9000 NX-OS 10.7(x) RIP](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html)
 
 The documented physical Nexus IPv4 handoff depends on model, feature activation and interface filters. Verify release support and actual inbound and outbound advertisements on a qualified peer.
+
+### Source 796
+
+**caveat** · [Nexus 9000 NX-OS 9.3(x) NAT](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/interfaces/configuration/guide/b-cisco-nexus-9000-nx-os-interfaces-configuration-guide-93x/b-cisco-nexus-9000-nx-os-interfaces-configuration-guide-93x_chapter_01011.html)
+
+This NAT implementation is limited to IPv4 unicast. It cannot be used to infer NAT64 or NPTv6 availability across NX-OS.
+
+### Source 797
+
+**caveat** · [Nexus 9000 NX-OS 10.5(x) interfaces guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x.pdf#page=407)
+
+The NAT chapter limits translation to IPv4 unicast. Scope any exclusion to this implementation. The 9300v lab does not qualify hardware NAT.

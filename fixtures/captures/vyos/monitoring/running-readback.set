@@ -1,0 +1,3 @@
+set service monitoring prometheus node-exporter listen-address '127.0.0.1'
+set service monitoring prometheus node-exporter port '9102'
+set service monitoring network-event event link

@@ -1,4 +1,239 @@
 {
+  "iosxe-17-nat64-dynamic-pat": {
+    "native_sha256": "53ce7ceae41051dc5582e9da0660db4d394094187886f828fdbf3c333278353d",
+    "statements": 3,
+    "syntax_sha256": "7bf975ba6a2fb03e8605eabe95b7d5ffc546112651065caebe20b8b59bdde9ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "nat64-acl",
+              "overload": true,
+              "pool": "pool1"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.55",
+              "name": "pool1",
+              "start": "198.51.100.40"
+            }
+          ],
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-17-nat64-static-v6v4": {
+    "native_sha256": "501ec2ceba83b75a42520b8bc151b9c8bcccc901526d8b654afdce3d43450454",
+    "statements": 2,
+    "syntax_sha256": "c27a72d2f0efa7a42458b9bb8288a1037420f9e1159c1fb52d060c997986f362",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:65::/96"
+          },
+          "static-mapping": [
+            {
+              "ipv4": "198.51.100.100",
+              "ipv6": "2001:db8:6100::100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-17-nat64-vrf-aware-pat": {
+    "native_sha256": "f89446f76335fbf6b9a90d05068124a7a55de15cb5c22aaa6560d1f0d57f781d",
+    "statements": 3,
+    "syntax_sha256": "ccdc40720ad0d9077ad6fda9b4f0951f8661cbddb5ccf7149257c4508df00cfb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "nat64-acl",
+              "match-in-vrf": true,
+              "overload": true,
+              "pool": "pool77",
+              "vrf": "77"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.79",
+              "name": "pool77",
+              "start": "198.51.100.64"
+            }
+          ],
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:77::/96",
+            "vrf": "77"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-17-zbf-class-default-pass": {
+    "native_sha256": "f4fe7283fcdde43dd451f6470b35d2d8ab3018017b799939e7c8580af46e982e",
+    "statements": 11,
+    "syntax_sha256": "012bd8dc71e2562f646000c59a7c05ced89940b79d9946cdc313623fde6ba469",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-DNS",
+              "protocol": [
+                "dns"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "drop",
+                  "class": "LAB-DNS"
+                },
+                {
+                  "action": "pass",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-PASS-DEFAULT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "LAB-INSIDE"
+            },
+            {
+              "name": "LAB-OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "LAB-OUTSIDE",
+              "name": "LAB-DEFAULT-PASS",
+              "policy": "LAB-PASS-DEFAULT",
+              "source": "LAB-INSIDE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-17-zbf-http-inspect-default-drop": {
+    "native_sha256": "fd1b044791a73091a076d7cb3d846785ce5d7614ae3f4228431ba6016d452683",
+    "statements": 11,
+    "syntax_sha256": "5be02a02666cccec46ee3bb0ea7c9bda2d1b51c8ee86aab9f0cc017a2efbde81",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-WEB",
+              "protocol": [
+                "http"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-WEB"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSIDE-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "INSIDE"
+            },
+            {
+              "name": "OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSIDE-OUT",
+              "source": "INSIDE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-17-zbf-self-zone-pass": {
+    "native_sha256": "d8d3cb83ccea919d84474ef5a5955990712bbed4b9a3c94d5a2056a33a7a9c2f",
+    "statements": 10,
+    "syntax_sha256": "0df37837a14a521601e8def35221a4ba590167f025cfbbc687bdef7f61b8d35f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "all",
+              "name": "LAB-HTTP",
+              "protocol": [
+                "http"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "pass",
+                  "class": "LAB-HTTP"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-SELF-IN"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "LAB-MGMT"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "self",
+              "name": "LAB-MGMT-SELF",
+              "policy": "LAB-SELF-IN",
+              "source": "LAB-MGMT"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-aaa-exec-authorization-list": {
     "native_sha256": "7b7acd955d58c53cab4ebf49ebf0e0e4781bf7f00d14671d8af3cc53b34b072a",
     "statements": 2,
@@ -3431,7 +3666,54 @@
     "native_sha256": "1509760b376847c10ea7a75e76d6e8a0fe83faef87e7a392da872bcd55422ee0",
     "statements": 12,
     "syntax_sha256": "7bc11ce77c512728131c4a645344ab94615faa70c5fb76a56654bc532eb3a1f8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-WEB",
+              "protocol": [
+                "http",
+                "https"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-WEB"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSIDE-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "INSIDE"
+            },
+            {
+              "name": "OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSIDE-OUT",
+              "source": "INSIDE"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-firewall-zone-self": {
     "native_sha256": "b39c4d9f6ded52f9d8f09471b2c1fdc5be5e627e587982c9f65e0cbafaf74efd",
@@ -5179,11 +5461,307 @@
       }
     }
   },
+  "iosxe-nat64-ethernet-translation": {
+    "native_sha256": "ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113",
+    "statements": 13,
+    "syntax_sha256": "8dcfd2afcd776c449332c9cc656cd0b248e3fc2f4ebde8c1d83eecd45e0813c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:6100::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-NAT64",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6100::1/64"
+                ],
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet2"
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "LAB-NAT64",
+              "overload": true,
+              "pool": "LAB-V4"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.30",
+              "name": "LAB-V4",
+              "start": "198.51.100.20"
+            }
+          ],
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:64::/96"
+          },
+          "static-mapping": [
+            {
+              "ipv4": "198.51.100.77",
+              "ipv6": "2001:db8:6100::77"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-ethernet-vrf-tagged": {
+    "native_sha256": "d2b886f0c6080f30e263b3b8a898b158a17bee5dbdf43a85d1709670608b50fa",
+    "statements": 21,
+    "syntax_sha256": "92335dd3e2da11ddb461e787acd4877b0c9e4dd2742eef05aa7cfbec0eb6efab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:6100::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "nat64-acl",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:6100::1/64"
+                ],
+                "dot1q": {
+                  "outer-id": 177
+                },
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1.177",
+                "vrf": "77"
+              },
+              "name": "GigabitEthernet1.177"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "dot1q": {
+                  "outer-id": 277
+                },
+                "ios-nat64-interface": {
+                  "enabled": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet2.277",
+                "vrf": "77"
+              },
+              "name": "GigabitEthernet2.277"
+            }
+          ]
+        },
+        "ios-nat64": {
+          "dynamic-mapping": [
+            {
+              "acl": "nat64-acl",
+              "match-in-vrf": true,
+              "overload": true,
+              "pool": "pool77",
+              "vrf": "77"
+            }
+          ],
+          "pool": [
+            {
+              "end": "198.51.100.79",
+              "name": "pool77",
+              "start": "198.51.100.64"
+            }
+          ],
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:77::/96",
+            "vrf": "77"
+          }
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4",
+                  "ipv6"
+                ],
+                "name": "77"
+              },
+              "name": "77"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
+  },
   "iosxe-nat64-prefix": {
     "native_sha256": "ae53918d78928901a87dcce5d24d4881bbbaaf1657a588346f91a68f31cc4f45",
     "statements": 2,
     "syntax_sha256": "c8e0688b68d04c8445fbb1e67124d7d5401e6ab4d56738a9911a557cc9056007",
     "typed": null
+  },
+  "iosxe-nat64-synthesis-32": {
+    "native_sha256": "b0b8cb9160a2c5b3a0e3df7319f419e67292ae55a97f4fb9a9d2e7a386cb025f",
+    "statements": 1,
+    "syntax_sha256": "6185b115150692927ea646247431947a9753b10530ccf2d0aaa37d5aed424b2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8::/32"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-synthesis-40": {
+    "native_sha256": "d8c2bc08cb087708615db9864464656374c39fd624594f0d6b6dad5a250a1f32",
+    "statements": 1,
+    "syntax_sha256": "c89c0d24233ddd2363461cee3eb9fc9cce54175a34c378c652e2aea2c451feb2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:ab00::/40"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-synthesis-48": {
+    "native_sha256": "25212549537479cdc05baaeb475859a1908dfca3e96216621a511f82234b6a7c",
+    "statements": 1,
+    "syntax_sha256": "4689c02e487b026fbbb6ba364d956b80d500cc55163b5adeffbd666cdbba7de4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd::/48"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-synthesis-56": {
+    "native_sha256": "357696a7fb34dee07a5eaaab5f287efa4d476d6405ed5834253536abef391e5b",
+    "statements": 1,
+    "syntax_sha256": "198d770cbf1eb9ee582d9b440627fda12478438ac9d9bc110970bfef9019aea7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1200::/56"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-synthesis-64": {
+    "native_sha256": "5300987dbdedf28a495ad8ee8e7a9fb273eabf458d9e960f4d038643e0fae248",
+    "statements": 1,
+    "syntax_sha256": "9c624f3606e154811498b43262c205ef4388b4c3b41ba32e7da4cd6bcfcb9ace",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1234::/64"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-nat64-synthesis-96": {
+    "native_sha256": "f139edffc7d98054349147012a852cc4171309d75b29264b5916e2590c90a137",
+    "statements": 1,
+    "syntax_sha256": "aac8e9a8e2d791e4a37aa83259cddd1eab568a7e7ddbd5138ae23f8e93abf323",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ios-nat64": {
+          "profile": "iosxe",
+          "stateful-prefix": {
+            "network": "2001:db8:abcd:1234:5678:9012::/96"
+          }
+        }
+      }
+    }
   },
   "iosxe-nd-advertisement-window": {
     "native_sha256": "8873dd34416c165a0bb13e9362c731a2fb6b58522090328be26420eee2029b04",
@@ -8088,6 +8666,72 @@
       }
     }
   },
+  "iosxe-rmon-absolute-if-counter": {
+    "native_sha256": "8b06ebcb997f22cccab746de142a0957d9dc0a4a0914983d6a3f8516bdf137c7",
+    "statements": 2,
+    "syntax_sha256": "7259d89de82b64308da916e6e434caea55966d81a7e1f8946b49fc3c40f47d0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-event": 5,
+              "falling-threshold": 100000,
+              "index": 12,
+              "interval": 60,
+              "mib-object": "ifInOctets.1",
+              "owner": "LAB",
+              "rising-event": 5,
+              "rising-threshold": 800000,
+              "sample-type": "absolute"
+            }
+          ],
+          "event": [
+            {
+              "description": "Input octet threshold",
+              "index": 5,
+              "log": true,
+              "owner": "LAB"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-rmon-local-error-log": {
+    "native_sha256": "6879ee53f17146b8265294f13ec416e24ca8a9e2d2f5685b2b34286b5bea0b98",
+    "statements": 2,
+    "syntax_sha256": "3a5199768143751ce08231e80160baca1a4e44372a017ae015828661907b46c0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rmon": {
+          "alarm": [
+            {
+              "falling-event": 4,
+              "falling-threshold": 0,
+              "index": 11,
+              "interval": 30,
+              "mib-object": "ifEntry.20.1",
+              "owner": "LAB",
+              "rising-event": 4,
+              "rising-threshold": 25,
+              "sample-type": "delta"
+            }
+          ],
+          "event": [
+            {
+              "description": "Output error threshold",
+              "index": 4,
+              "log": true,
+              "owner": "LAB"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-route-map-local-pref": {
     "native_sha256": "962fe95f0c2dd271469ba9e968b421f061826063eb7358752b91a22a909554d7",
     "statements": 3,
@@ -10358,6 +11002,164 @@
             }
           ],
           "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-zbf-ethernet-membership": {
+    "native_sha256": "156a81a31390ea4433819e040edb2244c3bb6923e1a7e154866e2ab40516075b",
+    "statements": 15,
+    "syntax_sha256": "ba7d9fb3c3619f76f29bd8c2518dcbdb753fd5b7ab9d89391da0b256c596c5f3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-WEB",
+              "protocol": [
+                "http"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-WEB"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSIDE-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "INSIDE"
+            },
+            {
+              "name": "OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSIDE-OUT",
+              "source": "INSIDE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "INSIDE"
+                }
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OUTSIDE"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-zbf-tagged-membership": {
+    "native_sha256": "aea2f515970c72314a7ebe5c20381ed350e7763adce05c16b76a521356cce33d",
+    "statements": 17,
+    "syntax_sha256": "6ed6aa9342819dc25d478b01708b2eed305631c9ca022f74488801a05d65e201",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-zones": {
+          "inspect-class": [
+            {
+              "match": "any",
+              "name": "LAB-WEB",
+              "protocol": [
+                "http"
+              ]
+            }
+          ],
+          "inspect-policy": [
+            {
+              "inspect-rule": [
+                {
+                  "action": "inspect",
+                  "class": "LAB-WEB"
+                },
+                {
+                  "action": "drop",
+                  "class": "class-default"
+                }
+              ],
+              "name": "LAB-INSIDE-OUT"
+            }
+          ],
+          "profile": "iosxe",
+          "zone": [
+            {
+              "name": "INSIDE"
+            },
+            {
+              "name": "OUTSIDE"
+            }
+          ],
+          "zone-pair": [
+            {
+              "destination": "OUTSIDE",
+              "name": "LAB-IN-OUT",
+              "policy": "LAB-INSIDE-OUT",
+              "source": "INSIDE"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 210
+                },
+                "name": "GigabitEthernet1.210",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "INSIDE"
+                }
+              },
+              "name": "GigabitEthernet1.210"
+            },
+            {
+              "config": {
+                "dot1q": {
+                  "outer-id": 220
+                },
+                "name": "GigabitEthernet2.220",
+                "zone-member": {
+                  "profile": "iosxe",
+                  "zone": "OUTSIDE"
+                }
+              },
+              "name": "GigabitEthernet2.220"
+            }
+          ]
         }
       }
     }

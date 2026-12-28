@@ -11,8 +11,11 @@ KEY = "iosxe-sdwan-nat"
 IFKEY = "iosxe-sdwan-nat-interface"
 
 
-# Manager's numeric input and the device's derived CLI pool names differ.
-POOL = r"(?:pool)?[1-9][0-9]{0,4}(?:-[1-9][0-9]{0,4})?"
+# Manager accepts pool numbers 1 through 32. CLI examples also show `pool10`
+# and a synthetic `1-4` spelling. In this subset, `n-vpn` names a pool number
+# for one service VPN and is not expanded as a pool-number range.
+POOL_NUMBER = r"(?:[1-9]|[12][0-9]|3[0-2])"
+POOL = rf"(?:{POOL_NUMBER}|pool{POOL_NUMBER}|{POOL_NUMBER}-[1-9][0-9]{{0,4}})"
 ACL = r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}"
 PORT = r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
 
@@ -20,6 +23,16 @@ PORT = r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthern
 def _add(state, kind, row):
     state.setdefault("profile", PROFILE)
     state.setdefault(kind, []).append(row)
+
+
+def _validate_pool_id(value, vrf=None):
+    if not isinstance(value, str) or not re.fullmatch(POOL, value):
+        raise ConfigError("Invalid NAT64 pool identifier")
+    if "-" not in value:
+        return
+    _, pool_vrf = value.split("-", 1)
+    if not is_service_vpn(pool_vrf) or (vrf is not None and pool_vrf != vrf):
+        raise ConfigError("Qualified NAT64 pool identifier must match a service VPN")
 
 
 def global_command(profile, line, state):
@@ -68,9 +81,13 @@ def validate(state):
     pools = state.get("nat64-pool", [])
     if len(pools) > 31:
         raise ConfigError("Too many managed NAT64 pools")
+    numbers = set()
     for row in pools:
-        if not re.fullmatch(POOL, row["number"]):
-            raise ConfigError("Invalid NAT64 pool identifier")
+        _validate_pool_id(row["number"])
+        number = row["number"].removeprefix("pool").partition("-")[0]
+        if number in numbers:
+            raise ConfigError("Ambiguous or repeated Manager pool number")
+        numbers.add(number)
         first, last = (ipaddress.IPv4Address(ip(row[key], family=4)) for key in ("first", "last"))
         if first > last:
             raise ConfigError("NAT64 pool range is reversed")
@@ -78,9 +95,13 @@ def validate(state):
         for row in state.get(kind, []):
             if not is_service_vpn(row["vrf"]):
                 raise ConfigError("Managed NAT requires a service VPN")
+    assigned_vpns = {}
     for row in state.get("nat64-mapping", []):
+        if assigned_vpns.setdefault(row["pool"], row["vrf"]) != row["vrf"]:
+            raise ConfigError("Manager NAT64 pool names must be unique across service VPNs")
         if not re.fullmatch(ACL, row["list"]) or row.get("overload") is not True:
             raise ConfigError("Invalid NAT64 list or overload setting")
+        _validate_pool_id(row["pool"], row["vrf"])
     for row in state.get("nat66-prefix", []):
         inside, outside = (
             ipaddress.ip_network(ip(row[key], "network", 6)) for key in ("inside", "outside")

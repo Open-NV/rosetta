@@ -1,0 +1,7 @@
+C8000V NAT64 projection v1
+nat64.cfg ae16c417e4de5836af6e32bcf3601e542b8a1e116dad86ce446afa02e1737113
+nat64-pool-variant.cfg d68a39df87bff95e078539b03bad7115c69715fa582ccb477bc6e63f960be4b7
+before 01001000000000
+outcomes accepted accepted accepted accepted accepted accepted accepted accepted accepted accepted diagnostic accepted accepted accepted accepted accepted invalid
+after 11111111011110
+unmodeled 1

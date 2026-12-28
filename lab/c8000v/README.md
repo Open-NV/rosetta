@@ -309,3 +309,35 @@ python lab/c8000v/replay_aaa.py --model fixtures/captures/iosxe/c8000v-aaa/model
 ```
 
 The trial 3 digest for the console reader includes one extra blank line at the end of the file, removed after capture. [Replay tests](../../tests/opennv/test_aaa_c8000v_observations.py) account for that byte.
+
+## Stateful NAT64 readback
+
+Run `bash lab/c8000v/run.sh build` and then `bash lab/c8000v/run.sh nat64`
+on an otherwise idle network lab. The disposable guest has two disconnected
+Ethernet ports. The [plan](nat64.cfg) exercises 16 console steps including
+three exits. The [separate 17th step](nat64-pool-variant.cfg) tests an
+unverified pool suffix against distinct synthetic addresses.
+
+The reader rejects target settings that predate the trial except for IPv6
+routing and the two Ethernet interface headers. It checks command prompts
+and compares allowlisted running configuration under the correct parents.
+Bits follow command order, omitting submode exits 5, 9 and 12. An accepted
+prompt alone earns no readback credit. The [verifier](replay_nat64.py)
+checks frame structure, both plan digests and the consistency of command
+outcomes with scoped matches. The [model guide](../../docs/cisco-nat64.md)
+lists forwarding and topology checks still required.
+
+The shared launch scripts used by the preceding AAA experiment remain
+available at [the AAA checkpoint](https://github.com/Open-NV/rosetta/tree/7323d4dbdfc4e71bcad2ff3de876a19d71f02c00/lab/c8000v).
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-nat64/trial-1.json)
+on 17.18.5 matched 12 of 14 tracked lines. The two interface headers
+were already present. Both interface activations and the four expected
+translation declarations appeared in the ten new matches. The IPv6 permit
+entry generated a diagnostic and did not match exactly. There was one
+unrecognized line in scope. The extra pool suffix was rejected. These
+results leave effective ACL selection and traffic translation open.
+
+```sh
+python lab/c8000v/replay_nat64.py fixtures/captures/iosxe/c8000v-nat64/readback.txt
+```

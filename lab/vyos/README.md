@@ -168,3 +168,18 @@ Run `./lab/vyos/run.sh v3links` with the verified rolling ISO and the shared gue
 ## Login backend configuration
 
 Use [separate isolated boot sessions](aaa/README.md) for `lab/vyos/run.sh aaa` and `lab/vyos/run.sh aaa-radius`. Each starts with an empty scoped configuration. End the first guest before starting the second. The two plans exercise commit validation and non-secret readback only.
+
+## Local monitoring
+
+Run `sh lab/vyos/run.sh monitoring` with the verified live ISO and the lab idle.
+The launcher checks the [sealed plan](../../fixtures/captures/vyos/monitoring/candidate.set)
+before boot and again before staging. The run makes one commit and compares
+the scoped initial configuration with `show configuration commands` afterward.
+An existing monitoring setting or any additional, missing or duplicate row fails the check.
+
+On 2026.12.24-0014 rolling, [all three rows](../../fixtures/captures/vyos/monitoring/running-readback.set)
+matched after quote normalization. The exporter was configured on `127.0.0.1`
+port `9102`. The selected event was a link change. This exercise did not query
+the listener, cause a link transition or verify delivery. The [trial hashes](../../fixtures/captures/vyos/monitoring/trial-1.json)
+and [guest record](../../fixtures/captures/vyos/monitoring/provenance.json)
+identify the inputs and sanitized outputs. The guest was shut down after readback.

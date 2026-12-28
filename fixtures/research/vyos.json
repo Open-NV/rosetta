@@ -709,7 +709,7 @@
   {
     "id": "vyos-more-network-event-link",
     "feature": "event-automation",
-    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_monitoring_network_event.xml.in",
     "assumption": "Recent rolling VyOS network-event monitor. Enables link event monitoring only. It does not run arbitrary scripts or change configuration.",
     "native": "set service monitoring network-event event link"
   },
@@ -2273,5 +2273,54 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
     "assumption": "Bind RADIUS to an external VRF. Confirm the VRF, routing and credentials before attempting any access-policy change.",
     "native": "set system login radius server 192.0.2.64 port 2812\nset system login radius server 192.0.2.64 priority 128\nset system login radius vrf MGMT\n"
+  },
+  {
+    "id": "vyos-monitoring-host-loopback-link",
+    "feature": "counters-and-thresholds",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Combined passive loopback-only exporter and link event selector. Compare quoted readback on the target rolling image. No scraper, counter reset or link transition is implied.",
+    "native": "set service monitoring prometheus node-exporter listen-address 127.0.0.1\nset service monitoring prometheus node-exporter port 9102\nset service monitoring network-event event link\n"
+  },
+  {
+    "id": "vyos-monitoring-host-textfile",
+    "feature": "counters-and-thresholds",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Local textfile collector and two listener families. Verify exporter binding and directory ownership. No files or custom metrics are assumed.",
+    "native": "set service monitoring prometheus node-exporter listen-address 127.0.0.1\nset service monitoring prometheus node-exporter listen-address ::1\nset service monitoring prometheus node-exporter port 9101\nset service monitoring prometheus node-exporter collectors textfile\n"
+  },
+  {
+    "id": "vyos-monitoring-frr-peers",
+    "feature": "counters-and-thresholds",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "FRRouting collector peer labels, group and prefix counters. Confirm the release, access policy and scrape costs.",
+    "native": "set service monitoring prometheus frr-exporter listen-address 127.0.0.1\nset service monitoring prometheus frr-exporter port 9343\nset service monitoring prometheus frr-exporter collector bgp advertised-prefixes\nset service monitoring prometheus frr-exporter collector bgp accept-filtered-prefixes\nset service monitoring prometheus frr-exporter collector bgp peer-description json\nset service monitoring prometheus frr-exporter collector bgp peer-type\nset service monitoring prometheus frr-exporter collector bgp peer-hostname\nset service monitoring prometheus frr-exporter collector bgp peer-group\n"
+  },
+  {
+    "id": "vyos-monitoring-frr-routing",
+    "feature": "counters-and-thresholds",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Routing table, EVPN, PIM and OSPF instance collector selection only. No routing process, instance availability or scrape response inferred.",
+    "native": "set service monitoring prometheus frr-exporter listen-address ::1\nset service monitoring prometheus frr-exporter collector detailed-routes\nset service monitoring prometheus frr-exporter collector ospf-instance 1\nset service monitoring prometheus frr-exporter collector ospf-instance 100\nset service monitoring prometheus frr-exporter collector bgp-l2-vpn\nset service monitoring prometheus frr-exporter collector pim\n"
+  },
+  {
+    "id": "vyos-monitoring-events",
+    "feature": "event-automation",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/service_monitoring_network_event.xml.in",
+    "assumption": "Passive kernel event selection. Link state, addressing, route, neighbor and rule change notification rates and log destinations require testing.",
+    "native": "set service monitoring network-event event link\nset service monitoring network-event event addr\nset service monitoring network-event event route\nset service monitoring network-event event neigh\nset service monitoring network-event event rule\n"
+  },
+  {
+    "id": "vyos-monitoring-tenant",
+    "feature": "telemetry",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "Synthetic management VRF and listener ownership on Ethernet. Confirm collection and service reachability with the target management policy.",
+    "native": "set vrf name METRICS table 405\nset interfaces ethernet eth1 vrf METRICS\nset interfaces ethernet eth1 address 192.0.2.2/24\nset service monitoring prometheus node-exporter vrf METRICS\nset service monitoring prometheus node-exporter listen-address 192.0.2.2\nset service monitoring prometheus node-exporter port 9102\nset service monitoring prometheus frr-exporter vrf METRICS\nset service monitoring prometheus frr-exporter listen-address 192.0.2.2\nset service monitoring prometheus frr-exporter collector bgp peer-description plain-text\n"
+  },
+  {
+    "id": "vyos-monitoring-vpp-stats",
+    "feature": "vyos-vpp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/monitoring.html",
+    "assumption": "VPP exporter requires separately enabled VPP and a free local port. Per-node statistics require separate enablement. The exporter has no configurable listen address. This fragment alone cannot establish that VPP is running.",
+    "native": "set service monitoring prometheus vpp-exporter port 9482\nset service monitoring prometheus vpp-exporter stat-group system\nset service monitoring prometheus vpp-exporter stat-group interfaces\nset service monitoring prometheus vpp-exporter stat-group buffer-pools\nset service monitoring prometheus vpp-exporter stat-group nodes\nset service monitoring prometheus vpp-exporter stat-group nat44\nset service monitoring prometheus vpp-exporter stat-group acl\n"
   }
 ]
