@@ -198,6 +198,22 @@ A pre-existing entitlement and the corresponding image are required. This boot-l
 
 **Verification required**  Check running and next-boot license levels, member inventory and entitlement. Any reload and post-boot feature check requires an isolated licensed switch with rollback access.
 
+### ios-c3750x-partner-auto
+
+**Port speed and duplex** · Catalyst 3750-X copper access port running IOS 15.0(2)SE. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html)
+
+Both ends use autonegotiation, no intermediate device forces a speed.
+
+**Verification required**  Compare configured and operational speed and duplex at both ends after a fresh link cycle. Inspect errors under bidirectional traffic.
+
+### ios-c3750x-pause-off
+
+**Ethernet pause** · Catalyst 3750-X Ethernet port with a controllable pause frame source. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html)
+
+Exercise explicit receive disable separately from default omission and from transmit support.
+
+**Verification required**  Inject pause frames in an isolated link lab. Compare transmit progress and pause counters with the enabled control.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -351,6 +367,30 @@ This is an alternative to the core template. Hardware allocation changes and act
 Global receive pause is one aspect of a lossless design. This does not imply PFC, DCBX, protected traffic classes or zero loss.
 
 **Verification required**  Check negotiated pause and receive counters on this SKU, then determine separately whether priority-based pause is supported.
+
+### iosxe-c9300-combined-negotiation
+
+**Port speed and duplex** · Catalyst 9300 IOS XE 17.18.x and compatible copper media. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html)
+
+The combined syntax orders speed before duplex and autoneg. A peer must offer the requested rate.
+
+**Verification required**  Inspect the retained command and negotiated rate on both ends. Confirm that no duplex mismatch counters grow.
+
+### iosxe-c9300-legacy-cli-full
+
+**Port speed and duplex** · Catalyst 9300 IOS XE 17.18.x copper port with a fixed-rate lab partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html)
+
+A partner set to the identical rate and duplex is available on this isolated link.
+
+**Verification required**  Read back both commands and verify operational speed and duplex against the peer before a traffic check.
+
+### iosxe-c9300-dom-minimum
+
+**Optics and PHY** · Catalyst 9300 IOS XE 17.13.x with optical modules that implement DOM. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68)
+
+The configured minimum is in seconds. Monitoring a synthetic guest cannot establish that fresh readings are collected.
+
+**Verification required**  Check timestamps across multiple collections, then compare temperature and optical power readings with the module diagnostics.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -1060,6 +1100,14 @@ Preconfigure an independent routed management path for keepalives. Confirm both 
 
 **Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
 
+### nxos-25g-auto-disabled
+
+**Port speed and duplex** · Nexus 9000 NX-OS 10.5(x), isolated speed mismatch and restoration test. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html)
+
+Treat this as a negative control on a port that accepts 25G configuration. Copper 25G requires negotiation.
+
+**Verification required**  Record rejected or retained syntax, both ends' negotiation and FEC states, and recovery after restoring negotiated mode.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1197,6 +1245,22 @@ Use the command syntax table for this option. The guide also names a stats comma
 Forum-derived candidate pending vendor and release confirmation. The relevant sensors, trap destination and SNMP policy must exist.
 
 **Verification required**  Verify notification enablement and correlate a safe test event on a lab sensor with the received sensor threshold notification.
+
+### iosxr-8000-loss-recovery-delay
+
+**Link detection** · Cisco 8000 IOS XR physical Ethernet with a controlled link partner. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html)
+
+A single command supplies both directions. A subsequent invocation replaces preceding values.
+
+**Verification required**  Measure notification timing for short loss, persistent loss and restoration. Compare hardware state with protocol convergence.
+
+### iosxr-8000-single-down-delay
+
+**Link detection** · Cisco 8000 IOS XR physical Ethernet under controlled link interruptions. · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html)
+
+Only the down timer is explicit. The operational up timer depends on release defaults.
+
+**Verification required**  Check the retained setting, obtain the effective up timer independently, and compare transitions with timestamped logs.
 
 ## [eos](../fixtures/hardware/eos.json)
 
@@ -1376,6 +1440,22 @@ Keep the peer VLAN isolated to the inter-switch trunk. Confirm VLAN, STP, SVI au
 
 **Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
 
+### eos-qsfp-auto-40g
+
+**Port speed and duplex** · EOS QSFP+ primary lane with a compatible 40G peer and spare adjacent lanes. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Combining lanes can take sibling ports out of service. Use an isolated module with no live attachments.
+
+**Verification required**  Verify sibling state, both peers' advertised capabilities and effective 40G operation. Test restoration of the breakout plan.
+
+### eos-independent-pause-direction
+
+**Ethernet pause** · Arista Ethernet data port with directional flow control and an instrumented peer. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Set the two directions independently. Pause support depends on port, platform and negotiation.
+
+**Verification required**  Compare advertised and operational pause state. Confirm one-way behavior under controlled congestion and read both endpoints' counters.
+
 ## [sonic](../fixtures/hardware/sonic.json)
 
 ### sonic-hw-breakout-4x25
@@ -1514,6 +1594,22 @@ The model allows traffic class 15 and queue index 9. Hardware queues may have lo
 
 **Verification required**  Verify the queue exists on this ASIC before applying anything. Record the programmed classifier and compare per-queue counters under bounded traffic.
 
+### sonic-autoneg-link-training
+
+**Port speed and duplex** · SONiC Ethernet16 with HWSKU lane map and supported link-training driver. · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port.yang)
+
+The pinned port schema encodes negotiation and training as string switches. The partner supports the requested physical modes.
+
+**Verification required**  Read CONFIG_DB and operational port state. Verify training completion and effective negotiated speed, then test partner mismatch recovery.
+
+### sonic-disable-fast-link-up
+
+**Link detection** · SONiC with the pinned SWITCH_FAST_LINKUP and PORT schemas and supported platform services. · [Reference](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang)
+
+Explicitly disable the port while retaining global settings. Synthetic thresholds need ASIC-specific review.
+
+**Verification required**  Confirm that the port does not enter fast-linkup mode and that the global values stay configured for other ports.
+
 ## [vyos](../fixtures/hardware/vyos.json)
 
 ### vyos-ethernet-rate-and-duplex
@@ -1579,3 +1675,11 @@ The interface must be an Ethernet device supported by VyOS VPP/DPDK. Queue count
 This example assumes an iTCO-capable board with firmware support, a verified kernel driver, and no competing watchdog owner. A reset can interrupt all forwarding.
 
 **Verification required**  Verify the device node, driver and active runtime interval. Exercise shutdown and boot limits, reset cause and restoration of service only in a disposable hardware lab.
+
+### vyos-ethernet-autoneg-both
+
+**Port speed and duplex** · VyOS rolling on a copper NIC and driver supporting partner negotiation. · [Reference](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html)
+
+The CLI records administrative intent. Driver, media and peer determine the effective mode.
+
+**Verification required**  Verify operational speed, duplex and partner capability, then compare traffic errors with a known-good negotiated link.

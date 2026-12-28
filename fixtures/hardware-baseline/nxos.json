@@ -1,4 +1,28 @@
 {
+  "nxos-25g-auto-disabled": {
+    "native_sha256": "24057f498bead3da8d7c4dc0591d21977463ea376e169a8599c2358902d9067d",
+    "statements": 2,
+    "syntax_sha256": "7e037a49f2ab011e0e487dcfb4fded1baf25181c5757463dfd27e0075e1e0b7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "profile": "nxos",
+                  "speed-mbps": 25000
+                },
+                "name": "Ethernet1/19"
+              },
+              "name": "Ethernet1/19"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-ethernet-pair-a": {
     "native_sha256": "7499f96e0ff5022c4f83d76837eea303f695392e20f362f49b2b2557109b3ae7",
     "statements": 21,
@@ -317,7 +341,25 @@
     "native_sha256": "1d0aab89b96106a39970d663f1bffc865e1ae710ef4342a30cf928c36bed4d5b",
     "statements": 2,
     "syntax_sha256": "a490ceb185d55c7f85485efb1de3597e2c86acfa3b830cf4e0b0cd226eba3f0f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "nxos",
+                  "speed-mbps": 25000
+                },
+                "name": "Ethernet1/11"
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n9k-breakout-4x10": {
     "native_sha256": "299a469fc4ac9c4893ce291160e8d6384937bf617efae8ff73a52631b644abd8",
@@ -353,7 +395,24 @@
     "native_sha256": "a687d46ef68a62af46b49806313e8bc16f108cf9c6e177dc8320dd536b592b42",
     "statements": 2,
     "syntax_sha256": "ff56cb20d63e7c305cb011445cedc5dad7dc4839a51f339f815bf898cc21b186",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "nxos",
+                  "receive-pause": true
+                },
+                "name": "Ethernet1/11"
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n9k-hardware-ptp-boundary-clock": {
     "native_sha256": "7b2e22c0fecbf68afb3fde2f2e8c33e40ca25d262d71bbc21f50f2bdbea2b3ba",
@@ -371,7 +430,24 @@
     "native_sha256": "a3d23974ee3479efb70ad5184c756bdcd874d4fa863c8808147216711e2afd39",
     "statements": 2,
     "syntax_sha256": "4b9ad6b1250a28beca594eeee4f9879ae04d10592f80ef91b5c83a06fb62d9df",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "rs-ieee",
+                  "profile": "nxos"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n9k-psu-redundancy": {
     "native_sha256": "14c9aace8dc8fc73146977eb9225c59d6e834e3d17b34ab021ce64c393377a73",

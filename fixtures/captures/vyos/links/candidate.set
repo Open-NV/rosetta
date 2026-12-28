@@ -1,0 +1,13 @@
+set interfaces ethernet eth0 address 192.0.2.100/31
+set interfaces ethernet eth0 address 2001:db8:321::1/127
+set interfaces ethernet eth0 ip source-validation strict
+set interfaces ethernet eth0 ipv6 source-validation loose
+set interfaces ethernet eth0 disable-link-detect
+set interfaces loopback lo address 192.0.2.60/32
+set protocols mpls interface eth0
+set protocols mpls parameters maximum-ttl 32
+set protocols mpls parameters no-propagate-ttl
+set protocols mpls ldp router-id 192.0.2.60
+set protocols mpls ldp discovery transport-ipv4-address 192.0.2.60
+set protocols mpls ldp interface eth0
+set protocols mpls ldp interface lo

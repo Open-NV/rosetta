@@ -1,0 +1,302 @@
+"""Explicit Ethernet port controls. Physical capability remains a separate lab check."""
+
+import re
+
+from .model import ConfigError
+
+IOS = {"ios", "iosxe"}
+SPEEDS = {
+    "ios": {10, 100, 1000},
+    "iosxe": {10, 100, 1000, 2500, 5000, 10000},
+    "iosxr": {10, 100, 1000},
+    "vyos": {10, 100, 1000, 2500, 5000, 10000, 25000, 40000, 50000, 100000},
+}
+EOS_SPEED = {"10": 10, "100": 100, "1000": 1000, "10000": 10000, "40g": 40000, "100g": 100000}
+FEC = {"nxos": "fec rs-ieee", "iosxr": "fec standard", "eos": "error-correction encoding open"}
+PORTS = {
+    "vyos": r"eth[0-9]+",
+    "nxos": r"Ethernet[0-9]+(?:/[0-9]+){1,2}",
+    "eos": r"Ethernet[0-9]+(?:/[0-9]+){0,2}",
+    "iosxr": r"(?:GigabitEthernet|TenGigE|HundredGigE|FortyGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){3}",
+}
+CATALYST = r"(?:Ethernet|FastEthernet|GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}"
+SONIC_SWITCHES = {
+    "sonic-mpls-enabled",
+    "sonic-fast-linkup",
+    "sonic-link-training",
+    "sonic-autonegotiation",
+}
+GROUP = r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
+
+
+def _require(condition):
+    if not condition:
+        raise ConfigError("Unsupported or conflicting Ethernet port controls")
+
+
+def _add(settings, values):
+    _require(not (settings.keys() & values.keys()))
+    settings.update(values)
+
+
+def global_command(profile, stmt, system):
+    cmd = stmt.command
+    if profile in IOS and stmt.parents == ("transceiver type all",):
+        if m := re.fullmatch(r"monitoring interval ([1-9][0-9]{1,3})", cmd):
+            settings = system.setdefault("ethernet", {"profile": profile})
+            _require(settings.get("dom-interval-s") == 0)
+            settings["dom-interval-s"] = int(m[1])
+            return True
+    if stmt.parents:
+        return False
+    if profile in IOS and cmd == "transceiver type all":
+        _add(system.setdefault("ethernet", {"profile": profile}), {"dom-interval-s": 0})
+    elif profile == "iosxe" and (m := re.fullmatch(r"udld message time ([1-9][0-9]?)", cmd)):
+        _add(
+            system.setdefault("ethernet", {"profile": profile}), {"udld-message-time-s": int(m[1])}
+        )
+    elif profile == "eos" and (m := re.fullmatch(rf"link tracking group ({GROUP})", cmd)):
+        settings = system.setdefault("ethernet", {"profile": profile})
+        settings.setdefault("tracking-group", []).append(m[1])
+    else:
+        return False
+    return True
+
+
+def fast_linkup(key, fields, system):
+    _require(
+        key == "GLOBAL"
+        and fields
+        and set(fields) <= {"polling_time", "guard_time", "ber_threshold"}
+    )
+    options = {}
+    for key, value in fields.items():
+        _require(isinstance(value, str) and re.fullmatch("0|[1-9][0-9]{0,4}", value))
+        options[key.replace("_", "-")] = int(value)
+    _add(system, {"ethernet": {"profile": "sonic", "fast-linkup": options}})
+    return True
+
+
+def global_lines(system):
+    settings = system.get("ethernet", {})
+    result = []
+    if "udld-message-time-s" in settings:
+        result.append(f"udld message time {settings['udld-message-time-s']}")
+    for group in settings.get("tracking-group", []):
+        result.append("link tracking group " + group)
+    if "dom-interval-s" in settings:
+        result.extend(
+            ["transceiver type all", f" monitoring interval {settings['dom-interval-s']}", "!"]
+        )
+    return result
+
+
+def _decode(profile, cmd):
+    if cmd == FEC.get(profile):
+        return {"fec": cmd.split()[-1]}
+    if profile in SPEEDS and (m := re.fullmatch(r"speed (auto|[1-9][0-9]{1,5})", cmd)):
+        if m[1] == "auto" and profile != "iosxr":
+            return {"speed-auto": True}
+        _require(m[1].isdigit() and int(m[1]) in SPEEDS[profile])
+        return {"speed-mbps": int(m[1])}
+    if profile in IOS | {"vyos"} and (m := re.fullmatch(r"duplex (auto|full|half)", cmd)):
+        return {"duplex": m[1]}
+    if profile in IOS | {"eos", "nxos"} and (
+        m := re.fullmatch(r"flowcontrol (receive|send) (on|off)", cmd)
+    ):
+        _require(m[1] == "receive" or profile == "eos")
+        return {m[1] + "-pause": m[2] == "on"}
+    if profile in IOS and cmd in {"udld port", "udld port aggressive", "udld port disable"}:
+        return {
+            "udld": {
+                "udld port": "normal",
+                "udld port aggressive": "aggressive",
+                "udld port disable": "disabled",
+            }[cmd]
+        }
+    if profile == "iosxe" and cmd.startswith("port-settings "):
+        m = re.fullmatch(
+            r"port-settings(?: speed ([1-9][0-9]{1,4}))?(?: duplex (full|half))?(?: autoneg (enable|disable))?",
+            cmd,
+        )
+        _require(m)
+        options = {"port-settings": True}
+        if m[1]:
+            _require(int(m[1]) in SPEEDS[profile])
+            options["speed-mbps"] = int(m[1])
+        if m[2]:
+            options["duplex"] = m[2]
+        if m[3]:
+            options["autonegotiation"] = m[3] == "enable"
+        return options
+    if (profile == "iosxe" and cmd in {"negotiation auto", "no negotiation auto"}) or (
+        profile == "iosxe_sdwan" and cmd == "negotiation auto"
+    ):
+        return {"autonegotiation": cmd == "negotiation auto"}
+    if profile == "eos":
+        if m := re.fullmatch(
+            r"speed (?:(forced|auto) )?(10|100|1000|10000|40g|100g)(full|half)", cmd
+        ):
+            result = {"speed-mbps": EOS_SPEED[m[2]], "duplex": m[3]}
+            if m[1]:
+                result["autonegotiation"] = m[1] == "auto"
+            return result
+        if m := re.fullmatch(rf"link tracking group ({GROUP}) (upstream|downstream)", cmd):
+            return {"tracking-group": m[1], "tracking-role": m[2]}
+    if profile == "nxos":
+        if cmd in {"negotiate auto 25000", "no negotiate auto 25000"}:
+            return {"autonegotiation": cmd.startswith("negotiate"), "speed-mbps": 25000}
+        if cmd == "udld aggressive":
+            return {"udld": "aggressive"}
+    if profile == "iosxr":
+        if cmd == "flow-control ingress":
+            return {"receive-pause": True}
+        if re.fullmatch(r"carrier-delay(?: (?:up|down) (?:0|[1-9][0-9]{0,9})){1,2}", cmd):
+            timers = {}
+            for direction, value in re.findall(r"(up|down) ([0-9]+)", cmd):
+                _add(timers, {f"carrier-{direction}-ms": int(value)})
+            return timers
+    if profile == "vyos" and cmd in {"disable-link-detect", "disable-flow-control"}:
+        return {cmd: True}
+    return {}
+
+
+def consume(profile, name, command, config):
+    values = _decode(profile, command)
+    if not values:
+        return False
+    target = config.setdefault("ethernet", {"profile": profile})
+    timers = {"carrier-up-ms", "carrier-down-ms"}
+    _require(not (timers & target.keys() and timers & values.keys()))
+    if "port-settings" in target or "port-settings" in values:
+        standard = {"speed-mbps", "speed-auto", "duplex", "autonegotiation"}
+        _require(not (standard & (target if "port-settings" in values else values).keys()))
+    _add(target, values)
+    return True
+
+
+def lines(settings):
+    profile = settings["profile"]
+    output = []
+    speed = settings.get("speed-mbps")
+    auto = settings.get("autonegotiation")
+    duplex = settings.get("duplex")
+    if profile == "eos" and speed:
+        suffix = next((key for key, rate in EOS_SPEED.items() if rate == speed), None)
+        _require(suffix and duplex in {"full", "half"})
+        choice = "" if auto is None else "auto " if auto else "forced "
+        output.append("speed " + choice + suffix + duplex)
+    elif profile == "nxos" and auto is not None:
+        output.append(("" if auto else "no ") + "negotiate auto 25000")
+    else:
+        options = []
+        if speed:
+            options.append(f"speed {speed}")
+        if settings.get("speed-auto"):
+            options.append("speed auto")
+        if duplex:
+            options.append("duplex " + duplex)
+        if settings.get("port-settings"):
+            if auto is not None:
+                options.append("autoneg " + ("enable" if auto else "disable"))
+            output.append("port-settings " + " ".join(options))
+        else:
+            output.extend(options)
+            if auto is not None:
+                output.append(("" if auto else "no ") + "negotiation auto")
+    if "fec" in settings:
+        _require(profile in FEC)
+        output.append(FEC[profile])
+    for direction in ("receive", "send"):
+        key = direction + "-pause"
+        if key in settings:
+            if profile == "iosxr":
+                output.append("flow-control ingress")
+            else:
+                output.append(f"flowcontrol {direction} " + ("on" if settings[key] else "off"))
+    if "udld" in settings:
+        output.append(
+            "udld aggressive"
+            if profile == "nxos"
+            else "udld port"
+            + {"normal": "", "disabled": " disable", "aggressive": " aggressive"}[settings["udld"]]
+        )
+    if "tracking-group" in settings:
+        output.append(
+            f"link tracking group {settings['tracking-group']} {settings.get('tracking-role', '')}"
+        )
+    timers = [
+        f"{direction} {settings[key]}"
+        for direction in ("up", "down")
+        if (key := f"carrier-{direction}-ms") in settings
+    ]
+    if timers:
+        output.append("carrier-delay " + " ".join(timers))
+    for key in ("disable-link-detect", "disable-flow-control"):
+        if settings.get(key):
+            output.append(key)
+    return output
+
+
+def _validate_globals(settings):
+    profile = settings["profile"]
+    allowed = {
+        "ios": {"dom-interval-s"},
+        "iosxe": {"dom-interval-s", "udld-message-time-s"},
+        "sonic": {"fast-linkup"},
+        "eos": {"tracking-group"},
+    }
+    _require(len(settings) > 1 and (settings.keys() - {"profile"}) <= allowed.get(profile, set()))
+    if "dom-interval-s" in settings:
+        low, high = (30, 599) if profile == "ios" else (300, 3600)
+        _require(low <= settings["dom-interval-s"] <= high)
+    if "fast-linkup" in settings:
+        _require(settings["fast-linkup"])
+    if "tracking-group" in settings:
+        _require(
+            settings["tracking-group"]
+            and all(re.fullmatch(GROUP, name) for name in settings["tracking-group"])
+        )
+
+
+def validate(system, interfaces):
+    profiles = set()
+    if "ethernet" in system:
+        _validate_globals(system["ethernet"])
+        profiles.add(system["ethernet"]["profile"])
+    for row in interfaces:
+        name, cfg = row["name"], row["config"]
+        if SONIC_SWITCHES & cfg.keys():
+            _require(re.fullmatch(r"Ethernet[0-9]+", name))
+            profiles.add("sonic")
+        if "ethernet" not in cfg:
+            continue
+        settings = cfg["ethernet"]
+        profile = settings["profile"]
+        profiles.add(profile)
+        _require(
+            re.fullmatch(
+                PORTS.get(profile, CATALYST), name, re.IGNORECASE if profile != "vyos" else 0
+            )
+        )
+        _require(not ({"speed-mbps", "fec", "dot1q", "lanes"} & cfg.keys()))
+        _require(not (settings.get("speed-auto") and "speed-mbps" in settings))
+        _require(
+            settings.get("duplex") != "half"
+            or settings.get("speed-mbps", 0) <= (1000 if profile == "eos" else 100)
+        )
+        rebuilt = {}
+        for line in lines(settings):
+            _require(consume(profile, name, line, rebuilt))
+        _require(rebuilt.get("ethernet") == settings)
+    _require(len(profiles) <= 1)
+
+
+def require_profile(platform, system, interfaces):
+    _require(system.get("ethernet", {}).get("profile", platform) == platform)
+    for row in interfaces:
+        cfg = row["config"]
+        for key in ("ethernet", "urpf", "storm-control"):
+            _require(cfg.get(key, {}).get("profile", platform) == platform)
+        if SONIC_SWITCHES & cfg.keys():
+            _require(platform == "sonic")

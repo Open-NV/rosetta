@@ -70,5 +70,14 @@
     "native": "set system watchdog module iTCO_wdt\nset system watchdog timeout 30\nset system watchdog shutdown-timeout 300\nset system watchdog reboot-timeout 240\n",
     "scope": "VyOS rolling on a compatible physical x86 router with out-of-band recovery",
     "verification": "Verify the device node, driver and active runtime interval. Exercise shutdown and boot limits, reset cause and restoration of service only in a disposable hardware lab."
+  },
+  {
+    "id": "vyos-ethernet-autoneg-both",
+    "feature": "Port speed and duplex",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "The CLI records administrative intent. Driver, media and peer determine the effective mode.",
+    "native": "set interfaces ethernet eth0 speed auto\nset interfaces ethernet eth0 duplex auto\n",
+    "scope": "VyOS rolling on a copper NIC and driver supporting partner negotiation.",
+    "verification": "Verify operational speed, duplex and partner capability, then compare traffic errors with a known-good negotiated link."
   }
 ]

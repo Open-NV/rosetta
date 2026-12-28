@@ -17,10 +17,18 @@ PORT_FIELDS = {
     "admin_status": "enabled",
     "macsec": "macsec",
     "speed": "speed-mbps",
+    "fast_linkup": "sonic-fast-linkup",
+    "autoneg": "sonic-autonegotiation",
+    "link_training": "sonic-link-training",
     "fec": "fec",
     "index": "port-index",
     "lanes": "lanes",
     "alias": "alias",
+}
+PORT_SWITCHES = {
+    "autoneg": ("off", "on"),
+    "link_training": ("off", "on"),
+    "fast_linkup": ("false", "true"),
 }
 LAG_FIELDS = {
     "description": "description",
@@ -83,6 +91,10 @@ def port_config(table, key, fields):
             value = int(value)
             if field == "mtu" and value > 9216:
                 raise ConfigError("MTU exceeds pinned SONiC port range")
+        elif field in PORT_SWITCHES:
+            if value not in PORT_SWITCHES[field]:
+                raise ConfigError("Invalid SONiC port switch")
+            value = value == PORT_SWITCHES[field][1]
         elif field == "macsec":
             value = {"policy": value}
         elif field == "admin_status":
@@ -129,7 +141,9 @@ def write_interface(result, row):
         if field not in cfg:
             continue
         value = cfg[field]
-        if db == "macsec":
+        if db in PORT_SWITCHES:
+            value = PORT_SWITCHES[db][value]
+        elif db == "macsec":
             value = value["policy"]
         elif db == "admin_status":
             value = "up" if value else "down"
@@ -142,12 +156,17 @@ def write_interface(result, row):
         result.setdefault("PORTCHANNEL" if is_lag else "PORT", {})[name] = fields
     if "aggregate-id" in cfg:
         result.setdefault("PORTCHANNEL_MEMBER", {})[cfg["aggregate-id"] + "|" + name] = {}
-    if "address" in cfg or "vrf" in cfg or table not in {"INTERFACE", "PORTCHANNEL_INTERFACE"}:
+    if {"address", "vrf", "sonic-mpls-enabled"} & cfg.keys() or table not in {
+        "INTERFACE",
+        "PORTCHANNEL_INTERFACE",
+    }:
         entries = result.setdefault(table, {})
         entries[name] = (
             fields
             if table == "VLAN_SUB_INTERFACE"
             else ({"vrf_name": cfg["vrf"]} if "vrf" in cfg else {})
         )
+        if "sonic-mpls-enabled" in cfg:
+            entries[name]["mpls"] = "enable" if cfg["sonic-mpls-enabled"] else "disable"
         for addr in cfg.get("address", []):
             entries[f"{name}|{addr}"] = {}

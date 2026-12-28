@@ -20,6 +20,8 @@ from . import (
     eigrp,
     encapsulation,
     eos_chassis,
+    eos_tracking,
+    ethernet,
     fhrp,
     filter_native,
     isis,
@@ -40,7 +42,9 @@ from . import (
     sonic_vrrp,
     sonic_vxlan,
     static_fdb,
+    storm_control,
     tunnels,
+    urpf,
     voice,
     vyos_bonding,
     vyos_macsec,
@@ -505,6 +509,8 @@ class Projection:
         os = self.platform
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
+        if ethernet.global_command(os, s, self.system):
+            return True
         if self.fdb_config.cli(s):
             return True
         if self.dhcpv6_config.cli(s):
@@ -550,6 +556,8 @@ class Projection:
             and len(s.fields) == 1
         ):
             assign(self.system, line.split()[1] + "-banner", s.fields[0])
+            return True
+        if not s.parents and os == "eos" and eos_tracking.consume(line, self.system):
             return True
         if not s.parents and fhrp.global_command(os, self.system, line):
             return True
@@ -667,6 +675,12 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if storm_control.consume(os, interface_name, line, cfg):
+                return True
+            if ethernet.consume(os, interface_name, line, cfg) or urpf.consume(
+                os, interface_name, line, cfg
+            ):
+                return True
             if xr and (bundle := xr_bundle.parse_minimum_active(interface_name, line)):
                 assign(cfg, "iosxr-bundle", bundle)
                 return True
@@ -1057,6 +1071,14 @@ class Projection:
                     tail = tail[2:]
                     if not tail:
                         return True
+                if kind == "ethernet" and all(
+                    word and not any(c.isspace() for c in word) for word in tail
+                ):
+                    command = " ".join(tail)
+                    if ethernet.consume(
+                        "vyos", name, command, self.interface(name)
+                    ) or urpf.consume("vyos", name, command, self.interface(name)):
+                        return True
                 if kind == "ethernet" and tail == ["ip", "proxy-arp-pvlan"]:
                     assign(self.interface(name), "vyos-proxy-arp-pvlan", True)
                 elif len(tail) == 1 and tail[0] == "disable":
@@ -1087,6 +1109,8 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table == "SWITCH_FAST_LINKUP":
+            return ethernet.fast_linkup(key, fields, self.system)
         if self.dhcpv6_config.sonic(table, key, fields):
             return True
         if sonic_mirror.consume(self.sonic_mirror_rows, table, key, fields):
@@ -1188,6 +1212,16 @@ class Projection:
                 cfg = self.interface(name)
                 for attribute, value in sonic.vlan_sub_interface_config(name, fields).items():
                     assign(cfg, attribute, value)
+            elif not sep and table == "INTERFACE" and "mpls" in fields:
+                if set(fields) - {"mpls", "vrf_name"} or fields["mpls"] not in (
+                    "enable",
+                    "disable",
+                ):
+                    return False
+                cfg = self.interface(name)
+                assign(cfg, "sonic-mpls-enabled", fields["mpls"] == "enable")
+                if "vrf_name" in fields:
+                    assign(cfg, "vrf", sonic.vrf_name(fields["vrf_name"]))
             elif not sep and set(fields) == {"vrf_name"}:
                 assign(self.interface(name), "vrf", fields["vrf_name"])
             elif not sep and not fields:

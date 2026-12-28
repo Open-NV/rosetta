@@ -1,4 +1,58 @@
 {
+  "sonic-autoneg-link-training": {
+    "native_sha256": "9421030e642270673d3f459c1e146534cff3787c32fb9c1a405a090f6c512aff",
+    "statements": 1,
+    "syntax_sha256": "a9564ee80f3952d11fe22033428b00a1d032935d52dcc9914b2d6ed2816d22dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet16",
+                "sonic-autonegotiation": true,
+                "sonic-link-training": true,
+                "speed-mbps": 100000
+              },
+              "name": "Ethernet16"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-disable-fast-link-up": {
+    "native_sha256": "7d1f80173248bb762d9991e48de8975930f4945b2c70b68a1c72d6a7329178dd",
+    "statements": 2,
+    "syntax_sha256": "14ffa14d4d96b053e5dda9fc093c2751e907bfa469af00a2556df4aaeab16342",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet16",
+                "sonic-fast-linkup": false
+              },
+              "name": "Ethernet16"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "fast-linkup": {
+                "ber-threshold": 10,
+                "guard-time": 1,
+                "polling-time": 5
+              },
+              "profile": "sonic"
+            }
+          }
+        }
+      }
+    }
+  },
   "sonic-hw-asic-temperature-poller": {
     "native_sha256": "133c74daa35b1274469b5289102882be5216c8ebcf64be3c7a25baac2aa20b61",
     "statements": 2,

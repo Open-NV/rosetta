@@ -1,0 +1,34 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "links",
+  "prerequisites": [
+    "eth0",
+    "lo"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T01:43:12.850633+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 13,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Ethernet, IPv4 and IPv6 source validation, MPLS and LDP excluding unchanged boot identity",
+  "ldp_adjacency_asserted": false,
+  "label_forwarding_asserted": false,
+  "source_validation_enforcement_asserted": false,
+  "physical_link_detection_asserted": false
+}

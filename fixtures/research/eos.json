@@ -1356,5 +1356,12 @@
     "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
     "assumption": "Synthetic single-tag routed handoff for EOS 4.x. Arista documents that the parent Ethernet interface must be routed and administratively up. Confirm subinterface support and VLAN 410 availability on the specific SKU. The /31 is a point-to-point handoff.",
     "native": "interface Ethernet21\n description synthetic tagged WAN parent\n no switchport\n no shutdown\ninterface Ethernet21.410\n encapsulation dot1q vlan 410\n description synthetic VLAN 410 WAN handoff\n ip address 198.51.100.4/31\n no shutdown\n"
+  },
+  {
+    "id": "eos-tracking-object-line-protocol",
+    "feature": "object-tracking",
+    "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+    "assumption": "EOS 4.37.1F guide with a synthetic object name. The 4.35.8M cEOS trial rejected this spelling. Verify installed feature support and a consumer before testing link transitions.",
+    "native": "track LINK-LAB interface ethernet 3 line-protocol\n"
   }
 ]

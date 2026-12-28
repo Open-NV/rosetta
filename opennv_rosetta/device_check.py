@@ -52,6 +52,41 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
+    system = device.get("system", {}).get("config", {})
+    if (
+        "ethernet" in system
+        or "eos-track" in system
+        or any(
+            {"ethernet", "sonic-autonegotiation", "sonic-fast-linkup", "sonic-link-training"}
+            & cfg.keys()
+            for cfg in port_configs
+        )
+    ):
+        issues.add("ethernet-port-and-peer-review-required")
+    if any(
+        cfg.get("ethernet", {}).get("carrier-up-ms", 10) < 10
+        or cfg.get("ethernet", {}).get("carrier-down-ms", 10) < 10
+        for cfg in port_configs
+    ):
+        issues.add("iosxr-carrier-delay-below-effective-minimum")
+    if any(
+        cfg.get("ethernet", {}).get("profile") == "nxos" and "udld" in cfg["ethernet"]
+        for cfg in port_configs
+    ) and "udld" not in system.get("nxos-feature", []):
+        issues.add("nxos-udld-feature-missing")
+    if "mpls" in device or any("sonic-mpls-enabled" in cfg for cfg in port_configs):
+        issues.add("mpls-label-forwarding-review-required")
+    if any("urpf" in cfg for cfg in port_configs):
+        issues.add("urpf-return-path-review-required")
+    if (
+        "xr-storm" in device
+        or "sonic-storm-control" in device
+        or any("storm-control" in cfg for cfg in port_configs)
+    ):
+        issues.add("storm-control-hardware-review-required")
+    if "active-probes" in device:
+        issues.add("probe-target-and-schedule-review-required")
     if mc := device.get("multi-chassis"):
         issues.add("multichassis-peer-review-required")
         ports = {

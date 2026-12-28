@@ -63,3 +63,29 @@ MACs, VLANs and existing DHCP snooping. [The two reports](../../../fixtures/capt
 keep the original incomplete and rejected outcomes separate from the
 three matched projections. A passing line selection is insufficient
 to verify effective switchport state or traffic.
+
+## Separate Ethernet and MPLS readback set
+
+`bash lab/eos/run.sh campaign-link` runs the fixed `eos-link-v1` set. It checks
+an explicit Ethernet speed setting, administrative flow-control settings,
+loose IPv4 uRPF on an isolated SVI, global MPLS enablement, a targeted LDP
+neighbor using a documentation-only address, and an interface line-protocol
+tracking object. Each case has independent commands and a scoped running-config
+allowlist. There is no LDP peer and the campaign sends no test packets.
+
+The cEOS image has virtual Ethernet ports and no optical transceiver. The EOS
+Ethernet manual documents `error-correction encoding open` for 400GBASE-ZR, so
+that FEC setting is excluded from this cEOS campaign. Speed and flow-control
+cases check CLI acceptance and retained configuration only; negotiation and
+pause-frame behavior require a supported port and peer. uRPF enforcement,
+MPLS forwarding, and link-state transitions are not tested. The case sources
+are the [Ethernet Ports guide](https://www.arista.com/en/um-eos/eos-ethernet-ports),
+[IPv4 guide](https://www.arista.com/en/um-eos/eos-ipv4),
+[MPLS Commands guide](https://www.arista.com/en/um-eos/eos-mpls-commands), and
+[Data Transfer guide](https://www.arista.com/en/um-eos/eos-data-transfer).
+
+The follow-up sets are `campaign-link-retry` (100 Mbps, a short tracking
+name, routed-port uRPF and explicit LDP activation) and
+`campaign-link-storm` (compact tracking readback and Ethernet storm limits).
+Each starts a separate guest. The [three results](../../../fixtures/captures/eos/link/)
+retain the initial failures and identify exactly what changed.

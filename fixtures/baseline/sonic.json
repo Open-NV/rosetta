@@ -928,7 +928,33 @@
     "native_sha256": "95e73bed08e383b4740250b5b35d9fa5b2eeb13189cb6fa6e576389c8a366b80",
     "statements": 2,
     "syntax_sha256": "354538dc2ba80ad4aa15dfed907c00d49a9b31c33cbcfcebfca992fb0c612942",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0",
+                "sonic-fast-linkup": true
+              },
+              "name": "Ethernet0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "fast-linkup": {
+                "ber-threshold": 12,
+                "guard-time": 2,
+                "polling-time": 4
+              },
+              "profile": "sonic"
+            }
+          }
+        }
+      }
+    }
   },
   "sonic-fdb-sync-fpm": {
     "native_sha256": "13a03ef690b0366dc5db2b896526f9692722d30b51b4cf9d7cfe471ac06d550d",
@@ -2865,7 +2891,21 @@
     "native_sha256": "76ec1a029c3d9118e2fabf06766f0710e6c0119693172b4fd96822ef9bd64a0d",
     "statements": 1,
     "syntax_sha256": "6b5cf3eba56e26dd8c644e7d23c4c12f632dbb175d6f6e39fff09764d2921359",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet8",
+                "sonic-mpls-enabled": true
+              },
+              "name": "Ethernet8"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-nat-lifetime": {
     "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
@@ -4337,13 +4377,44 @@
     "native_sha256": "f13ba11339d73591443b79b2a45df848d62f20f37b5016bcb2602da3fd422538",
     "statements": 1,
     "syntax_sha256": "1b2264b736c132d91cb90d2390b5c02ff82a1b0a76d1f9014a9bf394b5d449e9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-storm-control": {
+          "profile": "sonic",
+          "storm-limit": [
+            {
+              "interface": "Ethernet8",
+              "rate-kbps": 2048,
+              "traffic-type": "broadcast"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-storm-unknown": {
     "native_sha256": "1acc0daab225d7d3b21b250812f78230c8387cad9b8f81b11235bb6a26ec122b",
     "statements": 2,
     "syntax_sha256": "9b6662b088474c09f1f9e457bf55a5876628369ef4120790a30e5ee37076ea3c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-storm-control": {
+          "profile": "sonic",
+          "storm-limit": [
+            {
+              "interface": "Ethernet8",
+              "rate-kbps": 8192,
+              "traffic-type": "unknown-unicast"
+            },
+            {
+              "interface": "Ethernet8",
+              "rate-kbps": 4096,
+              "traffic-type": "unknown-multicast"
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-stp-global": {
     "native_sha256": "0e864f1d4b7858d6b15e4e9dbbf289573aee3c9d3686e44c720a98672d9f0f86",

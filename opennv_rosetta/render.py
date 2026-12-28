@@ -19,6 +19,8 @@ from . import (
     eigrp,
     encapsulation,
     eos_chassis,
+    eos_tracking,
+    ethernet,
     fhrp,
     filter_native,
     isis,
@@ -41,7 +43,9 @@ from . import (
     sonic_vrrp,
     sonic_vxlan,
     static_fdb,
+    storm_control,
     tunnels,
+    urpf,
     voice,
     vyos_bonding,
     vyos_macsec,
@@ -68,7 +72,20 @@ def _ntp_options(system):
     return {row["address"]: row["config"] for row in system.get("ntp-options", [])}
 
 
-def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules, lists, protection):
+def _cli(
+    os,
+    system,
+    interfaces,
+    vlans,
+    routing,
+    overlay,
+    vrfs,
+    policies,
+    rules,
+    lists,
+    protection,
+    label_settings=None,
+):
     wan = overlay.get("config", {})
     lines = []
     xr = os == "iosxr"
@@ -107,6 +124,11 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     )
     lines.extend(globals_)
     lines.extend(management.lines(os, system))
+    label_ports = set()
+    if label_settings and os in {"ios", "iosxe"}:
+        label_ports = {entry["name"] for entry in label_settings.get("interface", [])}
+    lines.extend(ethernet.global_lines(system))
+    lines.extend(eos_tracking.lines(system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
     lines.extend(management.classic_netconf_lines(os, system))
@@ -144,6 +166,14 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
     for row in interfaces:
         cfg = row["config"]
         lines.append("interface " + row["name"])
+        if "storm-control" in cfg:
+            lines.extend(" " + command for command in storm_control.lines(os, row["name"], cfg))
+        if row["name"] in label_ports:
+            lines.append(" mpls ip")
+        if "urpf" in cfg:
+            lines.extend(" " + command for command in urpf.lines(os, row["name"], cfg))
+        if "ethernet" in cfg:
+            lines.extend(" " + line for line in ethernet.lines(cfg["ethernet"]))
         if "ip-tunnel" in cfg:
             lines.extend(tunnels.render_cli(os, row["name"], cfg["ip-tunnel"]))
         if "description" in cfg:
@@ -371,6 +401,10 @@ def _vyos(system, interfaces, vlans, routing):
                 lines.append(f"{base} {key} {cfg[key]}")
         for addr in cfg.get("address", []):
             lines.append(f"{base} address {addr}")
+        if "ethernet" in cfg:
+            lines.extend(base + " " + line for line in ethernet.lines(cfg["ethernet"]))
+        if "urpf" in cfg:
+            lines.extend(urpf.lines("vyos", name, cfg))
         if cfg.get("vyos-proxy-arp-pvlan"):
             if not base.startswith("set interfaces ethernet "):
                 raise ConfigError("Local proxy ARP requires VyOS Ethernet or VIF")
@@ -441,6 +475,12 @@ def _sonic(
     mirroring,
 ):
     result = sonic_qos.render(qos)
+    if "ethernet" in system:
+        result["SWITCH_FAST_LINKUP"] = {
+            "GLOBAL": {
+                k.replace("-", "_"): str(v) for k, v in system["ethernet"]["fast-linkup"].items()
+            }
+        }
     result.update(sonic_vrrp.render(routing.get("sonic-vrrp", [])))
     result.update(sonic_frr.render(routing.get("sonic-frr", {})))
     result.update(sonic_mirror.render(mirroring) if mirroring else {})
@@ -627,8 +667,10 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    ethernet.require_profile(platform, args[0], args[1])
     if platform != "eos" and (
         "eos-spanning-tree" in args[0]
+        or "eos-track" in args[0]
         or any({"eos-portfast", "eos-bpdu-guard"} & row["config"].keys() for row in args[1])
     ):
         raise ConfigError("EOS spanning tree settings require EOS")
@@ -735,7 +777,15 @@ def translate(platform, candidate):
         ) + _vyos(*args)
     else:
         result = _cli(
-            platform, *args, device.get("sd-wan", {}), vrfs, policies, rules, lists, protection
+            platform,
+            *args,
+            device.get("sd-wan", {}),
+            vrfs,
+            policies,
+            rules,
+            lists,
+            protection,
+            device.get("mpls"),
         )
     if translation:
         if platform == "sonic":

@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-nat44) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L122) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-nat64-and-nptv6) | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-carrier-grade-nat) | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | C | — | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | — | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | C | [caveat 513](#source-513) | [Path](../schema/search.md#match-iosxe_sdwan-reverse-path-validation) | — | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | C | [documented 155](#source-155) | [Path](../schema/search.md#match-iosxe_sdwan-icmp-and-path-discovery) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L291) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -181,7 +181,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Prefix limits | C | [documented 116](#source-116) | [Path](../schema/search.md#match-iosxe_sdwan-prefix-limits) | [Strict 6](../../fixtures/research/iosxe_sdwan.json#L822) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L489) | Threshold, warning only, teardown, restart, IPv4/v6 per AF and peer |
 | Origination | C | [documented 119](#source-119) | — | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3822) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L164) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | C | [documented 118](#source-118) | [Path](../schema/search.md#match-iosxe_sdwan-path-selection) | [Strict 3](../../fixtures/research/iosxe_sdwan.json#L878) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L480) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
-| Route reflection | C | — | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
+| Route reflection | C | [caveat 514](#source-514) | [Path](../schema/search.md#match-iosxe_sdwan-route-reflection) | — | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-rpki) | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-flowspec) | — | Match components, address families, validation, actions and TCAM distribution |
@@ -192,7 +192,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | IGMP and MLD | C | [documented 160](#source-160) | [Path](../schema/search.md#match-iosxe_sdwan-igmp-and-mld) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3957) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L549) | Version, source filters, joins, querier, timers, last member and groups |
-| Snooping | C | — | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
+| Snooping | C | [caveat 515](#source-515) | [Path](../schema/search.md#match-iosxe_sdwan-snooping) | — | VLAN overrides, static router ports, fast leave, querier and flooding |
 | PIM | C | [documented 159](#source-159) | [Path](../schema/search.md#match-iosxe_sdwan-pim) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L435) | Sparse, dense, SSM, Bidir, RP mapping, BSR, Auto-RP, register and RPF |
 | MSDP and anycast RP | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-msdp-and-anycast-rp) | — | Peers, mesh groups, SA filtering, RP fallback and source address |
 | VPN multicast | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-vpn-multicast) | — | MDT, mVPN, ingress replication, P-tunnels and selective forwarding |
@@ -1009,3 +1009,21 @@ The qualified ip http commands configure HTTPS and local authentication. Router-
 **documented** · [Catalyst SD-WAN Cloud OnRamp for SaaS](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/cor-saas.html)
 
 Policy application visibility with CXP and SaaS probes. Requires a supported release, cloud integration and Manager review. Generic sensor subscriptions remain open.
+
+### Source 513
+
+**caveat** · [Catalyst SD-WAN qualified IP commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html)
+
+No matching qualified uRPF command established. Confirm model, controller version and generated configuration before using autonomous syntax.
+
+### Source 514
+
+**caveat** · [Catalyst SD-WAN qualified BGP commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bgp-commands.html)
+
+BGP route-reflector-client is unverified for this profile. Controller OMP route distribution does not demonstrate a cEdge BGP reflector.
+
+### Source 515
+
+**caveat** · [Catalyst SD-WAN multicast overview](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/multicast-overlay/multicast-overlay-routing-for-sd-wan.html)
+
+IGMP multicast participation and platform-specific flooding caveats do not demonstrate a general switch snooping configuration template.

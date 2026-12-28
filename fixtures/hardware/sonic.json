@@ -151,5 +151,23 @@
     "native": "{\"TC_TO_QUEUE_MAP\":{\"LAB_UPPER\":{\"0\":\"0\",\"15\":\"9\"}},\"PORT_QOS_MAP\":{\"Ethernet4\":{\"tc_to_queue_map\":\"LAB_UPPER\"}}}",
     "scope": "SONiC model syntax at upper class and queue bounds on a release-matched lab switch.",
     "verification": "Verify the queue exists on this ASIC before applying anything. Record the programmed classifier and compare per-queue counters under bounded traffic."
+  },
+  {
+    "id": "sonic-autoneg-link-training",
+    "feature": "Port speed and duplex",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-port.yang",
+    "assumption": "The pinned port schema encodes negotiation and training as string switches. The partner supports the requested physical modes.",
+    "native": "{\"PORT\":{\"Ethernet16\":{\"speed\":\"100000\",\"autoneg\":\"on\",\"link_training\":\"on\"}}}\n",
+    "scope": "SONiC Ethernet16 with HWSKU lane map and supported link-training driver.",
+    "verification": "Read CONFIG_DB and operational port state. Verify training completion and effective negotiated speed, then test partner mismatch recovery."
+  },
+  {
+    "id": "sonic-disable-fast-link-up",
+    "feature": "Link detection",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-fast-linkup.yang",
+    "assumption": "Explicitly disable the port while retaining global settings. Synthetic thresholds need ASIC-specific review.",
+    "native": "{\"SWITCH_FAST_LINKUP\":{\"GLOBAL\":{\"polling_time\":\"5\",\"guard_time\":\"1\",\"ber_threshold\":\"10\"}},\"PORT\":{\"Ethernet16\":{\"fast_linkup\":\"false\"}}}\n",
+    "scope": "SONiC with the pinned SWITCH_FAST_LINKUP and PORT schemas and supported platform services.",
+    "verification": "Confirm that the port does not enter fast-linkup mode and that the global values stay configured for other ports."
   }
 ]

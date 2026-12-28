@@ -17,6 +17,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
 - [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement.
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) separates vendor MAC ACL examples from the community image.
@@ -29,6 +30,11 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
 - [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers offline 802.1X and MAB command replay.
+- [Ethernet controls](docs/ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
+- [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.
+- [Reverse-path validation](docs/urpf.md) describes strict and loose checks and their routing dependencies.
+- [MPLS and LDP](docs/mpls.md) covers forwarding commands, discovery, targeted neighbors and label distribution settings.
+- [Active probes](docs/active-probes.md) and [EOS tracking](docs/eos-tracking.md) distinguish a declaration from an operating probe or client.
 - [Static MAC forwarding](docs/static-fdb.md) checks VLAN membership and port type for unicast entries.
 - [DHCPv6 relay](docs/dhcpv6.md) follows each platform’s interface, profile, service VPN or table syntax.
 - [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.

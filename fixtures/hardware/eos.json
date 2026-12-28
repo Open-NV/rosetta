@@ -196,5 +196,23 @@
     "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel100\n",
     "scope": "Two EOS switches with matching software and isolated Ethernet ports, plus a separate dual-homed downstream switch.",
     "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
+  },
+  {
+    "id": "eos-qsfp-auto-40g",
+    "feature": "Port speed and duplex",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Combining lanes can take sibling ports out of service. Use an isolated module with no live attachments.",
+    "native": "interface Ethernet49/1\n speed auto 40gfull\n",
+    "scope": "EOS QSFP+ primary lane with a compatible 40G peer and spare adjacent lanes.",
+    "verification": "Verify sibling state, both peers' advertised capabilities and effective 40G operation. Test restoration of the breakout plan."
+  },
+  {
+    "id": "eos-independent-pause-direction",
+    "feature": "Ethernet pause",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Set the two directions independently. Pause support depends on port, platform and negotiation.",
+    "native": "interface Ethernet4\n flowcontrol receive on\n flowcontrol send off\n",
+    "scope": "Arista Ethernet data port with directional flow control and an instrumented peer.",
+    "verification": "Compare advertised and operational pause state. Confirm one-way behavior under controlled congestion and read both endpoints' counters."
   }
 ]

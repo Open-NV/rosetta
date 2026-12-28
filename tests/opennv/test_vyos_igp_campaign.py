@@ -20,8 +20,9 @@ FIXTURES = {
     "multicast": MULTICAST_FIXTURE,
     "discovery": MULTICAST_FIXTURE.parent / "discovery",
     "wan": MULTICAST_FIXTURE.parent / "wan",
+    "links": MULTICAST_FIXTURE.parent / "links",
 }
-COUNTS = {"igp": 21, "multicast": 21, "discovery": 11, "wan": 11}
+COUNTS = {"igp": 21, "multicast": 21, "discovery": 11, "wan": 11, "links": 13}
 SANITIZER = ROOT / "lab/vyos/sanitize-config-capture.py"
 RUNNER = ROOT / "lab/vyos/run-vyos-config.exp"
 
@@ -115,6 +116,11 @@ def test_sanitizer_accepts_complete_scoped_readback(tmp_path, phase):
     if phase == "igp":
         assert provenance["bfd_session_state_asserted"] is False
         assert provenance["isis_adjacency_state_asserted"] is False
+    elif phase == "links":
+        assert not provenance["ldp_adjacency_asserted"]
+        assert not provenance["label_forwarding_asserted"]
+        assert not provenance["source_validation_enforcement_asserted"]
+        assert not provenance["physical_link_detection_asserted"]
     elif phase == "wan":
         assert not provenance["route_exchange_asserted"]
         assert not provenance["tag_forwarding_asserted"]
@@ -187,7 +193,7 @@ assert prompt(op) == "configure"
 candidate = [line for line in open(os.environ["VYOS_CANDIDATE"], encoding="utf-8").read().splitlines() if line]
 for line in candidate:
     assert prompt(cfg) == line
-    reject_prefix = {"igp":"set protocols bfd profile","multicast":"set protocols pim ","discovery":"set protocols pim6 ","wan":"set protocols ripng "}[phase]
+    reject_prefix = {"igp":"set protocols bfd profile","multicast":"set protocols pim ","discovery":"set protocols pim6 ","wan":"set protocols ripng ","links":"set protocols mpls "}[phase]
     if case == "reject-command" and line.startswith(reject_prefix):
         print("Invalid command")
         raise SystemExit(8)
@@ -281,7 +287,7 @@ def test_initial_and_final_scope(tmp_path, condition, phase):
 
 def test_shell_forwards_igp_to_the_configuration_runner():
     shell = (ROOT / "lab/vyos/run-container.sh").read_text()
-    assert "policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|bond)" in shell
+    assert "policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan|links|bond)" in shell
     assert 'run-vyos-config.exp "$iso" /scratch "$1"' in shell
 
 
@@ -346,3 +352,27 @@ def test_bare_loopback_must_be_unchanged_before_exclusion(tmp_path, initial_coun
     else:
         assert result.returncode != 0
         assert not capture.exists()
+
+
+def test_links_real_capture_matches_scoped_intent_and_has_no_packet_claims():
+    phase = "links"
+    path = FIXTURES[phase]
+    candidate = _candidate(phase)
+    actual = (path / "running-readback.set").read_text()
+    assert len(require_valid(actual).commands) == len(require_valid(candidate).commands) == 13
+    model = parse("vyos", candidate)
+    assert model == parse("vyos", actual) == parse("vyos", translate("vyos", model))
+    device = model["opennv-rosetta:device"]
+    eth0 = next(row["config"] for row in device["interfaces"]["interface"] if row["name"] == "eth0")
+    assert eth0["urpf"]["ipv4"]["mode"] == "strict"
+    assert eth0["urpf"]["ipv6"]["mode"] == "loose"
+    assert eth0["ethernet"]["disable-link-detect"] is True
+    assert device["mpls"]["maximum-ttl"] == 32
+    assert device["mpls"]["router-id"] == device["mpls"]["transport-address"] == "192.0.2.60"
+    assert {i["name"] for i in device["mpls"]["interface"] if i["ldp-enabled"]} == {"eth0", "lo"}
+    info = json.loads((path / "provenance.json").read_text())
+    assert info["commit_readback_confirmed"] and info["minisign_verified"]
+    assert info["phase"] == phase and info["readback_statement_count"] == 13
+    assert info["container_limits"]["network"] == "none" and info["guest_resources"]["vcpus"] == 1
+    assert not info["ldp_adjacency_asserted"] and not info["label_forwarding_asserted"]
+    assert not info["source_validation_enforcement_asserted"]

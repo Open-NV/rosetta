@@ -28,6 +28,9 @@ ios,research,ios-dhcp-snooping,snooping-vlan,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
 ios,research,ios-gre,gre-source-interface,1
 ios,research,ios-igmp-snooping,snooping-vlan,1
+ios,research,ios-ip-sla-icmp,probe-source-interface,1
+ios,research,ios-ip-sla-track,probe-source-interface,1
+ios,research,ios-ldp-router-id,ldp-router-id-interface,1
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
 ios,research,ios-msdp,multicast-interface,1
 ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
@@ -65,6 +68,7 @@ iosxe,typed,snoop-version-1-vlan-120,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-700,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-1006,snooping-vlan,1
 iosxe,research,iosxe-aaa-exec-authorization-list,aaa-tacacs-servers,1
+iosxe,research,iosxe-active-probe-icmp,probe-source-interface,1
 iosxe,research,iosxe-bgp-ipv4-af-ibgp-reflection-policy,bgp-route-map,1
 iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
 iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
@@ -76,6 +80,7 @@ iosxe,research,iosxe-igmp-snooping-address,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-querier-off,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,1
 iosxe,research,iosxe-igmp-snooping-two-vlans,snooping-vlan,2
+iosxe,research,iosxe-ldp-router-id,ldp-router-id-interface,1
 iosxe,research,iosxe-macsec-physical-link,interface-macsec-policy,1
 iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
 iosxe,research,iosxe-msdp-peer,multicast-interface,1
@@ -166,6 +171,7 @@ nxos,research,nxos-bgp-template,bgp-template-source-interface,1
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
 nxos,research,nxos-explicit-deny-sequence,route-map-prefix-list,1
 nxos,research,nxos-igmp-snooping-vlan,snooping-vlan,1
+nxos,research,nxos-ldp-router-id,ldp-router-id-interface,1
 nxos,research,nxos-macsec-interface,interface-macsec-policy,1
 nxos,research,nxos-macsec-port-channel-member,interface-macsec-policy,1
 nxos,research,nxos-msdp-peer,multicast-interface,1
@@ -196,6 +202,9 @@ iosxr,research,iosxr-igmp-group-cap,multicast-interface,1
 iosxr,research,iosxr-igmp-static-group-membership,multicast-interface,1
 iosxr,research,iosxr-mgmt-vrf-interface,interface-vrf,1
 iosxr,research,iosxr-mld-interface-group-cap,multicast-interface,1
+iosxr,research,iosxr-mpls-ldp-interface-transport-address,mpls-interface,1
+iosxr,research,iosxr-mpls-ldp-link-interface,mpls-interface,1
+iosxr,research,iosxr-mpls-ldp-vrf-router-id,mpls-vrf,1
 iosxr,research,iosxr-msdp-peer-originator-id,multicast-interface,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
@@ -206,6 +215,7 @@ iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,2
 iosxr,research,iosxr-relay6-single,dhcpv6-relay-interface,1
 iosxr,research,iosxr-rip-v2-interface,rip-interface,1
 iosxr,research,iosxr-route-policy,route-policy-prefix-set,1
+iosxr,research,iosxr-storm-control-broadcast,storm-attachment-circuit,1
 iosxr,research,iosxr-v4-destination-local-preference,route-policy-prefix-set,1
 iosxr,research,iosxr-v6-destination-community,route-policy-prefix-set,1
 iosxr,research,iosxr-vpn-multicast-mdt-data,multicast-interface,1
@@ -239,8 +249,10 @@ eos,research,eos-gre-tunnel,gre-source-interface,1
 eos,research,eos-igmp-snooping,snooping-vlan,1
 eos,research,eos-system-domain-resolver,resolver-vrf,1
 eos,research,eos-system-domain-resolver,resolver-vrf,2
+eos,research,eos-tracking-object-line-protocol,eos-track-interface,1
 eos,research,eos-v4-local-preference,route-map-prefix-list,1
 eos,research,eos-v6-add-community,route-map-prefix-list,1
+eos,research,eos-vrrp-tracked-object-decrement,eos-gateway-track,1
 sonic,typed,macsec-binding,interface-macsec-policy,1
 sonic,typed,vrf,interface-vrf,1
 sonic,typed,dhcp-relay-profile,dhcp-relay-interface,1
@@ -251,6 +263,9 @@ sonic,research,sonic-static-vrf-ecmp,static-route-vrf,1
 sonic,research,sonic-static-vrf-ecmp,static-route-vrf,2
 sonic,research,sonic-static-vrf-leak,static-route-vrf,1
 sonic,research,sonic-static-vrf6,static-route-vrf,1
+sonic,research,sonic-storm-broadcast,sonic-storm-port,1
+sonic,research,sonic-storm-unknown,sonic-storm-port,1
+sonic,research,sonic-storm-unknown,sonic-storm-port,2
 vyos,typed,macsec-logical-128-0,macsec-source-interface,1
 vyos,typed,macsec-logical-128-64,macsec-source-interface,1
 vyos,typed,macsec-logical-128-4294967295,macsec-source-interface,1
@@ -276,6 +291,9 @@ vyos,research,vyos-mld-interval-count,multicast-interface,1
 vyos,research,vyos-mld-join-multiple-sources,multicast-interface,1
 vyos,research,vyos-mld-v2-timer,multicast-interface,1
 vyos,research,vyos-more-source-pool,nat-interface,1
+vyos,research,vyos-mpls-forwarding-ttl-profile,mpls-interface,1
+vyos,research,vyos-mpls-ldp-router-and-interface,mpls-interface,1
+vyos,research,vyos-mpls-ldp-router-and-interface,mpls-interface,2
 vyos,research,vyos-nat44-dnat-tcp,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,2

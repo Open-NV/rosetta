@@ -48,6 +48,32 @@ def check_references(
         vrfs.add("management")
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    settings = device.get("system", {}).get("config", {})
+    object_names = {row["name"] for row in settings.get("eos-track", [])}
+    for index, track in enumerate(settings.get("eos-track", []), start=1):
+        ref("eos-track-interface", index, track["interface"] in interface_names)
+    for index, probe in enumerate(device.get("active-probes", {}).get("operation", []), start=1):
+        if "source-interface" in probe:
+            ref("probe-source-interface", index, probe["source-interface"] in interface_names)
+    for index, limit in enumerate(
+        device.get("sonic-storm-control", {}).get("storm-limit", []), start=1
+    ):
+        ref("sonic-storm-port", index, limit["interface"] in interface_names)
+    for index, group in enumerate(device.get("xr-storm", {}).get("bridge-group", []), start=1):
+        for domain in group["bridge-domain"]:
+            for attachment in domain["attachment-circuit"]:
+                ref("storm-attachment-circuit", index, attachment["interface"] in interface_names)
+    labels = device.get("mpls", {})
+    for index, link in enumerate(labels.get("interface", []), start=1):
+        ref("mpls-interface", index, link["name"] in interface_names)
+    for index, vrf in enumerate(labels.get("ldp-vrf", []), start=1):
+        ref("mpls-vrf", index, vrf["name"] in vrfs)
+    if labels.get("profile") in {"ios", "iosxe", "nxos"} and "router-id" in labels:
+        ref(
+            "ldp-router-id-interface",
+            1,
+            labels["router-id"].lower() in {i.lower() for i in interface_names},
+        )
     policy = device.get("routing-policy", {})
 
     route_maps = {row["name"] for row in policy.get("route-map", [])}
@@ -208,6 +234,16 @@ def check_references(
     policies = {r["name"] for r in device.get("macsec", {}).get("policy", [])}
     for index, interface in enumerate(interfaces, start=1):
         config = interface["config"]
+        if group := config.get("ethernet", {}).get("tracking-group"):
+            ref(
+                "eos-link-tracking-group",
+                index,
+                group in settings.get("ethernet", {}).get("tracking-group", []),
+            )
+        for gateway in config.get("gateway-group", []):
+            if gateway.get("profile") == "eos":
+                for track in gateway.get("priority-track", []):
+                    ref("eos-gateway-track", index, track["object"] in object_names)
         if source := config.get("ip-tunnel", {}).get("source-interface"):
             ref("gre-source-interface", index, source in interface_names)
         if "macsec" in config:

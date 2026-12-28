@@ -82,6 +82,19 @@ PHASES: dict[str, dict[str, Any]] = {
             "set interfaces loopback lo ",
         ),
     },
+    "links": {
+        "candidate": "links.set",
+        "raw": "links.raw.txt",
+        "fixture": "links/candidate.set",
+        "start": "ROSETTA_LINKS_READBACK_START",
+        "end": "ROSETTA_LINKS_READBACK_END",
+        "count": 13,
+        "strict_prefixes": (
+            "set protocols ",
+            "set interfaces ethernet eth0 ",
+            "set interfaces loopback lo ",
+        ),
+    },
     "wan": {
         "candidate": "wan.set",
         "raw": "wan.raw.txt",
@@ -163,7 +176,7 @@ def main() -> int:
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase in {"igp", "multicast", "discovery", "wan"}:
+    if phase in {"igp", "multicast", "discovery", "wan", "links"}:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
@@ -247,7 +260,7 @@ def main() -> int:
         "guest_version": versions[0],
         "phase": phase,
         "prerequisites": ["eth0", "lo"]
-        if phase in {"ospfv3", "igp", "multicast", "discovery", "wan"}
+        if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
         else [],
         "iso_filename": ISO_NAME,
         "iso_url": ISO_URL,
@@ -264,6 +277,16 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
+    if phase == "links":
+        provenance.update(
+            {
+                "readback_scope": "Ethernet, IPv4 and IPv6 source validation, MPLS and LDP excluding unchanged boot identity",
+                "ldp_adjacency_asserted": False,
+                "label_forwarding_asserted": False,
+                "source_validation_enforcement_asserted": False,
+                "physical_link_detection_asserted": False,
+            }
+        )
     if phase == "wan":
         provenance.update(
             {

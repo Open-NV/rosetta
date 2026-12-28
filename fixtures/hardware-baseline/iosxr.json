@@ -1,4 +1,51 @@
 {
+  "iosxr-8000-loss-recovery-delay": {
+    "native_sha256": "e41ec9cc7257a16fe21f9ba28d21bb7f343d711cfcb6e10c781c27561ed0bbcc",
+    "statements": 2,
+    "syntax_sha256": "058b561cb80bd385a008fec51c622d84623009a06fdf8460656996070e9a56be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "carrier-down-ms": 100,
+                  "carrier-up-ms": 1000,
+                  "profile": "iosxr"
+                },
+                "name": "HundredGigE0/0/0/3"
+              },
+              "name": "HundredGigE0/0/0/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-8000-single-down-delay": {
+    "native_sha256": "9a61c4fc9b28b6e252f908972f4498933b4b0efa9f1fad992167636dea6f0bf0",
+    "statements": 2,
+    "syntax_sha256": "10ab5081cd3e480a413fbc0bc8ae540c18d9ff36b3cce791a3b312cf98cef770",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "carrier-down-ms": 10,
+                  "profile": "iosxr"
+                },
+                "name": "HundredGigE0/0/0/4"
+              },
+              "name": "HundredGigE0/0/0/4"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-8k-lpm-banks": {
     "native_sha256": "14723793c9339e15ca7ac893a1d0c32ea0a4fba5ed1added19dbb1d7e524d109",
     "statements": 1,
@@ -40,7 +87,24 @@
     "native_sha256": "57aa210b8ba2f7b51c824d9cda24454ea702036015419c009fe863bb0307a78b",
     "statements": 2,
     "syntax_sha256": "c62fa1c0f57e3ff4264394f3b17eeb41d9f3874bb6a65160c6cbb2cc1c0c1405",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxr",
+                  "receive-pause": true
+                },
+                "name": "TenGigE0/0/0/2"
+              },
+              "name": "TenGigE0/0/0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-asr9k-unused-slice": {
     "native_sha256": "964b063afdc5b12b706729f5be40905797a9271223803c695f59c65a0d350c84",
@@ -52,7 +116,25 @@
     "native_sha256": "ba4569080a90d4a46db6ad69c0ec092dda5247630ee6574f27463169632dd6ec",
     "statements": 2,
     "syntax_sha256": "0e5f69a8394dfdb8ef05d0efd2d840418c2396b8c5d2e5b703dc51c54c784fde",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "carrier-down-ms": 200,
+                  "carrier-up-ms": 200,
+                  "profile": "iosxr"
+                },
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-cisco8000-pfc": {
     "native_sha256": "4c09dd6c7d5e5ba55b4bdd29696f51786db97f295065d4acfb445be2239d5fb8",
@@ -158,7 +240,24 @@
     "native_sha256": "6e446660725e64c5bd14cc4399e5c9998517ad6a502684ea7cfd157bdaebee48",
     "statements": 2,
     "syntax_sha256": "584143fca4d2dfef667380ed367fa1a3dc5fd03c306e86a4e58778f9167bbd85",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxr",
+                  "speed-mbps": 1000
+                },
+                "name": "GigabitEthernet0/0/0/31"
+              },
+              "name": "GigabitEthernet0/0/0/31"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ncs5500-hardware-cfm-continuity-check": {
     "native_sha256": "a4db3488035f7059dc634ddf01fa20806b4237166b71c5bf5ce419ca436c6e0f",
@@ -182,6 +281,23 @@
     "native_sha256": "7c74e6560feb0d0e6c38a87abb262113d81c672b8dd4cfb287edfe4ab948adc8",
     "statements": 2,
     "syntax_sha256": "0000e5999aa8ae94f4a8d1e1f01698b91247ac710ae677113c48245da5a50a89",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "standard",
+                  "profile": "iosxr"
+                },
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
   }
 }

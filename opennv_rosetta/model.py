@@ -139,10 +139,12 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
-    from . import xr_bundle
+    from . import eos_tracking, ethernet, storm_control, urpf, xr_bundle
 
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
+    eos_tracking.validate(system)
+    ethernet.validate(system, device.get("interfaces", {}).get("interface", []))
     if "static-fdb" in device:
         from . import static_fdb
 
@@ -354,6 +356,8 @@ def validate(candidate):
     for row in device.get("interfaces", {}).get("interface", []):
         cfg = row["config"]
         validate_tags(cfg)
+        urpf.validate(row["name"], cfg)
+        storm_control.validate(row["name"], cfg)
         if cfg.get("ios-ospf-lfa") == {}:
             raise ConfigError("Expected an explicit LFA interface role")
         if "ospfv3" in cfg:
@@ -453,6 +457,8 @@ def validate(candidate):
         ):
             raise ConfigError("OSPFv3 process and interface dialects do not agree")
     for process in routing.get("ospfv2-process", []):
+        if "iosxr-mpls-te-router-id" in process:
+            ip(process["iosxr-mpls-te-router-id"], family=4)
         if "ios-lfa" in process:
             roles = process["ios-lfa"]
             if not roles or any(
@@ -520,6 +526,17 @@ KEYS = {
     "cpu-mirror-session": ("name",),
     "source": ("interface",),
     "mc-member": ("interface",),
+    "eos-track": ("name",),
+    "ldp-vrf": ("name",),
+    "operation": ("id",),
+    "track": ("id",),
+    "blackbox-module": ("type", "name"),
+    "bridge-group": ("name",),
+    "bridge-domain": ("name",),
+    "attachment-circuit": ("interface",),
+    "threshold": ("kind",),
+    "storm-limit": ("interface", "traffic-type"),
+    "targeted-neighbor": ("address",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),
     "rip-passive-interface": ("name",),

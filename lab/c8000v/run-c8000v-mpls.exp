@@ -1,0 +1,169 @@
+# Strict, value-filtered projection for the isolated Ethernet MPLS/uRPF case.
+proc mpls_close_block {} {
+    global mpls_block mpls_seen_child mpls_children
+    if {$mpls_block ne ""} {
+        foreach required $mpls_children($mpls_block) {
+            if {$required ni $mpls_seen_child($mpls_block)} {
+                mpls_mismatch "incomplete-interface-block"
+            }
+        }
+    }
+    set mpls_block ""
+}
+
+proc mpls_line {raw} {
+    global mpls_lines mpls_block mpls_seen mpls_seen_child mpls_children
+    global mpls_end_seen mpls_banner mpls_response_count mpls_optional_seen mpls_no_shutdown
+    if {[catch {full_clean_line $raw} line]} { mpls_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {$mpls_end_seen} { mpls_mismatch "data-after-end" }
+    if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {$mpls_banner ne ""} {
+        if {$line eq $mpls_banner} { set mpls_banner "" }
+        return
+    }
+    incr mpls_response_count
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        mpls_mismatch "cli-error-or-pagination"
+    }
+    if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(.+)$} $line -> delimiter]} {
+        mpls_close_block
+        set mpls_banner $delimiter
+        return
+    }
+    if {$line eq "!"} {
+        mpls_close_block
+        return
+    }
+    if {$line eq "end"} {
+        mpls_close_block
+        foreach key {hostname routerid Loopback102 GigabitEthernet1} {
+            if {!$mpls_seen($key)} { mpls_mismatch "missing-target-$key" }
+        }
+        set ::mpls_end_seen 1
+        return
+    }
+    if {[string index $line 0] eq " " || [string index $line 0] eq "\t"} {
+        if {$mpls_block eq ""} { return }
+        if {$line eq " no shutdown"} {
+            if {$mpls_no_shutdown($mpls_block)} { mpls_mismatch "duplicate-interface-enable-line" }
+            set mpls_no_shutdown($mpls_block) 1
+            return
+        }
+        set optional {" negotiation auto" " speed auto" " duplex auto" " mop disabled" " no mop enabled" " no mop sysid"}
+        set optional_key [list $mpls_block $line]
+        if {$mpls_block eq "GigabitEthernet1" && $line in $optional} {
+            if {$optional_key in $mpls_optional_seen} { mpls_mismatch "duplicate-known-interface-default" }
+            lappend mpls_optional_seen $optional_key
+            return
+        }
+        set expected $mpls_children($mpls_block)
+        if {$line ni $expected || $line in $mpls_seen_child($mpls_block)} {
+            mpls_mismatch "unexpected-target-interface-line"
+        }
+        lappend mpls_seen_child($mpls_block) $line
+        return
+    }
+    mpls_close_block
+    if {[regexp {^hostname([ \t]+.*)?$} $line]} {
+        if {$line ne "hostname ROSETTA-C8000V" || $mpls_seen(hostname)} { mpls_mismatch "unexpected-or-duplicate-hostname" }
+        set mpls_seen(hostname) 1
+        return
+    }
+    if {[regexp {^mpls[ \t]+} $line]} {
+        if {$line eq "mpls label protocol ldp" && !$mpls_seen(protocol_default)} {
+            set mpls_seen(protocol_default) 1
+            return
+        }
+        if {$line eq "mpls ldp router-id Loopback102" && !$mpls_seen(routerid)} {
+            set mpls_seen(routerid) 1
+            return
+        }
+        mpls_mismatch "unexpected-or-duplicate-mpls-line"
+    }
+    if {$line eq "interface Loopback102" || $line eq "interface GigabitEthernet1"} {
+        set name [string range $line 10 end]
+        if {$mpls_seen($name)} { mpls_mismatch "duplicate-target-interface" }
+        set mpls_seen($name) 1
+        set mpls_block $name
+        set mpls_seen_child($name) {}
+        return
+    }
+}
+
+proc mpls_complete {} {
+    global mpls_end_seen mpls_banner
+    if {!$mpls_end_seen} { mpls_mismatch "missing-end-marker" }
+    if {$mpls_banner ne ""} { mpls_mismatch "unterminated-banner" }
+    set ::mpls_lines [list \
+        "hostname ROSETTA-C8000V" \
+        "mpls ldp router-id Loopback102" \
+        "interface Loopback102" \
+        " description LAB-MPLS-LDP-ID" \
+        " ip address 198.51.100.102 255.255.255.255" \
+        "interface GigabitEthernet1" \
+        " description LAB-MPLS-URPF-DOCUMENTATION-LINK" \
+        " ip address 192.0.2.0 255.255.255.254" \
+        " ip verify unicast source reachable-via rx" \
+        " mpls ip"]
+}
+
+proc mpls_mismatch {reason} {
+    global mpls_response_count mpls_lines
+    puts stderr "C8000V MPLS/uRPF readback mismatch: category=$reason response_lines=$mpls_response_count matched_lines=[llength $mpls_lines]"
+    exit 1
+}
+
+proc mpls_readback {} {
+    global sent_commands mpls_lines mpls_block mpls_end_seen mpls_response_count mpls_banner
+    global mpls_seen mpls_seen_child mpls_children mpls_optional_seen mpls_no_shutdown
+    global full_command full_lines
+    set full_command "show running-config"
+    set full_lines {}
+    set mpls_lines {}
+    set mpls_block ""
+    set mpls_end_seen 0
+    set mpls_response_count 0
+    set mpls_banner ""
+    set mpls_seen(hostname) 0
+    set mpls_seen(protocol_default) 0
+    set mpls_seen(routerid) 0
+    set mpls_seen(Loopback102) 0
+    set mpls_seen(GigabitEthernet1) 0
+    set mpls_children(Loopback102) [list " description LAB-MPLS-LDP-ID" " ip address 198.51.100.102 255.255.255.255"]
+    set mpls_children(GigabitEthernet1) [list " description LAB-MPLS-URPF-DOCUMENTATION-LINK" " ip address 192.0.2.0 255.255.255.254" " ip verify unicast source reachable-via rx" " mpls ip"]
+    set mpls_no_shutdown(Loopback102) 0
+    set mpls_no_shutdown(GigabitEthernet1) 0
+    set mpls_optional_seen {}
+
+    set config_path [file join [file dirname [info script]] mpls.cfg]
+    set handle [open $config_path r]
+    set rows [split [string trimright [read $handle]] "\n"]
+    close $handle
+    set prompt {ROSETTA-C8000V\(config\)# *$}
+    set interface_prompt {ROSETTA-C8000V\(config-if\)# *$}
+    foreach row $rows {
+        if {$row eq "hostname ROSETTA-C8000V"} { continue }
+        if {$row eq "!"} {
+            checked_command "exit" {ROSETTA-C8000V\(config\)# *$} "leave target Ethernet interface"
+            set prompt {ROSETTA-C8000V\(config\)# *$}
+            continue
+        }
+        set command [string trim $row]
+        if {[string match "interface *" $command]} {
+            set prompt $interface_prompt
+        } elseif {$command eq "exit"} {
+            set prompt {ROSETTA-C8000V\(config\)# *$}
+        }
+        checked_command $command $prompt "MPLS/uRPF command [llength $sent_commands]"
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
+    stream_projection mpls_line mpls_complete
+    set capture_handle [open $::capture w]
+    puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"
+    foreach line $sent_commands { puts $capture_handle $line }
+    puts $capture_handle "Allowlisted lines matched while streaming full show running-config output:"
+    foreach line $mpls_lines { puts $capture_handle $line }
+    close $capture_handle
+    puts stderr "C8000V stage: MPLS/uRPF target blocks matched in running-config"
+}

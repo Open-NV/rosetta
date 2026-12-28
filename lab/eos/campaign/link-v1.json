@@ -1,0 +1,108 @@
+{
+  "case_set_id": "eos-link-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "speed ",
+    "flowcontrol receive ",
+    "flowcontrol send ",
+    "interface Vlan190",
+    "mpls ip",
+    "mpls ldp",
+    "neighbor 192.0.2.2 targeted",
+    "track LINK-LAB interface ethernet 3 line-protocol"
+  ],
+  "cases": [
+    {
+      "id": "link-physical-speed",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "The documented speed command is attempted on a detached cEOS Ethernet interface. A matching running-config line checks CLI persistence only; speed capability and physical negotiation require a supported hardware port and transceiver.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "speed 1000full", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "speed 1000full"
+      ]
+    },
+    {
+      "id": "link-flow-control",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Configure administrative pause-frame receive and transmit settings on a detached cEOS port. There is no link partner, so this cannot verify negotiated or operational flow control.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet2", "mode": "interface"},
+        {"command": "flowcontrol receive on", "mode": "interface"},
+        {"command": "flowcontrol send on", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "flowcontrol receive on",
+        "flowcontrol send on"
+      ]
+    },
+    {
+      "id": "link-urpf-loose",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Create an isolated synthetic SVI and configure the documented loose IPv4 uRPF form. No VLAN member, source packet, return route, or hardware enforcement is tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "interface Vlan 190", "mode": "interface"},
+        {"command": "ip address 198.51.100.1/24", "mode": "interface"},
+        {"command": "ip verify unicast source reachable-via any", "mode": "interface"}
+      ],
+      "expected": [
+        "ip routing",
+        "interface Vlan190",
+        "ip address 198.51.100.1/24",
+        "ip verify unicast source reachable-via any"
+      ]
+    },
+    {
+      "id": "link-mpls-global",
+      "source": "https://www.arista.com/en/um-eos/eos-mpls-commands",
+      "assumption": "Enable global MPLS routing in the isolated virtual switch. This checks configuration persistence only and does not assert MPLS forwarding or platform hardware support.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "mpls ip", "mode": "global"}
+      ],
+      "expected": [
+        "ip routing",
+        "mpls ip"
+      ]
+    },
+    {
+      "id": "link-ldp-targeted-peer",
+      "source": "https://www.arista.com/en/um-eos/eos-mpls-commands",
+      "assumption": "Configure one targeted LDP peer using a documentation-only address in the isolated cEOS guest. No peer exists, no session is expected, and no external packet path is available.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "mpls ip", "mode": "global"},
+        {"command": "mpls ldp", "mode": "mpls-ldp"},
+        {"command": "neighbor 192.0.2.2 targeted", "mode": "mpls-ldp"}
+      ],
+      "expected": [
+        "ip routing",
+        "mpls ip",
+        "mpls ldp",
+        "neighbor 192.0.2.2 targeted"
+      ]
+    },
+    {
+      "id": "link-object-tracking",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Create a named object that tracks the line-protocol state of a detached virtual Ethernet port. No client process consumes the object, and no link transition is induced.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "track LINK-LAB interface ethernet 3 line-protocol", "mode": "global"}
+      ],
+      "expected": [
+        "track LINK-LAB interface ethernet 3 line-protocol"
+      ]
+    }
+  ]
+}

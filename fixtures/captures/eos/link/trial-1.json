@@ -1,0 +1,325 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-link-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "link-physical-speed",
+      "expected_readback": [
+        "interface Ethernet1",
+        "speed 1000full"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "speed 1000full",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "speed 1000full"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "speed 1000full",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "link-flow-control",
+      "expected_readback": [
+        "interface Ethernet2",
+        "flowcontrol receive on",
+        "flowcontrol send on"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "flowcontrol receive on",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "flowcontrol send on",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "flowcontrol send on",
+        "flowcontrol receive on"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-urpf-loose",
+      "expected_readback": [
+        "ip routing",
+        "interface Vlan190",
+        "ip address 198.51.100.1/24",
+        "ip verify unicast source reachable-via any"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Vlan 190",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 198.51.100.1/24",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip verify unicast source reachable-via any",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Vlan190",
+        "ip address 198.51.100.1/24",
+        "ip routing"
+      ],
+      "missing": [
+        "ip verify unicast source reachable-via any"
+      ],
+      "failed_command_index": 4,
+      "failed_command": "ip verify unicast source reachable-via any",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "link-mpls-global",
+      "expected_readback": [
+        "ip routing",
+        "mpls ip"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "mpls ip",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "mpls ip"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-ldp-targeted-peer",
+      "expected_readback": [
+        "ip routing",
+        "mpls ip",
+        "mpls ldp",
+        "neighbor 192.0.2.2 targeted"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "mpls ip",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "mpls ldp",
+          "mode": "mpls-ldp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.2 targeted",
+          "mode": "mpls-ldp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "mpls ip",
+        "mpls ldp",
+        "neighbor 192.0.2.2 targeted"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-object-tracking",
+      "expected_readback": [
+        "track LINK-LAB interface ethernet 3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track LINK-LAB interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "track LINK-LAB interface ethernet 3 line-protocol"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "track LINK-LAB interface ethernet 3 line-protocol",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T01:38:37.684340+00:00"
+}

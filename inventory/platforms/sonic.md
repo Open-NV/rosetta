@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **114** have primary examples, **69** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **114** have primary examples, **72** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -78,7 +78,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | [Path](../schema/search.md#match-sonic-ethernet-identity) | [Vector 3](../../fixtures/typed/sonic.json#L1300) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-readback 23](#source-23) | [Path](../schema/search.md#match-sonic-administrative-state) | [Vector 2](../../fixtures/typed/sonic.json#L1357) · [Strict 1](../../fixtures/research/sonic.json#L3) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-sonic-frame-size) | [Vector 3](../../fixtures/typed/sonic.json#L1243) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-sonic-port-speed-and-duplex) | [Vector 6](../../fixtures/typed/sonic.json#L24) · [Plan 1](../../fixtures/hardware/sonic.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | — | [Path](../schema/search.md#match-sonic-port-speed-and-duplex) | [Vector 6](../../fixtures/typed/sonic.json#L24) · [Plan 2](../../fixtures/hardware/sonic.json#L30) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-sonic-optics-and-phy) | [Vector 4](../../fixtures/typed/sonic.json#L138) · [Plan 1](../../fixtures/hardware/sonic.json#L39) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | N | [platform-limit 54](#source-54) | — | — | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Breakout and lanes | H | [local-readback 49](#source-49) | [Path](../schema/search.md#match-sonic-breakout-and-lanes) | [Vector 1](../../fixtures/typed/sonic.json#L214) · [Strict 1](../../fixtures/research/sonic.json#L192) · [Plan 1](../../fixtures/hardware/sonic.json#L3) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/sonic.json#L102) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
-| Link detection | P | [local-readback 310](#source-310) | — | [Inspect 1](../../fixtures/research/sonic.json#L906) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L906) · [Plan 1](../../fixtures/hardware/sonic.json#L165) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 28](#source-28) · [local-readback 41](#source-41) | [Path](../schema/search.md#match-sonic-loopback) | [Strict 2](../../fixtures/research/sonic.json#L38) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 442](#source-442) · [documented 443](#source-443) · [local-readback 478](#source-478) · [local-readback 479](#source-479) · [local-readback 480](#source-480) · [local-readback 481](#source-481) · [local-readback 482](#source-482) · [local-readback 483](#source-483) | [Path](../schema/search.md#match-sonic-ethernet-wan) | [Strict 6](../../fixtures/research/sonic.json#L1648) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 27](#source-27) | — | [Strict 1](../../fixtures/research/sonic.json#L31) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [local-readback 310](#source-310) | — | [Inspect 1](../../fixtures/research/sonic.json#L892) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | P | [local-readback 42](#source-42) | [Path](../schema/search.md#match-sonic-stp) | [Inspect 1](../../fixtures/research/sonic.json#L143) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | [local-readback 235](#source-235) | [Path](../schema/search.md#match-sonic-stp-edge-protection) | [Inspect 1](../../fixtures/research/sonic.json#L444) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Inspect 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | P | [local-readback 233](#source-233) · [local-readback 234](#source-234) | — | [Strict 2](../../fixtures/research/sonic.json#L430) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | ? | — | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [local-mismatch 86](#source-86) · [local-readback 398](#source-398) | [Path](../schema/search.md#match-sonic-lldp) | [Vector 2](../../fixtures/typed/sonic.json#L1118) · [Strict 2](../../fixtures/research/sonic.json#L339) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | [local-readback 236](#source-236) | [Path](../schema/search.md#match-sonic-multichassis-aggregation) | [Inspect 1](../../fixtures/research/sonic.json#L451) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
@@ -202,7 +202,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | P | [local-readback 310](#source-310) | — | [Inspect 1](../../fixtures/research/sonic.json#L934) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| MPLS forwarding | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L934) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
 | LDP | ? | — | — | — | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | ? | — | — | — | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | ? | — | — | — | xconnect, pseudowire class, control word, redundancy and VPWS |

@@ -9,7 +9,7 @@ RUN mkdir -p /inputs /captures \
  && chmod 0700 /inputs /captures
 
 COPY run-container.sh /lab/run-container.sh
-COPY rip.cfg run-c8000v-rip.exp /lab/
+COPY rip.cfg run-c8000v-rip.exp mpls.cfg run-c8000v-mpls.exp /lab/
 COPY run-c8000v.exp /lab/run-c8000v.exp
 COPY run-c8000v-full-readback.exp /lab/run-c8000v-full-readback.exp
 RUN chmod 0555 /lab/run-container.sh /lab/run-c8000v.exp /lab/run-c8000v-full-readback.exp

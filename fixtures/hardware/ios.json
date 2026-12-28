@@ -214,5 +214,23 @@
     "native": "license boot level ipservices switch 2\n",
     "scope": "Classic IOS 15.0(1)SE on a Catalyst 3750-X stack with member 2",
     "verification": "Check running and next-boot license levels, member inventory and entitlement. Any reload and post-boot feature check requires an isolated licensed switch with rollback access."
+  },
+  {
+    "id": "ios-c3750x-partner-auto",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html",
+    "assumption": "Both ends use autonegotiation, no intermediate device forces a speed.",
+    "native": "interface GigabitEthernet1/0/19\n speed auto\n duplex auto\n",
+    "scope": "Catalyst 3750-X copper access port running IOS 15.0(2)SE.",
+    "verification": "Compare configured and operational speed and duplex at both ends after a fresh link cycle. Inspect errors under bidirectional traffic."
+  },
+  {
+    "id": "ios-c3750x-pause-off",
+    "feature": "Ethernet pause",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html",
+    "assumption": "Exercise explicit receive disable separately from default omission and from transmit support.",
+    "native": "interface GigabitEthernet1/0/19\n flowcontrol receive off\n",
+    "scope": "Catalyst 3750-X Ethernet port with a controllable pause frame source.",
+    "verification": "Inject pause frames in an isolated link lab. Compare transmit progress and pause counters with the enabled control."
   }
 ]

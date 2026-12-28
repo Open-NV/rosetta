@@ -20,6 +20,7 @@ Commands:
   start    create and start the isolated named container
   full     start once with the isolated streaming full-config readback mode
   rip      check two isolated Ethernet ports and RIPv2 prefix filters
+  mpls     check isolated Ethernet /31 uRPF and MPLS/LDP configuration
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -132,6 +133,8 @@ start_container() {
     readback_env=(-e ROSETTA_C8000V_READBACK=full)
   elif [[ "$readback_mode" == 'rip' ]]; then
     readback_env=(-e ROSETTA_C8000V_READBACK=rip)
+  elif [[ "$readback_mode" == 'mpls' ]]; then
+    readback_env=(-e ROSETTA_C8000V_READBACK=mpls)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -197,6 +200,7 @@ case "$command_name" in
   start) start_container scoped ;;
   full) start_container full ;;
   rip) start_container rip ;;
+  mpls) start_container mpls ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

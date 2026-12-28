@@ -333,6 +333,7 @@ MODES = {
     "pim-v4": r"\(config-router-pim-sparse-ipv4\)#",
     "msdp": r"\(config-router-msdp\)#",
     "msdp-peer": r"\(config-router-msdp-peer-192\.0\.2\.20\)#",
+    "mpls-ldp": r"\(config-mpls-ldp\)#",
     "global": r"\(config\)#",
     "interface": r"\(config-if-[^)]*\)#",
     "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
@@ -442,6 +443,12 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("switch-targets-v1.json")
     elif case_set_id == "eos-l2-services-v1":
         manifest_path = SWITCH_CASE_SET_PATH
+    elif case_set_id == "eos-link-storm-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("link-storm-v1.json")
+    elif case_set_id == "eos-link-retry-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("link-retry-v1.json")
+    elif case_set_id == "eos-link-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -464,7 +471,7 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
     validate_cases(cases)
     for case in cases:
         if not isinstance(case.get("source"), str) or not case["source"].startswith(
-            "https://www.arista.com/"
+            ("https://www.arista.com/", "https://labguides.testdrive.arista.com/")
         ):
             raise ValueError("fixed EOS campaign provenance failed static validation")
         if not isinstance(case.get("assumption"), str) or not case["assumption"]:
@@ -485,12 +492,24 @@ def initial_config_conflict(config: str, markers: tuple[str, ...] = ()) -> str |
     return None
 
 
+def link_conflicts(config: str, markers: tuple[str, ...]) -> list[int]:
+    commands = [line.strip().lower() for line in config.splitlines()]
+    return [
+        index
+        for index, marker in enumerate(markers)
+        if any(
+            line == marker.strip().lower() or line.startswith(marker.strip().lower() + " ")
+            for line in commands
+        )
+    ]
+
+
 def _parent_header(line: str) -> bool:
     return bool(
         re.match(
             r"^(?:interface\s+|vlan\s+\d+\b|vrf\s+instance\s+|route-map\s+|"
             r"ip access-list\s+|ipv6 access-list\s+|ipv6 prefix-list\s+|router ospf\s+|"
-            r"router isis\s+|ip nat profile\s+)",
+            r"router isis\s+|ip nat profile\s+|mpls ldp(?:\s|$))",
             line,
             re.IGNORECASE,
         )
@@ -502,6 +521,7 @@ def _global_statement(line: str) -> bool:
         "ip routing",
         "ip dhcp snooping",
         "ip dhcp snooping information option",
+        "mpls ip",
     } or line.startswith(
         (
             "ip routing vrf ",
@@ -777,7 +797,15 @@ def run_campaign(
         cli = CampaignCli(container_id, deadline)
         cli.command("terminal length 0", "exec", retries=0)
         initial_config = cli.command("show running-config", "exec", retries=0)
-        conflict = initial_config_conflict(initial_config, collision_markers)
+        if case_set_id in {"eos-link-v1", "eos-link-retry-v1", "eos-link-storm-v1"}:
+            # A factory "no mpls ip" is distinct from a configured "mpls ip".
+            # Never persist the underlying CLI text, even on collision.
+            conflict = initial_config_conflict(initial_config)
+            matches = link_conflicts(initial_config, collision_markers)
+            if matches:
+                raise CampaignError("link preflight collision at marker indices " + str(matches))
+        else:
+            conflict = initial_config_conflict(initial_config, collision_markers)
         if conflict:
             raise CampaignError(conflict)
 
@@ -793,6 +821,9 @@ def run_campaign(
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",
+            "eos-link-v1",
+            "eos-link-retry-v1",
+            "eos-link-storm-v1",
         }
         for case in cases:
             result = new_case_report(case)

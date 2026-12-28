@@ -1915,13 +1915,64 @@
     "native_sha256": "6d36121572cc5a242475b5187b6215290092d1d890cbdd9101fd7475ee1683c9",
     "statements": 2,
     "syntax_sha256": "2f4d76b7074a1b12fa7ae07a41247eff1ccf9bfca501b660516cacb8b4e12ce9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "ldp-enabled": true,
+          "profile": "eos",
+          "targeted-neighbor": [
+            {
+              "address": "192.0.2.22"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-link-tracking-upstream-downstream": {
     "native_sha256": "397523ab797903c42d50df87b7bae537b672230e54a3e31b23233eb5fabc6834",
     "statements": 5,
     "syntax_sha256": "7489dffd65128416d7bc524b70e0e8886f56e7f7bf950aede920deab9442e1a2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "LAB-UPLINKS",
+                  "tracking-role": "upstream"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "tracking-group": "LAB-UPLINKS",
+                  "tracking-role": "downstream"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ethernet": {
+              "profile": "eos",
+              "tracking-group": [
+                "LAB-UPLINKS"
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "eos-lldp": {
     "native_sha256": "a067eeb2434e089d3c73546faafbc28a0caa87ce472a7b70489ecf8ae15d72d7",
@@ -2125,7 +2176,14 @@
     "native_sha256": "8c6610c79f95e1be96340b4f6fdf9ed80d20a2bf243afb04ba07cb009151d0a8",
     "statements": 1,
     "syntax_sha256": "983ec7d3ba8ecec5fde8d457f924768c3c6e33de588c6e2d5a974097ead6406a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-msdp-peer": {
     "native_sha256": "8631321025fb6a9cf6884f9116bddcbcc445c233540b4de90026efe3cd90e8f0",
@@ -3428,13 +3486,59 @@
     "native_sha256": "1ba90e61eeb843b428cc2958ace1a13486500927e1d05d226b46e7c16705bb4c",
     "statements": 2,
     "syntax_sha256": "8d8c473c6f5068c6d98e0dbafc1dd2f669680c700583a6fdce58a879758e7b75",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3",
+                "storm-control": {
+                  "profile": "eos",
+                  "threshold": [
+                    {
+                      "kind": "broadcast",
+                      "rising": "1000",
+                      "unit": "pps"
+                    }
+                  ]
+                }
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-storm-control-unknown-unicast": {
     "native_sha256": "1dff53e0ffaa3b6fdfb2d064a600a17a0a62791c5bef6eec46eae6416a76194d",
     "statements": 2,
     "syntax_sha256": "11f68c61e15ab5f8e31b37e538a5685aae2c1125e9ec06eb63b2bc76b6645d8f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3",
+                "storm-control": {
+                  "profile": "eos",
+                  "threshold": [
+                    {
+                      "kind": "unknown-unicast",
+                      "rising": "1000",
+                      "unit": "pps"
+                    }
+                  ]
+                }
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-stp-edge-bpdu-guard": {
     "native_sha256": "8ff05163ad53db6b063f585e5a957209e7ec179b314d734e1c88be309958ff54",
@@ -3643,6 +3747,26 @@
       }
     }
   },
+  "eos-tracking-object-line-protocol": {
+    "native_sha256": "6d872c11da38d5dfda0daca634e55ba1e34f7bc95d20eddeefbaf473143de7fb",
+    "statements": 1,
+    "syntax_sha256": "f5a7b3ca798249171cdc1820ba14bdd2015626ebbdbd7cc0733e2e799effd49a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-track": [
+              {
+                "interface": "Ethernet3",
+                "mode": "line-protocol",
+                "name": "LINK-LAB"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "eos-trunk-native-vlan": {
     "native_sha256": "44e57a4246b7d89354df72cdad4f28c3c82a8215770528f046edfd92b1ca0d86",
     "statements": 4,
@@ -3669,13 +3793,39 @@
     "native_sha256": "fc0a2e4d9b7a4a952568b42352f6c3c039bdcb8302e9daa75b3ceb530214bc63",
     "statements": 2,
     "syntax_sha256": "1861624c70b903b84059e00f2f825f4129144e04854a61dab152295747c921a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "profile": "eos",
+          "twamp-light-enabled": true
+        }
+      }
+    }
   },
   "eos-urpf-loose-mode": {
     "native_sha256": "14d02abdcd3e7e969739b3b2b7d37fb8ab309cdef897a9535e941af8b7862024",
     "statements": 2,
     "syntax_sha256": "5c71d6101c39c40159b50fe0d1a7add2a423c797ee38237d0f966167a5aa486b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan100",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "profile": "eos"
+                }
+              },
+              "name": "Vlan100"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-v4-exact-order": {
     "native_sha256": "2c0e8e44bc5a9e4992114cb27539d8a994a480cb051f547b75a1d2fee7b96d34",

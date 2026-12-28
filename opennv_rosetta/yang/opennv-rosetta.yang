@@ -352,6 +352,163 @@ module opennv-rosetta {
         leaf disabled { type boolean; }
       }
     }
+    container sonic-storm-control {
+      presence "Explicit SONiC port storm rates.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list storm-limit {
+        key "interface traffic-type";
+        leaf interface { type identifier; }
+        leaf traffic-type {
+          type enumeration { enum broadcast; enum unknown-unicast; enum unknown-multicast; }
+        }
+        leaf rate-kbps { type uint32 { range "0..100000000"; } mandatory true; units "kbit/s"; }
+      }
+    }
+    container active-probes {
+        presence "Explicit active probe configuration.";
+        leaf profile {
+            type enumeration {
+                enum ios;
+                enum iosxe;
+                enum iosxe_sdwan;
+                enum iosxr;
+                enum nxos;
+                enum eos;
+                enum vyos;
+            }
+            mandatory true;
+        }
+        leaf sender-enabled { type boolean; }
+        leaf twamp-light-enabled { type boolean; }
+        leaf blackbox-listen-address { type string { length "1..64"; } }
+        list blackbox-module {
+            key "type name";
+            leaf type { type enumeration { enum icmp; enum dns; } }
+            leaf name { type string { length "1..32"; } }
+            leaf preferred-ip-protocol { type enumeration { enum ipv4; enum ipv6; } }
+            leaf ip-protocol-fallback { type boolean; }
+            leaf timeout { type uint8 { range "1..60"; } }
+            leaf query-name { type string { length "1..253"; } }
+        }
+        list operation {
+            key "id";
+            leaf id { type uint32 { range "1..2147483647"; } }
+            leaf type {
+                type enumeration { enum icmp-echo; enum udp-jitter; enum dns; }
+                mandatory true;
+            }
+            leaf target { type string { length "1..253"; } }
+            leaf source-interface { type string { length "1..64"; } }
+            leaf source-ip { type string { length "1..64"; } }
+            leaf destination-port { type uint16 { range "1..65535"; } }
+            leaf num-packets { type uint16 { range "1..1000"; } }
+            leaf query-name { type string { length "1..253"; } }
+            leaf name-server { type string { length "1..64"; } }
+            leaf frequency { type uint32 { range "1..604800"; } }
+            leaf timeout { type uint32 { range "1..600000"; } }
+            leaf threshold { type uint32 { range "1..600000"; } }
+            container schedule {
+                presence "The probe operation is scheduled and may send traffic.";
+                leaf life {
+                    type union {
+                        type enumeration { enum forever; }
+                        type uint32 { range "1..2147483647"; }
+                    }
+                    mandatory true;
+                }
+                leaf start { type enumeration { enum now; } mandatory true; }
+            }
+        }
+        list track {
+            key "id";
+            leaf id { type uint32 { range "1..2147483647"; } }
+            leaf operation-id { type uint32 { range "1..2147483647"; } mandatory true; }
+            leaf mode { type enumeration { enum reachability; } mandatory true; }
+        }
+    }
+    container xr-storm {
+      presence "Profile-scoped IOS XR L2VPN attachment-circuit storm control.";
+      leaf profile {
+        type enumeration { enum iosxr; }
+        mandatory true;
+      }
+      list bridge-group {
+        key "name";
+        leaf name { type string { length "1..64"; } }
+        list bridge-domain {
+          key "name";
+          leaf name { type string { length "1..64"; } }
+          list attachment-circuit {
+            key "interface";
+            leaf interface { type string { length "1..64"; } }
+            list threshold {
+              key "kind";
+              leaf kind {
+                type enumeration {
+                  enum broadcast;
+                  enum multicast;
+                  enum unknown-unicast;
+                }
+              }
+              leaf unit { type enumeration { enum pps; enum kbps; } mandatory true; }
+              leaf rate { type uint32 { range "1..4294967295"; } mandatory true; }
+            }
+          }
+        }
+      }
+    }
+    container mpls {
+        presence "Explicit platform MPLS forwarding or LDP configuration.";
+        leaf profile {
+            type enumeration {
+                enum ios;
+                enum iosxe;
+                enum eos;
+                enum iosxr;
+                enum nxos;
+                enum vyos;
+            }
+            mandatory true;
+        }
+        leaf forwarding { type boolean; }
+        leaf cef-enabled { type boolean; }
+        leaf ldp-admin-enabled {
+          type boolean;
+          description "Explicit EOS shutdown or no shutdown under the LDP context.";
+        }
+        leaf label-protocol {
+            type enumeration { enum ldp; }
+        }
+        leaf router-id { type string { length "1..64"; } }
+        leaf router-id-force { type boolean; }
+        leaf ldp-enabled { type boolean; }
+        leaf targeted-hello-accept { type boolean; }
+        leaf transport-address { type string { length "1..64"; } }
+        leaf maximum-ttl { type uint8 { range "1..255"; } }
+        leaf no-propagate-ttl { type boolean; }
+        leaf nxos-feature-set-installed { type boolean; }
+        leaf nxos-feature-set-enabled { type boolean; }
+        leaf nxos-static-enabled { type boolean; }
+        leaf targeted-ipv4-enabled { type boolean; }
+        leaf targeted-hello-interval { type uint16 { range "1..65535"; } }
+        leaf targeted-hello-holdtime { type uint16 { range "1..65535"; } }
+        list ldp-vrf {
+            key "name";
+            leaf name { type string { length "1..32"; } }
+            leaf router-id { type string { length "1..64"; } }
+        }
+        list interface {
+            key "name";
+            leaf name { type string { length "1..64"; } }
+            leaf mpls-forwarding { type boolean; }
+            leaf ldp-enabled { type boolean; }
+            leaf transport-address { type string { length "1..64"; } }
+        }
+        list targeted-neighbor {
+            key "address";
+            leaf address { type string { length "1..64"; } }
+        }
+    }
     container rip {
       presence "Profile-scoped RIP and RIPng configuration";
       leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; } mandatory true; }
@@ -1121,13 +1278,45 @@ module opennv-rosetta {
             units seconds;
           }
         }
+        container ethernet {
+          presence "Global physical interface settings.";
+          leaf profile { type cli-profile; mandatory true; }
+          leaf dom-interval-s { type uint16 { range "30..3600"; } units seconds; }
+          leaf udld-message-time-s { type uint8 { range "1..90"; } units seconds; }
+          leaf-list tracking-group { type identifier; ordered-by user; }
+          container fast-linkup {
+            presence "SONiC SWITCH_FAST_LINKUP global controls.";
+            leaf polling-time { type uint16; }
+            leaf guard-time { type uint8; }
+            leaf ber-threshold { type uint8; }
+          }
+        }
+        list eos-track {
+          key "name";
+          description
+            "Named EOS object tracking interface line-protocol state. A
+             tracking object has no effect until a supported client uses it.";
+          leaf name {
+            type identifier;
+          }
+          leaf interface {
+            type identifier;
+            mandatory true;
+          }
+          leaf mode {
+            type enumeration {
+              enum line-protocol;
+            }
+            mandatory true;
+          }
+        }
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -1520,6 +1709,71 @@ module opennv-rosetta {
             leaf other-configuration { type boolean; }
           }
           leaf vrf { type identifier; }
+          container ethernet {
+            presence "Explicit physical Ethernet link controls on this profile.";
+            leaf profile { type cli-profile; mandatory true; }
+            leaf speed-mbps { type uint32 { range "1..1600000"; } units "Mbit/s"; }
+            leaf speed-auto { type boolean; must ". = 'true'"; }
+            leaf duplex { type enumeration { enum auto; enum full; enum half; } }
+            leaf autonegotiation { type boolean; }
+            leaf port-settings { type boolean; must ". = 'true'"; description "Catalyst combined syntax."; }
+            leaf fec { type enumeration { enum open; enum standard; enum rs-ieee; } }
+            leaf receive-pause { type boolean; }
+            leaf send-pause { type boolean; }
+            leaf disable-flow-control { type boolean; must ". = 'true'"; }
+            leaf disable-link-detect { type boolean; must ". = 'true'"; }
+            leaf udld { type enumeration { enum normal; enum aggressive; enum disabled; } }
+            leaf tracking-group { type identifier; }
+            leaf tracking-role { type enumeration { enum upstream; enum downstream; } }
+            leaf carrier-up-ms { type uint32 { range "0..2147483647"; } units milliseconds; }
+            leaf carrier-down-ms { type uint32 { range "0..2147483647"; } units milliseconds; }
+          }
+          container urpf {
+            presence "Explicit unicast reverse-path validation on an Ethernet interface.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; enum vyos; }
+              mandatory true;
+            }
+            container ipv4 {
+              presence "IPv4 reverse-path validation.";
+              leaf mode { type enumeration { enum strict; enum loose; enum disabled; } mandatory true; }
+              leaf allow-default { type boolean; }
+            }
+            container ipv6 {
+              presence "IPv6 reverse-path validation.";
+              leaf mode { type enumeration { enum strict; enum loose; enum disabled; } mandatory true; }
+              leaf allow-default { type boolean; }
+            }
+          }
+          container storm-control {
+            presence "Explicit interface storm-control thresholds.";
+            leaf profile {
+              type enumeration { enum ios; enum iosxe; enum nxos; enum eos; }
+              mandatory true;
+            }
+            list threshold {
+              key "kind";
+              leaf kind {
+                type enumeration {
+                  enum broadcast;
+                  enum multicast;
+                  enum unicast;
+                  enum unknown-unicast;
+                }
+              }
+              leaf unit {
+                type enumeration { enum percent; enum pps; enum bps; }
+                mandatory true;
+              }
+              leaf rising { type string { length "1..16"; } mandatory true; }
+              leaf falling { type string { length "1..16"; } }
+            }
+            leaf action { type enumeration { enum trap; enum shutdown; } }
+          }
+          leaf sonic-mpls-enabled { type boolean; }
+          leaf sonic-fast-linkup { type boolean; }
+          leaf sonic-link-training { type boolean; }
+          leaf sonic-autonegotiation { type boolean; }
           leaf speed-mbps { type uint32 { range "1..1600000"; } }
           leaf fec { type enumeration { enum rs; enum fc; enum none; enum auto; } }
           leaf min-links { type uint16 { range "1..1024"; } }
@@ -2146,6 +2400,7 @@ module opennv-rosetta {
         leaf id { type identifier; }
         leaf vrf { type identifier; }
         leaf router-id { type ip-literal; }
+        leaf iosxr-mpls-te-router-id { type ip-literal; }
         leaf passive-default { type boolean; }
         list passive-interface {
           key "name";

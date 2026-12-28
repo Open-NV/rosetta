@@ -151,5 +151,23 @@
     "native": "snmp-server traps sensor",
     "scope": "IOS XR platform with monitored sensor thresholds, community report",
     "verification": "Verify notification enablement and correlate a safe test event on a lab sensor with the received sensor threshold notification."
+  },
+  {
+    "id": "iosxr-8000-loss-recovery-delay",
+    "feature": "Link detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "A single command supplies both directions. A subsequent invocation replaces preceding values.",
+    "native": "interface HundredGigE0/0/0/3\n carrier-delay down 100 up 1000\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet with a controlled link partner.",
+    "verification": "Measure notification timing for short loss, persistent loss and restoration. Compare hardware state with protocol convergence."
+  },
+  {
+    "id": "iosxr-8000-single-down-delay",
+    "feature": "Link detection",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/Interfaces/b-interfaces-hardware-component-cr-8000/ethernet-interface-commands.html",
+    "assumption": "Only the down timer is explicit. The operational up timer depends on release defaults.",
+    "native": "interface HundredGigE0/0/0/4\n carrier-delay down 10\n",
+    "scope": "Cisco 8000 IOS XR physical Ethernet under controlled link interruptions.",
+    "verification": "Check the retained setting, obtain the effective up timer independently, and compare transitions with timestamped logs."
   }
 ]

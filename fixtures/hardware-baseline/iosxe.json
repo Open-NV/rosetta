@@ -11,17 +11,95 @@
     "syntax_sha256": "1ca84a823dca18dc6ddaf5288d305e81f800da3b54e547d60ad1209d8c7cbfba",
     "typed": null
   },
+  "iosxe-c9300-combined-negotiation": {
+    "native_sha256": "c2cf5e04152de71e7dff6d9e411d7cda354b2770de8692eefec64939b9292f24",
+    "statements": 2,
+    "syntax_sha256": "73f3ec9fe9d7bec23050eda27a15b1ae855b890732e6fb25782eb657a2682c59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "duplex": "full",
+                  "port-settings": true,
+                  "profile": "iosxe",
+                  "speed-mbps": 1000
+                },
+                "name": "GigabitEthernet1/0/19"
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-c9300-dom-minimum": {
+    "native_sha256": "64c54a14d928d8440d3e5a1c9644dc1131ee8319e72ad96367e41e59bf9ed894",
+    "statements": 2,
+    "syntax_sha256": "a982ac4fdc8e3537e67cda27b3948a153c3bf32055a56b4e41dd48cef3a4fedb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "dom-interval-s": 300,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-c9300-egress-queue-view": {
     "native_sha256": "41c9bb3d916511cfc5bd5383c087b13a4f089c1203248121174c3a9dc1f2c83d",
     "statements": 3,
     "syntax_sha256": "4e0995c29b1cdbc8cbf290dd6af927927906224af88f3b60e6e7370ace8ec5bb",
     "typed": null
   },
+  "iosxe-c9300-legacy-cli-full": {
+    "native_sha256": "c2e5b28f12d9c131090af51c388dd9ef30972a8c0354fb2e905523b647bc1a43",
+    "statements": 3,
+    "syntax_sha256": "bf867e5a83bf73fa217dfc1dc01deb5862d1e23f41d750bd9e7d6f834ac96bdb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "full",
+                  "profile": "iosxe",
+                  "speed-mbps": 100
+                },
+                "name": "GigabitEthernet1/0/20"
+              },
+              "name": "GigabitEthernet1/0/20"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-c9300-monitor-interval": {
     "native_sha256": "3a8ad7b5d1fc1b78050d70c0b34fcaa956cf81b6be7821b069a01054be0f4ac3",
     "statements": 2,
     "syntax_sha256": "571aa3903953e28611acba78ef8af9b744eba1a2202fa9f89b3a7a5f74b29773",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "dom-interval-s": 1200,
+              "profile": "iosxe"
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-c9300-poe-cap": {
     "native_sha256": "e68f610d98a1c01f449d799d5eb6a0358d166c10633d940009473bbe2dc095c4",
@@ -33,7 +111,25 @@
     "native_sha256": "72719694ee6c28e5a59d6623fbd2e70fca0b9f78b820fc0c4301971c29d5c3be",
     "statements": 2,
     "syntax_sha256": "650f0d780100b60d68843602d0cddb2f7cb9ef0e21f00595d23c060f7ead2968",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe"
+                },
+                "name": "GigabitEthernet1/0/3"
+              },
+              "name": "GigabitEthernet1/0/3"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-c9300-ptp-boundary": {
     "native_sha256": "a2b9fbc66d6f39ddcfeacc6cb1b75592b3a81f998d14d53ff046d7b9904164d1",
@@ -51,7 +147,24 @@
     "native_sha256": "5ad766d5897192067715ea11f963ca8817705b360b304aa3be7840d145d0fb5c",
     "statements": 2,
     "syntax_sha256": "31ad73f1fddf236f45c5749ae8476fefc56f20a7b07c814423ada0cff74a4f4c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": true
+                },
+                "name": "TwentyFiveGigE1/0/5"
+              },
+              "name": "TwentyFiveGigE1/0/5"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-c9500-sdm-core": {
     "native_sha256": "2eb5562254fe1fd11ca533fc43fb3722a2667926dae6a89155f6333e2a42856c",
@@ -81,7 +194,24 @@
     "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",
     "statements": 2,
     "syntax_sha256": "c29968532723e9f8504de7b7d7795847a667f5e58060419f64e8ffae0b03a59c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "iosxe",
+                  "receive-pause": true
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-lab-c9300-trustsec-monitor": {
     "native_sha256": "67b6e624d43de240e44592f892556d43a75aaacac218a3859d7b8667c0cd6a3c",

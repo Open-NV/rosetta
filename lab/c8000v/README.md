@@ -126,3 +126,19 @@ The offline verifier accepts only the bounded filtered artifact. It checks 25 co
 ```sh
 python -m lab.c8000v.replay_rip /path/to/c8000v-readback-verified.txt
 ```
+
+## Autonomous IOS XE Ethernet /31, uRPF and MPLS/LDP candidate
+
+The separate [candidate](mpls.cfg) configures `GigabitEthernet1` with the documentation /31 `192.0.2.0/31`, strict IPv4 uRPF and interface MPLS forwarding. It first creates `Loopback102` as a /32, then selects it as the LDP router ID without `force`. Cisco says the selected interface should be operational before it is assigned as the LDP router ID; the input order follows that requirement. The interface-level `mpls ip` is explicit because Cisco documents that global MPLS forwarding alone does not enable forwarding on interfaces. The global `mpls ip` command is omitted because Cisco documents it as enabled by default. The script never saves startup configuration.
+
+Cisco's [IOS XE 17 MPLS LDP guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m_mp-ldp-overview.html) documents `mpls label protocol ldp`, `mpls ldp router-id <interface>`, and interface `mpls ip`. The candidate omits the label-protocol command so the harness does not depend on a default being printed in running-config. It accepts one exact `mpls label protocol ldp` default line if present, but does not retain it as candidate evidence. The guide warns that `force` can tear down existing LDP sessions, so this candidate omits it. The [IOS XE 17 uRPF guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_urpf/configuration/xe-3s/asr903/17-1-1/b-sec-data-urpf-xe-17-1-asr900.pdf#page=14) documents `ip verify unicast source reachable-via rx` in interface mode and requires CEF. Cisco's [Catalyst 8000V data sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8000v-edge-software/catalyst-8000v-edge-software-ds.pdf#page=5) identifies MPLS as a Catalyst 8000V use case. These sources do not establish every C8000V 17.18.05 deployment's licensing or exact feature profile; the isolated guest can reject an otherwise documented IOS XE command.
+
+Run this as a separate fresh guest only when the exclusive lab slot is allocated. After building the runner, the command is:
+
+```sh
+ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-mpls" bash lab/c8000v/run.sh mpls
+```
+
+Expected runtime is roughly 20 to 35 minutes, mostly first boot under TCG, followed by a short command and readback phase. The strict stream parser checks 16 configuration inputs, the pagination command, and 10 required running-configuration lines. It compares target lines as scoped sets, permits their native ordering to vary, and emits a deterministic canonical projection. It permits one omitted explicit `no shutdown` per target interface and the listed exact Ethernet defaults (`negotiation auto`, `speed auto`, `duplex auto`, and MOP defaults) within `GigabitEthernet1`; those lines are not exported. It also tolerates one exact default LDP protocol line without counting it as candidate evidence. Duplicate defaults, missing or duplicate target lines, extra target children, malformed output, banners that imitate configuration, CLI errors, pagination and unexpected controls fail. It exports only the exact matched projection; it does not retain raw serial output.
+
+This candidate has no LDP peer or connected far-end device. It cannot establish a neighbor, validate label exchange, prove forwarding, or verify uRPF packet behavior. The addressed /31 does not itself provide an asymmetric routing test. The runner assumes CEF is available for uRPF; the projection does not inspect that prerequisite. No guest execution or actual success is claimed by this offline preparation.

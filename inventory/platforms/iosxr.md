@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **147** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **147** have primary examples, **65** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | P | — | [Path](../schema/search.md#match-iosxr-sflow) | [Inspect 1](../../fixtures/research/iosxr.json#L850) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxr-span-and-erspan) | [Inspect 1](../../fixtures/research/iosxr.json#L857) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1165) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | — | [Path](../schema/search.md#match-iosxr-active-probes) | [Inspect 1](../../fixtures/research/iosxr.json#L864) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | — | [Path](../schema/search.md#match-iosxr-active-probes) | [Strict 1](../../fixtures/research/iosxr.json#L864) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L871) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L147) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxr-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/iosxr.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
-| Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 1](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 3](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | [Path](../schema/search.md#match-iosxr-loopback) | [Candidate 1](../../fixtures/research/iosxr.json#L206) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 438](#source-438) · [documented 439](#source-439) | [Path](../schema/search.md#match-iosxr-ethernet-wan) | [Strict 1](../../fixtures/research/iosxr.json#L1396) · [Inspect 1](../../fixtures/research/iosxr.json#L1403) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | — | — | [Strict 1](../../fixtures/research/iosxr.json#L878) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | — | [Path](../schema/search.md#match-iosxr-bridging-and-fdb) | [Inspect 1](../../fixtures/research/iosxr.json#L920) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | ? | — | [Path](../schema/search.md#match-iosxr-stp) | [Inspect 1](../../fixtures/research/iosxr.json#L927) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | ? | — | [Path](../schema/search.md#match-iosxr-stp-edge-protection) | — | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Inspect 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | P | — | [Path](../schema/search.md#match-iosxr-storm-control) | [Strict 1](../../fixtures/research/iosxr.json#L934) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | V | — | [Path](../schema/search.md#match-iosxr-cdp) | [Inspect 1](../../fixtures/research/iosxr.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-iosxr-lldp) | [Vector 1](../../fixtures/typed/iosxr.json#L1341) · [Candidate 1](../../fixtures/research/iosxr.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L948) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | P | — | — | [Strict 1](../../fixtures/research/iosxr.json#L1256) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxr-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxr.json#L1263) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxr-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxr.json#L84) | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | V | — | [Path](../schema/search.md#match-iosxr-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxr.json#L997) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | V | — | [Path](../schema/search.md#match-iosxr-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxr.json#L997) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | [Path](../schema/search.md#match-iosxr-icmp-and-path-discovery) | [Inspect 1](../../fixtures/research/iosxr.json#L1004) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -202,8 +202,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | V | — | [Path](../schema/search.md#match-iosxr-mpls-forwarding) | [Inspect 1](../../fixtures/research/iosxr.json#L430) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | [Inspect 5](../../fixtures/research/iosxr.json#L395) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | V | — | [Path](../schema/search.md#match-iosxr-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxr.json#L430) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | [Path](../schema/search.md#match-iosxr-ldp) | [Strict 5](../../fixtures/research/iosxr.json#L395) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | V | — | [Path](../schema/search.md#match-iosxr-rsvp-te) | [Inspect 5](../../fixtures/research/iosxr.json#L437) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | T | [vendor-pass 21](#source-21) | [Path](../schema/search.md#match-iosxr-l2vpn) | [Inspect 2](../../fixtures/research/iosxr.json#L472) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | V | — | — | [Inspect 2](../../fixtures/research/iosxr.json#L486) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |

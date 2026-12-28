@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **91** have strict offline cases and **9** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **98** have strict offline cases and **9** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -67,8 +67,8 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | ? | — | — | — | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | [Path](../schema/search.md#match-iosxe-span-and-erspan) | [Inspect 2](../../fixtures/research/iosxe.json#L479) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | — | [Path](../schema/search.md#match-iosxe-active-probes) | [Inspect 2](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
-| Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
+| Active probes | V | — | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 2](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Counters and thresholds | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 1](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
@@ -78,15 +78,15 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | [Path](../schema/search.md#match-iosxe-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe.json#L2045) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) | [Path](../schema/search.md#match-iosxe-administrative-state) | [Vector 2](../../fixtures/typed/iosxe.json#L2102) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-iosxe-frame-size) | [Vector 3](../../fixtures/typed/iosxe.json#L1988) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
-| Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 1](../../fixtures/hardware/iosxe.json#L129) | Media type, DOM, laser controls, FEC, polarity and signal loss |
+| Port speed and duplex | H | — | [Path](../schema/search.md#match-iosxe-port-speed-and-duplex) | [Plan 3](../../fixtures/hardware/iosxe.json#L21) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Optics and PHY | H | [caveat 63](#source-63) | [Path](../schema/search.md#match-iosxe-optics-and-phy) | [Plan 2](../../fixtures/hardware/iosxe.json#L129) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | [Path](../schema/search.md#match-iosxe-ethernet-pause) | [Plan 1](../../fixtures/hardware/iosxe.json#L93) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 1](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
-| Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Inspect 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe.json#L1571) · [Inspect 1](../../fixtures/research/iosxe.json#L1578) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 504](#source-504) | — | [Strict 1](../../fixtures/research/iosxe.json#L1067) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -108,7 +108,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | P | — | [Path](../schema/search.md#match-iosxe-bridging-and-fdb) | [Strict 2](../../fixtures/research/iosxe.json#L1515) · [Inspect 1](../../fixtures/research/iosxe.json#L1074) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | P | — | [Path](../schema/search.md#match-iosxe-stp) | [Inspect 1](../../fixtures/research/iosxe.json#L563) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-iosxe-stp-edge-protection) | [Vector 1](../../fixtures/typed/iosxe.json#L2824) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | — | [Path](../schema/search.md#match-iosxe-storm-control) | [Inspect 1](../../fixtures/research/iosxe.json#L556) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | P | — | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 3](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 5](../../fixtures/typed/iosxe.json#L1747) · [Strict 1](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | P | — | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Inspect 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
@@ -142,7 +142,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 4](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | P | — | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | V | — | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Inspect 1](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | V | — | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Inspect 1](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -202,8 +202,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | P | — | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Inspect 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | [Path](../schema/search.md#match-iosxe-ldp) | [Inspect 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | P | — | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | — | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | P | — | [Path](../schema/search.md#match-iosxe-rsvp-te) | [Inspect 1](../../fixtures/research/iosxe.json#L815) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Inspect 1](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |

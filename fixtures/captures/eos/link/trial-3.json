@@ -1,0 +1,146 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-link-storm-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "link-compact-tracking",
+      "expected_readback": [
+        "track E3 interface Ethernet3 line-protocol"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "track E3 interface ethernet 3 line-protocol",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "track E3 interface Ethernet3 line-protocol"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "link-broadcast-storm",
+      "expected_readback": [
+        "interface Ethernet3",
+        "storm-control broadcast level pps 1000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "storm-control broadcast level pps 1000",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet3"
+      ],
+      "missing": [
+        "storm-control broadcast level pps 1000"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "storm-control broadcast level pps 1000",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "link-unknown-unicast-storm",
+      "expected_readback": [
+        "interface Ethernet3",
+        "storm-control broadcast level pps 1000",
+        "storm-control unknown-unicast level pps 1000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "storm-control unknown-unicast level pps 1000",
+          "mode": "interface",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "interface Ethernet3"
+      ],
+      "missing": [
+        "storm-control broadcast level pps 1000",
+        "storm-control unknown-unicast level pps 1000"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "storm-control unknown-unicast level pps 1000",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T01:46:39.938122+00:00"
+}

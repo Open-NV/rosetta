@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **80** have strict offline cases and **46** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **86** have strict offline cases and **51** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -66,7 +66,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | P | — | [Path](../schema/search.md#match-eos-sflow) | [Inspect 1](../../fixtures/research/eos.json#L192) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L696) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) | — | [Strict 2](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1130) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -77,15 +77,15 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | V | — | [Path](../schema/search.md#match-eos-ethernet-identity) | [Vector 3](../../fixtures/typed/eos.json#L1509) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | V | [local-mismatch 313](#source-313) | [Path](../schema/search.md#match-eos-administrative-state) | [Vector 2](../../fixtures/typed/eos.json#L1566) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | P | — | [Path](../schema/search.md#match-eos-frame-size) | [Vector 3](../../fixtures/typed/eos.json#L1452) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | — | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [local-rejection 510](#source-510) · [local-readback 518](#source-518) | [Path](../schema/search.md#match-eos-port-speed-and-duplex) | [Plan 2](../../fixtures/hardware/eos.json#L84) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-eos-optics-and-phy) | [Plan 1](../../fixtures/hardware/eos.json#L48) | Media type, DOM, laser controls, FEC, polarity and signal loss |
-| Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
+| Ethernet pause | H | [local-readback 508](#source-508) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 1](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
-| Link detection | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
+| Link detection | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-readback 380](#source-380) · [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 498](#source-498) | — | [Strict 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 432](#source-432) · [documented 433](#source-433) · [local-readback 477](#source-477) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) | [Path](../schema/search.md#match-eos-ethernet-wan) | [Strict 2](../../fixtures/research/eos.json#L1347) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 88](#source-88) · [local-readback 311](#source-311) · [local-readback 477](#source-477) | — | [Strict 1](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
@@ -107,7 +107,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) | — | [Strict 2](../../fixtures/research/eos.json#L1263) · [Inspect 2](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | [local-readback 499](#source-499) | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
-| Storm control | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
+| Storm control | P | [local-rejection 523](#source-523) | — | [Strict 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | [caveat 389](#source-389) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-eos-lldp) | [Vector 5](../../fixtures/typed/eos.json#L1310) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
 | Multichassis aggregation | V | — | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
@@ -141,7 +141,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT44 | P | [local-incomplete 382](#source-382) · [local-rejection 388](#source-388) | — | [Strict 1](../../fixtures/research/eos.json#L794) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
-| Reverse path validation | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
+| Reverse path validation | P | [local-rejection 511](#source-511) · [local-rejection 520](#source-520) | — | [Strict 1](../../fixtures/research/eos.json#L801) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1116) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
@@ -201,8 +201,8 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| MPLS forwarding | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L472) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L479) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| MPLS forwarding | P | [local-readback 509](#source-509) | — | [Strict 1](../../fixtures/research/eos.json#L472) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
+| LDP | V | [local-readback 509](#source-509) · [local-readback 519](#source-519) | — | [Strict 1](../../fixtures/research/eos.json#L479) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | P | — | [Path](../schema/search.md#match-eos-rsvp-te) | [Inspect 1](../../fixtures/research/eos.json#L486) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | [Path](../schema/search.md#match-eos-l2vpn) | [Inspect 1](../../fixtures/research/eos.json#L493) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1144) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
@@ -691,3 +691,69 @@ Successive RSTP mode and MST instance 0 priority checks, then explicit PortFast 
 **local-readback** · [cEOSarm-lab 4.35.8M spanning tree trial 1](../../fixtures/captures/eos/stp/trial-1.json)
 
 A port-channel with no members retained its description, trunk mode and VLAN allow list. LACP and forwarding remain open.
+
+### Source 508
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 1](../../fixtures/captures/eos/link/trial-1.json)
+
+Ethernet2 retained separate administrative receive and send settings. A physical partner and actual pause counters remain required.
+
+### Source 509
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 1](../../fixtures/captures/eos/link/trial-1.json)
+
+Global MPLS and an LDP targeted neighbor matched the running configuration in their respective scopes. No adjacency or labeled traffic was tested.
+
+### Source 510
+
+**local-rejection** · [cEOSarm-lab 4.35.8M link trial 1](../../fixtures/captures/eos/link/trial-1.json)
+
+The isolated Ethernet1 port rejected speed 1000full as invalid input. No physical speed conclusion.
+
+### Source 511
+
+**local-rejection** · [cEOSarm-lab 4.35.8M link trial 1](../../fixtures/captures/eos/link/trial-1.json)
+
+The loose IPv4 uRPF command was unavailable on the test SVI. The routing and address setup matched.
+
+### Source 512
+
+**local-rejection** · [cEOSarm-lab 4.35.8M link trial 1](../../fixtures/captures/eos/link/trial-1.json)
+
+The guest rejected the LINK-LAB line-protocol tracking declaration as invalid input. No client or failure event was present.
+
+### Source 518
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 2](../../fixtures/captures/eos/link/trial-2.json)
+
+Ethernet1 retained speed 100full. The earlier rejection of 1000full remains specific to that command. No physical negotiation test.
+
+### Source 519
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 2](../../fixtures/captures/eos/link/trial-2.json)
+
+An explicit no shutdown and a targeted peer matched under mpls ldp. No session or label exchange was tested.
+
+### Source 520
+
+**local-rejection** · [cEOSarm-lab 4.35.8M link trial 2](../../fixtures/captures/eos/link/trial-2.json)
+
+Strict IPv4 uRPF was unavailable on the routed Ethernet3 handoff. The interface mode and /31 were retained.
+
+### Source 521
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M link trial 2](../../fixtures/captures/eos/link/trial-2.json)
+
+The short named tracking object was accepted but the spaced interface name did not match the selected readback.
+
+### Source 522
+
+**local-readback** · [cEOSarm-lab 4.35.8M link trial 3](../../fixtures/captures/eos/link/trial-3.json)
+
+Repeating the short named tracking declaration produced the compact Ethernet3 spelling. No tracking client, link event or probe traffic was exercised.
+
+### Source 523
+
+**local-rejection** · [cEOSarm-lab 4.35.8M link trial 3](../../fixtures/captures/eos/link/trial-3.json)
+
+Broadcast and unknown-unicast 1000 pps commands were unavailable on Ethernet3. No effective policing rate was measured.

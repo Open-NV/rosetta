@@ -206,6 +206,12 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     rip_readback
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "mpls"} {
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    source [file join [file dirname [info script]] run-c8000v-mpls.exp]
+    mpls_readback
+    exit 0
+}
 checked_command "vrf definition LAB-RED" {ROSETTA-C8000V\(config-vrf\)# *$} "enter VRF configuration"
 checked_command "address-family ipv4" {ROSETTA-C8000V\(config-vrf-af[^)]*\)# *$} "enter VRF IPv4 address family"
 checked_command "exit-address-family" {ROSETTA-C8000V\(config-vrf\)# *$} "leave VRF IPv4 address family"

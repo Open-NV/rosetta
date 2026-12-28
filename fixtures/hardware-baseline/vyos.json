@@ -1,4 +1,28 @@
 {
+  "vyos-ethernet-autoneg-both": {
+    "native_sha256": "1d85f481937ef03d468495b530f466f996259866527c1b8183086451d9f2ae8a",
+    "statements": 2,
+    "syntax_sha256": "e04ea32c285e854980f674e279debc21ee912453e22b5f0f085d6790b340f854",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "auto",
+                  "profile": "vyos",
+                  "speed-auto": true
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-ethernet-packet-offloads": {
     "native_sha256": "9bb4f7162093300491a5b75075f6b66cef95c8d416cafdff93bbd7f60f7195be",
     "statements": 3,
@@ -9,13 +33,48 @@
     "native_sha256": "e391fc3219c4231ac180987e056ca51eb7fd06a808985e55a74939be2cfde0b0",
     "statements": 1,
     "syntax_sha256": "a2199464dac95cf5f76ea7088d0b0bbfa1922c07863a97454b324210fd8efbdc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "disable-flow-control": true,
+                  "profile": "vyos"
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ethernet-rate-and-duplex": {
     "native_sha256": "74d727cdfca6636d79ca25ba5b814d0cfe1a1a6e30e53ea88026dbf3b1d60146",
     "statements": 2,
     "syntax_sha256": "4c5310a85fe09b24e11e040ce562dd3bfff501bbee20b8d62596e0f5e7ffb13a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "full",
+                  "profile": "vyos",
+                  "speed-mbps": 10000
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-ethernet-ring-buffers": {
     "native_sha256": "15655e5ffebe71c029358a9635c168bfa8e16fdb5a55f7ec36722a6980af0419",

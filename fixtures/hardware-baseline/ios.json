@@ -15,7 +15,25 @@
     "native_sha256": "0cb96df1147f5d4a5281b19e247274c06ec34e78743f22ef3b34f347cdbf4299",
     "statements": 3,
     "syntax_sha256": "c779efa2fec090fcc98ce480a61dd220e84e2889db987055222c0fd5bcd68816",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "full",
+                  "profile": "ios",
+                  "speed-mbps": 1000
+                },
+                "name": "GigabitEthernet1/0/1"
+              },
+              "name": "GigabitEthernet1/0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-3750x-sdm-access-profile": {
     "native_sha256": "acdabf9c61dbb7597e2bc250772ea30a88089e1ddd8abe7804df22d9e6cdfab9",
@@ -33,7 +51,24 @@
     "native_sha256": "568b927b1bbe449beff268dd9c74cb37eb4d3f7e04bdf46373d615dd899d0a39",
     "statements": 2,
     "syntax_sha256": "aa96cfe9340ae0b73b2010112b2e1e5f3418a9499a6d6b69c6ef67f159ee554a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "udld": "aggressive"
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-6500-manual-vfi": {
     "native_sha256": "7c4694041d0b4b37e64a16ae82ee9df719988bc375cd9821023935c5afd05394",
@@ -47,11 +82,69 @@
     "syntax_sha256": "bc83219f33556da5164099dc192e5a3111f2fb3cda597d0a0e1187693a144864",
     "typed": null
   },
+  "ios-c3750x-partner-auto": {
+    "native_sha256": "4cd9fcf3d562faed8804aa5c507843862d961d4d0ef34b5c7c123d8ac4f44930",
+    "statements": 3,
+    "syntax_sha256": "4356ba30cf0811395091e867ec6d4e4e0f2854e8958b5f4085e22a2274ea21f5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "auto",
+                  "profile": "ios",
+                  "speed-auto": true
+                },
+                "name": "GigabitEthernet1/0/19"
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-c3750x-pause-off": {
+    "native_sha256": "a1ae390bb1deec1726fb2510f2cdad4f321c60ac24e25646d31a34d3b4067f34",
+    "statements": 2,
+    "syntax_sha256": "4ea19f43a98ff2ea0155675aa2a72efbc9e29747e87b355abc7ed7129cbc5e2f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": false
+                },
+                "name": "GigabitEthernet1/0/19"
+              },
+              "name": "GigabitEthernet1/0/19"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-cgs2520-dom-polling": {
     "native_sha256": "590884b44bec5803789cc8efa95e6ea48b2161f6205f46275b9451c27c410707",
     "statements": 2,
     "syntax_sha256": "8752be5a8674af5fe4e5e1d87f23c9084846fb67a2c8b58228fa05e58533096e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ethernet": {
+              "dom-interval-s": 180,
+              "profile": "ios"
+            }
+          }
+        }
+      }
+    }
   },
   "ios-egress-dscp-wred": {
     "native_sha256": "3692acee4fa27491c70782b155f4518210678d8ffdff7a075674020d95c15351",
@@ -87,7 +180,24 @@
     "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",
     "statements": 2,
     "syntax_sha256": "c29968532723e9f8504de7b7d7795847a667f5e58060419f64e8ffae0b03a59c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "ios",
+                  "receive-pause": true
+                },
+                "name": "GigabitEthernet1/0/4"
+              },
+              "name": "GigabitEthernet1/0/4"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-lab-hardware-private-vlan-host": {
     "native_sha256": "7b4c509dd799838a526a6c3fed9c404fbbaddec0b11b5fe30b548ac8cf836346",

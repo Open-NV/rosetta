@@ -1,0 +1,32 @@
+# MPLS and LDP projection
+
+`opennv_rosetta.mpls` models a narrow set of persistent forwarding and LDP configuration. The projection keeps device level protocol controls separate from interface attachments. `interface_lines(profile, name, data)` returns CLI that belongs beneath the existing interface stanza; the caller retains ownership of that stanza.
+
+Supported command families are:
+
+- IOS and autonomous IOS XE: explicit `ip cef` when present, global `mpls ip`, LDP label protocol and router ID, plus interface `mpls ip`.
+- EOS: global `mpls ip`, `mpls ldp`, and targeted neighbor declarations scoped beneath LDP.
+- IOS XR: LDP router ID, targeted hello acceptance, LDP interface enablement, and IPv4 discovery transport address under an interface address family.
+- NX-OS: the documented MPLS feature-set/static enable commands and LDP feature/router ID form. Availability depends on Nexus family and release; the model does not claim that the feature set is supported on every Nexus platform.
+- VyOS: MPLS interface, TTL parameters, LDP router ID/transport address/interfaces, and IPv4 targeted neighbor controls.
+
+The model does not represent operational adjacency state, label databases, L3VPN or pseudowire service configuration, RSVP-TE, IS-IS, segment routing, or platform capability. It rejects data from another profile and does not infer an LDP session from a configured peer. Router ID changes may reset sessions or disrupt forwarding; review the platform’s impact guidance before applying them.
+
+## Sources
+
+- Cisco IOS XE LDP commands, forwarding and router ID: [MPLS LDP overview](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/mpls/mpls/m_mp-ldp-overview.html).
+- Arista targeted LDP and command context: [EOS MPLS commands](https://www.arista.com/en/um-eos/eos-mpls-commands).
+- Cisco Nexus 9000 10.7 static MPLS and feature prerequisites: [Static MPLS configuration and limitations](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/label-switching/cisco-n9000-series-nx-os-label-switching-configuration-guide-release-10-7-x/static-mpls-configuration-and-limitations/static-mpls-configurations.html).
+- Cisco IOS XR LDP configuration: [Implementing MPLS LDP, Cisco 8000 25.x](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/mpls/25xx/configuration/guide/b-mpls-cg-cisco8000-25xx/implementing-mpls-ldp.html).
+- VyOS MPLS and LDP support and limitations: [MPLS](https://docs.vyos.io/en/rolling/configuration/protocols/mpls.html).
+
+The fixtures use documentation-only values. Validate release, hardware forwarding support, interface capability, underlay reachability, and peer-side policy in the target environment.
+
+## Operational boundaries
+
+- The [EOS trials](../fixtures/captures/eos/link/) verified a targeted neighbor first, then explicit LDP activation. The EOS `ldp-enabled` field records the presence of the configuration context. Only `ldp-admin-enabled` records an explicit administrative command.
+- [VyOS](../fixtures/captures/vyos/links/) committed the MPLS transit interface and TTL controls, LDP router ID, discovery transport and both LDP interfaces.
+- [SONiC](../fixtures/captures/sonic/campaigns/sonic-research-21/sonic-mpls-interface-enable.json) retained the Ethernet interface MPLS field. Rosetta keeps this [INTERFACE property](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang) separate from PORT settings and LDP. A stored enable flag cannot establish an installed label.
+- IOS XR also supports a distinct OSPF [traffic engineering router identifier](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html). The model stores that separately from OSPF's own router ID and the LDP router ID.
+
+Before using these candidates, check source interface availability, IGP reachability, peer discovery and session status, label bindings, forwarding entries, encapsulation MTU, TTL behavior and convergence under link loss. The stored guest observations do not qualify an MPLS data plane.

@@ -2439,7 +2439,26 @@
     "native_sha256": "169d2f486141e6466e03a79d6a31aad8ece904da9d71f126ec72fa79de4ea81d",
     "statements": 2,
     "syntax_sha256": "5f4d296940d786b03759d9c173dba2c3684e2b4199caa9ae7d58a3c03fa969f8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/28",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "profile": "nxos"
+                }
+              },
+              "name": "Ethernet1/28"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ipv4-rip-redistribute-connected": {
     "native_sha256": "b3b9ca0b4c299b353431b67781714620e1862734387e83fa36bab4d4f75382aa",
@@ -2772,7 +2791,16 @@
     "native_sha256": "5b9956c5b70efbbd9b9f6f4e356010d28f144567e88d58e0468cea10bdc488ef",
     "statements": 3,
     "syntax_sha256": "e07b575ce18beb54206e03d0ccb21de6322139668a36ad20a5c39335565ea7ea",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "ldp-enabled": true,
+          "profile": "nxos",
+          "router-id": "loopback0",
+          "router-id-force": true
+        }
+      }
+    }
   },
   "nxos-loopback-host-route": {
     "native_sha256": "82d10826b1eb4ab1ce98c201b7d4e0534dc166c41ccd3a3af12c9d8455b0feea",
@@ -2962,7 +2990,16 @@
     "native_sha256": "d9d78bac5648600b6adfdd06e6da7857f0f910cbdeac3d4007ff8bfdaab2eb08",
     "statements": 3,
     "syntax_sha256": "a5d7ff893f6fd0f26fb08c45f29bb3dda17b4a205b38bb9368717b013569a593",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "nxos-feature-set-enabled": true,
+          "nxos-feature-set-installed": true,
+          "nxos-static-enabled": true,
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-msdp-peer": {
     "native_sha256": "90ef603e2c4db2746ca41cb7a4d2239a7bf9ad36d3afab9ed10ca10857d393e8",
@@ -4229,19 +4266,70 @@
     "native_sha256": "f92e9887490d3361c9b7bfbc8482ae69791d5bee660e9d189fd6cb87132ab608",
     "statements": 4,
     "syntax_sha256": "26de5dba3b7d7e0ab21e4368668be6cf670c8905e23336a43bf4eb7da472eb84",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 60,
+              "id": 102,
+              "name-server": "192.0.2.53",
+              "query-name": "example.invalid",
+              "type": "dns"
+            }
+          ],
+          "profile": "nxos",
+          "sender-enabled": true
+        }
+      }
+    }
   },
   "nxos-sla-icmp-echo": {
     "native_sha256": "512178ed65cff51670bf20e97bcf34ece195b6cdade1ac78ac7ae82214be3469",
     "statements": 5,
     "syntax_sha256": "344369aa3dea224eb7ddd7e350ef953583b3b0cd4186b011fb62e96b97335c91",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 101,
+              "target": "192.0.2.60",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "nxos",
+          "sender-enabled": true
+        }
+      }
+    }
   },
   "nxos-sla-icmp-schedule": {
     "native_sha256": "0c96fa5646e5c5764e3d83b8abc651f008e272cf8d590181247ef84d446f400e",
     "statements": 5,
     "syntax_sha256": "60ad6d7a0667c738e1b09dc1a81af6ed7654fdc1047a79f05cacd31600192182",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 103,
+              "schedule": {
+                "life": 60,
+                "start": "now"
+              },
+              "target": "192.0.2.61",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "nxos",
+          "sender-enabled": true
+        }
+      }
+    }
   },
   "nxos-smart-license-offline-transport": {
     "native_sha256": "e7591d3f541dcb18882797096d728e6f9033c87ea8898507a0b12cc60ecffdb7",
@@ -4444,7 +4532,31 @@
     "native_sha256": "636b1c52d5ae8152facdc58cc519150416b0442baffbeb794cc0e86a454711fe",
     "statements": 3,
     "syntax_sha256": "f3b5cdf7cb15049c13db3e84aefe1942e95117365252f517419ea9adb117fbad",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/15",
+                "storm-control": {
+                  "action": "trap",
+                  "profile": "nxos",
+                  "threshold": [
+                    {
+                      "kind": "broadcast",
+                      "rising": "1.00",
+                      "unit": "percent"
+                    }
+                  ]
+                }
+              },
+              "name": "Ethernet1/15"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-syslog-server": {
     "native_sha256": "2248cc97b3a811f990a223ac9ed5a306fdf28e530f6f35bf344089d4d0031330",
@@ -4650,7 +4762,31 @@
     "native_sha256": "15d357e5e47fe9f6a8f8385730b506bef8c8afd8b04e853367b9cb9b4db5b384",
     "statements": 3,
     "syntax_sha256": "50deba68400f4b0eb30f2f78063ac634f67409b95ab44769f91761f1214d163e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "nxos",
+                  "udld": "aggressive"
+                },
+                "name": "Ethernet1/11"
+              },
+              "name": "Ethernet1/11"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "udld"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-v4-exact-order": {
     "native_sha256": "22e1cb7a640779e30ce238da5e26207e7fbcb808e2370e1143f1c4a45738d5e0",

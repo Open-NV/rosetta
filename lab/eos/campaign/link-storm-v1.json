@@ -1,0 +1,39 @@
+{
+  "case_set_id": "eos-link-storm-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": ["track E3", "storm-control broadcast", "storm-control unknown-unicast"],
+  "cases": [
+    {
+      "id": "link-compact-tracking",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Repeat the E3 declaration from the clean second guest. Test whether running-config combines the interface type and number. A tracking client and controlled carrier change remain separate tests.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "track E3 interface ethernet 3 line-protocol", "mode": "global"}
+      ],
+      "expected": ["track E3 interface Ethernet3 line-protocol"]
+    },
+    {
+      "id": "link-broadcast-storm",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Set a broadcast limit in packets per second on a detached Ethernet port. Hardware policing and actual drop rates require a traffic generator.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "storm-control broadcast level pps 1000", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet3", "storm-control broadcast level pps 1000"]
+    },
+    {
+      "id": "link-unknown-unicast-storm",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Add an unknown-unicast limit on the same port. Check the two administrative thresholds together. FDB behavior and packet drops remain unverified.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "storm-control unknown-unicast level pps 1000", "mode": "interface"}
+      ],
+      "expected": ["interface Ethernet3", "storm-control broadcast level pps 1000", "storm-control unknown-unicast level pps 1000"]
+    }
+  ]
+}

@@ -133,7 +133,25 @@
     "native_sha256": "a2f2d51bead983b2b92bf966b788f48667f93e38d4134cb9cbc3a098ffc3ba3b",
     "statements": 3,
     "syntax_sha256": "56997adecab6915b614e12e88adc6544db8a8aea469c260ccabaa37a3fc9c680",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "ethernet": {
+                  "autonegotiation": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-c8200-system-identity": {
     "native_sha256": "eb87976c889fb5305f3f36cf8163adfddee5dc2a73aea576a84570ab15b5f5f7",
@@ -357,7 +375,20 @@
     "native_sha256": "dc332af64c3335c0ee73860d35a77814ef067b35c24fe2958ccf1eb136ea6bb4",
     "statements": 2,
     "syntax_sha256": "86da3a7cb190e11cf061155d49b810e454aa437f61923a5f8c72b2fea8ef1fff",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "id": 71,
+              "target": "198.51.100.71",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-policy-local-filter": {
     "native_sha256": "b302278bb67d3f1b58f36ec859b61ba40e6e702d3e9539477dc2c405992dd356",

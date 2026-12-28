@@ -28,6 +28,7 @@ def main() -> int:
         "multicast",
         "discovery",
         "wan",
+        "links",
         "bond",
         "macsec",
         "nat44",
@@ -39,7 +40,18 @@ def main() -> int:
     extra = phase == "extra"
     config_phase = (
         phase
-        if phase in {"policy", "ospfv3", "bgpcontrols", "igp", "multicast", "discovery", "wan", "bond"}
+        if phase
+        in {
+            "policy",
+            "ospfv3",
+            "bgpcontrols",
+            "igp",
+            "multicast",
+            "discovery",
+            "wan",
+            "links",
+            "bond",
+        }
         else None
     )
     phases = ("routing", "services") if extra else ()

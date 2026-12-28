@@ -19,7 +19,7 @@ rm -f "$capture"
 
 case "${ROSETTA_C8000V_READBACK:-scoped}" in
     scoped) readback_heading='Matched lines from actual show running-config serial output:' ;;
-    full|rip) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
+    full|rip|mpls) readback_heading='Allowlisted lines matched while streaming full show running-config output:' ;;
     *) echo 'Unsupported C8000V readback mode.' >&2; exit 2 ;;
 esac
 
@@ -42,6 +42,14 @@ if [ "${ROSETTA_C8000V_READBACK:-scoped}" = rip ]; then
         exit 1
     }
     echo 'C8000V Ethernet and RIP configuration projection matched.'
+    exit 0
+fi
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = mpls ]; then
+    [ "$(printf '%s\n' "$readback" | wc -l | tr -d ' ')" = 10 ] || {
+        echo 'Unexpected number of selected MPLS/uRPF readback lines.' >&2
+        exit 1
+    }
+    echo 'C8000V Ethernet /31 uRPF and MPLS/LDP projection matched.'
     exit 0
 fi
 for expected_line in \

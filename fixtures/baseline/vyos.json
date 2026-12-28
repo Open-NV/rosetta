@@ -1672,7 +1672,22 @@
     "native_sha256": "58adc7a5b9a2ffdfb38c873d677150856ea6d2939e093ed2451f0e65e90993ee",
     "statements": 3,
     "syntax_sha256": "029af7d9a0eae72e28d76adb0d9015e048acdf5be36b70a3e207b4ed5ff9ef73",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "blackbox-listen-address": "192.0.2.60",
+          "blackbox-module": [
+            {
+              "ip-protocol-fallback": true,
+              "name": "LAB-IPV4",
+              "preferred-ip-protocol": "ipv4",
+              "type": "icmp"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-more-ip-no-forwarding": {
     "native_sha256": "9c402038f9e67c3d2bb0fa8ac8734e9adf59b655198c78286402f2bb1135f2f2",
@@ -1690,7 +1705,26 @@
     "native_sha256": "842dcc4f4a268e37c1f6529972844535ad9d9d52b82ef9ac2fb811e55a33a232",
     "statements": 1,
     "syntax_sha256": "df777b3dd7d97859e2549394d9eaaabe6383726c73fcccd1201fcda16ade8f14",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "eth1",
+                "urpf": {
+                  "ipv6": {
+                    "mode": "strict"
+                  },
+                  "profile": "vyos"
+                }
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-isis-fast-reroute": {
     "native_sha256": "fd4df760fc4180ffbe3a6112f02dd8d288264fb8e127f87f9724456fa874a955",
@@ -1702,7 +1736,24 @@
     "native_sha256": "35ed335f15132558a7971e1cbedaec878a6a6ae70109923747cff47001318a37",
     "statements": 1,
     "syntax_sha256": "e7a054064bc1fbbfb169dca3bdab6bc5c3ae716b0cc5c536cb6443ea55f1a79c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "disable-link-detect": true,
+                  "profile": "vyos"
+                },
+                "name": "eth1"
+              },
+              "name": "eth1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-nat-subscriber-limit": {
     "native_sha256": "7cf15344f826eb62ad6456375525dd9cd39618d3a78418d7c3f2e5f0d3438c55",
@@ -1920,19 +1971,66 @@
     "native_sha256": "c644657155b88e51f76e7bb3927262b5671828c9f059abb584f494d0538a1017",
     "statements": 3,
     "syntax_sha256": "486337169504f75646e64a03e889992b8bef4407dc183d08f3a47b8303caafe9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "interface": [
+            {
+              "mpls-forwarding": true,
+              "name": "eth1"
+            }
+          ],
+          "maximum-ttl": 32,
+          "no-propagate-ttl": true,
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-mpls-ldp-router-and-interface": {
     "native_sha256": "9fe3a742a4ff987e155806a8078794e9c53cb34bf08077e027b4a67e87a98fc3",
     "statements": 5,
     "syntax_sha256": "f70862385ec4f6c5db24cd021088187cb516137f796f92b202e5f50dcbc71e17",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "interface": [
+            {
+              "ldp-enabled": true,
+              "mpls-forwarding": true,
+              "name": "eth1"
+            },
+            {
+              "ldp-enabled": true,
+              "name": "lo"
+            }
+          ],
+          "profile": "vyos",
+          "router-id": "192.0.2.60",
+          "transport-address": "192.0.2.60"
+        }
+      }
+    }
   },
   "vyos-mpls-ldp-targeted-peer": {
     "native_sha256": "9d5379d23bee64aed0e9f2b16a4a92350bd3fd2d31d7ddd12fa0b89e83d1e170",
     "statements": 4,
     "syntax_sha256": "48aa66b79be4c0fedcfc1ad963a9194d4b07fc7272ca1c5fc64bcbe264b7ef4d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "profile": "vyos",
+          "targeted-hello-holdtime": 15,
+          "targeted-hello-interval": 5,
+          "targeted-ipv4-enabled": true,
+          "targeted-neighbor": [
+            {
+              "address": "192.0.2.61"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-multicast-static-rpf-next-hop": {
     "native_sha256": "76ccc23573cc949ed4e132efdb2840b06a33a7a0b9832cfeaada5ad79c6c1a42",
@@ -2224,7 +2322,25 @@
     "native_sha256": "3b6473334de9a9eb2157af09c6c7c3792748bf90024163cb6f17b07492fca036",
     "statements": 2,
     "syntax_sha256": "3a87a1ea16e01fe50fe473ee604b6914efc9029084d850e3506dc94f5c15e6f8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "full",
+                  "profile": "vyos",
+                  "speed-mbps": 1000
+                },
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-ipv4-base-chain-acl": {
     "native_sha256": "01550225e9edd9db312220219c6b261d00a3845e124d67beecb75cd2e64464ee",

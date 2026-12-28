@@ -27,7 +27,24 @@
     "native_sha256": "9941d9c45eb3f1ae6bc41e0248dc6ba4e7630c6208a280b0598a63fa09531e78",
     "statements": 2,
     "syntax_sha256": "d326e4ad54016b94fd61027ea8b4541c1ed0c7f75f27499f66d42ea2fd1db0b8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "fec": "open",
+                  "profile": "eos"
+                },
+                "name": "Ethernet4/1"
+              },
+              "name": "Ethernet4/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-7280-tcam-copy": {
     "native_sha256": "5035041eaba5572650234546477682ce0ec2c2e10e3f05afc19ab89a938999e9",
@@ -254,7 +271,25 @@
     "native_sha256": "6c83f023806c9ba3c228d2a5a0f97b5d6f38c10691ed77d4fac1219afb3c8850",
     "statements": 3,
     "syntax_sha256": "dd5d1acbf543102f136f5f42a846806e8ddb338cf1a2df88d87c338340718bd7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "receive-pause": true,
+                  "send-pause": true
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-macsec-l2-forwarding": {
     "native_sha256": "f2f5cee3ddf808803cb12e50a2dbec9ed31ef41d8d7a42d2d5b55becdf4d0749",
@@ -278,7 +313,26 @@
     "native_sha256": "8165a5c94fa5e19f79e627f9382593fa786a351419fd422d5b4ee46e36d545dd",
     "statements": 2,
     "syntax_sha256": "4a56a5a1af06dd89482c4b0ee839d118d3c99f14d2098879bed14236a8f64d3d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "duplex": "full",
+                  "profile": "eos",
+                  "speed-mbps": 40000
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-resource-capacity-efp-alert": {
     "native_sha256": "a0fe365d1db7fdd71928807cda5403bb49410d9ebd5d5284826b5cc1ca31c71e",
@@ -291,6 +345,30 @@
     "statements": 1,
     "syntax_sha256": "4a7e79d90b58461c5437336f0cfb27c4d75dca3c4d6d9afa8fd61b7d5863ae99",
     "typed": null
+  },
+  "eos-independent-pause-direction": {
+    "native_sha256": "1b9559975136d8ced575c5777bb7edaadcfd6dd66f4ba52f017fae5147bf76d7",
+    "statements": 3,
+    "syntax_sha256": "d0c67e50b2b2a8fcdf6ae37e18e7600d48e2ba6e463c58d057893ba348e2c4ae",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "profile": "eos",
+                  "receive-pause": true,
+                  "send-pause": false
+                },
+                "name": "Ethernet4"
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-macsec-endpoint-a": {
     "native_sha256": "c51a421bbbca22787a107fbd78ab5dfc5054b3cde7dded9ee35f7c911f7bfe2c",
@@ -379,6 +457,31 @@
             }
           ],
           "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-qsfp-auto-40g": {
+    "native_sha256": "a309f3e1aa021be91cd1745631028d5d25fd4964acb408477a8891ad1e011a23",
+    "statements": 2,
+    "syntax_sha256": "f5b7d8256165ee17b03fe8f7476cff0bb2225428c79f64a16562aaa8ce13d52f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "duplex": "full",
+                  "profile": "eos",
+                  "speed-mbps": 40000
+                },
+                "name": "Ethernet49/1"
+              },
+              "name": "Ethernet49/1"
+            }
+          ]
         }
       }
     }

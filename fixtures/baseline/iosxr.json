@@ -1789,7 +1789,22 @@
     "native_sha256": "cbe36c457aa0330909c86fc7b74101dd5f7119d8e4cb1023c453a70c58ca6c3f",
     "statements": 6,
     "syntax_sha256": "a5a5630064937cfbab1f9bb824a7aa1b934ce1e350827848df0bdfe9d1cb36e1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 101,
+              "target": "192.0.2.10",
+              "timeout": 1000,
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-ipsla-threshold-reaction": {
     "native_sha256": "fa6b3740abbfb4125a10b24dfce9b6108754b63f78c25b169461ffbbdb482ce3",
@@ -2193,31 +2208,88 @@
     "native_sha256": "94512954928aaf2709c8d0148345a52c02d0a79c3647c7470514969ee3cd4c0e",
     "statements": 4,
     "syntax_sha256": "05f7566476dfdb21c3a63a409ac38d36d6098b4eddac4727351545e2b46097e3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "interface": [
+            {
+              "ldp-enabled": true,
+              "name": "TenGigE0/0/0/2",
+              "transport-address": "192.0.2.1"
+            }
+          ],
+          "ldp-enabled": true,
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-mpls-ldp-link-interface": {
     "native_sha256": "44236ff8fe8f85348876b93c4f083ad10aea11f9076d3479a95102037a60c386",
     "statements": 2,
     "syntax_sha256": "a40e53d0ed285be8fcff757964ce88f82f7a18254085c87305a49f5afa54b3aa",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "interface": [
+            {
+              "ldp-enabled": true,
+              "name": "TenGigE0/0/0/1"
+            }
+          ],
+          "ldp-enabled": true,
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-mpls-ldp-router-id": {
     "native_sha256": "9d35f933af1bb5f7d74266fe640ca36143392a63d894e676d710498cb42653e7",
     "statements": 2,
     "syntax_sha256": "ff5784cc9308ffc6edc637b210fa911aa836e971c00f730a0f27de1d2e08c8fe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "ldp-enabled": true,
+          "profile": "iosxr",
+          "router-id": "192.0.2.1"
+        }
+      }
+    }
   },
   "iosxr-mpls-ldp-targeted-hello-accept": {
     "native_sha256": "22f99fa14138f7083bd1d64bc60e1254caa7b272a75612cbe491bde491e2b45f",
     "statements": 3,
     "syntax_sha256": "e2e53cf18c749443bde1cec316b7ef8f6f8742e92f98ab350ecd16244f42bd17",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "ldp-enabled": true,
+          "profile": "iosxr",
+          "router-id": "192.0.2.1",
+          "targeted-hello-accept": true
+        }
+      }
+    }
   },
   "iosxr-mpls-ldp-vrf-router-id": {
     "native_sha256": "1a0b2aa48bd26a86f64d868026d0303b305208e7d2c37b3f89d7f1cf17691215",
     "statements": 3,
     "syntax_sha256": "7ac5f0bdeea4e7eaabf79b645e61956e1cc4f1220e442e98299fce9477f23215",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "ldp-enabled": true,
+          "ldp-vrf": [
+            {
+              "name": "LAB-TRANSPORT",
+              "router-id": "192.0.2.11"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-mpls-rsvp-interface-bandwidth": {
     "native_sha256": "84056c769732289f148c4c36e07c6f09adc310fc00ebe0fa34f4a5b1fb72b659",
@@ -2253,7 +2325,28 @@
     "native_sha256": "294f811021d74024b47d5f2a14b1cd9ea9198d086c024baf6d9e3fff14ddf881",
     "statements": 4,
     "syntax_sha256": "5aa58cc3fc0109d7893f206f32067ee569e293c8481515cc856ce83cf580e773",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "area": [
+                {
+                  "area-interface": [
+                    {
+                      "name": "Loopback0"
+                    }
+                  ],
+                  "id": 0
+                }
+              ],
+              "id": "LAB-IGP",
+              "iosxr-mpls-te-router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-msdp-peer-default-peer": {
     "native_sha256": "0aa65754c2616156f163348f600172ac77c0db2dfeb11f565cb5e33c1e5df873",
@@ -3281,7 +3374,35 @@
     "native_sha256": "4102ffeb5365fedce32c7b14ff07355198d3dcddab8d981b24edaac3d4df50e3",
     "statements": 5,
     "syntax_sha256": "f3bd664e463b0a91e9fd72c1ee15b94c625dc43903a04d2b5401ad8a79b341b5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-storm": {
+          "bridge-group": [
+            {
+              "bridge-domain": [
+                {
+                  "attachment-circuit": [
+                    {
+                      "interface": "HundredGigE0/0/0/0",
+                      "threshold": [
+                        {
+                          "kind": "broadcast",
+                          "rate": 4500,
+                          "unit": "kbps"
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "LAB-BD"
+                }
+              ],
+              "name": "LAB-BG"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-stp-bridge-domain-protection": {
     "native_sha256": "48b938997ff1492c67cfc815a188a303b5be03d59d179b2dadb36cf78be0cead",
@@ -3547,7 +3668,26 @@
     "native_sha256": "e43311d9d78d8e9ffe67da2b6a7b3fca5654d47040ede9d1a37c85d98f31336a",
     "statements": 2,
     "syntax_sha256": "631804c13f85b5f015a3a839166f1a0ba482faabb7646e4fe80aeba6bdeee300",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/8",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "loose"
+                  },
+                  "profile": "iosxr"
+                }
+              },
+              "name": "TenGigE0/0/0/8"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-v4-destination-local-preference": {
     "native_sha256": "52ab2f4149e06b966932e59d58637a34fccc3241ecd17b6ad8b268031d9b189b",

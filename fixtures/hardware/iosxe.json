@@ -169,5 +169,32 @@
     "native": "interface TwentyFiveGigE1/0/5\n flowcontrol receive on",
     "scope": "Cisco Catalyst 9500, IOS XE 17.12, eligible flow-control port",
     "verification": "Check negotiated pause and receive counters on this SKU, then determine separately whether priority-based pause is supported."
+  },
+  {
+    "id": "iosxe-c9300-combined-negotiation",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "The combined syntax orders speed before duplex and autoneg. A peer must offer the requested rate.",
+    "native": "interface GigabitEthernet1/0/19\n port-settings speed 1000 duplex full autoneg enable\n",
+    "scope": "Catalyst 9300 IOS XE 17.18.x and compatible copper media.",
+    "verification": "Inspect the retained command and negotiated rate on both ends. Confirm that no duplex mismatch counters grow."
+  },
+  {
+    "id": "iosxe-c9300-legacy-cli-full",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html",
+    "assumption": "A partner set to the identical rate and duplex is available on this isolated link.",
+    "native": "interface GigabitEthernet1/0/20\n speed 100\n duplex full\n",
+    "scope": "Catalyst 9300 IOS XE 17.18.x copper port with a fixed-rate lab partner.",
+    "verification": "Read back both commands and verify operational speed and duplex against the peer before a traffic check."
+  },
+  {
+    "id": "iosxe-c9300-dom-minimum",
+    "feature": "Optics and PHY",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/command_reference/b_1713_9300_cr/interface_and_hardware_commands.pdf#page=68",
+    "assumption": "The configured minimum is in seconds. Monitoring a synthetic guest cannot establish that fresh readings are collected.",
+    "native": "transceiver type all\n monitoring interval 300\n",
+    "scope": "Catalyst 9300 IOS XE 17.13.x with optical modules that implement DOM.",
+    "verification": "Check timestamps across multiple collections, then compare temperature and optical power readings with the module diagnostics."
   }
 ]

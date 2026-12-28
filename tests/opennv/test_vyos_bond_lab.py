@@ -108,7 +108,7 @@ def test_runner_uses_two_separate_private_guest_hubs_and_no_confirm_command():
     assert "-netdev hubport,id=net1,hubid=1" in runner
     assert "-device virtio-net-pci,netdev=net1" in runner
     assert "run ip -o link show" not in runner
-    assert "if {$phase in {igp multicast discovery wan bond}}" in runner
+    assert "if {$phase in {igp multicast discovery wan links bond}}" in runner
     assert "string toupper $phase" in runner
     assert 'issue "commit" $cfg_prompt' in runner
     assert 'issue "commit-confirm' not in runner

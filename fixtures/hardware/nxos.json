@@ -241,5 +241,14 @@
     "native": "feature lacp\nfeature vpc\nvpc domain 10\n role priority 8192\n peer-keepalive destination 192.0.2.21 source 192.0.2.22 vrf management\ninterface port-channel100\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc peer-link\ninterface Ethernet1/1\n channel-group 100 mode active\ninterface Ethernet1/2\n channel-group 100 mode active\ninterface port-channel120\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc 120\ninterface Ethernet1/3\n channel-group 120 mode active\n",
     "scope": "Two vPC-capable Nexus 9000 switches on NX-OS 10.7(x) and a downstream LACP switch.",
     "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
+  },
+  {
+    "id": "nxos-25g-auto-disabled",
+    "feature": "Port speed and duplex",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-105x/m_configuring_basic_interface_parameters_93x.html",
+    "assumption": "Treat this as a negative control on a port that accepts 25G configuration. Copper 25G requires negotiation.",
+    "native": "interface Ethernet1/19\n no negotiate auto 25000\n",
+    "scope": "Nexus 9000 NX-OS 10.5(x), isolated speed mismatch and restoration test.",
+    "verification": "Record rejected or retained syntax, both ends' negotiation and FEC states, and recovery after restoring negotiated mode."
   }
 ]

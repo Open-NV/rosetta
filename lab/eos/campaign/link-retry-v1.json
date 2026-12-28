@@ -1,0 +1,82 @@
+{
+  "case_set_id": "eos-link-retry-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "speed ",
+    "track E3 interface ethernet 3 line-protocol",
+    "ip address 192.0.2.1/31",
+    "ip verify unicast source reachable-via",
+    "mpls ip",
+    "mpls ldp",
+    "neighbor 192.0.2.2 targeted"
+  ],
+  "cases": [
+    {
+      "id": "link-retry-forced-speed",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Try the documented forced 100 Mbps full-duplex command on an isolated cEOS Ethernet port. Persistence does not establish that the virtual port or any physical SKU supports the selected speed, and no negotiation or link behavior is tested.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "speed 100full", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "speed 100full"
+      ]
+    },
+    {
+      "id": "link-retry-object-tracking",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Create a short named object for Ethernet3 line-protocol state using the documented global track form. No tracking client consumes the object, and the detached virtual port does not provide a physical link-state test.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "track E3 interface ethernet 3 line-protocol", "mode": "global"}
+      ],
+      "expected": [
+        "track E3 interface ethernet 3 line-protocol"
+      ]
+    },
+    {
+      "id": "link-retry-urpf-strict-routed-port",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Configure documented strict IPv4 uRPF on an isolated routed Ethernet3 port. The /31 is synthetic; there is no source traffic, reverse route, or hardware enforcement test. Attempt no shutdown and check its CLI status separately because EOS may omit a default.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "no switchport", "mode": "interface"},
+        {"command": "ip address 192.0.2.1/31", "mode": "interface"},
+        {"command": "no shutdown", "mode": "interface"},
+        {"command": "ip verify unicast source reachable-via rx", "mode": "interface", "retries": 3, "retry_delay": 8}
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet3",
+        "no switchport",
+        "ip address 192.0.2.1/31",
+        "ip verify unicast source reachable-via rx"
+      ]
+    },
+    {
+      "id": "link-retry-ldp-targeted-peer-activation",
+      "source": "https://labguides.testdrive.arista.com/2026.2/advanced_routing/ring/ldp_ip_vpn/lg_ring_ldp_establish/",
+      "assumption": "Use the Arista lab guide's explicit LDP activation command with one documentation-only targeted peer in the isolated cEOS guest. No LDP peer or external path exists, so this checks accepted and persisted configuration only, not adjacency or forwarding.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "ip routing", "mode": "global", "retries": 6, "retry_delay": 15},
+        {"command": "mpls ip", "mode": "global"},
+        {"command": "mpls ldp", "mode": "mpls-ldp"},
+        {"command": "no shutdown", "mode": "mpls-ldp"},
+        {"command": "neighbor 192.0.2.2 targeted", "mode": "mpls-ldp"}
+      ],
+      "expected": [
+        "ip routing",
+        "mpls ip",
+        "mpls ldp",
+        "no shutdown",
+        "neighbor 192.0.2.2 targeted"
+      ]
+    }
+  ]
+}

@@ -98,6 +98,11 @@ def cli(platform, processes, statement):
             process["vrf"] = match[2]
         return True
     if len(tail) == 1:
+        if platform == "iosxr" and (
+            m := re.fullmatch(r"mpls traffic-eng router-id ([0-9.]+)", tail[0])
+        ):
+            insert(process, "iosxr-mpls-te-router-id", ip(m[1], family=4))
+            return True
         if platform == "ios" and lfa_command(process, tail[0]):
             return True
         if m := re.fullmatch(r"router-id (\S+)", tail[0]):
@@ -191,6 +196,10 @@ def settings(platform, processes):
             lines.append(
                 ("set protocols ospf parameters router-id " if vy else " router-id ") + addr
             )
+        if te_id := process.get("iosxr-mpls-te-router-id"):
+            if platform != "iosxr":
+                raise ConfigError("MPLS TE router ID requires IOS XR OSPF")
+            lines.append(" mpls traffic-eng router-id " + te_id)
         if "passive-default" in process:
             if vy:
                 if not process["passive-default"]:

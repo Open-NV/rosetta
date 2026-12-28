@@ -2080,13 +2080,54 @@
     "native_sha256": "925f30c85daf13c3dd98a67b7342e4313d22f879434b9da867db3faf0d7827a3",
     "statements": 3,
     "syntax_sha256": "fb8a1ae1b111be2be5c8a9533ba46a2148f5bd1ba9d0bff2d93b072eade2589d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 10,
+              "source-interface": "Loopback0",
+              "target": "192.0.2.10",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-ip-sla-track": {
     "native_sha256": "04f0ded15a1f3a1d51835dfb6e7ada340d537dd76e9f0827b1b878223ba81cd0",
     "statements": 5,
     "syntax_sha256": "feea8f3886f6597dfeb4876a008b5df5494c74cb521e9d8604719e3d041755e1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "active-probes": {
+          "operation": [
+            {
+              "frequency": 30,
+              "id": 10,
+              "schedule": {
+                "life": "forever",
+                "start": "now"
+              },
+              "source-interface": "Loopback0",
+              "target": "192.0.2.10",
+              "type": "icmp-echo"
+            }
+          ],
+          "profile": "ios",
+          "track": [
+            {
+              "id": 10,
+              "mode": "reachability",
+              "operation-id": 10
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ipoe-dhcp-isg-subscriber": {
     "native_sha256": "6b4b1260dc6333a45510c6a5cfe8d5cf4a91d15d8c011a71a3dd1228a5340f72",
@@ -2452,7 +2493,17 @@
     "native_sha256": "28f72fae98764d7306dcc801d956d586edaff7af536c3d52e57f0c856e179dc7",
     "statements": 3,
     "syntax_sha256": "74abf2a6d76d03f3d6f1571b3bfe5b522c50c0e437df61eb394bf907ce1397e4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "mpls": {
+          "forwarding": true,
+          "label-protocol": "ldp",
+          "profile": "ios",
+          "router-id": "Loopback0",
+          "router-id-force": true
+        }
+      }
+    }
   },
   "ios-linksec-explicit-exclusion": {
     "native_sha256": "b3b0faec6ab3bb8edd4ffbb0e135c78a39fbe24b9eddb3b281cab829dea93e15",
@@ -2566,7 +2617,30 @@
     "native_sha256": "df92ae96bf38ec3e7d92d58b41a4645ab09b715a45421ccfecacc664480a119e",
     "statements": 3,
     "syntax_sha256": "a502e38d91dcbec3cb8e378389bc5da22ff4ddad9eeaf04ccd272eed6e1fb91f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "mpls": {
+          "forwarding": true,
+          "interface": [
+            {
+              "mpls-forwarding": true,
+              "name": "GigabitEthernet0/0"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-mpls-l3vpn": {
     "native_sha256": "bde39c62824a0aaac419ed2e8788b12de09c1e977f0a25b96325f491208181a4",
@@ -4344,7 +4418,26 @@
     "native_sha256": "b3207e798467ab3357a2bca9e0c8315e94dab1f220b989fdfa2c7a0acf1e6f36",
     "statements": 2,
     "syntax_sha256": "a1ba5708a2a03ab77569f20317a6ec9d78d31564909c3e766bb63a2ad1acada3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0",
+                "urpf": {
+                  "ipv4": {
+                    "mode": "strict"
+                  },
+                  "profile": "ios"
+                }
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-secure-file-service": {
     "native_sha256": "746f8a99261c98dbaffa4e36db97b6914199847fb3db2c9604e5d307eaeb3738",
@@ -4553,7 +4646,32 @@
     "native_sha256": "f111f6c457f8acfa5ded1af5d776428eb9dfa70841ac9a1ddfdcf788f2eec287",
     "statements": 3,
     "syntax_sha256": "cef3fd992ae73dee7df30358dc77e7b4ba78e71578090b36e19a902d27c2efb6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/10",
+                "storm-control": {
+                  "action": "trap",
+                  "profile": "ios",
+                  "threshold": [
+                    {
+                      "falling": "0.50",
+                      "kind": "broadcast",
+                      "rising": "1.00",
+                      "unit": "percent"
+                    }
+                  ]
+                }
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-stp-edge-guard": {
     "native_sha256": "59900371d88a1a970bf1427c510e731efb8cdd268c896834f8597a5604ce2c6f",
