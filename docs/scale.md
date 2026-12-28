@@ -49,3 +49,21 @@ On revision `d2fcb87` with Python 3.12.8 on ARM64, the following checks passed.
 | `python tools/scale_fleet.py --copies 256` | Across eight profiles, 1,920 pairs compared equal and all 128 deliberate hostname changes were detected. No unexpected results in 2,048 pairs. |
 
 These generated inputs repeat known patterns. A deployment review still needs sanitized full configurations, expected changes beyond hostnames and device-specific capacity measurements.
+
+## Mixed drift across all eight profiles
+
+Run `python tools/scale_fleet.py --copies 768 --mixed` for 6,144 synthetic pairs. Every six copies of a profile include one equivalent control and five independent readback changes. The candidate and readback share a unique hostname except in the hostname case.
+
+| Field | Readback change |
+|---|---|
+| Hostname | Replace the generated name |
+| NTP server | Change the server address |
+| Ethernet address | Change the IPv6 address and retain the prefix length |
+| BGP | Change the remote AS |
+| Routing | Change the export list action on IOS, both XE profiles, NX-OS, EOS and VyOS. Narrow the XR export prefix. Change the static next hop on SONiC. |
+
+The harness checks each record in order, including its platform, comparison outcome and exact issue codes. A missed edit, an unexpected change, a reference error or a failure to parse a changed document fails the run even if the total count happens to match. Every replacement must match exactly once. The original [combined device fixtures](../fixtures/devices/) and [deterministic edits](../tools/scale_fleet.py) are checked in. The hostname-only run remains available without the flag.
+
+Each pair has at most one injected change. These tests exercise the comparison API and leave the operational impact of a change, deployment concurrency and recovery to dedicated labs.
+
+A local Python 3.12.8 mixed run with 768 copies per profile found all 5,120 of the injected differences, with all 1,024 clean pairs recognized. The run included 1,024 changes each to hostnames, NTP servers, IPv6 addresses and peer AS numbers, 896 export filter changes and 128 SONiC static next-hop changes.

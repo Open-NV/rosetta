@@ -72,3 +72,35 @@ def test_software_macsec_does_not_imply_native_readback_or_rollout():
         assert kind in record["local_observations"].split()
         assert "readback" in record["open_checks"]
         assert "deployment qualification" in record["open_checks"]
+
+
+def test_supplemental_cases_are_discoverable_with_independent_evidence_boundaries():
+    import json
+
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    manager = set()
+    dell = set()
+    frr = set()
+    for row in rows:
+        if row["manager_examples"]:
+            assert row["platform"] == "iosxe_sdwan"
+            manager.update(row["manager_examples"].split())
+            if row["feature"] == "SPAN and ERSPAN":
+                assert row["primary_case"] == "missing"
+        if row["distribution_case_ids"]:
+            assert row["platform"] == "sonic"
+            dell.update((row["feature"], key) for key in row["distribution_case_ids"].split())
+        if row["frr_file_examples"]:
+            assert (row["platform"], row["feature"]) == ("sonic", "RIP and RIPng")
+            assert row["primary_case"] == "missing" and row["lab_plan"] == "?"
+            frr.update(row["frr_file_examples"].split())
+    assert manager == {
+        p.relative_to(BASE).as_posix() for p in (BASE / "fixtures").glob("manager*/*.json")
+    }
+    assert dell == {
+        (r["feature"], r["id"])
+        for r in json.loads((BASE / "fixtures/distribution/sonic-dell.json").read_text())
+    }
+    assert frr == {"lab/sonic/rip/cases.json", "lab/sonic/rip/dual-stack-partner.cfg"}
+    assert all((BASE / p).is_file() for p in manager | frr)

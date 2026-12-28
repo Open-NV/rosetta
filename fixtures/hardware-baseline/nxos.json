@@ -283,6 +283,73 @@
       }
     }
   },
+  "nxos-manual-trustsec-bounds": {
+    "native_sha256": "8fa8ed0359db245db1370276bebb1e2c218763836e0db6953eefa30d25181a6b",
+    "statements": 6,
+    "syntax_sha256": "f9e9241bc145fd590663f6305bc36d956cc7368b527eb186b94c0a8f314677be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "Ethernet2/8",
+              "sgt": 2
+            },
+            {
+              "interface-name": "Ethernet2/9",
+              "sgt": 65519
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/8"
+              },
+              "name": "Ethernet2/8"
+            },
+            {
+              "config": {
+                "name": "Ethernet2/9"
+              },
+              "name": "Ethernet2/9"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-manual-trustsec-hex-trusted": {
+    "native_sha256": "8fea7f337b69add5014eb76fab084411c6f88c6df95033e80084a1007b84e0b0",
+    "statements": 3,
+    "syntax_sha256": "6dbb2844ff145157387d606752452774cf12008408138027eb57d1b024de70c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "Ethernet2/7",
+              "sgt": 33,
+              "trusted": true
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/7"
+              },
+              "name": "Ethernet2/7"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-n5k-fcoe-map": {
     "native_sha256": "61641771060e3219da3c26107712721ff3c9e9d9c62023a13bf3b6f7d16ba459",
     "statements": 2,
@@ -293,7 +360,29 @@
     "native_sha256": "6c58f1c6bff9402dd3c5bd30686cd1e0f264d9235d059e402975826528e0f7a5",
     "statements": 3,
     "syntax_sha256": "74b0eacf45bcb73a7329b4e92e38f737e4aa8616fe59f4e1b53b103ca380777f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "Ethernet2/7",
+              "sgt": 33
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/7"
+              },
+              "name": "Ethernet2/7"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n7k-eoam-active": {
     "native_sha256": "9496c6693a670e988d47d65f9bec927386ec7d511942ed9b2bb4e30ab1c990c2",

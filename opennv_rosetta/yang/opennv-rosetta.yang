@@ -1282,6 +1282,58 @@ module opennv-rosetta {
         leaf time-of-day-priority { type uint8 { range "1..254"; } mandatory true; }
       }
     }
+    container ethernet-breakout {
+      presence "Explicit Ethernet breakout or port group settings";
+      leaf profile {
+        type enumeration { enum iosxe; enum eos; }
+        mandatory true;
+      }
+      list module-breakout {
+        when "../profile = 'iosxe'";
+        key "module port-range switch";
+        ordered-by user;
+        min-elements 1;
+        leaf module { type uint8 { range "1"; } }
+        leaf port-range { type string { pattern '[1-4]|1-[2-4]|2-[34]|3-4'; } }
+        leaf switch { type uint8 { range "1..8"; } }
+      }
+      list port-group {
+        when "../profile = 'eos'";
+        key "group";
+        min-elements 1;
+        leaf group { type uint8 { range "1"; } }
+        leaf mode {
+          type enumeration { enum "Et15/1-4"; enum "Et17-20"; }
+          mandatory true;
+        }
+      }
+    }
+    container cisco-trustsec {
+      presence "Bounded Cisco TrustSec manual SGT or monitor-mode configuration.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; }
+        mandatory true;
+      }
+      leaf monitor-enabled {
+        when "../profile = 'iosxe'";
+        type boolean;
+        must ". = 'true'";
+        mandatory true;
+      }
+      list manual-interface {
+        when "../profile = 'ios' or ../profile = 'nxos'";
+        key interface-name;
+        min-elements 1;
+        ordered-by user;
+        leaf interface-name { type string; }
+        leaf sgt {
+          type uint16 { range "1..65533"; }
+          must "../../profile != 'nxos' or (. >= 2 and . <= 65519)";
+          mandatory true;
+        }
+        leaf trusted { type boolean; must ". = 'true'"; }
+      }
+    }
     container cisco-nve {
       presence "Cisco IOS XE or NX-OS VXLAN fabric settings";
       leaf profile {

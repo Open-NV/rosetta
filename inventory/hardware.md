@@ -238,6 +238,22 @@ The example targets an unused, disconnected physical port. This command cuts pow
 
 **Verification required**  Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline.
 
+### ios-manual-trustsec-trusted
+
+**TrustSec** · IOS 15SY, TrustSec-enabled Catalyst interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57)
+
+Only a trusted partner link should preserve a received tag. This fragment omits credentials and any dynamic authorization policy.
+
+**Verification required**  Compare tagged and untagged traffic on an isolated pair. Verify that the observed source tag and the fallback tag match the intended policy.
+
+### ios-manual-trustsec-bounds
+
+**TrustSec** · IOS 15SY, TrustSec-enabled Catalyst interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57)
+
+Separate isolated Ethernet ports use the documented numeric endpoints. Confirm tag availability and link credentials independently.
+
+**Verification required**  Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -463,6 +479,30 @@ An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethern
 An autonomous Catalyst 9300 uses the default PTP profile. The two Layer 2 Ethernet ports are configured explicitly. Global enablement may affect other ports. Verify the image supports this clock mode and domain.
 
 **Verification required**  Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference.
+
+### iosxe-c9300-breakout-port1-variant
+
+**Breakout and lanes** · Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24)
+
+Single uplink on the C9300-NM-2Q. Confirm the parent port and switch number against the physical chassis before use.
+
+**Verification required**  Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change.
+
+### iosxe-c9300x-nm4c-breakout
+
+**Breakout and lanes** · Catalyst 9300X with C9300X-NM-4C, IOS XE 17.14 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24)
+
+Range inferred from the module-specific port limit. Requires compatible 40G optics. The guide excludes 100G QSFP breakout on this module.
+
+**Verification required**  Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change.
+
+### iosxe-c9300-breakout-stack
+
+**Breakout and lanes** · Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24)
+
+Each stack member has two eligible uplinks. The same port number on different members names distinct interfaces.
+
+**Verification required**  Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -1212,6 +1252,22 @@ Cisco Nexus 9000 NX-OS 10.5(x), supported PTP-capable hardware and a reachable I
 
 **Verification required**  Check show ptp clock and show ptp port interface ethernet 1/11. confirm dynamic role selection after the peer is reachable.
 
+### nxos-manual-trustsec-hex-trusted
+
+**TrustSec** · Nexus 7000 with TrustSec-capable module and trusted lab link · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63)
+
+Only a trusted partner link should preserve a received tag. This fragment omits credentials and any dynamic authorization policy.
+
+**Verification required**  Compare tagged and untagged traffic on an isolated pair. Verify that the observed source tag and the fallback tag match the intended policy.
+
+### nxos-manual-trustsec-bounds
+
+**TrustSec** · Nexus 7000 with TrustSec-capable module and trusted lab link · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63)
+
+Separate isolated Ethernet ports use the documented numeric endpoints. Confirm tag availability and link credentials independently.
+
+**Verification required**  Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1514,7 +1570,7 @@ PoE is present only on selected Arista access switch models. The nominal cap is 
 
 ### eos-7050-layer1-breakout
 
-**Breakout and lanes** · Legacy Arista port group with selectable Ethernet lanes, EOS 4.15.0F · [Reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.15.0F-Manual.pdf#page=437)
+**Breakout and lanes** · Arista DCS-7050Q-16 group 1, EOS 4.15.0F command example · [Reference](https://www.arista.com/assets/data/docs/Manuals/EOS-4.15.0F-Manual.pdf#page=437)
 
 Available profiles depend on SKU and port group. A profile change can rename interfaces and disrupt dependent configuration.
 
@@ -1719,6 +1775,14 @@ Arista EOS 4.37.1F boundary-clock configuration with per-port peer-to-peer delay
 This example assumes EOS support for a one-step boundary clock on the selected Ethernet port. Port capabilities and the time distribution profile must agree.
 
 **Verification required**  Check the domain and port role with show ptp, confirm one-step timestamps on the wire and measure offset with an independent time reference.
+
+### eos-7050q-port-group-sfp-variant
+
+**Breakout and lanes** · Arista DCS-7050Q-16 group 1, EOS 4.37 Ethernet Ports guide · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+On DCS-7050Q-16, Et17-20 selects four SFP+ ports in group 1. A forwarding agent restart can interrupt service.
+
+**Verification required**  After an isolated mode change check the active SFP+ group, inactive QSFP+ group, and forwarding on each active port.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

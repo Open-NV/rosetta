@@ -82,7 +82,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet pause | H | [local-readback 508](#source-508) | — | [Plan 2](../../fixtures/hardware/eos.json#L66) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | — | [Path](../schema/search.md#match-eos-breakout-and-lanes) | [Plan 2](../../fixtures/hardware/eos.json#L39) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 4](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Strict 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |

@@ -51,21 +51,14 @@ def test_inventory_excludes_legacy_media_and_preserves_rip_and_ethernet():
 
 @pytest.mark.parametrize(
     "collection",
-    [
-        "research",
-        "typed",
-        "hardware",
-        "operations",
-        "devices",
-        "captures",
-        "baseline",
-        "hardware-baseline",
-    ],
+    [path for path in sorted(FIXTURES.iterdir()) if path.is_dir() and not path.name.startswith(".")]
+    + [BASE / "lab", BASE / "docs/examples"],
+    ids=lambda path: path.relative_to(BASE).as_posix(),
 )
 def test_active_native_and_regression_examples_are_in_scope(collection):
     inspected = 0
-    for path in (FIXTURES / collection).rglob("*"):
-        if path.suffix in {".json", ".cfg", ".set", ".conf", ".cli"}:
+    for path in collection.rglob("*"):
+        if path.is_file() and path.suffix in {".json", ".cfg", ".set", ".conf", ".cli", ".ini"}:
             assert OUT_OF_SCOPE.search(path.read_text()) is None, path.relative_to(BASE)
             inspected += 1
     assert inspected > 0

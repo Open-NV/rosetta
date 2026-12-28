@@ -332,11 +332,100 @@
       }
     }
   },
+  "ios-manual-trustsec-bounds": {
+    "native_sha256": "9a7098885765397478398158cae762453144bbcb5f3d5ca1fcd704bb965a8418",
+    "statements": 6,
+    "syntax_sha256": "8489380a1a9796bd1db2f7f05e9600f0686ed3703b2753be380fd51dd4cb93b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "GigabitEthernet2/22",
+              "sgt": 1
+            },
+            {
+              "interface-name": "GigabitEthernet2/23",
+              "sgt": 65533
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet2/22"
+              },
+              "name": "GigabitEthernet2/22"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet2/23"
+              },
+              "name": "GigabitEthernet2/23"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-manual-trustsec-tag": {
     "native_sha256": "7ba67cadca9dde5317dee263da5b5bd183cb98b012e97c3bf94bf36eb32163f5",
     "statements": 3,
     "syntax_sha256": "2d58775e55fc53310a9a49490b76238ab00aa513fff8eb5e4773a7353957ddd7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "GigabitEthernet2/20",
+              "sgt": 42
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet2/20"
+              },
+              "name": "GigabitEthernet2/20"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-manual-trustsec-trusted": {
+    "native_sha256": "0220e241eaeda3e50ea10b9a01111d61a3cc51ef5c72cc1428e86e68a15c2edb",
+    "statements": 3,
+    "syntax_sha256": "f8aa8192649b9b3468630ccd583b3bc63e18ac4f922ab4c680f09dd5a9dfb187",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "manual-interface": [
+            {
+              "interface-name": "GigabitEthernet2/21",
+              "sgt": 7,
+              "trusted": true
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet2/21"
+              },
+              "name": "GigabitEthernet2/21"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-nbar-discovery": {
     "native_sha256": "dc69aae00c0313bc3447403fe653c8d90692caf81951246fd3fdcc165b4d22eb",

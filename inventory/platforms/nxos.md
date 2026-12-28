@@ -246,7 +246,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Remote access | - | — | — | — | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L192) | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | H | — | — | [Plan 3](../../fixtures/hardware/nxos.json#L192) | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 

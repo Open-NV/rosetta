@@ -259,5 +259,23 @@
     "native": "interface GigabitEthernet1/0/8\n power inline never\n",
     "scope": "Catalyst 3750-X powered Ethernet port, IOS 12.2(53)SE",
     "verification": "Verify administrative mode with show power inline. Inspect port state and logs on the disconnected port before restoring the test baseline."
+  },
+  {
+    "id": "ios-manual-trustsec-trusted",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57",
+    "assumption": "Only a trusted partner link should preserve a received tag. This fragment omits credentials and any dynamic authorization policy.",
+    "native": "interface GigabitEthernet2/21\n cts manual\n  policy static sgt 7 trusted\n",
+    "scope": "IOS 15SY, TrustSec-enabled Catalyst interface",
+    "verification": "Compare tagged and untagged traffic on an isolated pair. Verify that the observed source tag and the fallback tag match the intended policy."
+  },
+  {
+    "id": "ios-manual-trustsec-bounds",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=57",
+    "assumption": "Separate isolated Ethernet ports use the documented numeric endpoints. Confirm tag availability and link credentials independently.",
+    "native": "interface GigabitEthernet2/22\n cts manual\n  policy static sgt 1\ninterface GigabitEthernet2/23\n cts manual\n  policy static sgt 65533\n",
+    "scope": "IOS 15SY, TrustSec-enabled Catalyst interface",
+    "verification": "Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports."
   }
 ]

@@ -31,6 +31,7 @@ def main() -> int:
         "links",
         "bond",
         "macsec",
+        "macsec-recovery",
         "nat44",
         "gre",
         "vxlan",
@@ -74,6 +75,8 @@ def main() -> int:
         config_phase = phase
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
+    if phase == "macsec-recovery":
+        guest_probe = "macsec_recovery"
     if phase == "rip-tagged":
         # Both trials use the same QEMU hubs and serial event protocol.
         # Only the digest-bound guest code and candidate differ.
@@ -115,7 +118,7 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if guest_probe in {"rip", "rip_tagged"}:
+        if guest_probe in {"rip", "rip_tagged", "macsec_recovery"}:
             subprocess.run(
                 [
                     sys.executable,

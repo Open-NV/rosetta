@@ -9,7 +9,63 @@
     "native_sha256": "f66edd4d0c58017364059469606d41da4a5eb3d5b3c0f0c5b2632fb28ce22651",
     "statements": 1,
     "syntax_sha256": "1ca84a823dca18dc6ddaf5288d305e81f800da3b54e547d60ad1209d8c7cbfba",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "module-breakout": [
+            {
+              "module": 1,
+              "port-range": "1-2",
+              "switch": 1
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-c9300-breakout-port1-variant": {
+    "native_sha256": "fcdef79a1136192bc0d6cee0bfafdf531376febf861612871645fbcccc608162",
+    "statements": 1,
+    "syntax_sha256": "9d2e03b804fba9d0d3af9982aea5747dd5995bd6eed25a35e41182cbd2c2a068",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "module-breakout": [
+            {
+              "module": 1,
+              "port-range": "1",
+              "switch": 1
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-c9300-breakout-stack": {
+    "native_sha256": "070e230f9ebaa225d7f18c9e700b49619cbf11d64eb02237b259b4b38ffb39a3",
+    "statements": 2,
+    "syntax_sha256": "5697947bb6fb1c51a4622126e5b29607e2c46555833fa1d71a5e865cf4872c4c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "module-breakout": [
+            {
+              "module": 1,
+              "port-range": "1-2",
+              "switch": 1
+            },
+            {
+              "module": 1,
+              "port-range": "1-2",
+              "switch": 2
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-c9300-combined-negotiation": {
     "native_sha256": "c2cf5e04152de71e7dff6d9e411d7cda354b2770de8692eefec64939b9292f24",
@@ -298,6 +354,25 @@
     "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
     "typed": null
   },
+  "iosxe-c9300x-nm4c-breakout": {
+    "native_sha256": "6fbf31c313b3a26dbc58777c9600e21f2ae0c9e96e97151136eba77109148c22",
+    "statements": 1,
+    "syntax_sha256": "caf47acdaeca2777301c33d46f6b2ee07ccf94f0c3450be5813c91117fb9478c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "module-breakout": [
+            {
+              "module": 1,
+              "port-range": "3-4",
+              "switch": 2
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-c9500-receive-pause": {
     "native_sha256": "5ad766d5897192067715ea11f963ca8817705b360b304aa3be7840d145d0fb5c",
     "statements": 2,
@@ -394,7 +469,14 @@
     "native_sha256": "67b6e624d43de240e44592f892556d43a75aaacac218a3859d7b8667c0cd6a3c",
     "statements": 1,
     "syntax_sha256": "fe5d4422f2f80b19265252dd0d6e68fa67c9697f9dcc50b14cd614758b6124cd",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "monitor-enabled": true,
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-lab-c9300-wred-policy": {
     "native_sha256": "a5b5589e1a3f72a621ae28fef03b2a90e21eb2f9394b939c1754edd797b5f944",

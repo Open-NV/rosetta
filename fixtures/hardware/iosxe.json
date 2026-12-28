@@ -250,5 +250,32 @@
     "native": "ptp mode p2ptransparent\nptp domain 37\ninterface TenGigabitEthernet1/0/4\n ptp enable\ninterface TenGigabitEthernet1/0/5\n no ptp enable\n",
     "scope": "Catalyst 9300 IOS XE 17.15 with PTP-capable ports and compatible time source",
     "verification": "Verify clock mode and port state. Check PTP on the selected interface, absence of local participation on the excluded port, and time error under traffic using an independent reference."
+  },
+  {
+    "id": "iosxe-c9300-breakout-port1-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24",
+    "assumption": "Single uplink on the C9300-NM-2Q. Confirm the parent port and switch number against the physical chassis before use.",
+    "native": "hw-module breakout module 1 port 1 switch 1\n",
+    "scope": "Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14",
+    "verification": "Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change."
+  },
+  {
+    "id": "iosxe-c9300x-nm4c-breakout",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24",
+    "assumption": "Range inferred from the module-specific port limit. Requires compatible 40G optics. The guide excludes 100G QSFP breakout on this module.",
+    "native": "hw-module breakout module 1 port 3-4 switch 2\n",
+    "scope": "Catalyst 9300X with C9300X-NM-4C, IOS XE 17.14",
+    "verification": "Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change."
+  },
+  {
+    "id": "iosxe-c9300-breakout-stack",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24",
+    "assumption": "Each stack member has two eligible uplinks. The same port number on different members names distinct interfaces.",
+    "native": "hw-module breakout module 1 port 1-2 switch 1\nhw-module breakout module 1 port 1-2 switch 2\n",
+    "scope": "Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14",
+    "verification": "Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change."
   }
 ]

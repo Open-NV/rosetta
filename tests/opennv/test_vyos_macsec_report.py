@@ -73,6 +73,29 @@ def test_rejects_truncated_or_unexpected_markers(progress, rc):
     ],
 )
 def test_exact_terminal_contract(tmp_path, status, code, tail):
+    _fake_terminal(tmp_path, status, code, tail)
+
+
+RECOVERY = "PASS 3 3 3 0 3 3 3 252 3 252 4 350 4 350"
+
+
+@pytest.mark.skipif(not shutil.which("expect"), reason="requires Expect")
+@pytest.mark.parametrize(
+    "status,code,tail",
+    [
+        ("ROSETTA_MACSEC_RECOVERY " + RECOVERY, 0, RECOVERY),
+        ("ROSETTA_MACSEC_RECOVERY FAIL mka_timeout", 1, "fail mka_timeout"),
+        ("ROSETTA_MACSEC_RECOVERY FAIL unrecognized", 1, "started"),
+        ("ROSETTA_MACSEC_RECOVERY " + RECOVERY + " arbitrary", 1, "started"),
+        ("ROSETTA_MACSEC_RECOVERY " + RECOVERY.replace("3 0", "3 1"), 1, "started"),
+        (SUCCESS, 1, "started"),
+    ],
+)
+def test_link_recovery_uses_an_independent_result_contract(tmp_path, status, code, tail):
+    _fake_terminal(tmp_path, status, code, tail, "macsec-recovery")
+
+
+def _fake_terminal(tmp_path, status, code, tail, *phases):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(
         f"#!{sys.executable}\n"
@@ -107,7 +130,7 @@ print("vyos@vyos:~$ ")
         os.environ, PATH=str(tmp_path) + os.pathsep + os.environ["PATH"], FAKE_RESPONSE=status
     )
     result = subprocess.run(
-        ["expect", "-f", str(RUNNER), "test.iso", str(tmp_path), "disk", "1000", SHA],
+        ["expect", "-f", str(RUNNER), "test.iso", str(tmp_path), "disk", "1000", SHA, *phases],
         env=env,
         capture_output=True,
         timeout=6,

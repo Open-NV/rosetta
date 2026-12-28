@@ -247,6 +247,13 @@ proc write_projection {path heading} {
 proc read_projection {next_phase path heading} {
     global full_command timeout readback_timeout_seconds terms_prompt_pattern end_seen banner_delimiter
     projection_reset $next_phase
+    # The isolated TCG guest may still be processing a commit when the
+    # EXEC prompt first returns. Leave both strict readback checks intact.
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+        set_stage_timeout "readback" $readback_timeout_seconds $next_phase
+        if {$timeout <= 20} { xe_status "runner-overall-timeout"; exit 124 }
+        after 20000
+    }
     set full_command "show running-config"
     checked "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for $next_phase readback"
     puts stderr "C8000V stage: DHCP/RPKI reading $next_phase allowlisted configuration"

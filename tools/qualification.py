@@ -20,6 +20,32 @@ HOST_EXAMPLES = {
         "cloud-init-ntp-replacement",
     ),
 }
+# Manager previews, distribution-specific CLI and standalone FRR files are
+# discoverable alongside each plan, without contributing native support.
+MANAGER_EXAMPLES = {
+    "Configuration groups": tuple(
+        f"fixtures/manager/{name}.json"
+        for name in (
+            "initial-configuration",
+            "formatting-only",
+            "empty-proposal",
+            "deployment-diagnostic",
+            "unsupported-feature",
+            "unsupported-parcel",
+            "unmodeled-existing",
+            "unmodeled-proposal",
+        )
+    ),
+    "Device identity and location": ("fixtures/manager/site-change.json",),
+    "Service VPNs": ("fixtures/manager/service-vpn.json", "fixtures/manager/omitted-vpn.json"),
+    "OMP": ("fixtures/manager/omp-added.json",),
+    "Transport VPN": ("fixtures/manager/transport-change.json",),
+    "SPAN and ERSPAN": tuple(
+        f"fixtures/manager-cybervision/{name}.json"
+        for name in ("routed", "routed-bindings", "vlan", "example-shape")
+    ),
+}
+FRR_EXAMPLES = ("lab/sonic/rip/cases.json", "lab/sonic/rip/dual-stack-partner.cfg")
 PLANS = {
     "C": "Validate controller preview, attachment, readback and rollback",
     "H": "Check SKU, license and physical behavior",
@@ -100,10 +126,16 @@ def build(csv_data, operations=None):
         "operational_examples",
         "host_file_examples",
         "setup_cli_examples",
+        "manager_examples",
+        "distribution_case_ids",
+        "frr_file_examples",
     ]
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(fields)
+    distribution = defaultdict(list)
+    for item in json.loads((BASE / "fixtures/distribution/sonic-dell.json").read_text()):
+        distribution[("sonic", item["feature"])].append(item["id"])
     plans = {}
     stats = defaultdict(Counter)
     rows = list(csv.DictReader(io.StringIO(csv_data)))
@@ -134,6 +166,13 @@ def build(csv_data, operations=None):
                 ),
                 "fixtures/cli/sonic.json"
                 if (platform, row["feature"]) == ("sonic", "802.1X and MAB")
+                else "",
+                " ".join(MANAGER_EXAMPLES.get(row["feature"], ()))
+                if platform == "iosxe_sdwan"
+                else "",
+                " ".join(distribution[(platform, row["feature"])]),
+                " ".join(FRR_EXAMPLES)
+                if (platform, row["feature"]) == ("sonic", "RIP and RIPng")
                 else "",
             )
         )
@@ -169,6 +208,8 @@ def build(csv_data, operations=None):
         [
             "",
             "Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.",
+            "",
+            "The final three CSV columns point to [Manager preview examples](../fixtures/manager/), [Cyber Vision profiles and bindings](../docs/cybervision.md), [Dell Enterprise SONiC case IDs](../fixtures/distribution/sonic-dell.json) and [FRR file examples](../docs/frr-rip.md). These include negative cases. They do not count as successful device readbacks or native community SONiC configuration. Use the linked tests to check the expected outcome.",
             "",
             "Local columns overlap each other and the example counts. A local syntax check exercises the packaged CLI parser only and leaves native device support open. An incomplete lab attempt records a reached step or timeout and contributes no readback. A local commit alone leaves readback open. Software forwarding covers measured traffic on a virtual link and leaves hardware validation open. A configuration readback may be limited to a database row. A control-plane check may cover just one peer and family. Negative history retains mismatches and rejections even after later trials succeed. Evidence lines point to the original records. A readback from one example and a typed result from another cannot be combined into an end-to-end claim.",
             "",

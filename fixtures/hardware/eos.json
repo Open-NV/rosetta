@@ -41,7 +41,7 @@
     "source": "https://www.arista.com/assets/data/docs/Manuals/EOS-4.15.0F-Manual.pdf#page=437",
     "assumption": "Available profiles depend on SKU and port group. A profile change can rename interfaces and disrupt dependent configuration.",
     "native": "hardware port-group 1 select Et15/1-4",
-    "scope": "Legacy Arista port group with selectable Ethernet lanes, EOS 4.15.0F",
+    "scope": "Arista DCS-7050Q-16 group 1, EOS 4.15.0F command example",
     "verification": "show hardware port-group reports the selected port group mode and corresponding active ports after the forwarding agent restarts."
   },
   {
@@ -268,5 +268,14 @@
     "native": "ptp mode boundary one-step\nptp domain 37\ninterface Ethernet6\n ptp enable\n",
     "scope": "Physical EOS one-step boundary clock, EOS 4.37.1F command guide",
     "verification": "Check the domain and port role with show ptp, confirm one-step timestamps on the wire and measure offset with an independent time reference."
+  },
+  {
+    "id": "eos-7050q-port-group-sfp-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "On DCS-7050Q-16, Et17-20 selects four SFP+ ports in group 1. A forwarding agent restart can interrupt service.",
+    "native": "hardware port-group 1 select Et17-20\n",
+    "scope": "Arista DCS-7050Q-16 group 1, EOS 4.37 Ethernet Ports guide",
+    "verification": "After an isolated mode change check the active SFP+ group, inactive QSFP+ group, and forwarding on each active port."
   }
 ]

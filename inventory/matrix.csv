@@ -164,7 +164,7 @@ ios,Security,IPsec and IKE,V,IOSv (documented),3,,,,ios-ipsec-profile,
 ios,Security,Remote access,P,,,,,,ios-remote-access-flexvpn-ipv4-ethernet,
 ios,Security,WireGuard,-,,,,,,,
 ios,Security,OpenVPN and SSTP,-,,,,,,,
-ios,Security,TrustSec,H,,,,,,,ios-manual-trustsec-tag
+ios,Security,TrustSec,H,,,,,,,ios-manual-trustsec-bounds ios-manual-trustsec-tag ios-manual-trustsec-trusted
 ios,Access,BNG and service policies,P,,,,,,ios-ipoe-dhcp-isg-subscriber,
 ios,QoS,Classification,P,IOSv (caveat),6,,ios-qos-class,,,
 ios,QoS,Marking and trust,P,,,,ios-qos-mark,,,
@@ -250,13 +250,13 @@ iosxe,Interfaces,Optics and PHY,H,Catalyst 9300 IOS XE 17.18.x transceiver monit
 iosxe,Interfaces,Ethernet pause,H,,,,,,,iosxe-lab-c9300-pause-receive
 iosxe,Interfaces,NIC offload,?,,,,,,,
 iosxe,Interfaces,Hardware flow offload,?,,,,,,,
-iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10
+iosxe,Interfaces,Breakout and lanes,H,,,,,,,iosxe-c9300-breakout-4x10 iosxe-c9300-breakout-port1-variant iosxe-c9300-breakout-stack iosxe-c9300x-nm4c-breakout
 iosxe,Interfaces,PoE,H,,,,,,,iosxe-c9300-poe-cap iosxe-poe-auto-policing iosxe-poe-static-reservation iosxe-poe-unused-port
 iosxe,Interfaces,Chassis and stacking,H,,,,,,,iosxe-c9300-stackwise-priority
 iosxe,Interfaces,Link detection,P,,,,iosxe-udld-link-detection,,,
 iosxe,Interfaces,Loopback,V,Catalyst 8000V 17.18.5 (local-incomplete) / Catalyst 8000V 17.18.5 trial 3 (local-incomplete) / Catalyst 8000V 17.18.5 trial 4 (local-incomplete) / Catalyst 8000V 17.18.5 trial 5 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback),221 306 370 383 530 591,,iosxe-loopback-host-route,,,
 iosxe,Interfaces,Ethernet WAN,V,Ethernet handoff guidance (documented) / Ethernet handoff guidance (documented) / Catalyst 8000V 17.18.5 trial 6 (local-incomplete) / Catalyst 8000V 17.18.5 trial 7 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback),435 436 497 504 530 591,,iosxe-ethernet-wan-qinq-routed-handoff,,iosxe-ethernet-wan-evc-qos,
-iosxe,Interfaces,Routed Ethernet,V,Catalyst 8000V 17.18.5 trial 7 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback),504 530 591,,iosxe-routed-port,,,
+iosxe,Interfaces,Routed Ethernet,V,Catalyst 8000V 17.18.5 trial 7 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback) / Catalyst 8000V 17.18.5 trial 12 (local-readback),504 530 591 602,,iosxe-routed-port,,,
 iosxe,Interfaces,802.1Q subinterfaces,T,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat) / IOS XE 17.x VLAN routing (documented),12 13 90,dot1q-1 dot1q-120 dot1q-4094 dot1q-native,,,,
 iosxe,Interfaces,QinQ and EVC,P,IOS XE 17.x QinQ (documented),91,qinq-specific,,,,
 iosxe,Interfaces,Port aggregation,P,,,bundle-on,,,,
@@ -284,11 +284,11 @@ iosxe,Switching,ARP inspection and IP source guard,P,,,,iosxe-l2-dai-boundary io
 iosxe,Switching,IPv6 first-hop security,P,,,,iosxe-endpoint-tracking-policy-stub iosxe-ipv6-first-hop-security,,,
 iosxe,IP,Global IPv4 routing,V,Catalyst 9500 IOS XE 17.17.x (documented),58,routing4-0 routing4-1,,,,
 iosxe,IP,Global IPv6 unicast routing,V,Catalyst 9500 IOS XE 17.15.x (documented),59,routing6-0 routing6-1,,,,
-iosxe,IP,IPv4 addressing,V,Catalyst 8000V 17.18.5 (local-incomplete) / Catalyst 8000V 17.18.5 trial 3 (local-incomplete) / Catalyst 8000V 17.18.5 trial 4 (local-incomplete) / Catalyst 8000V 17.18.5 trial 5 (local-readback) / Catalyst 8000V 17.18.5 trial 7 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback),221 306 370 383 504 530 591,address-24 address-31 address-32,,,,
+iosxe,IP,IPv4 addressing,V,Catalyst 8000V 17.18.5 (local-incomplete) / Catalyst 8000V 17.18.5 trial 3 (local-incomplete) / Catalyst 8000V 17.18.5 trial 4 (local-incomplete) / Catalyst 8000V 17.18.5 trial 5 (local-readback) / Catalyst 8000V 17.18.5 trial 7 (local-readback) / Catalyst 8000V 17.18.5 trial 9 (local-readback) / Catalyst 8000V 17.18.5 trial 11 (local-readback) / Catalyst 8000V 17.18.5 trial 12 (local-readback),221 306 370 383 504 530 591 602,address-24 address-31 address-32,,,,
 iosxe,IP,IPv6 addressing,V,,,address-127 address-64,,,,
 iosxe,IP,Neighbor discovery,V,,,,iosxe-nd-advertisement-window iosxe-nd-default-withdrawal iosxe-nd-dhcp-flags iosxe-nd-ra-interval-30 iosxe-nd-ra-interval-90 iosxe-nd-reachability-and-retries,,,
 iosxe,IP,VRF and route leaking,V,Catalyst 8000V 17.18.5 (local-incomplete) / Catalyst 8000V 17.18.5 trial 3 (local-incomplete) / Catalyst 8000V 17.18.5 trial 4 (local-incomplete) / Catalyst 8000V 17.18.5 trial 5 (local-readback),221 306 370 383,vrf vrf-af-ipv4 vrf-af-ipv4-ipv6 vrf-af-ipv6 vrf-declaration vrf-rd-0 vrf-rd-1 vrf-rd-2,iosxe-vrf-definition iosxe-vrf-interface,,,
-iosxe,IP,DHCP server,T,CML Catalyst 8000V (vendor-pass),12,dhcpserver-pool,iosxe-dhcp-server-pool iosxe-dhcp-vrf-pool-exclusion iosxe-dhcpv4-excluded-and-lease-23 iosxe-dhcpv4-multi-dns-22,,,
+iosxe,IP,DHCP server,T,CML Catalyst 8000V (vendor-pass) / Catalyst 8000V 17.18.5 trial 12 (local-readback) / Catalyst 8000V 17.18.5 trial 12 (local-incomplete),12 602 603,dhcpserver-pool,iosxe-dhcp-server-pool iosxe-dhcp-vrf-pool-exclusion iosxe-dhcpv4-excluded-and-lease-23 iosxe-dhcpv4-multi-dns-22,,,
 iosxe,IP,DHCP relay,V,,,dhcp-relay-profile,iosxe-dhcp-relay iosxe-dhcp-relay-alternate,,,
 iosxe,IP,DHCPv6,V,,,,iosxe-relay6-link-local iosxe-relay6-paired,,iosxe-dhcpv6-stateful,
 iosxe,IP,DNS proxy and forwarding,V,,,,,,iosxe-dns-forwarding,
@@ -330,7 +330,7 @@ iosxe,BGP,Prefix limits,V,,,,iosxe-bgp-ipv6-af-limit-warning-only iosxe-bgp-limi
 iosxe,BGP,Origination,V,,,origination-implicit origination-ipv4 origination-ipv6,,,,
 iosxe,BGP,Path selection,V,,,,iosxe-bgp-add-paths-all iosxe-bgp-add-paths-three iosxe-bgp-additional-path-selection iosxe-bgp-med-comparison-pair iosxe-bgp-missing-med-preference,,,
 iosxe,BGP,Route reflection,V,,,,iosxe-bgp-ipv4-af-ibgp-reflection-policy iosxe-bgp-route-reflector iosxe-bgp-rr-ipv6-client,,,
-iosxe,BGP,RPKI,P,,,rpki-iosxe-basic,iosxe-rpki-cache iosxe-rpki-ipv6-cache iosxe-rpki-nondefault-port,,,
+iosxe,BGP,RPKI,P,Catalyst 8000V 17.18.5 trial 12 (local-incomplete),603,rpki-iosxe-basic,iosxe-rpki-cache iosxe-rpki-ipv6-cache iosxe-rpki-nondefault-port,,,
 iosxe,BGP,BGP monitoring,V,,,,iosxe-bmp-collector-peer iosxe-bmp-collector-restart,,,
 iosxe,BGP,FlowSpec,P,,,,,,iosxe-bgp-flowspec,
 iosxe,BGP,Link state,V,,,,,,iosxe-bgp-link-state-export,
@@ -788,7 +788,7 @@ nxos,Security,IPsec and IKE,X,9300v Lite 10.7(x) (excluded),20,,nxos-ospfv3-ipse
 nxos,Security,Remote access,-,,,,,,,
 nxos,Security,WireGuard,-,,,,,,,
 nxos,Security,OpenVPN and SSTP,-,,,,,,,
-nxos,Security,TrustSec,H,,,,,,,nxos-n7k-cts-policy-tag
+nxos,Security,TrustSec,H,,,,,,,nxos-manual-trustsec-bounds nxos-manual-trustsec-hex-trusted nxos-n7k-cts-policy-tag
 nxos,Access,BNG and service policies,?,,,,,,,
 nxos,QoS,Classification,P,,,,nxos-qos-classification,,,
 nxos,QoS,Marking and trust,P,,,,nxos-qos-marking,,,
@@ -1082,7 +1082,7 @@ eos,Interfaces,Optics and PHY,H,,,,,,,eos-7280-fec-capability
 eos,Interfaces,Ethernet pause,H,cEOSarm-lab 4.35.8M link trial 1 (local-readback),508,,,,,eos-hw-ethernet-pause-negotiation eos-independent-pause-direction
 eos,Interfaces,NIC offload,?,,,,,,,
 eos,Interfaces,Hardware flow offload,?,,,,,,,
-eos,Interfaces,Breakout and lanes,H,,,,,,,eos-7050-layer1-breakout
+eos,Interfaces,Breakout and lanes,H,,,,,,,eos-7050-layer1-breakout eos-7050q-port-group-sfp-variant
 eos,Interfaces,PoE,H,,,,,,,eos-720xp-poe-power-limit eos-poe-class-limit eos-poe-disabled eos-poe-zero-watt-limit
 eos,Interfaces,Chassis and stacking,H,,,,,,,eos-chassis-linecard-power
 eos,Interfaces,Link detection,P,,,,eos-link-tracking-upstream-downstream,,,

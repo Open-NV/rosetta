@@ -94,6 +94,8 @@ while True:
     if command == "show running-config":
         shows += 1
         lines = ["hostname ROSETTA-C8000V", *lan, *dhcp]
+        if case == "interrupted_final_pool" and shows > 1:
+            lines.insert(lines.index("ip dhcp pool LAB-CLIENTS")+1, "%LAB-5-EVENT: PRIVATE-CANARY")
         if case == "pool_first":
             lines = [*dhcp[:2], *["  " + line for line in reversed(dhcp[2:])], *lan]
         if case == "banner_private":
@@ -136,6 +138,7 @@ def run_console(tmp_path: Path, case: str):
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "SERVER_CASE": case,
+            "ROSETTA_C8000V_SETTLE": "0",
             "ROSETTA_C8000V_READBACK": "servers",
         },
         text=True,
@@ -257,3 +260,15 @@ def test_noncanonical_control_separators_are_not_verified(separator):
         replay.verify_final(data.replace(b"\n", separator, 1))
     with pytest.raises(ConfigError):
         replay.verify_final(data[:-1])
+
+
+def test_interleaved_console_message_does_not_convert_to_an_rpki_result(tmp_path):
+    result, captures = run_console(tmp_path, "interrupted_final_pool")
+    assert result.returncode != 0
+    assert (
+        replay.verify_status((captures / "c8000v-servers-status.txt").read_bytes())
+        == "final-incomplete-target-pool"
+    )
+    assert replay.verify_dhcp((captures / "c8000v-servers-dhcp-baseline.txt").read_bytes())
+    assert not (captures / "c8000v-servers-final.txt").exists()
+    assert "PRIVATE-CANARY" not in result.stdout + result.stderr

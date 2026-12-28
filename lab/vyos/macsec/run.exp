@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} macsec nat44 gre failover vxlan dhcp-lease rip}} { exit 2 }
+if {$phase ni {{} macsec macsec-recovery nat44 gre failover vxlan dhcp-lease rip}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -90,6 +90,23 @@ expect {
     eof { exit 1 }
 }
 set timeout 360
+if {$phase eq "macsec-recovery"} {
+    # Export exactly two measured samples and the intervening outage, or one
+    # recognized failure code. Arbitrary guest text never leaves the session.
+    expect {
+        -re {(^|\n)ROSETTA_MACSEC_RECOVERY (PASS 3 3 3 0 3 3( [1-9][0-9]{0,9}){8})\r*\n} {
+            puts $out $expect_out(2,string)
+            exit 0
+        }
+        -re {(^|\n)ROSETTA_MACSEC_RECOVERY FAIL (baseline_counters|baseline_ping|cleanup|commit|config|counter_validation|down_ping|down_state|internal|mka_timeout|namespace|peer_down|peer_restart|peer_restore|peer_setup|preflight|restore_counters|restore_ping|restore_state)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
 if {$phase eq "failover"} {
     # One pattern preserves serial order even if several markers arrive together.
     # Only fixed strings or enum values leave memory. An invalid marker stops the run.

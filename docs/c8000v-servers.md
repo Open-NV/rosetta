@@ -21,3 +21,9 @@ The mode stores only filtered synthetic command/readback evidence and a fixed st
 ## Scope
 
 The configured RPKI address is from documentation-only address space, and the lab adapters are isolated. The check covers prompt responses and running configuration. It does not save startup state or reboot the device. This lab does not reach an RPKI cache, load validated prefix records, or test origin policy. The IOS XE DHCP configuration check also does not serve client traffic or test lease allocation.
+
+## Local IOS XE 17.18.5 trials
+
+[Trial 12](../fixtures/captures/iosxe/c8000v-trial-12/) matched the ten expected lines in the DHCP checkpoint. The RPKI command returned to BGP configuration. The combined readback ended early in the verifier with `final-incomplete-target-pool`. Neither removal of the pool nor an explicit RPKI rejection can be inferred. The archive retains the planned inputs, the verified checkpoint and the bounded failure status.
+
+The subsequent Docker runner allows 20 seconds after leaving configuration mode before requesting each readback. This is a test of whether console timing affects the observation. The cause of the incomplete sample is unknown. The same strict command, block and full-response checks still apply. A diagnostic interleaved into a target block must stop the readback.

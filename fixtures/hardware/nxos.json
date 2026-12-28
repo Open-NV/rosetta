@@ -286,5 +286,23 @@
     "native": "feature ptp\nptp device-type boundary-clock\nptp source 198.51.100.10\nptp domain 25\ninterface Ethernet1/11\n no switchport\n ip address 198.51.100.10/24\n ptp\n ptp transport ipv4\n ptp transmission unicast\n ptp role dynamic\n ptp peer 198.51.100.11\n",
     "scope": "Physical Cisco Nexus 9000 with supported PTP-capable SKU, line card, and Ethernet port, NX-OS 10.5(x)",
     "verification": "Check show ptp clock and show ptp port interface ethernet 1/11. confirm dynamic role selection after the peer is reachable."
+  },
+  {
+    "id": "nxos-manual-trustsec-hex-trusted",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63",
+    "assumption": "Only a trusted partner link should preserve a received tag. This fragment omits credentials and any dynamic authorization policy.",
+    "native": "interface Ethernet2/7\n cts manual\n  policy static sgt 0x21 trusted\n",
+    "scope": "Nexus 7000 with TrustSec-capable module and trusted lab link",
+    "verification": "Compare tagged and untagged traffic on an isolated pair. Verify that the observed source tag and the fallback tag match the intended policy."
+  },
+  {
+    "id": "nxos-manual-trustsec-bounds",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/sw/nx-os/security/configuration/guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide/b_Cisco_Nexus_7000_NX-OS_Security_Configuration_Guide__Release_chapter_01101.pdf#page=63",
+    "assumption": "Separate isolated Ethernet ports use the documented numeric endpoints. Confirm tag availability and link credentials independently.",
+    "native": "interface Ethernet2/8\n cts manual\n  policy static sgt 2\ninterface Ethernet2/9\n cts manual\n  policy static sgt 0xffef\n",
+    "scope": "Nexus 7000 with TrustSec-capable module and trusted lab link",
+    "verification": "Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports."
   }
 ]

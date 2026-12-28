@@ -3,7 +3,19 @@
     "native_sha256": "8a76740d127ab119698906cff8bc5476a0489742ca17a418507199e9305c050b",
     "statements": 1,
     "syntax_sha256": "1d6a25f8c58ae07bdce57428ba2fb0044dc47b3c8e73cca9d9c0321fe650cf0c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "port-group": [
+            {
+              "group": 1,
+              "mode": "Et15/1-4"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-7050-pfc-priority": {
     "native_sha256": "c07fda46d0a565084206934e8ea05f94ad3326851b22b4a7f8d6e17ee2daf5e1",
@@ -95,6 +107,24 @@
               "name": "Ethernet2"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-7050q-port-group-sfp-variant": {
+    "native_sha256": "5190aa1cb87d6e0128303a9c8e40c28a58ac3319c1dd03cab6c203f618c9f042",
+    "statements": 1,
+    "syntax_sha256": "528e97ea1c32cc02e752b1ab6d3ca62a3e817b2df5daffcf47b73764eb073f77",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "port-group": [
+            {
+              "group": 1,
+              "mode": "Et17-20"
+            }
+          ],
+          "profile": "eos"
         }
       }
     }
