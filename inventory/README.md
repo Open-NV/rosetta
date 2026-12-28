@@ -51,7 +51,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | AAA method lists | V | V | C | V | V | V | P | P | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | V | C | V | V | V | V | V | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | V | C | V | V | V | V | P | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | V | V | C | V | V | V | V | V | Version, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | V | C | V | V | V | V | V | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | P | C | P | P | P | P | P | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | V | C | V | V | V | ? | P | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF and switchover on redundant hardware |
@@ -166,11 +166,11 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Static routes | V | V | C | V | V | V | V | V | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | V | C | P | P | P | P | V | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | P | C | P | P | P | P | P | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | V | V | C | V | P | ? | ? | - | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | T | C | V | V | V | V | V | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | V | C | V | V | V | P | V | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPFv3 | V | V | C | V | V | V | P | V | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | V | C | V | V | V | P | V | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | V | C | V | V | V | P | V | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | V | ? | V | V | V | P | V | NET, levels, topology, circuit type, wide metrics, authentication and overload |

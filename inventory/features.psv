@@ -11,7 +11,7 @@ System|Local users and RBAC|Privilege, groups, command roles, password reference
 System|AAA method lists|Login, exec, commands, accounting, named/default and fallback|V|V|C|V|V|V|P|P
 System|RADIUS|Servers, groups, ports, retransmit, source, VRF and failover|V|V|C|V|V|V|V|V
 System|TACACS+|Legacy hosts, named groups, deadtime and command authorization|V|V|C|V|V|V|V|P
-System|SSH|Version, source filtering, idle timeout, host key references and algorithms|V|V|C|V|V|V|V|V
+System|SSH|Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms|V|V|C|V|V|V|V|V
 System|TLS and trust|Trustpoint, enrollment, CA chain, expiry and rotation without key material|P|P|C|P|P|P|P|P
 System|File services|SCP, SFTP and TFTP source, VRF and permissions|V|V|C|V|V|V|?|P
 System|Redundancy|Standby supervisor, SSO, NSF and switchover on redundant hardware|H|H|H|H|H|H|H|-
@@ -96,11 +96,11 @@ IP|ICMP and path discovery|Redirects, unreachables, rate limits, fragmentation a
 Routing|Static routes|v4/v6, default, recursive, discard, distance, tag, name, track and VRF|V|V|C|V|V|V|V|V
 Routing|Policy-based routing|Source, destination, marks, next-hop groups, tracking and local traffic|V|V|C|P|P|P|P|V
 Routing|ECMP and hashing|Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys|P|P|C|P|P|P|P|P
-Routing|BFD|Single/multihop, echo, timers, demand mode, profiles and protocol binding|X|V|C|P|V|V|P|V
-Routing|RIP and RIPng|Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers|V|V|C|P|V|V|?|V
+Routing|BFD|Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding|X|V|C|P|V|V|P|V
+Routing|RIP and RIPng|Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers|V|V|C|P|V|V|?|V
 Routing|EIGRP|Classic/named, AS, stub, variance, metrics, passive, summary and authentication|V|V|C|V|P|?|?|-
 Routing|OSPFv2|Process, router ID, network wildcard, interface mode, area ID and passive defaults|T|T|C|V|V|V|V|V
-Routing|OSPFv3|AF IPv4/IPv6, instances, per-link enablement and IPsec authentication|V|V|C|V|V|V|P|V
+Routing|OSPFv3|IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication|V|V|C|V|V|V|P|V
 Routing|OSPF areas|Stub/NSSA, no-summary, translation, virtual links, range cost and filters|V|V|C|V|V|V|P|V
 Routing|OSPF convergence|Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD|V|V|C|V|V|V|P|V
 Routing|IS-IS|NET, levels, topology, circuit type, wide metrics, authentication and overload|V|V|?|V|V|V|P|V

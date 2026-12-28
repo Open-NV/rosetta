@@ -99,7 +99,7 @@ def test_dom_polling_is_platform_specific(profile, low, high):
         ("iosxe", "udld message time 7\nudld message time 7"),
         ("iosxe", "interface GigabitEthernet1/0/2\n duplex full\n port-settings autoneg enable"),
         ("iosxe", "interface GigabitEthernet1/0/2\n port-settings duplex full speed 1000"),
-        ("iosxe_sdwan", "interface GigabitEthernet0/0/2\n port-settings autoneg enable"),
+        ("iosxe_sdwan", "interface GigabitEthernet0/0/2.10\n port-settings autoneg enable"),
         ("iosxr", "interface HundredGigE0/0/0/1\n carrier-delay up 4 up 5"),
         ("iosxr", "interface HundredGigE0/0/0/1\n carrier-delay up 5\n carrier-delay down 4"),
         ("iosxr", "interface HundredGigE0/0/0/1\n carrier-delay down 2147483648"),

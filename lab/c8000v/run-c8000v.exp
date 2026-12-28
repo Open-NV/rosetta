@@ -215,6 +215,12 @@ proc checked_command {command expected_prompt description} {
 puts stderr "C8000V stage: applying synthetic IOS XE configuration"
 checked_command "configure terminal" "${base_name}\\(config\\)# *$" "enter global configuration"
 checked_command "hostname ROSETTA-C8000V" {ROSETTA-C8000V\(config\)# *$} "set hostname"
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "ospfv3"} {
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    source [file join [file dirname [info script]] run-c8000v-ospfv3.exp]
+    ospfv3_readback
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "te"} {
     source [file join [file dirname [info script]] run-c8000v-te.exp]
     exit 0

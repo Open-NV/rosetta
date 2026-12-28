@@ -34,7 +34,8 @@ CASES = [
 @pytest.mark.parametrize("profile,case", CASES, ids=[c["id"] for _, c in CASES])
 def test_bfd_documentation_vectors(profile, case):
     text = case["native"]
-    if profile == "iosxr":
+    if case["id"] == "iosxr-bfd-interface":
+        assert profile == "iosxr" and text.rstrip().endswith("commit")
         with pytest.raises(ConfigError):
             parse(profile, text)
         data = parse_xr_session(text).candidate

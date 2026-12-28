@@ -163,3 +163,23 @@ def test_reject_invalid_model_before_render(key, value):
 def test_ipv6_native_access_group(profile, attachment):
     cfg = f"interface Loopback1\n {attachment}"
     assert attachment in translate(profile, parse(profile, cfg))
+
+
+def test_nxos_source_only_match_requires_protocol_and_destination():
+    text = "ip access-list LAB-STANDARD\n  10 permit ip 198.51.100.0/24 any"
+    model = parse("nxos", text)
+    group = model[ROOT]["access-lists"]["cli-acl"][0]
+    assert group["type"] == "extended"
+    (rule,) = group["access-entry"]
+    assert rule == {
+        "position": 1,
+        "sequence": 10,
+        "action": "permit",
+        "protocol": "ip",
+        "source": {"prefix": "198.51.100.0/24"},
+        "destination": {"any": True},
+    }
+    assert parse("nxos", translate("nxos", model)) == model
+    for ace in ("10 permit 198.51.100.0/24", "10 permit ip 198.51.100.0/24"):
+        with pytest.raises(ConfigError):
+            parse("nxos", f"ip access-list LAB-STANDARD\n  {ace}")

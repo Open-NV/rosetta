@@ -48,6 +48,22 @@ module opennv-rosetta {
     leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
     leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
   }
+  grouping ospfv3-controls {
+    description "Explicit native settings only. Preserve inherited values by omission.";
+    leaf cost { type uint16 { range "1..65535"; } }
+    leaf network-type {
+      type enumeration {
+        enum broadcast;
+        enum point-to-point;
+        enum point-to-multipoint;
+      }
+    }
+    leaf priority { type uint8; }
+    leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+    leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
+    leaf retransmit-interval { type uint16 { range "1..65535"; } units seconds; }
+    leaf transmit-delay { type uint16 { range "1..65535"; } units seconds; }
+  }
   grouping explicit-vpn-targets {
     container vpn-targets {
       presence "Literal route targets in the source configuration scope.";
@@ -118,6 +134,14 @@ module opennv-rosetta {
       }
     }
   }
+  grouping nxos-rip-route-filter {
+    choice target {
+      mandatory true;
+      leaf prefix-list { type identifier; description "Name in the attached address family."; }
+      leaf route-map { type identifier; }
+    }
+  }
+
   grouping classic-rip-offset {
     leaf access-list {
       type string { length "1..32"; pattern '[a-zA-Z][a-zA-Z0-9_.-]*|[0-9]{1,4}'; }
@@ -3169,6 +3193,26 @@ module opennv-rosetta {
           units seconds;
           must "../syntax = 'set' and ((../family = 'ipv4' and . >= 5) or (../family = 'ipv6' and . <= 65535))";
         }
+        leaf route-policy-in {
+          type identifier;
+          must "../../profile = 'iosxr' and ../syntax = 'xr' and ../family = 'ipv4'";
+          description "IOS XR RIP import policy reference.";
+        }
+        leaf route-policy-out {
+          type identifier;
+          must "../../profile = 'iosxr' and ../syntax = 'xr' and ../family = 'ipv4'";
+          description "IOS XR RIP export policy reference.";
+        }
+        leaf distribute-route-map-in {
+          type identifier;
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+          description "EOS RIP import route-map reference.";
+        }
+        leaf distribute-route-map-out {
+          type identifier;
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+          description "EOS RIP export route-map reference.";
+        }
         leaf distribute-list-in {
           type identifier;
           must "../../profile = 'vyos' and ../syntax = 'set' and ../family = 'ipv4'";
@@ -3241,6 +3285,36 @@ module opennv-rosetta {
             presence "Explicit outbound metric adjustment.";
             must "../../syntax = 'classic'";
             uses classic-rip-offset;
+          }
+          container route-filter-in {
+            presence "Explicit inbound NX-OS RIP filter.";
+            must "../../syntax = 'nxos' and ../enabled = 'true'";
+            uses nxos-rip-route-filter;
+          }
+          container route-filter-out {
+            presence "Explicit outbound NX-OS RIP filter.";
+            must "../../syntax = 'nxos' and ../enabled = 'true'";
+            uses nxos-rip-route-filter;
+          }
+          leaf route-policy-in {
+            type identifier;
+            must "../../../profile = 'iosxr' and ../../syntax = 'xr' and ../../family = 'ipv4'";
+            description "IOS XR RIP import policy reference.";
+          }
+          leaf route-policy-out {
+            type identifier;
+            must "../../../profile = 'iosxr' and ../../syntax = 'xr' and ../../family = 'ipv4'";
+            description "IOS XR RIP export policy reference.";
+          }
+          leaf distribute-route-map-in {
+            type identifier;
+            must "../../../profile = 'eos' and ../../syntax = 'eos' and ../../family = 'ipv4'";
+            description "EOS RIP import route-map reference.";
+          }
+          leaf distribute-route-map-out {
+            type identifier;
+            must "../../../profile = 'eos' and ../../syntax = 'eos' and ../../family = 'ipv4'";
+            description "EOS RIP export route-map reference.";
           }
           leaf distribute-list-in {
             type identifier;
@@ -3767,6 +3841,87 @@ module opennv-rosetta {
         }
       }
     }
+    container config-archive {
+      presence "Local IOS-family archives or change logging";
+      leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
+      leaf path {
+        type string {
+          length "1..255";
+          pattern '(flash|bootflash):/?[A-Za-z0-9._$/-]+';
+        }
+      }
+      leaf maximum { type uint8 { range "1..14"; } }
+      leaf time-period { type uint32 { range "1..525600"; } units minutes; }
+      leaf write-memory { type boolean; }
+      container log-config {
+        presence "Local configuration change logging";
+        leaf logging-enable { type boolean; }
+        leaf hidekeys { type boolean; }
+      }
+    }
+    list eem-applet {
+      key "name";
+      description "Literal syslog detector and notification-only Cisco EEM applet.";
+      leaf name { type identifier; }
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; }
+        mandatory true;
+      }
+      leaf pattern { type string { length "2..120"; } mandatory true; }
+      leaf occurs { type uint16 { range "1..65000"; } }
+      list eem-notification {
+        key "label";
+        ordered-by user;
+        min-elements 1;
+        leaf label { type string { length "1..18"; } }
+        leaf priority {
+          type enumeration {
+            enum emergencies; enum alerts; enum critical; enum errors;
+            enum warnings; enum notifications; enum informational; enum debugging;
+          }
+        }
+        leaf message { type string { length "2..200"; } mandatory true; }
+      }
+    }
+    container file-services {
+      presence "Explicit Cisco file-service settings";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; }
+        mandatory true;
+      }
+      leaf scp-server-enabled {
+        when "../profile != 'iosxr'";
+        type boolean;
+        mandatory true;
+        description "SCP server state. Review SSH and AAA prerequisites separately.";
+      }
+      leaf tftp-client-source-interface {
+        when "../profile = 'iosxr'";
+        type identifier;
+        mandatory true;
+        description "Source selector for the client. No transfer is requested.";
+      }
+    }
+    container vyos-files {
+      presence "Local file-service settings on VyOS";
+      container tftp-server {
+        presence "Read-only listener configuration";
+        leaf directory {
+          type string {
+            length "9..255";
+            pattern '/config/[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*';
+          }
+          mandatory true;
+        }
+        list tftp-listener {
+          key "address";
+          min-elements 1;
+          leaf address { type ip-literal; }
+          leaf vrf { type identifier; }
+        }
+        leaf port { type uint16 { range "1..65535"; } }
+      }
+    }
     container local-access {
       presence "Offline authorization metadata. Credentials are excluded.";
       leaf profile { type cli-profile; mandatory true; }
@@ -3846,6 +4001,11 @@ module opennv-rosetta {
         leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }
         leaf name { type identifier; mandatory true; }
         leaf-list member { type identifier; min-elements 1; ordered-by user; }
+        leaf-list named-member {
+          type leafref { path "../member"; }
+          ordered-by user;
+          description "Members entered with the explicit server name keyword, in group order.";
+        }
         leaf vrf { type identifier; }
       }
       leaf source-address { type ip-literal; }
@@ -4491,8 +4651,13 @@ module opennv-rosetta {
       }
       list route-policy {
         key "name";
-        description "IOS XR unconditional action then pass, or if destination in a named
-          prefix set then action and pass, otherwise drop. Other programs are rejected.";
+        description "IOS XR unconditional drop, unconditional action then pass, or
+          action and pass for a named prefix set with an explicit drop otherwise.";
+        leaf drop-all {
+          type boolean;
+          must ". = 'true' and not(../prefix-set-ref or ../add-community or ../local-preference)";
+          description "Unconditional drop with no match or attribute changes.";
+        }
         leaf name { type identifier; }
         leaf prefix-set-ref { type identifier; }
         uses policy-actions;
@@ -4690,7 +4855,7 @@ module opennv-rosetta {
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp; enum vtp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -4739,6 +4904,16 @@ module opennv-rosetta {
         leaf snmp-contact { type string { length "1..240"; } }
         leaf snmp-location { type string { length "1..240"; } }
         leaf ssh-version { type uint8 { range "2"; } }
+        leaf nxos-ssh-source-interface {
+          type identifier;
+          description "SSH client source when the command omits VRF.";
+        }
+        list nxos-ssh-vrf-source {
+          key "vrf";
+          description "An explicitly VRF-scoped NX-OS SSH client source.";
+          leaf vrf { type identifier; }
+          leaf source-interface { type identifier; mandatory true; }
+        }
         leaf ssh-port { type uint16 { range "1..65535"; } }
         leaf netconf { type boolean; }
         container ios-netconf {
@@ -5520,7 +5695,21 @@ module opennv-rosetta {
               leaf encryption-chain { type identifier; mandatory true; }
               leaf authentication-chain { type identifier; mandatory true; }
             }
-            leaf cost { type uint16 { range "1..65535"; } }
+            uses ospfv3-controls;
+            container eos-ipv6-ospf {
+              presence "Ethernet interface controls spelled ipv6 ospf on EOS";
+              uses ospfv3-controls;
+            }
+            list ospfv3-options {
+              key "scope";
+              description
+                "IOS-family ospfv3 overrides are distinct from classic ipv6 ospf
+                 interface settings. A process qualifier is mandatory except
+                 when the command applies to all local instances.";
+              leaf scope { type enumeration { enum all; enum process; enum ipv6; } }
+              leaf process { type identifier; }
+              uses ospfv3-controls;
+            }
           }
           list nxos-eigrp {
             key "family";
@@ -6036,6 +6225,18 @@ module opennv-rosetta {
           leaf mode { type enumeration { enum ietf; } }
           leaf ipv4-fast-detect { type boolean; }
           leaf ipv6-fast-detect { type boolean; }
+          leaf ipv4-destination { type ip-literal; }
+          leaf ipv4-minimum-interval-ms {
+            type uint16 { range "4..30000"; }
+            units milliseconds;
+          }
+          leaf ipv4-multiplier { type uint8 { range "3..50"; } }
+          leaf ipv6-destination { type ip-literal; }
+          leaf ipv6-minimum-interval-ms {
+            type uint16 { range "4..30000"; }
+            units milliseconds;
+          }
+          leaf ipv6-multiplier { type uint8 { range "3..50"; } }
           leaf transmit-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
           leaf receive-interval-ms { type uint32 { range "10..60000"; } units milliseconds; }
           leaf multiplier { type uint16 { range "1..255"; } }
@@ -6247,6 +6448,7 @@ module opennv-rosetta {
           mandatory true;
         }
         leaf router-id { type ip-literal; }
+        uses ospfv3-controls;
         leaf ipv6-unicast { type boolean; }
         leaf static-route-map { type identifier; }
         list passive-interface {
@@ -6258,10 +6460,11 @@ module opennv-rosetta {
           key id;
           leaf id { type uint32; }
           leaf stub { type boolean; }
+          uses ospfv3-controls;
           list area-interface {
             key name;
             leaf name { type identifier; }
-            leaf cost { type uint16 { range "1..65535"; } }
+            uses ospfv3-controls;
           }
         }
         list ospfv3-range {
@@ -6274,7 +6477,13 @@ module opennv-rosetta {
           key name;
           leaf name { type identifier; }
           leaf area { type uint32; }
-          leaf cost { type uint16 { range "1..65535"; } }
+          uses ospfv3-controls;
+          leaf instance-id { type uint8; }
+          leaf ifmtu { type uint16 { range "1..65535"; } units octets; }
+          leaf mtu-ignore { type boolean; }
+          leaf passive { type boolean; }
+          leaf bfd { type boolean; }
+          leaf bfd-profile { type identifier; }
         }
       }
       list eigrp-process {

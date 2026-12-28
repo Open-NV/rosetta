@@ -1025,7 +1025,7 @@
     "id": "iosxr-rip-v2-interface",
     "feature": "rip-and-ripng",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html",
-    "assumption": "IOS XR RIP v2 interface example. RIP is legacy and should be enabled only for an explicit interoperability need. Interface and address are placeholders.",
+    "assumption": "RIPv2 version controls on an Ethernet extranet handoff. Supply addressing and an agreed partner policy before activation.",
     "native": "router rip\n interface GigabitEthernet0/0/0/0\n  receive version 2\n  send version 2"
   },
   {
@@ -2322,5 +2322,145 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
     "assumption": "The local IPv4 FlowSpec family is enabled for two peers. Verify client or server roles and platform-specific policy before any session is established.",
     "native": "router bgp 64525\n address-family ipv4 flowspec\n !\n neighbor 192.0.2.54\n  remote-as 64526\n  address-family ipv4 flowspec\n !\n neighbor 192.0.2.55\n  remote-as 64527\n  address-family ipv4 flowspec\n !\n!\n"
+  },
+  {
+    "id": "iosxr-ospfv3-p2p-interface-tuning",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "IOS XR ASR 9000 command-reference hierarchy: process, area, then interface. The point-to-point network has no DR/BDR election, so priority is omitted. Interface settings should agree with the neighbor.",
+    "native": "router ospfv3 10\n router-id 203.0.113.10\n area 0\n  interface TenGigE0/0/0/0\n   network point-to-point\n   cost 25\n   hello-interval 5\n   dead-interval 20\n  !\n !\n"
+  },
+  {
+    "id": "iosxr-ospfv3-broadcast-priority",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "IOS XR ASR 9000 broadcast multiaccess interface. Priority 90 participates in DR/BDR election. Use a matching network type at peers.",
+    "native": "router ospfv3 20\n router-id 203.0.113.20\n area 0\n  interface TenGigE0/0/0/1\n   network broadcast\n   priority 90\n  !\n !\n"
+  },
+  {
+    "id": "iosxr-ospfv3-retransmit-delay",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "IOS XR interface retransmit and transmit-delay values use seconds. Retransmit is selected above expected round-trip delay. Transmit-delay accounts for LSA transmission time.",
+    "native": "router ospfv3 30\n router-id 203.0.113.30\n area 0\n  interface TenGigE0/2/0/0\n   network point-to-point\n   retransmit-interval 8\n   transmit-delay 3\n  !\n !\n"
+  },
+  {
+    "id": "iosxr-ospfv3-interface-cost-only",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "IOS XR allows interface-level cost. 65535 is within the documented 1–65535 range. Higher cost is a routing metric choice and needs a topology-specific design decision.",
+    "native": "router ospfv3 40\n router-id 203.0.113.40\n area 0\n  interface TenGigE0/0/0/2\n   cost 65535\n  !\n !\n"
+  },
+  {
+    "id": "iosxr-ospfv3-inherited-timers",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "ASR 9000 syntax. Bundle-Ether41 inherits the process dead interval. The second area has its own timer pair. The peer must agree with the effective timers on each link.",
+    "native": "router ospfv3 PARTNER\n router-id 192.0.2.75\n hello-interval 5\n dead-interval 20\n retransmit-interval 6\n area 0\n  cost 15\n  interface Bundle-Ether41\n   network point-to-point\n  !\n !\n area 75\n  hello-interval 2\n  dead-interval 8\n  interface TenGigE0/0/0/2\n   cost 80\n   network broadcast\n   priority 0\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-ospfv3-per-link-override",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html",
+    "assumption": "Area and interface commands override process defaults. Verify the effective cost and transmit delay on each routed Ethernet link.",
+    "native": "router ospfv3 CORE\n router-id 192.0.2.76\n cost 500\n transmit-delay 3\n network point-to-point\n area 0\n  cost 200\n  interface TenGigE0/0/0/1\n   transmit-delay 2\n  !\n  interface TenGigE0/0/0/3\n   cost 10\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-file-services-tftp-loopback-source",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/host-services-and-applications-commands.html",
+    "assumption": "A numbered virtual Loopback supplies the source IP for all TFTP client connections. It does not enable a server or transfer files. TFTP is insecure and deprecated for Cisco IOS XR 25.4.1 onward.",
+    "native": "interface Loopback0\n ipv4 address 192.0.2.3 255.255.255.255\n!\ntftp client source-interface Loopback 0\n"
+  },
+  {
+    "id": "iosxr-clock-cst-half-hour-ipv6-ntp",
+    "feature": "clock",
+    "source": "https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/configuration/guide/b-ncs1014-system-setup-guide-711x.pdf#page=32",
+    "assumption": "IOS XR 7.11.x. The documentation includes IPv6 NTP server configuration with version 4 and prefer. This typed example omits unsupported iburst and uses a synthetic second peer. CST is the Australian Central Standard Time abbreviation (UTC+9:30) in the IOS XR clock command reference. Peer reachability and the correct time zone for the deployment remain external requirements.",
+    "native": "clock timezone CST 9 30\nntp\n server 2001:db8::1 version 4 prefer\n server 2001:db8::2\n"
+  },
+  {
+    "id": "iosxr-syslog-ipv6-mgmt-vrf",
+    "feature": "syslog",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-monitoring/b-ncs5500-system-monitoring-cli-reference.pdf#page=108",
+    "assumption": "IOS XR command reference syntax accepts an IP address or hostname as the logging host and a named VRF. IPv6 destination and Mgmt-intf are synthetic. Configure that VRF and routing separately. The current typed profile models only destination and VRF, so transport, port, facility, severity, source, and delivery are not asserted.",
+    "native": "logging 2001:db8::203 vrf Mgmt-intf\n"
+  },
+  {
+    "id": "iosxr-ospf-nonbackbone-p2p-area",
+    "feature": "ospf-areas",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/routing/configuration/guide/b-routing-cg-asr9000-711x/implementing-ospf.html",
+    "assumption": "IOS XR 7.11.x ASR 9000. Area 42 is an explicitly configured nonbackbone area. The interface must have compatible IPv4 addressing and an area 0 path where the topology requires one. Cost and point-to-point are the typed interface-level options represented here.",
+    "native": "router ospf LAB\n router-id 192.0.2.10\n area 42\n  interface GigabitEthernet0/0/0/1\n   cost 42\n   network point-to-point\n  !\n !\n!\n"
+  },
+  {
+    "id": "iosxr-bfd-bundle-ether-ipv4-ietf",
+    "feature": "routing-bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=20",
+    "assumption": "NCS 540 IOS XR 26.x main bundle activation only. Confirm physical members, hardware resources, static addressing, detection parameters and the remote endpoint separately.",
+    "native": "interface Bundle-Ether42\n bfd mode ietf\n bfd address-family ipv4 fast-detect\n"
+  },
+  {
+    "id": "iosxr-bfd-bundle-ether-ipv6-ietf",
+    "feature": "routing-bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=20",
+    "assumption": "NCS 540 IOS XR 26.x main bundle activation only. Confirm physical members, hardware resources, static addressing, detection parameters and the remote endpoint separately.",
+    "native": "interface Bundle-Ether43\n ipv6 address 2001:db8:43::1/64\n bfd mode ietf\n bfd address-family ipv6 fast-detect\n"
+  },
+  {
+    "id": "iosxr-cdp-hundredgig",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html",
+    "assumption": "The Cisco 8000 CDP package and physical Ethernet port must be present. Verify adjacency and advertisement content separately.",
+    "native": "cdp\ninterface HundredGigE 0/0/0/4\n cdp\n"
+  },
+  {
+    "id": "iosxr-cdp-port-selection",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-cdp-commands.html",
+    "assumption": "Enable discovery only on the internal Ethernet port in this example. Timer and holdtime are seconds. Review exposure on any external handoff.",
+    "native": "cdp\ncdp timer 20\ncdp holdtime 90\ninterface TenGigE0/0/0/1\n cdp\n!\ninterface TenGigE0/0/0/2\n no cdp\n"
+  },
+  {
+    "id": "iosxr-cdp-globally-off",
+    "feature": "cdp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-cdp-commands.html",
+    "assumption": "Explicit global removal on a Cisco 8000. Check how the default is represented in the running configuration.",
+    "native": "no cdp\n"
+  },
+  {
+    "id": "iosxr-bfd-dual-stack-bundle-peer-1",
+    "feature": "routing-bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9",
+    "assumption": "One end of a synthetic NCS 540 26.x IETF bundle. The far end uses a different local bundle number. Verify member compatibility, static addressing, per-family timer negotiation, offload and failure behavior on actual ports.",
+    "native": "interface Bundle-Ether45\n ipv4 address 192.0.2.1 255.255.255.252\n ipv6 address 2001:db8:45::1/64\n bfd mode ietf\n bfd address-family ipv4 multiplier 3\n bfd address-family ipv4 destination 192.0.2.2\n bfd address-family ipv4 fast-detect\n bfd address-family ipv4 minimum-interval 100\n bfd address-family ipv6 multiplier 4\n bfd address-family ipv6 destination 2001:db8:45::2\n bfd address-family ipv6 fast-detect\n bfd address-family ipv6 minimum-interval 300\n"
+  },
+  {
+    "id": "iosxr-bfd-dual-stack-bundle-peer-2",
+    "feature": "routing-bfd",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9",
+    "assumption": "One end of a synthetic NCS 540 26.x IETF bundle. The far end uses a different local bundle number. Verify member compatibility, static addressing, per-family timer negotiation, offload and failure behavior on actual ports.",
+    "native": "interface Bundle-Ether46\n ipv4 address 192.0.2.2 255.255.255.252\n ipv6 address 2001:db8:45::2/64\n bfd mode ietf\n bfd address-family ipv4 multiplier 3\n bfd address-family ipv4 destination 192.0.2.1\n bfd address-family ipv4 fast-detect\n bfd address-family ipv4 minimum-interval 100\n bfd address-family ipv6 multiplier 4\n bfd address-family ipv6 destination 2001:db8:45::1\n bfd address-family ipv6 fast-detect\n bfd address-family ipv6 minimum-interval 300\n"
+  },
+  {
+    "id": "iosxr-rip-process-directional-policy",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
+    "assumption": "Apply separate exact prefix sets on import and export in the default process. This fragment has no interface attachment. Validate platform and RPL support on the target release.",
+    "native": "prefix-set FROM-PARTNER\n 198.51.100.0/24\nend-set\nprefix-set TO-PARTNER\n 203.0.113.0/24\nend-set\nroute-policy RX\n if destination in FROM-PARTNER then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy TX\n if destination in TO-PARTNER then\n  pass\n else\n  drop\n endif\nend-policy\nrouter rip\n route-policy RX in\n route-policy TX out\n"
+  },
+  {
+    "id": "iosxr-rip-ethernet-policy-override",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
+    "assumption": "The default policies drop all. The handoff has explicit per-direction policies and receive and send version 2. Confirm policy precedence with allowed and disallowed routes before deployment.",
+    "native": "hostname LAB-EXTRANET-XR\ninterface TenGigE0/0/0/1\n description Partner Ethernet handoff\n ipv4 address 192.0.2.2 255.255.255.252\n no shutdown\n!\nprefix-set FROM-PARTNER\n 198.51.100.0/24\nend-set\nprefix-set TO-PARTNER\n 203.0.113.0/24\nend-set\nroute-policy RX\n if destination in FROM-PARTNER then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy TX\n if destination in TO-PARTNER then\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy BLOCK\n drop\nend-policy\nrouter rip\n route-policy BLOCK in\n route-policy BLOCK out\n interface TenGigE0/0/0/1\n  receive version 2\n  send version 2\n  route-policy RX in\n  route-policy TX out\n"
+  },
+  {
+    "id": "iosxr-rip-passive-policy-guard",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
+    "assumption": "A passive link can still receive updates. Require explicit drop policies on both directions of this local Ethernet port. Test import suppression on a peer before use.",
+    "native": "interface TenGigE0/0/0/2\n ipv4 address 203.0.113.1 255.255.255.0\n no shutdown\n!\nroute-policy BLOCK\n drop\nend-policy\nrouter rip\n interface TenGigE0/0/0/2\n  passive-interface\n  route-policy BLOCK in\n  route-policy BLOCK out\n"
   }
 ]

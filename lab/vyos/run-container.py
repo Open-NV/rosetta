@@ -56,11 +56,13 @@ def main() -> int:
         "ipsec",
         "bgppolicy",
         "transit",
+        "v3links",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
         "rip",
         "rip-tagged",
+        "rip-guard",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = (
@@ -111,6 +113,7 @@ def main() -> int:
             "ipsec",
             "bgppolicy",
             "transit",
+            "v3links",
         }
         else None
     )
@@ -122,6 +125,8 @@ def main() -> int:
         guest_probe = "ethernet_tunnels"
     if phase == "macsec-recovery":
         guest_probe = "macsec_recovery"
+    if phase == "rip-guard":
+        guest_probe = "rip_guard"
     if phase == "rip-tagged":
         # Both trials use the same QEMU hubs and serial event protocol.
         # Only the digest-bound guest code and candidate differ.
@@ -170,6 +175,7 @@ def main() -> int:
             "qinq",
             "rip",
             "rip_tagged",
+            "rip_guard",
             "macsec_recovery",
         }:
             subprocess.run(
@@ -201,6 +207,7 @@ def main() -> int:
                 "ipsec",
                 "bgppolicy",
                 "transit",
+                "v3links",
             }:
                 candidate = Path(__file__).parent / config_phase / "candidate.set"
             elif config_phase == "fabric":

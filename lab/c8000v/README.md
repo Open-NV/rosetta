@@ -279,3 +279,15 @@ prompt but no exact readback can reflect normalization, omissions or defaults.
 A reconstructed excerpt groups matches by parent in plan order. The runner
 never publishes the complete startup or running configuration. No peer, path
 computation, reservation, fast reroute or packet forwarding is tested.
+
+## OSPFv3 link controls
+
+With a verified serial disk and no other network OS active, run `lab/c8000v/run.sh build` followed by `lab/c8000v/run.sh ospfv3`. The isolated snapshot uses two separate Ethernet hubs. The runner checks the starting state and sends the [fixed candidate](ospfv3.cfg) using the [mode-specific prompts](run-c8000v-ospfv3.exp). Process 201 uses the classic IPv6 syntax on GigabitEthernet1. Process 203 uses an explicit IPv6 family and process-qualified controls on GigabitEthernet2.
+
+The file lists 27 inputs including `exit-address-family`. In the 31-step console sequence, steps 4, 15 and 20 are `exit` and step 31 is `end`. The runner reports a rejection only when it recognizes an error response at that step. A timeout or unexpected projection leaves the outcome incomplete. Retain the exact image, release and stop category for any retry.
+
+The [independent verifier](replay_ospfv3.py) checks the candidate, parent and child associations, IP addresses, intervals, priority zero, network mode and typed round trip. It accepts the observed block order and normalizes IPv6 letter case for comparison. [Synthetic console tests](../../tests/opennv/test_c8000v_ospfv3.py) cover success, mismatches, unexpected children, rejection and malformed evidence. Never publish raw console data. A matching projection says nothing about persistence, neighbor establishment or forwarding.
+
+[Trial 1](../../fixtures/captures/iosxe/c8000v-ospfv3/trial-1.json) completed the starting checks and all command prompts. The final target block was incomplete. Its historical digest identifies the original Expect script. The revised script records one bit per candidate line in order, with a 1 only for a scoped match. If the first complete stream lacks expected settings, the runner waits 15 seconds and repeats the query once. Each query starts with an empty collection. The verifier never assembles a result from different queries.
+
+[Trial 2](../../fixtures/captures/iosxe/c8000v-ospfv3/trial-2.json) observed all 31 expected prompts. The first complete post-configuration stream matched all 27 commands in their intended scopes. The [filtered artifact](../../fixtures/captures/iosxe/c8000v-ospfv3/readback.txt) retains only the known candidate, preflight result and matching lines in observed order. Replay checks the artifact digest, scoped commands and their typed interpretation. The original failure remains part of the evidence.

@@ -1,0 +1,20 @@
+{
+  "left": {
+    "platform": "ios",
+    "interface": "GigabitEthernet0/1.17",
+    "address": "192.0.2.1/30",
+    "export": [
+      "198.51.100.0/24"
+    ],
+    "vlan": 217
+  },
+  "right": {
+    "platform": "iosxr",
+    "interface": "TenGigE0/0/0/1.200",
+    "address": "192.0.2.2/30",
+    "export": [
+      "203.0.113.0/24"
+    ],
+    "vlan": 217
+  }
+}

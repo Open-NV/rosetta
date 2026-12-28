@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [258](../fixtures/research/ios.json) | 226 | 0 | 140 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [313](../fixtures/research/iosxe.json) | 262 | 0 | 153 |
-| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [189](../fixtures/research/iosxe_sdwan.json) | 168 | 0 | 89 |
-| nxos | [172](../fixtures/typed/nxos.json) | [292](../fixtures/research/nxos.json) | 248 | 0 | 142 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [332](../fixtures/research/iosxr.json) | 234 | 51 | 128 |
-| eos | [160](../fixtures/typed/eos.json) | [272](../fixtures/research/eos.json) | 236 | 0 | 151 |
+| ios | [179](../fixtures/typed/ios.json) | [277](../fixtures/research/ios.json) | 249 | 0 | 141 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [333](../fixtures/research/iosxe.json) | 285 | 0 | 155 |
+| iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [192](../fixtures/research/iosxe_sdwan.json) | 172 | 0 | 89 |
+| nxos | [172](../fixtures/typed/nxos.json) | [309](../fixtures/research/nxos.json) | 269 | 0 | 142 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [352](../fixtures/research/iosxr.json) | 256 | 51 | 129 |
+| eos | [160](../fixtures/typed/eos.json) | [281](../fixtures/research/eos.json) | 245 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
-| vyos | [147](../fixtures/typed/vyos.json) | [307](../fixtures/research/vyos.json) | 273 | 0 | 160 |
+| vyos | [147](../fixtures/typed/vyos.json) | [316](../fixtures/research/vyos.json) | 283 | 0 | 160 |
 
 ## ios
 
@@ -46,7 +46,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-netflow-record-monitor | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/fnf/configuration_guide/b_fnf_1522e_2960x_cg.pdf#page=38) |
 | ios-netflow-interface-attach | flow-telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/fnf/configuration_guide/b_fnf_1522e_2960x_cg.pdf#page=37) |
 | ios-dhcp-pool-option | services-dhcp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-s/dhcp-15-s-book.pdf#page=66) |
-| ios-archive-config | configuration-management | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_5_e/configuration_guide/b_1525e_consolidated_2960xr_cg/b_1525e_consolidated_2960xr_cg_chapter_01011100.pdf#page=25) |
+| ios-archive-config | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960xr/software/15-2_5_e/configuration_guide/b_1525e_consolidated_2960xr_cg/b_1525e_consolidated_2960xr_cg_chapter_01011100.pdf#page=25) |
 | ios-interface-logging | services-logging | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_smlsl_cg.html) |
 | ios-ip-sla-icmp | operations-ip-sla | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_2_e/configuration/guide/b_1522e_consolidated_3750x_3560X_cg.pdf#page=1662) |
 | ios-v4-sequenced-exact-and-default | prefix-list | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/configuring_ip___unicast_routing.html) |
@@ -153,7 +153,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-aaa-named-local-method-list | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/configuring_authentication.html) |
 | ios-tacacs-group-no-key | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_tacacs/configuration/15-s/sec-usr-tacacs-15-s-book/sec-cfg-tacacs.html) |
 | ios-pki-trustpoint-stub | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_pki/configuration/15-s/sec-pki-15-s-book/sec-cert-enroll-pki.html) |
-| ios-eem-syslog-marker | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
+| ios-eem-syslog-marker | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
 | ios-static-bridge-fdb | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html) |
 | ios-cdp-advertisement-timer | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/15-mt/cdp-15-mt-book/nm-cdp-discover.html) |
 | ios-dhcpv6-information-pool | dhcpv6 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/ip6-dhcp-stateless.html) |
@@ -179,7 +179,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-nd-default-withdrawal | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | ios-nd-dhcp-flags | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
 | ios-nd-reachability-and-retries | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
-| ios-secure-file-service | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_ssh/configuration/15-s/sec-usr-ssh-15-s-book/sec-secure-copy.pdf#page=3) |
+| ios-secure-file-service | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_ssh/configuration/15-s/sec-usr-ssh-15-s-book/sec-secure-copy.pdf#page=3) |
 | ios-boot-variable-flash | boot-and-upgrade | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/access/1900/software/configuration/guide/Software_Configuration/upgrade.pdf#page=19) |
 | ios-epc-buffer-and-point | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/15-1sg/epc-15-1sg-book/nm-packet-capture.pdf#page=8) |
 | ios-rmon-delta-sample | counters-and-thresholds | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/rmon/configuration/15-sy/rmon-15-sy-book.pdf#page=18) |
@@ -189,7 +189,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-eigrp-passive-default | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-eigrp-stub-receive | eigrp | Typed | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/iproute_eigrp/configuration/15-1s/config-eigrp.html) |
 | ios-persistent-autoinstall-network-config | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/TIPs_Conversion/cf_15_1s_book/cf_autoinstall.html) |
-| ios-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html) |
+| ios-persistent-config-archive | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_c1.html) |
 | ios-persistent-vty-ssh-source-filter | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
 | ios-bgp-limit-ebgp-restart-threshold | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
 | ios-bgp-limit-ebgp-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true) |
@@ -277,6 +277,25 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dmvpn-mgre-spoke | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
 | ios-dmvpn-mgre-hub-ethernet | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
 | ios-dmvpn-mgre-spoke-static-hub | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| ios-ospfv3-classic-p2p-timers-cost | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
+| ios-ospfv3-classic-broadcast-dr-priority | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
+| ios-ospfv3-classic-retransmit-transmit-delay | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html) |
+| ios-ospfv3-classic-cost-only | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html#wp1049686) |
+| ios-ospfv3-classic-process-override | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| ios-ospfv3-inherited-all-instances | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| ios-file-services-scp-disable | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/d1/sec-d1-cr-book/sec-cr-i2.html) |
+| ios-eem-notice-routed-port | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
+| ios-eem-notice-high-watermark | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
+| ios-eem-notice-process-change | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html) |
+| ios-archive-local-checkpoint-trigger | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html) |
+| ios-archive-periodic-local-retention | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html) |
+| ios-archive-logger-hidekeys | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html) |
+| ios-archive-periodic-write-and-logger | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html) |
+| ios-radius-endpoint-default-ports | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html) |
+| ios-radius-endpoint-auth-accounting-ports | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html) |
+| ios-radius-endpoint-auth-port-only | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html) |
+| ios-radius-group-one-named-member | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=120) |
+| ios-radius-group-two-named-members-ordered | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=120) |
 
 ## iosxe
 
@@ -346,7 +365,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-firewall-zone-self | firewall | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
 | iosxe-ipsec-ikev2-profile | ipsec-and-ike | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html) |
 | iosxe-tls-trustpoint | tls-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-key-exch-ipsec-0.html) |
-| iosxe-event-applet-syslog | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/xe-17/eem-xe-17-book.html) |
+| iosxe-event-applet-syslog | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/xe-17/eem-xe-17-book.html) |
 | iosxe-active-probe-icmp | active-probes | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
 | iosxe-counters-threshold-track | counters-and-thresholds | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iap-eot-xe.html) |
 | iosxe-packet-capture-epc | packet-capture | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/epc/configuration/xe-17/epc-xe-17-book.html) |
@@ -433,7 +452,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-tacacs-named-server-group | tacacs | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-tacacs-0.html) |
 | iosxe-tftp-read-only-file-map | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_ifs-file-trans-0.html) |
 | iosxe-asr900-install-boot-path | boot-and-upgrade | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html) |
-| iosxe-config-archive-log | configuration-transactions | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html) |
+| iosxe-config-archive-log | configuration-transactions | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html) |
 | iosxe-routed-port | routed-ethernet | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html) |
 | iosxe-static-fdb-entry | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf) |
 | iosxe-ospf-stub-area | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iro-cfg-0.html) |
@@ -475,7 +494,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-eigrp-named-topology | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-enhanced-igrp.html) |
 | iosxe-persistent-cns-initial-no-persist | zero-touch-provisioning | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/xe-16-11/cns-xe-16-11-book.pdf#page=18) |
 | iosxe-persistent-vty-ssh-source-filter | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) |
-| iosxe-persistent-config-archive | failure-and-upgrade-behavior | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76) |
+| iosxe-persistent-config-archive | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-17/config-mgmt-xe-17-book.pdf#page=76) |
 | iosxe-persistent-dual-supervisor-sso | redundancy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-18/configuration_guide/ha/b_1718_ha_9400_cg.pdf#page=19) |
 | iosxe-bgp-limit-vrf-warning-only | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-limit-ipv6-restart | prefix-limits | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irg-max-prefix.html) |
@@ -595,6 +614,26 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dmvpn-mgre-hub-ethernet | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
 | iosxe-dmvpn-mgre-spoke-nhs-nbma | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
 | iosxe-flowspec-af-typed | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_bgp-flow-specification-client.html) |
+| iosxe-ospfv3-classic-ethernet-attachment | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html) |
+| iosxe-ospfv3-af-p2p-cost-timers | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-ospfv3-af-broadcast-priority | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-ospfv3-af-retransmit-transmit-delay | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-ospfv3-classic-process-override | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-ospfv3-inherited-all-instances | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html) |
+| iosxe-ospfv3-ipv6-process-overrides | ospfv3 | Typed | [Source](https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/17151/Cisco-IOS-XE-ospfv3.yang) |
+| iosxe-file-services-scp-enable | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-usr-ssh-sec-copy-0.html) |
+| iosxe-eem-notice-routed-port | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-eem-notice-high-watermark | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-eem-notice-process-change | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html) |
+| iosxe-archive-bootflash-periodic | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html) |
+| iosxe-archive-flash-write-trigger | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html) |
+| iosxe-archive-change-log-secure | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html) |
+| iosxe-archive-combined-local-policy | configuration-management | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html) |
+| iosxe-radius-endpoint-default-ports | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html) |
+| iosxe-radius-endpoint-auth-accounting-ports | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html) |
+| iosxe-radius-endpoint-auth-port-only | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html) |
+| iosxe-radius-group-one-named-member | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/radius/radius-configuration-guide/radius.html) |
+| iosxe-radius-group-two-named-members-ordered | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/radius/radius-configuration-guide/radius.html) |
 
 ## iosxe_sdwan
 
@@ -684,7 +723,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-dot1q-cos | marking-and-trust | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=683) |
 | iosxe-sdwan-dot1x-global | 802-1x-and-mab | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-E89ABE77-BFD2-4CA6-AA6E-0C39BD4A7E9D__GUID-5496A985-B051-49AA-B7AA-E959827C7589) |
 | iosxe-sdwan-port-protection | port-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-3DA52081-AA0F-4994-9670-9C6976FBF5AB__GUID-7C32FC9E-F37D-40FF-88C3-D9DE673A8AC1) |
-| iosxe-sdwan-scp-service | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-813D5C5A-C265-4248-A45F-CE4AC5D086BC__GUID-A1B5A33B-5CB3-4CEC-904B-AABA0F07B5EB) |
+| iosxe-sdwan-scp-service | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-security-commands.html#GUID-813D5C5A-C265-4248-A45F-CE4AC5D086BC__GUID-A1B5A33B-5CB3-4CEC-904B-AABA0F07B5EB) |
 | iosxe-sdwan-confirm-5 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
 | iosxe-sdwan-confirm-20 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
 | iosxe-sdwan-confirm-60 | failure-and-upgrade-behavior | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html#ariaid-title22) |
@@ -789,6 +828,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-lan-nd-flags | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-lan-nd-prefix-and-flags | lan-ipv6-nd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) |
 | iosxe-sdwan-lan-bfd-state-syslog | bfd-alarms | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html) |
+| iosxe-sdwan-ospfv3-ipv6-interface-timers | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92) |
+| iosxe-sdwan-ospfv3-ipv6-broadcast-priority | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92) |
+| iosxe-sdwan-ospfv3-ipv6-retransmit | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92) |
 
 ## nxos
 
@@ -879,7 +921,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-gnmi-openconfig | gnmi-and-openconfig | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
 | nxos-nxapi-https | vendor-apis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-nx-api-rest.html) |
 | nxos-telemetry-subscription-alternate | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-107x/m-gnmi.html) |
-| nxos-ipv4-standard-acl | standard-ipv4-acls | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
+| nxos-ipv4-standard-acl | standard-ipv4-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html) |
 | nxos-mac-acl | mac-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-mac-acls.html) |
 | nxos-copp-class | control-plane-policing | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-copp.html) |
 | nxos-dhcp-snooping-alternate | dhcp-snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
@@ -899,9 +941,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-aaa-login-local-fallback | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html) |
 | nxos-radius-server-address | radius | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-radius.html) |
 | nxos-tacacs-group-aaa | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html) |
-| nxos-ssh-source-management | ssh | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html) |
-| nxos-scp-server-state | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html) |
-| nxos-eem-safe-notify | event-automation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html) |
+| nxos-ssh-source-management | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html) |
+| nxos-scp-server-state | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ssh-and-telnet.html) |
+| nxos-eem-safe-notify | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html) |
 | nxos-netflow-v9-exporter | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-netflow-104x.html) |
 | nxos-netflow-ipv4-record | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-netflow-104x.html) |
 | nxos-sflow-collector-interface | sflow | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-sflow-10x.html) |
@@ -1086,6 +1128,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-isis-ipv4-interface | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-ipv6-family | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 | nxos-isis-dual-stack-overload | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-ospfv3-broadcast-baseline | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-ospfv3-93x.html) |
+| nxos-ospfv3-point-to-point-fast-timers | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html) |
+| nxos-ospfv3-point-to-point-command-reference-form | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html) |
+| nxos-ospfv3-broadcast-priority | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-ospfv3-93x.html) |
+| nxos-ospfv3-point-to-point-boundary-values | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html) |
+| nxos-eem-notice-routed-port | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html) |
+| nxos-eem-notice-high-watermark | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html) |
+| nxos-eem-notice-process-change | event-automation | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html) |
+| nxos-ssh-client-mgmt-vrf | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html) |
+| nxos-ssh-client-loopback-vrf | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html) |
+| nxos-ssh-client-routed | ssh | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html) |
+| nxos-rip-v4-prefix-pair | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-rip-v6-prefix-pair | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-rip-v4-map-pair | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-rip-v6-map-pair | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-rip-dual-stack-filter-kinds | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
+| nxos-rip-dual-stack-map-import | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) |
 
 ## iosxr
 
@@ -1225,7 +1284,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bridge-domain-mac-learning | bridging-and-fdb | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/layer-2-bridging-services.html) |
 | iosxr-stp-bridge-domain-protection | stp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/78x/b-l2vpn-cg-cisco8000-78x/m-multiple-spanning-tree-protocol.html) |
 | iosxr-storm-control-broadcast | storm-control | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l2vpn/l2vpn-config-cisco8000/layer-2-bridging-services-w/traffic-storm-control.html) |
-| iosxr-cdp-interface-enable | cdp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
+| iosxr-cdp-interface-enable | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
 | iosxr-iccp-multichassis-bundle | multichassis-aggregation | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html) |
 | iosxr-dhcp-snooping-bridge-domain | dhcp-snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/dhcp-snooping.html) |
 | iosxr-ipv6-neighbor-discovery-ra | neighbor-discovery | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
@@ -1266,7 +1325,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-router-id-standalone | instance-and-as | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/25xx/b-bgp-cg-25xx-ncs540.pdf#page=16) |
 | iosxr-asr-group-inheritance | ios-xr-hierarchy | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/configuration/b-general-administration-configuration-ios-xr-asr9000/m-configuration-groups.html) |
 | iosxr-bg-vlan-attachment | vlan-database | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/l2vpn/71x/b-l2vpn-cg-71x-ncs540/b-l2vpn-cg-71x-ncs540_chapter_0110.pdf#page=44) |
-| iosxr-file-source-if | file-services | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/host-services-and-applications-commands.pdf#page=56) |
+| iosxr-file-source-if | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/host-services-and-applications-commands.pdf#page=56) |
 | iosxr-licensing-disconnected | licensing | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/licensing/article/ios-xr-smart-licensing-using-policy.html) |
 | iosxr-eigrp-global-v4 | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
 | iosxr-eigrp-vrf-v4 | eigrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-eigrp.html) |
@@ -1423,6 +1482,26 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-dhcpv4-relay-profile-shared-binding | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
 | iosxr-dhcpv4-relay-mixed-vrfs | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
 | iosxr-flowspec-af-typed | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html) |
+| iosxr-ospfv3-p2p-interface-tuning | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-ospfv3-broadcast-priority | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-ospfv3-retransmit-delay | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-ospfv3-interface-cost-only | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-ospfv3-inherited-timers | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-ospfv3-per-link-override | ospfv3 | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospfv3-commands.html) |
+| iosxr-file-services-tftp-loopback-source | file-services | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/host-services-and-applications-commands.html) |
+| iosxr-clock-cst-half-hour-ipv6-ntp | clock | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/optical/ncs1014/configuration/guide/b-ncs1014-system-setup-guide-711x.pdf#page=32) |
+| iosxr-syslog-ipv6-mgmt-vrf | syslog | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-monitoring/b-ncs5500-system-monitoring-cli-reference.pdf#page=108) |
+| iosxr-ospf-nonbackbone-p2p-area | ospf-areas | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/routing/configuration/guide/b-routing-cg-asr9000-711x/implementing-ospf.html) |
+| iosxr-bfd-bundle-ether-ipv4-ietf | routing-bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=20) |
+| iosxr-bfd-bundle-ether-ipv6-ietf | routing-bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=20) |
+| iosxr-cdp-hundredgig | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/configuration-guide/system-management-configuration-guide-for-cisco-8000-series-routers-cisco-ios-xr-releases/cisco-discovery-protocol/enabling-cdp-sf.html) |
+| iosxr-cdp-port-selection | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-cdp-commands.html) |
+| iosxr-cdp-globally-off | cdp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-cdp-commands.html) |
+| iosxr-bfd-dual-stack-bundle-peer-1 | routing-bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9) |
+| iosxr-bfd-dual-stack-bundle-peer-2 | routing-bfd | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9) |
+| iosxr-rip-process-directional-policy | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
+| iosxr-rip-ethernet-policy-override | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
+| iosxr-rip-passive-policy-guard | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) |
 
 ## eos
 
@@ -1700,6 +1779,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-bmp-station-bestpath-override | bmp-station-bestpath-export | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-flowspec-mixed-family | flowspec | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bmp-lab-passive-keepalive | bmp-station | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-ospfv3-broadcast-baseline | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-point-to-point-fast-timers | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-broadcast-priority | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-point-to-point-wide-timers | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-broadcast-high-priority | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-ospfv3-ethernet-priority-alternate | ospfv3 | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
+| eos-rip-global-directional-maps | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-ethernet-directional-maps | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| eos-rip-per-interface-precedence | rip-and-ripng | Typed | [Source](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 
 ## sonic
 
@@ -2160,7 +2248,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-qos-cake-fq-policy | shaping-and-scheduling | Inspect only | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
 | vyos-qos-fair-queue-policy | shaping-and-scheduling | Inspect only | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/qos.xml.in) |
 | vyos-netflow-exporter | netflow-and-ipfix | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/flow-accounting.html) |
-| vyos-tftp-readonly-root | file-services | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html) |
+| vyos-tftp-readonly-root | file-services | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html) |
 | vyos-loopback-management-address | loopback | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/loopback.html) |
 | vyos-pim6-static-rp-groups | pim | Typed | [Source](https://docs.vyos.io/en/latest/configuration/protocols/pim6.html) |
 | vyos-multicast-static-rpf-next-hop | pim | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/multicast.html) |
@@ -2374,3 +2462,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ip6gretap-vrf-disable | ip6gretap-vrf-disable | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
 | vyos-gretap-explicit-mtu-bridge | gretap-explicit-mtu-bridge | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
 | vyos-geneve-vni-zero | geneve-vni-boundary | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i) |
+| vyos-ospfv3-ethernet-p2p-tuned | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-ethernet-broadcast-dr | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-ethernet-broadcast-no-dr | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-ethernet-passive-prefix | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-ethernet-custom-instance-mtu | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-loopback-passive | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
+| vyos-ospfv3-bfd-profile | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html#ospfv3-ipv6) |
+| vyos-ospfv3-mtu-ignore | ospfv3 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html#ospfv3-ipv6) |
+| vyos-tftp-vrf-ipv6-port | file-services | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html) |

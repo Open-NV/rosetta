@@ -10,6 +10,7 @@ from ipaddress import ip_interface
 from . import (
     aaa_servers,
     acl,
+    archive,
     bfd,
     bgp_controls,
     bgp_paths,
@@ -19,6 +20,7 @@ from . import (
     dhcp_relay,
     dhcpv6,
     dot1x,
+    eem,
     eigrp,
     encapsulation,
     eos_carrier,
@@ -27,6 +29,7 @@ from . import (
     ethernet,
     evpn,
     fhrp,
+    file_services,
     filter_native,
     icmp,
     irb,
@@ -64,6 +67,7 @@ from . import (
     vpn,
     vyos_bonding,
     vyos_bridge,
+    vyos_files,
     vyos_l2_tunnel,
     vyos_macsec,
     vyos_qinq,
@@ -117,6 +121,9 @@ class Projection:
     vlans: dict = field(default_factory=dict)
     wan: dict = field(default_factory=dict)
     overlay: dict = field(default_factory=dict)
+    archive_config: dict = field(default_factory=dict)
+    applets: dict = field(default_factory=dict)
+    file_config: dict = field(default_factory=dict)
     v3_processes: dict = field(default_factory=dict)
     eigrp_config: eigrp.Projection = field(default_factory=eigrp.Projection)
     isis_config: isis.Projection = field(init=False)
@@ -414,6 +421,12 @@ class Projection:
             for name, extension in extensions.items()
             if (value := extension.data()) is not None
         }
+        if self.archive_config:
+            device["config-archive"] = self.archive_config
+        if self.applets:
+            device["eem-applet"] = list(self.applets.values())
+        if self.file_config:
+            device["vyos-files" if self.platform == "vyos" else "file-services"] = self.file_config
         if chassis := self.eos_chassis_config.data():
             device["eos-chassis"] = chassis
         if protection := self.l2_protection.data():
@@ -596,6 +609,14 @@ class Projection:
     def cli(self, s):
         line = s.command
         os = self.platform
+        if (s.parents or (line,))[0] == "archive":
+            self.open_family = None
+            return archive.cli(os, self.archive_config, s)
+        if (s.parents or (line,))[0].startswith("event manager applet "):
+            self.open_family = None
+            return eem.cli(os, self.applets, s)
+        if not s.parents and file_services.cli(os, self.file_config, s):
+            return True
         if self.netconf_config.consume(s):
             return True
         xr = os == "iosxr"
@@ -683,7 +704,10 @@ class Projection:
         if len(s.parents) < 2:
             self.open_family = None
         if (s.parents or (line,))[0].startswith(("router ospfv3 ", "ipv6 router ospf ")):
-            return ospfv3.cli(os, self.v3_processes, s)
+            accepted = ospfv3.cli(os, self.v3_processes, s)
+            if accepted and os in ospfv3.IOS and line == "address-family ipv6 unicast":
+                self.open_family = s.parents
+            return accepted
         if (s.parents or (line,))[0].startswith("router ospf "):
             return ospf.cli(os, self.ospf_processes, s)
         if (
@@ -862,8 +886,11 @@ class Projection:
                 return True
             if eigrp.interface(os, cfg, line) or ospfv3.interface(os, cfg, line):
                 return True
-            if os in management.CDP and line in {"cdp enable", "no cdp enable"}:
-                assign(cfg, "cdp-enabled", line == "cdp enable")
+            if line in {"cdp", "no cdp", "cdp enable", "no cdp enable"} and os in management.CDP:
+                cdp_command = management.cdp_interface_command(os, interface_name)
+                if line.removeprefix("no ") != cdp_command:
+                    return False
+                assign(cfg, "cdp-enabled", line == cdp_command)
             elif os in {"ios", "iosxe", "iosxe_sdwan", "eos"} and (
                 lldp := re.fullmatch(r"(no )?lldp (transmit|receive)", line)
             ):
@@ -1148,6 +1175,8 @@ class Projection:
         return False
 
     def vyos(self, s):
+        if s.fields[:3] == ("set", "service", "tftp-server"):
+            return vyos_files.consume(self.file_config, s.fields)
         if self.dhcpv6_config.vyos(s.fields):
             return True
         if self.access.vyos(s):

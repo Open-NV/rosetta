@@ -1122,6 +1122,62 @@ This uses the cEdge-qualified `service ... evc ... vlan ... direction down` and 
 
 **Verification required**  Check the rendered Manager CLI template and running configuration. Verify the down MEP uses the intended service and VLAN, then validate remote MEP discovery and CFM alarms against a lab endpoint.
 
+### iosxe-sdwan-port-settings-fixed-speed
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Duplex and negotiation are inherited. Compare the remote setting before forcing a speed. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-duplex
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The port must support automatic duplex and its current negotiation setting must allow it. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-autoneg
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Confirm which speeds the physical endpoint advertises. The command leaves the existing speed and duplex untouched. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-speed-duplex
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+The module must support 10 Mbps full duplex. Negotiation is left unchanged. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-speed-autoneg
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Confirm that the module allows the combination. The current duplex setting must permit gigabit operation. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-duplex-autoneg
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Speed is inherited. Confirm the negotiated mode at both ends. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
+### iosxe-sdwan-port-settings-fixed-rj45
+
+**Port speed and duplex** · Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Match the opposite lab port before testing a fixed half-duplex link. Verify collision counters and restore the original settings. This example assumes a supported physical copper RJ45 port. Exclude SFP and SFP+ media.
+
+**Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on

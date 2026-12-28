@@ -18,7 +18,14 @@ RIGHT = (BASE / "iosxe.cfg").read_text()
 
 
 def test_real_input_and_both_round_trips_obey_independent_agreement():
-    assert RIGHT == (REPO / "lab/c8000v/rip.cfg").read_text()
+    captured = (REPO / "lab/c8000v/rip.cfg").read_text()
+    assert (
+        "".join(line for line in RIGHT.splitlines(True) if "RIP-LOCAL-BLOCK" not in line)
+        == captured
+    )
+    assert check_extranet(AGREEMENT, LEFT, captured).issues == (
+        "right-passive-port-filter-missing",
+    )
     assert check_extranet(AGREEMENT, LEFT, RIGHT).passed_agreement_checks
     for platform in ("ios", "iosxe"):
         data = json.loads(AGREEMENT)
@@ -42,6 +49,10 @@ ip prefix-list SEND-LOCAL seq 10 permit 10.20.2.0/24
 """
         + left
     )
+    assert (
+        "left-passive-port-filter-missing" in check_extranet(json.dumps(data), left, RIGHT).issues
+    )
+    left += " distribute-list prefix RIP-LOCAL-BLOCK in GigabitEthernet0/2\n"
     right = RIGHT.replace("192.0.2.2 255.255.255.252", "192.0.2.1 255.255.255.254")
     right = right.replace("198.51.100.0/24", "10.20.1.0/24")
     added = "ip prefix-list PARTNER-IN seq 20 permit 10.20.2.0/24\n"

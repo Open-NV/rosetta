@@ -59,6 +59,7 @@ def validate_interface_references(value):
                 key
                 in {
                     "interface",
+                    "ospfv3-link",
                     "transport",
                     "tloc-extension",
                     "bind",
@@ -140,8 +141,18 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
-    from . import vyos_qinq
+    from . import archive, eem, file_services, vyos_files, vyos_qinq
 
+    if "config-archive" in device:
+        archive.validate(device["config-archive"])
+    if "eem-applet" in device:
+        eem.validate(device["eem-applet"])
+    if "file-services" in device:
+        if "vyos-files" in device:
+            raise ConfigError("Incompatible file-service profiles")
+        file_services.validate(device["file-services"])
+    if "vyos-files" in device:
+        vyos_files.validate(device["vyos-files"])
     vyos_qinq.validate_device(device)
     if management_apis := device.get("management-apis"):
         from . import netconf
@@ -574,12 +585,25 @@ def validate(candidate):
         ospfv3.validate(process)
     for row in device.get("interfaces", {}).get("interface", []):
         link = row["config"].get("ospfv3", {})
-        process = v3_processes.get(link.get("process"))
+        if not link:
+            continue
+        pid = ospfv3.referenced_process(link)
+        process = v3_processes.get(pid)
         if process and (
             process["profile"] != link["profile"]
             or (
-                process["profile"] == "iosxe"
-                and (process["syntax"] == "router-ospfv3") != bool(link.get("explicit-ipv6"))
+                process["profile"] in ospfv3.IOS
+                and (
+                    (
+                        "process" in link
+                        and (process["syntax"] == "router-ospfv3")
+                        != bool(link.get("explicit-ipv6"))
+                    )
+                    or (
+                        process["syntax"] == "ipv6-router"
+                        and any(row["scope"] == "ipv6" for row in link.get("ospfv3-options", []))
+                    )
+                )
             )
         ):
             raise ConfigError("OSPFv3 process and interface dialects do not agree")
@@ -861,6 +885,11 @@ KEYS = {
     "ospfv3-process": ("id",),
     "ospfv3-range": ("area", "prefix"),
     "ospfv3-link": ("name",),
+    "ospfv3-options": ("scope",),
+    "tftp-listener": ("address",),
+    "eem-applet": ("name",),
+    "nxos-ssh-vrf-source": ("vrf",),
+    "eem-notification": ("label",),
     "eigrp-process": ("id",),
     "isis-process": ("id",),
     "eigrp-family": ("family", "vrf"),
@@ -1016,8 +1045,41 @@ def merge(candidate, running):
             )
         if member == "igp-redistribution" and old != new:
             raise ConfigError("Review changes to IGP redistribution separately")
-        if member == "ospfv3" and old.get("profile") != new.get("profile"):
-            raise ConfigError("Cannot merge different OSPFv3 interface profiles")
+        if member in {"nxos-ssh-source-interface", "nxos-ssh-vrf-source"} and old != new:
+            raise ConfigError("Review SSH client source changes separately")
+        if member == "config-archive" and old != new:
+            raise ConfigError("Review configuration history changes separately")
+        if member == "route-policy" and isinstance(old, list):
+            before = {item["name"]: item.get("drop-all") for item in old}
+            if any(
+                item["name"] in before and item.get("drop-all") != before[item["name"]]
+                for item in new
+            ):
+                raise ConfigError(
+                    "Review a change to unconditional route-policy disposition separately"
+                )
+        if member == "eem-applet":
+            existing = {item["name"]: item for item in old}
+            if any(item["name"] in existing and item != existing[item["name"]] for item in new):
+                raise ConfigError("Review changes to an EEM applet as a complete unit")
+        if member in {"file-services", "vyos-files"} and old != new:
+            raise ConfigError("Review file-service state and listener changes separately")
+        if member == "ospfv3":
+            from .ospfv3 import referenced_process
+
+            before, after = referenced_process(old), referenced_process(new)
+            if (
+                old["profile"] != new["profile"]
+                or (before and after and before != after)
+                or (
+                    "process" in old
+                    and "process" in new
+                    and old.get("explicit-ipv6") != new.get("explicit-ipv6")
+                )
+            ):
+                raise ConfigError(
+                    "Review OSPFv3 interface profile, syntax or process changes separately"
+                )
         if member in {"ospfv3-process", "eigrp-process"}:
             modes = {r["id"]: (r["profile"], r["syntax"]) for r in old}
             if any(r["id"] in modes and modes[r["id"]] != (r["profile"], r["syntax"]) for r in new):

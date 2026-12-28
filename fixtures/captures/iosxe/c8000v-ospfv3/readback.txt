@@ -1,0 +1,57 @@
+Synthetic IOS XE OSPFv3 candidate:
+ipv6 unicast-routing
+ipv6 router ospf 201
+router-id 192.0.2.201
+interface GigabitEthernet1
+ipv6 address 2001:db8:8000:2::201/64
+ipv6 ospf 201 area 0
+ipv6 ospf hello-interval 5
+ipv6 ospf dead-interval 20
+ipv6 ospf retransmit-interval 6
+ipv6 ospf transmit-delay 2
+ipv6 ospf priority 0
+ipv6 ospf cost 35
+ipv6 ospf network point-to-point
+router ospfv3 203
+router-id 192.0.2.203
+address-family ipv6 unicast
+exit-address-family
+interface GigabitEthernet2
+ipv6 address 2001:db8:8000:3::203/64
+ospfv3 203 ipv6 area 0
+ospfv3 203 hello-interval 7
+ospfv3 203 dead-interval 28
+ospfv3 203 retransmit-interval 8
+ospfv3 203 transmit-delay 3
+ospfv3 203 priority 0
+ospfv3 203 cost 47
+ospfv3 203 network point-to-point
+Pre-configuration readback: target processes and interface attachments absent
+Allowlisted OSPFv3 lines matched in final running-config:
+global	ipv6 unicast-routing
+interface-classic	interface GigabitEthernet1
+interface-classic	 ipv6 address 2001:DB8:8000:2::201/64
+interface-classic	 ipv6 ospf 201 area 0
+interface-classic	 ipv6 ospf network point-to-point
+interface-classic	 ipv6 ospf hello-interval 5
+interface-classic	 ipv6 ospf dead-interval 20
+interface-classic	 ipv6 ospf priority 0
+interface-classic	 ipv6 ospf retransmit-interval 6
+interface-classic	 ipv6 ospf transmit-delay 2
+interface-classic	 ipv6 ospf cost 35
+interface-modern	interface GigabitEthernet2
+interface-modern	 ipv6 address 2001:DB8:8000:3::203/64
+interface-modern	 ospfv3 203 network point-to-point
+interface-modern	 ospfv3 203 hello-interval 7
+interface-modern	 ospfv3 203 dead-interval 28
+interface-modern	 ospfv3 203 priority 0
+interface-modern	 ospfv3 203 retransmit-interval 8
+interface-modern	 ospfv3 203 transmit-delay 3
+interface-modern	 ospfv3 203 cost 47
+interface-modern	 ospfv3 203 ipv6 area 0
+router-modern	router ospfv3 203
+router-modern	 router-id 192.0.2.203
+router-modern	 address-family ipv6 unicast
+router-modern	 exit-address-family
+router-classic	ipv6 router ospf 201
+router-classic	 router-id 192.0.2.201

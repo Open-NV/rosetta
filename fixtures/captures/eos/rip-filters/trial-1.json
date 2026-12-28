@@ -1,0 +1,475 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-rip-filters-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "isolated-ethernet1",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   description EOS-RIP-FILTER-LAB",
+        "   no switchport",
+        "   ip address 192.0.2.1/30",
+        "   shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "description EOS-RIP-FILTER-LAB",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   description EOS-RIP-FILTER-LAB",
+        "   shutdown",
+        "   no switchport",
+        "   ip address 192.0.2.1/30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-rip-g-in",
+      "expected_readback": [
+        "ip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-G-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-G-IN"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-RIP-G-IN permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match ip address prefix-list EOS-RIP-G-IN",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-G-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-G-IN"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-rip-g-out",
+      "expected_readback": [
+        "ip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-G-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-G-OUT"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-RIP-G-OUT permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match ip address prefix-list EOS-RIP-G-OUT",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-G-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-G-OUT"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-rip-i-in",
+      "expected_readback": [
+        "ip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-I-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-I-IN"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-RIP-I-IN permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match ip address prefix-list EOS-RIP-I-IN",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-I-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-I-IN"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "eos-rip-i-out",
+      "expected_readback": [
+        "ip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-I-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-I-OUT"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "route-map EOS-RIP-I-OUT permit 10",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "match ip address prefix-list EOS-RIP-I-OUT",
+          "mode": "route-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-I-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-I-OUT"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "global-in",
+      "expected_readback": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-G-IN"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "distribute-list in route-map EOS-RIP-G-IN",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-G-IN"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "global-out",
+      "expected_readback": [
+        "router rip",
+        "   distribute-list out route-map EOS-RIP-G-OUT"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "distribute-list out route-map EOS-RIP-G-OUT",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router rip",
+        "   distribute-list out route-map EOS-RIP-G-OUT"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ethernet-in",
+      "expected_readback": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-I-IN Ethernet1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "distribute-list in route-map EOS-RIP-I-IN Ethernet1",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-I-IN Ethernet1"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "ethernet-out-literal",
+      "expected_readback": [
+        "router rip",
+        "   distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1",
+          "mode": "rip",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router rip"
+      ],
+      "missing": [
+        "   distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T17:29:01.542628+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "d0d00e713068e32f819996ca7a9787b575147a979cab5c03199874ff4e8b16df",
+  "authentication_tested": false,
+  "candidate_sha256": "658ec01323983b33114a04d6e4c045fe2d7b2a2516eaea0b82b90078161f27ec",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "independent_router_interoperability_tested": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "observations": {
+    "accepted_route_via_partner": true,
+    "both_passive_routes_selected_before_guard": true,
+    "both_passive_routes_withdrawn_before_guard": true,
+    "denied_import_absent_in_samples": true,
+    "guarded_absence_samples_per_port": 12,
+    "guarded_announcements_per_port": 4,
+    "namespace_deleted": true,
+    "permitted_export_received": true,
+    "unexpected_exports_absent_in_observed_updates": true,
+    "withdrawn_route_removed": true
+  },
+  "observed_utc": "2026-12-28T17:46:56.299686+00:00",
+  "packet_forwarding_tested": false,
+  "readback_statements": 30,
+  "reason": null,
+  "schema": "opennv-vyos-ripv2-passive-guard/v1",
+  "status": "pass",
+  "topology": "Isolated Ethernet pairs eth0/eth1, eth2/eth4 and eth3/eth5 in one guest"
+}

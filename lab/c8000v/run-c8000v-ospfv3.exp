@@ -1,0 +1,287 @@
+# Isolated classic and process-scoped OSPFv3 native configuration readback.
+proc ospfv3_status {value} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-ospfv3-status.txt]
+    set handle [open "$path.part" w]
+    puts $handle $value
+    close $handle
+    file rename -force -- "$path.part" $path
+}
+
+proc ospfv3_mismatch {reason} {
+    ospfv3_status "readback-mismatch $reason"
+    puts stderr "C8000V stage: OSPFv3 readback mismatch: $reason"
+    exit 1
+}
+
+proc ospfv3_norm {line} {
+    regsub -all {[ \t]+} [string trim $line] { } normalized
+    return [string tolower $normalized]
+}
+
+proc ospfv3_pair_key {block line} {
+    return "$block\t[ospfv3_norm $line]"
+}
+
+proc ospfv3_line {raw} {
+    global ospfv3_phase ospfv3_block ospfv3_lines ospfv3_seen ospfv3_expected_pairs ospfv3_expected_keys
+    global ospfv3_open ospfv3_end ospfv3_ports
+    if {[catch {full_clean_line $raw} line]} { ospfv3_mismatch "control-sequence" }
+    if {$line eq ""} { return }
+    if {$ospfv3_end || [regexp -nocase {^banner[ \t]} $line]} {
+        ospfv3_mismatch "unexpected-framing"
+    }
+    if {[regexp {^Current configuration *: [0-9]+ bytes} $line]} { incr ospfv3_open; return }
+    if {$line eq "show running-config" || [regexp {^ROSETTA-C8000V#[ \t]*show running-config$} $line]} { return }
+    if {[regexp -nocase {(% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key)} $line]} {
+        ospfv3_mismatch "cli-error-or-pagination"
+    }
+    if {$line eq "!"} { set ospfv3_block ""; return }
+    if {$line eq "end"} { incr ospfv3_end; set ospfv3_block ""; return }
+    if {$line eq "ipv6 unicast-routing"} {
+        set ospfv3_block ""
+        if {$ospfv3_phase eq "pre"} { ospfv3_mismatch "baseline-routing-enabled" }
+        if {$line in $ospfv3_seen} { ospfv3_mismatch "duplicate-routing-enable" }
+        lappend ospfv3_seen $line
+        lappend ospfv3_lines [list global $line]
+        return
+    }
+    if {[string index $line 0] in {" " "\t"}} {
+        if {$ospfv3_block eq "router-classic" || $ospfv3_block eq "router-modern"} {
+            if {$line eq " !"} { return }
+            if {$ospfv3_phase eq "post"} {
+                set key [ospfv3_pair_key $ospfv3_block $line]
+                if {$key ni $ospfv3_expected_keys || $key in $ospfv3_seen} {
+                    ospfv3_mismatch "unexpected-or-duplicate-process-child"
+                }
+                lappend ospfv3_seen $key
+            } elseif {$line ne " !"} {
+                ospfv3_mismatch "baseline-target-process-present"
+            }
+            lappend ospfv3_lines [list $ospfv3_block $line]
+            return
+        }
+        if {$ospfv3_block eq "interface-classic" || $ospfv3_block eq "interface-modern"} {
+            if {[regexp {^( ipv6 address | ipv6 ospf | ospfv3 )} $line]} {
+                if {$ospfv3_phase eq "pre"} { ospfv3_mismatch "baseline-target-interface-present" }
+                set key [ospfv3_pair_key $ospfv3_block $line]
+                if {$key ni $ospfv3_expected_keys || $key in $ospfv3_seen} {
+                    ospfv3_mismatch "unexpected-or-duplicate-interface-child"
+                }
+                lappend ospfv3_seen $key
+                lappend ospfv3_lines [list $ospfv3_block $line]
+            }
+        }
+        return
+    }
+    if {$line eq "ipv6 router ospf 201"} {
+        if {$ospfv3_phase eq "pre"} { ospfv3_mismatch "baseline-target-process-present" }
+        if {$line in $ospfv3_seen} { ospfv3_mismatch "duplicate-target-process" }
+        lappend ospfv3_seen $line
+        lappend ospfv3_lines [list router-classic $line]
+        set ospfv3_block "router-classic"
+    } elseif {$line eq "router ospfv3 203"} {
+        if {$ospfv3_phase eq "pre"} { ospfv3_mismatch "baseline-target-process-present" }
+        if {$line in $ospfv3_seen} { ospfv3_mismatch "duplicate-target-process" }
+        lappend ospfv3_seen $line
+        lappend ospfv3_lines [list router-modern $line]
+        set ospfv3_block "router-modern"
+    } elseif {$line eq "interface GigabitEthernet1"} {
+        lappend ospfv3_ports 1
+        set ospfv3_block "interface-classic"
+        if {$ospfv3_phase eq "post"} { lappend ospfv3_lines [list interface-classic $line] }
+    } elseif {$line eq "interface GigabitEthernet2"} {
+        lappend ospfv3_ports 2
+        set ospfv3_block "interface-modern"
+        if {$ospfv3_phase eq "post"} { lappend ospfv3_lines [list interface-modern $line] }
+    } else {
+        set ospfv3_block ""
+    }
+}
+
+proc ospfv3_stream {phase} {
+    global readback_timeout_seconds timeout sent_commands capture terms_prompt_pattern
+    global ospfv3_phase ospfv3_block ospfv3_lines ospfv3_seen ospfv3_expected_pairs ospfv3_expected_keys
+    global ospfv3_open ospfv3_end ospfv3_ports
+    set ospfv3_open 0
+    set ospfv3_end 0
+    set ospfv3_ports {}
+    set ospfv3_phase $phase
+    set ospfv3_block ""
+    set ospfv3_lines {}
+    set ospfv3_seen {}
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable pagination for OSPFv3 $phase readback"
+    set_stage_timeout "OSPFv3 $phase readback" $readback_timeout_seconds "streaming target-only projection"
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -re {([^\r\n]*)[\r\n]+} {
+            ospfv3_line $expect_out(1,string)
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} { }
+        timeout { puts stderr "C8000V stage: timed out during OSPFv3 $phase readback"; exit 124 }
+        eof { qemu_failure "OSPFv3 $phase readback" }
+    }
+    if {$ospfv3_open != 1 || $ospfv3_end != 1 || [lsort $ospfv3_ports] ne "1 2"} {
+        ospfv3_mismatch "incomplete-target-block"
+    }
+    if {$phase eq "pre"} {
+        foreach row $ospfv3_lines {
+            lassign $row block line
+            if {$block eq "router-classic" || $block eq "router-modern"} {
+                ospfv3_mismatch "baseline-target-process-present"
+            }
+        }
+        return
+    }
+    # A diagnostic mask contains no console text. Bit N belongs to the
+    # Nth line of ospfv3.cfg, and requires an exact match within its parent.
+    set observed {}
+    foreach row $ospfv3_lines {
+        lappend observed [ospfv3_pair_key {*}$row]
+    }
+    set mask ""
+    foreach key $ospfv3_expected_keys {
+        append mask [expr {$key in $observed ? "1" : "0"}]
+    }
+    puts stderr "C8000V stage: OSPFv3 scoped matches $mask"
+    return [expr {[lsort $observed] eq [lsort $ospfv3_expected_keys]}]
+}
+
+proc ospfv3_command {command prompt index} {
+    global terms_prompt_pattern command_timeout_seconds timeout ospfv3_commands
+    set_stage_timeout "OSPFv3 command" $command_timeout_seconds "allowlisted command $index"
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern {
+            puts stderr "Stopped at an explicit license or terms response prompt without accepting it."
+            exit 2
+        }
+        -nocase -re {% invalid input} { ospfv3_status "rejected $index invalid-input"; exit 1 }
+        -nocase -re {% incomplete command} { ospfv3_status "rejected $index incomplete-command"; exit 1 }
+        -nocase -re {% ambiguous command} { ospfv3_status "rejected $index ambiguous-command"; exit 1 }
+        -nocase -re {% error|unknown command} { ospfv3_status "rejected $index command-error"; exit 1 }
+        -re $prompt {}
+        timeout { ospfv3_status "timeout $index"; puts stderr "C8000V stage: timed out during OSPFv3 command $index"; exit 124 }
+        eof { qemu_failure "OSPFv3 command" }
+    }
+    puts stderr "C8000V stage: confirmed OSPFv3 command $index"
+    if {$command ne "exit" && $command ne "end"} { lappend ospfv3_commands $command }
+}
+
+proc ospfv3_readback {} {
+    global capture ospfv3_expected_pairs ospfv3_commands ospfv3_expected_keys ospfv3_lines
+    set ospfv3_expected_keys {}
+    set ospfv3_expected_pairs {
+        {global "ipv6 unicast-routing"}
+        {router-classic "ipv6 router ospf 201"}
+        {router-classic " router-id 192.0.2.201"}
+        {interface-classic "interface GigabitEthernet1"}
+        {interface-classic " ipv6 address 2001:db8:8000:2::201/64"}
+        {interface-classic " ipv6 ospf 201 area 0"}
+        {interface-classic " ipv6 ospf hello-interval 5"}
+        {interface-classic " ipv6 ospf dead-interval 20"}
+        {interface-classic " ipv6 ospf retransmit-interval 6"}
+        {interface-classic " ipv6 ospf transmit-delay 2"}
+        {interface-classic " ipv6 ospf priority 0"}
+        {interface-classic " ipv6 ospf cost 35"}
+        {interface-classic " ipv6 ospf network point-to-point"}
+        {router-modern "router ospfv3 203"}
+        {router-modern " router-id 192.0.2.203"}
+        {router-modern " address-family ipv6 unicast"}
+        {router-modern " exit-address-family"}
+        {interface-modern "interface GigabitEthernet2"}
+        {interface-modern " ipv6 address 2001:db8:8000:3::203/64"}
+        {interface-modern " ospfv3 203 ipv6 area 0"}
+        {interface-modern " ospfv3 203 hello-interval 7"}
+        {interface-modern " ospfv3 203 dead-interval 28"}
+        {interface-modern " ospfv3 203 retransmit-interval 8"}
+        {interface-modern " ospfv3 203 transmit-delay 3"}
+        {interface-modern " ospfv3 203 priority 0"}
+        {interface-modern " ospfv3 203 cost 47"}
+        {interface-modern " ospfv3 203 network point-to-point"}
+    }
+    foreach row $ospfv3_expected_pairs { lappend ospfv3_expected_keys [ospfv3_pair_key [lindex $row 0] [lindex $row 1]] }
+    set ospfv3_commands {}
+    set fixed [read [set handle [open [file join [file dirname [info script]] ospfv3.cfg] r]] 4097]
+    close $handle
+    if {[string trimright $fixed "\n"] ne [join {
+        "ipv6 unicast-routing" "ipv6 router ospf 201" "router-id 192.0.2.201" "interface GigabitEthernet1"
+        "ipv6 address 2001:db8:8000:2::201/64" "ipv6 ospf 201 area 0"
+        "ipv6 ospf hello-interval 5" "ipv6 ospf dead-interval 20"
+        "ipv6 ospf retransmit-interval 6" "ipv6 ospf transmit-delay 2"
+        "ipv6 ospf priority 0" "ipv6 ospf cost 35" "ipv6 ospf network point-to-point"
+        "router ospfv3 203" "router-id 192.0.2.203" "address-family ipv6 unicast"
+        "exit-address-family" "interface GigabitEthernet2" "ipv6 address 2001:db8:8000:3::203/64"
+        "ospfv3 203 ipv6 area 0" "ospfv3 203 hello-interval 7"
+        "ospfv3 203 dead-interval 28" "ospfv3 203 retransmit-interval 8"
+        "ospfv3 203 transmit-delay 3" "ospfv3 203 priority 0"
+        "ospfv3 203 cost 47" "ospfv3 203 network point-to-point"
+    } "\n"]} {
+        ospfv3_status "readback-mismatch candidate-not-fixed"
+        exit 1
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "leave shared setup before OSPFv3 baseline"
+    ospfv3_stream pre
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "enter configuration after OSPFv3 baseline"
+
+    ospfv3_command "ipv6 unicast-routing" {ROSETTA-C8000V\(config\)# *$} 1
+    ospfv3_command "ipv6 router ospf 201" {ROSETTA-C8000V\(config-(rtr|router)\)# *$} 2
+    ospfv3_command "router-id 192.0.2.201" {ROSETTA-C8000V\(config-(rtr|router)\)# *$} 3
+    ospfv3_command "exit" {ROSETTA-C8000V\(config\)# *$} 4
+    ospfv3_command "interface GigabitEthernet1" {ROSETTA-C8000V\(config-if\)# *$} 5
+    set idx 5
+    foreach pair {
+        {ipv6 address 2001:db8:8000:2::201/64}
+        {ipv6 ospf 201 area 0}
+        {ipv6 ospf hello-interval 5}
+        {ipv6 ospf dead-interval 20}
+        {ipv6 ospf retransmit-interval 6}
+        {ipv6 ospf transmit-delay 2}
+        {ipv6 ospf priority 0}
+        {ipv6 ospf cost 35}
+        {ipv6 ospf network point-to-point}
+    } { incr idx; ospfv3_command $pair {ROSETTA-C8000V\(config-if\)# *$} $idx }
+    ospfv3_command "exit" {ROSETTA-C8000V\(config\)# *$} 15
+    ospfv3_command "router ospfv3 203" {ROSETTA-C8000V\(config-(router|rtr)\)# *$} 16
+    ospfv3_command "router-id 192.0.2.203" {ROSETTA-C8000V\(config-(router|rtr)\)# *$} 17
+    ospfv3_command "address-family ipv6 unicast" {ROSETTA-C8000V\(config-(router|rtr)-af\)# *$} 18
+    ospfv3_command "exit-address-family" {ROSETTA-C8000V\(config-(router|rtr)\)# *$} 19
+    ospfv3_command "exit" {ROSETTA-C8000V\(config\)# *$} 20
+    ospfv3_command "interface GigabitEthernet2" {ROSETTA-C8000V\(config-if\)# *$} 21
+    set idx 21
+    foreach pair {
+        {ipv6 address 2001:db8:8000:3::203/64}
+        {ospfv3 203 ipv6 area 0}
+        {ospfv3 203 hello-interval 7}
+        {ospfv3 203 dead-interval 28}
+        {ospfv3 203 retransmit-interval 8}
+        {ospfv3 203 transmit-delay 3}
+        {ospfv3 203 priority 0}
+        {ospfv3 203 cost 47}
+        {ospfv3 203 network point-to-point}
+    } { incr idx; ospfv3_command $pair {ROSETTA-C8000V\(config-if\)# *$} $idx }
+    ospfv3_command "end" {ROSETTA-C8000V# *$} 31
+    if {![ospfv3_stream post]} {
+        # Repeat the entire query once, without sending configuration again.
+        # Never combine partial snapshots to satisfy a readback.
+        if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+            after 15000
+        }
+        if {![ospfv3_stream post]} { ospfv3_mismatch "incomplete-target-block" }
+    }
+
+    set handle [open $capture w]
+    puts $handle "Synthetic IOS XE OSPFv3 candidate:"
+    foreach command $ospfv3_commands { puts $handle $command }
+    puts $handle "Pre-configuration readback: target processes and interface attachments absent"
+    puts $handle "Allowlisted OSPFv3 lines matched in final running-config:"
+    foreach row $ospfv3_lines { puts $handle "[lindex $row 0]\t[lindex $row 1]" }
+    close $handle
+    ospfv3_status complete
+    puts stderr "C8000V stage: classic and process-scoped OSPFv3 projection matched"
+}

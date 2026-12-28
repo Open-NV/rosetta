@@ -52,7 +52,7 @@ def test_inventory_excludes_legacy_media_and_preserves_rip_and_ethernet():
 @pytest.mark.parametrize(
     "collection",
     [path for path in sorted(FIXTURES.iterdir()) if path.is_dir() and not path.name.startswith(".")]
-    + [BASE / "lab", BASE / "docs/examples"],
+    + [BASE / "examples", BASE / "lab", BASE / "docs/examples"],
     ids=lambda path: path.relative_to(BASE).as_posix(),
 )
 def test_active_native_and_regression_examples_are_in_scope(collection):

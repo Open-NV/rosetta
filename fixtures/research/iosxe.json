@@ -2189,5 +2189,145 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_bgp-flow-specification-client.html",
     "assumption": "Autonomous IOS XE only. Unicast and FlowSpec use the same peer. Confirm release support, controller policy and hardware behavior before activation.",
     "native": "router bgp 64523\n neighbor 192.0.2.53 remote-as 64524\n address-family ipv4 unicast\n  neighbor 192.0.2.53 activate\n exit-address-family\n address-family ipv4 flowspec\n  neighbor 192.0.2.53 activate\n exit-address-family\n"
+  },
+  {
+    "id": "iosxe-ospfv3-classic-ethernet-attachment",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html",
+    "assumption": "Autonomous IOS XE using the classic `ipv6 router ospf` and `ipv6 ospf <pid> area` dialect. On Ethernet, IPv6 must be enabled. Both neighbors need matching timers and area.",
+    "native": "ipv6 router ospf 10\n router-id 198.51.100.10\n!\ninterface GigabitEthernet0/0/0\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 10 area 0\n ipv6 ospf network point-to-point\n ipv6 ospf cost 35\n ipv6 ospf hello-interval 5\n ipv6 ospf dead-interval 20\n"
+  },
+  {
+    "id": "iosxe-ospfv3-af-p2p-cost-timers",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Autonomous IOS XE explicit OSPFv3 IPv6 address-family attachment. PID-qualified interface settings select process 25. The network and timer settings must match the peer.",
+    "native": "router ospfv3 25\n router-id 198.51.100.25\n!\ninterface GigabitEthernet0/0/1\n ipv6 address 2001:db8:ee::1/64\n ospfv3 25 ipv6 area 0\n ospfv3 25 network point-to-point\n ospfv3 25 cost 25\n ospfv3 25 hello-interval 5\n ospfv3 25 dead-interval 20\n"
+  },
+  {
+    "id": "iosxe-ospfv3-af-broadcast-priority",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "Autonomous IOS XE explicit IPv6 AF and broadcast interface. Priority 80 is meaningful on this multiaccess link. It is not intended for point-to-point links.",
+    "native": "router ospfv3 30\n router-id 198.51.100.30\n!\ninterface GigabitEthernet0/0/2\n ipv6 address 2001:db8:ee::1/64\n ospfv3 30 ipv6 area 0.0.0.30\n ospfv3 30 network broadcast\n ospfv3 30 priority 80\n ospfv3 30 hello-interval 10\n ospfv3 30 dead-interval 40\n"
+  },
+  {
+    "id": "iosxe-ospfv3-af-retransmit-transmit-delay",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "The autonomous IOS XE reference documents process-qualified retransmit and transmit-delay in seconds. Retransmit is selected conservatively for a high-latency Ethernet link.",
+    "native": "router ospfv3 40\n router-id 198.51.100.40\n!\ninterface GigabitEthernet0/1/0\n ipv6 address 2001:db8:ee::1/64\n ospfv3 40 ipv6 area 0\n ospfv3 40 network point-to-point\n ospfv3 40 retransmit-interval 8\n ospfv3 40 transmit-delay 3\n"
+  },
+  {
+    "id": "iosxe-ospfv3-classic-process-override",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "The process-qualified command overrides the corresponding IPv6 interface timer on releases supporting both forms. Confirm whether the image retains the lower-priority setting.",
+    "native": "ipv6 router ospf 45\n router-id 192.0.2.45\ninterface GigabitEthernet0/1\n ipv6 address 2001:db8:45::1/64\n ipv6 ospf 45 area 0\n ipv6 ospf retransmit-interval 9\n ospfv3 45 retransmit-interval 6\n"
+  },
+  {
+    "id": "iosxe-ospfv3-inherited-all-instances",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "An unqualified timer applies across interface instances. Verify that the specific process override wins on the selected release.",
+    "native": "router ospfv3 93\n router-id 192.0.2.93\n address-family ipv6 unicast\n exit-address-family\n!\ninterface GigabitEthernet0/2\n ipv6 address 2001:db8:93::1/64\n ospfv3 93 ipv6 area 0\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 93 hello-interval 3\n ospfv3 93 dead-interval 12\n"
+  },
+  {
+    "id": "iosxe-ospfv3-ipv6-process-overrides",
+    "feature": "ospfv3",
+    "source": "https://github.com/YangModels/yang/blob/2827d0dae8946b7e3248cd4fc1db63e672229215/vendor/cisco/xe/17151/Cisco-IOS-XE-ospfv3.yang",
+    "assumption": "IOS XE 17.15.1 native YANG has separate interface, process and process IPv6 nodes. This synthetic rendering assumes the CLI exposes all three and needs device confirmation.",
+    "native": "router ospfv3 88\n router-id 192.0.2.88\n address-family ipv6 unicast\n exit-address-family\n!\ninterface GigabitEthernet2\n ipv6 address 2001:db8:88::1/64\n ospfv3 88 ipv6 area 0\n ospfv3 priority 10\n ospfv3 88 priority 50\n ospfv3 88 ipv6 priority 0\n ospfv3 88 ipv6 hello-interval 5\n ospfv3 88 ipv6 dead-interval 22\n"
+  },
+  {
+    "id": "iosxe-file-services-scp-enable",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-usr-ssh-sec-copy-0.html",
+    "assumption": "Autonomous IOS XE SCP server toggle. SSH must work and AAA EXEC authorization must be configured. Cisco documents privilege level 15 for local accounts. Credentials are intentionally absent.",
+    "native": "ip scp server enable\n"
+  },
+  {
+    "id": "iosxe-eem-notice-routed-port",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-ROUTED-PORT\n event syslog pattern \"LINEPROTO-5-UPDOWN\" occurs 4\n action 1.0 syslog msg \"Inspect the routed Ethernet uplink\"\n"
+  },
+  {
+    "id": "iosxe-eem-notice-high-watermark",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-HIGH-WATERMARK\n event syslog pattern \"LAB-QUEUE-HIGH\"\n action 1.0 syslog priority warnings msg \"Check the interface counters\"\n"
+  },
+  {
+    "id": "iosxe-eem-notice-process-change",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-PROCESS-CHANGE\n event syslog pattern \"LAB-ROUTING-STATE\" occurs 2\n action 1.0 syslog priority notifications msg \"Review local routing state\"\n"
+  },
+  {
+    "id": "iosxe-archive-bootflash-periodic",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html",
+    "assumption": "Autonomous IOS XE 17 router with writable bootflash storage. Retains seven local checkpoints and schedules a daily archive. No copy, archive-config, replacement, or rollback command is included.",
+    "native": "archive\n path bootflash:LAB-DAILY\n maximum 7\n time-period 1440\n"
+  },
+  {
+    "id": "iosxe-archive-flash-write-trigger",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html",
+    "assumption": "Autonomous IOS XE 17 platform with writable local flash storage. Creates an archive checkpoint when configuration is written and retains eight versions. Filesystem capacity and availability are platform-specific.",
+    "native": "archive\n path flash:/rosetta/config-$h-$t\n maximum 8\n write-memory\n"
+  },
+  {
+    "id": "iosxe-archive-change-log-secure",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-logger-0.html",
+    "assumption": "Autonomous IOS XE 17 configuration change logger. Enables local logging and suppresses password information in log records. No remote syslog notification is configured.",
+    "native": "archive\n log config\n  logging enable\n  hidekeys\n"
+  },
+  {
+    "id": "iosxe-archive-combined-local-policy",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-versioning.html",
+    "assumption": "Autonomous IOS XE 17 router with writable local bootflash. Retains five versions, archives every eight hours and when configuration is written, and enables password-suppressed local change logging.",
+    "native": "archive\n path bootflash:rosetta/ops\n maximum 5\n time-period 480\n write-memory\n log config\n  logging enable\n  hidekeys\n"
+  },
+  {
+    "id": "iosxe-radius-endpoint-default-ports",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18 Catalyst 9300 named RADIUS endpoint syntax. Documentation-only address. No shared key or AAA method list is represented. This does not claim Catalyst SD-WAN controller-mode coverage.",
+    "native": "radius server XE-RAD-A\n address ipv4 198.51.100.61\n!\n"
+  },
+  {
+    "id": "iosxe-radius-endpoint-auth-accounting-ports",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18 Catalyst 9300 named RADIUS endpoint with explicit UDP authentication and accounting ports. Documentation-only address. No shared key, method list, reachability, or server behavior is represented.",
+    "native": "radius server XE-RAD-B\n address ipv4 198.51.100.62 auth-port 1812 acct-port 1813\n!\n"
+  },
+  {
+    "id": "iosxe-radius-endpoint-auth-port-only",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_radius.html",
+    "assumption": "Autonomous Cisco IOS XE 17.18 Catalyst 9300 named RADIUS endpoint with an explicit authentication port and omitted accounting port. This is endpoint configuration only. No authentication method or secret is configured.",
+    "native": "radius server XE-RAD-C\n address ipv4 198.51.100.63 auth-port 1912\n!\n"
+  },
+  {
+    "id": "iosxe-radius-group-one-named-member",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/radius/radius-configuration-guide/radius.html",
+    "assumption": "Cisco IOS XE 17 Catalyst RADIUS guide named server endpoint and `server name` group-member form. The example is autonomous IOS XE only. No shared key, method list, controller-mode claim, or authentication use is included.",
+    "native": "radius server XE-GROUP-A\n address ipv4 198.51.100.71 auth-port 1812 acct-port 1813\n!\naaa group server radius XE-AUTH-GROUP\n server name XE-GROUP-A\n"
+  },
+  {
+    "id": "iosxe-radius-group-two-named-members-ordered",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/radius/radius-configuration-guide/radius.html",
+    "assumption": "Cisco IOS XE 17 Catalyst RADIUS guide named endpoints referenced by explicit `server name` group members. The group keeps authored member order. Autonomous IOS XE only. No secret, method list, or authentication use is configured.",
+    "native": "radius server XE-GROUP-B\n address ipv4 198.51.100.72 auth-port 1812 acct-port 1813\n!\nradius server XE-GROUP-C\n address ipv4 198.51.100.73 auth-port 1912 acct-port 1913\n!\naaa group server radius XE-ORDERED-GROUP\n server name XE-GROUP-C\n server name XE-GROUP-B\n"
   }
 ]

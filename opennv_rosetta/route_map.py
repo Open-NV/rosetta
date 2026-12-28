@@ -87,6 +87,8 @@ def validate_maps(policy):
             if len(set(MATCH.values()).intersection(row)) > 1:
                 raise ConfigError("Combining match families is outside this profile")
     for row in policy.get("route-policy", []):
+        if "drop-all" in row and (row["drop-all"] is not True or set(row) != {"name", "drop-all"}):
+            raise ConfigError("An unconditional drop cannot carry actions or match conditions")
         if "add-community" in row:
             community(row["add-community"])
 
@@ -116,6 +118,9 @@ class RouteMaps:
         if self.phase == "start" and (m := re.fullmatch(r"if destination in (\S+) then", cmd)):
             row["prefix-set-ref"] = m[1]
             self.phase = "actions"
+        elif self.phase == "start" and cmd == "drop":
+            row["drop-all"] = True
+            self.phase = "end-policy"
         elif self.phase in {"start", "actions"} and action(row, cmd, True):
             self.phase = "actions"
         elif self.phase in {"start", "actions"} and cmd == "pass":
@@ -213,6 +218,9 @@ def render(platform, policy, db=None):
         if platform != "iosxr":
             raise ConfigError("XR policy control flow requires an explicit target mapping")
         lines.append("route-policy " + row["name"])
+        if row.get("drop-all"):
+            lines.extend([" drop", "end-policy"])
+            continue
         ref = row.get("prefix-set-ref")
         if ref:
             lines.append(f" if destination in {ref} then")

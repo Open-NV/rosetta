@@ -3341,6 +3341,104 @@
       }
     }
   },
+  "iosxe-sdwan-ospfv3-ipv6-broadcast-priority": {
+    "native_sha256": "27aafd571c7a0b0710bd0aeefa7501e349476d64c5547e4780249f149308de8e",
+    "statements": 4,
+    "syntax_sha256": "9d001870b7a86924f209ab1c0b4c78be9439119833d64723a2e08bdb9796a57d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0/1",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "network-type": "broadcast",
+                      "priority": 100,
+                      "process": "2",
+                      "scope": "ipv6"
+                    }
+                  ],
+                  "process": "2",
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "Ethernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ospfv3-ipv6-interface-timers": {
+    "native_sha256": "0e80bec68b3008186ab8595cdabe1fdae828ac59278e65185634fd6bc7a59eb7",
+    "statements": 4,
+    "syntax_sha256": "93fe31e300d2e3afcc973eccb850c701914f53f6478e0bdd412592b4a3ad1a4e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0/0",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "dead-interval": 40,
+                      "hello-interval": 10,
+                      "process": "1",
+                      "scope": "ipv6"
+                    }
+                  ],
+                  "process": "1",
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "Ethernet0/0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ospfv3-ipv6-retransmit": {
+    "native_sha256": "a45a235877991aaab1b9dd9abb3d3032c99c52d78926d72324b0f8e42e3805d7",
+    "statements": 3,
+    "syntax_sha256": "633785853dad77c868790b93cbc7d1ae40ffe0475f222a94528538c994c7f2a5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet0/2",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "process": "3",
+                      "retransmit-interval": 8,
+                      "scope": "ipv6"
+                    }
+                  ],
+                  "process": "3",
+                  "profile": "iosxe_sdwan"
+                }
+              },
+              "name": "Ethernet0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-ospfv3-lan": {
     "native_sha256": "cd66fddebfe48590a4d368b23e4486cff55bb43f01287e928c0c8bc44cccaae0",
     "statements": 4,
@@ -3729,7 +3827,14 @@
     "native_sha256": "746f8a99261c98dbaffa4e36db97b6914199847fb3db2c9604e5d307eaeb3738",
     "statements": 1,
     "syntax_sha256": "8792d7e17455c115f1df868d6a6a04c1a3fef9adf64080c37af6f58ace9f6913",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "file-services": {
+          "profile": "iosxe_sdwan",
+          "scp-server-enabled": true
+        }
+      }
+    }
   },
   "iosxe-sdwan-sdwan-allow-service": {
     "native_sha256": "9f1ae6ff582f9fbb2e09eb23c720eb7d2f029a2fb3b31db6cf4fb01965cf8b9c",

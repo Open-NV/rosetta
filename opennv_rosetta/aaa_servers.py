@@ -81,6 +81,7 @@ class Group:
     name: str
     members: tuple[str, ...]
     vrf: str | None = None
+    named_members: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,7 @@ class AAAConfig:
                     "name": row.name,
                     "member": list(row.members),
                     **({"vrf": row.vrf} if row.vrf else {}),
+                    **({"named-member": list(row.named_members)} if row.named_members else {}),
                 }
                 for row in self.groups
             ],
@@ -203,6 +205,7 @@ def validate(config):
             _fail("Noncanonical AAA server object")
     server_ids = {(s.protocol, s.name or s.address) for s in config.servers}
     address_ids = {(s.protocol, s.address) for s in config.servers}
+    named_ids = {(s.protocol, s.name) for s in config.servers if s.name}
     if len(server_ids) != len(config.servers):
         _fail("Duplicate AAA server")
     if len(address_ids) != len(config.servers):
@@ -217,6 +220,8 @@ def validate(config):
             or not isinstance(group.members, tuple)
             or not group.members
             or any(not isinstance(member, str) for member in group.members)
+            or not isinstance(group.named_members, tuple)
+            or any(not isinstance(member, str) for member in group.named_members)
         ):
             _fail("Invalid AAA group object")
     group_ids = {(g.protocol, g.name) for g in config.groups}
@@ -229,14 +234,26 @@ def validate(config):
             _fail("Invalid AAA group VRF")
         if len(set(group.members)) != len(group.members):
             _fail("Duplicate AAA group member")
+        named = set(group.named_members)
+        if (
+            len(named) != len(group.named_members)
+            or tuple(member for member in group.members if member in named) != group.named_members
+            or any((group.protocol, member) not in named_ids for member in named)
+        ):
+            _fail("Invalid named AAA group members")
+        resolved_members = set()
         for member in group.members:
             if not isinstance(member, str) or not _NAME.fullmatch(member):
                 _fail("Invalid AAA group member")
-            if (group.protocol, member) not in server_ids and (
-                group.protocol,
-                _address(member),
-            ) not in server_ids:
+            named_server = (group.protocol, member)
+            server_id = (
+                named_server if named_server in server_ids else (group.protocol, _address(member))
+            )
+            if server_id not in server_ids:
                 _fail("AAA group references an undefined server")
+            if server_id in resolved_members:
+                _fail("Duplicate AAA group member")
+            resolved_members.add(server_id)
     method_ids = set()
     groups_by_name = {g.name for g in config.groups}
     for row in config.method_lists:
@@ -347,12 +364,27 @@ def from_data(data):
         servers.append(_server(protocol, row.get("address"), row.get("name"), **kwargs))
     groups = []
     for row in data.get("groups", []):
-        if not isinstance(row, dict) or set(row) - {"protocol", "name", "members", "vrf"}:
+        if not isinstance(row, dict) or set(row) - {
+            "protocol",
+            "name",
+            "members",
+            "vrf",
+            "named_members",
+        }:
             _fail("Invalid AAA group fields")
         members = row.get("members", [])
-        if not isinstance(members, (list, tuple)):
+        named_members = row.get("named_members", [])
+        if not isinstance(members, (list, tuple)) or not isinstance(named_members, (list, tuple)):
             _fail("Invalid AAA group members")
-        groups.append(Group(row.get("protocol"), row.get("name"), tuple(members), row.get("vrf")))
+        groups.append(
+            Group(
+                row.get("protocol"),
+                row.get("name"),
+                tuple(members),
+                row.get("vrf"),
+                tuple(named_members),
+            )
+        )
     method_lists = []
     if not isinstance(data.get("method_lists", []), (list, tuple)):
         _fail("Invalid AAA method-list collection")
@@ -411,6 +443,7 @@ def parse(platform, text):
     source = None
     vyos = {}
     named_seen = set()
+    explicit_named_members = set()
     enabled = False
     method_lists: dict[tuple[str, str], MethodList] = {}
     lines = text.splitlines()
@@ -460,6 +493,20 @@ def parse(platform, text):
         # begin with `server`, rather than with `aaa` or a protocol name.
         if child_line and context[0] == "group":
             _, proto, name = context
+            m = re.fullmatch(r"server name (\S+)", line)
+            if m:
+                if platform not in {"ios", "iosxe"} or proto != "radius":
+                    _fail("Named RADIUS group members are unsupported on this profile")
+                members = groups[(proto, name)]["members"]
+                member = m[1]
+                if (proto, member) not in servers:
+                    _fail("Named RADIUS group member must reference a prior server definition")
+                if member in members:
+                    _fail("Duplicate AAA group member")
+                members.append(member)
+                groups[(proto, name)]["named-members"].append(member)
+                explicit_named_members.add((proto, member))
+                continue
             m = re.fullmatch(r"server(?:-private)? (\S+)(.*)", line)
             if m:
                 members = groups[(proto, name)]["members"]
@@ -591,7 +638,7 @@ def parse(platform, text):
                 if (m[1], m[2]) in groups:
                     _fail("Duplicate AAA server group")
                 context = ("group", m[1], m[2])
-                groups[(m[1], m[2])] = {"members": [], "vrf": None}
+                groups[(m[1], m[2])] = {"members": [], "named-members": [], "vrf": None}
                 continue
             if context and context[0] == "named":
                 if line.startswith("address ipv4 "):
@@ -609,6 +656,8 @@ def parse(platform, text):
         servers = {(p, a): _server(p, a, **opts) for (p, a), opts in vyos.items()}
     if any(("radius", name) not in servers for name in named_seen):
         _fail("Named RADIUS server has no address")
+    if any(name not in named_seen for _, name in explicit_named_members):
+        _fail("AAA group references an undefined named server")
     # Resolve group references to implicit direct-host server declarations when native syntax permits.
     for (protocol, name), row in groups.items():
         for member in row["members"]:
@@ -620,7 +669,10 @@ def parse(platform, text):
                 servers[(protocol, address)] = _server(protocol, address)
     cfg = AAAConfig(
         tuple(servers.values()),
-        tuple(Group(p, n, tuple(v["members"]), v["vrf"]) for (p, n), v in groups.items()),
+        tuple(
+            Group(p, n, tuple(v["members"]), v["vrf"], tuple(v["named-members"]))
+            for (p, n), v in groups.items()
+        ),
         source,
         enabled,
         tuple(method_lists.values()),
@@ -751,6 +803,8 @@ def from_candidate(config):
         for row in raw_groups:
             if not isinstance(row.get("member", []), (list, tuple)):
                 _fail("Invalid AAA group members")
+            if not isinstance(row.get("named-member", []), (list, tuple)):
+                _fail("Invalid named AAA group members")
         if "enabled" in config and config["enabled"] is not True:
             _fail("Only explicit AAA activation is supported")
         raw_methods = config.get("method-list", [])
@@ -780,6 +834,7 @@ def from_candidate(config):
                     "name": row.get("name"),
                     "members": row.get("member", []),
                     **({"vrf": row["vrf"]} if "vrf" in row else {}),
+                    **({"named_members": row["named-member"]} if "named-member" in row else {}),
                 }
                 for row in raw_groups
             ],
@@ -942,6 +997,8 @@ def render(platform, config):
     for g in cfg.groups:
         if platform == "vyos" or platform == "sonic":
             _fail("Server groups unavailable on this profile")
+        if g.named_members and (platform not in {"ios", "iosxe"} or g.protocol != "radius"):
+            _fail("Named RADIUS group members are unsupported on this profile")
         lines.append(f"aaa group server {g.protocol} {g.name}")
         for member in g.members:
             s = by_id.get((g.protocol, member)) or by_id.get((g.protocol, _address(member)))
@@ -954,7 +1011,10 @@ def render(platform, config):
                 and (s.auth_port or s.accounting_port)
                 else "server"
             )
-            line = f" server{'' if prefix == 'server' else '-private'} {member}"
+            if member in g.named_members:
+                line = f" server name {member}"
+            else:
+                line = f" server{'' if prefix == 'server' else '-private'} {member}"
             if prefix == "server-private":
                 if s.auth_port:
                     line += f" auth-port {s.auth_port}"

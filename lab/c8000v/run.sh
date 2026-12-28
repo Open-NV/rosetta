@@ -26,6 +26,7 @@ Commands:
   te       probe Ethernet RSVP, OSPF repairs and segment routing in one disposable boot
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
+  ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -164,6 +165,9 @@ start_container() {
   elif [[ "$readback_mode" == 'ipsec' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ipsec-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ipsec)
+  elif [[ "$readback_mode" == 'ospfv3' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-ospfv3-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=ospfv3)
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -259,6 +263,16 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'ospfv3' ]]; then
+    local ospfv3_status_path="$CAPTURE_DIR/c8000v-ospfv3-status.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-ospfv3-status.txt" "$ospfv3_status_path" >/dev/null 2>&1; then
+      chmod 600 "$ospfv3_status_path"
+      PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ospfv3.py" --status "$ospfv3_status_path" || return 1
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing independent OSPFv3 result status.' >&2
+      return 1
+    fi
+  fi
   if [[ "$start_status" != 0 ]]; then
     if [[ "$readback_mode" == 'servers' ]]; then
       local server_base="$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt"
@@ -315,6 +329,10 @@ PY
     [[ "$(cat "$CAPTURE_DIR/c8000v-ipsec-status.txt")" == complete ]] || return 1
     PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ipsec.py" "$capture_file" || return 1
   fi
+  if [[ "$readback_mode" == 'ospfv3' ]]; then
+    [[ "$(cat "$CAPTURE_DIR/c8000v-ospfv3-status.txt")" == complete ]] || return 1
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_ospfv3.py" "$capture_file" || return 1
+  fi
   echo 'C8000V runner completed; verified synthetic readback is in the external cache.'
 }
 
@@ -330,6 +348,7 @@ case "$command_name" in
   te) start_container te ;;
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;
+  ospfv3) start_container ospfv3 ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

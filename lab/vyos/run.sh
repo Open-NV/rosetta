@@ -58,7 +58,7 @@ case "${1:-basic}" in
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/edge-services/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-edge-services/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
-    transit|rings|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
+    transit|v3links|rings|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
         export PYTHONPATH="$rosetta_root"
         launcher_python="$rosetta_root/.venv/bin/python"
         "$rosetta_root/.venv/bin/python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/$1/candidate.set"
@@ -75,6 +75,12 @@ case "${1:-basic}" in
         launcher_python="$rosetta_root/.venv/bin/python"
         "$launcher_python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/rip/candidate.set"
         capture_dir="$rosetta_root/.lab-cache/vyos-rip/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+        umask 077 ;;
+    rip-guard)
+        export PYTHONPATH="$rosetta_root"
+        launcher_python="$rosetta_root/.venv/bin/python"
+        "$launcher_python" "$rosetta_root/lab/vyos/validate-extra.py" "$rosetta_root/lab/vyos/rip_guard/candidate.set"
+        capture_dir="$rosetta_root/.lab-cache/vyos-rip-guard/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     rip-tagged)
         export PYTHONPATH="$rosetta_root"
@@ -145,7 +151,7 @@ case "${1:-basic}" in
         capture_dir="$rosetta_root/.lab-cache/vyos-gre/$(date -u +%Y%m%dT%H%M%SZ)-$$"
         umask 077 ;;
     basic) ;;
-    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|transit|rings|segment|igp|multicast|discovery|wan|links|bond|failover|qos|qinq|ethernet-tunnels|vrrp|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|dhcp-lease|dns-probe|rip|rip-tagged]" >&2; exit 1 ;;
+    *) echo "Usage: run.sh [basic|extra|policy|ospfv3|bgpcontrols|transit|v3links|rings|segment|igp|multicast|discovery|wan|links|bond|failover|qos|qinq|ethernet-tunnels|vrrp|forwarding|nat44|macsec|macsec-recovery|gre|vxlan|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy|dhcp-rpki|dhcp-lease|dns-probe|rip|rip-tagged|rip-guard]" >&2; exit 1 ;;
 esac
 image_name=opennv-rosetta-vyos-lab:local
 container_name=opennv-rosetta-lab

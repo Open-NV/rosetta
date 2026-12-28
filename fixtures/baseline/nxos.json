@@ -2032,11 +2032,97 @@
       }
     }
   },
+  "nxos-eem-notice-high-watermark": {
+    "native_sha256": "a3f75035060f90a2b7c39f4dac3c499e1487b72ecd3611219a1bb3ca22ed98d1",
+    "statements": 3,
+    "syntax_sha256": "4f289a2785ec0552150345dcf4bd0322167ec9cf4c74674a02123f7db8ad8324",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Check the interface counters",
+                "priority": "warnings"
+              }
+            ],
+            "name": "LAB-HIGH-WATERMARK",
+            "pattern": "LAB-QUEUE-HIGH",
+            "profile": "nxos"
+          }
+        ]
+      }
+    }
+  },
+  "nxos-eem-notice-process-change": {
+    "native_sha256": "df9470ba5aa46100f755f5f930de22ac5a55b30fdac3adacf89c5905ec520a5b",
+    "statements": 3,
+    "syntax_sha256": "1baf192b44b83e928e9102570ae7e0e1c0026caa933f19c2b0dc23fc9227beef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Review local routing state",
+                "priority": "notifications"
+              }
+            ],
+            "name": "LAB-PROCESS-CHANGE",
+            "occurs": 2,
+            "pattern": "LAB-ROUTING-STATE",
+            "profile": "nxos"
+          }
+        ]
+      }
+    }
+  },
+  "nxos-eem-notice-routed-port": {
+    "native_sha256": "d56a5359296e28d853b4af89d7c297036e3d967975a3f02d632b717d748486ac",
+    "statements": 3,
+    "syntax_sha256": "a561d54068aedc6920b763368104df10286e0488d4b8acc2424c77e80d8a80d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Inspect the routed Ethernet uplink"
+              }
+            ],
+            "name": "LAB-ROUTED-PORT",
+            "occurs": 4,
+            "pattern": "LINK-3-UPDOWN",
+            "profile": "nxos"
+          }
+        ]
+      }
+    }
+  },
   "nxos-eem-safe-notify": {
     "native_sha256": "977cd5a3b71865edabb6f454d53655fec4337002dce90a1698c3a4213a02a2c4",
     "statements": 3,
     "syntax_sha256": "0d50e969eee65ab41479d259ebdc93f935c7216c75bcb8d689710ed9cae6d5a1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Synthetic link event observed"
+              }
+            ],
+            "name": "LAB-LINK-NOTICE",
+            "pattern": "LINK-3-UPDOWN",
+            "profile": "nxos"
+          }
+        ]
+      }
+    }
   },
   "nxos-eigrp-interface-enable": {
     "native_sha256": "395cf171b4547bd4c86ed0bc25e56d3ddf4861d48224ade0d3c02c3122a3c7bf",
@@ -3010,10 +3096,37 @@
     }
   },
   "nxos-ipv4-standard-acl": {
-    "native_sha256": "a8762229ac890eb59343f722a91af706455e6a1ff8ee253d18fdd8c7b94b305a",
+    "native_sha256": "9f30b5b0fb65ae7be88621b4104754ee8548e5aa4911fce39092251c9dd2af46",
     "statements": 2,
-    "syntax_sha256": "a412423199566adac0e551ea9d483d314b10ccaa07cf0d6a84be00444be4af60",
-    "typed": null
+    "syntax_sha256": "d6e21e77d8ea17a7a3279c44faad8a9c91f0e349c8155dbcf9855abd9027a3a3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-STANDARD",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ipv4-static-blackhole": {
     "native_sha256": "40acdfd6cc22bb6adae1d94c869caaf1aedd418eeebfd27b6b1f28769cf28f4f",
@@ -5018,6 +5131,110 @@
       }
     }
   },
+  "nxos-ospfv3-broadcast-baseline": {
+    "native_sha256": "1733855d440c7d0021a2c8e99d70c49ba0c531aad5f0ea45b3f74d3173ea1d1e",
+    "statements": 14,
+    "syntax_sha256": "1a97dec315bfddb76e0658467dd0a1006032fbf603b89453f3fb498d20003b22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:12::1/64"
+                ],
+                "name": "Ethernet1/2",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 25,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "network-type": "broadcast",
+                  "priority": 1,
+                  "process": "201",
+                  "profile": "nxos",
+                  "retransmit-interval": 5,
+                  "transmit-delay": 2
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "201",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-broadcast-priority": {
+    "native_sha256": "1b4a76e74a76191ba8d67105124d8d032b701be394a03ef4eacfaa6a77a40938",
+    "statements": 14,
+    "syntax_sha256": "f3faed14aee1aaccc1129614377180f46f4d94650cd6328fe3234f269d3348b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:15::1/64"
+                ],
+                "name": "Ethernet1/5",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 100,
+                  "dead-interval": 90,
+                  "hello-interval": 30,
+                  "network-type": "broadcast",
+                  "priority": 100,
+                  "process": "204",
+                  "profile": "nxos",
+                  "retransmit-interval": 15,
+                  "transmit-delay": 5
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/5"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "204",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-ospfv3-interface-cost": {
     "native_sha256": "3484dc1cbe4847221666a814d85f122ed078bb9738ba207ca14dccb064ae2093",
     "statements": 2,
@@ -5095,6 +5312,162 @@
               "id": "LAB",
               "profile": "nxos",
               "router-id": "192.0.2.101",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-point-to-point-boundary-values": {
+    "native_sha256": "a662f5f908ea1b0558aeabcbff2d878ee120a1865f058bc540ce734b4dcedbcf",
+    "statements": 14,
+    "syntax_sha256": "297b16c543df4c7b196969975c8fd71ffd86b24842851dbfe098f0756afe067b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:16::1/64"
+                ],
+                "name": "Ethernet1/6",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 65535,
+                  "dead-interval": 4,
+                  "hello-interval": 1,
+                  "network-type": "point-to-point",
+                  "priority": 255,
+                  "process": "205",
+                  "profile": "nxos",
+                  "retransmit-interval": 1,
+                  "transmit-delay": 450
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/6"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "205",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-point-to-point-command-reference-form": {
+    "native_sha256": "cd6d7f7647847ec4f15500aa2f9a86293bef58c5fb05a4e69cac8bca3a337415",
+    "statements": 14,
+    "syntax_sha256": "8f350cd7f5e1af956406c6afa76c332dc85a1dcb87b2638d7cd30e056cb398fe",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:14::1/64"
+                ],
+                "name": "Ethernet1/4",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 40,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "network-type": "point-to-point",
+                  "priority": 1,
+                  "process": "203",
+                  "profile": "nxos",
+                  "retransmit-interval": 5,
+                  "transmit-delay": 2
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "203",
+              "ipv6-unicast": true,
+              "profile": "nxos",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "ospfv3"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ospfv3-point-to-point-fast-timers": {
+    "native_sha256": "0fa1b9a3623a2e397e90b1d8f758eab1919435e2f918b3976e12b51b489a9b56",
+    "statements": 14,
+    "syntax_sha256": "edb6e2d20a0565de16d58e4f538559ab6c050e6746961982c494389c5975f372",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:13::1/64"
+                ],
+                "name": "Ethernet1/3",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 30,
+                  "dead-interval": 20,
+                  "hello-interval": 5,
+                  "network-type": "point-to-point",
+                  "priority": 0,
+                  "process": "202",
+                  "profile": "nxos",
+                  "retransmit-interval": 10,
+                  "transmit-delay": 1
+                },
+                "routed": true
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "202",
+              "ipv6-unicast": true,
+              "profile": "nxos",
               "syntax": "router-ospfv3"
             }
           ]
@@ -6352,6 +6725,290 @@
       }
     }
   },
+  "nxos-rip-dual-stack-filter-kinds": {
+    "native_sha256": "c52b4ce76858d1a4b16124ce34bc81e7949c0bbe7baff9e9ef1a6207e038f8f2",
+    "statements": 22,
+    "syntax_sha256": "a676060891a87aff66b496deef15cc6bc035b0333ee3aeb02f43d186c47f7f0a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30",
+                  "2001:db8:ff::1/64"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "N4-IN"
+                  },
+                  "route-filter-out": {
+                    "route-map": "FILTER-N4-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            },
+            {
+              "family": "ipv6",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "N6-IN"
+                  },
+                  "route-filter-out": {
+                    "route-map": "FILTER-N6-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "N4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "N4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:113::/48",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "FILTER-N4-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "N4-OUT",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "FILTER-N6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "N6-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-dual-stack-map-import": {
+    "native_sha256": "28e87c20afd1867e9b21587e71dc627bbbcf306449546621efd3963ce267d071",
+    "statements": 22,
+    "syntax_sha256": "3504f0bff642edb6c7aac331f1db23f6b9553d87dc328b2e96267cbe232bec49",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30",
+                  "2001:db8:ff::1/64"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "route-map": "FILTER-N4-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "N4-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            },
+            {
+              "family": "ipv6",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "route-map": "FILTER-N6-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "N6-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "N4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "N4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:113::/48",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "FILTER-N4-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "N4-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "FILTER-N6-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "N6-IN",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-rip-ipv4-process": {
     "native_sha256": "2be7ec2dfa7dbe4b5d6badc4489870d4422bcbeec370e90e198ab17490824649",
     "statements": 4,
@@ -6469,6 +7126,366 @@
               "vrf": "default"
             }
           ]
+        }
+      }
+    }
+  },
+  "nxos-rip-v4-map-pair": {
+    "native_sha256": "2fad305e278d0e02690e2593f7fa5fc8018140d3ecbdb22e0348cb0b0351b229",
+    "statements": 15,
+    "syntax_sha256": "28681b6bb416b96bc060e8be97fcfa8a53bc04a07b61e14f0c6c0a1ade1490b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "route-map": "FILTER-N4-IN"
+                  },
+                  "route-filter-out": {
+                    "route-map": "FILTER-N4-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "N4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "N4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "FILTER-N4-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "N4-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "FILTER-N4-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "N4-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-v4-prefix-pair": {
+    "native_sha256": "92aa9677d69ed14541e577ae61be6fdff92374f80add0c94bc66462b714f906f",
+    "statements": 11,
+    "syntax_sha256": "ac28bbb2b520ef377145ac1675a20fbb4435c1ec1c7bfa5ff11948836ce9d73e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "N4-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "N4-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "N4-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "N4-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-v6-map-pair": {
+    "native_sha256": "9b73b4db79106b1b6a242b59790b42cd1089c3898c9e29af1b07af8f5f9e864b",
+    "statements": 15,
+    "syntax_sha256": "e87d5682f0b0cb2c126df04b2c417d40be3719529bd9439d9e1dcfd75eeec4bf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:ff::1/64"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "route-map": "FILTER-N6-IN"
+                  },
+                  "route-filter-out": {
+                    "route-map": "FILTER-N6-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "N6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:113::/48",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "FILTER-N6-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "N6-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "FILTER-N6-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv6-prefix-list": "N6-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-v6-prefix-pair": {
+    "native_sha256": "d7512ece7be5bdbebab87bc5f8434d1735890302d1d171a75e9152b30ee36557",
+    "statements": 11,
+    "syntax_sha256": "97b3e29b118447f8ee31e7eed96914e7a6df9fbe770f5974d1137e8a7bf1962f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:ff::1/64"
+                ],
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "N6-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "N6-OUT"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv6",
+              "name": "N6-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:113::/48",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv6",
+              "name": "N6-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "2001:db8:100::/48",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
         }
       }
     }
@@ -6682,7 +7699,17 @@
     "native_sha256": "3a7fcc36afc22ec2d0ded88ba74cb80d23c9d974079b5fa4942315a5f47f282b",
     "statements": 1,
     "syntax_sha256": "7ab7cb24e4864f6cb830a6a7b48679eae8989a35ac6c3d6e3a06cb8e203eaaf1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "scp-server"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-sflow-collector-interface": {
     "native_sha256": "111d2b9f5db4070e0166d9693925f162d9611986c22e0c0b631c89e8dab478fa",
@@ -7451,11 +8478,123 @@
       }
     }
   },
+  "nxos-ssh-client-loopback-vrf": {
+    "native_sha256": "5e529621e8deccf73da7bebd1f45f00b81aee721cd9f0f65b5cf72343e0e2801",
+    "statements": 5,
+    "syntax_sha256": "d95f659f92a9878e738b268eac12be55bc8ff2352870872b549bb7beeb6c46e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.32/32"
+                ],
+                "name": "loopback1",
+                "vrf": "BLUE"
+              },
+              "name": "loopback1"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE"
+              },
+              "name": "BLUE"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-ssh-vrf-source": [
+              {
+                "source-interface": "loopback1",
+                "vrf": "BLUE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ssh-client-mgmt-vrf": {
+    "native_sha256": "9017adc1ea79aaa8b9255bd1b76d59da88b042b37200c0e75dc20b46e380b01e",
+    "statements": 4,
+    "syntax_sha256": "d4e3c51707e786fb306f7e9a90e3dd7fb33e686c136963a94b6600c9bc685ffa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.24/24"
+                ],
+                "name": "mgmt0",
+                "vrf": "management"
+              },
+              "name": "mgmt0"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-ssh-vrf-source": [
+              {
+                "source-interface": "mgmt0",
+                "vrf": "management"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ssh-client-routed": {
+    "native_sha256": "d54a7bb431f60ab2082fbcba1e686a4f98f214cce57934f5b544c4c9188b61b5",
+    "statements": 4,
+    "syntax_sha256": "9f12a3c19535168e4c46634e0b40670395afb8a3ee3573f09caf7475da0abff3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.82/31"
+                ],
+                "name": "Ethernet1/1",
+                "routed": true
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-ssh-source-interface": "Ethernet1/1"
+          }
+        }
+      }
+    }
+  },
   "nxos-ssh-source-management": {
     "native_sha256": "a3a03589068810709a76b50207942758655d45a8eff1c1f46dc114fee1a9badd",
     "statements": 1,
     "syntax_sha256": "46a9579045cea984a98e58225c53e575a6b60ccf6d3ab9479b05cda162442869",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-ssh-source-interface": "mgmt0"
+          }
+        }
+      }
+    }
   },
   "nxos-static-fdb-access": {
     "native_sha256": "5da787336702fc6365412b74c2a9af8ca4d2ef3b6f5ac1ea1fc730c36c9c72ee",

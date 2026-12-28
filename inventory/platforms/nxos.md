@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **125** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **129** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -38,13 +38,13 @@ Example links open the first case in each group. Vector includes independent exp
 | AAA method lists | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L717) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L724) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | V | [documented 16](#source-16) | — | [Inspect 1](../../fixtures/research/nxos.json#L731) | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | [Inspect 1](../../fixtures/research/nxos.json#L738) | Version, source filtering, idle timeout, host key references and algorithms |
+| SSH | V | — | [Path](../schema/search.md#match-nxos-ssh) | [Strict 4](../../fixtures/research/nxos.json#L738) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-nxos-tls-and-trust) | [Strict 2](../../fixtures/research/nxos.json#L1277) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L745) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L745) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L111) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1284) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1291) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | V | — | — | [Strict 4](../../fixtures/research/nxos.json#L752) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1431) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | [Path](../schema/search.md#match-nxos-licensing) | [Inspect 1](../../fixtures/research/nxos.json#L1410) | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -153,11 +153,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | V | — | [Path](../schema/search.md#match-nxos-static-routes) | [Vector 6](../../fixtures/typed/nxos.json#L2592) · [Strict 3](../../fixtures/research/nxos.json#L850) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | P | — | [Path](../schema/search.md#match-nxos-policy-based-routing) | [Vector 4](../../fixtures/typed/nxos.json#L3549) · [Strict 2](../../fixtures/research/nxos.json#L885) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ecmp-and-hashing) | [Strict 2](../../fixtures/research/nxos.json#L899) · [Inspect 2](../../fixtures/research/nxos.json#L983) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | P | [documented 384](#source-384) | — | [Strict 5](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| BFD | P | — | [Path](../schema/search.md#match-nxos-bfd) | [Strict 2](../../fixtures/research/nxos.json#L906) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| RIP and RIPng | P | [documented 384](#source-384) | — | [Strict 11](../../fixtures/research/nxos.json#L913) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-nxos-eigrp) | [Strict 4](../../fixtures/research/nxos.json#L927) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv2) | [Vector 3](../../fixtures/typed/nxos.json#L793) · [Strict 1](../../fixtures/research/nxos.json#L45) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 2](../../fixtures/research/nxos.json#L941) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 7](../../fixtures/research/nxos.json#L941) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Strict 3](../../fixtures/research/nxos.json#L2026) · [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
@@ -232,7 +232,7 @@ Example links open the first case in each group. Vector includes independent exp
 
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
-| Standard IPv4 ACLs | V | — | — | [Inspect 1](../../fixtures/research/nxos.json#L598) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
+| Standard IPv4 ACLs | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L598) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L3) · [Strict 5](../../fixtures/research/nxos.json#L269) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | — | — | [Vector 4](../../fixtures/typed/nxos.json#L200) · [Strict 2](../../fixtures/research/nxos.json#L304) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
 | MAC ACLs | P | — | — | [Vector 2](../../fixtures/typed/nxos.json#L3678) · [Strict 1](../../fixtures/research/nxos.json#L605) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |

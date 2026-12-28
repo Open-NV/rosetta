@@ -27,6 +27,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [SONiC management](docs/sonic-management.md) and [switching](docs/sonic-switching.md) cover CONFIG_DB management services, STP, MCLAG, FDB synchronization and fine-grained ECMP.
 - [VyOS management routing](docs/vyos-management.md) covers SSH binding, dual-stack VRF routes, forwarding and IPv6 discovery settings.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [Configuration history, notifications and file services](docs/configuration-services.md) covers local Cisco archives, syslog applets, SCP settings and selected TFTP controls.
 - [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
 - [IPv6 first-hop security](docs/ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
@@ -45,7 +46,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Cisco DHCP servers](docs/cisco-dhcp.md) and [EOS and VyOS address pools](docs/dhcp-scopes.md) keep server settings separate from relay behavior.
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
-- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement for an untagged or single-tagged Ethernet handoff.
+- [RIPv2 lab results](lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m) flag a cEOS interface-filter mismatch. The [VyOS passive port trial](lab/vyos/rip_guard/) checked local imports before and after adding explicit filters.
+- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
@@ -111,7 +113,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [BFD](docs/bfd.md) distinguishes timer settings, protocol bindings and explicit peers.
 - [IS-IS](docs/isis.md) covers NETs, native levels, interface membership and metrics across six profiles.
 - [EIGRP profiles](docs/eigrp.md) cover Cisco process, family, VRF, interface and topology forms.
-- [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles.
+- [OSPFv3 for IPv6](docs/ospfv3.md) covers process and interface syntax on seven profiles, including timer overrides, DR priority and IOS XR inheritance.
 - [IPv6 neighbor discovery](docs/neighbor-discovery.md) covers router lifetimes, advertisement intervals, flags and timer units.
 - [GRE and NVGRE](docs/gre-tunnels.md) cover native encapsulation, outer endpoints, identifiers and VLAN mappings.
 - [Routing policy](docs/routing-policy.md) describes prefix lists, route maps, XR prefix sets and managed policy objects.

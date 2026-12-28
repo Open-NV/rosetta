@@ -240,6 +240,20 @@ for label, count in EDGE_PHASES.items():
 
 
 PHASES["transit"]["strict_prefixes"] += ("set interfaces tunnel ", "set protocols nhrp ")
+PHASES["v3links"] = {
+    "candidate": "v3links.set",
+    "raw": "v3links.raw.txt",
+    "fixture": None,
+    "start": "ROSETTA_V3LINKS_READBACK_START",
+    "end": "ROSETTA_V3LINKS_READBACK_END",
+    "count": 16,
+    "strict_prefixes": (
+        "set system host-name ",
+        "set interfaces ethernet eth0 ",
+        "set interfaces loopback lo ",
+        "set protocols ospfv3 ",
+    ),
+}
 
 
 def ring_state(source, marker):
@@ -323,6 +337,49 @@ def management_state(text):
     return result
 
 
+def v3_frr_readback(source):
+    """Return only exact, correctly scoped lines from the fixed optional FRR probe."""
+    first, last = "ROSETTA_V3LINKS_FRR_START", "ROSETTA_V3LINKS_FRR_END"
+    if (
+        source.count(first) != 1
+        or source.count(last) != 1
+        or source.index(first) >= source.index(last)
+    ):
+        return {}
+    allowed = {
+        "interface eth0": {
+            "ipv6 ospf6 " + value
+            for value in (
+                "area 0.0.0.0",
+                "cost 25",
+                "priority 0",
+                "network broadcast",
+                "hello-interval 5",
+                "dead-interval 20",
+                "retransmit-interval 2",
+                "transmit-delay 2",
+                "ifmtu 1400",
+                "instance-id 7",
+            )
+        },
+        "interface lo": {"ipv6 ospf6 area 0.0.0.0", "ipv6 ospf6 passive"},
+        "router ospf6": {"ospf6 router-id 192.0.2.43"},
+    }
+    scope = None
+    found = {}
+    for line in source.split(first)[1].split(last)[0].splitlines():
+        if not line:
+            continue
+        if not line[0].isspace():
+            scope = line if line in allowed else None
+        elif scope and line[1:] in allowed[scope]:
+            commands = found.setdefault(scope, [])
+            if line[1:] in commands:
+                return {}
+            commands.append(line[1:])
+    return found
+
+
 def main() -> int:
     if len(sys.argv) != 4:
         print("Usage: sanitize-config-capture.py SCRATCH CAPTURE_DIR PHASE", file=sys.stderr)
@@ -393,6 +450,7 @@ def main() -> int:
         "fabric",
         "edge-services",
         "mgmt",
+        "v3links",
         *EDGE_PHASES,
     }:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
@@ -421,7 +479,16 @@ def main() -> int:
             allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
             if (
                 phase
-                in {"segment", "access", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+                in {
+                    "segment",
+                    "access",
+                    "pbr",
+                    "fabric",
+                    "edge-services",
+                    "mgmt",
+                    "v3links",
+                    *EDGE_PHASES,
+                }
                 and tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 4
                 and tokens[3] in allowed_boot_ports
@@ -433,6 +500,7 @@ def main() -> int:
                 "multicast",
                 "discovery",
                 "wan",
+                "v3links",
             }:
                 if tokens in boot_defaults:
                     return 1
@@ -476,7 +544,7 @@ def main() -> int:
     # both exact candidate addresses and the complete scoped readback first.
     bare_eth0 = ("set", "interfaces", "ethernet", "eth0")
     populated = (
-        phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
+        phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", "v3links", *EDGE_PHASES}
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
@@ -484,6 +552,14 @@ def main() -> int:
     )
     if populated:
         boot_defaults.remove(bare_eth0)
+    bare_lo = ("set", "interfaces", "loopback", "lo")
+    if (
+        phase == "v3links"
+        and bare_lo in boot_defaults
+        and observed.keys() == allowed.keys()
+        and (*bare_lo, "address", "2001:db8:3::3/128") in observed
+    ):
+        boot_defaults.remove(bare_lo)
     if boot_defaults:
         print("The boot interface identity changed.", file=sys.stderr)
         return 1
@@ -523,7 +599,7 @@ def main() -> int:
             else ["eth0"]
             if phase in {"segment", "pbr", "fabric", "edge-services", "mgmt", *EDGE_PHASES}
             else ["eth0", "lo"]
-            if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
+            if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links", "v3links"}
             else []
         ),
         "iso_filename": ISO_NAME,
@@ -560,6 +636,16 @@ def main() -> int:
                 "peer_exchange_asserted": False,
                 "nhrp_registration_asserted": False,
                 "rule_installation_asserted": False,
+            }
+        )
+    if phase == "v3links":
+        provenance.update(
+            {
+                "readback_scope": "Host name, IPv6 Ethernet and loopback addresses, and global OSPFv3 interface tuning",
+                "frr_matched_statements": v3_frr_readback(source[end_index:]),
+                "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
+                "neighbor_adjacency_asserted": False,
+                "ipv6_forwarding_asserted": False,
             }
         )
     if phase == "bgppolicy":

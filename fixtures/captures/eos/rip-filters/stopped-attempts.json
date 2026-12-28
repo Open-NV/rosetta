@@ -1,0 +1,33 @@
+{
+  "mask_order": [
+    "203.0.113.0/25",
+    "203.0.113.128/25",
+    "203.0.113.0/24"
+  ],
+  "attempts": [
+    {
+      "config": "partner-b-attempt-1.json",
+      "sha256": "957f7fddf2082dbc2d51cc0816537ef800f603216e930470c45ac0dd19d5ad4d",
+      "expected_import": "203.0.113.128/25",
+      "failure": "unapproved-partner-prefix-in-route-table",
+      "presence_mask": null,
+      "exchange_completed": false
+    },
+    {
+      "config": "partner-b-attempt-2.json",
+      "sha256": "737c3cbc246c90ef44fa89d68d2ee0369e1b680bd58288c779c94c42463a8c58",
+      "expected_import": "203.0.113.128/25",
+      "failure": "unapproved-partner-prefix-in-route-table",
+      "presence_mask": "100",
+      "exchange_completed": false
+    },
+    {
+      "config": "partner-c-attempt-1.json",
+      "sha256": "d26e10cf3934ce82c6e556e4ca7d34baa5052c6a348a513333c271d3a6737b43",
+      "expected_import": "203.0.113.128/25",
+      "failure": "unapproved-partner-prefix-in-route-table",
+      "presence_mask": "110",
+      "exchange_completed": false
+    }
+  ]
+}

@@ -329,6 +329,13 @@ def check_references(
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
 
     system = device.get("system", {}).get("config", {})
+    if source := system.get("nxos-ssh-source-interface"):
+        ref("nxos-ssh-source-interface", 1, source.casefold() in cli_interfaces)
+    for index, source in enumerate(system.get("nxos-ssh-vrf-source", []), 1):
+        ref(
+            "nxos-ssh-vrf-interface", index, source["source-interface"].casefold() in cli_interfaces
+        )
+        ref("nxos-ssh-source-vrf", index, source["vrf"] in vrfs | {"default", "management"})
     oam = device.get("ethernet-oam", {})
     for index, row in enumerate(oam.get("oam-port", []), 1):
         ref("oam-interface", index, row["name"] in interface_names)
@@ -372,6 +379,17 @@ def check_references(
     for index, user in enumerate(access.get("operator-membership", []), 1):
         ref("operator-group", index, set(user["group"]) <= groups)
 
+    if source := device.get("file-services", {}).get("tftp-client-source-interface"):
+        ref("tftp-source-interface", 1, source in interface_names)
+    tftp = device.get("vyos-files", {}).get("tftp-server", {})
+    for index, listener in enumerate(tftp.get("tftp-listener", []), 1):
+        if "vrf" in listener:
+            ref("tftp-vrf", index, listener["vrf"] in vrfs)
+
+    from .ospfv3 import referenced_process
+
+    v3_processes = routing.get("ospfv3-process", [])
+    v3_ids = {row["id"] for row in v3_processes}
     bfd = routing.get("bfd", {}).get("setting", [])
     profiles = {r["name"] for r in bfd if r["kind"] == "named-profile"}
     for index, row in enumerate(bfd, 1):
@@ -381,6 +399,11 @@ def check_references(
             ref("bfd-source-interface", index, row["source-interface"] in interface_names)
         if "vrf" in row:
             ref("bfd-vrf", index, row["vrf"] in vrfs)
+
+    for process in v3_processes:
+        for index, link in enumerate(process.get("ospfv3-link", []), 1):
+            if "bfd-profile" in link:
+                ref("ospfv3-bfd-profile", index, link["bfd-profile"] in profiles)
 
     translation = device.get("nat44", {})
     pools = {r["name"] for r in translation.get("address-pool", [])}
@@ -816,9 +839,8 @@ def check_references(
         if "ospfv2" in config and "process" in config["ospfv2"]:
             process_ids = {row["id"] for row in routing.get("ospfv2-process", [])}
             ref("interface-ospfv2-process", index, config["ospfv2"]["process"] in process_ids)
-        if "ospfv3" in config and "process" in config["ospfv3"]:
-            process_ids = {row["id"] for row in routing.get("ospfv3-process", [])}
-            ref("interface-ospfv3-process", index, config["ospfv3"]["process"] in process_ids)
+        if "ospfv3" in config and (pid := referenced_process(config["ospfv3"])):
+            ref("interface-ospfv3-process", index, pid in v3_ids)
 
     for index, row in enumerate(routing.get("vrf-static-route", []), start=1):
         ref("static-route-vrf", index, row["vrf"] in vrfs)
@@ -982,6 +1004,11 @@ def check_references(
                 process["default-originate"]["route-map"] in route_maps,
             )
         for scope in [process, *process.get("rip-interface", [])]:
+            for direction in ("in", "out"):
+                if target := scope.get("route-policy-" + direction):
+                    ref("rip-route-policy-" + direction, index, target in route_policies)
+                if target := scope.get("distribute-route-map-" + direction):
+                    ref("rip-route-map-" + direction, index, target in route_maps)
             for key in ("offset-in", "offset-out"):
                 if key in scope and (acl := scope[key]["access-list"]) != "0":
                     definition = acl_rows.get((rip["profile"], "ipv4", acl))
@@ -999,6 +1026,16 @@ def check_references(
                 ref("rip-external-key-chain", index, False)
             ref("rip-interface", index, interface["name"] in interface_names)
             for direction in ("in", "out"):
+                if binding := interface.get("route-filter-" + direction):
+                    kind, name = next(iter(binding.items()))
+                    if kind == "prefix-list":
+                        ref(
+                            "rip-route-filter-prefix-list",
+                            index,
+                            (process["family"], name) in prefix_lists,
+                        )
+                    else:
+                        ref("rip-route-filter-route-map", index, name in route_maps)
                 field = "distribute-list-" + direction
                 if field in interface:
                     ref("rip-prefix-list", index, ("ipv4", interface[field]) in prefix_lists)

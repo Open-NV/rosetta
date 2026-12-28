@@ -80,3 +80,11 @@ on a trunk and both static MAC cases. Forwarding remains untested.
 Run `bash lab/eos/run.sh campaign-pvlan` in its own isolated guest. The [six fixed cases](campaign/pvlan-v1.json) use VLAN 310 as the primary, 320 for isolated hosts and 330 for a community. The three local Ethernet ports exercise access membership, secondary trunk settings and explicit egress translation. Each check reads only the listed commands in their expected parent context. A standalone host or VLAN name can match even if secondary configuration failed elsewhere, so inspect every case. The [combined model](../../tests/opennv/test_eos_pvlan_campaign.py) separately checks relationships across stanzas.
 
 These checks use the [EOS VLAN guide](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans). Confirm role-specific hardware support, tag translation and permitted and blocked traffic on the target switch.
+
+### IPv6 OSPF link controls
+
+Run `bash lab/eos/run.sh campaign-ospfv3` with the single lab slot free. The [current eight checks](campaign/ospfv3-v2.json) cover routing, a process and ID, interface addressing and area, cost, priority, network type and timers. Each result describes its own filtered readback. The [original command set](campaign/ospfv3-v1.json) is retained for replay of the [earlier discrepancies](../../fixtures/captures/eos/ospfv3/). See the [observed command spellings](../../docs/ospfv3.md#arista-ceosarm-lab-4358m) before interpreting an accepted command as a configuration match.
+
+## Ethernet RIPv2 route maps
+
+Run `bash lab/eos/run.sh campaign-rip-filters` to check four independent policy definitions and inbound/outbound bindings at global and Ethernet1 scope. The test uses an isolated, shut Ethernet port and takes a separate projection after each case. [Trial 1](../../fixtures/captures/eos/rip-filters/trial-1.json) retained the invalid-input result for an explicit `intf` keyword. [Trial 2](../../fixtures/captures/eos/rip-filters/trial-2.json) matched all nine cases using the port name directly. The [peer trials](rip/README.md) use separate guests and measure routing behavior.

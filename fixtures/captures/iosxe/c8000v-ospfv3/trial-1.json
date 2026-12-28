@@ -1,0 +1,32 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-28T16:20:24Z",
+  "finished_utc": "2026-12-28T16:51:50Z",
+  "candidate": "lab/c8000v/ospfv3.cfg",
+  "console_steps": 31,
+  "candidate_lines": 27,
+  "confirmed_step_count": 31,
+  "status": "readback-mismatch incomplete-target-block",
+  "readback_verified": false,
+  "peer_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "input_sha256": {
+    "lab/c8000v/ospfv3.cfg": "41317e9df02927bf04bbafc761c1a0f702008339612ccd7ac94eed3797e41e3c",
+    "lab/c8000v/run-c8000v.exp": "9f58209c13f9cefcdc998c37351218a5a7f44e7054b76b2326b094165e9ab62b",
+    "lab/c8000v/run-c8000v-full-readback.exp": "888cad6570635f1a6e673f390fb298da81f7f6b2bb55e538a65307613ee3b54a",
+    "lab/c8000v/run-c8000v-ospfv3.exp": "8b9331ed69db105f66f81a50eb95fa0170f3c12e1ef6a74945a2295d12bfa825"
+  },
+  "evidence": "local-incomplete"
+}

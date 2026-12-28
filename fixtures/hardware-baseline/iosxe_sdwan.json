@@ -991,6 +991,179 @@
     "syntax_sha256": "d6317797991da0eaf9e0759e1e31d69ccd60bd28fd2db7b6cd7e0c09dcbbf820",
     "typed": null
   },
+  "iosxe-sdwan-port-settings-autoneg": {
+    "native_sha256": "9a6aa408afdfa2004002d3082122cf214c3304882aefaab5a44dcd0227108303",
+    "statements": 2,
+    "syntax_sha256": "a2b0ffbf527e55d543415f6213c2ad2cfb2c0cf6f916bb0138353fa6aba862b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-duplex": {
+    "native_sha256": "ac8f5d293fb82125b47736d204219250ca6b5a92c58581e691b2250843c7fb3c",
+    "statements": 2,
+    "syntax_sha256": "51854b9e4a4694281f1f0dc6491b798f0738c9067f31b3b075437333bfdd5de0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "auto",
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-duplex-autoneg": {
+    "native_sha256": "6cc0faa6eb6cb35d72beaf28fc58be29a414fc3af9d0c5c0ecb18f68074c46a5",
+    "statements": 2,
+    "syntax_sha256": "483c9119357a18b34498163efb91138df3056f4f8cd9bec98ef0056ed6f9a679",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "duplex": "full",
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-fixed-rj45": {
+    "native_sha256": "0dd741e3bee22ddccadaefd2413a36b15c41b0b85af77b3efe585506edc04402",
+    "statements": 2,
+    "syntax_sha256": "e82e01a0570ff6eac454414c05e3f425b4ef3712009352ebc5e70878baf8fa01",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": false,
+                  "duplex": "half",
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan",
+                  "speed-mbps": 100
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-fixed-speed": {
+    "native_sha256": "c6dc5b6105454ec5117f8a1b935318baa5760e228084ce1ee3612bb50dfa0188",
+    "statements": 2,
+    "syntax_sha256": "a814f2161ea82951a671bac5bbf5277283c3ea54206a0a29e3c50d2a77f72bcf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan",
+                  "speed-mbps": 100
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-speed-autoneg": {
+    "native_sha256": "cc58b032453a80989c609adc2988b6832b811b4b2260ca1348d094178505d5c7",
+    "statements": 2,
+    "syntax_sha256": "6b9532ec4474dbce73fc63525bfcaf600badc7ae1f949480435b5f9479454cf3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "autonegotiation": true,
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan",
+                  "speed-mbps": 1000
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-port-settings-speed-duplex": {
+    "native_sha256": "1f495d2f9b0d14a4a79e49377b560d0d710c93b8f5d40fdaed2b1d42092a6e5f",
+    "statements": 2,
+    "syntax_sha256": "c45d0d31c9cb3ea3b47da4dc8c01b62bd7175677a1bb651c33df41e86a3dc77c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "ethernet": {
+                  "duplex": "full",
+                  "port-settings": true,
+                  "profile": "iosxe_sdwan",
+                  "speed-mbps": 10
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-qfp-threshold": {
     "native_sha256": "dc4533e6abd047b387b06489afe45b964befa5f36453f0c995c1212d05f173db",
     "statements": 1,

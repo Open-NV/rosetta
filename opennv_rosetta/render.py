@@ -9,6 +9,7 @@ from ipaddress import ip_interface, ip_network
 from . import (
     aaa_servers,
     acl,
+    archive,
     bfd,
     bgp_controls,
     bgp_paths,
@@ -18,6 +19,7 @@ from . import (
     dhcp_relay,
     dhcpv6,
     dot1x,
+    eem,
     eigrp,
     encapsulation,
     eos_chassis,
@@ -25,6 +27,7 @@ from . import (
     ethernet,
     evpn,
     fhrp,
+    file_services,
     filter_native,
     flowspec,
     icmp,
@@ -69,6 +72,7 @@ from . import (
     vpn,
     vyos_bonding,
     vyos_bridge,
+    vyos_files,
     vyos_l2_tunnel,
     vyos_macsec,
     vyos_qinq,
@@ -273,9 +277,8 @@ def _cli(
         lines.extend(managed_lan.interface_lines(cfg))
         lines.extend(acl.attachments(os, cfg))
         if "cdp-enabled" in cfg:
-            if os not in management.CDP:
-                raise ConfigError("No interface CDP mapping on this profile")
-            lines.append(" cdp enable" if cfg["cdp-enabled"] else " no cdp enable")
+            cdp_command = management.cdp_interface_command(os, row["name"])
+            lines.append((" " if cfg["cdp-enabled"] else " no ") + cdp_command)
         for action in ("transmit", "receive"):
             if "lldp-" + action in cfg:
                 keyword = "" if cfg["lldp-" + action] else "no "
@@ -1065,6 +1068,16 @@ def translate(platform, candidate):
                 for row in device.get("xr-te", {}).get("lfa", [])
             },
         )
+    if archives := device.get("config-archive"):
+        result += "".join(line + "\n" for line in archive.lines(platform, archives)) + "!\n"
+    if applets := device.get("eem-applet"):
+        result += "".join(line + "\n" for line in eem.lines(platform, applets))
+    if files := device.get("file-services"):
+        result += "".join(line + "\n" for line in file_services.lines(platform, files))
+    if vy_files := device.get("vyos-files"):
+        if platform != "vyos":
+            raise ConfigError("VyOS file services require the VyOS profile")
+        result += "".join(line + "\n" for line in vyos_files.lines(vy_files))
     if management_apis := device.get("management-apis"):
         api_cli = netconf.render(platform, management_apis)
         if platform == "iosxe_sdwan" and result.startswith("system\n"):

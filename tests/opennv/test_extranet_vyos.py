@@ -115,7 +115,7 @@ def test_vyos_candidate_requires_terminal_exact_deny_and_agreed_permits():
             "set protocols rip interface eth0 send version '2'",
             "set protocols rip interface eth0 send version '1'",
         ),
-        ("set protocols rip timers update '10'", "set protocols rip timers update '4'"),
+        ("set protocols rip timers update '30'", "set protocols rip timers update '4'"),
         ("set protocols rip timers timeout '180'", "set protocols rip timers timeout '2147483648'"),
         (
             "set interfaces ethernet eth0 address '192.0.2.2/30'",
@@ -203,3 +203,62 @@ def test_cli_reports_only_sanitized_issue_codes_for_vyos_mismatch(monkeypatch, c
 def test_filtered_passive_network_cannot_shadow_peers_or_transit(network):
     candidate = VYOS.replace("198.19.0.", network + ".")
     assert not check_extranet(AGREEMENT, IOSXE, candidate).passed_agreement_checks
+
+
+@pytest.mark.parametrize("tagged", [False, True])
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    ("timer", "value", "unsafe"),
+    [
+        ("timeout", 5, "vyos"),
+        ("timeout", 89, "vyos"),
+        ("timeout", 90, None),
+        ("timeout", 181, None),
+        ("update", 10, None),
+        ("update", 60, None),
+        ("update", 61, "iosxe"),
+        ("update", 2147483647, "iosxe"),
+    ],
+)
+def test_compare_timer_drift_with_the_other_side(tagged, reverse, timer, value, unsafe):
+    folder = EXAMPLE.with_name("extranet-vyos-tagged") if tagged else EXAMPLE
+    partner = json.loads((folder / "agreement.json").read_text())
+    cisco = (folder / "iosxe.cfg").read_text()
+    candidate = (folder / "vyos.set").read_text()
+    default = 30 if timer == "update" else 180
+    changed = candidate.replace(f"timers {timer} '{default}'", f"timers {timer} '{value}'")
+    left, right = (changed, cisco) if reverse else (cisco, changed)
+    if reverse:
+        partner = {"left": partner["right"], "right": partner["left"]}
+    result = check_extranet(json.dumps(partner), left, right)
+    assert not result.passed_agreement_checks
+    expected = ["rip-peer-timer-mismatch"]
+    if unsafe:
+        receiver = "left" if partner["left"]["platform"] == unsafe else "right"
+        expected.append(receiver + "-rip-timeout-too-short")
+    assert result.issues == tuple(expected)
+
+
+@pytest.mark.parametrize(
+    ("update", "timeout", "passes"),
+    [(5, 15, True), (5, 14, False), (45, 135, True), (45, 134, False), (180, 180, False)],
+)
+def test_matching_vyos_peer_timers_still_need_three_update_intervals(update, timeout, passes):
+    data = json.loads(AGREEMENT)
+    data["left"].update(platform="vyos", interface="eth0")
+    right = VYOS.replace("timers update '30'", f"timers update '{update}'").replace(
+        "timers timeout '180'", f"timers timeout '{timeout}'"
+    )
+    left = (
+        right.replace("192.0.2.2/30", "192.0.2.1/30")
+        .replace("198.51.100.", "SWAP.")
+        .replace("203.0.113.", "198.51.100.")
+        .replace("SWAP.", "203.0.113.")
+        .replace("198.19.0.", "198.19.1.")
+        .replace("garbage-collection '120'", "garbage-collection '60'")
+    )
+    result = check_extranet(json.dumps(data), left, right)
+    assert result.passed_agreement_checks is passes
+    assert result.issues == (
+        () if passes else ("left-rip-timeout-too-short", "right-rip-timeout-too-short")
+    )

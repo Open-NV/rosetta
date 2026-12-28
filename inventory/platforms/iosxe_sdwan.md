@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **143** have primary examples, **98** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **143** have primary examples, **99** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -36,9 +36,9 @@ Example links open the first case in each group. Vector includes independent exp
 | AAA method lists | C | [documented 103](#source-103) | [Path](../schema/search.md#match-iosxe_sdwan-aaa-method-lists) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L465) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | C | [documented 183](#source-183) | [Path](../schema/search.md#match-iosxe_sdwan-radius) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L472) | Servers, groups, ports, retransmit, source, VRF and failover |
 | TACACS+ | C | [documented 104](#source-104) | [Path](../schema/search.md#match-iosxe_sdwan-tacacs) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L479) | Legacy hosts, named groups, deadtime and command authorization |
-| SSH | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ssh) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3056) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L339) | Version, source filtering, idle timeout, host key references and algorithms |
+| SSH | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ssh) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3056) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L339) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | C | [documented 125](#source-125) | [Path](../schema/search.md#match-iosxe_sdwan-tls-and-trust) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L500) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
-| File services | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L591) | SCP, SFTP and TFTP source, VRF and permissions |
+| File services | C | [documented 193](#source-193) | [Path](../schema/search.md#match-iosxe_sdwan-file-services) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L591) | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [documented 136](#source-136) | [Path](../schema/search.md#match-iosxe_sdwan-redundancy) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L84) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
 | Boot and upgrade | C | [documented 558](#source-558) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | C | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L417) | Archive, checkpoint, rollback, commit confirmed and persistence |
@@ -77,7 +77,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet identity | C | [documented 138](#source-138) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-identity) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3195) | Aliases, slot/port/lane, description, subinterface naming and ranges |
 | Administrative state | C | — | [Path](../schema/search.md#match-iosxe_sdwan-administrative-state) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3252) | Shutdown, no shutdown, disable, absence, inherited defaults |
 | Frame size | C | [documented 140](#source-140) | [Path](../schema/search.md#match-iosxe_sdwan-frame-size) | [Vector 3](../../fixtures/typed/iosxe_sdwan.json#L3138) | System MTU, L2/L3 MTU, jumbo, MSS, DF and encapsulation overhead |
-| Port speed and duplex | H | [documented 139](#source-139) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
+| Port speed and duplex | H | [documented 139](#source-139) · [documented 763](#source-763) | [Path](../schema/search.md#match-iosxe_sdwan-port-speed-and-duplex) | [Plan 8](../../fixtures/hardware/iosxe_sdwan.json#L48) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | — | [Path](../schema/search.md#match-iosxe_sdwan-optics-and-phy) | — | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-pause) | — | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
@@ -151,11 +151,11 @@ Example links open the first case in each group. Vector includes independent exp
 | Static routes | C | [documented 65](#source-65) · [documented 161](#source-161) | [Path](../schema/search.md#match-iosxe_sdwan-static-routes) | [Vector 9](../../fixtures/typed/iosxe_sdwan.json#L3496) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L101) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | C | [documented 146](#source-146) | [Path](../schema/search.md#match-iosxe_sdwan-policy-based-routing) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L3976) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L579) | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | C | [documented 156](#source-156) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L453) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
-| BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L192) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | C | [documented 184](#source-184) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4017) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| BFD | C | — | [Path](../schema/search.md#match-iosxe_sdwan-bfd) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L192) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
+| RIP and RIPng | C | [documented 184](#source-184) | [Path](../schema/search.md#match-iosxe_sdwan-rip-and-ripng) | [Vector 1](../../fixtures/typed/iosxe_sdwan.json#L4017) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L451) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | C | [documented 127](#source-127) | [Path](../schema/search.md#match-iosxe_sdwan-eigrp) | [Strict 7](../../fixtures/research/iosxe_sdwan.json#L437) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | C | [documented 162](#source-162) | [Path](../schema/search.md#match-iosxe_sdwan-ospfv2) | [Vector 6](../../fixtures/typed/iosxe_sdwan.json#L2075) · [Strict 2](../../fixtures/research/iosxe_sdwan.json#L94) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L689) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPFv3 | C | — | [Path](../schema/search.md#match-iosxe_sdwan-ospfv3) | [Vector 5](../../fixtures/typed/iosxe_sdwan.json#L1967) · [Strict 4](../../fixtures/research/iosxe_sdwan.json#L689) | IPv4 and IPv6 families, instances, areas, link cost, network type, timers, priority, inheritance, passive, MTU, BFD and IPsec authentication |
 | OSPF areas | C | [documented 171](#source-171) | [Path](../schema/search.md#match-iosxe_sdwan-ospf-areas) | [Strict 4](../../fixtures/research/iosxe_sdwan.json#L423) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | C | [documented 172](#source-172) | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L430) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
 | IS-IS | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-is-is) | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
@@ -1153,3 +1153,9 @@ DIA source-prefix translation on eligible WAN links. Scope is the Cisco NAT66 fe
 **documented** · [Catalyst SD-WAN privileged EXEC diagnostics](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
 
 Onboarding certificate validity, local control properties and chassis inventory can be inspected separately. No Manager claim, template attachment, hardware stacking or failover is established by those commands.
+
+### Source 763
+
+**documented** · [IOS XE Catalyst SD-WAN 26.2.1 RJ45](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Ordered combined settings preserve omitted values. Compare the Manager preview with show running-config yang. Normal display can use separate commands. SFP and SFP+ ports are excluded.

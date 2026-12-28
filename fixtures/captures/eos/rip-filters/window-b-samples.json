@@ -1,0 +1,38 @@
+{
+  "case_set_id": "eos-rip-partner-b-v1",
+  "observed_utc": "2026-12-28T17:37:54.529473+00:00",
+  "network_mode": "none",
+  "config_sha256": "c596c640d098bcfca8a071be4bdf9960638023beb86103e9c4c1fa4083a00ea2",
+  "worker_sha256": "54b5b81fd14903727f8bda2cd57cacd29a4a660a031952d671cccc4f0589eec4",
+  "settle_seconds": 15,
+  "import_bit_order": [
+    "203.0.113.0/25",
+    "203.0.113.128/25"
+  ],
+  "export_bit_order": [
+    "198.51.100.1/32",
+    "198.51.100.2/32"
+  ],
+  "before": "00",
+  "selected_after_each_pair": [
+    "10",
+    "10",
+    "10",
+    "10",
+    "10"
+  ],
+  "live_exports_elapsed_ms_and_mask": [
+    [
+      7685,
+      "10"
+    ],
+    [
+      22309,
+      "10"
+    ]
+  ],
+  "after_withdrawal": "00",
+  "expected_mask": "01",
+  "passed_policy_check": false,
+  "packet_forwarding_tested": false
+}

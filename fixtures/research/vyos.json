@@ -2147,5 +2147,68 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i",
     "assumption": "The pinned VyOS CLI accepts a zero VNI syntactically. Commit and interoperability with the actual peer still require testing.",
     "native": "set interfaces geneve gnv99 vni 0\nset interfaces geneve gnv99 remote 192.0.2.99\n"
+  },
+  {
+    "id": "vyos-ospfv3-ethernet-p2p-tuned",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Active point-to-point Ethernet adjacency in area 0. Peer uses matching 10/40-second Hello/dead timers, interface MTU 1500, and instance ID 0. Point-to-point does not elect a DR, so no priority is set.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.31\nset protocols ospfv3 interface eth0 area 0\nset protocols ospfv3 interface eth0 network point-to-point\nset protocols ospfv3 interface eth0 hello-interval 10\nset protocols ospfv3 interface eth0 dead-interval 40\nset protocols ospfv3 interface eth0 retransmit-interval 5\nset protocols ospfv3 interface eth0 cost 10\nset protocols ospfv3 interface eth0 transmit-delay 1\nset protocols ospfv3 interface eth0 ifmtu 1500\nset protocols ospfv3 interface eth0 instance-id 0\n"
+  },
+  {
+    "id": "vyos-ospfv3-ethernet-broadcast-dr",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Broadcast Ethernet LAN with DR/BDR election. Priority 100 makes this router eligible and preferred over peers with lower priorities during the initial election. Peers share the 10/40-second timers and instance ID 0.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.32\nset protocols ospfv3 interface eth1 area 0\nset protocols ospfv3 interface eth1 network broadcast\nset protocols ospfv3 interface eth1 priority 100\nset protocols ospfv3 interface eth1 hello-interval 10\nset protocols ospfv3 interface eth1 dead-interval 40\nset protocols ospfv3 interface eth1 retransmit-interval 5\nset protocols ospfv3 interface eth1 cost 25\nset protocols ospfv3 interface eth1 transmit-delay 1\nset protocols ospfv3 interface eth1 instance-id 0\n"
+  },
+  {
+    "id": "vyos-ospfv3-ethernet-broadcast-no-dr",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Broadcast LAN participant that must not become DR or BDR. The directly connected peers use the same 5/20-second timers and instance ID 1. The interface MTU is at least 1400.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.33\nset protocols ospfv3 interface eth2 area 0.0.0.42\nset protocols ospfv3 interface eth2 network broadcast\nset protocols ospfv3 interface eth2 priority 0\nset protocols ospfv3 interface eth2 hello-interval 5\nset protocols ospfv3 interface eth2 dead-interval 20\nset protocols ospfv3 interface eth2 retransmit-interval 3\nset protocols ospfv3 interface eth2 cost 50\nset protocols ospfv3 interface eth2 transmit-delay 1\nset protocols ospfv3 interface eth2 ifmtu 1400\nset protocols ospfv3 interface eth2 instance-id 1\n"
+  },
+  {
+    "id": "vyos-ospfv3-ethernet-passive-prefix",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Passive routed Ethernet in area 0 advertises its IPv6 prefixes but is not expected to form an adjacency or send/accept OSPFv3 protocol traffic. Timer and DR tuning is intentionally omitted for the passive link.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.34\nset protocols ospfv3 interface eth3 area 0\nset protocols ospfv3 interface eth3 passive\n"
+  },
+  {
+    "id": "vyos-ospfv3-ethernet-custom-instance-mtu",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Point-to-point link in area 0.0.0.42 uses non-default instance ID 7, which the neighbor must also use. The link's physical MTU is at least 1400. OSPFv3 uses that MTU for database description packets.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.35\nset protocols ospfv3 interface eth4 area 0.0.0.42\nset protocols ospfv3 interface eth4 network point-to-point\nset protocols ospfv3 interface eth4 instance-id 7\nset protocols ospfv3 interface eth4 ifmtu 1400\nset protocols ospfv3 interface eth4 hello-interval 1\nset protocols ospfv3 interface eth4 dead-interval 4\nset protocols ospfv3 interface eth4 retransmit-interval 10\nset protocols ospfv3 interface eth4 transmit-delay 2\nset protocols ospfv3 interface eth4 cost 65535\n"
+  },
+  {
+    "id": "vyos-ospfv3-loopback-passive",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html",
+    "assumption": "Passive loopback prefix is advertised into the backbone area without forming an adjacency. The router ID is a unique IPv4-format protocol identifier. The loopback's IPv6 address must be configured separately.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.36\nset protocols ospfv3 interface lo area 0\nset protocols ospfv3 interface lo passive\n"
+  },
+  {
+    "id": "vyos-ospfv3-bfd-profile",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html#ospfv3-ipv6",
+    "assumption": "The Ethernet link refers to a named BFD profile. Verify daemon activation, peer capability and negotiated timers separately.",
+    "native": "set protocols bfd profile PARTNER interval transmit 300\nset protocols bfd profile PARTNER interval receive 300\nset protocols bfd profile PARTNER interval multiplier 4\nset protocols ospfv3 parameters router-id 192.0.2.82\nset protocols ospfv3 interface eth0 area 0\nset protocols ospfv3 interface eth0 bfd profile PARTNER\nset protocols ospfv3 interface eth0 network point-to-point\n"
+  },
+  {
+    "id": "vyos-ospfv3-mtu-ignore",
+    "feature": "ospfv3",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html#ospfv3-ipv6",
+    "assumption": "An explicit database description MTU and an independent MTU mismatch exception are both present. Confirm the actual path MTU and packet delivery before considering this exception.",
+    "native": "set protocols ospfv3 parameters router-id 192.0.2.83\nset protocols ospfv3 interface eth0 area 0\nset protocols ospfv3 interface eth0 ifmtu 1400\nset protocols ospfv3 interface eth0 mtu-ignore\nset protocols ospfv3 interface eth0 instance-id 0\n"
+  },
+  {
+    "id": "vyos-tftp-vrf-ipv6-port",
+    "feature": "file-services",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html",
+    "assumption": "The directory is rooted under /config and uploads remain disabled by default. The address must be assigned locally and the named VRF must already exist. The candidate is syntax-only.",
+    "native": "set service tftp-server directory '/config/tftpboot'\nset service tftp-server listen-address '2001:db8::1' vrf 'MGMT'\nset service tftp-server port '6969'"
   }
 ]

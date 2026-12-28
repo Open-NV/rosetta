@@ -4976,6 +4976,189 @@
       }
     }
   },
+  "eos-ospfv3-broadcast-baseline": {
+    "native_sha256": "e3ebce8e48538c13a3ae4f781ad7b526d8dafc80671f118116eabe2cb4d27041",
+    "statements": 12,
+    "syntax_sha256": "f9de8823936feac40faf394f7530106bcf54c3a650c417a91e8adc6f1d668a70",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet1",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 10,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "priority": 1,
+                  "process": "9",
+                  "profile": "eos",
+                  "retransmit-interval": 5,
+                  "transmit-delay": 1
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "9",
+              "profile": "eos",
+              "router-id": "192.0.2.1",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospfv3-broadcast-high-priority": {
+    "native_sha256": "45ff55ac2e54d6e000a50dbd8f0d18b12500865e9c6657ddda1c1c90419f37a7",
+    "statements": 12,
+    "syntax_sha256": "2abd43cce4683a8a04c11db7912cc8e9e82a37b4358427d0dff1338185dd3556",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet5",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 65535,
+                  "dead-interval": 60,
+                  "hello-interval": 20,
+                  "priority": 255,
+                  "process": "12",
+                  "profile": "eos",
+                  "retransmit-interval": 1,
+                  "transmit-delay": 10
+                },
+                "routed": true
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "12",
+              "profile": "eos",
+              "router-id": "192.0.2.14",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospfv3-broadcast-priority": {
+    "native_sha256": "069bca64caab33095d11a00141aa8191e5533edc47ac2756d75a57a2554eb51a",
+    "statements": 12,
+    "syntax_sha256": "e384a6e8117a80f8258a04b329cecec3d7efa829391185c86fc8af2ae3410f80",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet3",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 20,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "priority": 128,
+                  "process": "10",
+                  "profile": "eos",
+                  "retransmit-interval": 10,
+                  "transmit-delay": 2
+                },
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "10",
+              "profile": "eos",
+              "router-id": "192.0.2.12",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospfv3-ethernet-priority-alternate": {
+    "native_sha256": "a5044c989d0b6273e0eb5cd1ea0eb1d6d5a2ba3a3bbbe340fb470143f65c6138",
+    "statements": 13,
+    "syntax_sha256": "fb9b2202ee3de882a2500dfa84ddfdefc1c593be87016a28b791f11a3932d1c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet1",
+                "ospfv3": {
+                  "area": 0,
+                  "eos-ipv6-ospf": {
+                    "cost": 71,
+                    "dead-interval": 19,
+                    "hello-interval": 3,
+                    "priority": 0,
+                    "transmit-delay": 2
+                  },
+                  "process": "71",
+                  "profile": "eos",
+                  "retransmit-interval": 7
+                },
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "71",
+              "profile": "eos",
+              "router-id": "192.0.2.71",
+              "syntax": "ipv6-router"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv6-unicast-routing": true
+          }
+        }
+      }
+    }
+  },
   "eos-ospfv3-interface": {
     "native_sha256": "c5d2ca6e5585f5baf25de65cb331dc3d3995d5c091704b941264a82ed85d382a",
     "statements": 5,
@@ -5031,6 +5214,96 @@
               ],
               "profile": "eos",
               "router-id": "192.0.2.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospfv3-point-to-point-fast-timers": {
+    "native_sha256": "730abe9390b0b61df27ceeeb6e7fdc923a4d80bb04d3b41be4e8bb0a87a384ed",
+    "statements": 13,
+    "syntax_sha256": "242bd3092714dd8d3c952080e5778ff5688b3f65fa8d38df211281610a32e6aa",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet2",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 30,
+                  "dead-interval": 8,
+                  "hello-interval": 2,
+                  "network-type": "point-to-point",
+                  "priority": 0,
+                  "process": "9",
+                  "profile": "eos",
+                  "retransmit-interval": 10,
+                  "transmit-delay": 2
+                },
+                "routed": true
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "9",
+              "profile": "eos",
+              "router-id": "192.0.2.11",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ospfv3-point-to-point-wide-timers": {
+    "native_sha256": "d2b51073fddcf0e3e32c90a190c7806eed5f43d3f274a7617144f8bad03e2417",
+    "statements": 13,
+    "syntax_sha256": "2fc1a36c3d7ae375488618628c111a92096d383f044804f8d81ca69e3cc4ad36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:71::1/64"
+                ],
+                "name": "Ethernet4",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 100,
+                  "dead-interval": 90,
+                  "hello-interval": 30,
+                  "network-type": "point-to-point",
+                  "priority": 1,
+                  "process": "11",
+                  "profile": "eos",
+                  "retransmit-interval": 15,
+                  "transmit-delay": 5
+                },
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "11",
+              "profile": "eos",
+              "router-id": "192.0.2.13",
               "syntax": "ipv6-router"
             }
           ]
@@ -6464,6 +6737,101 @@
     "syntax_sha256": "a5d297db10024260691dd597fe4fe45c23219e8cee531624b107494fc43ebfca",
     "typed": null
   },
+  "eos-rip-ethernet-directional-maps": {
+    "native_sha256": "a5e78da19aab03cc980e2143633f8be2c49667f0cec6272ed9835594216fd306",
+    "statements": 14,
+    "syntax_sha256": "239a5fc54e5350eff920ce5725af6dd150828a672e7e39880abe8537a63e2185",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "distribute-route-map-in": "EOS-RIP-I-IN",
+                  "distribute-route-map-out": "EOS-RIP-I-OUT",
+                  "name": "Ethernet1"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-I-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-I-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-RIP-I-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-I-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-I-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-I-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-rip-explicit-timers": {
     "native_sha256": "c00485c293dff10abf615bda8f1b88f11333377758f357950c868ea8f019d709",
     "statements": 5,
@@ -6494,6 +6862,235 @@
           "config": {
             "ipv4-routing": true
           }
+        }
+      }
+    }
+  },
+  "eos-rip-global-directional-maps": {
+    "native_sha256": "bfa64a9410ea230ed90d0bacd77ac0273d5704dfa65f5e5b29f99ecaaa7fafe3",
+    "statements": 14,
+    "syntax_sha256": "25564324a36020cc0e4d9bd3cac3705e6039153c48c4290e3d78e9a88fdbcdc8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "distribute-route-map-in": "EOS-RIP-G-IN",
+              "distribute-route-map-out": "EOS-RIP-G-OUT",
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-RIP-G-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-G-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-rip-per-interface-precedence": {
+    "native_sha256": "f552c746d3b3481e1160d3cc44178de7fd04702d70d92066b39c304b6a2db5e8",
+    "statements": 22,
+    "syntax_sha256": "802a54d01d4f217e04ba9dc2328b724156d7979e5de52a0b80158421cc851f11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": false,
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "distribute-route-map-in": "EOS-RIP-G-IN",
+              "distribute-route-map-out": "EOS-RIP-G-OUT",
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "distribute-route-map-in": "EOS-RIP-I-IN",
+                  "distribute-route-map-out": "EOS-RIP-I-OUT",
+                  "name": "Ethernet1"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/30"
+                }
+              ],
+              "syntax": "eos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-G-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-I-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "EOS-RIP-I-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ],
+          "route-map": [
+            {
+              "name": "EOS-RIP-G-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-G-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-G-OUT",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-I-IN",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-I-IN",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "name": "EOS-RIP-I-OUT",
+              "statement": [
+                {
+                  "action": "permit",
+                  "match-ipv4-prefix-list": "EOS-RIP-I-OUT",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
         }
       }
     }

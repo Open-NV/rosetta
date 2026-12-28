@@ -129,6 +129,26 @@ def _check(profile, text, implicit_vrfs):
     ):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
+    if "eem-applet" in device:
+        issues.add("eem-syslog-matching-and-feedback-review-required")
+    if "config-archive" in device:
+        issues.add("configuration-history-storage-and-access-review-required")
+    if (
+        device.get("file-services", {}).get("scp-server-enabled")
+        or "scp-server" in system.get("nxos-feature", [])
+        or "vyos-files" in device
+    ):
+        issues.add("file-service-exposure-and-authorization-review-required")
+    if profile == "nxos" and system.keys() & {"nxos-ssh-source-interface", "nxos-ssh-vrf-source"}:
+        issues.add("ssh-source-address-and-vrf-review-required")
+    if profile == "iosxr":
+        if any(c.get("cdp-enabled") for c in port_configs) and not system.get("cdp-enabled"):
+            issues.add("xr-cdp-global-activation-review-required")
+        if any(
+            row.get("kind") == "interface-detection"
+            for row in device.get("routing", {}).get("bfd", {}).get("setting", [])
+        ):
+            issues.add("xr-bfd-member-links-timers-and-peer-review-required")
     if profile == "iosxe_sdwan" and (
         "managed-switching" in system or any("managed-switching" in cfg for cfg in port_configs)
     ):
@@ -545,6 +565,32 @@ def _check(profile, text, implicit_vrfs):
     for process in device.get("rip", {}).get("rip-process", []):
         if process.keys() & {"redistribute-static-map", "redistribute-direct-map"}:
             issues.add("redistribution-route-export-review-required")
+        if any(
+            scope.keys() & {"route-policy-in", "route-policy-out"}
+            for scope in [process, *process.get("rip-interface", [])]
+        ):
+            issues.add("xr-rip-import-and-export-policy-review-required")
+        if profile == "iosxr" and any(
+            port.get("passive") for port in process.get("rip-interface", [])
+        ):
+            issues.add("xr-rip-passive-receive-review-required")
+        if any(
+            scope.keys() & {"distribute-route-map-in", "distribute-route-map-out"}
+            for scope in [process, *process.get("rip-interface", [])]
+        ):
+            issues.add("eos-rip-filter-precedence-and-match-review-required")
+            # The cEOS lab retained interface maps in running-config but
+            # selected an unapproved route. Never infer enforcement here.
+            if any(
+                link.keys() & {"distribute-route-map-in", "distribute-route-map-out"}
+                for link in process.get("rip-interface", [])
+            ):
+                issues.add("eos-rip-interface-filter-lab-mismatch")
+        if any(
+            port.keys() & {"route-filter-in", "route-filter-out"}
+            for port in process.get("rip-interface", [])
+        ):
+            issues.add("nxos-rip-route-filter-review-required")
         if "default-originate" in process:
             issues.add("rip-default-export-review-required")
         if timers := process.get("basic-timers"):

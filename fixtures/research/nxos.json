@@ -598,8 +598,8 @@
     "id": "nxos-ipv4-standard-acl",
     "feature": "standard-ipv4-acls",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-ip-acls.html",
-    "assumption": "Synthetic RFC5737 source prefix. Standalone ACL is not attached to an interface or control plane.",
-    "native": "ip access-list LAB-STANDARD\n  10 permit 198.51.100.0/24"
+    "assumption": "A source-only test in the unified Nexus IPv4 ACL syntax. The inventory label describes the match. NX-OS uses an explicit IP protocol and an unrestricted destination. The list is unattached. Verify direction, implicit deny, forwarding and counters on the target release.",
+    "native": "ip access-list LAB-STANDARD\n  10 permit ip 198.51.100.0/24 any"
   },
   {
     "id": "nxos-mac-acl",
@@ -2042,5 +2042,124 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html",
     "assumption": "Complete NX-OS process hierarchy with two NETs sharing one system ID, IPv4 and IPv6 address families, both interface activation commands, level-specific metrics, and startup overload signaling.",
     "native": "feature isis\nrouter isis DUAL\n net 49.0001.0000.0000.0010.00\n net 49.0002.0000.0000.0010.00\n is-type level-1-2\n address-family ipv4 unicast\n address-family ipv6 unicast\n set-overload-bit on-startup 60\ninterface ethernet 1/4\n ip router isis DUAL\n ipv6 router isis DUAL\n isis metric 40 level-1\n isis metric 60 level-2\n"
+  },
+  {
+    "id": "nxos-ospfv3-broadcast-baseline",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.3(x) synthetic Ethernet port with IPv6 configured. Broadcast is shown as the configuration-guide network example.",
+    "native": "feature ospfv3\nrouter ospfv3 201\n address-family ipv6 unicast\n!\ninterface ethernet 1/2\n no switchport\n ipv6 address 2001:db8:12::1/64\n ipv6 router ospfv3 201 area 0\n ospfv3 network broadcast\n ospfv3 cost 25\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 priority 1\n ospfv3 retransmit-interval 5\n ospfv3 transmit-delay 2\n"
+  },
+  {
+    "id": "nxos-ospfv3-point-to-point-fast-timers",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html",
+    "assumption": "NX-OS 10.4(x) command reference spelling. Confirm network type and timer agreement on the intended routed Ethernet link.",
+    "native": "feature ospfv3\nrouter ospfv3 202\n address-family ipv6 unicast\n!\ninterface ethernet 1/3\n no switchport\n ipv6 address 2001:db8:13::1/64\n ipv6 router ospfv3 202 area 0\n ospfv3 network point-to-point\n ospfv3 cost 30\n ospfv3 hello-interval 5\n ospfv3 dead-interval 20\n ospfv3 priority 0\n ospfv3 retransmit-interval 10\n ospfv3 transmit-delay 1\n"
+  },
+  {
+    "id": "nxos-ospfv3-point-to-point-command-reference-form",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) command-reference spelling variant for point-to-point. Cisco's 10.3(x)/10.6(x) configuration guides spell it `point-point`. Verify the exact release parser before using this variation. Timers are assumed matched at both ends.",
+    "native": "feature ospfv3\nrouter ospfv3 203\n address-family ipv6 unicast\n!\ninterface ethernet 1/4\n no switchport\n ipv6 address 2001:db8:14::1/64\n ipv6 router ospfv3 203 area 0\n ospfv3 network point-to-point\n ospfv3 cost 40\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 priority 1\n ospfv3 retransmit-interval 5\n ospfv3 transmit-delay 2\n"
+  },
+  {
+    "id": "nxos-ospfv3-broadcast-priority",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-n9k-configuring-ospfv3-93x.html",
+    "assumption": "Nexus 9000 NX-OS 10.3(x) synthetic shared Ethernet using explicit broadcast network type. Priority 100 is a DR-election value. Timer values must match neighbors.",
+    "native": "feature ospfv3\nrouter ospfv3 204\n address-family ipv6 unicast\n!\ninterface ethernet 1/5\n no switchport\n ipv6 address 2001:db8:15::1/64\n ipv6 router ospfv3 204 area 0\n ospfv3 network broadcast\n ospfv3 cost 100\n ospfv3 hello-interval 30\n ospfv3 dead-interval 90\n ospfv3 priority 100\n ospfv3 retransmit-interval 15\n ospfv3 transmit-delay 5\n"
+  },
+  {
+    "id": "nxos-ospfv3-point-to-point-boundary-values",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_o_cmds.html",
+    "assumption": "NX-OS 10.4(x) command reference spelling. Confirm network type and timer agreement on the intended routed Ethernet link.",
+    "native": "feature ospfv3\nrouter ospfv3 205\n address-family ipv6 unicast\n!\ninterface ethernet 1/6\n no switchport\n ipv6 address 2001:db8:16::1/64\n ipv6 router ospfv3 205 area 0\n ospfv3 network point-to-point\n ospfv3 cost 65535\n ospfv3 hello-interval 1\n ospfv3 dead-interval 4\n ospfv3 priority 255\n ospfv3 retransmit-interval 1\n ospfv3 transmit-delay 450\n"
+  },
+  {
+    "id": "nxos-eem-notice-routed-port",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-ROUTED-PORT\n event syslog occurs 4 pattern \"LINK-3-UPDOWN\"\n action 1.0 syslog msg \"Inspect the routed Ethernet uplink\"\n"
+  },
+  {
+    "id": "nxos-eem-notice-high-watermark",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-HIGH-WATERMARK\n event syslog pattern \"LAB-QUEUE-HIGH\"\n action 1.0 syslog priority warnings msg \"Check the interface counters\"\n"
+  },
+  {
+    "id": "nxos-eem-notice-process-change",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/107X/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-107x/m-configuring-eem.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-PROCESS-CHANGE\n event syslog occurs 2 pattern \"LAB-ROUTING-STATE\"\n action 1.0 syslog priority notifications msg \"Review local routing state\"\n"
+  },
+  {
+    "id": "nxos-ssh-client-mgmt-vrf",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.6(x) outbound SSH client source. Verify address ownership, VRF membership and routing. Default management context, port availability and reachability are external assumptions.",
+    "native": "ip ssh source-interface mgmt0 vrf management\ninterface mgmt0\n vrf member management\n ip address 192.0.2.24/24\n"
+  },
+  {
+    "id": "nxos-ssh-client-loopback-vrf",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.6(x) outbound SSH client source. Verify address ownership, VRF membership and routing. Default management context, port availability and reachability are external assumptions.",
+    "native": "vrf context BLUE\n!\ninterface loopback1\n vrf member BLUE\n ip address 192.0.2.32/32\n!\nip ssh source-interface loopback1 vrf BLUE\n"
+  },
+  {
+    "id": "nxos-ssh-client-routed",
+    "feature": "ssh",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.6(x) outbound SSH client source. Verify address ownership, VRF membership and routing. Default management context, port availability and reachability are external assumptions.",
+    "native": "interface Ethernet1/1\n no switchport\n ip address 192.0.2.82/31\n!\nip ssh source-interface Ethernet1/1\n"
+  },
+  {
+    "id": "nxos-rip-v4-prefix-pair",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. Two exact IPv4 prefix lists. Confirm ingress route selection and peer advertisements separately. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nip prefix-list N4-IN seq 10 permit 203.0.113.0/24\nip prefix-list N4-OUT seq 10 permit 198.51.100.0/24\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n ip router rip PARTNER\n ip rip route-filter prefix-list N4-IN in\n ip rip route-filter prefix-list N4-OUT out\n"
+  },
+  {
+    "id": "nxos-rip-v6-prefix-pair",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. RIPng with exact IPv6 permits. Check release and SKU support for the IPv6 family and interface commands. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nipv6 prefix-list N6-IN seq 10 permit 2001:db8:113::/48\nipv6 prefix-list N6-OUT seq 10 permit 2001:db8:100::/48\nrouter rip PARTNER\n address-family ipv6 unicast\ninterface Ethernet1/30\n no switchport\n ipv6 address 2001:db8:ff::1/64\n ipv6 router rip PARTNER\n ipv6 rip route-filter prefix-list N6-IN in\n ipv6 rip route-filter prefix-list N6-OUT out\n"
+  },
+  {
+    "id": "nxos-rip-v4-map-pair",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. Apply IPv4 prefix matches through route maps. Independently verify how this attach point handles nonmatching routes. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nip prefix-list N4-IN seq 10 permit 203.0.113.0/24\nroute-map FILTER-N4-IN permit 10\n match ip address prefix-list N4-IN\n!\nip prefix-list N4-OUT seq 10 permit 198.51.100.0/24\nroute-map FILTER-N4-OUT permit 10\n match ip address prefix-list N4-OUT\n!\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n ip router rip PARTNER\n ip rip route-filter route-map FILTER-N4-IN in\n ip rip route-filter route-map FILTER-N4-OUT out\n"
+  },
+  {
+    "id": "nxos-rip-v6-map-pair",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. Use separate inbound and outbound IPv6 route maps. Verify platform support and RIPng route-map match semantics. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nipv6 prefix-list N6-IN seq 10 permit 2001:db8:113::/48\nroute-map FILTER-N6-IN permit 10\n match ipv6 address prefix-list N6-IN\n!\nipv6 prefix-list N6-OUT seq 10 permit 2001:db8:100::/48\nroute-map FILTER-N6-OUT permit 10\n match ipv6 address prefix-list N6-OUT\n!\nrouter rip PARTNER\n address-family ipv6 unicast\ninterface Ethernet1/30\n no switchport\n ipv6 address 2001:db8:ff::1/64\n ipv6 router rip PARTNER\n ipv6 rip route-filter route-map FILTER-N6-IN in\n ipv6 rip route-filter route-map FILTER-N6-OUT out\n"
+  },
+  {
+    "id": "nxos-rip-dual-stack-filter-kinds",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. One port carries two protocol families. Inbound lists and outbound route maps refer to disjoint IPv4 and IPv6 objects. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nip prefix-list N4-IN seq 10 permit 203.0.113.0/24\nip prefix-list N4-OUT seq 10 permit 198.51.100.0/24\nroute-map FILTER-N4-OUT permit 10\n match ip address prefix-list N4-OUT\n!\nipv6 prefix-list N6-IN seq 10 permit 2001:db8:113::/48\nipv6 prefix-list N6-OUT seq 10 permit 2001:db8:100::/48\nroute-map FILTER-N6-OUT permit 10\n match ipv6 address prefix-list N6-OUT\n!\nrouter rip PARTNER\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n ip router rip PARTNER\n ip rip route-filter prefix-list N4-IN in\n ip rip route-filter route-map FILTER-N4-OUT out\n ipv6 address 2001:db8:ff::1/64\n ipv6 router rip PARTNER\n ipv6 rip route-filter prefix-list N6-IN in\n ipv6 rip route-filter route-map FILTER-N6-OUT out\n"
+  },
+  {
+    "id": "nxos-rip-dual-stack-map-import",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. Apply family-specific import maps and direct export lists. Verify both planes with allowed, denied and withdrawn routes. Local export routes and a peer are separate prerequisites.",
+    "native": "feature rip\nip prefix-list N4-IN seq 10 permit 203.0.113.0/24\nroute-map FILTER-N4-IN permit 10\n match ip address prefix-list N4-IN\n!\nip prefix-list N4-OUT seq 10 permit 198.51.100.0/24\nipv6 prefix-list N6-IN seq 10 permit 2001:db8:113::/48\nroute-map FILTER-N6-IN permit 10\n match ipv6 address prefix-list N6-IN\n!\nipv6 prefix-list N6-OUT seq 10 permit 2001:db8:100::/48\nrouter rip PARTNER\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n ip router rip PARTNER\n ip rip route-filter route-map FILTER-N4-IN in\n ip rip route-filter prefix-list N4-OUT out\n ipv6 address 2001:db8:ff::1/64\n ipv6 router rip PARTNER\n ipv6 rip route-filter route-map FILTER-N6-IN in\n ipv6 rip route-filter prefix-list N6-OUT out\n"
   }
 ]

@@ -1,0 +1,398 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-ospfv3-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "ipv6-routing",
+      "expected_readback": [
+        "ipv6 unicast-routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 unicast-routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ipv6 unicast-routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "process",
+      "expected_readback": [
+        "ipv6 router ospf 71",
+        "   router-id 192.0.2.71"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ipv6 router ospf 71",
+          "mode": "ospfv3",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router-id 192.0.2.71",
+          "mode": "ospfv3",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "ipv6 router ospf 71"
+      ],
+      "missing": [
+        "   router-id 192.0.2.71"
+      ],
+      "failed_command_index": 1,
+      "failed_command": "ipv6 router ospf 71",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    },
+    {
+      "id": "routed-ethernet",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   ipv6 ospf 71 area 0.0.0.0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ipv6 address 2001:db8:71::1/64",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ipv6 ospf 71 area 0.0.0.0",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   ipv6 ospf 71 area 0.0.0.0"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "broadcast-priority",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ospfv3 cost 71",
+        "   ospfv3 priority 0"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ospfv3 cost 71",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ospfv3 priority 0",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   ospfv3 cost 71",
+        "   ospfv3 priority 0"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "hello-dead",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ospfv3 hello-interval 3",
+        "   ospfv3 dead-interval 19"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ospfv3 hello-interval 3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ospfv3 dead-interval 19",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   ospfv3 hello-interval 3",
+        "   ospfv3 dead-interval 19"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "retransmission",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ospfv3 ipv6 retransmit-interval 7"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ospfv3 ipv6 retransmit-interval 7",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   ospfv3 ipv6 retransmit-interval 7"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "transmit-delay",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ospfv3 transmit-delay 2"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ospfv3 transmit-delay 2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   ospfv3 transmit-delay 2"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "point-to-point",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ospfv3 network point-to-point"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ospfv3 network point-to-point",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1"
+      ],
+      "missing": [
+        "   ospfv3 network point-to-point"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T16:09:13.905774+00:00"
+}

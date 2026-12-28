@@ -1321,5 +1321,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-bfd-commands.html",
     "assumption": "Synthetic managed Catalyst SD-WAN cEdge system setting. Cisco qualified BFD commands document this syslog toggle from IOS XE 17.6.3 and say state changes generate a message per session. Check release, Manager template preview and syslog destination/volume. This reports events; it does not create BFD sessions or configure Manager alarms.",
     "native": "system\n alarms alarm bfd-state-change syslog\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospfv3-ipv6-interface-timers",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92",
+    "assumption": "Managed IOS XE Catalyst SD-WAN form explicitly shown by Cisco for IPv6 OSPFv3 interface activation, Hello, and dead intervals. Service VPN/VRF and routing process deployment are assumed outside this fragment.",
+    "native": "interface Ethernet0/0\n ospfv3 1 ipv6 area 0\n ospfv3 1 ipv6 hello-interval 10\n ospfv3 1 ipv6 dead-interval 40\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospfv3-ipv6-broadcast-priority",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92",
+    "assumption": "Cisco’s Catalyst SD-WAN OSPFv3 CLI example directly shows the IPv6 `network broadcast` and `priority` command forms. Priority applies to this broadcast/multiaccess example.",
+    "native": "interface Ethernet0/1\n ospfv3 2 ipv6 area 0\n ospfv3 2 ipv6 network broadcast\n ospfv3 2 ipv6 priority 100\n"
+  },
+  {
+    "id": "iosxe-sdwan-ospfv3-ipv6-retransmit",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92",
+    "assumption": "Cisco’s SD-WAN OSPFv3 CLI example directly shows IPv6 retransmit interval. Cost and transmit-delay are omitted because the cited managed OSPFv3 example does not evidence those commands.",
+    "native": "interface Ethernet0/2\n ospfv3 3 ipv6 area 0\n ospfv3 3 ipv6 retransmit-interval 8\n"
   }
 ]

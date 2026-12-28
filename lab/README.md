@@ -2,6 +2,8 @@
 
 Only one network OS guest may run at a time. Every local Docker runner must claim the unique name `opennv-rosetta-lab` before it starts. A name collision stops the run. Leave other projects alone. Use a dedicated isolated lab and a separate authorization for a multi-node topology. Never connect a production interface.
 
+[Ethernet partner checks](../docs/ethernet-wan.md#checking-an-extranet-agreement) include [VyOS passive port controls](vyos/rip_guard/) and the [cEOS interface filter mismatch](eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m). Review the observed routes separately from configuration readback.
+
 See the [Ethernet tunnel probes](../docs/ethernet-overlays.md) and [FlowSpec and BGP monitoring trials](../docs/flowspec.md) for the saved configurations, rejected commands, and reproduction steps. Run only one guest at a time.
 
 See the [isolated VRRP runs](../docs/virtual-gateways.md) for comparable single-router checks and failure records.
@@ -146,3 +148,7 @@ the successful offline parse. No policy or peer negotiation was tested.
 - [VyOS ring sizes](vyos/rings/) matched configuration and driver queries on two isolated boots.
 - [EOS transmit queues](eos/campaign-queues.md) remained unavailable after bounded retries on cEOSarm.
 - [SONiC buffer tables](sonic/README.md) have isolated CONFIG_DB readbacks.
+
+### OSPFv3 link controls
+
+The [cEOS command comparisons](eos/README.md#ipv6-ospf-link-controls), [VyOS commit and FRR probe](vyos/README.md#ospfv3-ethernet-and-loopback-controls) and [autonomous XE two-process trial](c8000v/README.md#ospfv3-link-controls) ran separately. See [the per-image findings](../docs/ospfv3.md#what-the-isolated-guests-returned) for differences between accepted input, scoped configuration matches and backend observations.

@@ -1804,5 +1804,138 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
     "assumption": "DMVPN spoke using an Ethernet underlay and a statically mapped hub. Ethernet0/1 must reach the hub NBMA address. Holdtime and shortcut behavior are release and topology dependent. Authentication, routing and IPsec are omitted.",
     "native": "interface Ethernet0/1\n ip address 198.51.100.22 255.255.255.0\n no shutdown\ninterface Tunnel111\n ip address 10.41.0.2 255.255.255.0\n tunnel source Ethernet0/1\n tunnel mode gre multipoint\n ip nhrp network-id 111\n ip nhrp map 10.41.0.1 198.51.100.1\n ip nhrp map multicast 198.51.100.1\n ip nhrp nhs 10.41.0.1 nbma 198.51.100.1 multicast\n ip nhrp holdtime 300\n ip nhrp shortcut\n"
+  },
+  {
+    "id": "ios-ospfv3-classic-p2p-timers-cost",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
+    "assumption": "Classic IOS IPv6 OSPFv3 interface form. IPv6 is enabled and routed. Both ends use the same area and Hello/dead values. The point-to-point type has no DR/BDR election, so no priority is set.",
+    "native": "ipv6 router ospf 10\n router-id 192.0.2.10\n!\ninterface GigabitEthernet0/0\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 10 area 0\n ipv6 ospf network point-to-point\n ipv6 ospf cost 25\n ipv6 ospf hello-interval 5\n ipv6 ospf dead-interval 20\n"
+  },
+  {
+    "id": "ios-ospfv3-classic-broadcast-dr-priority",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
+    "assumption": "Classic IOS OSPFv3 broadcast multiaccess example. Router priority 100 is used only because this is a multiaccess network. Peers need a compatible area and timer configuration.",
+    "native": "ipv6 router ospf 20\n router-id 192.0.2.20\n!\ninterface GigabitEthernet0/1\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 20 area 0.0.0.20\n ipv6 ospf network broadcast\n ipv6 ospf priority 100\n ipv6 ospf hello-interval 10\n ipv6 ospf dead-interval 40\n"
+  },
+  {
+    "id": "ios-ospfv3-classic-retransmit-transmit-delay",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/ipv6/command/reference/ipv6_book/ipv6_08.html",
+    "assumption": "Classic IOS interface retransmit and transmit delay are in seconds. Retransmit is kept above expected link round-trip delay. The selected broadcast link does not imply priority changes.",
+    "native": "ipv6 router ospf 30\n router-id 192.0.2.30\n!\ninterface GigabitEthernet0/3\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 30 area 0\n ipv6 ospf network broadcast\n ipv6 ospf retransmit-interval 8\n ipv6 ospf transmit-delay 2\n"
+  },
+  {
+    "id": "ios-ospfv3-classic-cost-only",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html#wp1049686",
+    "assumption": "Classic IOS interface cost override is 1 through 65535. This value is within range. Cost changes the advertised link metric. The Ethernet link’s default network type is retained.",
+    "native": "ipv6 router ospf 40\n router-id 192.0.2.40\n!\ninterface GigabitEthernet0/2\n ipv6 address 2001:db8:54::1/64\n ipv6 ospf 40 area 0\n ipv6 ospf cost 120\n"
+  },
+  {
+    "id": "ios-ospfv3-classic-process-override",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "The process-qualified command overrides the corresponding IPv6 interface timer on releases supporting both forms. Confirm whether the image retains the lower-priority setting.",
+    "native": "ipv6 router ospf 45\n router-id 192.0.2.45\ninterface GigabitEthernet0/1\n ipv6 address 2001:db8:45::1/64\n ipv6 ospf 45 area 0\n ipv6 ospf retransmit-interval 9\n ospfv3 45 retransmit-interval 6\n"
+  },
+  {
+    "id": "ios-ospfv3-inherited-all-instances",
+    "feature": "ospfv3",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-m1.html",
+    "assumption": "An unqualified timer applies across interface instances. Verify that the specific process override wins on the selected release.",
+    "native": "router ospfv3 93\n router-id 192.0.2.93\n address-family ipv6 unicast\n exit-address-family\n!\ninterface GigabitEthernet0/2\n ipv6 address 2001:db8:93::1/64\n ospfv3 93 ipv6 area 0\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 93 hello-interval 3\n ospfv3 93 dead-interval 12\n"
+  },
+  {
+    "id": "ios-file-services-scp-disable",
+    "feature": "file-services",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/d1/sec-d1-cr-book/sec-cr-i2.html",
+    "assumption": "Explicitly returns the IOS SCP server to its documented disabled default.",
+    "native": "no ip scp server enable\n"
+  },
+  {
+    "id": "ios-eem-notice-routed-port",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-ROUTED-PORT\n event syslog pattern \"LINEPROTO-5-UPDOWN\" occurs 4\n action 1.0 syslog msg \"Inspect the routed Ethernet uplink\"\n"
+  },
+  {
+    "id": "ios-eem-notice-high-watermark",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-HIGH-WATERMARK\n event syslog pattern \"LAB-QUEUE-HIGH\"\n action 1.0 syslog priority warnings msg \"Check the interface counters\"\n"
+  },
+  {
+    "id": "ios-eem-notice-process-change",
+    "feature": "event-automation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/eem/configuration/15-s/eem-15-s-book/eem-policy-cli.html",
+    "assumption": "Synthetic literal detector and local syslog action. Verify the exact event identifier, severity and occurrence count on the intended release. This example does not run CLI commands.",
+    "native": "event manager applet LAB-PROCESS-CHANGE\n event syslog pattern \"LAB-ROUTING-STATE\" occurs 2\n action 1.0 syslog priority notifications msg \"Review local routing state\"\n"
+  },
+  {
+    "id": "ios-archive-local-checkpoint-trigger",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html",
+    "assumption": "Cisco IOS archive configuration with a writable local flash filesystem. The filename prefix uses documented hostname and timestamp substitutions. Writing the configuration triggers an archive. No archive, copy, or restore operation is issued by this fragment.",
+    "native": "archive\n path flash:/rosetta/archive-$h-$t\n maximum 8\n write-memory\n"
+  },
+  {
+    "id": "ios-archive-periodic-local-retention",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html",
+    "assumption": "Cisco IOS platform with writable local flash storage. The archive retains six versions and schedules a 12-hour archive interval. Storage capacity and filesystem support must be checked on the target platform.",
+    "native": "archive\n path flash:LAB-PERIODIC\n maximum 6\n time-period 720\n"
+  },
+  {
+    "id": "ios-archive-logger-hidekeys",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_l1.html",
+    "assumption": "Cisco IOS configuration change logger. This enables local configuration-change logging and hides password information from the log. No syslog destination or remote archive is configured.",
+    "native": "archive\n log config\n  logging enable\n  hidekeys\n"
+  },
+  {
+    "id": "ios-archive-periodic-write-and-logger",
+    "feature": "configuration-management",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book/cf_m1.html",
+    "assumption": "Cisco IOS platform with writable local flash storage. The archive retains four versions, schedules daily archives, also archives on write-memory, and enables password-suppressed change logging.",
+    "native": "archive\n path flash:/rosetta/daily\n maximum 4\n time-period 1440\n write-memory\n log config\n  logging enable\n  hidekeys\n"
+  },
+  {
+    "id": "ios-radius-endpoint-default-ports",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html",
+    "assumption": "Cisco IOS 15M&T named RADIUS endpoint syntax. Documentation-only address. No shared key or AAA method list is represented. Port defaults are intentionally not asserted, and the endpoint is not activated for authentication by this record.",
+    "native": "radius server IOS-RAD-A\n address ipv4 192.0.2.61\n!\n"
+  },
+  {
+    "id": "ios-radius-endpoint-auth-accounting-ports",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html",
+    "assumption": "Cisco IOS 15M&T named RADIUS endpoint with explicit UDP authentication and accounting ports. Documentation-only address. Key, method lists, reachability, and server behavior are out of scope.",
+    "native": "radius server IOS-RAD-B\n address ipv4 192.0.2.62 auth-port 1812 acct-port 1813\n!\n"
+  },
+  {
+    "id": "ios-radius-endpoint-auth-port-only",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_rad/configuration/15-mt/sec-usr-rad-15-mt-book/sec-cfg-radius.html",
+    "assumption": "Cisco IOS 15M&T named RADIUS endpoint with an explicit authentication port and omitted accounting port. This is endpoint configuration only. No authentication method or secret is configured.",
+    "native": "radius server IOS-RAD-C\n address ipv4 192.0.2.63 auth-port 1912\n!\n"
+  },
+  {
+    "id": "ios-radius-group-one-named-member",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=120",
+    "assumption": "Cisco IOS Release 15SY named RADIUS server and explicit `server name` group-member form. The synthetic server is already defined. No shared key, method list, or endpoint activation is represented.",
+    "native": "radius server IOS-GROUP-A\n address ipv4 192.0.2.71 auth-port 1812 acct-port 1813\n!\naaa group server radius IOS-AUTH-GROUP\n server name IOS-GROUP-A\n"
+  },
+  {
+    "id": "ios-radius-group-two-named-members-ordered",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=120",
+    "assumption": "Cisco IOS Release 15SY named RADIUS endpoints referenced by explicit `server name` group members. The group keeps authored member order. No secret, method list, or authentication use is configured.",
+    "native": "radius server IOS-GROUP-B\n address ipv4 192.0.2.72 auth-port 1812 acct-port 1813\n!\nradius server IOS-GROUP-C\n address ipv4 192.0.2.73 auth-port 1912 acct-port 1913\n!\naaa group server radius IOS-ORDERED-GROUP\n server name IOS-GROUP-C\n server name IOS-GROUP-B\n"
   }
 ]

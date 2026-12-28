@@ -5364,6 +5364,259 @@
       }
     }
   },
+  "vyos-ospfv3-bfd-profile": {
+    "native_sha256": "8e11ab1173ebdcc45c70a0a684dfafce47cd36b93ffea08318ea70077393d972",
+    "statements": 7,
+    "syntax_sha256": "09aa1ca144f6f916226b65c29d760aba7e7d58d9f9f6a9f4805ab7dd7275dd9d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bfd": {
+            "setting": [
+              {
+                "id": "profile-PARTNER",
+                "kind": "named-profile",
+                "multiplier": 4,
+                "name": "PARTNER",
+                "profile": "vyos",
+                "receive-interval-ms": 300,
+                "transmit-interval-ms": 300
+              }
+            ]
+          },
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "bfd-profile": "PARTNER",
+                  "name": "eth0",
+                  "network-type": "point-to-point"
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.82",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-ethernet-broadcast-dr": {
+    "native_sha256": "0a51eed309398f360b7e4c4d6865514c6628f261fd352358fea1684a680f7a7d",
+    "statements": 10,
+    "syntax_sha256": "1f91dec106a521b52e19f0f7c72297991163b2731f9c876eac5b0e46fe59a541",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "cost": 25,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "instance-id": 0,
+                  "name": "eth1",
+                  "network-type": "broadcast",
+                  "priority": 100,
+                  "retransmit-interval": 5,
+                  "transmit-delay": 1
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.32",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-ethernet-broadcast-no-dr": {
+    "native_sha256": "30a9a87a1b3c58de469b32bb687b82ec02a089358a3468a922fc566dd80da1ef",
+    "statements": 11,
+    "syntax_sha256": "cf9a83892db4006a5a63378fce80ec82110eee8cab3fd8d8b3a6976ff3a0ba3d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 42,
+                  "cost": 50,
+                  "dead-interval": 20,
+                  "hello-interval": 5,
+                  "ifmtu": 1400,
+                  "instance-id": 1,
+                  "name": "eth2",
+                  "network-type": "broadcast",
+                  "priority": 0,
+                  "retransmit-interval": 3,
+                  "transmit-delay": 1
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.33",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-ethernet-custom-instance-mtu": {
+    "native_sha256": "ebb51347aa8b93c300597354f98bb11164d8084c38a67d495da28bd94debd3a4",
+    "statements": 10,
+    "syntax_sha256": "a80848704548542cdb0335117225b79f5770a91f694adde8ec9a5a543d70e79d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 42,
+                  "cost": 65535,
+                  "dead-interval": 4,
+                  "hello-interval": 1,
+                  "ifmtu": 1400,
+                  "instance-id": 7,
+                  "name": "eth4",
+                  "network-type": "point-to-point",
+                  "retransmit-interval": 10,
+                  "transmit-delay": 2
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.35",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-ethernet-p2p-tuned": {
+    "native_sha256": "fe72410688a578e3f8336b9f0d6987085d0246d38e93dfd1961ee431be01fd45",
+    "statements": 10,
+    "syntax_sha256": "e50192bb919db582a70ab5d52dbe52156bd62801b3d63d09babdfbb057d846e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "cost": 10,
+                  "dead-interval": 40,
+                  "hello-interval": 10,
+                  "ifmtu": 1500,
+                  "instance-id": 0,
+                  "name": "eth0",
+                  "network-type": "point-to-point",
+                  "retransmit-interval": 5,
+                  "transmit-delay": 1
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.31",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-ethernet-passive-prefix": {
+    "native_sha256": "27c69cf48d31f8de9223d8d5e70f591071f0023e5caa5605b227f696850ba1f8",
+    "statements": 3,
+    "syntax_sha256": "8d7065100ddb056bcee4c781e3a2ecab02ebb9872e1af54af8611d781ce12a4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "name": "eth3",
+                  "passive": true
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.34",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-loopback-passive": {
+    "native_sha256": "6793a49d5737432d2e424d49d31cea7df1b4e63466e97c27ee3bdd029a06d6bf",
+    "statements": 3,
+    "syntax_sha256": "b20804d0b623c7a43cbf965848c88590685b0c21641a0fcaa41b9055cd858b56",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "name": "lo",
+                  "passive": true
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.36",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ospfv3-mtu-ignore": {
+    "native_sha256": "e44a6d9203fb44aa2ab4bcbf738abdd163cc43107f062972213555fc26c7818c",
+    "statements": 5,
+    "syntax_sha256": "bfd622424630668be204044fdf7e4a7094b5c818058e67e31f1810fe8f0a6012",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "default",
+              "ospfv3-link": [
+                {
+                  "area": 0,
+                  "ifmtu": 1400,
+                  "instance-id": 0,
+                  "mtu-ignore": true,
+                  "name": "eth0"
+                }
+              ],
+              "profile": "vyos",
+              "router-id": "192.0.2.83",
+              "syntax": "set"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-partner-ospf-connected": {
     "native_sha256": "d61d76bd85ba5961ff9ddd8216879025d3cd1ce36a7a0e3ce5b1ec007739065e",
     "statements": 1,
@@ -8336,7 +8589,41 @@
     "native_sha256": "14a330b6278ae1a88eac452ab376be7b9cea253ce0d7c90bbf8d2df03658303c",
     "statements": 2,
     "syntax_sha256": "203bc7e6d8bc19e2121e86bce2174dd51631ecce3c6636b1eded7b047b93cf9f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-files": {
+          "tftp-server": {
+            "directory": "/config/tftpboot",
+            "tftp-listener": [
+              {
+                "address": "192.0.2.1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-tftp-vrf-ipv6-port": {
+    "native_sha256": "4d7db2633eea7d6c5a9e1e93b3a174c7d4c4e9a91ff749e5eccc2ff96ae11451",
+    "statements": 3,
+    "syntax_sha256": "badca665d4052ced8a1d1321e0c8db38d6d2646a47293f4556ae204615ddabce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-files": {
+          "tftp-server": {
+            "directory": "/config/tftpboot",
+            "port": 6969,
+            "tftp-listener": [
+              {
+                "address": "2001:db8::1",
+                "vrf": "MGMT"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-tls-syslog-name-validation": {
     "native_sha256": "95fb29d1f53d135262d5bc6db820dc97f9bb9f72f0995193e749ddafac2ceefd",

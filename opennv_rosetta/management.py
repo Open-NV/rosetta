@@ -8,7 +8,14 @@ from .policy import decimal, store
 from .switching import expand
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
-CDP = IOS | {"nxos"}
+CDP = IOS | {"nxos", "iosxr"}
+CDP_GLOBAL = {"nxos": "cdp enable", "iosxr": "cdp"}
+CDP_TIMERS = {"ios", "iosxe", "nxos", "iosxr"}
+_NX_SOURCE = re.compile(
+    r"mgmt0|[Ll]oopback(?:0|[1-9][0-9]{0,3})|"
+    r"[Ee]thernet[1-9][0-9]{0,2}/[1-9][0-9]{0,2}(?:/[1-9][0-9]{0,2})?|"
+    r"port-channel[1-9][0-9]{0,3}|[Vv]lan[1-9][0-9]{0,3}"
+)
 CAMPUS = {"ios", "iosxe", "nxos"}
 NAMES = {"iosxr": "domain name", "eos": "ip domain-name", "nxos": "ip domain-name"}
 SSH = {
@@ -43,7 +50,39 @@ def append_unique(cfg, field, value):
     rows.append(value)
 
 
+def cdp_interface_command(platform, name):
+    if platform == "iosxr":
+        from .xr_interfaces import ETHERNET
+
+        if not re.fullmatch(ETHERNET, name):
+            raise ConfigError("IOS XR CDP requires a physical Ethernet port in this profile")
+        return "cdp"
+    if platform in CDP:
+        return "cdp enable"
+    raise ConfigError("No interface CDP mapping on this profile")
+
+
+def _ssh_source(name):
+    if not _NX_SOURCE.fullmatch(name):
+        raise ConfigError("Unsupported NX-OS SSH source interface")
+    if name.lower().startswith("vlan") and int(name[4:]) > 4094:
+        raise ConfigError("Invalid NX-OS SSH source VLAN")
+    if name.lower().startswith("loopback") and int(name[8:]) > 1023:
+        raise ConfigError("Invalid NX-OS SSH source loopback")
+
+
 def validate(cfg):
+    if "nxos-ssh-source-interface" in cfg:
+        _ssh_source(cfg["nxos-ssh-source-interface"])
+    for row in cfg.get("nxos-ssh-vrf-source", []):
+        _ssh_source(row["source-interface"])
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}", row["vrf"])
+            or row["vrf"].lower() == "all"
+        ):
+            raise ConfigError("Invalid NX-OS SSH source VRF")
+    if "cdp-timer" in cfg and "cdp-holdtime" in cfg and cfg["cdp-timer"] >= cfg["cdp-holdtime"]:
+        raise ConfigError("CDP holdtime must exceed the advertisement interval")
     if "eos-spanning-tree" in cfg:
         stp = cfg["eos-spanning-tree"]
         if {"spanning-tree-mode", "vlan-priority"} & cfg.keys():
@@ -122,10 +161,12 @@ def log_target(cfg, host, **attrs):
 
 
 def cli(platform, cfg, line):
-    global_cdp = "cdp enable" if platform == "nxos" else "cdp run"
+    global_cdp = CDP_GLOBAL.get(platform, "cdp run")
     if platform in CDP and line in (global_cdp, "no " + global_cdp):
         store(cfg, "cdp-enabled", not line.startswith("no "))
-    elif platform in CAMPUS and (m := re.fullmatch(r"cdp (timer|holdtime) ([0-9]+)", line)):
+    elif platform in CDP_TIMERS and (
+        m := re.fullmatch(r"cdp (timer|holdtime) (0|[1-9][0-9]*)", line)
+    ):
         store(cfg, "cdp-" + m[1], decimal(m[2], 255))
     elif platform in {"ios", "iosxe"} and line in ("cdp advertise-v2", "no cdp advertise-v2"):
         store(cfg, "cdp-version", 1 if line.startswith("no ") else 2)
@@ -184,6 +225,13 @@ def cli(platform, cfg, line):
             append_unique(cfg, "name-server", ip(server))
     elif m := re.fullmatch(r"snmp-server (contact|location) (.+)", line):
         store(cfg, "snmp-" + m[1], text_value(m[2]))
+    elif platform == "nxos" and (
+        m := re.fullmatch(r"ip ssh source-interface (\S+)(?: vrf (\S+))?", line)
+    ):
+        if m[2]:
+            append_unique(cfg, "nxos-ssh-vrf-source", {"vrf": m[2], "source-interface": m[1]})
+        else:
+            store(cfg, "nxos-ssh-source-interface", m[1])
     elif line == SSH.get(platform):
         store(cfg, "ssh-version", 2)
     elif platform in ROUTING_PLATFORMS and line.removeprefix("no ") in ROUTING_FLAGS:
@@ -316,14 +364,12 @@ def lines(platform, cfg):
     if "cdp-enabled" in cfg:
         if platform not in CDP:
             raise ConfigError("No CDP mapping on this profile")
-        command = "cdp enable" if platform == "nxos" else "cdp run"
+        command = CDP_GLOBAL.get(platform, "cdp run")
         out.append(("" if cfg["cdp-enabled"] else "no ") + command)
     if platform not in CAMPUS and any(
         field in cfg
         for field in (
             "cdp-version",
-            "cdp-timer",
-            "cdp-holdtime",
             "spanning-tree-mode",
             "vlan-priority",
         )
@@ -336,6 +382,8 @@ def lines(platform, cfg):
             out.append(("" if version == 2 else "no ") + "cdp advertise-v2")
     for key in ("timer", "holdtime"):
         if "cdp-" + key in cfg:
+            if platform not in CDP_TIMERS:
+                raise ConfigError("No CDP timer mapping for this profile")
             out.append(f"cdp {key} {cfg['cdp-' + key]}")
     if stp := cfg.get("eos-spanning-tree"):
         if platform != "eos":
@@ -371,6 +419,13 @@ def lines(platform, cfg):
     if zone := cfg.get("time-zone"):
         body = " ".join(str(zone[k]) for k in ("name", "hours", "minutes") if k in zone)
         out.append(("set system time-zone " if vy else "clock timezone ") + body)
+    if cfg.keys() & {"nxos-ssh-source-interface", "nxos-ssh-vrf-source"}:
+        if platform != "nxos":
+            raise ConfigError("Explicit SSH client source requires NX-OS")
+        if source := cfg.get("nxos-ssh-source-interface"):
+            out.append("ip ssh source-interface " + source)
+        for row in cfg.get("nxos-ssh-vrf-source", []):
+            out.append(f"ip ssh source-interface {row['source-interface']} vrf {row['vrf']}")
     if "ssh-version" in cfg:
         if platform not in SSH:
             raise ConfigError("No SSH version mapping")

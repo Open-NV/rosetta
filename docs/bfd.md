@@ -10,7 +10,7 @@ session. A protocol binding supplies no implicit timer values.
 | NX-OS | Interface timers with `min_rx` | 50–999 ms, multiplier 1–50. The default 50/50/3 settings can inherit global values on recent releases. |
 | EOS | Interface timers with `min-rx` | 50–60000 ms, multiplier 3–50 |
 | Autonomous IOS XE | OSPFv2 `bfd all-interfaces` | One matching process in the default VRF |
-| IOS XR | Interface IETF mode and IPv4 or IPv6 fast detection | Explicit mode and address families. Use `parse_xr_session` for an example ending in `commit`. |
+| IOS XR | Bundle IETF mode, per-family destinations, intervals, multipliers and fast detection | Explicit mode and address families. Use `parse_xr_session` for an example ending in `commit`. |
 | VyOS | Named profiles and peer sessions | 10–60000 ms, multiplier 2–255. Peer options include source, VRF, profile, echo, passive, shutdown and multihop. |
 
 On VyOS, multihop and IPv6 peers require explicit source addresses.
@@ -35,3 +35,17 @@ After adding the IPv6 source address, [trial two](../fixtures/captures/vyos/igp/
 confirmed storage of the named timers and IPv4 and IPv6 peer settings.
 The isolated node had no BFD peer. The tests also change one stored receive
 timer to ensure drift is detected.
+
+## IOS XR BFD on Ethernet bundles
+
+The [NCS 540 26.x example](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=9) configures both address families on the main bundle. The [two synthetic endpoints](../fixtures/research/iosxr.json) have IDs `iosxr-bfd-dual-stack-bundle-peer-1` and `iosxr-bfd-dual-stack-bundle-peer-2`. Each points at the other end's IPv4 and IPv6 addresses. The bundle numbers are local.
+
+The model stores the explicit IETF mode, then keeps the destination, fast detection, multiplier and interval for each family separate. It requires the main bundle, explicit IETF mode and matching family activation for these additional controls. A standalone fast detection setting can still occur on a physical port.
+
+| Field | Offline check | Device qualification |
+|---|---|---|
+| Destination | Unicast literal of the matching IP family | Confirm that the neighbor owns it. Check static addressing when using IPv6 link-local addresses. |
+| Minimum interval | 4 through 30000 milliseconds | Check platform floor, traffic rate, member count, release and offload mode |
+| Multiplier | 3 through 50 | Verify the negotiated intervals and observed detection time |
+
+The [timer procedure](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=18) distinguishes the IPv4 command minimum of 2 from the supported minimum of 3. The IPv6 profile applies the same conservative bounds as an assumption. [IPv6 offload restrictions](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/routing/26xx/b-routing-cg-26xx-ncs540/bfd-over-bundle.pdf#page=43) can further restrict intervals and session count. The [regressions](../tests/opennv/test_xr_bundle_bfd.py) exercise representation and validation. They leave actual member loss, BFD session establishment and traffic recovery open.

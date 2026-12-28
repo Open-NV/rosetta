@@ -2319,3 +2319,100 @@ vyos-ip6gretap-dual-stack-inner-addresses|GENEVE and GRETAP
 vyos-ip6gretap-vrf-disable|GENEVE and GRETAP
 vyos-gretap-explicit-mtu-bridge|GENEVE and GRETAP
 vyos-geneve-vni-zero|GENEVE and GRETAP
+vyos-ospfv3-ethernet-p2p-tuned|OSPFv3
+vyos-ospfv3-ethernet-broadcast-dr|OSPFv3
+vyos-ospfv3-ethernet-broadcast-no-dr|OSPFv3
+vyos-ospfv3-ethernet-passive-prefix|OSPFv3
+vyos-ospfv3-ethernet-custom-instance-mtu|OSPFv3
+vyos-ospfv3-loopback-passive|OSPFv3
+eos-ospfv3-broadcast-baseline|OSPFv3
+eos-ospfv3-point-to-point-fast-timers|OSPFv3
+eos-ospfv3-broadcast-priority|OSPFv3
+eos-ospfv3-point-to-point-wide-timers|OSPFv3
+eos-ospfv3-broadcast-high-priority|OSPFv3
+nxos-ospfv3-broadcast-baseline|OSPFv3
+nxos-ospfv3-point-to-point-fast-timers|OSPFv3
+nxos-ospfv3-point-to-point-command-reference-form|OSPFv3
+nxos-ospfv3-broadcast-priority|OSPFv3
+nxos-ospfv3-point-to-point-boundary-values|OSPFv3
+ios-ospfv3-classic-p2p-timers-cost|OSPFv3
+ios-ospfv3-classic-broadcast-dr-priority|OSPFv3
+ios-ospfv3-classic-retransmit-transmit-delay|OSPFv3
+ios-ospfv3-classic-cost-only|OSPFv3
+iosxe-ospfv3-classic-ethernet-attachment|OSPFv3
+iosxe-ospfv3-af-p2p-cost-timers|OSPFv3
+iosxe-ospfv3-af-broadcast-priority|OSPFv3
+iosxe-ospfv3-af-retransmit-transmit-delay|OSPFv3
+iosxe-sdwan-ospfv3-ipv6-interface-timers|OSPFv3
+iosxe-sdwan-ospfv3-ipv6-broadcast-priority|OSPFv3
+iosxe-sdwan-ospfv3-ipv6-retransmit|OSPFv3
+iosxr-ospfv3-p2p-interface-tuning|OSPFv3
+iosxr-ospfv3-broadcast-priority|OSPFv3
+iosxr-ospfv3-retransmit-delay|OSPFv3
+iosxr-ospfv3-interface-cost-only|OSPFv3
+iosxr-ospfv3-inherited-timers|OSPFv3
+iosxr-ospfv3-per-link-override|OSPFv3
+ios-ospfv3-classic-process-override|OSPFv3
+ios-ospfv3-inherited-all-instances|OSPFv3
+iosxe-ospfv3-classic-process-override|OSPFv3
+iosxe-ospfv3-inherited-all-instances|OSPFv3
+iosxe-ospfv3-ipv6-process-overrides|OSPFv3
+vyos-ospfv3-bfd-profile|OSPFv3
+vyos-ospfv3-mtu-ignore|OSPFv3
+ios-file-services-scp-disable|File services
+iosxe-file-services-scp-enable|File services
+iosxr-file-services-tftp-loopback-source|File services
+vyos-tftp-vrf-ipv6-port|File services
+ios-eem-notice-routed-port|Event automation
+ios-eem-notice-high-watermark|Event automation
+ios-eem-notice-process-change|Event automation
+iosxe-eem-notice-routed-port|Event automation
+iosxe-eem-notice-high-watermark|Event automation
+iosxe-eem-notice-process-change|Event automation
+nxos-eem-notice-routed-port|Event automation
+nxos-eem-notice-high-watermark|Event automation
+nxos-eem-notice-process-change|Event automation
+eos-ospfv3-ethernet-priority-alternate|OSPFv3
+ios-archive-local-checkpoint-trigger|Configuration transactions
+ios-archive-periodic-local-retention|Configuration transactions
+ios-archive-logger-hidekeys|Configuration transactions
+ios-archive-periodic-write-and-logger|Configuration transactions
+iosxe-archive-bootflash-periodic|Configuration transactions
+iosxe-archive-flash-write-trigger|Configuration transactions
+iosxe-archive-change-log-secure|Configuration transactions
+iosxe-archive-combined-local-policy|Configuration transactions
+ios-radius-endpoint-default-ports|RADIUS
+ios-radius-endpoint-auth-accounting-ports|RADIUS
+ios-radius-endpoint-auth-port-only|RADIUS
+ios-radius-group-one-named-member|RADIUS
+ios-radius-group-two-named-members-ordered|RADIUS
+iosxe-radius-endpoint-default-ports|RADIUS
+iosxe-radius-endpoint-auth-accounting-ports|RADIUS
+iosxe-radius-endpoint-auth-port-only|RADIUS
+iosxe-radius-group-one-named-member|RADIUS
+iosxe-radius-group-two-named-members-ordered|RADIUS
+iosxr-clock-cst-half-hour-ipv6-ntp|Clock
+iosxr-syslog-ipv6-mgmt-vrf|Syslog
+iosxr-ospf-nonbackbone-p2p-area|OSPF areas
+iosxr-bfd-bundle-ether-ipv4-ietf|BFD
+iosxr-bfd-bundle-ether-ipv6-ietf|BFD
+iosxr-cdp-hundredgig|CDP
+iosxr-cdp-port-selection|CDP
+iosxr-cdp-globally-off|CDP
+iosxr-bfd-dual-stack-bundle-peer-1|BFD
+iosxr-bfd-dual-stack-bundle-peer-2|BFD
+nxos-ssh-client-mgmt-vrf|SSH
+nxos-ssh-client-loopback-vrf|SSH
+nxos-ssh-client-routed|SSH
+iosxr-rip-process-directional-policy|RIP and RIPng
+iosxr-rip-ethernet-policy-override|RIP and RIPng
+iosxr-rip-passive-policy-guard|RIP and RIPng
+eos-rip-global-directional-maps|RIP and RIPng
+eos-rip-ethernet-directional-maps|RIP and RIPng
+eos-rip-per-interface-precedence|RIP and RIPng
+nxos-rip-v4-prefix-pair|RIP and RIPng
+nxos-rip-v6-prefix-pair|RIP and RIPng
+nxos-rip-v4-map-pair|RIP and RIPng
+nxos-rip-v6-map-pair|RIP and RIPng
+nxos-rip-dual-stack-filter-kinds|RIP and RIPng
+nxos-rip-dual-stack-map-import|RIP and RIPng

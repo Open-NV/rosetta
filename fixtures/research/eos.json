@@ -1902,5 +1902,68 @@
     "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
     "assumption": "Passive station with explicit keepalive and a per-station best-path policy. Session establishment and collection require a real endpoint.",
     "native": "router bgp 64512\n   monitoring bgp rib bestpaths\n   monitoring station LAB\n      connection address 192.0.2.82\n      connection mode passive\n      connection keepalive 6000 1800 500\n      export-policy bgp rib bestpaths\n"
+  },
+  {
+    "id": "eos-ospfv3-broadcast-baseline",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS 4.37.1F synthetic routed Ethernet. Broadcast is the EOS default network type. Process 9 and area 0 are illustrative.",
+    "native": "ipv6 router ospf 9\n router-id 192.0.2.1\n!\ninterface Ethernet1\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 9 area 0\n ospfv3 cost 10\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 priority 1\n ospfv3 ipv6 retransmit-interval 5\n ospfv3 transmit-delay 1\n"
+  },
+  {
+    "id": "eos-ospfv3-point-to-point-fast-timers",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS 4.37.1F synthetic two-router Ethernet link. Hello/dead values are assumed matched at both ends. Priority 0 is valid but has no DR-election effect on point-to-point links.",
+    "native": "ipv6 router ospf 9\n router-id 192.0.2.11\n!\ninterface Ethernet2\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 9 area 0\n ospfv3 network point-to-point\n ospfv3 cost 30\n ospfv3 hello-interval 2\n ospfv3 dead-interval 8\n ospfv3 priority 0\n ospfv3 ipv6 retransmit-interval 10\n ospfv3 transmit-delay 2\n"
+  },
+  {
+    "id": "eos-ospfv3-broadcast-priority",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS 4.37.1F synthetic multi-access routed Ethernet using default broadcast type. Priority 128 is chosen for DR-election preference. Both peer timer values must match.",
+    "native": "ipv6 router ospf 10\n router-id 192.0.2.12\n!\ninterface Ethernet3\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 10 area 0\n ospfv3 cost 20\n ospfv3 hello-interval 10\n ospfv3 dead-interval 40\n ospfv3 priority 128\n ospfv3 ipv6 retransmit-interval 10\n ospfv3 transmit-delay 2\n"
+  },
+  {
+    "id": "eos-ospfv3-point-to-point-wide-timers",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS 4.37.1F synthetic routed point-to-point Ethernet. The longer timer pair is assumed matched by the remote peer. Cost and all timer values are within documented interface bounds.",
+    "native": "ipv6 router ospf 11\n router-id 192.0.2.13\n!\ninterface Ethernet4\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 11 area 0\n ospfv3 network point-to-point\n ospfv3 cost 100\n ospfv3 hello-interval 30\n ospfv3 dead-interval 90\n ospfv3 priority 1\n ospfv3 ipv6 retransmit-interval 15\n ospfv3 transmit-delay 5\n"
+  },
+  {
+    "id": "eos-ospfv3-broadcast-high-priority",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "EOS 4.37.1F synthetic broadcast Ethernet. Maximum documented cost and priority illustrate their valid boundaries. Hello/dead are intentionally moderate and should match the peer.",
+    "native": "ipv6 router ospf 12\n router-id 192.0.2.14\n!\ninterface Ethernet5\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 12 area 0\n ospfv3 cost 65535\n ospfv3 hello-interval 20\n ospfv3 dead-interval 60\n ospfv3 priority 255\n ospfv3 ipv6 retransmit-interval 1\n ospfv3 transmit-delay 10\n"
+  },
+  {
+    "id": "eos-ospfv3-ethernet-priority-alternate",
+    "feature": "ospfv3",
+    "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+    "assumption": "This combines snapshots from cEOS 4.35.8M trial 4. The virtual port has no external peer. Check timer and default-network behavior on the destination release.",
+    "native": "ipv6 unicast-routing\nipv6 router ospf 71\n router-id 192.0.2.71\n!\ninterface Ethernet1\n no switchport\n ipv6 address 2001:db8:71::1/64\n ipv6 ospf 71 area 0.0.0.0\n ipv6 ospf priority 0\n ipv6 ospf cost 71\n ipv6 ospf hello-interval 3\n ipv6 ospf dead-interval 19\n ospfv3 ipv6 retransmit-interval 7\n ipv6 ospf transmit-delay 2\n"
+  },
+  {
+    "id": "eos-rip-global-directional-maps",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Two named IPv4 prefix lists and route maps constrain global import and export. The Ethernet port stays shut. Verify route learning and advertisement with an isolated peer.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.1/30\n   shutdown\n!\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n   match ip address prefix-list EOS-RIP-G-IN\n!\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-G-OUT permit 10\n   match ip address prefix-list EOS-RIP-G-OUT\n!\nrouter rip\n   network 192.0.2.0/30\n   distribute-list in route-map EOS-RIP-G-IN\n   distribute-list out route-map EOS-RIP-G-OUT\n"
+  },
+  {
+    "id": "eos-rip-ethernet-directional-maps",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Attach import and export maps only to Ethernet1. The connected local export is a policy example. No actual advertisement is implied by the shut Ethernet port.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.1/30\n   shutdown\n!\nip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-I-IN permit 10\n   match ip address prefix-list EOS-RIP-I-IN\n!\nip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-I-OUT permit 10\n   match ip address prefix-list EOS-RIP-I-OUT\n!\nrouter rip\n   network 192.0.2.0/30\n   distribute-list in route-map EOS-RIP-I-IN Ethernet1\n   distribute-list out route-map EOS-RIP-I-OUT Ethernet1\n"
+  },
+  {
+    "id": "eos-rip-per-interface-precedence",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "Keep process and interface bindings independent, even for equivalent prefix permits. Use distinct prefixes for a live precedence test. The maps must exist before activating RIP.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.1/30\n   shutdown\n!\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n   match ip address prefix-list EOS-RIP-G-IN\n!\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-G-OUT permit 10\n   match ip address prefix-list EOS-RIP-G-OUT\n!\nip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-I-IN permit 10\n   match ip address prefix-list EOS-RIP-I-IN\n!\nip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-I-OUT permit 10\n   match ip address prefix-list EOS-RIP-I-OUT\n!\nrouter rip\n   network 192.0.2.0/30\n   distribute-list in route-map EOS-RIP-G-IN\n   distribute-list out route-map EOS-RIP-G-OUT\n   distribute-list in route-map EOS-RIP-I-IN Ethernet1\n   distribute-list out route-map EOS-RIP-I-OUT Ethernet1\n"
   }
 ]

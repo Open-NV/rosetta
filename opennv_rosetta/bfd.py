@@ -7,6 +7,7 @@ from ipaddress import ip_address
 
 from .model import ConfigError, ip
 from .ospfv3 import interface_name
+from .xr_interfaces import BUNDLE
 
 # Per-profile interval ceiling (ms), multiplier floor and receive keyword.
 CLI_TIMERS = {"ios": (999, 3, "min_rx"), "nxos": (999, 1, "min_rx"), "eos": (60000, 3, "min-rx")}
@@ -93,10 +94,35 @@ class BFD:
             return True
         if platform == "iosxr":
             match = re.fullmatch(r"bfd address-family (ipv4|ipv6) fast-detect", line)
-            if match or line == "bfd mode ietf":
+            destination = re.fullmatch(r"bfd address-family (ipv4|ipv6) destination (\S+)", line)
+            timer = re.fullmatch(
+                r"bfd address-family (ipv4|ipv6) (minimum-interval|multiplier) ([0-9]+)",
+                line,
+            )
+            if match or destination or timer or line == "bfd mode ietf":
                 row = self.row(platform, "interface-detection", "interface", interface)
                 if match:
                     _put(row, match[1] + "-fast-detect", True)
+                elif destination:
+                    family = destination[1]
+                    try:
+                        value = ip(destination[2], family=4 if family == "ipv4" else 6)
+                        address = ip_address(value)
+                    except ConfigError:
+                        raise ConfigError("Invalid BFD-over-bundle destination") from None
+                    if address.is_multicast or address.is_unspecified:
+                        raise ConfigError("BFD-over-bundle destination must be unicast")
+                    _put(row, family + "-destination", value)
+                elif timer:
+                    family, setting, raw = timer.groups()
+                    value = _integer(raw)
+                    if setting == "minimum-interval":
+                        _bounds(value, 4, 30000)
+                        field = family + "-minimum-interval-ms"
+                    else:
+                        _bounds(value, 3, 50)
+                        field = family + "-multiplier"
+                    _put(row, field, value)
                 else:
                     _put(row, "mode", "ietf")
                 return True
@@ -218,12 +244,43 @@ def validate(data, expected_profile=None):
             identity = _identity("ospf", str(int(pid)))
         elif kind == "interface-detection" and profile == "iosxr":
             settings = fields - {"interface"}
-            if (
-                not settings
-                or not settings <= {"mode", "ipv4-fast-detect", "ipv6-fast-detect"}
-                or row.get("mode", "ietf") != "ietf"
-            ):
+            interface = row.get("interface")
+            if not isinstance(interface, str) or interface_name(profile, interface) != interface:
+                raise ConfigError("Invalid BFD detection interface")
+            bundle_fields = {
+                f"{family}-{field}"
+                for family in ("ipv4", "ipv6")
+                for field in ("destination", "minimum-interval-ms", "multiplier")
+            }
+            allowed = {"mode", "ipv4-fast-detect", "ipv6-fast-detect"} | bundle_fields
+            if not settings or settings - allowed or row.get("mode", "ietf") != "ietf":
                 raise ConfigError("Unsupported BFD detection settings")
+            if "mode" in row and not re.fullmatch(BUNDLE, interface):
+                raise ConfigError("IETF BFD mode requires a main Bundle-Ether interface")
+            if settings & bundle_fields and "mode" not in row:
+                raise ConfigError("BFD bundle parameters require explicit IETF mode")
+            for family, version in (("ipv4", 4), ("ipv6", 6)):
+                if settings & {
+                    family + "-destination",
+                    family + "-minimum-interval-ms",
+                    family + "-multiplier",
+                } and not row.get(family + "-fast-detect"):
+                    raise ConfigError("BFD-over-bundle parameters require family fast-detect")
+                field = family + "-destination"
+                if field in row:
+                    try:
+                        destination = ip(row[field], family=version)
+                        address = ip_address(destination)
+                    except ConfigError:
+                        raise ConfigError("Invalid BFD-over-bundle destination") from None
+                    if destination != row[field] or address.is_multicast or address.is_unspecified:
+                        raise ConfigError("BFD-over-bundle destination must be canonical unicast")
+                interval = family + "-minimum-interval-ms"
+                if interval in row:
+                    _bounds(row[interval], 4, 30000)
+                multiplier = family + "-multiplier"
+                if multiplier in row:
+                    _bounds(row[multiplier], 3, 50)
             identity = _identity("interface", row.get("interface"))
         elif profile == "vyos":
             identity = _vyos(row, kind, fields)
@@ -264,8 +321,18 @@ def children(row):
         return [" bfd all-interfaces"]
     result = [" bfd mode ietf"] if "mode" in row else []
     for family in ("ipv4", "ipv6"):
+        if family + "-destination" in row:
+            result.append(
+                f" bfd address-family {family} destination {row[family + '-destination']}"
+            )
+        if family + "-multiplier" in row:
+            result.append(f" bfd address-family {family} multiplier {row[family + '-multiplier']}")
         if row.get(family + "-fast-detect"):
             result.append(f" bfd address-family {family} fast-detect")
+        if family + "-minimum-interval-ms" in row:
+            result.append(
+                f" bfd address-family {family} minimum-interval {row[family + '-minimum-interval-ms']}"
+            )
     return result
 
 

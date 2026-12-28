@@ -1,0 +1,214 @@
+{
+  "case_set_id": "eos-ospfv3-v2",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "ipv6 router ospf",
+    "ipv6 ospf",
+    "ospfv3",
+    "192.0.2.71",
+    "2001:db8:71:"
+  ],
+  "cases": [
+    {
+      "id": "ipv6-routing",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Enable IPv6 routing on a disposable guest with no external peers.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 unicast-routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        }
+      ],
+      "expected": [
+        "ipv6 unicast-routing"
+      ]
+    },
+    {
+      "id": "process",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Set an explicit router ID without configuring redistribution.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 router ospf 71",
+          "mode": "ospfv3"
+        },
+        {
+          "command": "router-id 192.0.2.71",
+          "mode": "ospfv3"
+        }
+      ],
+      "expected": [
+        "ipv6 router ospf 71",
+        "   router-id 192.0.2.71"
+      ]
+    },
+    {
+      "id": "routed-ethernet",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Use the routed port on a private in-guest Ethernet pair.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:71::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf 71 area 0.0.0.0",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ipv6 address 2001:db8:71::1/64",
+        "   ipv6 ospf 71 area 0.0.0.0"
+      ]
+    },
+    {
+      "id": "broadcast-priority",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Probe the alternate IPv6 command family on this release. Exclude this port from DR election and retain its explicit cost.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf cost 71",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf priority 0",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ipv6 ospf cost 71",
+        "   ipv6 ospf priority 0"
+      ]
+    },
+    {
+      "id": "hello-dead",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Probe the alternate IPv6 command family on this release. Use non-default timer values, with no neighbor agreement implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf hello-interval 3",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf dead-interval 19",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ipv6 ospf hello-interval 3",
+        "   ipv6 ospf dead-interval 19"
+      ]
+    },
+    {
+      "id": "retransmission",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Check the extra IPv6 keyword in the documented timer form.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ospfv3 ipv6 retransmit-interval 7",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ospfv3 ipv6 retransmit-interval 7"
+      ]
+    },
+    {
+      "id": "transmit-delay",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Probe the alternate IPv6 command family on this release. Set a non-default LSA transmission delay.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf transmit-delay 2",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ipv6 ospf transmit-delay 2"
+      ]
+    },
+    {
+      "id": "point-to-point",
+      "source": "https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3",
+      "assumption": "Probe the alternate IPv6 command family on this release. Change the Ethernet network type after checking priority in the broadcast case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 ospf network point-to-point",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ipv6 ospf network point-to-point"
+      ]
+    }
+  ]
+}

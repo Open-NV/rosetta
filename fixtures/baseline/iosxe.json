@@ -588,6 +588,72 @@
       }
     }
   },
+  "iosxe-archive-bootflash-periodic": {
+    "native_sha256": "0ac4b0ffc6e8a21ccc37ed8534983f1ceafc93512fd40eeb3242d12f39a82b61",
+    "statements": 4,
+    "syntax_sha256": "86cfe02be33803ee9e7c684b93cac7f64c01b3fe064d81258e33c025245880f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "maximum": 7,
+          "path": "bootflash:LAB-DAILY",
+          "profile": "iosxe",
+          "time-period": 1440
+        }
+      }
+    }
+  },
+  "iosxe-archive-change-log-secure": {
+    "native_sha256": "dae35860cde030cc96dfdddf4574b591ac5666933840fa5c66c7f6d11a0cc49e",
+    "statements": 4,
+    "syntax_sha256": "f330212a37f602e79b1423f8de4f114128d888b946d87381ee4d3ed57cb27495",
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "log-config": {
+            "hidekeys": true,
+            "logging-enable": true
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-archive-combined-local-policy": {
+    "native_sha256": "bd4c367dd0c1e8a6f3ec83cf9e0154bb7d15ad29b88c908f329d81b4639999d8",
+    "statements": 8,
+    "syntax_sha256": "5f2c6461fb5eabf9a00c7aea27c9db2f94b060f8a4ba35d84696f96d731c7fa0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "log-config": {
+            "hidekeys": true,
+            "logging-enable": true
+          },
+          "maximum": 5,
+          "path": "bootflash:rosetta/ops",
+          "profile": "iosxe",
+          "time-period": 480,
+          "write-memory": true
+        }
+      }
+    }
+  },
+  "iosxe-archive-flash-write-trigger": {
+    "native_sha256": "68256b4fda0b043aa29420ba7920aac921ffc001bb08bfefcc821cc35462def4",
+    "statements": 4,
+    "syntax_sha256": "d5b06615f3861709f8e90959e6832d949dbaff357eda3bcc19d7ca97bf63f94d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "maximum": 8,
+          "path": "flash:/rosetta/config-$h-$t",
+          "profile": "iosxe",
+          "write-memory": true
+        }
+      }
+    }
+  },
   "iosxe-arp-inspection-source-guard": {
     "native_sha256": "9ff22e6c22ddc6afff7a93b7e3a8922b9d42a7f30f57fabadaa23b567f4aaf4e",
     "statements": 3,
@@ -1511,7 +1577,18 @@
     "native_sha256": "65fc44ee308274bc280ecb140b48147bf7c39292738a29727f81d5e365a024dc",
     "statements": 5,
     "syntax_sha256": "d67d415f357b30b8aad96206252ccd19191a14023f037f343a4fc2d3e89fb9cf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "log-config": {
+            "logging-enable": true
+          },
+          "maximum": 5,
+          "path": "bootflash:LAB-CONFIG",
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-console-timeout": {
     "native_sha256": "8deca90633d3fa84d14dc9731fec221cdb83647f8643a9330d19f5c9893bcbf4",
@@ -2591,6 +2668,76 @@
     "syntax_sha256": "b77b7873ccf60929bceb27e0bd38d132715a39d535b0be8cd78b1093cc389dbe",
     "typed": null
   },
+  "iosxe-eem-notice-high-watermark": {
+    "native_sha256": "a3f75035060f90a2b7c39f4dac3c499e1487b72ecd3611219a1bb3ca22ed98d1",
+    "statements": 3,
+    "syntax_sha256": "4f289a2785ec0552150345dcf4bd0322167ec9cf4c74674a02123f7db8ad8324",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Check the interface counters",
+                "priority": "warnings"
+              }
+            ],
+            "name": "LAB-HIGH-WATERMARK",
+            "pattern": "LAB-QUEUE-HIGH",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
+  },
+  "iosxe-eem-notice-process-change": {
+    "native_sha256": "a95ecf65db57a8967a97181243be602a8549a2bb6170334a6cf0d03e98efe80d",
+    "statements": 3,
+    "syntax_sha256": "1944b3cd029a3d32fc76934501d40669ecdca9c67ec238f23549db6dc8503176",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Review local routing state",
+                "priority": "notifications"
+              }
+            ],
+            "name": "LAB-PROCESS-CHANGE",
+            "occurs": 2,
+            "pattern": "LAB-ROUTING-STATE",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
+  },
+  "iosxe-eem-notice-routed-port": {
+    "native_sha256": "5ec4d63466e028348d88b1e0a52e1ccf4f966abe8e19883a71d91d5ce37aca9c",
+    "statements": 3,
+    "syntax_sha256": "597603e77e37f6490ca049a9e810a8f16fb8760c9a05a2164cf28a94b974a493",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "Inspect the routed Ethernet uplink"
+              }
+            ],
+            "name": "LAB-ROUTED-PORT",
+            "occurs": 4,
+            "pattern": "LINEPROTO-5-UPDOWN",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
+  },
   "iosxe-efp-symmetric-102": {
     "native_sha256": "4b48bd304017fda1755d873c095060e09e0a79dc72917a357105ea11570821b5",
     "statements": 5,
@@ -2905,7 +3052,23 @@
     "native_sha256": "fccc1d0a12cf0f23938373c6a28c3411dd9e24a7d616b155f109101e6d1b742b",
     "statements": 3,
     "syntax_sha256": "24e44d700fbe6b895b05d86b4daaf139dc56992b71363b85412df504e01651f7",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eem-applet": [
+          {
+            "eem-notification": [
+              {
+                "label": "1.0",
+                "message": "LAB link state event observed"
+              }
+            ],
+            "name": "LAB-LINK-ALERT",
+            "pattern": "LINEPROTO-5-UPDOWN",
+            "profile": "iosxe"
+          }
+        ]
+      }
+    }
   },
   "iosxe-evpn-all-active-ethernet-segment": {
     "native_sha256": "b535ea136504575f908e3bc165532dea9069ce38113b389cdd485a912856bacd",
@@ -3194,6 +3357,19 @@
               ]
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-file-services-scp-enable": {
+    "native_sha256": "746f8a99261c98dbaffa4e36db97b6914199847fb3db2c9604e5d307eaeb3738",
+    "statements": 1,
+    "syntax_sha256": "8792d7e17455c115f1df868d6a6a04c1a3fef9adf64080c37af6f58ace9f6913",
+    "typed": {
+      "opennv-rosetta:device": {
+        "file-services": {
+          "profile": "iosxe",
+          "scp-server-enabled": true
         }
       }
     }
@@ -5589,6 +5765,344 @@
       }
     }
   },
+  "iosxe-ospfv3-af-broadcast-priority": {
+    "native_sha256": "eef3cadd6accd3322ac663595dd4d52be9d6f5fd3680f09ad6f69d6828e4fba2",
+    "statements": 9,
+    "syntax_sha256": "c920746dc27e08f7b69cd686db974859f59f2ddcbca5f40e95dde124bcac3050",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:ee::1/64"
+                ],
+                "name": "GigabitEthernet0/0/2",
+                "ospfv3": {
+                  "area": 30,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "dead-interval": 40,
+                      "hello-interval": 10,
+                      "network-type": "broadcast",
+                      "priority": 80,
+                      "process": "30",
+                      "scope": "process"
+                    }
+                  ],
+                  "process": "30",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "30",
+              "profile": "iosxe",
+              "router-id": "198.51.100.30",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-af-p2p-cost-timers": {
+    "native_sha256": "cc61db1c47ee3e1072eafe2c5c1cbd842ef3a1f2fde9f4da60d2cf8ca9dfddf9",
+    "statements": 9,
+    "syntax_sha256": "81a0b67001c3224a65297d7146fbea1d6e805258f57bb5b3420e3fa188791eeb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:ee::1/64"
+                ],
+                "name": "GigabitEthernet0/0/1",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "cost": 25,
+                      "dead-interval": 20,
+                      "hello-interval": 5,
+                      "network-type": "point-to-point",
+                      "process": "25",
+                      "scope": "process"
+                    }
+                  ],
+                  "process": "25",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "25",
+              "profile": "iosxe",
+              "router-id": "198.51.100.25",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-af-retransmit-transmit-delay": {
+    "native_sha256": "641a63a8b12d29abe0823a6f6bf4a418b360f2a8f9dce58f0b3748b99c797a23",
+    "statements": 8,
+    "syntax_sha256": "14a08f434ffa63990735748d09418ef4d17db1cdf751bcbaeed8a7c6ffde56d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:ee::1/64"
+                ],
+                "name": "GigabitEthernet0/1/0",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "network-type": "point-to-point",
+                      "process": "40",
+                      "retransmit-interval": 8,
+                      "scope": "process",
+                      "transmit-delay": 3
+                    }
+                  ],
+                  "process": "40",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet0/1/0"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "40",
+              "profile": "iosxe",
+              "router-id": "198.51.100.40",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-classic-ethernet-attachment": {
+    "native_sha256": "0b9a3c1abaf4b458c9e6f0fa48865fcdada98e75d602ee0acfca73120a0e0e99",
+    "statements": 9,
+    "syntax_sha256": "4f052bec626827de43365f11eeb3e706d6c4c48482e3adadc8e7549d1222599d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:54::1/64"
+                ],
+                "name": "GigabitEthernet0/0/0",
+                "ospfv3": {
+                  "area": 0,
+                  "cost": 35,
+                  "dead-interval": 20,
+                  "hello-interval": 5,
+                  "network-type": "point-to-point",
+                  "process": "10",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "10",
+              "profile": "iosxe",
+              "router-id": "198.51.100.10",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-classic-process-override": {
+    "native_sha256": "fb83cbf87a506b42fbd261c1bed872c29c2bca371d0134ba92bffa0a9f5c7b75",
+    "statements": 7,
+    "syntax_sha256": "6deaf60194847f2bce87b9772fd741d41ea9a38a3877b736acf8ed7a7b182491",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:45::1/64"
+                ],
+                "name": "GigabitEthernet0/1",
+                "ospfv3": {
+                  "area": 0,
+                  "ospfv3-options": [
+                    {
+                      "process": "45",
+                      "retransmit-interval": 6,
+                      "scope": "process"
+                    }
+                  ],
+                  "process": "45",
+                  "profile": "iosxe",
+                  "retransmit-interval": 9
+                }
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "45",
+              "profile": "iosxe",
+              "router-id": "192.0.2.45",
+              "syntax": "ipv6-router"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-inherited-all-instances": {
+    "native_sha256": "7753d218c0eaadfe39806b53197d05dc84ab0f368955fcdd69b19b18b9302839",
+    "statements": 11,
+    "syntax_sha256": "8536feb6897daa49fe789aa265efd4c659a795426935bedc3f8641d2490ef698",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:93::1/64"
+                ],
+                "name": "GigabitEthernet0/2",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "dead-interval": 40,
+                      "hello-interval": 10,
+                      "scope": "all"
+                    },
+                    {
+                      "dead-interval": 12,
+                      "hello-interval": 3,
+                      "process": "93",
+                      "scope": "process"
+                    }
+                  ],
+                  "process": "93",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet0/2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "93",
+              "ipv6-unicast": true,
+              "profile": "iosxe",
+              "router-id": "192.0.2.93",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospfv3-ipv6-process-overrides": {
+    "native_sha256": "f33eaa431392b02b72849bf3e9459567f1cc96d2e22a288b784c45dfcebaffc2",
+    "statements": 12,
+    "syntax_sha256": "57703a9e526a7e9d6b267cc1eedeb8f9138d4b4d9b841abe15e3f7cfc76daed8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:88::1/64"
+                ],
+                "name": "GigabitEthernet2",
+                "ospfv3": {
+                  "area": 0,
+                  "explicit-ipv6": true,
+                  "ospfv3-options": [
+                    {
+                      "priority": 10,
+                      "scope": "all"
+                    },
+                    {
+                      "priority": 50,
+                      "process": "88",
+                      "scope": "process"
+                    },
+                    {
+                      "dead-interval": 22,
+                      "hello-interval": 5,
+                      "priority": 0,
+                      "process": "88",
+                      "scope": "ipv6"
+                    }
+                  ],
+                  "process": "88",
+                  "profile": "iosxe"
+                }
+              },
+              "name": "GigabitEthernet2"
+            }
+          ]
+        },
+        "routing": {
+          "ospfv3-process": [
+            {
+              "id": "88",
+              "ipv6-unicast": true,
+              "profile": "iosxe",
+              "router-id": "192.0.2.88",
+              "syntax": "router-ospfv3"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-otv-multicast-overlay-edge": {
     "native_sha256": "7b2871cf90258ec4f318d08833211421a504bbe813adbada748bf7e82127a3c6",
     "statements": 25,
@@ -5768,7 +6282,16 @@
     "native_sha256": "6b2c8e74efad7e1cbab8bdbbf0d7707d92c39d2e8e43b51834f4729b6da8842d",
     "statements": 4,
     "syntax_sha256": "c3e8d9a035cb91af8044515a20e37dae877874d56735a90d4fe6ef3ccbffa636",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "config-archive": {
+          "maximum": 5,
+          "path": "bootflash:rosetta-config",
+          "profile": "iosxe",
+          "time-period": 1440
+        }
+      }
+    }
   },
   "iosxe-persistent-dual-supervisor-sso": {
     "native_sha256": "745262fefe55019dbc6bdcdc0e599e870f00764f135bda858279c5fbfea2cc61",
@@ -6591,6 +7114,139 @@
             }
           ],
           "qos-service-policy-binding": []
+        }
+      }
+    }
+  },
+  "iosxe-radius-endpoint-auth-accounting-ports": {
+    "native_sha256": "72f213ae200a45a9da7f6fe053a005f5ca30a9c51ae72c7fec08c91e53abfce5",
+    "statements": 2,
+    "syntax_sha256": "dd798c3c43055c415e24448a92fc3f9f3c36a0b794a82887f47b1915fd34b2ac",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "198.51.100.62",
+              "auth-port": 1812,
+              "name": "XE-RAD-B",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-radius-endpoint-auth-port-only": {
+    "native_sha256": "da8f5b65bda80ba163c2ea034cb49b8e35ee3bbf276c1f7e9c3cba5055a959da",
+    "statements": 2,
+    "syntax_sha256": "e0e345cecdf0269283503e5d82a69f02f534f0834fe32af02dfafa8401ccd707",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "198.51.100.63",
+              "auth-port": 1912,
+              "name": "XE-RAD-C",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-radius-endpoint-default-ports": {
+    "native_sha256": "96a20f7351ad46215637999f016343eeccd5801cec1e3ded161adaddb6bb1d8b",
+    "statements": 2,
+    "syntax_sha256": "fe0adffab06674764aba257f4b453e07b809c6f30203bff1aa7232ba39dfabba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "198.51.100.61",
+              "name": "XE-RAD-A",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-radius-group-one-named-member": {
+    "native_sha256": "d92626d0a9c5863c56a5457da7a6d65e8bbbf9a11b6e4a901207e9126e2924a4",
+    "statements": 4,
+    "syntax_sha256": "6f0efbe0f45c4edc1a6c8776292cc6f565b4b42898dbb60fbaf339f1e13d762e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "XE-GROUP-A"
+              ],
+              "name": "XE-AUTH-GROUP",
+              "named-member": [
+                "XE-GROUP-A"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "198.51.100.71",
+              "auth-port": 1812,
+              "name": "XE-GROUP-A",
+              "protocol": "radius"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-radius-group-two-named-members-ordered": {
+    "native_sha256": "74bcc41d9639397f9c3f5e6a53df3c430a10add95ba055b090fd8f7f1d23880b",
+    "statements": 7,
+    "syntax_sha256": "06112f3fe570256b9e1ab30f59f898fcecdf85116470f9436f8cc55c03d37a30",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "XE-GROUP-C",
+                "XE-GROUP-B"
+              ],
+              "name": "XE-ORDERED-GROUP",
+              "named-member": [
+                "XE-GROUP-C",
+                "XE-GROUP-B"
+              ],
+              "protocol": "radius"
+            }
+          ],
+          "server": [
+            {
+              "accounting-port": 1813,
+              "address": "198.51.100.72",
+              "auth-port": 1812,
+              "name": "XE-GROUP-B",
+              "protocol": "radius"
+            },
+            {
+              "accounting-port": 1913,
+              "address": "198.51.100.73",
+              "auth-port": 1912,
+              "name": "XE-GROUP-C",
+              "protocol": "radius"
+            }
+          ]
         }
       }
     }

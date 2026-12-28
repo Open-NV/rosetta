@@ -1,0 +1,261 @@
+{
+  "case_set_id": "eos-rip-filters-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "description EOS-RIP-FILTER-LAB",
+    "router rip",
+    "ip address 192.0.2.1/30",
+    "ip prefix-list EOS-RIP-G-IN",
+    "route-map EOS-RIP-G-IN",
+    "ip prefix-list EOS-RIP-G-OUT",
+    "route-map EOS-RIP-G-OUT",
+    "ip prefix-list EOS-RIP-I-IN",
+    "route-map EOS-RIP-I-IN",
+    "ip prefix-list EOS-RIP-I-OUT",
+    "route-map EOS-RIP-I-OUT"
+  ],
+  "cases": [
+    {
+      "id": "isolated-ethernet1",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Use one administratively disabled, isolated routed port. A matching configuration gives no forwarding evidence.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "description EOS-RIP-FILTER-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface"
+        },
+        {
+          "command": "shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   description EOS-RIP-FILTER-LAB",
+        "   no switchport",
+        "   ip address 192.0.2.1/30",
+        "   shutdown"
+      ]
+    },
+    {
+      "id": "eos-rip-g-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-G-IN permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-G-IN",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-G-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-G-IN"
+      ]
+    },
+    {
+      "id": "eos-rip-g-out",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-G-OUT permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-G-OUT",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-G-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-G-OUT"
+      ]
+    },
+    {
+      "id": "eos-rip-i-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-I-IN permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-I-IN",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24",
+        "route-map EOS-RIP-I-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-I-IN"
+      ]
+    },
+    {
+      "id": "eos-rip-i-out",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-I-OUT permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-I-OUT",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24",
+        "route-map EOS-RIP-I-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-I-OUT"
+      ]
+    },
+    {
+      "id": "global-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Global RIP filter with no network activation. Check the stored binding independently of its referenced map.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list in route-map EOS-RIP-G-IN",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-G-IN"
+      ]
+    },
+    {
+      "id": "global-out",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Global RIP filter with no network activation. Check the stored binding independently of its referenced map.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list out route-map EOS-RIP-G-OUT",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   distribute-list out route-map EOS-RIP-G-OUT"
+      ]
+    },
+    {
+      "id": "ethernet-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Test a direct Ethernet argument. The reference uses a parameter called intf and gives no concrete scoped example.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list in route-map EOS-RIP-I-IN Ethernet1",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   distribute-list in route-map EOS-RIP-I-IN Ethernet1"
+      ]
+    },
+    {
+      "id": "ethernet-out-literal",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Probe the alternative interpretation of the guide with an explicit intf keyword. Keep a rejection as negative evidence.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   distribute-list out route-map EOS-RIP-I-OUT intf ethernet 1"
+      ]
+    }
+  ]
+}

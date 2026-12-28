@@ -1,0 +1,87 @@
+{
+  "captured_utc": "2026-12-28T17:31:41.025527+00:00",
+  "config_sha256": "da05c175171f6749547372c44a925fcbbf6f64ac519681e01829cef00c0caff0",
+  "network_mode": "none",
+  "peer_namespace": "rosetta-peer",
+  "checks": {
+    "before": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "learned": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "203.0.113.0/25": {
+        "interface": "Ethernet1",
+        "routeType": "RIP",
+        "nexthopAddr": "192.0.2.102"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "peer_received": "198.51.100.1/32",
+    "before_withdrawal": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "203.0.113.0/25": {
+        "interface": "Ethernet1",
+        "routeType": "RIP",
+        "nexthopAddr": "192.0.2.102"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    },
+    "withdrawn": {
+      "192.0.2.100/30": {
+        "interface": "Ethernet1",
+        "routeType": "connected"
+      },
+      "198.51.100.1/32": {
+        "interface": "Loopback101",
+        "routeType": "connected"
+      },
+      "198.51.100.2/32": {
+        "interface": "Loopback102",
+        "routeType": "connected"
+      }
+    }
+  },
+  "raw_cli_retained": false,
+  "data_forwarding_asserted": false,
+  "case_set_id": "eos-rip-partner-a-v1",
+  "advertised_to_guest": [
+    "203.0.113.0/25",
+    "203.0.113.128/25"
+  ],
+  "expected_import": "203.0.113.0/25",
+  "expected_export": "198.51.100.1/32",
+  "verified_export_minimum_updates": 2,
+  "minimum_update_separation_seconds": 5,
+  "worker_sha256": "8be93988b08cfa9419a1f3d178a40be5b3783e4aa99f33032e99e9208e299677"
+}

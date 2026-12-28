@@ -385,6 +385,7 @@ MODES = {
     "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
     "route-map": r"\(config-route-map-[^)]*\)#",
     "vrf": r"\(config-vrf-[^)]*\)#",
+    "ospfv3": r"\(config-router-ospf3\)#",
     "ospf": r"\(config-router-ospf[^)]*\)#",
     "isis": r"\(config-router-isis(?:-EOS-ISIS-LAB)?\)#",
     "isis-af": r"\(config-router-isis-af(?:-ipv4(?:-unicast)?)?\)#",
@@ -469,6 +470,27 @@ def validate_cases(cases: list[dict[str, Any]] = CASES) -> None:
 
 
 def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str, ...]]:
+    if case_set_id == "eos-rip-partner-c-v1":
+        # Same exact interface bindings as B, with both global maps removed.
+        _, cases, markers = get_case_set("eos-rip-partner-b-v1")
+        cases = [c for c in cases if not c["id"].startswith("eos-rip-g-")]
+        process = cases[-1]
+        process["steps"] = [s for s in process["steps"] if "EOS-RIP-G-" not in s["command"]]
+        process["expected"] = [s for s in process["expected"] if "EOS-RIP-G-" not in s]
+        process["assumption"] = "Apply only the Ethernet1 filters to isolate interface behavior."
+        validate_cases(cases)
+        return case_set_id, cases, markers
+    if case_set_id == "eos-rip-filters-v2":
+        # Preserve the rejected literal keyword for replay of trial 1.
+        _, cases, markers = get_case_set("eos-rip-filters-v1")
+        case = cases[-1]
+        command = "distribute-list out route-map EOS-RIP-I-OUT Ethernet1"
+        case["id"] = "ethernet-out"
+        case["steps"][-1]["command"] = command
+        case["expected"] = ["router rip", "   " + command]
+        case["assumption"] = "Use the same direct port argument that passed on import."
+        validate_cases(cases)
+        return case_set_id, cases, markers
     if case_set_id == "eos-span-compact-v1":
         _, cases, _ = get_case_set("eos-mirror-security-v1")
         (case,) = (c for c in cases if c["id"] == "local-span-readback")
@@ -531,6 +553,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         return DEFAULT_CASE_SET_ID, CASES, ()
     if case_set_id == "eos-routing-native-v1":
         manifest_path = ROUTING_CASE_SET_PATH
+    elif case_set_id in {"eos-rip-partner-a-v1", "eos-rip-partner-b-v1"}:
+        manifest_path = SWITCH_CASE_SET_PATH.with_name(case_set_id.removeprefix("eos-") + ".json")
     elif case_set_id == "eos-rip-peer-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
@@ -563,6 +587,12 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-rip-filters-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-filters-v1.json")
+    elif case_set_id == "eos-ospfv3-v2":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("ospfv3-v2.json")
+    elif case_set_id == "eos-ospfv3-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("ospfv3-v1.json")
     elif case_set_id == "eos-flowspec-v6":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v6.json")
     elif case_set_id == "eos-flowspec-v5":
@@ -1010,6 +1040,10 @@ def run_campaign(
             "eos-dhcpv6-server-v1",
             "eos-segment-v1",
             "eos-segment-v2",
+            "eos-rip-filters-v1",
+            "eos-rip-filters-v2",
+            "eos-ospfv3-v2",
+            "eos-ospfv3-v1",
             "eos-flowspec-v6",
             "eos-flowspec-v5",
             "eos-flowspec-v4",

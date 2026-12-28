@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 from .model import ConfigError
+from .xr_interfaces import normalize_name
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos"}
 CLASSIC = {"ios", "iosxe"}
@@ -67,6 +68,45 @@ def _iface(value):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9./_-]{0,63}", value):
         _fail("Invalid RIP interface")
     return value
+
+
+_NX_FILTERS = ("route-filter-in", "route-filter-out")
+_NX_BINDING = re.compile(r"(ip|ipv6) rip route-filter (prefix-list|route-map) (\S+) (in|out)")
+_XR_FILTERS = ("route-policy-in", "route-policy-out")
+_XR_POLICY = re.compile(r"route-policy (\S+) (in|out)")
+
+
+def _xr_policy_commands(scope, indent):
+    for direction in ("in", "out"):
+        if policy := scope.get("route-policy-" + direction):
+            yield f"{indent}route-policy {policy} {direction}"
+
+
+_EOS_FILTERS = ("distribute-route-map-in", "distribute-route-map-out")
+_EOS_ETHER = re.compile(r"Ethernet[1-9][0-9]{0,3}(?:/[1-9][0-9]{0,3}){0,2}")
+
+
+def _filter_scope(scope, syntax, family):
+    for key in _XR_FILTERS:
+        if key in scope:
+            if syntax != "xr" or family != "ipv4":
+                _fail("RIP route policies require IOS XR IPv4")
+            _name(scope[key])
+    for key in _EOS_FILTERS:
+        if key not in scope:
+            continue
+        if syntax != "eos" or family != "ipv4":
+            _fail("RIP route-map filtering requires EOS IPv4")
+        _name(scope[key])
+        if "name" in scope and not _EOS_ETHER.fullmatch(scope["name"]):
+            _fail("Expected an EOS Ethernet interface for a scoped RIP filter")
+
+
+def _eos_filter_commands(scope):
+    suffix = " " + scope["name"] if "name" in scope else ""
+    for direction in ("in", "out"):
+        if policy := scope.get("distribute-route-map-" + direction):
+            yield f"   distribute-list {direction} route-map {policy}{suffix}"
 
 
 _TIMERS = ("update", "invalid", "holddown", "flush")
@@ -172,6 +212,10 @@ class Projection:
 
     _links: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
+    # NX-OS filter commands name a family and port but omit the process tag.
+    # Bind them only once all interface attachments have been read.
+    _nx_pending: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+
     def _attach(self, row, name, **values):
         # One index per process. Keep the ordered model free of parser metadata.
         name = _iface(name)
@@ -184,6 +228,8 @@ class Projection:
             by_name[name] = {"name": name}
             links.append(by_name[name])
         for leaf, value in values.items():
+            if leaf in (*_EOS_FILTERS, *_XR_FILTERS) and leaf in by_name[name]:
+                _fail("Duplicate RIP interface filter")
             _put(by_name[name], leaf, value)
 
     def __post_init__(self):
@@ -245,19 +291,18 @@ class Projection:
                 row = self._get(_name(m[2]), "ipv4" if m[1] == "ip" else "ipv6", syntax="nxos")
                 self._attach(row, name, enabled=True)
                 return True
-            if m := re.fullmatch(r"ip rip passive-interface", tail[0]):
+            if tail[0] == "ip rip passive-interface":
                 name = _iface(head[len("interface ") :])
-                # Apply to the RIP process previously attached to this interface.
-                rows = [
-                    r
-                    for r in self.processes
-                    if any(
-                        i["name"] == name and i.get("enabled") for i in r.get("rip-interface", [])
-                    )
-                ]
-                if len(rows) != 1:
-                    _fail("NX-OS passive RIP interface needs one explicit process attachment")
-                self._attach(rows[0], name, passive=True)
+                self._nx_pending.setdefault(("ipv4", name), {})["passive"] = True
+                return True
+            if m := _NX_BINDING.fullmatch(tail[0]):
+                name = _iface(head[len("interface ") :])
+                family = "ipv4" if m[1] == "ip" else "ipv6"
+                options = self._nx_pending.setdefault((family, name), {})
+                key = "route-filter-" + m[4]
+                if key in options:
+                    _fail("Duplicate NX-OS RIP route filter")
+                options[key] = {m[2]: _name(m[3])}
                 return True
             return False
 
@@ -313,14 +358,17 @@ class Projection:
                 row = self._get("default", "ipv4", syntax="xr")
                 if not tail:
                     return True
-                if len(tail) >= 1 and (m := re.fullmatch(r"interface (\S+)", tail[0])):
-                    name = m[1]
+                if m := re.fullmatch(r"interface (\S+(?: \S+)?)", tail[0]):
+                    name = normalize_name(m[1])
                     if len(tail) == 1:
                         self._attach(row, name, enabled=True)
                         return True
                     return self._xr_interface(row, name, tail[1:])
-                if len(tail) == 2 and tail[0] == "version" and tail[1] == "2":
-                    _put(row, "version", 2)
+                if len(tail) == 1 and (m := _XR_POLICY.fullmatch(tail[0])):
+                    field = "route-policy-" + m[2]
+                    if field in row:
+                        _fail("Duplicate global RIP policy")
+                    _put(row, field, _name(m[1]))
                     return True
             return False
 
@@ -403,6 +451,12 @@ class Projection:
         if len(tail) != 1:
             return False
         cmd = tail[0]
+        if m := _XR_POLICY.fullmatch(cmd):
+            self._attach(row, name, **{"route-policy-" + m[2]: _name(m[1])})
+            return True
+        if cmd == "passive-interface":
+            self._attach(row, name, passive=True)
+            return True
         if m := re.fullmatch(r"(send|receive) version (1|2|1 2)", cmd):
             self._attach(row, name, **{m[1] + "-version": m[2]})
             return True
@@ -416,6 +470,20 @@ class Projection:
             # EOS documents interface-address prefixes such as 10.168.1.1/24.
             # RIP uses the containing network, so canonicalize host bits here.
             _network(row, m[1], cidr=True, strict=False)
+            return True
+        if m := re.fullmatch(
+            r"distribute-list (in|out) route-map (\S+)(?: (Ethernet[0-9/]+))?", cmd
+        ):
+            key = "distribute-route-map-" + m[1]
+            policy = _name(m[2])
+            if not m[3]:
+                if key in row:
+                    _fail("Duplicate global EOS RIP filter")
+                _put(row, key, policy)
+            else:
+                if not _EOS_ETHER.fullmatch(m[3]):
+                    _fail("Invalid EOS Ethernet interface for RIP")
+                self._attach(row, m[3], **{key: policy})
             return True
         if cmd in {"shutdown", "no shutdown"}:
             _put(row, "enabled", cmd == "no shutdown")
@@ -497,6 +565,18 @@ class Projection:
         return False
 
     def data(self):
+        if self._nx_pending:
+            attached = {}
+            for process in self.processes:
+                for link in process.get("rip-interface", []):
+                    key = (process["family"], link["name"])
+                    if key in attached:
+                        _fail("Ambiguous NX-OS RIP interface process")
+                    attached[key] = link
+            for key, options in self._nx_pending.items():
+                if key not in attached:
+                    _fail("NX-OS RIP settings require an attachment in the same family")
+                attached[key].update(options)
         if not self.processes:
             return None
         result = {"profile": self.platform, "rip-process": self.processes}
@@ -516,6 +596,7 @@ def validate(data):
     ):
         _fail("Invalid RIP profile or process list")
     keys = set()
+    nx_attachments = set()
     for row in data["rip-process"]:
         if not isinstance(row, dict) or not {"id", "family", "vrf", "syntax"} <= row.keys():
             _fail("Incomplete RIP process")
@@ -539,6 +620,8 @@ def validate(data):
             "redistribute-direct-map",
             "distribute-list-in",
             "distribute-list-out",
+            *_EOS_FILTERS,
+            *_XR_FILTERS,
             "update",
             "timeout",
             "garbage-collection",
@@ -649,6 +732,7 @@ def validate(data):
                     _fail("Classic RIP selector contains subnet or host bits")
                 if syntax in {"nxos", "xr", "ripng"}:
                     _fail("This profile does not use RIP network statements")
+        _filter_scope(row, syntax, family)
         vyos_v4 = syntax == "set" and family == "ipv4"
         for filter_key in ("distribute-list-in", "distribute-list-out"):
             if filter_key in row and (
@@ -685,7 +769,26 @@ def validate(data):
             for link in row["rip-interface"]:
                 if not isinstance(link, dict) or "name" not in link:
                     _fail("Invalid RIP interface")
-                _iface(link["name"])
+                name = _iface(link["name"])
+                _filter_scope(link, syntax, family)
+                if syntax == "nxos":
+                    key = (family, name.casefold())
+                    if key in nx_attachments:
+                        _fail("Only one NX-OS RIP attachment per port and family is supported")
+                    nx_attachments.add(key)
+                    if family != "ipv4" and "passive" in link:
+                        _fail("The ip rip passive-interface form requires IPv4")
+                for key in _NX_FILTERS:
+                    if key not in link:
+                        continue
+                    binding = link[key]
+                    if (
+                        syntax != "nxos"
+                        or not isinstance(binding, dict)
+                        or set(binding) not in ({"route-map"}, {"prefix-list"})
+                    ):
+                        _fail("Expected a single NX-OS RIP route filter target")
+                    _name(next(iter(binding.values())))
                 if len(link) == 1:
                     _fail("Empty RIP attachment")
                 if syntax in {"ripng", "nxos", "xr"} and not link.get("enabled"):
@@ -705,6 +808,9 @@ def validate(data):
                     *_AUTH,
                     "distribute-list-in",
                     "distribute-list-out",
+                    *_NX_FILTERS,
+                    *_EOS_FILTERS,
+                    *_XR_FILTERS,
                 }:
                     _fail("Unsupported RIP interface field")
                 if "enabled" in link and (
@@ -732,7 +838,9 @@ def validate(data):
                     if "authentication-key-chain" in link:
                         _name(link["authentication-key-chain"])
                 if "passive" in link and (
-                    not isinstance(link["passive"], bool) or not link["passive"] or syntax != "nxos"
+                    not isinstance(link["passive"], bool)
+                    or not link["passive"]
+                    or syntax not in {"nxos", "xr"}
                 ):
                     _fail("Unsupported RIP passive interface")
                 for key in ("distribute-list-in", "distribute-list-out"):
@@ -913,14 +1021,25 @@ def render(platform, data):
                 )
                 if link.get("passive"):
                     lines.append(" ip rip passive-interface")
+                for key in _NX_FILTERS:
+                    if key in link:
+                        kind, target = next(iter(link[key].items()))
+                        protocol = "ip" if family == "ipv4" else "ipv6"
+                        lines.append(
+                            f" {protocol} rip route-filter {kind} {target} {key.rsplit('-', 1)[1]}"
+                        )
             continue
         if syntax == "xr":
             lines.append("router rip")
+            lines.extend(_xr_policy_commands(row, " "))
             for link in row.get("rip-interface", []):
                 lines.append(f" interface {link['name']}")
                 for key in ("receive-version", "send-version"):
                     if key in link:
                         lines.append(f"  {key.replace('-', ' ')} {link[key]}")
+                if link.get("passive"):
+                    lines.append("  passive-interface")
+                lines.extend(_xr_policy_commands(link, "  "))
             continue
         if syntax == "eos":
             lines.append(
@@ -934,4 +1053,7 @@ def render(platform, data):
                 lines.append(
                     f"   timers {row['update-interval']} {row['expiration-time']} {row['deletion-time']}"
                 )
+            lines.extend(_eos_filter_commands(row))
+            for link in row.get("rip-interface", []):
+                lines.extend(_eos_filter_commands(link))
     return "\n".join(lines) + ("\n" if lines else "")

@@ -9,9 +9,9 @@ The typed RIP projection keeps each process' protocol family, native grammar, an
 | IOS | Classic IPv4 RIP and [RIPng interface and process forms](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/configuration/15-sy/irr-15-sy-book/ip6-rip.pdf#page=9) | [IOS 15S RIP configuration](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_rip/configuration/15-s/irr-15-s-book/irr-cfg-info-prot.pdf#page=20) |
 | IOS XE | Classic IPv4 RIP and RIPng. IPv6 forwarding and interface addressing are prerequisites for RIPng | [IOS XE 17 RIPng guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-rip-xe.html) |
 | IOS XE Catalyst SD-WAN | Selected cEdge IPv4 RIP commands. Service VPNs are 1–511 and 513–65530 for scoped RIP. Verify release qualification and template ownership. | [Qualified RIP command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html) |
-| NX-OS | Named RIP instance and IPv4/IPv6 unicast AF. RIP is disabled by default. RIPv1 is not supported. RIPng support starts on Nexus 9300/9500 in 10.2(3)F. | [NX-OS 10.7 RIP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html), [platform release table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-supported-platforms-unicast-routing.pdf#page=6) |
-| IOS XR | RIP v2 only, with per-interface send/receive versions. XR candidate syntax does not include `commit`. | [IOS XR 8000 RIP guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
-| EOS | Global and named VRF IPv4 RIP processes, prefix selection, process shutdown state, timers and explicit enablement. Check image/platform support. | [EOS RIP user manual](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
+| NX-OS | Named RIP instance, IPv4/IPv6 unicast AF and directional filters per family. RIP is disabled by default. RIPv1 is not supported. RIPng support starts on Nexus 9300/9500 in 10.2(3)F. | [NX-OS 10.7 RIP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html), [platform release table](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-103x/m-supported-platforms-unicast-routing.pdf#page=6) |
+| IOS XR | RIPv2 with per-interface send and receive versions, passive interfaces and directional route policies. XR candidate syntax does not include `commit`. | [IOS XR 8000 RIP guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/implementing-rip/configure-rip.html) |
+| EOS | Global and named VRF IPv4 RIP processes, prefix selection, shutdown state, timers and directional route maps. Check image/platform support. | [EOS RIP user manual](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) |
 | VyOS | RIP network/interface paths and timer settings. Prefixes are checked strictly. The renderer does not normalize host bits. | [VyOS RIP manual](https://docs.vyos.io/en/1.6/configuration/protocols/rip.html) |
 
 RIP is a distance-vector routing protocol with a 15-hop limit. A syntactically valid configuration still requires an intentional routing domain, interface addressing, compatible neighbors, route filtering, and policy review before deployment. For IOS XR, a RIP process can be configured before interface addressing, but routing does not occur until an IP address is configured.
@@ -73,8 +73,34 @@ routes disappeared on withdrawal in each trial. Only the bundled routing
 processes were exercised. Normal SONiC startup, CONFIG_DB management,
 persistence and forwarding remain open.
 
+## NX-OS per-family route filters
+
+The [Nexus 9000 command reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html) defines `ip rip route-filter` and `ipv6 rip route-filter` on the interface. The [routing guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) covers instance activation and policy selection. Check the exact release, SKU and RIPng capability before relying on either form.
+
+Each `route-filter-in` or `route-filter-out` contains one prefix-list or route-map name. Rosetta resolves the port and address family against an explicit `ip router rip` or `ipv6 router rip` attachment regardless of statement order. Missing or ambiguous attachments fail. Direct list references must resolve in the same address family. Review policy contents, case-insensitive name collisions and observed accepted and denied updates separately.
+
+The [six synthetic examples](../fixtures/research/nxos.json) combine IPv4, IPv6 and dual-stack input with direct lists and route maps. These examples have offline checks. They have no live Nexus or paired agreement evidence.
+
+## IOS XR Ethernet partner filters
+
+The [XR RIP reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html) defines `route-policy NAME in` and `route-policy NAME out` at process and interface scope. Rosetta keeps the `route-policy-in` and `route-policy-out` names in the corresponding scope. The interface policy takes precedence over a VRF policy in the same direction. Check these bindings on the intended release. An XR passive interface can still accept updates. Set explicit ingress policy on local links and verify denied routes at a peer.
+
+The [default process, override and passive examples](../fixtures/research/iosxr.json) use synthetic documentation prefixes. The [agreement checks](ethernet-wan.md#ios-xr-partner-policies) accept a narrower configuration for a specific handoff. General device checks still flag filter intent and passive reception for review, even when every name resolves. No XR guest or physical router has validated these examples.
+
+## EOS Ethernet partner filters
+
+The [Arista RIP guide](https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip) describes a global or per-interface `distribute-list` referencing a route map. Rosetta stores separate `distribute-route-map-in` and `distribute-route-map-out` names at each scope. It checks references to interfaces, route maps and their modeled prefix lists. The [examples](../fixtures/research/eos.json) use IPv4 prefix matches. Keep RIP disabled until policy dependencies are installed.
+
+Arista documents that a missing map permits all routes, that the most specific list applies in each direction and that RIP supports only IPv4 access-list or prefix-list match clauses here. A route map valid in another context may be inappropriate for RIP. General device checks therefore flag the bindings for review. The paired agreement checker excludes EOS.
+
 ## VyOS Ethernet partner filters
 
 The [rolling command reference](https://docs.vyos.io/en/rolling/configuration/protocols/rip.html) documents IPv4 prefix lists in both directions at process and interface scope. Rosetta keeps the two scopes separate. A filter on eth0 is not a process-wide default. A missing list or interface produces a reference issue. [FRR](https://docs.frrouting.org/en/latest/ripd.html) supplies the routing engine. Check the installed release and test the combined policy where both scopes apply.
 
 The [partner candidate](../lab/vyos/rip/candidate.set) uses exact prefixes with a final deny, explicit send and receive version 2, two passive interfaces and three independent timers. The IPv4 update, expiry and garbage-collection values use the documented 5–2147483647 second range. Rosetta preserves repeated identical filter assignments and rejects conflicting values. RIPng retains its separate existing timer subset. See the [guest exchange procedure](../lab/vyos/rip/) for route learning, export suppression and withdrawal.
+
+The [passive interface trial](../lab/vyos/rip_guard/) first proved that both passive LANs accepted updates. With explicit import denies installed on both, neither route was present in twelve samples per port. The independent partner exchange still passed.
+
+## EOS filter qualification warning
+
+In [isolated cEOSarm-lab 4.35.8M trials](../lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m), global-only filters matched the intended exchange. Ethernet1-specific filters were present in the returned configuration. With competing maps, the observed prefixes followed global policy. With only interface maps, the guest accepted and advertised both test prefixes. Both interface filter setups were repeated on fresh guests. Rosetta reports `eos-rip-interface-filter-lab-mismatch` whenever it sees such an interface binding. Verify enforcement in both directions on the intended EOS release before using these controls on a partner link.

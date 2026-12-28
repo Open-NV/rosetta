@@ -1,4 +1,4 @@
-"""Compare isolated classic Cisco Ethernet RIP fragments to a separate agreement."""
+"""Compare isolated Ethernet RIPv2 configurations with a separate agreement."""
 
 from __future__ import annotations
 
@@ -14,6 +14,10 @@ from .rip import CLASSIC, major_network
 
 _ETHERNET = re.compile(
     r"(?:Fast|Gigabit|TenGigabit|FortyGigabit|HundredGig)?Ethernet(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
+)
+_XR_NUM = r"(?:0|[1-9][0-9]{0,3})"
+_XR_ETHERNET = re.compile(
+    rf"(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE){_XR_NUM}(?:/{_XR_NUM}){{3}}"
 )
 _VYOS_ETHERNET = re.compile(r"eth(?:0|[1-9][0-9]*)")
 _VYOS_SUBINTERFACE = re.compile(r"(eth(?:0|[1-9][0-9]*))\.([1-9][0-9]{0,3})")
@@ -41,6 +45,16 @@ class AgreementCheck:
 
 
 @dataclass(frozen=True)
+class _Timers:
+    update: int
+    timeout: int
+
+
+# This profile excludes explicit timers on IOS, autonomous XE and XR.
+_CISCO_DEFAULTS = _Timers(30, 180)
+
+
+@dataclass(frozen=True)
 class _Partner:
     platform: str
     interface: str
@@ -57,8 +71,9 @@ def _require(condition):
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
     _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
-    _require(data["platform"] in CLASSIC | {"vyos"} and isinstance(data["interface"], str))
+    _require(data["platform"] in CLASSIC | {"vyos", "iosxr"} and isinstance(data["interface"], str))
     physical, _, unit = data["interface"].partition(".")
+    ethernet = _XR_ETHERNET if data["platform"] == "iosxr" else _ETHERNET
     vlan = data.get("vlan")
     if "vlan" in data:
         _require(type(vlan) is int and 1 <= vlan <= 4094)
@@ -66,13 +81,13 @@ def _partner(data):
             match = _VYOS_SUBINTERFACE.fullmatch(data["interface"])
             _require(match and int(match[2]) == vlan)
         else:
-            _require(_ETHERNET.fullmatch(physical))
+            _require(ethernet.fullmatch(physical))
             # Cisco's subinterface number is local; encapsulation is the on-wire VID.
             _require(re.fullmatch("[1-9][0-9]{0,4}", unit) and int(unit) <= 65535)
     elif data["platform"] == "vyos":
         _require(_VYOS_ETHERNET.fullmatch(data["interface"]))
     else:
-        _require(physical == data["interface"] and _ETHERNET.fullmatch(physical))
+        _require(physical == data["interface"] and ethernet.fullmatch(physical))
     link = IPv4Interface(data["address"])
     _require(str(link) == data["address"] and link.network.prefixlen in (30, 31))
     _require(
@@ -169,9 +184,10 @@ def _interface_addresses(device, partner, issues):
     handoff = None
     ports = set()
     parent = partner.interface.split(".")[0] if partner.vlan is not None else None
+    ethernet = _XR_ETHERNET if partner.platform == "iosxr" else _ETHERNET
     for port in device["interfaces"]["interface"]:
         name, cfg = port["name"], port["config"]
-        _require(name not in ports and (name == partner.interface or _ETHERNET.fullmatch(name)))
+        _require(name not in ports and (name == partner.interface or ethernet.fullmatch(name)))
         ports.add(name)
         if cfg.get("enabled") is not True:
             issues.add("interface-not-explicitly-enabled")
@@ -207,12 +223,48 @@ def _interface_addresses(device, partner, issues):
     return local
 
 
-def _filters(policy, link, partner, peer, issues):
+def _local_ports(device, partner):
+    ports = {row["name"] for row in device["interfaces"]["interface"]}
+    ports.discard(partner.interface)
+    if partner.vlan is not None:
+        ports.discard(partner.interface.split(".")[0])
+    return ports
+
+
+def _deny_all(rule):
+    return (
+        rule.keys() == {"sequence", "action", "prefix", "le"}
+        and rule["action"] == "deny"
+        and rule["prefix"] == "0.0.0.0/0"
+        and rule["le"] == 32
+    )
+
+
+def _filters(policy, link, local_links, ports, partner, peer, issues):
     _require(policy.keys() == {"prefix-list"})
     filters = {p["name"]: p for p in policy["prefix-list"]}
-    _require(len(filters) == len(policy["prefix-list"]) == 2)
-    if partner.platform == "vyos":
-        _require(set(filters) == {link["distribute-list-in"], link["distribute-list-out"]})
+    _require(len(filters) == len(policy["prefix-list"]))
+    handoff = {link["distribute-list-in"], link["distribute-list-out"]}
+    _require(len(handoff) == 2 and handoff <= set(filters))
+    # Passive RIP can still listen. Every numbered local port needs an
+    # explicit deny-all import list distinct from both handoff policies.
+    _require(local_links.keys() <= ports)
+    if local_links.keys() != ports:
+        issues.add("passive-port-filter-missing")
+    block_names = set()
+    for local in local_links.values():
+        _require(local.keys() == {"name", "distribute-list-in"})
+        name = local["distribute-list-in"]
+        block_names.add(name)
+        row = filters[name]
+        if (
+            name in handoff
+            or row["family"] != "ipv4"
+            or len(row["rule"]) != 1
+            or not _deny_all(row["rule"][0])
+        ):
+            issues.add("passive-port-policy-mismatch")
+    _require(set(filters) == handoff | block_names)
     for direction, expected in (("in", peer.exports), ("out", partner.exports)):
         name = link["distribute-list-" + direction]
         row = filters[name]
@@ -229,10 +281,7 @@ def _filters(policy, link, partner, peer, issues):
                 and all(rule["action"] == "permit" for rule in permits)
                 and {rule["prefix"] for rule in permits} == {str(prefix) for prefix in expected}
                 and len(permits) == len(expected)
-                and terminal.keys() == {"sequence", "action", "prefix", "le"}
-                and terminal["action"] == "deny"
-                and terminal["prefix"] == "0.0.0.0/0"
-                and terminal["le"] == 32
+                and _deny_all(terminal)
                 and all(a["sequence"] < b["sequence"] for a, b in zip(ordered, ordered[1:]))
             )
         else:
@@ -248,17 +297,80 @@ def _filters(policy, link, partner, peer, issues):
             issues.add("import-policy-mismatch" if direction == "in" else "export-policy-mismatch")
 
 
-def _side(text, partner, peer):
+def _xr_exchange(device, process, partner, peer, issues):
+    """Require a closed set of XR RIP attachments and exact per-direction policies."""
+    _require(process.keys() == {"id", "family", "vrf", "syntax", "rip-interface"})
+    _require(
+        (process["id"], process["family"], process["vrf"], process["syntax"])
+        == ("default", "ipv4", "default", "xr")
+    )
+    port_names = _local_ports(device, partner) | {partner.interface}
+    links = {r["name"]: r for r in process["rip-interface"]}
+    _require(len(links) == len(process["rip-interface"]) and set(links) == port_names)
+    base = {"name", "enabled", "route-policy-in", "route-policy-out"}
+    active = links[partner.interface]
+    _require(active.keys() == base | {"send-version", "receive-version"})
+    _require(active["enabled"] is True)
+    if active["send-version"] != "2" or active["receive-version"] != "2":
+        issues.add("rip-version-mismatch")
+
+    policy = device["routing-policy"]
+    _require(policy.keys() == {"prefix-set", "route-policy"})
+    sets = {s["name"]: s["prefix-entry"] for s in policy["prefix-set"]}
+    policies = {r["name"]: r for r in policy["route-policy"]}
+    _require(len(sets) == len(policy["prefix-set"]) == 2)
+    _require(len(policies) == len(policy["route-policy"]) == 3)
+    used = set()
+    for direction, expected in (("in", peer.exports), ("out", partner.exports)):
+        binding = policies[active["route-policy-" + direction]]
+        _require(binding.keys() == {"name", "prefix-set-ref"})
+        used.add(binding["prefix-set-ref"])
+        prefixes = sets[binding["prefix-set-ref"]]
+        if (
+            any(r.keys() != {"position", "prefix"} for r in prefixes)
+            or len(prefixes) != len(expected)
+            or {r["prefix"] for r in prefixes} != {str(net) for net in expected}
+        ):
+            issues.add("import-policy-mismatch" if direction == "in" else "export-policy-mismatch")
+    _require(used == set(sets))
+
+    # XR still receives on passive ports. Require an unconditional drop for
+    # both directions on every local export port, independent of the handoff.
+    for name, link in links.items():
+        if name == partner.interface:
+            continue
+        _require(link.keys() == base | {"passive"})
+        _require(link["enabled"] is True and link["passive"] is True)
+        for direction in ("in", "out"):
+            block = policies[link["route-policy-" + direction]]
+            if block != {"name": block["name"], "drop-all": True}:
+                issues.add("passive-port-policy-mismatch")
+
+
+def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
     issues = set()
     report = check_device(partner.platform, text).candidate
-    if not report.passed:
-        return {"device-check-failed"}
+    if partner.platform == "iosxr":
+        # Only these two generic review findings are examined by the XR
+        # agreement-specific checks below. Keep every other finding blocking.
+        reviewed = {
+            "xr-rip-import-and-export-policy-review-required",
+            "xr-rip-passive-receive-review-required",
+        }
+        if not report.round_trip or report.unresolved or set(report.issues) != reviewed:
+            return {"device-check-failed"}, None
+    elif not report.passed:
+        return {"device-check-failed"}, None
     device = parse(partner.platform, text)[ROOT]
     _require(device.keys() <= {"interfaces", "rip", "routing-policy", "system"})
     _require(device.get("system", {}).keys() <= {"config"})
     _require(device.get("system", {}).get("config", {}).keys() <= {"hostname"})
     local_networks = _interface_addresses(device, partner, issues)
     (process,) = device["rip"]["rip-process"]
+    if partner.platform == "iosxr":
+        _xr_exchange(device, process, partner, peer, issues)
+        return issues, _CISCO_DEFAULTS
+    timers = _CISCO_DEFAULTS
     if partner.platform == "vyos":
         required = {
             "id",
@@ -280,11 +392,15 @@ def _side(text, partner, peer):
         _require(process["syntax"] == "set" and process["id"] == "default")
         for key, low in (("update", 5), ("timeout", 5), ("garbage-collection", 5)):
             _require(type(process[key]) is int and low <= process[key] <= 2147483647)
+        timers = _Timers(process["update"], process["timeout"])
     else:
         _require(process.keys() == _PROCESS and process["syntax"] == "classic")
     _require(process["family"] == "ipv4" and process["vrf"] == "default")
-    (link,) = process["rip-interface"]
+    links = {r["name"]: r for r in process["rip-interface"]}
+    _require(len(links) == len(process["rip-interface"]))
+    link = links.pop(partner.interface)
     _require(link.keys() == _LINK)
+    ports = _local_ports(device, partner)
     if partner.platform == "vyos":
         if link["send-version"] != "2" or link["receive-version"] != "2":
             issues.add("rip-version-mismatch")
@@ -299,16 +415,9 @@ def _side(text, partner, peer):
     passive = {p["name"]: p["passive"] for p in process["rip-passive-interface"]}
     if partner.platform == "vyos":
         _require(all(value is True for value in passive.values()))
-        excluded_interfaces = {partner.interface}
-        if partner.vlan is not None:
-            excluded_interfaces.add(partner.interface.split(".", 1)[0])
-        if link["name"] != partner.interface or set(passive) != {
-            name
-            for name in {port["name"] for port in device["interfaces"]["interface"]}
-            if name not in excluded_interfaces
-        }:
+        if set(passive) != ports:
             issues.add("rip-partner-interface-mismatch")
-    elif link["name"] != partner.interface or passive != {
+    elif passive != {
         "default": True,
         partner.interface: False,
     }:
@@ -320,12 +429,24 @@ def _side(text, partner, peer):
         networks.add(major_network(partner.address.ip))
     if {n["address"] for n in process["rip-network"]} != networks:
         issues.add("rip-network-selection-mismatch")
-    _filters(device["routing-policy"], link, partner, peer, issues)
+    _filters(device["routing-policy"], link, links, ports, partner, peer, issues)
+    return issues, timers
+
+
+def _timer_issues(left: _Timers, right: _Timers) -> list[str]:
+    issues = []
+    if left != right:
+        issues.append("rip-peer-timer-mismatch")
+    # The receiver must tolerate its peer's update interval in each direction.
+    if left.timeout < 3 * right.update:
+        issues.append("left-rip-timeout-too-short")
+    if right.timeout < 3 * left.update:
+        issues.append("right-rip-timeout-too-short")
     return issues
 
 
 def check_extranet(agreement: str, left: str, right: str) -> AgreementCheck:
-    """Validate both fragments independently. Return only issue codes, never input values."""
+    """Check both fragments and peer timing. Return only issue codes, never input values."""
     errors = (
         ConfigError,
         TypeError,
@@ -340,10 +461,15 @@ def check_extranet(agreement: str, left: str, right: str) -> AgreementCheck:
     except errors:
         return AgreementCheck(False, ("invalid-agreement",))
     issues = []
+    timers = {}
     for label, text, local, peer in (("left", left, a, b), ("right", right, b, a)):
         try:
-            problems = _side(text, local, peer)
+            problems, timing = _side(text, local, peer)
+            if timing is not None:
+                timers[label] = timing
         except errors:
             problems = {"outside-exchange-profile"}
         issues.extend(label + "-" + code for code in sorted(problems))
+    if len(timers) == 2:
+        issues.extend(_timer_issues(timers["left"], timers["right"]))
     return AgreementCheck(not issues, tuple(issues))

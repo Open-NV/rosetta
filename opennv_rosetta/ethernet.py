@@ -114,17 +114,19 @@ def _decode(profile, cmd):
                 "udld port disable": "disabled",
             }[cmd]
         }
-    if profile == "iosxe" and cmd.startswith("port-settings "):
+    if profile in {"iosxe", "iosxe_sdwan"} and cmd.startswith("port-settings "):
         m = re.fullmatch(
-            r"port-settings(?: speed ([1-9][0-9]{1,4}))?(?: duplex (full|half))?(?: autoneg (enable|disable))?",
+            r"port-settings(?: speed ([1-9][0-9]{1,4}))?(?: duplex (auto|full|half))?(?: autoneg (enable|disable))?",
             cmd,
         )
-        _require(m)
+        _require(m and any(m.groups()))
         options = {"port-settings": True}
         if m[1]:
-            _require(int(m[1]) in SPEEDS[profile])
+            allowed = {10, 100, 1000} if profile == "iosxe_sdwan" else SPEEDS[profile]
+            _require(int(m[1]) in allowed)
             options["speed-mbps"] = int(m[1])
         if m[2]:
+            _require(profile == "iosxe_sdwan" or m[2] != "auto")
             options["duplex"] = m[2]
         if m[3]:
             options["autonegotiation"] = m[3] == "enable"
@@ -221,7 +223,12 @@ def consume(profile, name, command, config):
     _require(not (timers & target.keys() and timers & values.keys()))
     if "port-settings" in target or "port-settings" in values:
         standard = {"speed-mbps", "speed-auto", "duplex", "autonegotiation"}
-        _require(not (standard & (target if "port-settings" in values else values).keys()))
+        if profile == "iosxe_sdwan" and "port-settings" in target and "port-settings" in values:
+            # The second request leaves unspecified values unchanged.
+            # _add still rejects duplicate or contradictory fields.
+            values.pop("port-settings")
+        else:
+            _require(not (standard & (target if "port-settings" in values else values).keys()))
     _add(target, values)
     return True
 
@@ -332,6 +339,11 @@ def validate(system, interfaces):
                 PORTS.get(profile, CATALYST), name, re.IGNORECASE if profile != "vyos" else 0
             )
         )
+        if settings.get("port-settings") and profile == "iosxe_sdwan":
+            _require(re.fullmatch(r"GigabitEthernet[0-9]+/[0-9]+/[0-9]+", name, re.IGNORECASE))
+            _require(
+                not (settings.get("duplex") == "auto" and settings.get("autonegotiation") is False)
+            )
         _require(not ({"speed-mbps", "fec", "dot1q", "lanes"} & cfg.keys()))
         if "poe" in settings:
             if profile == "iosxe_sdwan":

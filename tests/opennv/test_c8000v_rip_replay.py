@@ -83,7 +83,7 @@ def test_trial_seven_rebuilds_the_exact_filtered_result_without_inferring_port_s
     assert record["release"] == "17.18.5" and record["platform"] == "iosxe"
     assert record["image_sha512"] == prior["image_sha512"]
     source = (trial / "input.cfg").read_text()
-    assert source == SOURCE.read_text() == (pair / "iosxe.cfg").read_text()
+    assert source == SOURCE.read_text()
     commands = [item["command"] for item in record["commands"]]
     assert all(item["confirmation"] for item in record["commands"])
     assert commands == input_commands() and len(commands) == 25
@@ -112,7 +112,9 @@ def test_trial_seven_rebuilds_the_exact_filtered_result_without_inferring_port_s
     )
     agreement = (pair / "agreement.json").read_text()
     left = (pair / "ios.cfg").read_text()
-    assert check_extranet(agreement, left, source).passed_agreement_checks
+    assert check_extranet(agreement, left, source).issues == ("right-passive-port-filter-missing",)
+    assert check_extranet(agreement, left, (pair / "iosxe.cfg").read_text()).passed_agreement_checks
     assert check_extranet(agreement, left, body).issues == (
         "right-interface-not-explicitly-enabled",
+        "right-passive-port-filter-missing",
     )

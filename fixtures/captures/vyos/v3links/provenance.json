@@ -1,0 +1,52 @@
+{
+  "guest_version": "VyOS 2026.12.24-0014-rolling",
+  "phase": "v3links",
+  "prerequisites": [
+    "eth0",
+    "lo"
+  ],
+  "iso_filename": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_url": "https://github.com/vyos/vyos-nightly-build/releases/download/2026.12.24-0014-rolling/vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "capture_time_utc": "2026-12-28T16:16:40.487294+00:00",
+  "guest_type": "VyOS rolling live ISO under qemu-system-x86_64 TCG",
+  "guest_resources": {
+    "vcpus": 1,
+    "memory_mib": 2048
+  },
+  "container_limits": {
+    "memory_gib": 3,
+    "cpus": 1,
+    "network": "none"
+  },
+  "qemu_network": "internal hub only; no host uplink",
+  "persistence": "Live ISO only; configuration was not installed or saved across reboot",
+  "commit_readback_confirmed": true,
+  "readback_command": "show configuration commands",
+  "readback_statement_count": 16,
+  "raw_transcript_removed_after_sanitization": true,
+  "readback_scope": "Host name, IPv6 Ethernet and loopback addresses, and global OSPFv3 interface tuning",
+  "frr_matched_statements": {
+    "interface eth0": [
+      "ipv6 ospf6 cost 25",
+      "ipv6 ospf6 dead-interval 20",
+      "ipv6 ospf6 hello-interval 5",
+      "ipv6 ospf6 ifmtu 1400",
+      "ipv6 ospf6 instance-id 7",
+      "ipv6 ospf6 network broadcast",
+      "ipv6 ospf6 priority 0",
+      "ipv6 ospf6 retransmit-interval 2",
+      "ipv6 ospf6 transmit-delay 2"
+    ],
+    "interface lo": [
+      "ipv6 ospf6 passive"
+    ],
+    "router ospf6": [
+      "ospf6 router-id 192.0.2.43"
+    ]
+  },
+  "candidate_sha256": "9975fb977cbc18a7a46eb7b8c626bd264f02bfe24caa5b0cea6879579044ec92",
+  "neighbor_adjacency_asserted": false,
+  "ipv6_forwarding_asserted": false
+}

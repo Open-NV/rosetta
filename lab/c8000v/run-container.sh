@@ -16,6 +16,9 @@ fi
 
 # Never let a previous successful capture satisfy this run's checks.
 rm -f "$capture"
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ospfv3 ]; then
+    rm -f /captures/c8000v-ospfv3-status.txt /captures/c8000v-ospfv3-status.txt.part
+fi
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = te ]; then
@@ -58,6 +61,20 @@ if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = servers ]; then
             exit "$runner_status"
             ;;
     esac
+fi
+
+if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = ospfv3 ]; then
+    status=/captures/c8000v-ospfv3-status.txt
+    export ROSETTA_C8000V_SETTLE=1
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$capture" || runner_status=$?
+    test -s "$status" || { echo 'C8000V OSPFv3 runner did not produce a fixed result category.' >&2; exit 1; }
+    [ "$(cat "$status")" = complete ] && [ "$runner_status" -eq 0 ] && test -s "$capture" || {
+        echo 'C8000V OSPFv3 configuration or private readback did not complete.' >&2; exit 1;
+    }
+    echo 'C8000V classic and process-scoped OSPFv3 readback completed.'
+    exit 0
 fi
 
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ipsec ]; then

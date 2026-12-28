@@ -1,0 +1,282 @@
+{
+  "case_set_id": "eos-rip-partner-b-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "198.51.100.",
+    "203.0.113.",
+    "router rip",
+    "Loopback101",
+    "Loopback102",
+    "ip prefix-list EOS-RIP-G-IN",
+    "ip prefix-list EOS-RIP-G-OUT",
+    "ip prefix-list EOS-RIP-I-IN",
+    "ip prefix-list EOS-RIP-I-OUT",
+    "route-map EOS-RIP-G-IN",
+    "route-map EOS-RIP-G-OUT",
+    "route-map EOS-RIP-I-IN",
+    "route-map EOS-RIP-I-OUT"
+  ],
+  "cases": [
+    {
+      "id": "rip-peer-link",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Use Ethernet1 for an isolated peer on the 192.0.2.100/30 transit network.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30"
+      ]
+    },
+    {
+      "id": "rip-peer-local-1",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Keep the first connected host route present for both trials.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback101",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.1/32",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback101",
+        "   ip address 198.51.100.1/32"
+      ]
+    },
+    {
+      "id": "rip-peer-local-2",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Keep the second connected host route present for both trials.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback102",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.2/32",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback102",
+        "   ip address 198.51.100.2/32"
+      ]
+    },
+    {
+      "id": "eos-rip-g-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-G-IN seq 10 permit 203.0.113.0/25",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-G-IN permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-G-IN",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-G-IN seq 10 permit 203.0.113.0/25",
+        "route-map EOS-RIP-G-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-G-IN"
+      ]
+    },
+    {
+      "id": "eos-rip-g-out",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-G-OUT seq 10 permit 198.51.100.1/32",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-G-OUT permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-G-OUT",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-G-OUT seq 10 permit 198.51.100.1/32",
+        "route-map EOS-RIP-G-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-G-OUT"
+      ]
+    },
+    {
+      "id": "eos-rip-i-in",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-I-IN seq 10 permit 203.0.113.128/25",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-I-IN permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-I-IN",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-I-IN seq 10 permit 203.0.113.128/25",
+        "route-map EOS-RIP-I-IN permit 10",
+        "   match ip address prefix-list EOS-RIP-I-IN"
+      ]
+    },
+    {
+      "id": "eos-rip-i-out",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Define a map with one exact prefix. The list name and map name are independent references in different namespaces.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip prefix-list EOS-RIP-I-OUT seq 10 permit 198.51.100.2/32",
+          "mode": "global"
+        },
+        {
+          "command": "route-map EOS-RIP-I-OUT permit 10",
+          "mode": "route-map"
+        },
+        {
+          "command": "match ip address prefix-list EOS-RIP-I-OUT",
+          "mode": "route-map"
+        }
+      ],
+      "expected": [
+        "ip prefix-list EOS-RIP-I-OUT seq 10 permit 198.51.100.2/32",
+        "route-map EOS-RIP-I-OUT permit 10",
+        "   match ip address prefix-list EOS-RIP-I-OUT"
+      ]
+    },
+    {
+      "id": "rip-peer-process",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Apply conflicting interface maps on Ethernet1 while retaining the same global filters. Test precedence with the same four prefixes.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "network 192.0.2.100/30",
+          "mode": "rip"
+        },
+        {
+          "command": "network 198.51.100.1/32",
+          "mode": "rip"
+        },
+        {
+          "command": "network 198.51.100.2/32",
+          "mode": "rip"
+        },
+        {
+          "command": "timers 10 45 65",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list in route-map EOS-RIP-G-IN",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list out route-map EOS-RIP-G-OUT",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list in route-map EOS-RIP-I-IN Ethernet1",
+          "mode": "rip"
+        },
+        {
+          "command": "distribute-list out route-map EOS-RIP-I-OUT Ethernet1",
+          "mode": "rip"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   network 192.0.2.100/30",
+        "   network 198.51.100.1/32",
+        "   network 198.51.100.2/32",
+        "   timers 10 45 65",
+        "   distribute-list in route-map EOS-RIP-G-IN",
+        "   distribute-list out route-map EOS-RIP-G-OUT",
+        "   distribute-list in route-map EOS-RIP-I-IN Ethernet1",
+        "   distribute-list out route-map EOS-RIP-I-OUT Ethernet1",
+        "   no shutdown"
+      ]
+    }
+  ]
+}
