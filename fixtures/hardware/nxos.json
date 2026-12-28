@@ -223,5 +223,23 @@
     "native": "feature ospf\nfeature mpls traffic-engineering\nrouter ospf 100\n  mpls traffic-eng area 0\n  mpls traffic-eng router-id loopback0\ninterface ethernet 2/1\n  mpls traffic-eng tunnels\n  mpls traffic-eng bandwidth 1000\ninterface tunnel-te 100\n  ip unnumbered loopback0\n  destination 192.0.2.2\n  bandwidth 250\n  path-option 10 dynamic\n  no shutdown",
     "scope": "Nexus 7000 NX-OS 8.x headend with MPLS TE licensing and an OSPF or IS-IS underlay supporting traffic engineering end to end.",
     "verification": "On an isolated licensed Nexus 7000 multi-node lab, verify the tunnel configuration with `show running-config interface tunnel-te 100`. after configuring a matching TE-capable peer and underlay, use `show mpls traffic-eng tunnels tunnel-te 100` and confirm the operational status is up and signaling is connected. Inspect RSVP neighbor/state on each participating link and manually verify test traffic follows the signaled LSP. Config acceptance on a single node is not proof of RSVP signaling or forwarding."
+  },
+  {
+    "id": "nxos-ethernet-pair-a",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_vpcs_9x.html",
+    "assumption": "Preconfigure an independent routed management path for keepalives. Confirm both service VLANs, STP, consistent MTU, peer attributes and LACP member compatibility on the actual Nexus hardware.",
+    "native": "feature lacp\nfeature vpc\nvpc domain 10\n role priority 4096\n peer-keepalive destination 192.0.2.22 source 192.0.2.21 vrf management\ninterface port-channel100\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc peer-link\ninterface Ethernet1/1\n channel-group 100 mode active\ninterface Ethernet1/2\n channel-group 100 mode active\ninterface port-channel120\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc 120\ninterface Ethernet1/3\n channel-group 120 mode active\n",
+    "scope": "Two vPC-capable Nexus 9000 switches on NX-OS 10.7(x) and a downstream LACP switch.",
+    "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
+  },
+  {
+    "id": "nxos-ethernet-pair-b",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_vpcs_9x.html",
+    "assumption": "Preconfigure an independent routed management path for keepalives. Confirm both service VLANs, STP, consistent MTU, peer attributes and LACP member compatibility on the actual Nexus hardware.",
+    "native": "feature lacp\nfeature vpc\nvpc domain 10\n role priority 8192\n peer-keepalive destination 192.0.2.21 source 192.0.2.22 vrf management\ninterface port-channel100\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc peer-link\ninterface Ethernet1/1\n channel-group 100 mode active\ninterface Ethernet1/2\n channel-group 100 mode active\ninterface port-channel120\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n vpc 120\ninterface Ethernet1/3\n channel-group 120 mode active\n",
+    "scope": "Two vPC-capable Nexus 9000 switches on NX-OS 10.7(x) and a downstream LACP switch.",
+    "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
   }
 ]

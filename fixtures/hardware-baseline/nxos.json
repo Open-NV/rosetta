@@ -1,4 +1,176 @@
 {
+  "nxos-ethernet-pair-a": {
+    "native_sha256": "7499f96e0ff5022c4f83d76837eea303f695392e20f362f49b2b2557109b3ae7",
+    "statements": 21,
+    "syntax_sha256": "d0ff9b5ee92b7d68b33260c92846611b0f74d30c2c47c58edca3895eaf24e792",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel100",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "port-channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel120",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "port-channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "10",
+          "keepalive": {
+            "destination": "192.0.2.22",
+            "source": "192.0.2.21",
+            "vrf": "management"
+          },
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "port-channel120"
+            }
+          ],
+          "peer-link": "port-channel100",
+          "profile": "nxos",
+          "role-priority": 4096
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp",
+              "vpc"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-ethernet-pair-b": {
+    "native_sha256": "6b0a1d57c3706e5774f9ee32d792c4a62ceca2a0256d807668c8f3166b19941f",
+    "statements": 21,
+    "syntax_sha256": "db256bd8971f8a20894dbafb405e270ead61b9ac1543f4c5a4465ec736f633a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel100",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "port-channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel120",
+                "routed": false,
+                "trunk-allowed": "120,130"
+              },
+              "name": "port-channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "10",
+          "keepalive": {
+            "destination": "192.0.2.21",
+            "source": "192.0.2.22",
+            "vrf": "management"
+          },
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "port-channel120"
+            }
+          ],
+          "peer-link": "port-channel100",
+          "profile": "nxos",
+          "role-priority": 8192
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "lacp",
+              "vpc"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-macsec-link-a": {
     "native_sha256": "d51921ee1cbc41f3ef80fd0cfaa6dfe0d5053a81ce911d870a75dcbab80e4c53",
     "statements": 8,
@@ -217,7 +389,15 @@
     "native_sha256": "dfd13996acfabfff6e0c39038ad4b9603893590644e518d130b2a7e642227ca2",
     "statements": 2,
     "syntax_sha256": "64904270ec8bd390555cd936f8157fcfe2cc408305c3641df2e1b8640134ebf6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multi-chassis": {
+          "domain": "10",
+          "profile": "nxos",
+          "role-priority": 4096
+        }
+      }
+    }
   },
   "nxos-n9k-wred-queue-policy": {
     "native_sha256": "f2e30b6cd679e91491f65edd7ccb74bcb2a85f6f169d6def52265990d18780e6",

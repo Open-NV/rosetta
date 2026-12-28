@@ -947,7 +947,35 @@
     "native_sha256": "ad5bc6d77aaa58d4866558ea3d0430e4e9302ec299a52054b7ff87a1561b56c1",
     "statements": 5,
     "syntax_sha256": "86b0de3178ee3a1375ac87804f751daed130de209d9d14b8e3d25fb5501bad3b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "description": "lab LACP",
+                "name": "bond0",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    }
+                  ],
+                  "mode": "802.3ad"
+                }
+              },
+              "name": "bond0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-bridge-igmp-snooping": {
     "native_sha256": "9d588237a54e4714da7a0c236a0c5cff86efb785bd0f110af483d68bcf91cb5c",
@@ -1497,7 +1525,34 @@
     "native_sha256": "b2fc012e571d0b10aa2b8d14ffc626c0d60f63d4a1211c34fc05b812623aa337",
     "statements": 4,
     "syntax_sha256": "1cda3af88fd9d5bdf7d0b7673f0a121d2e372de8f3ad32518637c3250f160dae",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/30"
+                ],
+                "name": "bond1",
+                "vyos-bonding": {
+                  "bond-member": [
+                    {
+                      "interface": "eth2"
+                    },
+                    {
+                      "interface": "eth3"
+                    }
+                  ],
+                  "mode": "active-backup"
+                }
+              },
+              "name": "bond1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bridge-isolated-member": {
     "native_sha256": "a9a69b667a8cfa536785588e604403454360bc78828a0c6e9e4fd0b10f3eba94",

@@ -31,6 +31,10 @@ def interface_name(profile, value):
         return "Ethernet" + m[1]
     if profile == "eos" and (m := re.fullmatch(r"(?i:ethernet) ([0-9]+(?:/[0-9]+){0,2})", value)):
         return "Ethernet" + m[1]
+    if profile == "eos" and (m := re.fullmatch(r"(?i:loopback) (0|[1-9][0-9]{0,8})", value)):
+        return "Loopback" + m[1]
+    if profile == "eos" and (m := re.fullmatch(r"(?i:port-channel) ([1-9][0-9]{0,4})", value)):
+        return "Port-Channel" + m[1]
     if profile == "eos" and (m := re.fullmatch(r"(?i:vlan) ([1-9][0-9]{0,3})", value)):
         if int(m[1]) > 4094:
             raise ConfigError("Invalid SVI number")

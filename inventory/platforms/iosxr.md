@@ -4,7 +4,7 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **147** have primary examples, **59** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **147** have primary examples, **60** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -93,7 +93,7 @@ Example links open the first case in each group. Vector includes independent exp
 | 802.1Q subinterfaces | V | [documented 94](#source-94) · [caveat 95](#source-95) | [Path](../schema/search.md#match-iosxr-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/iosxr.json#L1153) · [Candidate 1](../../fixtures/research/iosxr.json#L10) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | — | [Path](../schema/search.md#match-iosxr-qinq-and-evc) | [Inspect 1](../../fixtures/research/iosxr.json#L885) | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | V | — | — | [Candidate 2](../../fixtures/research/iosxr.json#L52) | Static bundle, min-links, fallback, member inheritance, hashing |
-| LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Inspect 1](../../fixtures/research/iosxr.json#L892) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
+| LACP | V | — | [Path](../schema/search.md#match-iosxr-lacp) | [Strict 1](../../fixtures/research/iosxr.json#L892) | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
 
 ## Switching
 

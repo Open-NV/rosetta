@@ -37,9 +37,9 @@
   {
     "id": "eos-mlag-peer-link",
     "feature": "mlag-peer-link",
-    "source": "https://www.arista.com/en/um-eos/eos-vlans",
-    "assumption": "EOS 4.x MLAG example only; requires a two-switch MLAG domain, peer-link LAG, out-of-band or routed peer address reachability, and matching peer settings.",
-    "native": "vlan 4094\n   name MLAG-PEER\ninterface Vlan4094\n   ip address 192.0.2.10/30\ninterface Port-Channel100\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130,4094\n   mlag 100\ninterface Ethernet6\n   channel-group 100 mode active\ninterface Ethernet7\n   channel-group 100 mode active\nmlag configuration\n   domain-id LAB\n   local-interface Vlan4094\n   peer-address 192.0.2.9\n   peer-link Port-Channel100\n"
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Synthetic switch half. Port-Channel100 carries the inter-switch link and Port-Channel120 faces a downstream device. Confirm peer SVI isolation, peer-link health, VLAN consistency and independent downstream member ports before any lab exchange.",
+    "native": "vlan 4094\n   name MLAG-PEER\ninterface Vlan4094\n   ip address 192.0.2.10/30\ninterface Port-Channel100\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130,4094\ninterface Port-Channel120\n   switchport mode trunk\n   switchport trunk allowed vlan 120,130\n   mlag 120\ninterface Ethernet6\n   channel-group 100 mode active\ninterface Ethernet7\n   channel-group 100 mode active\nmlag configuration\n   domain-id LAB\n   local-interface Vlan4094\n   peer-address 192.0.2.9\n   peer-link Port-Channel100\n"
   },
   {
     "id": "eos-bgp-ipv4-neighbor",
@@ -163,7 +163,7 @@
   {
     "id": "eos-spanning-tree",
     "feature": "spanning-tree",
-    "source": "https://www.arista.com/en/um-eos/eos-vlans",
+    "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
     "assumption": "STP mode and feature support vary by release/platform; align region and VLAN design across the L2 domain.",
     "native": "spanning-tree mode mstp\nspanning-tree mst 0 priority 4096\n"
   },

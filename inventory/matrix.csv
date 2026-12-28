@@ -629,7 +629,7 @@ nxos,System,Banners,V,,,banner-login banner-motd,nxos-system-banner,,,
 nxos,System,Clock,V,,,,nxos-system-clock-ntp,,,
 nxos,System,NTP,V,,,ntp-4 ntp-6 ntp-prefer ntp-use-vrf-management ntp-version-3 ntp-version-4-prefer,nxos-ntp-server,,,
 nxos,System,PTP and SyncE,H,,,,,,,nxos-n9k-hardware-ptp-boundary-clock
-nxos,System,Management VRF,V,,,,,,nxos-ip-route-management-vrf nxos-management-mgmt0-vrf,
+nxos,System,Management VRF,V,,,,nxos-ip-route-management-vrf nxos-management-mgmt0-vrf,,,
 nxos,System,Console and VTY,V,,,console-timeout-15 console-timeout-30 console-timeout-5,nxos-console-line-timeout,,,
 nxos,System,Local users and RBAC,V,,,,nxos-rbac-bgp-reader nxos-rbac-feature-group-order,,,
 nxos,System,AAA method lists,V,,,,nxos-aaa-login-local-fallback,,,
@@ -689,7 +689,7 @@ nxos,Switching,STP edge protection,V,,,edge,,,,
 nxos,Switching,Storm control,P,,,,,,nxos-storm-control-broadcast,
 nxos,Switching,CDP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,nxos-cdp-suppression nxos-cdp-v1-edge nxos-cdp-v2-edge,,,
 nxos,Switching,LLDP,V,9300v Lite 10.7(x) (documented),16,,nxos-system-lldp,,,
-nxos,Switching,Multichassis aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,,,nxos-vpc-domain,nxos-n9k-vpc-domain-priority
+nxos,Switching,Multichassis aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,nxos-vpc-domain,,,nxos-ethernet-pair-a nxos-ethernet-pair-b nxos-n9k-vpc-domain-priority
 nxos,Switching,Fabric extenders,H,,,,,,,nxos-n9k-hardware-fex-uplink
 nxos,Switching,TRILL and FabricPath,H,,,,,,,nxos-n7k-fabricpath-core
 nxos,Switching,Storage Ethernet,H,,,,,,,nxos-n5k-fcoe-map
@@ -884,7 +884,7 @@ iosxr,Interfaces,Routed Ethernet,V,,,,iosxr-routed-ethernet-loopback,,,
 iosxr,Interfaces,802.1Q subinterfaces,V,NCS 6000 XR 7.0 (documented) / ASR 9000 interface command reference (caveat),94 95,dot1q-1 dot1q-120 dot1q-4094,,iosxr-subinterface-dot1q,,
 iosxr,Interfaces,QinQ and EVC,P,,,,,,iosxr-qinq-efp-subinterface,
 iosxr,Interfaces,Port aggregation,V,,,,,iosxr-bundle-ether iosxr-bundle-member,,
-iosxr,Interfaces,LACP,V,,,,,,iosxr-lacp-bundle-policy,
+iosxr,Interfaces,LACP,V,,,,iosxr-lacp-bundle-policy,,,
 iosxr,Switching,VLAN database,P,,,,,,iosxr-bg-vlan-attachment,
 iosxr,Switching,Access VLAN,?,,,,,,iosxr-access-vlan-bridge-port,
 iosxr,Switching,Trunk VLANs,P,,,,,,iosxr-trunk-vlan-bridge-efp,
@@ -1086,7 +1086,7 @@ eos,Interfaces,Breakout and lanes,H,,,,,,,eos-7050-layer1-breakout
 eos,Interfaces,PoE,H,,,,,,,eos-720xp-poe-power-limit
 eos,Interfaces,Chassis and stacking,H,,,,,,,eos-chassis-linecard-power
 eos,Interfaces,Link detection,P,,,,,,eos-link-tracking-upstream-downstream,
-eos,Interfaces,Loopback,V,cEOSarm-lab 4.35.8M (local-readback) / cEOSarm-lab 4.35.8M with isolated veth pairs and TUN (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 2 (local-readback),51 88 380 381 387,,,,eos-loopback-description,
+eos,Interfaces,Loopback,V,cEOSarm-lab 4.35.8M (local-readback) / cEOSarm-lab 4.35.8M with isolated veth pairs and TUN (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 1 (local-readback) / cEOSarm-lab 4.35.8M routing features trial 2 (local-readback),51 88 380 381 387,,eos-loopback-description,,,
 eos,Interfaces,Ethernet WAN,V,Ethernet handoff guidance (documented) / Ethernet handoff guidance (documented) / cEOSarm-lab 4.35.8M Ethernet WAN trial 1 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-readback) / cEOSarm-lab 4.35.8M RIPv2 trial 3 (local-control-plane),432 433 477 488 489,,eos-wan-dot1q-subinterface-31 eos-wan-routed-physical-31,,,
 eos,Interfaces,Routed Ethernet,V,cEOSarm-lab 4.35.8M with isolated veth pairs and TUN (local-readback) / cEOSarm-lab 4.35.8M campaign trial 7 (local-readback) / cEOSarm-lab 4.35.8M Ethernet WAN trial 1 (local-readback),88 311 477,,eos-routed-port,,,
 eos,Interfaces,802.1Q subinterfaces,V,EOS Ethernet Ports (documented) / cEOSarm-lab 4.35.8M Ethernet WAN trial 1 (local-readback),96 477,dot1q-1 dot1q-120 dot1q-4094,eos-routed-subinterface,,,
@@ -1100,12 +1100,12 @@ eos,Switching,SVI and IRB,V,cEOSarm-lab 4.35.8M campaign trial 3 (local-readback
 eos,Switching,VTP and DTP,-,,,,,,,
 eos,Switching,Private VLAN,P,,,,,,eos-private-vlan-isolated eos-private-vlan-promiscuous,
 eos,Switching,Bridging and FDB,V,cEOSarm-lab 4.35.8M switching trial 1 (local-mismatch) / cEOSarm-lab 4.35.8M switching trial 2 (local-readback),394 396,,eos-static-fdb-access eos-static-fdb-trunk,,eos-mac-address-learning-aging eos-static-fdb-entry,
-eos,Switching,STP,V,,,,,,eos-spanning-tree,
-eos,Switching,STP edge protection,V,,,,,,eos-stp-edge-bpdu-guard,
+eos,Switching,STP,V,,,,eos-spanning-tree,,,
+eos,Switching,STP edge protection,V,,,,eos-stp-edge-bpdu-guard,,,
 eos,Switching,Storm control,P,,,,,,eos-storm-control-broadcast eos-storm-control-unknown-unicast,
 eos,Switching,CDP,P,Arista 7050S interoperability trial (caveat),389,,,,,
 eos,Switching,LLDP,V,,,discovery-global discovery-receive-0 discovery-receive-1 discovery-transmit-0 discovery-transmit-1,eos-lldp eos-system-lldp-interface,,,
-eos,Switching,Multichassis aggregation,V,,,,,,eos-mlag-peer-link,
+eos,Switching,Multichassis aggregation,V,,,,eos-mlag-peer-link,,,eos-ethernet-pair-a eos-ethernet-pair-b
 eos,Switching,Fabric extenders,?,,,,,,,
 eos,Switching,TRILL and FabricPath,-,,,,,,,
 eos,Switching,Storage Ethernet,?,,,,,,,
@@ -1507,8 +1507,8 @@ vyos,Interfaces,Ethernet WAN,V,Ethernet handoff guidance (documented) / Ethernet
 vyos,Interfaces,Routed Ethernet,V,,,,vyos-more-routed-ethernet-mtu,,,
 vyos,Interfaces,802.1Q subinterfaces,V,VyOS rolling Ethernet (documented) / 2026.12.24-0014-rolling second services pass (local-readback) / VyOS rolling 2026.12.24-0014 Ethernet WAN trial 1 (local-readback),97 210 484,dot1q-1 dot1q-120 dot1q-4094,vyos-vlan-subinterface,,,
 vyos,Interfaces,QinQ and EVC,V,,,,,,vyos-more-qinq-vif-s vyos-phase3-vlan-aware-bridge-qinq,
-vyos,Interfaces,Port aggregation,V,,,,,,vyos-more-bond-active-backup,
-vyos,Interfaces,LACP,V,,,,,,vyos-bond-lacp,
+vyos,Interfaces,Port aggregation,V,,,,vyos-more-bond-active-backup,,,
+vyos,Interfaces,LACP,V,,,,vyos-bond-lacp,,,
 vyos,Switching,VLAN database,V,,,,,,vyos-phase3-vlan-aware-bridge-trunk,
 vyos,Switching,Access VLAN,V,,,,,,vyos-phase3-access-port-native-vlan vyos-phase3-access-port-tagged-vif,
 vyos,Switching,Trunk VLANs,V,,,,,,vyos-more-bridge-native-vlan,

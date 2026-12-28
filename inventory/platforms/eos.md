@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **76** have strict offline cases and **43** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **80** have strict offline cases and **43** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | PoE | H | — | [Path](../schema/search.md#match-eos-poe) | [Plan 1](../../fixtures/hardware/eos.json#L30) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/eos.json#L156) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1095) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
-| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-readback 380](#source-380) · [local-readback 381](#source-381) · [local-readback 387](#source-387) | — | [Inspect 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
+| Loopback | V | [local-readback 51](#source-51) · [local-readback 88](#source-88) · [local-readback 380](#source-380) · [local-readback 381](#source-381) · [local-readback 387](#source-387) | — | [Strict 1](../../fixtures/research/eos.json#L717) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 432](#source-432) · [documented 433](#source-433) · [local-readback 477](#source-477) · [local-readback 488](#source-488) · [local-control-plane 489](#source-489) | [Path](../schema/search.md#match-eos-ethernet-wan) | [Strict 2](../../fixtures/research/eos.json#L1347) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | V | [local-readback 88](#source-88) · [local-readback 311](#source-311) · [local-readback 477](#source-477) | — | [Strict 1](../../fixtures/research/eos.json#L24) | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | V | [documented 96](#source-96) · [local-readback 477](#source-477) | [Path](../schema/search.md#match-eos-802-1q-subinterfaces) | [Vector 3](../../fixtures/typed/eos.json#L1068) · [Strict 1](../../fixtures/research/eos.json#L206) | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
@@ -105,12 +105,12 @@ Example links open the first case in each group. Vector includes independent exp
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L724) | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | V | [local-mismatch 394](#source-394) · [local-readback 396](#source-396) | — | [Strict 2](../../fixtures/research/eos.json#L1263) · [Inspect 2](../../fixtures/research/eos.json#L731) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
-| STP | V | — | [Path](../schema/search.md#match-eos-stp) | [Inspect 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
-| STP edge protection | V | — | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Inspect 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
+| STP | V | — | [Path](../schema/search.md#match-eos-stp) | [Strict 1](../../fixtures/research/eos.json#L164) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
+| STP edge protection | V | — | [Path](../schema/search.md#match-eos-stp-edge-protection) | [Strict 1](../../fixtures/research/eos.json#L738) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | — | — | [Inspect 2](../../fixtures/research/eos.json#L703) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | P | [caveat 389](#source-389) | — | — | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-eos-lldp) | [Vector 5](../../fixtures/typed/eos.json#L1310) · [Strict 2](../../fixtures/research/eos.json#L171) | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | V | — | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Inspect 1](../../fixtures/research/eos.json#L38) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | V | — | [Path](../schema/search.md#match-eos-multichassis-aggregation) | [Strict 1](../../fixtures/research/eos.json#L38) · [Plan 2](../../fixtures/hardware/eos.json#L183) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |

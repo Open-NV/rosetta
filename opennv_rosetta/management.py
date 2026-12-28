@@ -44,6 +44,12 @@ def append_unique(cfg, field, value):
 
 
 def validate(cfg):
+    if "eos-spanning-tree" in cfg:
+        stp = cfg["eos-spanning-tree"]
+        if {"spanning-tree-mode", "vlan-priority"} & cfg.keys():
+            raise ConfigError("Conflicting spanning tree profiles")
+        if stp.get("mst-priority") and stp.get("mode", "mstp") != "mstp":
+            raise ConfigError("MST priorities need the MSTP mode")
     if cfg.get("spanning-tree-mode") == "mst" and cfg.get("vlan-priority"):
         raise ConfigError("MST instances and per-VLAN priorities must be reviewed separately")
     if "ios-netconf" in cfg and (
@@ -125,6 +131,20 @@ def cli(platform, cfg, line):
         store(cfg, "cdp-version", 1 if line.startswith("no ") else 2)
     elif platform == "nxos" and (m := re.fullmatch(r"cdp advertise v([12])", line)):
         store(cfg, "cdp-version", int(m[1]))
+    elif platform == "eos" and (
+        m := re.fullmatch(r"spanning-tree mode (mstp|rstp|rapid-pvst|none)", line)
+    ):
+        store(cfg.setdefault("eos-spanning-tree", {}), "mode", m[1])
+    elif platform == "eos" and (
+        m := re.fullmatch(
+            r"spanning-tree mst (0|[1-9][0-9]{0,3}) priority (0|[1-9][0-9]{0,4})", line
+        )
+    ):
+        rows = cfg.setdefault("eos-spanning-tree", {}).setdefault("mst-priority", [])
+        instance = decimal(m[1], 4094)
+        if any(r["instance"] == instance for r in rows):
+            raise ConfigError("Repeated MST priority")
+        rows.append({"instance": instance, "priority": decimal(m[2], 61440)})
     elif platform in CAMPUS and (m := re.fullmatch(r"spanning-tree mode (rapid-pvst|mst)", line)):
         store(cfg, "spanning-tree-mode", m[1])
     elif platform in CAMPUS and (
@@ -317,6 +337,13 @@ def lines(platform, cfg):
     for key in ("timer", "holdtime"):
         if "cdp-" + key in cfg:
             out.append(f"cdp {key} {cfg['cdp-' + key]}")
+    if stp := cfg.get("eos-spanning-tree"):
+        if platform != "eos":
+            raise ConfigError("EOS spanning tree settings require EOS")
+        if "mode" in stp:
+            out.append("spanning-tree mode " + stp["mode"])
+        for item in stp.get("mst-priority", []):
+            out.append(f"spanning-tree mst {item['instance']} priority {item['priority']}")
     if mode := cfg.get("spanning-tree-mode"):
         out.append("spanning-tree mode " + mode)
     for item in cfg.get("vlan-priority", []):

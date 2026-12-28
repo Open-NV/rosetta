@@ -177,6 +177,7 @@ nxos,research,nxos-rip-redistribution-filter,rip-nxos-feature,1
 nxos,research,nxos-rip-redistribution-filter,rip-route-map,1
 nxos,research,nxos-v4-local-preference,route-map-prefix-list,1
 nxos,research,nxos-v6-add-community,route-map-prefix-list,1
+nxos,hardware,nxos-n9k-vpc-domain-priority,vpc-feature,1
 iosxr,typed,aclbind-ipv4-in,interface-acl,1
 iosxr,typed,aclbind-ipv4-out,interface-acl,1
 iosxr,typed,aclbind-ipv6-in,interface-acl,1

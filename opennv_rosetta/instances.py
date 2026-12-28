@@ -75,10 +75,23 @@ def instances(platform, rows):
 
 
 def render_vrf_routes(platform, rows):
-    if rows and platform not in {"ios", "iosxe", "iosxe_sdwan"}:
+    if rows and platform not in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
         raise ConfigError("No VRF route mapping in this profile")
     lines = []
+    if platform == "nxos" and rows:
+        if any(
+            row.get("profile") != "nxos"
+            or row["vrf"] != "management"
+            or ip_network(row["prefix"]).version != 4
+            for row in rows
+        ):
+            raise ConfigError("NX-OS scoped routes are limited to IPv4 management VRF")
+        lines.append("vrf context management")
+        lines.extend(f" ip route {row['prefix']} {row['next-hop']}" for row in rows)
+        return lines
     for row in rows:
+        if row.get("profile") == "nxos":
+            raise ConfigError("NX-OS management VRF routes require an NX-OS target")
         vrf = row["vrf"]
         network = ip_network(row["prefix"])
         hop = row["next-hop"]

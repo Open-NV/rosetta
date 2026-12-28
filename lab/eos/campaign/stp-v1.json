@@ -1,0 +1,176 @@
+{
+  "case_set_id": "eos-stp-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "interface Loopback10",
+    "interface Port-Channel20",
+    "spanning-tree portfast",
+    "spanning-tree bpduguard",
+    "spanning-tree mst 0 priority",
+    "spanning-tree mode rstp",
+    "LAB-ROUTER-ID"
+  ],
+  "cases": [
+    {
+      "id": "stp-loopback",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Exercise the two-token loopback syntax and check the retained canonical name.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Loopback 10",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB-ROUTER-ID",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.10/32",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback10",
+        "   description LAB-ROUTER-ID",
+        "   ip address 192.0.2.10/32"
+      ]
+    },
+    {
+      "id": "stp-rstp",
+      "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+      "assumption": "Set a non-default spanning tree mode on a fresh switch without attached peers.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "spanning-tree mode rstp",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "spanning-tree mode rstp"
+      ]
+    },
+    {
+      "id": "stp-mstp",
+      "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+      "assumption": "Switch back to MSTP and check the explicit priority on the internal spanning tree. No regional agreement is tested.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "spanning-tree mode mstp",
+          "mode": "global"
+        },
+        {
+          "command": "spanning-tree mst 0 priority 4096",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "spanning-tree mst 0 priority 4096"
+      ]
+    },
+    {
+      "id": "stp-edge",
+      "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+      "assumption": "The single Ethernet test port has no external uplink. Check explicit edge mode.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "spanning-tree portfast edge",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   spanning-tree portfast edge"
+      ]
+    },
+    {
+      "id": "stp-guard",
+      "source": "https://www.arista.com/en/um-eos/eos-spanning-tree-protocol",
+      "assumption": "Check the interface BPDU guard override. No BPDU injection or link recovery is attempted.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "spanning-tree bpduguard enable",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   spanning-tree bpduguard enable"
+      ]
+    },
+    {
+      "id": "stp-bundle",
+      "source": "https://www.arista.com/en/um-eos/eos-port-channels-and-lacp",
+      "assumption": "Create an empty port-channel with no links. Only the aggregate configuration can be checked.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel 20",
+          "mode": "interface"
+        },
+        {
+          "command": "description LAB-ETHERNET-BUNDLE",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk allowed vlan 410,420",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel20",
+        "   description LAB-ETHERNET-BUNDLE",
+        "   switchport mode trunk",
+        "   switchport trunk allowed vlan 410,420"
+      ]
+    }
+  ]
+}

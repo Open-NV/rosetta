@@ -42,7 +42,9 @@ from . import (
     static_fdb,
     tunnels,
     voice,
+    vyos_bonding,
     vyos_macsec,
+    xr_bundle,
     xr_gateway,
 )
 from .bgp import PEER_ACTIVATION, family_header, network_prefix, session_options, vrf_family_header
@@ -289,14 +291,15 @@ class Projection:
         key = number(vid)
         return self.vlans.setdefault(key, {"vlan-id": key})
 
-    def vrf_route(self, vrf, prefix, hop, family):
-        self.scoped_routes.append(
-            {
-                "vrf": vrf,
-                "prefix": ip(prefix, "network", family),
-                "next-hop": "Null0" if hop.lower() == "null0" else ip(hop, family=family),
-            }
-        )
+    def vrf_route(self, vrf, prefix, hop, family, profile=None):
+        row = {
+            "vrf": vrf,
+            "prefix": ip(prefix, "network", family),
+            "next-hop": "Null0" if hop.lower() == "null0" else ip(hop, family=family),
+        }
+        if profile:
+            row["profile"] = profile
+        self.scoped_routes.append(row)
 
     def ntp(self, server, **options):
         addr = ip(server)
@@ -640,6 +643,13 @@ class Projection:
         parent = s.parents[0]
         if len(s.parents) == 1 and (name := declaration(os, parent)):
             cfg = self.instances[name]
+            if (
+                os == "nxos"
+                and name == "management"
+                and (m := re.fullmatch(r"ip route (\S+/\d+) (\S+)", line))
+            ):
+                self.vrf_route(name, m[1], m[2], 4, profile="nxos")
+                return True
             if os in {"ios", "iosxe", "nxos"} and (m := re.fullmatch(r"rd (\S+)", line)):
                 assign(cfg, "route-distinguisher", m[1])
                 return True
@@ -657,6 +667,9 @@ class Projection:
             if interface_name not in self.interfaces:
                 return False
             cfg = self.interfaces[interface_name]
+            if xr and (bundle := xr_bundle.parse_minimum_active(interface_name, line)):
+                assign(cfg, "iosxr-bundle", bundle)
+                return True
             if tunnels.cli(os, interface_name, line, cfg):
                 return True
             if os in nat44.ROLES and line in {"ip nat inside", "ip nat outside"}:
@@ -721,6 +734,18 @@ class Projection:
                 m := re.fullmatch(r"channel-group ([0-9]+) mode (active|passive|on)", line)
             ):
                 assign(cfg, "channel-group", {"id": number(m[1]), "mode": m[2]})
+            elif os == "eos" and (
+                m := re.fullmatch(r"spanning-tree portfast(?: (edge|normal|network|auto))?", line)
+            ):
+                if "eos-portfast" in cfg:
+                    raise ConfigError("Repeated EOS portfast setting")
+                assign(cfg, "eos-portfast", m[1] or "enabled")
+            elif os == "eos" and (
+                m := re.fullmatch(r"spanning-tree bpduguard (enable|disable)", line)
+            ):
+                if "eos-bpdu-guard" in cfg:
+                    raise ConfigError("Repeated EOS BPDU guard setting")
+                assign(cfg, "eos-bpdu-guard", m[1] == "enable")
             elif (os in {"ios", "iosxe"} and line == "spanning-tree portfast") or (
                 os == "nxos" and line == "spanning-tree port type edge"
             ):
@@ -1002,14 +1027,24 @@ class Projection:
                 return self.peer(
                     peer, {"hold-time" if timer == "holdtime" else timer: number(value)}
                 )
-            case ("set", "interfaces", ("ethernet" | "loopback" | "macsec") as kind, name, *tail):
+            case (
+                "set",
+                "interfaces",
+                ("ethernet" | "loopback" | "macsec" | "bonding") as kind,
+                name,
+                *tail,
+            ):
                 if (
                     kind == "ethernet"
                     and not re.fullmatch(r"(eth|lan)\d+", name)
                     or kind == "loopback"
                     and name != "lo"
+                    or kind == "bonding"
+                    and not re.fullmatch(r"bond[0-9]+", name)
                 ):
                     return False
+                if kind == "bonding" and vyos_bonding.consume(name, tail, self.interface(name)):
+                    return True
                 if kind == "macsec":
                     settings = self.interface(name).setdefault("vyos-macsec", {})
                     if tail and tail[0] in {"source-interface", "security"}:

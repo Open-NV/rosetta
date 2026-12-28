@@ -10,6 +10,7 @@ from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, trans
 from .audit import audit
 from .manager import audit_preview
 from .native import decode_json
+from .peer_check import check_pair
 from .sonic_frr import check_ospf_template
 
 
@@ -40,9 +41,21 @@ def main():
             )
         if name == "merge":
             cmd.add_argument("running", type=Path)
+    pair = commands.add_parser(
+        "check-pair", help="Compare two isolated vPC or MLAG peer configurations"
+    )
+    pair.add_argument("platform", choices=("eos", "nxos"))
+    pair.add_argument("input", type=Path)
+    pair.add_argument("peer", type=Path)
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
+        if args.action == "check-pair":
+            result = check_pair(args.platform, text, args.peer.read_bytes().decode())
+            print(json.dumps(asdict(result), indent=2))
+            if not result.passed_pair_checks:
+                raise SystemExit(1)
+            return
         if args.action == "check-device":
             observed = args.readback.read_bytes().decode() if args.readback is not None else None
             report = check_device(
@@ -81,6 +94,6 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
-        if args.action == "check-device":
+        if args.action in {"check-device", "check-pair"}:
             cli.error("Cannot read or validate a device input")
         cli.error(str(exc))

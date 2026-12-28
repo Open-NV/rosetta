@@ -54,6 +54,190 @@
       }
     }
   },
+  "eos-ethernet-pair-a": {
+    "native_sha256": "54f3c608e925a44e1ceaca9f962f3b02fe0a3b0454d844d2af9193cdeabc9de4",
+    "statements": 22,
+    "syntax_sha256": "4da759dd26293865767c355778d0cdacfce183307ae6b41bdc3868a11ec636d1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel100",
+                "trunk-allowed": "120,130,4094"
+              },
+              "name": "Port-Channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel120",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "local-interface": "Vlan4094",
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "Port-Channel120"
+            }
+          ],
+          "peer-address": "192.0.2.2",
+          "peer-link": "Port-Channel100",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-ethernet-pair-b": {
+    "native_sha256": "9f06ccac902ddcb9fa7343bd2eee61640767f4865f6ab40b08963fed0adf5798",
+    "statements": 22,
+    "syntax_sha256": "dc2dbb76fbcc3e3280a22cac438186bf9807a4fb6293701f32ac3c3724e94f08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel100",
+                "trunk-allowed": "120,130,4094"
+              },
+              "name": "Port-Channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel120",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "local-interface": "Vlan4094",
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "Port-Channel120"
+            }
+          ],
+          "peer-address": "192.0.2.1",
+          "peer-link": "Port-Channel100",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-hw-egress-queue-ecn-delay-threshold": {
     "native_sha256": "c50e011f6eee2f3edb8c2e2ffa8718232084ea9c61e037900e657470f998cd63",
     "statements": 3,

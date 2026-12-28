@@ -2410,7 +2410,30 @@
     "native_sha256": "7a42984b83151ea0434f3352db03055ee92d2b442131caec5d7bf5d09c3194d5",
     "statements": 2,
     "syntax_sha256": "9c4ef2d6288ced79075d27ae3f2fa74a430c9ec31fd1832c15795a1ea7045b0e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "management"
+              },
+              "name": "management"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0",
+              "profile": "nxos",
+              "vrf": "management"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ip-verify-rpf": {
     "native_sha256": "169d2f486141e6466e03a79d6a31aad8ece904da9d71f126ec72fa79de4ea81d",
@@ -2895,7 +2918,45 @@
     "native_sha256": "84d03439e0d0409a1b7c15da39cfb799a7399b20bf7063fa02c02e3bb1cefca3",
     "statements": 6,
     "syntax_sha256": "da418407b079fca8f69de19d8d68929aa641bde320aeace464ab5cdfbc8ebedf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/24"
+                ],
+                "enabled": true,
+                "name": "mgmt0",
+                "vrf": "management"
+              },
+              "name": "mgmt0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "management"
+              },
+              "name": "management"
+            }
+          ]
+        },
+        "routing": {
+          "vrf-static-route": [
+            {
+              "next-hop": "192.0.2.1",
+              "prefix": "0.0.0.0/0",
+              "profile": "nxos",
+              "vrf": "management"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-mpls-forwarding": {
     "native_sha256": "d9d78bac5648600b6adfdd06e6da7857f0f910cbdeac3d4007ff8bfdaab2eb08",
@@ -4939,7 +5000,39 @@
     "native_sha256": "5ee7c68bec00b26e4eb939dfca64a5843c7c0714bb283b121a148690cfecb689",
     "statements": 7,
     "syntax_sha256": "d08d774ad3e3539fd6f89a20c8a3674b020c704c668aa43eeb824c35e122ea8e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "port-channel10",
+                "routed": false
+              },
+              "name": "port-channel10"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "10",
+          "keepalive": {
+            "destination": "192.0.2.22",
+            "source": "192.0.2.21",
+            "vrf": "management"
+          },
+          "peer-link": "port-channel10",
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "vpc"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-vrf-definition": {
     "native_sha256": "8ac6401caa31e6cb40513c82de0b56dd8ff933d76dbd6735a18d288a27546683",

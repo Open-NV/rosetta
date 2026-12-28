@@ -1978,7 +1978,24 @@
     "native_sha256": "1ef772a0949975706b43a22dd447e567b62f93a74031d71b9228c4a19645e1c9",
     "statements": 3,
     "syntax_sha256": "434b6946e9f226c4596f5b6252839e687d2a7764f2d129eb1313701b0bbc3386",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/32"
+                ],
+                "description": "LAB-ROUTER-ID",
+                "name": "Loopback10"
+              },
+              "name": "Loopback10"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-mac-acl": {
     "native_sha256": "64401e516953a180ffc7e17ae1cdc061cdb4e4cbbe71b795313e21371bf1187d",
@@ -2023,10 +2040,86 @@
     "typed": null
   },
   "eos-mlag-peer-link": {
-    "native_sha256": "a626f03454355fa6f94c2bd2b163bbee1c03096761cc0be759aef7b2889cf713",
-    "statements": 17,
-    "syntax_sha256": "99625606815f709349d8ace72a35022760a12efcdc10a4d35a6ac20065d1e4e8",
-    "typed": null
+    "native_sha256": "de640bb5bd4056b33e9fe6c2e57a8c782c190ab9ea81219a428fe52554a9bb2e",
+    "statements": 20,
+    "syntax_sha256": "01663e214d5591b6576c05d9660d098c607cdea1125b450f5c48a7edf8743adc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel100",
+                "trunk-allowed": "120,130,4094"
+              },
+              "name": "Port-Channel100"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel120",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet6"
+              },
+              "name": "Ethernet6"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB",
+          "local-interface": "Vlan4094",
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "Port-Channel120"
+            }
+          ],
+          "peer-address": "192.0.2.9",
+          "peer-link": "Port-Channel100",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "MLAG-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-mpls-forwarding": {
     "native_sha256": "8c6610c79f95e1be96340b4f6fdf9ed80d20a2bf243afb04ba07cb009151d0a8",
@@ -3173,7 +3266,23 @@
     "native_sha256": "7f6fd0378a841a251c4584c20b74f1357a1f41767ce9ca8c7e68f70003da2555",
     "statements": 2,
     "syntax_sha256": "4929399de1f377b87e1b2ecfc42ff3ebb8c72295aaeee4607f55cef563a9396d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "eos-spanning-tree": {
+              "mode": "mstp",
+              "mst-priority": [
+                {
+                  "instance": 0,
+                  "priority": 4096
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
   },
   "eos-sr-policy-static-candidate": {
     "native_sha256": "9b89e45cdf913a5c0ce5f6d991429022866129ce54df349dae61d5fd66121770",
@@ -3331,7 +3440,22 @@
     "native_sha256": "8ff05163ad53db6b063f585e5a957209e7ec179b314d734e1c88be309958ff54",
     "statements": 3,
     "syntax_sha256": "c4b4ca02be97b08c41d5a46f5b2555d813225e189fa3e730d5454964bf1d688e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "eos-bpdu-guard": true,
+                "eos-portfast": "enabled",
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-svi-ipv4": {
     "native_sha256": "25c9978c7599b2cfa5b633e9f4c71b8f5db8f530a8b149dea3e83ef5c373854a",

@@ -11,6 +11,7 @@ from .parsers import parse
 from .references import ReferenceIssue, check_references
 from .render import normalized, translate
 from .sonic_frr import check_ospf_template
+from .xr_bundle import has_profile_bound_bundle
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,18 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if mc := device.get("multi-chassis"):
+        issues.add("multichassis-peer-review-required")
+        ports = {
+            entry["name"]: entry["config"]
+            for entry in device.get("interfaces", {}).get("interface", [])
+        }
+        if not mc.get("domain") or ports.get(mc.get("peer-link"), {}).get("mode") != "trunk":
+            issues.add("multichassis-domain-or-trunk-missing")
+        if mc["profile"] == "eos" and not {"local-interface", "peer-address"} <= mc.keys():
+            issues.add("mlag-control-endpoint-missing")
+        if mc["profile"] == "nxos" and "keepalive" not in mc:
+            issues.add("vpc-keepalive-missing")
     for process in device.get("rip", {}).get("rip-process", []):
         if "default-originate" in process:
             issues.add("rip-default-export-review-required")
@@ -65,6 +78,14 @@ def _check(profile, text, implicit_vrfs):
             for port in process.get("rip-interface", [])
         ):
             issues.add("rip-authentication-review-required")
+    if profile == "eos":
+        stp = device.get("system", {}).get("config", {}).get("eos-spanning-tree", {})
+        if stp:
+            issues.add("eos-spanning-tree-topology-review-required")
+        for link in device.get("interfaces", {}).get("interface", []):
+            cfg = link["config"]
+            if "eos-portfast" in cfg or "eos-bpdu-guard" in cfg:
+                issues.add("eos-spanning-tree-port-review-required")
     if profile == "eos" and "static-fdb" in device:
         ports = {entry["interface"] for entry in device["static-fdb"]["entry"]}
         for row in device["interfaces"]["interface"]:
@@ -77,6 +98,8 @@ def _check(profile, text, implicit_vrfs):
             issues.add("eos-supervisor-redundancy-hardware-review-required")
         if "cpu-mirror-session" in chassis:
             issues.add("eos-cpu-mirroring-hardware-review-required")
+    if profile == "iosxr" and has_profile_bound_bundle(device):
+        issues.add("iosxr-bundle-hardware-review-required")
     if "ios-netconf" in device.get("system", {}).get("config", {}):
         issues.add("ios-netconf-access-review-required")
     if "console" in device:
@@ -90,6 +113,11 @@ def _check(profile, text, implicit_vrfs):
         issues.add("incomplete-account-metadata")
     if profile == "vyos":
         system = device.get("system", {}).get("config", {})
+        if any(
+            "vyos-bonding" in row["config"]
+            for row in device.get("interfaces", {}).get("interface", [])
+        ):
+            issues.add("vyos-bond-peer-and-hardware-review-required")
         if system.get("vyos-commit-confirm-action"):
             issues.add("vyos-confirmed-commit-fallback-review-required")
         if "vyos-watchdog" in system:

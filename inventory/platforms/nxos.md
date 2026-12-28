@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **83** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **85** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -32,7 +32,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Clock | V | — | [Path](../schema/search.md#match-nxos-clock) | [Strict 1](../../fixtures/research/nxos.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | — | — | [Vector 6](../../fixtures/typed/nxos.json#L1534) · [Strict 1](../../fixtures/research/nxos.json#L115) | Server, peer, prefer, polling, version, source VRF and authentication |
 | PTP and SyncE | H | — | [Path](../schema/search.md#match-nxos-ptp-and-synce) | [Plan 1](../../fixtures/hardware/nxos.json#L75) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
-| Management VRF | V | — | — | [Inspect 2](../../fixtures/research/nxos.json#L696) | Out-of-band address, IPv6, gateway, source selection and leakage |
+| Management VRF | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L696) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | — | — | [Vector 3](../../fixtures/typed/nxos.json#L2954) · [Strict 1](../../fixtures/research/nxos.json#L703) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | — | [Strict 2](../../fixtures/research/nxos.json#L710) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L717) | Login, exec, commands, accounting, named/default and fallback |
@@ -112,7 +112,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Storm control | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L843) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 14](#source-14) · [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-cdp) | [Strict 3](../../fixtures/research/nxos.json#L1179) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-lldp) | [Strict 1](../../fixtures/research/nxos.json#L346) | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-multichassis-aggregation) | [Inspect 1](../../fixtures/research/nxos.json#L31) · [Plan 1](../../fixtures/hardware/nxos.json#L39) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | T | [vendor-pass 14](#source-14) · [documented 16](#source-16) | [Path](../schema/search.md#match-nxos-multichassis-aggregation) | [Strict 1](../../fixtures/research/nxos.json#L31) · [Plan 3](../../fixtures/hardware/nxos.json#L39) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | H | — | [Path](../schema/search.md#match-nxos-fabric-extenders) | [Plan 1](../../fixtures/hardware/nxos.json#L93) | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L174) | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | H | — | [Path](../schema/search.md#match-nxos-storage-ethernet) | [Plan 1](../../fixtures/hardware/nxos.json#L183) | FCoE, VSAN membership, vFC, FIP snooping and zoning |

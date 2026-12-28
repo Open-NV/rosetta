@@ -1938,7 +1938,35 @@
     "native_sha256": "3f1ae71c02f29b01f6ae9d806125b87f0ec4a31313805da6c3ba491ac57b39ff",
     "statements": 5,
     "syntax_sha256": "52cdc4c3b50e26c377b1817aee97c496f095144321e946a569b5c86a3de9c4c4",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "iosxr-bundle": {
+                  "minimum-active-links": 1,
+                  "profile": "iosxr"
+                },
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-licensing-disconnected": {
     "native_sha256": "8a751af32ca3a29ab4801eac5ca72bb977930b513b8db40efd5c85468392bd56",

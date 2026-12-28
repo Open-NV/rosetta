@@ -112,6 +112,9 @@ def validate(candidate):
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
     validate_interface_references(device)
+    from . import xr_bundle
+
+    xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
     if "static-fdb" in device:
         from . import static_fdb
@@ -163,6 +166,7 @@ def validate(candidate):
         sonic_vrrp,
         tunnels,
         voice,
+        vyos_bonding,
         vyos_macsec,
         xr_gateway,
     )
@@ -200,6 +204,7 @@ def validate(candidate):
         from_candidate(device["aaa-servers"])
     if "voice" in device:
         voice.validate(device["voice"])
+    vyos_bonding.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
@@ -360,9 +365,15 @@ def validate(candidate):
             or "ospfv3" in cfg
         ) and (
             cfg.get("routed") is False
-            or {"mode", "access-vlan", "native-vlan", "trunk-allowed", "edge-port"}.intersection(
-                cfg
-            )
+            or {
+                "mode",
+                "access-vlan",
+                "native-vlan",
+                "trunk-allowed",
+                "edge-port",
+                "eos-portfast",
+                "eos-bpdu-guard",
+            }.intersection(cfg)
         ):
             raise ConfigError("Conflicting switched and routed interface attributes")
         if "access-vlan" in cfg and cfg.get("mode") == "trunk":
@@ -392,6 +403,12 @@ def validate(candidate):
             hop != "Null0" and ip(hop, family=ip_network(prefix).version) != hop
         ):
             raise ConfigError("Use canonical VRF route keys")
+        if "profile" in row and row["profile"] != "nxos":
+            raise ConfigError("Unsupported native profile on VRF route")
+        if row.get("profile") == "nxos" and (
+            row["vrf"] != "management" or ip_network(prefix).version != 4 or hop == "Null0"
+        ):
+            raise ConfigError("NX-OS scoped routes are limited to IPv4 management VRF")
     sonic_routes.validate(routing)
     xr_gateway.validate(routing.get("xr-gateway", []))
     v3_processes = {row["id"]: row for row in routing.get("ospfv3-process", [])}
@@ -475,6 +492,7 @@ KEYS = {
     "session": ("name",),
     "cpu-mirror-session": ("name",),
     "source": ("interface",),
+    "mc-member": ("interface",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),
     "rip-passive-interface": ("name",),
@@ -496,6 +514,7 @@ KEYS = {
     "xr-gateway": ("protocol", "interface", "family", "group-id"),
     "xr-track": ("interface",),
     "gateway-group": ("protocol", "group-id", "family"),
+    "bond-member": ("interface",),
     "interface-track": ("id",),
     "priority-track": ("object",),
     "vrrp-group": ("name",),
@@ -547,6 +566,7 @@ KEYS = {
     "nvo": ("name",),
     "vrf-static-route": ("vrf", "prefix", "next-hop"),
     "vlan": ("vlan-id",),
+    "mst-priority": ("instance",),
     "vlan-priority": ("vlan-id",),
     "policer": ("name",),
     "sonic-vrrp": ("interface", "family", "vrid"),
@@ -625,6 +645,8 @@ def merge(candidate, running):
             prior = {s["name"]: s for s in old}
             if any(s["name"] in prior and s != prior[s["name"]] for s in new):
                 raise ConfigError("Review replacement of mirror sessions separately")
+        if member in {"eos-spanning-tree", "eos-portfast", "eos-bpdu-guard"} and old != new:
+            raise ConfigError("Review changes to EOS spanning tree separately")
         if member == "static-fdb" and old != new:
             raise ConfigError("Review static forwarding changes as a unit")
         if member == "l2-protection" and old != new:

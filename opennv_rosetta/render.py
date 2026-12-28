@@ -43,7 +43,9 @@ from . import (
     static_fdb,
     tunnels,
     voice,
+    vyos_bonding,
     vyos_macsec,
+    xr_bundle,
     xr_gateway,
 )
 from .bgp import (
@@ -198,6 +200,15 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
         if "trunk-allowed" in cfg:
             lines.extend(trunk_commands(cfg["trunk-allowed"]))
         lines.extend(protected_ports.get(row["name"], ()))
+        lines.extend(xr_bundle.interface_lines(os, row["name"], cfg))
+        if portfast := cfg.get("eos-portfast"):
+            lines.append(
+                " spanning-tree portfast" + ("" if portfast == "enabled" else " " + portfast)
+            )
+        if "eos-bpdu-guard" in cfg:
+            lines.append(
+                " spanning-tree bpduguard " + ("enable" if cfg["eos-bpdu-guard"] else "disable")
+            )
         if "edge-port" in cfg:
             if os == "eos" or not cfg["edge-port"]:
                 raise ConfigError("Unsupported spanning tree edge setting")
@@ -339,6 +350,11 @@ def _vyos(system, interfaces, vlans, routing):
         elif "vyos-macsec" in cfg:
             base = f"set interfaces macsec {name}"
             lines.extend(vyos_macsec.render(base, cfg["vyos-macsec"]))
+        elif "vyos-bonding" in cfg:
+            if not re.fullmatch(r"bond[0-9]+", name):
+                raise ConfigError("Invalid VyOS bond name")
+            base = f"set interfaces bonding {name}"
+            lines.extend(vyos_bonding.render(base, cfg["vyos-bonding"]))
         elif "dot1q" in cfg:
             base = encapsulation.vyos_base(name, cfg)
             if set(cfg) == {"name", "dot1q"}:
@@ -599,12 +615,23 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    if platform != "iosxr" and xr_bundle.has_profile_bound_bundle(device):
+        raise ConfigError("IOS XR Bundle-Ether settings require the IOS XR renderer")
+    scoped_routes = device.get("routing", {}).get("vrf-static-route", [])
+    if scoped_routes and any(route.get("profile") == "nxos" for route in scoped_routes):
+        if platform != "nxos":
+            raise ConfigError("NX-OS management VRF routes require an NX-OS target")
     args = (
         device.get("system", {}).get("config", {}),
         device.get("interfaces", {}).get("interface", []),
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    if platform != "eos" and (
+        "eos-spanning-tree" in args[0]
+        or any({"eos-portfast", "eos-bpdu-guard"} & row["config"].keys() for row in args[1])
+    ):
+        raise ConfigError("EOS spanning tree settings require EOS")
     if "bfd" in args[3]:
         bfd.validate(args[3]["bfd"], platform)
     translation = device.get("nat44")
@@ -638,6 +665,8 @@ def translate(platform, candidate):
         raise ConfigError("VyOS discovery and local proxy ARP require their source profile")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
+    if platform != "vyos" and any("vyos-bonding" in row["config"] for row in args[1]):
+        raise ConfigError("VyOS bonding requires the VyOS target")
     if any(proc["profile"] != platform for proc in args[3].get("eigrp-process", [])):
         raise ConfigError("EIGRP requires its source platform")
     if platform != "nxos" and any("nxos-eigrp" in entry["config"] for entry in args[1]):

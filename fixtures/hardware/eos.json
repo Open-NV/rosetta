@@ -178,5 +178,23 @@
     "native": "monitor session LAB-OBSERVE source ethernet 3 rx\nmonitor session LAB-OBSERVE destination cpu\n",
     "scope": "Arista EOS switch with CPU mirror support and an isolated Ethernet3",
     "verification": "Verify direction, CPU mirror destination and packet counts using low-rate synthetic frames. Observe CPU load and dropped frames and remove the session after testing."
+  },
+  {
+    "id": "eos-ethernet-pair-a",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Keep the peer VLAN isolated to the inter-switch trunk. Confirm VLAN, STP, SVI autostate and peer reachability. These selected statements assume service VLANs and platform safeguards are provisioned separately.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.1/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.2\n peer-link Port-Channel100\n",
+    "scope": "Two EOS switches with matching software and isolated Ethernet ports, plus a separate dual-homed downstream switch.",
+    "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
+  },
+  {
+    "id": "eos-ethernet-pair-b",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Keep the peer VLAN isolated to the inter-switch trunk. Confirm VLAN, STP, SVI autostate and peer reachability. These selected statements assume service VLANs and platform safeguards are provisioned separately.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel100\n",
+    "scope": "Two EOS switches with matching software and isolated Ethernet ports, plus a separate dual-homed downstream switch.",
+    "verification": "Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault."
   }
 ]

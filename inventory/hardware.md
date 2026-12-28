@@ -1044,6 +1044,22 @@ Loopback0 and the peer router ID must already be reachable. Enable compatible TE
 
 **Verification required**  On an isolated licensed Nexus 7000 multi-node lab, verify the tunnel configuration with `show running-config interface tunnel-te 100`. after configuring a matching TE-capable peer and underlay, use `show mpls traffic-eng tunnels tunnel-te 100` and confirm the operational status is up and signaling is connected. Inspect RSVP neighbor/state on each participating link and manually verify test traffic follows the signaled LSP. Config acceptance on a single node is not proof of RSVP signaling or forwarding.
 
+### nxos-ethernet-pair-a
+
+**Multichassis aggregation** · Two vPC-capable Nexus 9000 switches on NX-OS 10.7(x) and a downstream LACP switch. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_vpcs_9x.html)
+
+Preconfigure an independent routed management path for keepalives. Confirm both service VLANs, STP, consistent MTU, peer attributes and LACP member compatibility on the actual Nexus hardware.
+
+**Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
+
+### nxos-ethernet-pair-b
+
+**Multichassis aggregation** · Two vPC-capable Nexus 9000 switches on NX-OS 10.7(x) and a downstream LACP switch. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_configuring_vpcs_9x.html)
+
+Preconfigure an independent routed management path for keepalives. Confirm both service VLANs, STP, consistent MTU, peer attributes and LACP member compatibility on the actual Nexus hardware.
+
+**Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1343,6 +1359,22 @@ Requires a chassis and pair of supervisor modules supporting stateful switchover
 Mirror only synthetic lab traffic. Mirroring to the CPU can exhaust resources or expose packet data on a busy system. Capture tools and their outputs stay outside the configuration.
 
 **Verification required**  Verify direction, CPU mirror destination and packet counts using low-rate synthetic frames. Observe CPU load and dropped frames and remove the session after testing.
+
+### eos-ethernet-pair-a
+
+**Multichassis aggregation** · Two EOS switches with matching software and isolated Ethernet ports, plus a separate dual-homed downstream switch. · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Keep the peer VLAN isolated to the inter-switch trunk. Confirm VLAN, STP, SVI autostate and peer reachability. These selected statements assume service VLANs and platform safeguards are provisioned separately.
+
+**Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
+
+### eos-ethernet-pair-b
+
+**Multichassis aggregation** · Two EOS switches with matching software and isolated Ethernet ports, plus a separate dual-homed downstream switch. · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Keep the peer VLAN isolated to the inter-switch trunk. Confirm VLAN, STP, SVI autostate and peer reachability. These selected statements assume service VLANs and platform safeguards are provisioned separately.
+
+**Verification required**  Verify both member sets, peer status, control reachability and VLAN consistency. Measure forwarding under individual member loss, peer-link loss and independent control-path loss. Check safe recovery before the next fault.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

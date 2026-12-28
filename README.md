@@ -34,6 +34,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Multicast](docs/multicast.md) describes PIM, RP selection, membership, snooping, MSDP and selected multicast VPN configuration.
 - [RIP and RIPng](docs/rip.md) covers process state, timers, partner filters, external authentication references, metrics and default export.
 - [Recovery settings](docs/recovery.md) covers VyOS history, unconfirmed commits and watchdogs alongside switch hardware cases.
+- [EOS MLAG and NX-OS vPC pairs](docs/ethernet-pairs.md) explains the offline `check-pair` command and the two-sided Ethernet cases.
+- [EOS spanning tree](docs/eos-spanning-tree.md) covers MST priorities, port types and BPDU Guard.
+- [IOS XR Ethernet bundles](docs/xr-bundles.md) and [VyOS bonding](docs/vyos-bonds.md) cover member links and thresholds.
+- [NX-OS management routes](docs/nxos-vrf-routes.md) covers IPv4 next hops inside the management VRF.
 - [EOS switch hardware](docs/eos-chassis.md) covers redundancy and CPU mirroring.
 - [SONiC mirror sessions](docs/sonic-mirror.md) describes the supported CONFIG_DB fields and outstanding hardware checks.
 - [QoS](docs/qos.md) covers classification, policy actions, trust, shaping and attachments.

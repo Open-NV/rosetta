@@ -1,0 +1,25 @@
+# VyOS bonding
+
+The VyOS projection models parent bond interfaces in `interfaces.interface`.
+IPv4/IPv6 addresses, MTU, description, and VRF remain properties of that parent.
+Member links are explicit `ethN` or `lanN` names. The supported bond modes are
+`802.3ad` and `active-backup`.
+
+For `802.3ad`, the model supports member interfaces, `min-links` from 0 through
+16, LACP rate `slow` or `fast`, the documented hash policies, and optional
+system MAC. The local minimum cannot exceed the number of configured members.
+For `active-backup`, it supports members and an optional primary member. LACP
+options are rejected in active-backup mode, and `primary` is rejected for
+802.3ad. Members cannot carry their own address, VRF, or nested bond settings.
+
+The mode behavior and option scope follow the [VyOS rolling bonding guide](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html).
+The pinned configuration tree is
+`.lab-cache/sources/vyos-vyos-1x/interface-definitions/interfaces_bonding.xml.in`.
+The CLI parser and renderer preserve only explicitly supplied settings, rather
+than materializing VyOS defaults.
+
+This validates configuration shape only. A successful parse or native readback
+does not prove that the NICs support bonding, that the upstream LACP partner is
+matched, or that failover traffic behaves correctly. Review switch-side LACP,
+physical member state, NIC driver/kernel support, and expected failover before
+deployment. Parent interface addressing is not evidence of reachability.

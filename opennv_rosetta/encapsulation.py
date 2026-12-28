@@ -58,6 +58,8 @@ def validate(cfg):
         "aggregate-id",
         "lanes",
         "edge-port",
+        "eos-portfast",
+        "eos-bpdu-guard",
     }:
         raise ConfigError("Routed subinterface tags conflict with parent port settings")
 

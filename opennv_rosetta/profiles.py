@@ -5,6 +5,7 @@ import json
 from . import (
     console,
     multicast,
+    multichassis,
     qos,
     rip,
     sonic_flex,
@@ -17,6 +18,7 @@ FEATURES = {
     "console": console,
     "rip": rip,
     "multicast": multicast,
+    "multi-chassis": multichassis,
 }
 
 

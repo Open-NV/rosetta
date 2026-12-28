@@ -204,6 +204,28 @@ module opennv-rosetta {
         }
       }
     }
+    container multi-chassis {
+      presence "An explicit EOS MLAG or NX-OS vPC fragment.";
+      leaf profile { type enumeration { enum eos; enum nxos; } mandatory true; }
+      leaf domain { type identifier; }
+      leaf peer-link { type identifier; }
+      leaf local-interface { type identifier; must "../profile = 'eos'"; }
+      leaf peer-address { type ip-literal; must "../profile = 'eos'"; }
+      leaf role-priority { type uint16 { range "1..65535"; } must "../profile = 'nxos'"; }
+      container keepalive {
+        presence "Explicit IPv4 keepalive endpoints and VRF.";
+        must "../profile = 'nxos'";
+        leaf source { type ip-literal; mandatory true; }
+        leaf destination { type ip-literal; mandatory true; }
+        leaf vrf { type identifier; mandatory true; }
+      }
+      list mc-member {
+        key interface;
+        unique id;
+        leaf interface { type identifier; }
+        leaf id { type uint16 { range "1..4096"; } mandatory true; must "../../profile = 'nxos' or . <= 2000"; }
+      }
+    }
     container multicast {
       presence "Multicast protocols on the originating operating profile";
       leaf profile { type cli-profile; mandatory true; }
@@ -1178,6 +1200,16 @@ module opennv-rosetta {
         leaf cdp-timer { type uint8 { range "5..254"; } units "seconds"; }
         leaf cdp-holdtime { type uint8 { range "10..255"; } units "seconds"; }
         leaf spanning-tree-mode { type enumeration { enum rapid-pvst; enum mst; } }
+        container eos-spanning-tree {
+          presence "Explicit EOS global spanning tree configuration.";
+          must "mode or mst-priority";
+          leaf mode { type enumeration { enum mstp; enum rstp; enum rapid-pvst; enum none; } }
+          list mst-priority {
+            key instance;
+            leaf instance { type uint16 { range "0..4094"; } }
+            leaf priority { type uint16 { range "0..61440"; } mandatory true; must ". mod 4096 = 0"; }
+          }
+        }
         list vlan-priority {
           key "vlan-id";
           leaf vlan-id { type uint16 { range "1..4094"; } }
@@ -1548,6 +1580,47 @@ module opennv-rosetta {
             leaf profile { type cli-profile; mandatory true; }
             leaf side { type enumeration { enum inside; enum outside; } mandatory true; }
           }
+          container vyos-bonding {
+            presence "VyOS bond mode and member configuration.";
+            description
+              "Supported VyOS subset for 802.3ad LACP and active-backup.
+               Layer-3 addressing remains on the parent interface.";
+            leaf mode {
+              type enumeration { enum 802.3ad; enum active-backup; }
+              mandatory true;
+            }
+            list bond-member {
+              key "interface";
+              min-elements 1;
+              leaf interface { type string { pattern '(eth|lan)[0-9]+'; } }
+            }
+            leaf min-links {
+              type uint8 { range "0..16"; }
+              must "../mode = '802.3ad'";
+            }
+            leaf lacp-rate {
+              type enumeration { enum slow; enum fast; }
+              must "../mode = '802.3ad'";
+            }
+            leaf hash-policy {
+              type enumeration {
+                enum layer2;
+                enum layer2+3;
+                enum layer3+4;
+                enum encap2+3;
+                enum encap3+4;
+              }
+              must "../mode = '802.3ad'";
+            }
+            leaf system-mac {
+              type string { pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}'; }
+              must "../mode = '802.3ad'";
+            }
+            leaf primary {
+              type string { pattern '(eth|lan)[0-9]+'; }
+              must "../mode = 'active-backup'";
+            }
+          }
           container vyos-macsec {
             presence "A VyOS logical MACsec interface without secret material.";
             leaf source-interface {
@@ -1600,10 +1673,28 @@ module opennv-rosetta {
                Platform-specific reserved VLANs require a separate check.";
           }
           leaf edge-port { type boolean; }
+          leaf eos-portfast {
+            type enumeration { enum enabled; enum edge; enum network; enum normal; enum auto; }
+            must "not(../edge-port)";
+          }
+          leaf eos-bpdu-guard { type boolean; }
           container channel-group {
             presence "Explicit membership of an aggregate interface.";
             leaf id { type uint16 { range "1..65535"; } mandatory true; }
             leaf mode { type enumeration { enum active; enum passive; enum on; } mandatory true; }
+          }
+          container iosxr-bundle {
+            presence "IOS XR Bundle-Ether parent configuration.";
+            must "profile = 'iosxr' and starts-with(../name, 'Bundle-Ether') and minimum-active-links";
+            description
+              "The threshold requires at least this number of active member
+               links before the bundle can come up. Validate physical member
+               limits for the exact IOS XR platform and release.";
+            leaf profile { type enumeration { enum iosxr; } mandatory true; }
+            leaf minimum-active-links {
+              type uint8 { range "1..64"; }
+              description "Cisco documents 1 through 8 in link-bundling guidance; verify hardware limits.";
+            }
           }
           leaf access-vlan { type uint16 { range "1..4094"; } }
           leaf mode { type enumeration { enum access; enum trunk; } }
@@ -2112,6 +2203,10 @@ module opennv-rosetta {
         leaf vrf { type identifier; }
         leaf prefix { type prefix; }
         leaf next-hop { type union { type ip-literal; type enumeration { enum Null0; } } }
+        leaf profile {
+          type cli-profile;
+          description "Native profile required when route syntax has profile-specific semantics.";
+        }
       }
       list static-route {
         key "prefix next-hop";

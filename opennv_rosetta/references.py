@@ -40,10 +40,14 @@ def check_references(
             issues.add(ReferenceIssue(code, position))
 
     instances = device.get("network-instances", {}).get("network-instance", [])
+    routing = device.get("routing", {})
     vrfs = {row["config"]["name"] for row in instances} | set(implicit_vrfs)
+    if any(row.get("profile") == "nxos" for row in routing.get("vrf-static-route", [])):
+        # NX-OS provides the management VRF intrinsically; it need not be
+        # redeclared in a fragment for its scoped route to resolve.
+        vrfs.add("management")
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
-    routing = device.get("routing", {})
     policy = device.get("routing-policy", {})
 
     route_maps = {row["name"] for row in policy.get("route-map", [])}
@@ -285,6 +289,16 @@ def check_references(
                 (console["profile"], "ipv4", row["access-class"]) in acl_definitions,
             )
 
+    if mc := device.get("multi-chassis"):
+        if mc["profile"] == "nxos":
+            ref("vpc-feature", 1, "vpc" in nxos_features)
+            if ka := mc.get("keepalive"):
+                ref("vpc-keepalive-vrf", 1, ka["vrf"] == "management" or ka["vrf"] in vrfs)
+        for key in ("peer-link", "local-interface"):
+            if key in mc:
+                ref("multichassis-" + key, 1, mc[key] in interface_names)
+        for index, link in enumerate(mc.get("mc-member", []), 1):
+            ref("multichassis-member", index, link["interface"] in interface_names)
     rip = device.get("rip", {})
     for index, process in enumerate(rip.get("rip-process", []), start=1):
         if rip.get("profile") == "nxos":
