@@ -142,3 +142,20 @@ ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-mpls" bash lab/c80
 Expected runtime is roughly 20 to 35 minutes, mostly first boot under TCG, followed by a short command and readback phase. The strict stream parser checks 16 configuration inputs, the pagination command, and 10 required running-configuration lines. It compares target lines as scoped sets, permits their native ordering to vary, and emits a deterministic canonical projection. It permits one omitted explicit `no shutdown` per target interface and the listed exact Ethernet defaults (`negotiation auto`, `speed auto`, `duplex auto`, and MOP defaults) within `GigabitEthernet1`; those lines are not exported. It also tolerates one exact default LDP protocol line without counting it as candidate evidence. Duplicate defaults, missing or duplicate target lines, extra target children, malformed output, banners that imitate configuration, CLI errors, pagination and unexpected controls fail. It exports only the exact matched projection; it does not retain raw serial output.
 
 This candidate has no LDP peer or connected far-end device. It cannot establish a neighbor, validate label exchange, prove forwarding, or verify uRPF packet behavior. The addressed /31 does not itself provide an asymmetric routing test. The runner assumes CEF is available for uRPF; the projection does not inspect that prerequisite. No guest execution or actual success is claimed by this offline preparation.
+
+### Ethernet-first follow-up
+
+[Trial 8](../../fixtures/captures/iosxe/c8000v-trial-8/result.json) confirmed
+seven CLI inputs through creation of Loopback102, then rejected the global
+LDP router ID. The error category was unavailable. No Ethernet or uRPF
+command had been attempted and there was no running configuration readback.
+
+The separate `ethernet` mode in [run.sh](run.sh) uses [ethernet.cfg](ethernet.cfg).
+It attempts the Ethernet address and strict IPv4 source verification first.
+The runner records the outcomes of uRPF, interface MPLS and LDP individually.
+An explicit parser rejection must return to the same prompt. A generic error
+or lost prompt aborts the run. The scoped readback must contain every
+confirmed feature and exclude rejected ones. Replay a filtered artifact with
+`python -m lab.c8000v.replay_ethernet PATH`. The readback omits both
+`no shutdown` settings and returns the selected lines in a fixed order.
+Physical link state, forwarding, label exchange and uRPF drops require a peer.

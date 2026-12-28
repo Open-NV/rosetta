@@ -273,7 +273,42 @@
     "native_sha256": "cb9c0e3ec2cb883374ba754195a112eec94844a610a4b10f8851c550f15f7455",
     "statements": 5,
     "syntax_sha256": "5502fe0abd1716a3e9c55416d07ee53dfdec95f10e7fcb3ecd3910f145208774",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br100",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ]
+                }
+              },
+              "name": "br100"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "peth100",
+                "vyos-anycast": {
+                  "anycast-gateway": true,
+                  "mac": "02:00:00:00:01:00",
+                  "source-interface": "br100"
+                }
+              },
+              "name": "peth100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-bfd": {
     "native_sha256": "e0c9afc6bbdfb726059531702d68df5e315210d686f39cde6c885fd9d5ad46f6",
@@ -1003,13 +1038,72 @@
     "native_sha256": "8ec979b3074aabc8af85d957dde7c352106292dc9e27f412d093d218c0019f8c",
     "statements": 3,
     "syntax_sha256": "95c9c445008dcd5427411c15e7f8b542dc5550ac74d977b78edf5ee8855636b9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.9/24"
+                ],
+                "name": "br0",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth4"
+                    },
+                    {
+                      "explicit-member": true,
+                      "interface": "eth5"
+                    }
+                  ]
+                }
+              },
+              "name": "br0"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-bridge-vlan-tagged": {
     "native_sha256": "c81ad4e1889f9677a03b316c97ea736b0c2bd52fa8e02dc6bd92d30b90979380",
     "statements": 4,
     "syntax_sha256": "bdd2d02f16e7d81bd3e80f05da62b4f6d947a2a1acc38925891e16007383cbf1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br1",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "allowed-vlan": [
+                        "130-131"
+                      ],
+                      "interface": "eth4",
+                      "native-vlan": 120
+                    },
+                    {
+                      "allowed-vlan": [
+                        "120-131"
+                      ],
+                      "interface": "eth5"
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br1"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-cdp-legacy-interface": {
     "native_sha256": "6e5a8b5011f46d7704f90fcac5de00d116075c5149624408d6a2b7e4831d98fa",
@@ -1558,7 +1652,29 @@
     "native_sha256": "a9a69b667a8cfa536785588e604403454360bc78828a0c6e9e4fd0b10f3eba94",
     "statements": 2,
     "syntax_sha256": "a41b485c1db343dc91784abee84c7c2448cea8dd328088d12059c12f1035b7b3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br21",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth4",
+                      "isolated": true
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br21"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bridge-mac-filter": {
     "native_sha256": "dd8e0cf42d8ed64d0dde6e944ad797118bd549dbb6fb3e52aec65a1d915b5ebb",
@@ -1593,19 +1709,92 @@
     "native_sha256": "107a39f466704159d662314ec661f3429bffe2ff49f314b48e04e7bbc273117e",
     "statements": 4,
     "syntax_sha256": "052aa1b09ace1b52c3af7c586ae96076c09e03e81b86605143945d375c81b2e9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br20",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "allowed-vlan": [
+                        "20",
+                        "30"
+                      ],
+                      "interface": "eth2",
+                      "native-vlan": 20
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br20"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bridge-root-guard": {
     "native_sha256": "3d5e649867a689badaacd0f764da32c5fe64f773016c844dba2cfe634f467a35",
     "statements": 2,
     "syntax_sha256": "415cfd21e42a87f56665586552fdf7386121029bd6cc3d5fbd56070d4272291d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br20",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "bpdu-guard": true,
+                      "interface": "eth3"
+                    }
+                  ],
+                  "stp": true
+                }
+              },
+              "name": "br20"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-bridge-vlan-svi": {
     "native_sha256": "5f6808af7aff64e576a2034c5de217a06a888cf6005975f29c5b54086fccfab4",
     "statements": 3,
     "syntax_sha256": "8ae6498e60f0c5b540983c47847b7992c1f32ea03496fe5e954db03309bae48d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "br30",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth6"
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br30"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-config-archive-revisions": {
     "native_sha256": "ac431cd2c3f37764037538fd645d043261b8d127a8f37beaf0397b9232384ef9",
@@ -2303,13 +2492,75 @@
     "native_sha256": "1d6bd34b126ec880c8c819cc5833b5a09f6076df2fbe8822d89c0e5204091da1",
     "statements": 3,
     "syntax_sha256": "4d79780726159aad265bdd12c0f191b171f2fa35b73e65b26f5e1e16861ee0a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br100",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "native-vlan": 110
+                    }
+                  ],
+                  "bridge-vif": [
+                    {
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ],
+                      "vlan-id": 110
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-access-port-tagged-vif": {
     "native_sha256": "8c5aeac336824dfc018654a2ddb7932b73c06b380cc39199c18ddf02a5eda43b",
     "statements": 3,
     "syntax_sha256": "b9a5a515af7f9378d80a13f677e571ee09e618610114eaa03a26b66a54dd55af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br120",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "allowed-vlan": [
+                        "120"
+                      ],
+                      "interface": "eth2"
+                    }
+                  ],
+                  "bridge-vif": [
+                    {
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ],
+                      "vlan-id": 120
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br120"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-bgp-flowspec-family": {
     "native_sha256": "e517fcba90b1aa5d8bc40bbf6bd4de6c5a98b9104af380abd95a60e8514e60fd",
@@ -2420,25 +2671,114 @@
     "native_sha256": "4c24a43b792cdf82000b556ab4a8fea1a06f3922ed7173a43eed1c40b286e42e",
     "statements": 1,
     "syntax_sha256": "42d407d7d8cfa8bc347c3f1eacd06068f84e9aeb4121bc1ef3ce65d1a0b9f6c3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br100",
+                "vyos-bridge": {
+                  "stp": true
+                }
+              },
+              "name": "br100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-stp-timers": {
     "native_sha256": "5fa17a02f956ebcb46be93ed66720cdf579d06fc8078bb2615d532334aed26bc",
     "statements": 3,
     "syntax_sha256": "9ba995f2a55f67cbfaef93c3789863575969e220fdd4a686fd648751f9b92d00",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br200",
+                "vyos-bridge": {
+                  "forwarding-delay": 15,
+                  "hello-time": 2,
+                  "stp": true
+                }
+              },
+              "name": "br200"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-vlan-aware-bridge-qinq": {
     "native_sha256": "ddec2ccca6ad315ccbb85beffa8d6e917f03ca2655a3c39c6bae1d32d17ba88d",
     "statements": 2,
     "syntax_sha256": "3ac921c8029150ac6682be1fc0e384649ae0bab76e2ee66bc93a19c46b99a2e8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br200",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "eth1"
+                    }
+                  ],
+                  "protocol": "802.1ad"
+                }
+              },
+              "name": "br200"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-vlan-aware-bridge-trunk": {
     "native_sha256": "e471e192fdf08b17abd117bbc2e1a560a49d8afa26f812ea4ccba6f81c1fc1cd",
     "statements": 4,
     "syntax_sha256": "dc63e1791dbd63ab9accc7262a5103dc221854bc7517980c98a00c1e11feef50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "br100",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "allowed-vlan": [
+                        "100",
+                        "200"
+                      ],
+                      "interface": "eth1"
+                    }
+                  ],
+                  "bridge-vif": [
+                    {
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ],
+                      "vlan-id": 100
+                    }
+                  ],
+                  "enable-vlan": true
+                }
+              },
+              "name": "br100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-pim-ecmp-rebalance": {
     "native_sha256": "c6012baefc3452e2e1e104e4f61fdaeb614eb63b88f15591eadfafbb5178db92",

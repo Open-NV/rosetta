@@ -1,0 +1,59 @@
+# Non-native coverage review
+
+This review consolidates gaps whose available evidence is operational, host-side, product-scoped, or inconclusive. “Unknown” means the cited material did not establish portable native configuration. A specific release or platform may support the feature.
+
+See the [operations index](../inventory/operations.md) for bounded diagnostic examples and their source files.
+
+## Operational commands
+
+| Platform | Inventory feature | Example and scope | Source |
+| --- | --- | --- | --- |
+| IOS XR | Boot and upgrade | `show install request` reports the install workflow on NCS 5500 IOS XR 7.11.x. It does not start an upgrade or establish boot variables. | [Cisco NCS 5500 system setup guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-setup/711x/configuration/guide/b-system-setup-cg-ncs5500-711x/workflow-additional-tasks.html) |
+| IOS XR | Zero-touch provisioning | `show ztp information` is a read-only workflow check in the NCS 540 IOS XR 26.x guide. | [Cisco NCS 540 ZTP over LAG](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/system-setup/26xx/b-system-setup-cg-26xx-ncs540/ztp-over-lag.html) |
+| SONiC | Boot and upgrade | `show boot` is implemented by upstream `sonic-utilities` as a call to `sonic-installer list`. | [sonic-utilities show command](https://github.com/sonic-net/sonic-utilities/blob/master/show/main.py) |
+| SONiC | ICMP and path discovery | `ping 192.0.2.1` and `traceroute 192.0.2.1` are operational probes. The HLD also describes VRF-scoped Linux probes. | [SONiC VRF HLD](https://github.com/sonic-net/SONiC/blob/master/doc/vrf/sonic-vrf-hld.md) |
+| EOS | Licensing | `show license` is a read-only license status query. License import depends on product and entitlement. | [Arista vEOS Router license management](https://www.arista.com/en/cg-veos-router/veos-router-license-management) |
+| VyOS | Packet capture | `monitor traffic interface eth0` is an interactive diagnostic that continues until interrupted. It is not persistent capture configuration. | [VyOS CLI reference](https://docs.vyos.io/en/rolling/cli.html) |
+
+## Host-side or deployment inputs
+
+| Platform | Inventory feature | Evidence and boundary | Source |
+| --- | --- | --- | --- |
+| SONiC | Policy-based routing | sonic-net FRR documents PBR as FRR configuration translated into Linux policy rules and routes. The example in the research file is host/FRR CLI, not SONiC ConfigDB. Integration depends on the image. | [sonic-net FRR PBR](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst) |
+| SONiC | Event automation | Upstream ZTP is a boot-time system service that consumes provisioning data. This does not establish a general event-triggered ConfigDB feature. | [SONiC ZTP design](https://github.com/sonic-net/SONiC/blob/master/doc/ztp/ztp.md) |
+| EOS | Zero-touch provisioning | EOS 4.37.1F describes boot-time provisioning with external DHCP and file services when the required startup files are absent. This is a bootstrap workflow rather than a safe setting for a configured lab instance. | [Arista initial switch access](https://www.arista.com/en/um-eos/eos-initial-switch-access) |
+| VyOS | Zero-touch provisioning | Rolling cloud-init documentation describes first-boot user-data and seed media supplied by the cloud or hypervisor. Those are deployment inputs, not router ZTP settings. | [VyOS cloud-init](https://docs.vyos.io/en/rolling/automation/cloud-init.html) |
+| NX-OS | DHCP server | Nexus 9000 NX-OS 10.7(x) documentation places the DHCP server process in Guest Shell or host-mode Docker. The native example is therefore empty. | [Cisco NX-OS DHCP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
+
+## Unknown or release-dependent coverage
+
+| Platform | Inventory feature | What the source establishes | Source |
+| --- | --- | --- | --- |
+| SONiC | PTP and SyncE | The design index is not a release-specific portable ConfigDB example. Hardware, ASIC, PHY, and image support need qualification. | [SONiC design specs](https://github.com/sonic-net/SONiC/wiki/Design-Specs) |
+| SONiC | Local users and RBAC | General SONiC/Linux context is documented, but this review did not verify a portable ConfigDB user/RBAC object. | [SONiC FAQ](https://github.com/sonic-net/SONiC/wiki/FAQ) |
+| SONiC | File services | Application extensions can package services. The extension design does not provide a standard file-service ConfigDB schema. | [SONiC application extension HLD](https://github.com/sonic-net/SONiC/blob/master/doc/sonic-application-extension/sonic-application-extention-hld.md) |
+| SONiC | Licensing | SONiC FAQ notes ASIC-vendor differences for SAI licensing. There is no universal SONiC license configuration example in the cited source. | [SONiC FAQ](https://github.com/sonic-net/SONiC/wiki/FAQ) |
+| SONiC | NETCONF | A separate `sonic-netconf-server` repository exists. Its presence does not prove a default service or uniform image integration. | [sonic-netconf-server](https://github.com/sonic-net/sonic-netconf-server) |
+| SONiC | DHCP snooping | The cited upstream issue tracks this feature; it does not document a released community ConfigDB schema. Vendor distribution examples are not treated as community syntax. | [SONiC DHCP snooping issue](https://github.com/sonic-net/SONiC/issues/2446) |
+| SONiC | ARP inspection and IP source guard | The upstream YANG subgroup inventory does not provide the feature-specific native example needed here. | [SONiC YANG subgroup](https://github.com/sonic-net/SONiC/wiki/SONiC-YANG-Subgroup) |
+| SONiC | Reverse path validation | No portable ConfigDB path was confirmed from the reviewed upstream model inventory. Linux or FRR behavior alone would not prove ASIC programming or persistent SONiC configuration. | [SONiC YANG subgroup](https://github.com/sonic-net/SONiC/wiki/SONiC-YANG-Subgroup) |
+| SONiC | OSPFv3 | sonic-net FRR documents an OSPFv3 daemon. That alone does not show packaging, startup, persistence, or ConfigDB integration in a particular SONiC image. | [sonic-net FRR OSPFv3](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/ospf6d.rst) |
+| SONiC | IS-IS | The roadmap lists IS-IS work. A roadmap entry does not establish support in a current release or a ConfigDB schema. | [SONiC roadmap](https://github.com/sonic-net/SONiC/wiki/Sonic-Roadmap-Planning/fc180762166e75535836afd9e36e1ea0765a0051) |
+| SONiC | Snooping | No community ConfigDB schema was confirmed for multicast IGMP snooping. | [SONiC YANG subgroup](https://github.com/sonic-net/SONiC/wiki/SONiC-YANG-Subgroup) |
+| SONiC | SR-MPLS | The roadmap mentions SR/MPLS and YANG work, but does not define a current portable configuration surface. | [SONiC roadmap](https://github.com/sonic-net/SONiC/wiki/Sonic-Roadmap-Planning/fc180762166e75535836afd9e36e1ea0765a0051) |
+| SONiC | Ethernet OAM | A platform and release-specific source is needed to establish hardware support and native configuration. | [SONiC YANG subgroup](https://github.com/sonic-net/SONiC/wiki/SONiC-YANG-Subgroup) |
+| SONiC | GENEVE and GRETAP | No portable community ConfigDB path was confirmed. Linux tunnel capability would be host-level evidence only. | [SONiC YANG subgroup](https://github.com/sonic-net/SONiC/wiki/SONiC-YANG-Subgroup) |
+| NX-OS | IGP fast reroute | The Nexus 9000 NX-OS 10.7(x) OSPF guide covers SPF tuning and BFD failure detection. It does not establish IGP LFA support or a product-wide exclusion. | [Cisco NX-OS OSPF guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m_configuring_ospfv2.html) |
+| NX-OS | FlowSpec | The reviewed Nexus 9000 NX-OS 10.7(x) BGP chapter did not provide FlowSpec syntax. That does not prove a product-wide exclusion. | [Cisco NX-OS BGP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/configuring-bgp.html) |
+| EOS | CDP | Arista documents CDP/LLDP discovery packets in the scoped VM Tracer workflow. That does not establish generic CDP configuration. | [Arista VM Tracer](https://www.arista.com/en/um-eos/eos-vm-tracer) |
+| VyOS | MSDP and anycast RP | The PIM guide documents static RP configuration. It does not establish MSDP or Anycast-RP syntax exposed by VyOS. | [VyOS PIM](https://docs.vyos.io/en/rolling/configuration/protocols/pim.html) |
+
+## Feature-definition mismatch
+
+The IOS XR `Remote access` row currently points to `ssh server v2` on Cisco 8000. Cisco’s source explicitly describes inbound SSH management access. The inventory definition for `Remote access` calls for VPN functions such as L2TP, SSL, user pools, split routing, accounting, and policy. SSH management access does not satisfy that definition, so this candidate should not count as coverage for the inventory feature. Keep the VPN gap open until a matching IOS XR feature and source are identified. [Cisco IOS XR SSH server guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-security/configuration-guide/system-security-config-cisco8000/secure-shell-fundamentals-and-configuration/configure-an-ssh-server.html)
+
+## Scoped unsupported finding
+
+| Platform | Inventory feature | Scope | Source |
+| --- | --- | --- | --- |
+| IOS XR | RESTCONF | The cited Cisco NCS 5500 IOS XR 25.1.x–25.4.x AAA guide says device RESTCONF support is planned for a future release. This finding is limited to that platform and release range. | [Cisco IOS XR NCS 5500 security guide](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/security/25xx/configuration/guide/b-system-security-cg-ncs5500-25xx.pdf#page=72) |

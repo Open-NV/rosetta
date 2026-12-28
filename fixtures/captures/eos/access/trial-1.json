@@ -1,0 +1,312 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-access-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "sflow-global",
+      "expected_readback": [
+        "sflow destination 192.0.2.200",
+        "sflow polling-interval 30",
+        "sflow sample 4096",
+        "sflow run"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "sflow destination 192.0.2.200",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 2
+        },
+        {
+          "index": 2,
+          "command": "sflow polling-interval 30",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "sflow sample 4096",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "sflow run",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "sflow sample 4096",
+        "sflow polling-interval 30",
+        "sflow destination 192.0.2.200",
+        "sflow run"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "mac-acl-ethernet1",
+      "expected_readback": [
+        "mac access-list LAB-ACCESS",
+        "   10 permit any any",
+        "interface Ethernet1",
+        "   mac access-group LAB-ACCESS in"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mac access-list LAB-ACCESS",
+          "mode": "mac-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit any any",
+          "mode": "mac-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "mac access-group LAB-ACCESS in",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   mac access-group LAB-ACCESS in",
+        "mac access-list LAB-ACCESS",
+        "   10 permit any any"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "port-security-ethernet2",
+      "expected_readback": [
+        "interface Ethernet2",
+        "   switchport mode access",
+        "   switchport port-security",
+        "   switchport port-security mac-address maximum 2"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport port-security",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "switchport port-security mac-address maximum 2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet2",
+        "   switchport port-security",
+        "   switchport port-security mac-address maximum 2"
+      ],
+      "missing": [
+        "   switchport mode access"
+      ],
+      "status": "readback_mismatch"
+    },
+    {
+      "id": "dot1x-global",
+      "expected_readback": [
+        "dot1x system-auth-control"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "dot1x system-auth-control"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "dot1x-authenticator-ethernet3",
+      "expected_readback": [
+        "dot1x system-auth-control",
+        "interface Ethernet3",
+        "   switchport mode access",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "dot1x system-auth-control",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet3",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport mode access",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "dot1x pae authenticator",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "dot1x port-control auto",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet3",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto",
+        "dot1x system-auth-control"
+      ],
+      "missing": [
+        "   switchport mode access"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T02:13:09.882804+00:00"
+}

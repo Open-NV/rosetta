@@ -1,0 +1,14 @@
+set interfaces bridge br10 address 192.0.2.10/29
+set interfaces bridge br10 member interface eth0
+set interfaces bridge br10 member interface eth1
+set firewall bridge forward filter default-action drop
+set firewall bridge forward filter rule 10 action accept
+set firewall bridge forward filter rule 10 source mac-address 02:00:00:00:aa:10
+set firewall bridge forward filter rule 20 action drop
+set firewall bridge forward filter rule 20 destination mac-address 02:00:00:00:aa:20
+set system sflow agent-interface br10
+set system sflow interface eth0
+set system sflow interface eth1
+set system sflow polling 10
+set system sflow sampling-rate 100
+set system sflow server 192.0.2.11 port 6343

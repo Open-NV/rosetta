@@ -87,6 +87,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("storm-control-hardware-review-required")
     if "xr-services" in device or any("xr-efp" in cfg for cfg in port_configs):
         issues.add("xr-ethernet-service-and-peer-review-required")
+    if any("vyos-anycast" in cfg for cfg in port_configs):
+        issues.add("vyos-anycast-peer-and-fdb-review-required")
+    if any("vyos-bridge" in cfg for cfg in port_configs):
+        issues.add("vyos-bridge-vlan-and-loop-review-required")
     if "vyos-bridge-filter" in device:
         issues.add("bridge-filter-attachment-and-traffic-review-required")
     if "dot1x" in system:

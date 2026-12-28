@@ -206,6 +206,13 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     rip_readback
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "ethernet"} {
+    source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
+    source [file join [file dirname [info script]] run-c8000v-mpls.exp]
+    source [file join [file dirname [info script]] run-c8000v-ethernet.exp]
+    mpls_readback 1
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "mpls"} {
     source [file join [file dirname [info script]] run-c8000v-full-readback.exp]
     source [file join [file dirname [info script]] run-c8000v-mpls.exp]

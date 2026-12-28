@@ -38,6 +38,7 @@ proc mpls_line {raw} {
     if {$line eq "end"} {
         mpls_close_block
         foreach key {hostname routerid Loopback102 GigabitEthernet1} {
+            if {$key eq "routerid" && [info exists ::ethernet_result(ldp)] && $::ethernet_result(ldp) eq "rejected"} { continue }
             if {!$mpls_seen($key)} { mpls_mismatch "missing-target-$key" }
         }
         set ::mpls_end_seen 1
@@ -114,7 +115,7 @@ proc mpls_mismatch {reason} {
     exit 1
 }
 
-proc mpls_readback {} {
+proc mpls_readback {{ethernet 0}} {
     global sent_commands mpls_lines mpls_block mpls_end_seen mpls_response_count mpls_banner
     global mpls_seen mpls_seen_child mpls_children mpls_optional_seen mpls_no_shutdown
     global full_command full_lines
@@ -137,6 +138,10 @@ proc mpls_readback {} {
     set mpls_optional_seen {}
 
     set config_path [file join [file dirname [info script]] mpls.cfg]
+    if {$ethernet} {
+        set config_path [file join [file dirname [info script]] ethernet.cfg]
+        set mpls_children(GigabitEthernet1) [lrange $mpls_children(GigabitEthernet1) 0 1]
+    }
     set handle [open $config_path r]
     set rows [split [string trimright [read $handle]] "\n"]
     close $handle
@@ -155,11 +160,28 @@ proc mpls_readback {} {
         } elseif {$command eq "exit"} {
             set prompt {ROSETTA-C8000V\(config\)# *$}
         }
-        checked_command $command $prompt "MPLS/uRPF command [llength $sent_commands]"
+        if {$ethernet && $command in {"ip verify unicast source reachable-via rx" "mpls ip" "mpls ldp router-id Loopback102"}} {
+            set key [dict get {"ip verify unicast source reachable-via rx" urpf "mpls ip" mpls "mpls ldp router-id Loopback102" ldp} $command]
+            ethernet_optional $command $prompt $key
+            if {$key ne "ldp" && $::ethernet_result($key) eq "confirmed"} {
+                lappend mpls_children(GigabitEthernet1) " $command"
+            }
+        } else {
+            checked_command $command $prompt "MPLS/uRPF command [llength $sent_commands]"
+        }
     }
     checked_command "end" {ROSETTA-C8000V# *$} "return to privileged EXEC"
-    stream_projection mpls_line mpls_complete
+    if {$ethernet} {
+        stream_projection mpls_line ethernet_complete
+    } else {
+        stream_projection mpls_line mpls_complete
+    }
     set capture_handle [open $::capture w]
+    if {$ethernet} {
+        foreach key {urpf mpls ldp} {
+            puts $capture_handle "Probe $key $::ethernet_result($key)"
+        }
+    }
     puts $capture_handle "Synthetic CLI input confirmed by IOS XE prompts:"
     foreach line $sent_commands { puts $capture_handle $line }
     puts $capture_handle "Allowlisted lines matched while streaming full show running-config output:"

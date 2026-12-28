@@ -1419,5 +1419,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html",
     "assumption": "Ethernet ACL with an ingress binding. Assumes an existing Layer 2 interface. Check l2transport configuration, supported line card and ACL resource allocation before testing.",
     "native": "ethernet-services access-list LAB-EDGE\n 10 permit host 0200.0000.0010 host 0200.0000.0011\n 90 deny any any\ninterface HundredGigE0/0/0/17\n ethernet-services access-group LAB-EDGE ingress"
+  },
+  {
+    "id": "iosxr-efp-zero-index",
+    "feature": "qinq-and-evc",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html",
+    "assumption": "ASR 9000 IOS XR permits an Ethernet flow point with subinterface index zero. Only tags in the explicit VLAN range are matched. Check EFP ranges and hardware scale for the chosen release.",
+    "native": "interface GigabitEthernet0/0/0/0.0 l2transport\n encapsulation dot1q 201-209\n"
   }
 ]

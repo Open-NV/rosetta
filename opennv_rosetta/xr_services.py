@@ -8,7 +8,7 @@ from .model import ConfigError
 PROFILES = {"iosxr"}
 PORT = re.compile(
     r"(?:(?:GigabitEthernet|TenGigE|FortyGigE|HundredGigE|FourHundredGigE)"
-    r"[0-9]+(?:/[0-9]+){3}|Bundle-Ether[1-9][0-9]{0,4})\.[1-9][0-9]{0,8}"
+    r"[0-9]+(?:/[0-9]+){3}|Bundle-Ether[1-9][0-9]{0,4})\.(?:0|[1-9][0-9]{0,8})"
 )
 NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}")
 

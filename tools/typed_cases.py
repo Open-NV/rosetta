@@ -343,6 +343,53 @@ def access_vectors(platform, port, case):
             )
 
 
+def bridge_vectors(platform, case):
+    if platform != "vyos":
+        return
+    base = "set interfaces bridge br12"
+
+    def example(key, commands, settings):
+        return case(
+            key,
+            "\n".join(f"{base} {command}" for command in commands),
+            interfaces={
+                "interface": [{"name": "br12", "config": {"name": "br12", "vyos-bridge": settings}}]
+            },
+        )
+
+    for timer, values in (
+        ("hello-time", (1, 2, 10)),
+        ("forwarding-delay", (0, 15, 200)),
+        ("max-age", (1, 20, 40)),
+        ("priority", (0, 4096, 61440)),
+    ):
+        for value in values:
+            yield example(
+                f"brstp-{timer}-{value}", ["stp", f"{timer} {value}"], {"stp": True, timer: value}
+            )
+    for flag in ("bpdu-guard", "root-guard", "isolated", "disable-learning"):
+        key = "brguard" if flag.endswith("guard") else "bridge"
+        yield example(
+            f"{key}-{flag}",
+            ["stp", f"member interface eth2 {flag}"],
+            {"stp": True, "bridge-member": [{"interface": "eth2", flag: True}]},
+        )
+    for vlan in (1, 101, 4094):
+        for address in ("192.0.2.1/24", "2001:db8:1::1/64"):
+            family = 6 if ":" in address else 4
+            yield example(
+                f"brvif-{vlan}-ipv{family}",
+                ["enable-vlan", f"vif {vlan} address {address}"],
+                {"enable-vlan": True, "bridge-vif": [{"vlan-id": vlan, "vif-address": [address]}]},
+            )
+    for values in (["1"], ["1-4094"], ["20-30", "40", "4094"]):
+        yield example(
+            "brtrunk-" + "-".join(values),
+            ["enable-vlan", *(f"member interface eth2 allowed-vlan {value}" for value in values)],
+            {"enable-vlan": True, "bridge-member": [{"interface": "eth2", "allowed-vlan": values}]},
+        )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -1980,6 +2027,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from bridge_vectors(platform, case)
     yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)
     yield from extension_vectors(platform, port, case)

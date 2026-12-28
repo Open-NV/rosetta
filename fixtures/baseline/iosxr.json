@@ -1359,6 +1359,30 @@
     "syntax_sha256": "8c531e26afa66fbed8b744d755a3e74bdfb69c340df8046fce56f19ddeff2795",
     "typed": null
   },
+  "iosxr-efp-zero-index": {
+    "native_sha256": "88bf4c305ae89020509fee40fa21a2362822b7e06330259601d63a534b1f5476",
+    "statements": 2,
+    "syntax_sha256": "a8f9e53807d88f964cd93dad14589615d2c4e74db0ed263294c4df76d2f19450",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0/0.0",
+                "xr-efp": {
+                  "match": "dot1q",
+                  "outer-end": 209,
+                  "outer-id": 201
+                }
+              },
+              "name": "GigabitEthernet0/0/0/0.0"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-eigrp-global-v4": {
     "native_sha256": "5e379a0a57636554fb9fb7d7ca6e681addd88d3ad66b22cb27948d3ea18fa341",
     "statements": 5,

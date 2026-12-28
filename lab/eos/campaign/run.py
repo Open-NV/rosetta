@@ -346,6 +346,7 @@ MODES = {
     "acl4": r"\(config-acl-CAMPAIGN-ACL4\)#",
     "acl4-routing": r"\(config-acl-EOS-NAT44-SOURCES\)#",
     "acl6": r"\(config-ipv6-acl-CAMPAIGN-ACL6\)#",
+    "mac-acl": r"\(config-mac-acl-LAB-ACCESS\)#",
     "nat": r"\(config-(?:ip-)?nat-profile-EOS-NAT44-LAB\)#",
 }
 CONFLICT_TOKENS = (
@@ -449,6 +450,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-retry-v1.json")
     elif case_set_id == "eos-link-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
+    elif case_set_id == "eos-access-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
     else:
         raise ValueError("unknown fixed EOS campaign case set")
     try:
@@ -824,6 +827,7 @@ def run_campaign(
             "eos-link-v1",
             "eos-link-retry-v1",
             "eos-link-storm-v1",
+            "eos-access-v1",
         }
         for case in cases:
             result = new_case_report(case)

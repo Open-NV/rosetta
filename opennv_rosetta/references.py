@@ -69,6 +69,13 @@ def check_references(
         ref("mac-acl-binding-interface", index, acl_binding["interface"] in interface_names)
     for index, table in enumerate(device.get("sonic-mac", {}).get("table", []), start=1):
         ref("sonic-mac-binding", index, set(table["ports"]) <= interface_names)
+    for index, cfg in enumerate(interfaces, start=1):
+        members = cfg["config"].get("vyos-bridge", {}).get("bridge-member", [])
+        ref(
+            "bridge-member-interface",
+            index,
+            all(member["interface"] in interface_names for member in members),
+        )
     sampling = device.get("sflow", {})
     collectors = {row["id"] for row in sampling.get("collector", [])}
     for index, port in enumerate(sampling.get("interface", []), start=1):

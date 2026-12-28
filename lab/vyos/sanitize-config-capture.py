@@ -108,6 +108,21 @@ PHASES: dict[str, dict[str, Any]] = {
             "set interfaces loopback lo ",
         ),
     },
+    "access": {
+        "candidate": "access.set",
+        "raw": "access.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_ACCESS_READBACK_START",
+        "end": "ROSETTA_ACCESS_READBACK_END",
+        "count": 14,
+        "strict_prefixes": (
+            "set interfaces bridge br10 ",
+            "set interfaces ethernet eth0 ",
+            "set interfaces ethernet eth1 ",
+            "set firewall bridge ",
+            "set system sflow ",
+        ),
+    },
 }
 
 
@@ -136,7 +151,12 @@ def main() -> int:
     spec = PHASES[phase]
     candidate_path = scratch_dir / spec["candidate"]
     raw_path = scratch_dir / spec["raw"]
-    fixture_path = Path(__file__).resolve().parents[2] / "fixtures/captures/vyos" / spec["fixture"]
+    if spec["fixture"] is None:
+        fixture_path = Path(__file__).parent / "access/candidate.set"
+    else:
+        fixture_path = (
+            Path(__file__).resolve().parents[2] / "fixtures/captures/vyos" / spec["fixture"]
+        )
     if not candidate_path.is_file() or not raw_path.is_file() or raw_path.stat().st_size == 0:
         print("No fresh private configuration transcript was produced.", file=sys.stderr)
         return 1
@@ -176,7 +196,7 @@ def main() -> int:
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase in {"igp", "multicast", "discovery", "wan", "links"}:
+    if phase in {"igp", "multicast", "discovery", "wan", "links", "access"}:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
@@ -193,7 +213,14 @@ def main() -> int:
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
-            if tokens == ("set", "interfaces", "loopback", "lo") and phase in {
+            if phase == "access" and tokens in {
+                ("set", "interfaces", "ethernet", "eth0"),
+                ("set", "interfaces", "ethernet", "eth1"),
+            }:
+                if tokens in boot_defaults:
+                    return 1
+                boot_defaults.add(tokens)
+            elif tokens == ("set", "interfaces", "loopback", "lo") and phase in {
                 "multicast",
                 "discovery",
                 "wan",
@@ -202,8 +229,10 @@ def main() -> int:
                     return 1
                 boot_defaults.add(tokens)
             elif (
-                tokens[:5] == ("set", "interfaces", "ethernet", "eth0", "hw-id")
+                tokens[:3] == ("set", "interfaces", "ethernet")
                 and len(tokens) == 6
+                and tokens[4] == "hw-id"
+                and tokens[3] in ({"eth0", "eth1"} if phase == "access" else {"eth0"})
                 and re.fullmatch(r"(?i:[0-9a-f]{2}(?::[0-9a-f]{2}){5})", tokens[-1])
             ):
                 if any(item[:5] == tokens[:5] for item in boot_defaults):
@@ -259,9 +288,13 @@ def main() -> int:
     provenance = {
         "guest_version": versions[0],
         "phase": phase,
-        "prerequisites": ["eth0", "lo"]
-        if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
-        else [],
+        "prerequisites": (
+            ["eth0", "eth1"]
+            if phase == "access"
+            else ["eth0", "lo"]
+            if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
+            else []
+        ),
         "iso_filename": ISO_NAME,
         "iso_url": ISO_URL,
         "iso_sha256": ISO_SHA256,
@@ -285,6 +318,20 @@ def main() -> int:
                 "label_forwarding_asserted": False,
                 "source_validation_enforcement_asserted": False,
                 "physical_link_detection_asserted": False,
+            }
+        )
+    if phase == "access":
+        provenance.update(
+            {
+                "configured_bridge": "br10",
+                "capture_time_utc": datetime.fromtimestamp(
+                    raw_path.stat().st_mtime, timezone.utc
+                ).isoformat(),
+                "qemu_network": "Separate hub IDs 0 and 1 without a host uplink",
+                "readback_scope": "Bridge, MAC filter and sFlow statements in candidate order, excluding unchanged boot Ethernet declarations and hardware identities",
+                "bridge_packet_filtering_asserted": False,
+                "sflow_export_asserted": False,
+                "collector_reachability_asserted": False,
             }
         )
     if phase == "wan":

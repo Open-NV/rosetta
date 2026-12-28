@@ -205,6 +205,7 @@ def validate(candidate):
         tunnels,
         voice,
         vyos_bonding,
+        vyos_bridge,
         vyos_macsec,
         xr_gateway,
     )
@@ -247,6 +248,9 @@ def validate(candidate):
     if "voice" in device:
         voice.validate(device["voice"])
     vyos_bonding.validate_interfaces(device.get("interfaces", {}).get("interface", []))
+    vyos_bridge.validate_interfaces(
+        device.get("interfaces", {}).get("interface", []), device.get("multicast", {})
+    )
     sonic_vrrp.validate(device.get("routing", {}).get("sonic-vrrp", []))
     sonic_frr.validate(device.get("routing", {}).get("sonic-frr", {}))
     sonic_qos.validate(device.get("sonic-qos", {}))
@@ -585,6 +589,8 @@ KEYS = {
     "xr-gateway": ("protocol", "interface", "family", "group-id"),
     "xr-track": ("interface",),
     "gateway-group": ("protocol", "group-id", "family"),
+    "bridge-member": ("interface",),
+    "bridge-vif": ("vlan-id",),
     "bond-member": ("interface",),
     "interface-track": ("id",),
     "priority-track": ("object",),
@@ -688,7 +694,17 @@ def merge(candidate, running):
         if member in {"redistribute-omp", "stub"} and isinstance(new, dict):
             return new
         if (
-            member in {"ethernet", "urpf", "storm-control", "port-security", "xr-efp", "dot1x"}
+            member
+            in {
+                "ethernet",
+                "urpf",
+                "storm-control",
+                "port-security",
+                "xr-efp",
+                "dot1x",
+                "vyos-bridge",
+                "vyos-anycast",
+            }
             and old != new
         ):
             raise ConfigError("Review replacement of interface controls separately")

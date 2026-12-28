@@ -10,10 +10,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe | [170](../fixtures/typed/iosxe.json) | [235](../fixtures/research/iosxe.json) | 146 | 0 | 141 |
 | iosxe_sdwan | [196](../fixtures/typed/iosxe_sdwan.json) | [140](../fixtures/research/iosxe_sdwan.json) | 112 | 0 | 74 |
 | nxos | [148](../fixtures/typed/nxos.json) | [230](../fixtures/research/nxos.json) | 148 | 0 | 135 |
-| iosxr | [119](../fixtures/typed/iosxr.json) | [203](../fixtures/research/iosxr.json) | 92 | 29 | 125 |
+| iosxr | [119](../fixtures/typed/iosxr.json) | [204](../fixtures/research/iosxr.json) | 93 | 29 | 125 |
 | eos | [133](../fixtures/typed/eos.json) | [196](../fixtures/research/eos.json) | 118 | 0 | 139 |
 | sonic | [104](../fixtures/typed/sonic.json) | [243](../fixtures/research/sonic.json) | 191 | 0 | 105 |
-| vyos | [104](../fixtures/typed/vyos.json) | [207](../fixtures/research/vyos.json) | 115 | 0 | 137 |
+| vyos | [129](../fixtures/typed/vyos.json) | [207](../fixtures/research/vyos.json) | 128 | 0 | 137 |
 
 ## ios
 
@@ -1058,6 +1058,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-ethernet-wan-efp-pseudowire | ethernet-wan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/m-implement-point-to-point-layer-2-services.html) |
 | iosxr-ethernet-services-ipv4-ethertype | mac-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html) |
 | iosxr-ethernet-services-ingress | mac-acls | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-protocol-and-interface-integration-overview/ipv4-and-ipv6-acls-in-layer-2.html) |
+| iosxr-efp-zero-index | qinq-and-evc | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html) |
 
 ## eos
 
@@ -1515,7 +1516,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ethernet-ipv4 | ethernet-ipv4 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-vlan-subinterface | vlan-subinterface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
 | vyos-bond-lacp | bond-lacp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
-| vyos-bridge-vlan-aware | bridge-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
+| vyos-bridge-vlan-aware | bridge-vlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/) |
 | vyos-vrf-interface | vrf-interface | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vrf/) |
 | vyos-static-route | static-route | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/static.html) |
 | vyos-ospf | ospf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/ospf.html) |
@@ -1540,7 +1541,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-lldp | lldp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/lldp.html) |
 | vyos-syslog | syslog | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/syslog.html) |
 | vyos-policy-route | policy-routing | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/policy/route.html) |
-| vyos-bridge-vlan-tagged | bridge-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-bridge-vlan-tagged | bridge-vlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-macsec-mka-replay-window | macsec-mka-replay-window | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) |
 | vyos-prefix-v4-exact | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
 | vyos-prefix-v4-range | prefix-list | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/policy/prefix-list.html) |
@@ -1619,10 +1620,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-routed-ethernet-mtu | routed-ethernet | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-more-qinq-vif-s | qinq-and-evc | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-more-bond-active-backup | port-aggregation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html) |
-| vyos-more-bridge-native-vlan | trunk-vlans | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-more-bridge-root-guard | stp-edge-protection | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-more-bridge-isolated-member | bridging-and-fdb | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-more-bridge-vlan-svi | svi-and-irb | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-native-vlan | trunk-vlans | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-root-guard | stp-edge-protection | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-isolated-member | bridging-and-fdb | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-more-bridge-vlan-svi | svi-and-irb | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-more-ipv6-source-validation | reverse-path-validation | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-more-nat64-source-prefix | nat64-and-nptv6 | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat64.html) |
 | vyos-more-source-pool | nat44 | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/nat/nat44.html) |
@@ -1653,12 +1654,12 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-node-exporter | telemetry | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-icmp-module | active-probes | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
 | vyos-more-timer-entry | event-automation | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/task-scheduler.html) |
-| vyos-phase3-vlan-aware-bridge-trunk | vlan-database | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-phase3-vlan-aware-bridge-qinq | qinq-and-evc | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-phase3-access-port-native-vlan | access-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-phase3-access-port-tagged-vif | access-vlan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-phase3-stp-basic-bridge | stp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
-| vyos-phase3-stp-timers | stp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-vlan-aware-bridge-trunk | vlan-database | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-vlan-aware-bridge-qinq | qinq-and-evc | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-access-port-native-vlan | access-vlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-access-port-tagged-vif | access-vlan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-stp-basic-bridge | stp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
+| vyos-phase3-stp-timers | stp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/bridge.html) |
 | vyos-phase3-radius-server-transport | radius | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/login.html) |
 | vyos-phase3-span-ingress-mirror | span-and-erspan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-span-egress-mirror | span-and-erspan | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
@@ -1678,7 +1679,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-bmp-ipv6-unicast-local-rib | bgp-monitoring | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-sflow-dual-stack-export | sflow | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/sflow.html) |
 | vyos-sflow-ingress-egress-drop-monitor | sflow | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/sflow.html) |
-| vyos-anycast-gateway-pseudo-ethernet | anycast-gateway | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html) |
+| vyos-anycast-gateway-pseudo-ethernet | anycast-gateway | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/pseudo-ethernet.html) |
 | vyos-evpn-multihoming-uplink-tracking | evpn-multihoming | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-config-tree-retain-commit-history | vyos-configuration-tree | Typed | [Source](https://docs.vyos.io/en/rolling/cli.html) |
 | vyos-resource-conntrack-capacity | device-resource-behavior | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |

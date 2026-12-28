@@ -89,3 +89,37 @@ name, routed-port uRPF and explicit LDP activation) and
 `campaign-link-storm` (compact tracking readback and Ethernet storm limits).
 Each starts a separate guest. The [three results](../../../fixtures/captures/eos/link/)
 retain the initial failures and identify exactly what changed.
+
+## Separate access-services readback set
+
+Use `bash lab/eos/run.sh campaign-access` for the fixed `eos-access-v1` plan.
+It tests global sFlow configuration, a MAC ACL and ingress binding on
+Ethernet1, port security on Ethernet2, global 802.1X control, and an
+authenticator configuration on Ethernet3. Ethernet2 and Ethernet3 are internal
+veths created only for this mode; the guest remains `--network none`.
+
+The sFlow destination is an unreachable RFC 5737 address, so the case checks
+configuration only. The MAC ACL permits any MAC pair. Port security is set to
+a maximum of two learned addresses without choosing a violation action. The
+802.1X case has no RADIUS or supplicant; `port-control auto` may leave the
+isolated interface unauthorized. No packet filtering, MAC learning,
+authentication, or telemetry transmission is tested.
+
+Sources and per-case limitations are recorded in
+[access-v1.json](access-v1.json). Run the offline campaign tests with the following command.
+
+```sh
+.venv/bin/python -m pytest -q tests/opennv/test_eos_access_campaign.py
+```
+
+The runner writes an allowlisted report under
+`~/Library/Caches/opennv-rosetta/eos/captures/campaign/`. Validate it using
+`python3 lab/eos/campaign/validate_report.py REPORT_PATH`.
+
+[Access trial 1](../../../fixtures/captures/eos/access/trial-1.json) on
+4.35.8M matched all four global sFlow settings, the Ethernet1 MAC ACL
+and its binding, and global 802.1X enablement. The Ethernet2 port security
+and Ethernet3 authenticator cases each omitted the explicit access mode
+line. The [observed replay](../../../tests/opennv/test_eos_access_evidence.py)
+requires that exact difference. Effective mode, enforcement, authorization
+and sample delivery need separate verification.

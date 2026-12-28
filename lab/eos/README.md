@@ -40,11 +40,14 @@ lab/eos/run.sh start
 lab/eos/run.sh routing
 lab/eos/run.sh peer
 lab/eos/run.sh campaign
+lab/eos/run.sh campaign-access
 lab/eos/run.sh status
 lab/eos/run.sh cleanup
 ```
 
 `verify` reads the local archive and checksum only. `load` imports the archive into Docker with a 20 minute deadline. `start`, `routing`, `campaign` and `peer` refuse any existing container named `opennv-rosetta-lab`, verify that the imported image reports ARM64 architecture, record the created container ID outside the repository, start cEOS with a private cgroup2 mount, and wait up to six minutes for the CLI. `start` runs the baseline synthetic configuration. `routing` runs the veth-backed configuration readback only. `peer` runs that same configuration stage, then sets up the peer namespace and performs the BGP exchange/withdrawal check before cleanup. The [configuration campaign](campaign/) runs a separate set of CLI checks. Private session logs and generated results stay in the external cache. Reviewed synthetic evidence is copied into fixtures. The container is automatically removed by verified ID on success, command errors, timeouts, and handled signals. `status` and manual `cleanup` require the recorded ID to match both the `lab-eos` ownership label and exact container name.
+
+`campaign-access` runs a separate five-case configuration-readback set for sFlow, a MAC ACL with an Ethernet1 ingress binding, Ethernet2 port security, and global plus Ethernet3 802.1X authenticator settings. It adds Ethernet2 and Ethernet3 as internal veths inside the already isolated guest. The campaign has no host uplink, collector, RADIUS service, supplicant, or traffic peer. See the [access campaign notes](campaign/access-v1.json) for per-case source and scope. To run it after the guest slot is available, use `bash lab/eos/run.sh campaign-access`; a sanitized report is written under `~/Library/Caches/opennv-rosetta/eos/captures/campaign/` and can be checked with `python3 lab/eos/campaign/validate_report.py REPORT_PATH`.
 
 For a peer trial, verify the local archive and checksum, import the image if it is not already present, then run:
 

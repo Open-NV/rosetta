@@ -1,0 +1,40 @@
+# Record an explicit parser rejection only after the original prompt returns.
+# A generic error, privilege change or timeout invalidates the run.
+proc ethernet_optional {command prompt key} {
+    global sent_commands terms_prompt_pattern command_timeout_seconds timeout
+    global ethernet_result
+    set_stage_timeout "Ethernet command" $command_timeout_seconds $key
+    set result confirmed
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { exit 2 }
+        -nocase -re {(% invalid input|% incomplete command|% ambiguous command|unknown command)} {
+            if {$result ne "confirmed"} { exit 1 }
+            set result rejected
+            exp_continue -continue_timer
+        }
+        -nocase -re {(% error|% authorization|% not authorized|% failed|% permission)} {
+            puts stderr "C8000V stage: unexpected failure in Ethernet trial"
+            exit 1
+        }
+        -re $prompt { }
+        timeout { puts stderr "C8000V stage: missing prompt after $key"; exit 124 }
+        eof { qemu_failure "Ethernet command" }
+    }
+    set ethernet_result($key) $result
+    if {$result eq "confirmed"} { lappend sent_commands $command }
+    puts stderr "C8000V stage: $key $result"
+}
+
+proc ethernet_complete {} {
+    global ethernet_result mpls_seen mpls_lines mpls_end_seen mpls_banner
+    if {!$mpls_end_seen || $mpls_banner ne ""} { mpls_mismatch "incomplete-response" }
+    if {($ethernet_result(ldp) eq "confirmed") != $mpls_seen(routerid)} {
+        mpls_mismatch "router-id-result"
+    }
+    set mpls_lines [list "hostname ROSETTA-C8000V"]
+    if {$mpls_seen(routerid)} { lappend mpls_lines "mpls ldp router-id Loopback102" }
+    foreach port {Loopback102 GigabitEthernet1} {
+        lappend mpls_lines "interface $port" {*}$::mpls_children($port)
+    }
+}

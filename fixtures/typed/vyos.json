@@ -1822,6 +1822,641 @@
     }
   },
   {
+    "id": "brstp-hello-time-1",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 hello-time 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "hello-time": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-hello-time-2",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 hello-time 2\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "hello-time": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-hello-time-10",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 hello-time 10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "hello-time": 10
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-forwarding-delay-0",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 forwarding-delay 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "forwarding-delay": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-forwarding-delay-15",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 forwarding-delay 15\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "forwarding-delay": 15
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-forwarding-delay-200",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 forwarding-delay 200\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "forwarding-delay": 200
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-max-age-1",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 max-age 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "max-age": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-max-age-20",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 max-age 20\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "max-age": 20
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-max-age-40",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 max-age 40\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "max-age": 40
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-priority-0",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 priority 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "priority": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-priority-4096",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 priority 4096\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "priority": 4096
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brstp-priority-61440",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 priority 61440\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "priority": 61440
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brguard-bpdu-guard",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 member interface eth2 bpdu-guard\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "bpdu-guard": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brguard-root-guard",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 member interface eth2 root-guard\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "root-guard": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-isolated",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 member interface eth2 isolated\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "isolated": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "bridge-disable-learning",
+    "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 member interface eth2 disable-learning\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "stp": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "disable-learning": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-1-ipv4",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 1 address 192.0.2.1/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 1,
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-1-ipv6",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 1 address 2001:db8:1::1/64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 1,
+                      "vif-address": [
+                        "2001:db8:1::1/64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-101-ipv4",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 101 address 192.0.2.1/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 101,
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-101-ipv6",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 101 address 2001:db8:1::1/64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 101,
+                      "vif-address": [
+                        "2001:db8:1::1/64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-4094-ipv4",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 4094 address 192.0.2.1/24\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 4094,
+                      "vif-address": [
+                        "192.0.2.1/24"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brvif-4094-ipv6",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 vif 4094 address 2001:db8:1::1/64\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-vif": [
+                    {
+                      "vlan-id": 4094,
+                      "vif-address": [
+                        "2001:db8:1::1/64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brtrunk-1",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 member interface eth2 allowed-vlan 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "allowed-vlan": [
+                        "1"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brtrunk-1-4094",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 member interface eth2 allowed-vlan 1-4094\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "allowed-vlan": [
+                        "1-4094"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "brtrunk-20-30-40-4094",
+    "native": "set interfaces bridge br12 enable-vlan\nset interfaces bridge br12 member interface eth2 allowed-vlan 20-30\nset interfaces bridge br12 member interface eth2 allowed-vlan 40\nset interfaces bridge br12 member interface eth2 allowed-vlan 4094\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "br12",
+              "config": {
+                "name": "br12",
+                "vyos-bridge": {
+                  "enable-vlan": true,
+                  "bridge-member": [
+                    {
+                      "interface": "eth2",
+                      "allowed-vlan": [
+                        "20-30",
+                        "40",
+                        "4094"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "macacl-input-source",
     "native": "set firewall bridge input filter default-action accept\nset firewall bridge input filter rule 20 action drop\nset firewall bridge input filter rule 20 source mac-address 02:00:00:00:00:80\n",
     "expected": {

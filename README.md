@@ -25,6 +25,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Source audit](docs/source-audit.md) lists the documentation behind each research and hardware fixture.
 - [Offline fixture coverage](inventory/coverage.md) lists typed vectors and individual documentation examples, including cases that still require a translator.
+- [Features with separate configuration or operational interfaces](docs/non-native-coverage.md) explains open questions about diagnostics, host files and product-specific features.
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
@@ -33,6 +34,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Ethernet MAC ACLs](docs/mac-acl.md) covers ordered rules and ingress bindings, including IOS XR Ethernet services.
 - [802.1X and MAB](docs/dot1x.md) covers global enablement and supported authenticator settings.
 - [IOS XR Ethernet services](docs/xr-ethernet-services.md) covers EFPs, symmetric tag removal, bridge domains and Ethernet pseudowires.
+- [VyOS bridges and anycast](docs/vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
 - [Port security](docs/port-security.md) covers limits, learning and violation actions.
 - [sFlow](docs/sflow.md) covers collectors, sampling and export settings on six profiles.

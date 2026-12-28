@@ -52,6 +52,7 @@ from . import (
     urpf,
     voice,
     vyos_bonding,
+    vyos_bridge,
     vyos_macsec,
     xr_bundle,
     xr_gateway,
@@ -408,6 +409,19 @@ def _vyos(system, interfaces, vlans, routing):
         elif "vyos-macsec" in cfg:
             base = f"set interfaces macsec {name}"
             lines.extend(vyos_macsec.render(base, cfg["vyos-macsec"]))
+        elif "vyos-anycast" in cfg:
+            base = f"set interfaces pseudo-ethernet {name}"
+            gateway = cfg["vyos-anycast"]
+            lines.extend(
+                [
+                    f"{base} source-interface {gateway['source-interface']}",
+                    f"{base} mac {gateway['mac']}",
+                    f"{base} anycast-gateway",
+                ]
+            )
+        elif "vyos-bridge" in cfg:
+            base = f"set interfaces bridge {name}"
+            lines.extend(vyos_bridge.render(base, cfg["vyos-bridge"]))
         elif "vyos-bonding" in cfg:
             if not re.fullmatch(r"bond[0-9]+", name):
                 raise ConfigError("Invalid VyOS bond name")
@@ -737,6 +751,10 @@ def translate(platform, candidate):
         raise ConfigError("VyOS discovery and local proxy ARP require their source profile")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
+    if platform != "vyos" and any(
+        {"vyos-bridge", "vyos-anycast"}.intersection(row["config"]) for row in args[1]
+    ):
+        raise ConfigError("VyOS bridge configuration requires a VyOS renderer")
     if platform != "vyos" and any("vyos-bonding" in row["config"] for row in args[1]):
         raise ConfigError("VyOS bonding requires the VyOS target")
     if any(proc["profile"] != platform for proc in args[3].get("eigrp-process", [])):

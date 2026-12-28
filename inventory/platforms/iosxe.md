@@ -203,7 +203,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | MPLS forwarding | P | — | [Path](../schema/search.md#match-iosxe-mpls-forwarding) | [Strict 1](../../fixtures/research/iosxe.json#L801) | Label range, MTU, TTL, explicit/implicit null and forwarding state |
-| LDP | V | — | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
+| LDP | V | [local-rejection 524](#source-524) | [Path](../schema/search.md#match-iosxe-ldp) | [Strict 1](../../fixtures/research/iosxe.json#L808) | Router ID, discovery, sessions, targeted peers, sync, label policy and timers |
 | RSVP-TE | P | — | [Path](../schema/search.md#match-iosxe-rsvp-te) | [Inspect 1](../../fixtures/research/iosxe.json#L815) | Affinity, FRR, tunnel paths, bandwidth, preemption, admission and priorities |
 | L2VPN | P | — | [Path](../schema/search.md#match-iosxe-l2vpn) | [Inspect 1](../../fixtures/research/iosxe.json#L822) | xconnect, pseudowire class, control word, redundancy and VPWS |
 | VPLS | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L829) | VFI, autodiscovery, split horizon, mesh and bridge-domain signaling |
@@ -410,3 +410,9 @@ Stopped at the fresh-guest setup guard. No RIP configuration or readback was con
 **local-readback** · [Catalyst 8000V 17.18.5 trial 7](../../fixtures/captures/iosxe/c8000v-trial-7/result.json)
 
 All 25 inputs confirmed. Nineteen selected lines matched including version 2, exact IPv4 filters, passive settings and two isolated Ethernet addresses. RIPng, interface enablement, forwarding and exchange remain open.
+
+### Source 524
+
+**local-rejection** · [Catalyst 8000V 17.18.5 trial 8](../../fixtures/captures/iosxe/c8000v-trial-8/result.json)
+
+The guest confirmed the loopback commands then rejected mpls ldp router-id Loopback102. No running-config readback. The subsequent Ethernet interface and uRPF commands were never reached.

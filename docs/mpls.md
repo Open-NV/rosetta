@@ -30,3 +30,9 @@ The fixtures use documentation-only values. Validate release, hardware forwardin
 - IOS XR also supports a distinct OSPF [traffic engineering router identifier](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html). The model stores that separately from OSPF's own router ID and the LDP router ID.
 
 Before using these candidates, check source interface availability, IGP reachability, peer discovery and session status, label bindings, forwarding entries, encapsulation MTU, TTL behavior and convergence under link loss. The stored guest observations do not qualify an MPLS data plane.
+
+[Autonomous XE 17.18.5 trial 8](../fixtures/captures/iosxe/c8000v-trial-8/result.json)
+rejected the explicit LDP router ID after the loopback configuration. It
+stopped before the interface MPLS command. The result applies to that
+guest state and command sequence. The rejection alone cannot establish
+whether a license, prerequisite, platform difference or syntax caused it.

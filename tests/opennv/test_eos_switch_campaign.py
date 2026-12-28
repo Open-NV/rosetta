@@ -168,7 +168,8 @@ def test_all_switch_commands_have_a_full_typed_projection_and_private_port():
 
     runner = (Path(__file__).parents[2] / "lab/eos/run.sh").read_text()
     assert "ROSETTA_EOS_SWITCH=1" in runner
-    port_scope = re.search(r"for n in ([0-9 ]+); do", runner)
+    switch_section = runner.split("${ROSETTA_EOS_SWITCH:-0}", 1)[1].split("\nfi", 1)[0]
+    port_scope = re.search(r"for n in ([0-9 ]+); do", switch_section)
     assert port_scope
     available = set(port_scope[1].split())
     consumed = set()

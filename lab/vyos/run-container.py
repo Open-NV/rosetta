@@ -34,6 +34,7 @@ def main() -> int:
         "nat44",
         "gre",
         "failover",
+        "access",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = phase if phase in {"macsec", "nat44", "gre", "failover"} else None
@@ -51,6 +52,7 @@ def main() -> int:
             "wan",
             "links",
             "bond",
+            "access",
         }
         else None
     )
@@ -99,6 +101,8 @@ def main() -> int:
             candidate = (
                 Path(__file__).parent / "bond/candidate.set"
                 if config_phase == "bond"
+                else Path(__file__).parent / "access/candidate.set"
+                if config_phase == "access"
                 else Path(__file__).resolve().parents[2]
                 / "fixtures/captures/vyos"
                 / config_phase

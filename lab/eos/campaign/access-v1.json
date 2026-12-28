@@ -1,0 +1,99 @@
+{
+  "case_set_id": "eos-access-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "sflow destination 192.0.2.200",
+    "mac access-list LAB-ACCESS",
+    "switchport port-security mac-address maximum 2",
+    "dot1x system-auth-control",
+    "dot1x pae authenticator",
+    "dot1x port-control auto"
+  ],
+  "cases": [
+    {
+      "id": "sflow-global",
+      "source": "https://www.arista.com/en/um-eos/eos-sflow",
+      "assumption": "cEOS/EOS configuration readback only. The RFC 5737 collector address is not reachable from the network-none guest. Global sFlow sampling behavior and dataplane support require separate hardware validation.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "sflow destination 192.0.2.200", "mode": "global"},
+        {"command": "sflow polling-interval 30", "mode": "global"},
+        {"command": "sflow sample 4096", "mode": "global"},
+        {"command": "sflow run", "mode": "global"}
+      ],
+      "expected": [
+        "sflow destination 192.0.2.200",
+        "sflow polling-interval 30",
+        "sflow sample 4096",
+        "sflow run"
+      ]
+    },
+    {
+      "id": "mac-acl-ethernet1",
+      "source": "https://www.arista.com/en/um-eos/eos-acls-and-route-maps",
+      "assumption": "Synthetic permit-any MAC ACL definition and ingress binding on the guest-only Ethernet1 veth. No external interface or packet policy is involved. ACL resource availability varies by EOS platform and TCAM profile.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "mac access-list LAB-ACCESS", "mode": "mac-acl"},
+        {"command": "10 permit any any", "mode": "mac-acl"},
+        {"command": "exit", "mode": "global"},
+        {"command": "interface Ethernet1", "mode": "interface"},
+        {"command": "mac access-group LAB-ACCESS in", "mode": "interface"}
+      ],
+      "expected": [
+        "mac access-list LAB-ACCESS",
+        "   10 permit any any",
+        "interface Ethernet1",
+        "   mac access-group LAB-ACCESS in"
+      ]
+    },
+    {
+      "id": "port-security-ethernet2",
+      "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
+      "assumption": "Synthetic access-port security config on guest-only Ethernet2. Maximum is set to two learned MAC addresses; no violation mode or static MAC is configured. The CLI test does not exercise learning, enforcement, or errdisable behavior.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "interface Ethernet2", "mode": "interface"},
+        {"command": "switchport mode access", "mode": "interface"},
+        {"command": "switchport port-security", "mode": "interface"},
+        {"command": "switchport port-security mac-address maximum 2", "mode": "interface"}
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   switchport mode access",
+        "   switchport port-security",
+        "   switchport port-security mac-address maximum 2"
+      ]
+    },
+    {
+      "id": "dot1x-global",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Enables only global 802.1X system control in a fresh, isolated cEOS guest. No AAA server, RADIUS address, secret, supplicant, or interface policy is configured in this case.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dot1x system-auth-control", "mode": "global"}
+      ],
+      "expected": ["dot1x system-auth-control"]
+    },
+    {
+      "id": "dot1x-authenticator-ethernet3",
+      "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
+      "assumption": "Ethernet3 is an internal veth in the network-none guest. This case repeats global system control as a prerequisite and configures an access port with PAE authenticator and port-control auto. No supplicant or RADIUS server exists, so this proves configuration readback only and may leave the isolated port unauthorized. Never reuse this fragment on a live access port without AAA and client-policy review.",
+      "steps": [
+        {"command": "configure", "mode": "global"},
+        {"command": "dot1x system-auth-control", "mode": "global"},
+        {"command": "interface Ethernet3", "mode": "interface"},
+        {"command": "switchport mode access", "mode": "interface"},
+        {"command": "dot1x pae authenticator", "mode": "interface"},
+        {"command": "dot1x port-control auto", "mode": "interface"}
+      ],
+      "expected": [
+        "dot1x system-auth-control",
+        "interface Ethernet3",
+        "   switchport mode access",
+        "   dot1x pae authenticator",
+        "   dot1x port-control auto"
+      ]
+    }
+  ]
+}

@@ -26,3 +26,5 @@ interworking remain outside this subset. Recheck parent port capabilities,
 overlaps with external configuration and hardware scale. The
 [tests](../tests/opennv/test_xr_services.py) exercise modeled intent. A
 matching configuration still requires live verification on the target line card.
+
+The [ASR 9000 Ethernet guide](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html) also shows subinterface index `.0`. The `iosxr-efp-zero-index` regression keeps index zero distinct from VLAN zero, which this subset rejects.

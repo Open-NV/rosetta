@@ -1,0 +1,196 @@
+"""VyOS Ethernet bridge membership, port policy and VLAN-aware forwarding."""
+
+from __future__ import annotations
+
+import re
+
+from .model import ConfigError, ip
+
+NAME = re.compile(r"br(?:0|[1-9][0-9]{0,4})")
+PORT = re.compile(r"(?:eth|bond)(?:0|[1-9][0-9]{0,4})(?:\.([1-9][0-9]{0,3}))?")
+FLAGS = ("enable-vlan", "stp")
+TIMERS = ("priority", "hello-time", "forwarding-delay", "max-age")
+PORT_FLAGS = ("isolated", "bpdu-guard", "root-guard", "disable-learning")
+PORT_INTS = ("native-vlan", "cost", "priority")
+
+
+def require(ok):
+    if not ok:
+        raise ConfigError("Invalid or conflicting VyOS bridge configuration")
+
+
+def number(value):
+    require(re.fullmatch(r"0|[1-9][0-9]{0,4}", value))
+    return int(value)
+
+
+def add(obj, key, value):
+    require(key not in obj)
+    obj[key] = value
+
+
+def inventory(statements):
+    """Retain the existing model for standalone IGMP snooping fragments."""
+    pure, extended = set(), set()
+    for row in statements:
+        words = row.fields
+        if words[:3] != ("set", "interfaces", "bridge") or len(words) < 4:
+            continue
+        name, tail = words[3], words[4:]
+        if tail == ("igmp", "snooping"):
+            pure.add(name)
+        elif not (len(tail) == 3 and tail[:2] == ("member", "interface")):
+            extended.add(name)
+    return pure - extended
+
+
+def consume(cfg, tail):
+    require(NAME.fullmatch(cfg["name"]))
+    bridge = cfg.setdefault("vyos-bridge", {})
+    match tail:
+        case [flag] if flag in FLAGS:
+            add(bridge, flag, True)
+        case [field, value] if field in TIMERS:
+            add(bridge, field, number(value))
+        case ["protocol", value]:
+            add(bridge, "protocol", value)
+        case ["igmp", ("snooping" | "querier") as key]:
+            add(bridge, "igmp-" + key, True)
+        case ["vif", vlan, "address", address]:
+            require("/" in address)
+            vid = number(vlan)
+            vifs = bridge.setdefault("bridge-vif", [])
+            row = next((v for v in vifs if v["vlan-id"] == vid), None)
+            if row is None:
+                row = {"vlan-id": vid, "vif-address": []}
+                vifs.append(row)
+            row["vif-address"].append(ip(address, "interface"))
+        case ["member", "interface", name, *params]:
+            ports = bridge.setdefault("bridge-member", [])
+            port = next((member for member in ports if member["interface"] == name), None)
+            if port is None:
+                port = {"interface": name}
+                ports.append(port)
+            match params:
+                case []:
+                    add(port, "explicit-member", True)
+                case [flag] if flag in PORT_FLAGS:
+                    add(port, flag, True)
+                case [field, value] if field in PORT_INTS:
+                    add(port, field, number(value))
+                case ["allowed-vlan", value]:
+                    port.setdefault("allowed-vlan", []).append(value)
+                case _:
+                    require(False)
+        case _:
+            return False
+    return True
+
+
+def check_ranges(ranges):
+    intervals = []
+    for token in ranges:
+        require(re.fullmatch(r"[1-9][0-9]{0,3}(?:-[1-9][0-9]{0,3})?", token))
+        lo, sep, hi = token.partition("-")
+        low, high = int(lo), int(hi or lo)
+        require(high <= 4094 and (not sep or low < high))
+        intervals.append((low, high))
+    previous = 0
+    for low, high in sorted(intervals):
+        require(low > previous)
+        previous = high
+
+
+def validate_interfaces(rows, multicast):
+    cfgs = {row["name"]: row["config"] for row in rows}
+    occupied = {
+        port["interface"]
+        for cfg in cfgs.values()
+        for port in cfg.get("vyos-bonding", {}).get("bond-member", [])
+    }
+    for group in multicast.get("snooping-bridge", []):
+        if "vyos-bridge" in cfgs.get(group["name"], {}):
+            require(False)
+        occupied.update(group.get("member-interface", []))
+    parents = set()
+    for name, cfg in cfgs.items():
+        if gateway := cfg.get("vyos-anycast"):
+            require(re.fullmatch(r"peth(?:0|[1-9][0-9]{0,4})", name))
+            require(
+                not set(cfg)
+                - {"name", "description", "mtu", "vrf", "enabled", "address", "vyos-anycast"}
+            )
+            require(gateway["anycast-gateway"] is True and cfg.get("address"))
+            mac = gateway["mac"]
+            require(int(mac[:2], 16) % 2 == 0 and mac != "00:00:00:00:00:00")
+            source = gateway["source-interface"]
+            require(source not in parents)
+            parents.add(source)
+            parent, sep, vid = source.partition(".")
+            parent_cfg = cfgs.get(parent, {})
+            require("vyos-bridge" in parent_cfg)
+            if sep:
+                require(1 <= number(vid) <= 4094 and parent_cfg["vyos-bridge"].get("enable-vlan"))
+            require(not set(parent_cfg.get("address", [])).intersection(cfg["address"]))
+        if "vyos-bridge" not in cfg:
+            continue
+        require(
+            NAME.fullmatch(name)
+            and not set(cfg)
+            - {"name", "vyos-bridge", "description", "address", "enabled", "mtu", "vrf"}
+        )
+        bridge = cfg["vyos-bridge"]
+        require(bridge or set(cfg) - {"name", "vyos-bridge"})
+        require(all(bridge.get(k, True) is True for k in (*FLAGS, "igmp-snooping", "igmp-querier")))
+        require(not set(TIMERS).intersection(bridge) or bridge.get("stp"))
+        require(bridge.get("priority", 0) % 4096 == 0)
+        for port in bridge.get("bridge-member", []):
+            member = port["interface"]
+            match = PORT.fullmatch(member)
+            require(match and (match[1] is None or int(match[1]) <= 4094))
+            require(
+                member not in occupied and not {"address", "vrf"}.intersection(cfgs.get(member, {}))
+            )
+            occupied.add(member)
+            require(
+                len(port) > 1
+                and all(port.get(k, True) is True for k in (*PORT_FLAGS, "explicit-member"))
+            )
+            require(
+                not {"native-vlan", "allowed-vlan"}.intersection(port) or bridge.get("enable-vlan")
+            )
+            require(
+                not {"bpdu-guard", "root-guard", "priority", "cost"}.intersection(port)
+                or bridge.get("stp")
+            )
+            require(not (port.get("bpdu-guard") and port.get("root-guard")))
+            check_ranges(port.get("allowed-vlan", []))
+        for vif in bridge.get("bridge-vif", []):
+            require(bridge.get("enable-vlan"))
+            for address in vif["vif-address"]:
+                require("/" in address and ip(address, "interface") == address)
+
+
+def render(base, bridge):
+    output = []
+    for field in (*FLAGS, *TIMERS, "protocol"):
+        if field in bridge:
+            output.append(f"{base} {field}" + ("" if field in FLAGS else f" {bridge[field]}"))
+    for field in ("snooping", "querier"):
+        if bridge.get("igmp-" + field):
+            output.append(f"{base} igmp {field}")
+    for port in bridge.get("bridge-member", []):
+        prefix = f"{base} member interface {port['interface']}"
+        if port.get("explicit-member"):
+            output.append(prefix)
+        for field in (*PORT_FLAGS, *PORT_INTS):
+            if field in port:
+                output.append(
+                    f"{prefix} {field}" + ("" if field in PORT_FLAGS else f" {port[field]}")
+                )
+        output.extend(f"{prefix} allowed-vlan {value}" for value in port.get("allowed-vlan", []))
+    for vif in bridge.get("bridge-vif", []):
+        output.extend(
+            f"{base} vif {vif['vlan-id']} address {value}" for value in vif["vif-address"]
+        )
+    return output

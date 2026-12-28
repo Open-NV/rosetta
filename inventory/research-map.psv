@@ -1664,3 +1664,4 @@ iosxe-mab-global-and-access|802.1X and MAB
 iosxe-auth-mab-dot1x-order|802.1X and MAB
 nxos-dot1x-feature-multi-auth|802.1X and MAB
 eos-dot1x-authenticator-edge|802.1X and MAB
+iosxr-efp-zero-index|QinQ and EVC

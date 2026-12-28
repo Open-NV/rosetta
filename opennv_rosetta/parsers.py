@@ -49,6 +49,7 @@ from . import (
     urpf,
     voice,
     vyos_bonding,
+    vyos_bridge,
     vyos_macsec,
     xr_bundle,
     xr_gateway,
@@ -1066,7 +1067,9 @@ class Projection:
             case (
                 "set",
                 "interfaces",
-                ("ethernet" | "loopback" | "macsec" | "bonding") as kind,
+                (
+                    "ethernet" | "loopback" | "macsec" | "bonding" | "bridge" | "pseudo-ethernet"
+                ) as kind,
                 name,
                 *tail,
             ):
@@ -1079,6 +1082,16 @@ class Projection:
                     and not re.fullmatch(r"bond[0-9]+", name)
                 ):
                     return False
+                if kind == "pseudo-ethernet":
+                    settings = self.interface(name).setdefault("vyos-anycast", {})
+                    if tail == ["anycast-gateway"]:
+                        vyos_bridge.add(settings, "anycast-gateway", True)
+                        return True
+                    if len(tail) == 2 and tail[0] in {"source-interface", "mac"}:
+                        vyos_bridge.add(settings, tail[0], tail[1])
+                        return True
+                if kind == "bridge" and vyos_bridge.consume(self.interface(name), tail):
+                    return True
                 if kind == "bonding" and vyos_bonding.consume(name, tail, self.interface(name)):
                     return True
                 if kind == "macsec":
@@ -1323,7 +1336,17 @@ def parse(platform, text):
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
+    snooping_only = vyos_bridge.inventory(statements) if platform == "vyos" else set()
     for index, stmt in enumerate(statements):
+        if (
+            platform == "vyos"
+            and stmt.fields[:3] == ("set", "interfaces", "bridge")
+            and len(stmt.fields) >= 4
+            and stmt.fields[3] not in snooping_only
+        ):
+            if not project.vyos(stmt):
+                raise ConfigError(f"Unsupported VyOS bridge line {stmt.index}")
+            continue
         if any(extension.consume(stmt) for extension in extensions.values()):
             continue
         if project.eos_chassis_config.consume(stmt):

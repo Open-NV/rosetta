@@ -2215,6 +2215,42 @@ module opennv-rosetta {
             leaf profile { type cli-profile; mandatory true; }
             leaf side { type enumeration { enum inside; enum outside; } mandatory true; }
           }
+          container vyos-anycast {
+            presence "A pseudo-Ethernet gateway on a VyOS bridge or bridge VIF.";
+            leaf source-interface { type string; mandatory true; }
+            leaf mac { type string { pattern "([0-9a-f]{2}:){5}[0-9a-f]{2}"; } mandatory true; }
+            leaf anycast-gateway { type boolean; mandatory true; }
+          }
+          container vyos-bridge {
+            presence "VyOS software bridge.";
+            leaf enable-vlan { type boolean; }
+            leaf protocol { type enumeration { enum "802.1ad"; enum "802.1q"; } }
+            leaf stp { type boolean; }
+            leaf priority { type uint16; }
+            leaf hello-time { type uint8 {range "1..10";} units seconds; }
+            leaf forwarding-delay { type uint8 {range "0..200";} units seconds; }
+            leaf max-age { type uint8 {range "1..40";} units seconds; }
+            leaf igmp-snooping { type boolean; }
+            leaf igmp-querier { type boolean; }
+            list bridge-member {
+              key "interface";
+              leaf interface { type string; }
+              leaf explicit-member { type boolean; }
+              leaf native-vlan { type uint16 {range "1..4094";} }
+              leaf-list allowed-vlan { type string; ordered-by user; }
+              leaf isolated { type boolean; }
+              leaf bpdu-guard { type boolean; }
+              leaf root-guard { type boolean; }
+              leaf disable-learning { type boolean; }
+              leaf cost { type uint16 {range "1..65535";} }
+              leaf priority { type uint8 {range "0..63";} }
+            }
+            list bridge-vif {
+              key "vlan-id";
+              leaf vlan-id { type uint16 {range "1..4094";} }
+              leaf-list vif-address { type prefix; min-elements 1; ordered-by user; }
+            }
+          }
           container vyos-bonding {
             presence "VyOS bond mode and member configuration.";
             description
