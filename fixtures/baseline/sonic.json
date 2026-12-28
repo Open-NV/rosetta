@@ -6059,6 +6059,241 @@
       }
     }
   },
+  "sonic-mux-active-active": {
+    "native_sha256": "711f8ce0b82e1a5febe45c1d807480b10f768e1f3b80aa5bb3dbeaeaa8171228",
+    "statements": 1,
+    "syntax_sha256": "6094d861cf7c7b7cc51d16c0efb004b2d2f7e63286cc9117b210f8f4917a52a4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "cable": [
+            {
+              "cable-type": "active-active",
+              "interface": "Ethernet4",
+              "server-ipv4": "192.0.2.11/32",
+              "server-ipv6": "2001:db8:500::11/128",
+              "soc-ipv4": "198.51.100.11/32",
+              "state": "auto"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-active-standby": {
+    "native_sha256": "221e7a7db99ba97f0b76526bade63b1d090b7b331037f8f0a65c643fdec155ca",
+    "statements": 2,
+    "syntax_sha256": "85bafd8f3ada0951c9ced57e862b664e3f65940fa808d6ec781b5ae467710c7c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "cable": [
+            {
+              "cable-type": "active-standby",
+              "interface": "Ethernet0",
+              "neighbor-mode": "host-route",
+              "prober-type": "software",
+              "server-ipv4": "192.0.2.10/32",
+              "server-ipv6": "2001:db8:500::10/128",
+              "state": "auto"
+            }
+          ],
+          "link-prober": {
+            "interval-v4": 100,
+            "interval-v6": 1000,
+            "negative-signal-count": 3,
+            "positive-signal-count": 1
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-hardware-prober": {
+    "native_sha256": "820ab148eee769968e52d0f7bc13af213fe50d80836bb33393d9de0f4133bf86",
+    "statements": 1,
+    "syntax_sha256": "bf4b6c1682d9233115e694761015bae73ad3554ddbfb7be58dcddfa474a3babd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "cable": [
+            {
+              "cable-type": "active-active",
+              "interface": "Ethernet8",
+              "prober-type": "hardware",
+              "server-ipv4": "192.0.2.12/32",
+              "server-ipv6": "2001:db8:500::12/128",
+              "soc-ipv4": "198.51.100.12/32",
+              "soc-ipv6": "2001:db8:501::12/128",
+              "state": "auto"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-heartbeat-asymmetric": {
+    "native_sha256": "87e6b2d9c7db70653fdd3b438b90a95f0e71ac4b6e99b7553d94d6995a42491f",
+    "statements": 1,
+    "syntax_sha256": "547d2aef0a6c06517bd3580df1de88f8b0dc6b85ce8ff7993024d12f8f46acb3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "link-prober": {
+            "interval-v4": 300,
+            "interval-v6": 600,
+            "negative-signal-count": 5,
+            "positive-signal-count": 2
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-heartbeat-dual": {
+    "native_sha256": "5967255978d382820f0982c9fed4e8a5bf9863d5f74a7cda3ee2d75d4e76644a",
+    "statements": 1,
+    "syntax_sha256": "2c65944fe3a3c7a23cf31d40e77b6e404def97ce0dc0122d3506c86dacb37635",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "link-prober": {
+            "interval-v4": 100,
+            "interval-v6": 1000,
+            "negative-signal-count": 3,
+            "positive-signal-count": 1
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-loss-reporting": {
+    "native_sha256": "ea6d2b59be0bedea71fbb71448e30a3dea292180ffceaefca1b18f167069ee83",
+    "statements": 1,
+    "syntax_sha256": "889a21e6c832769993988b31f47b8195a302fe31124cf203070380dd8e104377",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "link-prober": {
+            "interval-pck-loss-count-update": 100,
+            "negative-signal-count": 4
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-pair-manual": {
+    "native_sha256": "0c971e311fb05dddefdf74912c6cc0b7b558db9888228388fcc4d8637609b0bf",
+    "statements": 2,
+    "syntax_sha256": "49c9cb1b38be29b6ca3417f44b469f248a5921ab295c7778f192e91bde4ff1ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "cable": [
+            {
+              "interface": "Ethernet12",
+              "server-ipv4": "192.0.2.21/32",
+              "state": "manual"
+            },
+            {
+              "interface": "Ethernet16",
+              "server-ipv4": "192.0.2.22/32",
+              "state": "standby"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-ports": {
+    "native_sha256": "a11c17109c04cf4526fb00120b200627af3c6826477c87db803f196a3955ecb0",
+    "statements": 5,
+    "syntax_sha256": "bac096e1dfb6f9bcf00d489027bc0ee64901fec70a92acbf32b1c8dc1da7579e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "mtu": 1500,
+                "name": "Ethernet24"
+              },
+              "name": "Ethernet24"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "mtu": 1500,
+                "name": "Ethernet28"
+              },
+              "name": "Ethernet28"
+            }
+          ]
+        },
+        "sonic-mux": {
+          "cable": [
+            {
+              "interface": "Ethernet24",
+              "server-ipv4": "192.0.2.27/32",
+              "server-ipv6": "2001:db8:500::27/128",
+              "state": "auto"
+            },
+            {
+              "interface": "Ethernet28",
+              "server-ipv4": "192.0.2.28/32",
+              "server-ipv6": "2001:db8:500::28/128",
+              "state": "auto"
+            }
+          ],
+          "link-prober": {
+            "interval-v4": 100,
+            "interval-v6": 1000,
+            "negative-signal-count": 3,
+            "positive-signal-count": 1
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-tor-source": {
+    "native_sha256": "e5fed4cb9b1093d8e3510116cec128ab2a62e5569e297d8ecd78d7d2e078319a",
+    "statements": 1,
+    "syntax_sha256": "894063b9d13efe5c4712ff474ab4aa24264bf95eb0df7b98c9550e005a7cd6dd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "link-prober": {
+            "src-mac": "ToRMac",
+            "use-well-known-mac": "enabled"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-mux-vlan-source": {
+    "native_sha256": "823e6e0832fb4680b52de8979d420a2d3fdbaf3c02ca8a37cc712eca958215ef",
+    "statements": 1,
+    "syntax_sha256": "70d61c94e444658f327177632b8a74cd04616a85f2f6006e803bc2f6eb97d22f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-mux": {
+          "link-prober": {
+            "src-mac": "VlanMac",
+            "use-well-known-mac": "disabled"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-nat-lifetime": {
     "native_sha256": "2c6737ea223b7159bd65995a765ea1aa3be4ef162d7283bcb6e556ac4311f435",
     "statements": 1,

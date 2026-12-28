@@ -183,3 +183,18 @@ port `9102`. The selected event was a link change. This exercise did not query
 the listener, cause a link transition or verify delivery. The [trial hashes](../../fixtures/captures/vyos/monitoring/trial-1.json)
 and [guest record](../../fixtures/captures/vyos/monitoring/provenance.json)
 identify the inputs and sanitized outputs. The guest was shut down after readback.
+
+## Connection tracking sizes
+
+Run `sh lab/vyos/run.sh conntrack` with the lab idle. The preflight and staged
+input check both require the same [three sizing commands](../../fixtures/captures/vyos/conntrack/candidate.set).
+A fresh signed live ISO must start without an overlapping system conntrack
+configuration. The sanitizer allows only the three selected rows and rejects
+additional connection tracking configuration.
+
+The [December 24 rolling build](../../fixtures/captures/vyos/conntrack/provenance.json)
+returned all [three settings](../../fixtures/captures/vyos/conntrack/running-readback.set)
+after commit. The [trial hashes](../../fixtures/captures/vyos/conntrack/trial-1.json)
+include the candidate and both sanitized outputs. No traffic was sent.
+The readback does not show actual kernel allocation, sustained connections,
+memory pressure or persistence. See [resource controls](../../docs/resource-controls.md).

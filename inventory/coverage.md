@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [172](../fixtures/typed/nxos.json) | [322](../fixtures/research/nxos.json) | 285 | 0 | 142 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [419](../fixtures/research/iosxr.json) | 330 | 51 | 136 |
 | eos | [160](../fixtures/typed/eos.json) | [297](../fixtures/research/eos.json) | 263 | 0 | 151 |
-| sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
+| sonic | [119](../fixtures/typed/sonic.json) | [367](../fixtures/research/sonic.json) | 360 | 0 | 171 |
 | vyos | [147](../fixtures/typed/vyos.json) | [336](../fixtures/research/vyos.json) | 310 | 0 | 161 |
 
 ## ios
@@ -2316,6 +2316,16 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-passwh-complexity-selective | local-users-rbac | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang) |
 | sonic-passwh-disabled | local-users-rbac | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang) |
 | sonic-passwh-expiration-max | local-users-rbac | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang) |
+| sonic-mux-heartbeat-dual | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang) |
+| sonic-mux-heartbeat-asymmetric | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang) |
+| sonic-mux-tor-source | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang) |
+| sonic-mux-vlan-source | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang) |
+| sonic-mux-loss-reporting | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang) |
+| sonic-mux-active-standby | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang) |
+| sonic-mux-active-active | active-probes | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/dualtor/active_active_hld.md) |
+| sonic-mux-hardware-prober | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang) |
+| sonic-mux-pair-manual | active-probes | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang) |
+| sonic-mux-ports | active-probes | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/dualtor/dualtor_active_standby_hld.md) |
 
 ## vyos
 

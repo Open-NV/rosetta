@@ -9,9 +9,20 @@ proc translation_step {line scope index} {
     global terms_prompt_pattern timeout command_timeout_seconds
     set_stage_timeout "NAT64 command" $command_timeout_seconds "step $index"
     set result accepted
+    set echoed 0
+    set stale 0
+    set prior ""
+    if {$index in {3 4 5 7 8 9}} { set prior -if }
+    if {$index in {11 12}} { set prior -ipv6-acl }
     send -- "$line\r"
     expect {
         -nocase -re $terms_prompt_pattern { translation_fail terms }
+        # Require the complete command echo. A redraw of the old prompt
+        # must not finish the command or cause the command to be resent.
+        -exact $line {
+            set echoed 1
+            exp_continue -continue_timer
+        }
         -nocase -re {% invalid input} { set result invalid; exp_continue -continue_timer }
         -nocase -re {% incomplete command} { set result incomplete; exp_continue -continue_timer }
         -nocase -re {% ambiguous command} { set result ambiguous; exp_continue -continue_timer }
@@ -19,9 +30,14 @@ proc translation_step {line scope index} {
             if {$result eq "accepted"} { set result diagnostic }
             exp_continue -continue_timer
         }
-        -re {ROSETTA-C8000V\(config(-if|-ipv6-acl)?\)# *$} {
-            set actual ""
-            if {[info exists expect_out(1,string)]} { set actual $expect_out(1,string) }
+        -re {ROSETTA-C8000V\(config(-if|-ipv6-acl|)\)# *$} {
+            # An optional unmatched capture can keep an earlier prompt's value.
+            # Capture the empty global suffix explicitly on every match.
+            set actual $expect_out(1,string)
+            if {!$echoed} {
+                if {$actual ne $prior || [incr stale] > 2} { translation_fail "echo-$index" }
+                exp_continue -continue_timer
+            }
             if {$actual ne $scope} {
                 if {$actual eq "" && $index in {2 6 10} && $result ne "accepted"} { return $result }
                 translation_fail "mode-$index"
@@ -178,6 +194,8 @@ proc translation_probe {} {
     }
     if {[llength $commands] != 17 || [dict size $keys] != 14} { translation_fail plan }
     checked_command "end" {ROSETTA-C8000V# *$} "start NAT64 preflight"
+    # Keep the prompt and longest sealed command below the terminal width.
+    checked_command "terminal width 160" {ROSETTA-C8000V# *$} "NAT64 serial width"
     lassign [translation_frame pre $keys] before extras
     checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "configure isolated NAT64"
     set outcomes {}

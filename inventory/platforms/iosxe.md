@@ -140,7 +140,7 @@ Example links open the first case in each group. Vector includes independent exp
 | FHRP GLBP | P | — | [Path](../schema/search.md#match-iosxe-fhrp-glbp) | [Vector 3](../../fixtures/typed/iosxe.json#L1487) · [Strict 2](../../fixtures/research/iosxe.json#L409) | Weighting, forwarder preempt, load balancing, timers and tracking |
 | Anycast gateway | P | — | [Path](../schema/search.md#match-iosxe-anycast-gateway) | [Strict 2](../../fixtures/research/iosxe.json#L1158) | VARP, distributed gateway, virtual MAC, local route and peer synchronization |
 | NAT44 | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-nat44) | [Strict 4](../../fixtures/research/iosxe.json#L38) | Static, dynamic pool, PAT, route map, inside/outside, hairpin and overload |
-| NAT64 and NPTv6 | P | [caveat 793](#source-793) · [local-readback 802](#source-802) · [local-mismatch 803](#source-803) · [local-rejection 804](#source-804) · [local-incomplete 816](#source-816) | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Strict 11](../../fixtures/research/iosxe.json#L2390) · [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
+| NAT64 and NPTv6 | P | [caveat 793](#source-793) · [local-readback 802](#source-802) · [local-mismatch 803](#source-803) · [local-rejection 804](#source-804) · [local-incomplete 816](#source-816) · [local-incomplete 824](#source-824) | [Path](../schema/search.md#match-iosxe-nat64-and-nptv6) | [Strict 11](../../fixtures/research/iosxe.json#L2390) · [Inspect 1](../../fixtures/research/iosxe.json#L668) | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | H | — | [Path](../schema/search.md#match-iosxe-carrier-grade-nat) | [Plan 1](../../fixtures/hardware/iosxe.json#L138) | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | V | [local-readback 530](#source-530) | [Path](../schema/search.md#match-iosxe-reverse-path-validation) | [Strict 1](../../fixtures/research/iosxe.json#L654) | Strict/loose, default exception, VRF and asymmetric path tests |
 | ICMP and path discovery | V | [vendor-pass 12](#source-12) · [caveat 13](#source-13) | [Path](../schema/search.md#match-iosxe-icmp-and-path-discovery) | [Vector 6](../../fixtures/typed/iosxe.json#L3704) · [Strict 1](../../fixtures/research/iosxe.json#L661) | Redirects, unreachables, rate limits, fragmentation and PMTUD |
@@ -578,3 +578,9 @@ Standard core is the default. Check NAT licensing and exclude standard distribut
 **local-incomplete** · [Catalyst 8000V 17.18.5 NAT64 trial 2](../../fixtures/captures/iosxe/c8000v-nat64/trial-2.json)
 
 The runner stopped after sending the ACL exit at step 12 due to a mode mismatch. No final readback was produced. The explicit sequence number has no readback evidence from this run.
+
+### Source 824
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 NAT64 trial 3](../../fixtures/captures/iosxe/c8000v-nat64/trial-3.json)
+
+The runner stopped on a non-success indication at the step 9 interface exit. The intended ACL and translation declarations were never sent. No final readback was obtained.

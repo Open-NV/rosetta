@@ -41,6 +41,16 @@ isolates an older assumption about the IPv4 pool command. Rosetta
 retains the original research case `iosxe-nat64-prefix` as an unsupported
 input. Its negative test guards against silently discarding the suffix.
 
+## Local Catalyst results
+
+The [17.18.5 trials](../lab/c8000v/README.md#stateful-nat64-readback) include one
+partial readback and two interrupted numbered-ACL attempts. On the first
+boot 10 new settings matched, including both Ethernet activations, the
+pool, overload rule and static binding. The permit did not match exactly,
+and the separate pool suffix was rejected. Neither later boot supplied a
+final readback. Verify the exact ACL, translation table and traffic before
+drawing conclusions about this policy.
+
 ## Validation boundaries
 
 - [Classic IOS 15M&T](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_nat/configuration/15-mt/nat-15-mt-book.pdf#page=123) and

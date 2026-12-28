@@ -101,4 +101,50 @@ def test_numbered_probe_stopped_on_acl_exit_without_readback():
     assert second["candidate"] == "lab/c8000v/nat64-numbered.cfg"
     assert set(second["input_sha256"]) == set(TRIAL["input_sha256"]) | {second["candidate"]}
     for f, dig in second["input_sha256"].items():
-        assert sha256((ROOT / f).read_bytes()).hexdigest() == dig
+        if f == "lab/c8000v/run-c8000v-nat64.exp":
+            # Console dialogue at e3f80760fa3723ca72f6d376b08083fc96a2c172.
+            assert dig == "ce23d7d34d2b96101b5c4dc981e5f5c3adb144897750590a73aed4cfc96be448"
+        else:
+            assert sha256((ROOT / f).read_bytes()).hexdigest() == dig
+
+
+def test_third_trial_stopped_before_acl_or_translation_declarations():
+    previous = json.loads((BASE / "trial-2.json").read_text())
+    trial = json.loads((BASE / "trial-3.json").read_text())
+    assert (
+        datetime.fromisoformat(previous["finished_utc"])
+        < datetime.fromisoformat(trial["started_utc"])
+        < datetime.fromisoformat(trial["finished_utc"])
+    )
+    for key in (
+        "platform",
+        "image",
+        "image_sha512",
+        "release",
+        "resources",
+        "emulator",
+        "candidate",
+        "variant",
+    ):
+        assert trial[key] == previous[key]
+    assert trial["failure"] == "ambiguous-mode-9"
+    assert trial["accepted_prompts"] == list(range(1, 9))
+    assert trial["last_step_sent"] == 9
+    assert trial["status"] == "incomplete" and trial["evidence"] == "local-incomplete"
+    assert "readback_sha256" not in trial
+    assert not any(
+        trial[key]
+        for key in (
+            "readback_verified",
+            "peer_tested",
+            "forwarding_tested",
+            "dns64_tested",
+            "persistence_tested",
+        )
+    )
+    assert set(trial["input_sha256"]) == set(previous["input_sha256"])
+    assert {
+        p for p, digest in trial["input_sha256"].items() if digest != previous["input_sha256"][p]
+    } == {"lab/c8000v/run-c8000v-nat64.exp"}
+    for path, digest in trial["input_sha256"].items():
+        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest

@@ -1,0 +1,53 @@
+{
+  "schema": "opennv-rosetta-sonic-configdb-capture/v1",
+  "case_id": "sonic-mux-heartbeat-dual",
+  "status": "passed",
+  "input_sha256": "f9397346500dd0bb5debecee1a128f200faa8f906fe764b06df353aae41f2c2d",
+  "artifact": {
+    "endpoint": "https://sonic-build.azurewebsites.net/api/sonic/artifacts?branchName=master&platform=vs&target=target/docker-sonic-vs.gz",
+    "branch": "master",
+    "target": "docker-sonic-vs.gz",
+    "sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+    "image_tag": "docker-sonic-vs:latest",
+    "platform_notice": "linux/amd64 image run under linux/arm64 host emulation",
+    "build_label": "master.1318746-cbd805516",
+    "config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934"
+  },
+  "provenance": {
+    "source_repository": "sonic-net/sonic-buildimage",
+    "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+    "db_config_source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/platform/vs/docker-sonic-vs/database_config.json",
+    "database": "CONFIG_DB",
+    "redis_database_id": 4,
+    "redis_socket": "/var/run/redis/redis.sock",
+    "isolated_container": {
+      "network": "none",
+      "cpus": 1,
+      "memory_bytes": 3221225472
+    },
+    "campaign_id": "sonic-mux-10",
+    "source_fixture_id": "sonic-mux-heartbeat-dual",
+    "normalization": "JSON parser types preserved; no coercion"
+  },
+  "expected_config": {
+    "MUX_LINKMGR": {
+      "LINK_PROBER": {
+        "interval_v4": "100",
+        "interval_v6": "1000",
+        "positive_signal_count": "1",
+        "negative_signal_count": "3"
+      }
+    }
+  },
+  "sanitized_readback_config": {
+    "MUX_LINKMGR": {
+      "LINK_PROBER": {
+        "interval_v4": "100",
+        "interval_v6": "1000",
+        "positive_signal_count": "1",
+        "negative_signal_count": "3"
+      }
+    }
+  },
+  "issues": []
+}

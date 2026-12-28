@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from opennv_rosetta import ROOT as DEVICE
 from opennv_rosetta import parse, translate
 from opennv_rosetta.active_probes import Projection, render, validate
 from opennv_rosetta.model import ConfigError
@@ -30,6 +31,15 @@ CASES = [
 
 @pytest.mark.parametrize("platform,case", [pytest.param(p, c, id=c["id"]) for p, c in CASES])
 def test_existing_active_probe_cases_are_typed_or_explicitly_out_of_scope(platform, case):
+    if platform == "sonic":
+        # Dual-ToR probes use MUX tables, independently of the Cisco IP SLA grammar.
+        candidate = parse(platform, case["native"])
+        assert candidate[DEVICE]["sonic-mux"]["profile"] == "sonic"
+        assert "active-probes" not in candidate[DEVICE]
+        rendered = translate(platform, candidate)
+        assert json.loads(rendered) == json.loads(case["native"])
+        assert parse(platform, rendered) == candidate
+        return
     data = project(platform, case["native"])
     assert data is not None
     assert data["profile"] == platform

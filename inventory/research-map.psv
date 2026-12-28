@@ -2602,3 +2602,13 @@ vyos-conntrack-sizing-limits|Device resource behavior
 vyos-conntrack-sizing-hash-only|Device resource behavior
 vyos-conntrack-sizing-expected|Device resource behavior
 vyos-conntrack-sizing-table-only|Device resource behavior
+sonic-mux-heartbeat-dual|Active probes
+sonic-mux-heartbeat-asymmetric|Active probes
+sonic-mux-tor-source|Active probes
+sonic-mux-vlan-source|Active probes
+sonic-mux-loss-reporting|Active probes
+sonic-mux-active-standby|Active probes
+sonic-mux-active-active|Active probes
+sonic-mux-hardware-prober|Active probes
+sonic-mux-pair-manual|Active probes
+sonic-mux-ports|Active probes

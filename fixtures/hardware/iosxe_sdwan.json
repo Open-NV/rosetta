@@ -925,5 +925,59 @@
     "native": "platform qfp utilization monitor load 60535",
     "scope": "Catalyst SD-WAN QFP-equipped cEdge, qualified global command reference from IOS XE 17.2.1v",
     "verification": "Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-minus-four",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval -4 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n  sync interval -4\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-minimum",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval -6 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n  sync interval -6\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-zero",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 0 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n  sync interval 0\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-explicit-default",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 1 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n  sync interval 1\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-maximum",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 4 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n  sync interval 4\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
+  },
+  {
+    "id": "iosxe-sdwan-ptp-ordinary-sync-omitted",
+    "feature": "PTP and SyncE",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934",
+    "assumption": "Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Omitting the interval leaves the effective default to the device. No SyncE or hardware timestamp capability is assumed.",
+    "native": "ptp clock ordinary domain 0\n clock-port slave slaveport\n",
+    "scope": "Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding.",
+    "verification": "Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance."
   }
 ]

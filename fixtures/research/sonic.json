@@ -2497,5 +2497,75 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-passwh.yang",
     "assumption": "Upper limits of both expiration and warning fields. No enforcement or recommended security level is implied.",
     "native": "{\n  \"PASSW_HARDENING\": {\n    \"POLICIES\": {\n      \"state\": \"enabled\",\n      \"expiration\": \"365\",\n      \"expiration_warning\": \"30\",\n      \"history_cnt\": \"10\",\n      \"len_min\": \"14\",\n      \"reject_user_passw_match\": \"true\",\n      \"lower_class\": \"true\",\n      \"upper_class\": \"true\",\n      \"digits_class\": \"true\",\n      \"special_class\": \"true\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-mux-heartbeat-dual",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang",
+    "assumption": "Dual-ToR ICMP monitoring parameters with explicit schema defaults. Verify effective intervals in linkmgrd before relying on them.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_v4\":\"100\",\"interval_v6\":\"1000\",\"positive_signal_count\":\"1\",\"negative_signal_count\":\"3\"}}}"
+  },
+  {
+    "id": "sonic-mux-heartbeat-asymmetric",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang",
+    "assumption": "Independent heartbeat intervals and asymmetric transition thresholds. Measure both signal directions using two switches.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_v4\":\"300\",\"interval_v6\":\"600\",\"positive_signal_count\":\"2\",\"negative_signal_count\":\"5\"}}}"
+  },
+  {
+    "id": "sonic-mux-tor-source",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang",
+    "assumption": "Use the top-of-rack source MAC and the well-known destination on a compatible topology. No link peer is contacted in the database test.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"src_mac\":\"ToRMac\",\"use_well_known_mac\":\"enabled\"}}}"
+  },
+  {
+    "id": "sonic-mux-vlan-source",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang",
+    "assumption": "VLAN source and learned destination need a consistent VLAN, peer and server. This is a configuration fragment.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"src_mac\":\"VlanMac\",\"use_well_known_mac\":\"disabled\"}}}"
+  },
+  {
+    "id": "sonic-mux-loss-reporting",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang",
+    "assumption": "Confirm telemetry cadence and missing-reply handling with the link manager. The packet loss update field preserves its upstream spelling.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_pck_loss_count_update\":\"100\",\"negative_signal_count\":\"4\"}}}"
+  },
+  {
+    "id": "sonic-mux-active-standby",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang",
+    "assumption": "Assume an Ethernet MUX connection, active and standby ToRs and a dual-stack host. Check health transitions, addressing and probe responses on the pair.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_v4\":\"100\",\"interval_v6\":\"1000\",\"positive_signal_count\":\"1\",\"negative_signal_count\":\"3\"}},\"MUX_CABLE\":{\"Ethernet0\":{\"server_ipv4\":\"192.0.2.10/32\",\"server_ipv6\":\"2001:db8:500::10/128\",\"state\":\"auto\",\"cable_type\":\"active-standby\",\"prober_type\":\"software\",\"neighbor_mode\":\"host-route\"}}}"
+  },
+  {
+    "id": "sonic-mux-active-active",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/dualtor/active_active_hld.md",
+    "assumption": "Active-active cable with a system-on-chip endpoint. Verify platform capability, peer reachability and hardware response. The server port is an external dependency.",
+    "native": "{\"MUX_CABLE\":{\"Ethernet4\":{\"server_ipv4\":\"192.0.2.11/32\",\"server_ipv6\":\"2001:db8:500::11/128\",\"state\":\"auto\",\"cable_type\":\"active-active\",\"soc_ipv4\":\"198.51.100.11/32\"}}}"
+  },
+  {
+    "id": "sonic-mux-hardware-prober",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang",
+    "assumption": "Hardware probing is conditional on cable, ASIC and image support. CONFIG_DB storage is insufficient to verify a hardware prober.",
+    "native": "{\"MUX_CABLE\":{\"Ethernet8\":{\"server_ipv4\":\"192.0.2.12/32\",\"server_ipv6\":\"2001:db8:500::12/128\",\"state\":\"auto\",\"cable_type\":\"active-active\",\"prober_type\":\"hardware\",\"soc_ipv4\":\"198.51.100.12/32\",\"soc_ipv6\":\"2001:db8:501::12/128\"}}}"
+  },
+  {
+    "id": "sonic-mux-pair-manual",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang",
+    "assumption": "Manual and standby controls are disruptive to automatic failover. Keep this isolated and verify restoration of automatic selection before reuse.",
+    "native": "{\"MUX_CABLE\":{\"Ethernet12\":{\"state\":\"manual\",\"server_ipv4\":\"192.0.2.21/32\"},\"Ethernet16\":{\"state\":\"standby\",\"server_ipv4\":\"192.0.2.22/32\"}}}"
+  },
+  {
+    "id": "sonic-mux-ports",
+    "feature": "active-probes",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/dualtor/dualtor_active_standby_hld.md",
+    "assumption": "Port and probe declaration only. Metadata, peer switch, routing and special cable initialization must be supplied separately.",
+    "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_v4\":\"100\",\"interval_v6\":\"1000\",\"positive_signal_count\":\"1\",\"negative_signal_count\":\"3\"}},\"MUX_CABLE\":{\"Ethernet24\":{\"server_ipv4\":\"192.0.2.27/32\",\"server_ipv6\":\"2001:db8:500::27/128\",\"state\":\"auto\"},\"Ethernet28\":{\"server_ipv4\":\"192.0.2.28/32\",\"server_ipv6\":\"2001:db8:500::28/128\",\"state\":\"auto\"}},\"PORT\":{\"Ethernet24\":{\"admin_status\":\"up\",\"mtu\":\"1500\"},\"Ethernet28\":{\"admin_status\":\"up\",\"mtu\":\"1500\"}}}"
   }
 ]

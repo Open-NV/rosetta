@@ -1814,6 +1814,125 @@
       }
     }
   },
+  "iosxe-sdwan-ptp-ordinary-sync-explicit-default": {
+    "native_sha256": "10d7b990ca65e188ed62bf9c743c38d5ca6adee428494825fd64ac9fc1bbd6fc",
+    "statements": 3,
+    "syntax_sha256": "2d0f5de396b5f788811352195d3ef3bcb498738f9cbed9dbe11b2e3db9b4c5f7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport",
+              "sync-interval": 1
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ptp-ordinary-sync-maximum": {
+    "native_sha256": "ffc4334a2520c972f60c8fe9b445ce1ef61bb9613efcaddb3011df4b6efc2b92",
+    "statements": 3,
+    "syntax_sha256": "788463999e68eff16fc9dfe15661066ec52e92350abeb24280b7d1d74df72d3f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport",
+              "sync-interval": 4
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ptp-ordinary-sync-minimum": {
+    "native_sha256": "51545d21bb79fe9d15218d87f17b057811598c01d08bad07ae1a6c13901c4ab8",
+    "statements": 3,
+    "syntax_sha256": "4f7a1c493ea67f1544d1d2a36ca296e3c5d5fd0b251c10dfb9f3021ca8e22325",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport",
+              "sync-interval": -6
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ptp-ordinary-sync-minus-four": {
+    "native_sha256": "461a063c22a49e351cb016f4b712a78fc2da0f9e7760ee8eed0e55d0c9c28b1c",
+    "statements": 3,
+    "syntax_sha256": "bc2337adfdac34353fc8668d8379321608a1c9fc19f95554d77879d24de5de22",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport",
+              "sync-interval": -4
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ptp-ordinary-sync-omitted": {
+    "native_sha256": "6b00a6c2abd5d06943c81ae5ba720da98e20dcc3571abb7ea0906310010800cc",
+    "statements": 2,
+    "syntax_sha256": "56ab3c559942ba558335b6f6b6b7b3ae9cf95bfaaea006796a631129879019d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport"
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ptp-ordinary-sync-zero": {
+    "native_sha256": "9ad072a3add6945d2acb6460b94a97878530ea618ac6a52be06ad862d9082b11",
+    "statements": 3,
+    "syntax_sha256": "79eba817fac38118f9fe7b22852918a58f1d9dfa300836235ba1dc27bf96d588",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-ptp": {
+          "clock": {
+            "domain": 0,
+            "mode": "ordinary",
+            "port": {
+              "form": "slave slaveport",
+              "sync-interval": 0
+            }
+          },
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-qfp-threshold": {
     "native_sha256": "dc4533e6abd047b387b06489afe45b964befa5f36453f0c995c1212d05f173db",
     "statements": 1,

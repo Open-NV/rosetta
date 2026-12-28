@@ -301,6 +301,19 @@
       }
     }
   },
+  "iosxr-asr9k-cts-enable-enhanced-ethernet": {
+    "native_sha256": "d2b22db5974cc00997c76a49b5cad53a3aa2cc44837ac8f2aabee4d2e9504727",
+    "statements": 1,
+    "syntax_sha256": "24532e8b5dde41bbffab981f8a659a1cd53d8b177ff9be9f6447f763467f2e83",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xr-trustsec": {
+          "cts-enable-all": true,
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-asr9k-dai-ipsg": {
     "native_sha256": "8121792b72c7f8d8147eeadb5726a7d1c42b603ee809c50284d0f623fc632253",
     "statements": 14,

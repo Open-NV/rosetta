@@ -609,6 +609,11 @@ sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-port,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-range,1
 sonic,research,sonic-more-dhcp-server-port-ranges,dhcp-binding-server,1
 sonic,research,sonic-more-dhcp-server-vlan-pool,dhcp-server-vlan,1
+sonic,research,sonic-mux-active-active,sonic-mux-port,1
+sonic,research,sonic-mux-active-standby,sonic-mux-port,1
+sonic,research,sonic-mux-hardware-prober,sonic-mux-port,1
+sonic,research,sonic-mux-pair-manual,sonic-mux-port,1
+sonic,research,sonic-mux-pair-manual,sonic-mux-port,2
 sonic,research,sonic-netberg-mac-acl-destination-v6,sonic-mac-binding,1
 sonic,research,sonic-netberg-mac-acl-source-match,sonic-mac-binding,1
 sonic,research,sonic-pac-db-example,sonic-pac-port,1

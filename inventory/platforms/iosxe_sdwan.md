@@ -4,14 +4,14 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **143** have primary examples, **103** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **144** have primary examples, **103** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | P | 2 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| C | 137 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
+| C | 138 | Controller-managed. Use an onboarded virtual cEdge and compatible Manager and control components. A standalone CLI cannot prove policy delivery. |
 | H | 12 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
 | - | 14 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | C | [documented 168](#source-168) | [Path](../schema/search.md#match-iosxe_sdwan-banners) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L2941) · [Strict 1](../../fixtures/research/iosxe_sdwan.json#L325) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | C | [documented 129](#source-129) | [Path](../schema/search.md#match-iosxe_sdwan-clock) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L332) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | C | [documented 169](#source-169) | [Path](../schema/search.md#match-iosxe_sdwan-ntp) | [Vector 2](../../fixtures/typed/iosxe_sdwan.json#L3108) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-ptp-and-synce) | — | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | C | [documented 820](#source-820) | [Path](../schema/search.md#match-iosxe_sdwan-ptp-and-synce) | [Plan 6](../../fixtures/hardware/iosxe_sdwan.json#L930) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | C | — | — | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L654) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | C | [documented 166](#source-166) | [Path](../schema/search.md#match-iosxe_sdwan-console-and-vty) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L336) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | C | [documented 131](#source-131) | [Path](../schema/search.md#match-iosxe_sdwan-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L871) | Privilege, groups, command roles, password references and SSH keys |
@@ -1171,3 +1171,9 @@ CLI template preview is separate from validation of eligible ports, EAPoL transp
 **caveat** · [Firewall HA pair](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
 
 Controller release, interconnect, matching service-side interface identifiers and state synchronization require a supported HA pair. A single C8000V cannot exercise peer failover.
+
+### Source 820
+
+**documented** · [Catalyst SD-WAN qualified CLI](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+The ordinary clock example uses domain 0 and a port sync interval. Check Manager preview, port binding, timestamp support and lock. SyncE remains unresolved for this profile.

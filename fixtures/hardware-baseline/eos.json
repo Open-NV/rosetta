@@ -1746,5 +1746,141 @@
         }
       }
     }
+  },
+  "eos-synce-disabled-source-candidate": {
+    "native_sha256": "f53ec372a5e5bdeb53e0d69cf91c62d32b2d0df0438df2ae6535dd8a52b7bf6f",
+    "statements": 5,
+    "syntax_sha256": "fc8ae6969ac959d8948d6f89e06de5ebb0ac53a6e285352e307c292b4897b5de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-synce": {
+          "interface": [
+            {
+              "name": "Ethernet3",
+              "priority": "disabled"
+            }
+          ],
+          "network-option": 1,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-synce-dual-reference-priorities": {
+    "native_sha256": "0eecd8fe10078b8ca5865151bb0496ea6c8ae932202d8dff9d43dbfd252ddada",
+    "statements": 12,
+    "syntax_sha256": "d75aaa7fe4f645dcd77cd47aef98b668270c3c3f9d13cd59b32ac9512b7aba8e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-synce": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "priority": 1
+            },
+            {
+              "name": "Ethernet2",
+              "priority": 255
+            },
+            {
+              "name": "Ethernet3",
+              "priority": "disabled"
+            }
+          ],
+          "network-option": 1,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "Primary reference",
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-synce-network-option1-interface-priority": {
+    "native_sha256": "11ccfffbd14bf3067561b7fe26a5df2a06d23326b19b8e03754fe894f7929528",
+    "statements": 5,
+    "syntax_sha256": "ab9a973b4bbfced1d640fe7de80892b9b5ab09ed5af933cb00f1cbd5d041cca0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-synce": {
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "priority": 1
+            }
+          ],
+          "network-option": 1,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-synce-network-option2-default-interface-priority": {
+    "native_sha256": "1e5383c6173d39135bb87f8096ee437297a7819426799f2e97f9bac1e61481e4",
+    "statements": 4,
+    "syntax_sha256": "fcb9047695e5777e2891dc091450376b46a21b0b3a1e962f665661361e577384",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-synce": {
+          "interface": [
+            {
+              "name": "Ethernet2"
+            }
+          ],
+          "network-option": 2,
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        }
+      }
+    }
   }
 }

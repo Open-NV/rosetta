@@ -18,7 +18,9 @@ module opennv-rosetta {
        settings and constrain managed IOS XE NAT64 pool identifiers.
        Add selected Cisco zone firewall, RMON, XR IP SLA, managed
        memory, EOS counter and VyOS exporter and event settings. Add
-       selected hardware profiles, capacity alerts and connection table sizes.";
+       selected hardware profiles, capacity alerts, SONiC dual-ToR ICMP
+       probes and connection table sizes. Add managed ordinary clock,
+       EOS SyncE and IOS XR TrustSec hardware activation settings.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -6562,6 +6564,83 @@ module opennv-rosetta {
         leaf source { type string; mandatory true; }
         leaf destination { type string; mandatory true; }
         leaf policy { type string; mandatory true; }
+      }
+    }
+    container xr-trustsec {
+      presence "ASR 9000 Cisco TrustSec hardware enable subset";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      leaf cts-enable-all {
+        mandatory true;
+        type boolean;
+        must ". = 'true'";
+        description
+          "Enable CTS tag propagation for all ASR 9000 Enhanced Ethernet line cards.";
+      }
+    }
+    container eos-synce {
+      presence "Bounded EOS synchronous Ethernet configuration";
+      leaf profile {
+        type enumeration { enum eos; }
+        mandatory true;
+      }
+      leaf network-option {
+        type uint8 { range "1..2"; }
+        mandatory true;
+      }
+      list interface {
+        key "name";
+        min-elements 1;
+        leaf name { type string { pattern 'Ethernet[1-9][0-9]*(/[1-9][0-9]*){0,2}'; } }
+        leaf priority {
+          type union {
+            type enumeration { enum disabled; }
+            type uint8 { range "1..255"; }
+          }
+        }
+      }
+    }
+    container sdwan-ptp {
+      presence "Managed Catalyst SD-WAN ordinary clock";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      container clock {
+        leaf mode { type enumeration { enum ordinary; } mandatory true; }
+        leaf domain { type uint8 { range "0"; } mandatory true; }
+        container port {
+          leaf form {
+            type enumeration { enum "slave slaveport"; }
+            mandatory true;
+            description "Literal operands from the qualified CLI example.";
+          }
+          leaf sync-interval { type int8 { range "-6..4"; } }
+        }
+      }
+    }
+    container sonic-mux {
+      presence "SONiC dual-ToR MUX and ICMP probe settings";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container link-prober {
+        presence "Parameters supplied for LINK_PROBER";
+        leaf interval-v4 { type uint32 { range "1..max"; } }
+        leaf interval-v6 { type uint32 { range "1..max"; } }
+        leaf positive-signal-count { type uint32 { range "1..max"; } }
+        leaf negative-signal-count { type uint32 { range "1..max"; } }
+        leaf interval-pck-loss-count-update { type uint32 { range "1..max"; } }
+        leaf src-mac { type enumeration { enum ToRMac; enum VlanMac; } }
+        leaf use-well-known-mac { type enumeration { enum enabled; enum disabled; } }
+      }
+      list cable {
+        key "interface";
+        must "server-ipv4 or server-ipv6";
+        must "not(soc-ipv4 or soc-ipv6) or cable-type = 'active-active'";
+        leaf interface { type string; }
+        leaf cable-type { type enumeration { enum active-active; enum active-standby; } }
+        leaf prober-type { type enumeration { enum software; enum hardware; } }
+        leaf neighbor-mode { type enumeration { enum host-route; } }
+        leaf state { type enumeration { enum auto; enum manual; enum active; enum standby; enum detach; } }
+        leaf server-ipv4 { type string; }
+        leaf server-ipv6 { type string; }
+        leaf soc-ipv4 { type string; }
+        leaf soc-ipv6 { type string; }
       }
     }
     container resource-controls {

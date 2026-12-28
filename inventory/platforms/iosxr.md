@@ -4,15 +4,15 @@
 
 Lab target — [IOS XRv 9000](https://developer.cisco.com/docs/modeling-labs/2-9/ios-xrv-9000/) or separately licensed XRd.
 
-Of 208 feature families, **152** have primary examples, **124** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **153** have primary examples, **124** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 2 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 85 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
 | P | 51 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
-| ? | 17 | Unresolved applicability or lab path. Do not assume support. |
+| H | 17 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| ? | 16 | Unresolved applicability or lab path. Do not assume support. |
 | - | 37 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -245,7 +245,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Remote access | ? | [caveat 700](#source-700) | — | — | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | ? | — | — | — | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | H | [documented 821](#source-821) | — | [Plan 1](../../fixtures/hardware/iosxr.json#L390) | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 
@@ -464,3 +464,9 @@ Match exact qualifier order to the line card, address family and installed filte
 **caveat** · [Cisco 8000 LPM profile](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/m-cisco-express-forwarding-commands.pdf#page=25)
 
 Route-scale modes depend on the hardware and release. Review classification capacity and resulting FIB, including IPv6 lengths, after reload.
+
+### Source 821
+
+**documented** · [ASR 9000 Enhanced Ethernet](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_010.html)
+
+A global hardware setting enables CTS on eligible line cards. Qualify tagged packet propagation with a peer and test enforcement separately.

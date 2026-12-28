@@ -119,3 +119,46 @@ def test_launcher_and_wrapper_dispatch_only_config_readback():
     assert '"conntrack": {' in sanitizer
     assert "ROSETTA_[string toupper $phase]_INITIAL_START" in wrapper
     assert "show configuration commands" in wrapper
+
+
+def test_fresh_conntrack_readback_matches_the_verified_sizing_fixture():
+    from hashlib import sha256
+
+    from opennv_rosetta import parse, translate
+
+    base = CANDIDATE.parent
+    provenance = json.loads((base / "provenance.json").read_text())
+    trial = json.loads((base / "trial-1.json").read_text())
+    assert provenance["capture_time_utc"] == trial["capture_time_utc"]
+    assert provenance["phase"] == "conntrack"
+    assert provenance["minisign_verified"] and provenance["commit_readback_confirmed"]
+    assert provenance["readback_statement_count"] == 3
+    assert provenance["container_limits"] == {"memory_gib": 3, "cpus": 1, "network": "none"}
+    assert (
+        provenance["iso_sha256"]
+        == "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7"
+    )
+    for key in (
+        "test_traffic_generated",
+        "connection_tracking_behavior_asserted",
+        "forwarding_or_capacity_asserted",
+    ):
+        assert provenance[key] is False
+    assert set(trial["output_sha256"]) == {"provenance.json", "running-readback.set"}
+    for name, dig in trial["output_sha256"].items():
+        assert sha256((base / name).read_bytes()).hexdigest() == dig
+    assert (
+        sha256(CANDIDATE.read_bytes()).hexdigest()
+        == trial["input_sha256"][CANDIDATE.relative_to(ROOT).as_posix()]
+    )
+    examples = json.loads((ROOT / "fixtures/research/vyos.json").read_text())
+    expected = next(c["native"] for c in examples if c["id"] == "vyos-conntrack-sizing-limits")
+    assert expected == CANDIDATE.read_text().strip()
+    readback = parse("vyos", (base / "running-readback.set").read_text())
+    assert parse("vyos", expected) == readback == parse("vyos", translate("vyos", readback))
+    assert readback["opennv-rosetta:device"]["resource-controls"] == {
+        "profile": "vyos",
+        "table-size": 196608,
+        "hash-size": 49152,
+        "expect-table-size": 3072,
+    }

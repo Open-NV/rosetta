@@ -249,3 +249,26 @@ the specific release before enabling these settings.
 ## Global password policy
 
 The [nine-case plan](campaign-passwh-9.json) produced [nine matching CONFIG_DB readbacks](../../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json) on master.1318746-cbd805516. The probe checks storage of the global policy in an isolated Redis instance. It creates no accounts and performs no login or authorization tests. See the [field limits and remaining assumptions](../../docs/sonic-passwh.md).
+
+## Dual-ToR link probes
+
+The [ten-case campaign](campaign-mux-10.json) matched the expected CONFIG_DB
+fields and types on VS master.1318746-cbd805516. Each input started from an
+empty test database with its initialization marker restored. The
+[archived readbacks](../../fixtures/captures/sonic/campaigns/sonic-mux-10/manifest.json)
+cover thresholds, IPv4 and IPv6 intervals, packet-loss reporting, source
+MAC choices and per-port endpoints. [Dual-ToR qualification](../../docs/sonic-mux.md)
+still requires a functioning link manager, compatible physical peers and traffic.
+
+For a live repeat use a fresh cache with the pinned image prepared as above.
+Start only with the network lab idle. Wait for cleanup before comparing
+the exported projections. The comparison refuses to replace an archive.
+
+```sh
+plan=lab/sonic/campaign-mux-10.json
+bash lab/sonic/run.sh campaign "$plan"
+python lab/sonic/compare_campaign.py "$plan"
+```
+
+Replay the captured results offline with
+`python -m pytest -q tests/opennv/test_sonic_mux.py tests/opennv/test_sonic_capture.py`.

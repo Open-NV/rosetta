@@ -10,6 +10,8 @@ from lab.c8000v.replay_nat64 import LAB, PLANS, verify
 
 FAKE = r"""#!/usr/bin/env python3
 import os
+import time
+import termios
 case=os.environ["CASE"]
 def ask(msg):
     print(msg,end="",flush=True)
@@ -23,9 +25,26 @@ applied=[]
 shows=0
 while True:
     cmd=ask(prompt)
+    if case in ("no-echo","stale","post-echo","false-prompt") and not termios.tcgetattr(0)[3] & termios.ECHO:
+        if cmd=="exit" and prompt.endswith("-ipv6-acl)#"):
+            if case in ("no-echo","stale","false-prompt"):
+                print(prompt if case!="false-prompt" else "ROSETTA-C8000V(config-if)#",end="",flush=True)
+                time.sleep(0.12)
+            if case!="no-echo": print(cmd,flush=True)
+            if case=="post-echo":
+                print(prompt,end="",flush=True)
+                time.sleep(0.12)
+        else:
+            print(cmd,flush=True)
     if cmd=="configure terminal": prompt=prompt.removesuffix("#")+"(config)#"
     elif cmd=="hostname ROSETTA-C8000V": prompt="ROSETTA-C8000V(config)#"
     elif cmd=="end": prompt="ROSETTA-C8000V#"
+    elif cmd=="terminal width 160":
+        assert prompt=="ROSETTA-C8000V#"
+        if case in ("no-echo","stale","post-echo","false-prompt"):
+            opts=termios.tcgetattr(0)
+            opts[3] &= ~termios.ECHO
+            termios.tcsetattr(0,termios.TCSANOW,opts)
     elif cmd=="terminal length 0": pass
     elif cmd=="show running-config":
         shows+=1
@@ -89,6 +108,10 @@ while True:
         "preexisting",
         "incomplete",
         "wrong-interface",
+        "stale",
+        "no-echo",
+        "post-echo",
+        "false-prompt",
     ],
 )
 @pytest.mark.parametrize("numbered", [False, True])
@@ -123,7 +146,15 @@ def _run_probe(tmp_path, case, numbered):
         },
     )
     assert "NEVER-EXPORT" not in result.stdout + result.stderr
-    if case in {"banner", "duplicate", "preexisting", "incomplete"}:
+    if case in {
+        "banner",
+        "duplicate",
+        "preexisting",
+        "incomplete",
+        "no-echo",
+        "post-echo",
+        "false-prompt",
+    }:
         assert result.returncode and not path.exists()
         return
     assert result.returncode == 0, result.stderr
@@ -153,7 +184,7 @@ def _run_probe(tmp_path, case, numbered):
         assert record["after"][1:4] == "000"
     if case == "omit":
         assert record["after"][-2:] == "00"
-    if case in {"invalid", "extra"}:
+    if case in {"invalid", "extra", "stale"}:
         assert record["after"] == "1" * 13 + "0"
     if case == "allowed":
         assert record["after"] == "1" * 14

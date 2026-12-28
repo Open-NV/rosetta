@@ -4,7 +4,7 @@ System|Domain and resolver|Domain suffix, search order, VRF, v4/v6, source inter
 System|Banners|Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode|V|V|C|V|V|V|P|V
 System|Clock|Time zone, DST recurrence, UTC offset and local logging|V|V|C|V|V|V|V|V
 System|NTP|Server, peer, prefer, polling, version, source VRF and authentication|V|V|C|V|V|V|V|V
-System|PTP and SyncE|Boundary and transparent clocks, profiles, timestamping, DPLL lock|H|H|?|H|H|H|H|?
+System|PTP and SyncE|Boundary and transparent clocks, profiles, timestamping, DPLL lock|H|H|C|H|H|H|H|?
 System|Management VRF|Out-of-band address, IPv6, gateway, source selection and leakage|P|V|C|V|V|V|V|V
 System|Console and VTY|Line ranges, timeout, access-class, transport and terminal settings|V|V|C|V|V|V|P|P
 System|Local users and RBAC|Privilege, groups, command roles, password references and SSH keys|V|V|C|V|V|V|P|V
@@ -31,7 +31,7 @@ Visibility|NetFlow and IPFIX|Records, exporters, caches, sampling, templates and
 Visibility|sFlow|Collectors, polling, agent ID, ingress/egress and sample rates|H|?|?|P|P|P|P|V
 Visibility|SPAN and ERSPAN|Local, remote, tunnel session ID, filtering, truncation and replication|X|P|H|P|P|P|P|P
 Visibility|Packet capture|Embedded capture, direction, circular buffer, ACL and export|P|V|C|P|P|P|P|V
-Visibility|Active probes|IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds|V|V|C|P|V|P|?|P
+Visibility|Active probes|IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds|V|V|C|P|V|P|P|P
 Visibility|Counters and thresholds|Counter width, refresh, clear, link transitions, rates and storms|P|P|P|P|P|P|P|P
 Visibility|Environmental alarms|Power budget, sensors, fan thresholds and failure notifications|H|H|H|H|H|H|H|?
 Interfaces|Ethernet identity|Aliases, slot/port/lane, description, subinterface naming and ranges|V|V|C|V|V|V|V|V
@@ -164,7 +164,7 @@ Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, 
 Security|Remote access|L2TP, SSL, user pools, split routing, accounting and policy|P|P|C|-|?|-|-|V
 Security|WireGuard|Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive|-|-|-|-|-|-|?|V
 Security|OpenVPN and SSTP|Client/server, pool, PKI references, transport and tunnel options|-|-|-|-|-|-|-|V
-Security|TrustSec|SGT classification, exchange, inline tagging, SGACL and counters|H|H|C|H|?|?|-|-
+Security|TrustSec|SGT classification, exchange, inline tagging, SGACL and counters|H|H|C|H|H|?|-|-
 Access|BNG and service policies|Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting|P|P|?|?|P|?|-|?
 QoS|Classification|Class maps, match-any/all, ACL, DSCP, CoS, precedence, traffic class and metadata|P|P|C|P|P|P|P|V
 QoS|Marking and trust|DSCP rewrite, CoS, MPLS EXP, maps, trust boundary and tunnel propagation|P|P|C|P|P|P|P|V

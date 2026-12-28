@@ -1458,6 +1458,54 @@ The qualified CLI example uses a packet rate. Do not normalize this value to a p
 
 **Verification required**  Compare Manager preview, running configuration, effective unit and alert behavior under a bounded device workload. This is an alarm setting only.
 
+### iosxe-sdwan-ptp-ordinary-sync-minus-four
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval -4 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
+### iosxe-sdwan-ptp-ordinary-sync-minimum
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval -6 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
+### iosxe-sdwan-ptp-ordinary-sync-zero
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 0 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
+### iosxe-sdwan-ptp-ordinary-sync-explicit-default
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 1 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
+### iosxe-sdwan-ptp-ordinary-sync-maximum
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Test sync interval 4 within the documented -6 through 4 range. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
+### iosxe-sdwan-ptp-ordinary-sync-omitted
+
+**PTP and SyncE** · Catalyst SD-WAN Manager CLI template for a supported IOS XE cEdge. Ordinary clock domain 0. Verify clock hardware and the port binding. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=934)
+
+Keep the literal clock-port operands in the qualified Manager reference. The guide illustrates interval -4. Omitting the interval leaves the effective default to the device. No SyncE or hardware timestamp capability is assumed.
+
+**Verification required**  Confirm intended clock and port hierarchy in SD-WAN Manager preview and on an onboarded supported cEdge. Do not infer clock state or timing hardware capability from configuration acceptance.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on
@@ -2198,6 +2246,14 @@ The selected qualifier order follows the IPv6 common ACL example. Physical line-
 
 **Verification required**  Confirm location and reload requirements. Verify the active key and each programmed classifier after activation. Exercise allowed and denied IPv6 traffic in the intended direction.
 
+### iosxr-asr9k-cts-enable-enhanced-ethernet
+
+**TrustSec** · Cisco ASR 9000 IOS XR, Enhanced Ethernet line cards · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_010.html)
+
+Cisco IOS XR ASR 9000 command reference. Global configuration enables CTS for all ASR 9000 Enhanced Ethernet line cards so interfaces can propagate CTS packets. This does not configure SGT classification, policy, authentication, or enforcement. Verify exact chassis and line-card support before deployment.
+
+**Verification required**  Check every installed line card and the documented controller readback on each test port. Confirm observed tag propagation at a peer. Verify classification and enforcement separately.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock
@@ -2575,6 +2631,38 @@ This affects notification behavior only. Zero suppresses warnings and lower seve
 This affects notification behavior only. The threshold is synthetic and assumes a supported slice on this Strata ASIC.
 
 **Verification required**  Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test.
+
+### eos-synce-network-option1-interface-priority
+
+**PTP and SyncE** · Arista EOS 4.37.0F, SyncE-capable physical Ethernet1 · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. Network option must match every device in the synchronization trail. Priority 1 is the highest source-selection priority. This does not prove clock lock, holdover, or external reference availability.
+
+**Verification required**  Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware.
+
+### eos-synce-network-option2-default-interface-priority
+
+**PTP and SyncE** · Arista EOS 4.37.0F, SyncE-capable physical Ethernet2 · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. Network option 2 must match every device in the synchronization trail. Omitted interface priority uses the documented default of 127. This does not prove clock lock, holdover, or external reference availability.
+
+**Verification required**  Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware.
+
+### eos-synce-disabled-source-candidate
+
+**PTP and SyncE** · Arista EOS 4.37.0F, SyncE-capable physical Ethernet3 · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. The documented disabled priority keeps Ethernet3 from participating in source selection and can prevent a timing loop in an intentionally designed topology. This is not a global SyncE disable and does not establish a live clock state.
+
+**Verification required**  Use show sync-e selection to check the configured candidate state. Confirm the source topology and loop prevention with physical timing peers.
+
+### eos-synce-dual-reference-priorities
+
+**PTP and SyncE** · EOS 4.37.0F on three SyncE-capable Ethernet ports with independent timing sources. · [Reference](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Two candidates at opposite priority bounds and one excluded port. Control quality levels and check selected input during loss and restoration of each reference.
+
+**Verification required**  Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

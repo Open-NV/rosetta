@@ -4,15 +4,15 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **108** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **118** have primary examples, **115** have strict offline cases and **109** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 57 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 54 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 55 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 13 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 1 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
-| ? | 43 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 42 | Unresolved applicability or lab path. Do not assume support. |
 | - | 40 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -67,7 +67,7 @@ Example links open the first case in each group. Vector includes independent exp
 | sFlow | P | [local-readback 230](#source-230) · [local-readback 231](#source-231) | [Path](../schema/search.md#match-sonic-sflow) | [Vector 9](../../fixtures/typed/sonic.json#L2239) · [Strict 2](../../fixtures/research/sonic.json#L409) | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | P | [local-readback 40](#source-40) | [Path](../schema/search.md#match-sonic-span-and-erspan) | [Strict 1](../../fixtures/research/sonic.json#L129) | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | ? | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | P | [documented 818](#source-818) · [caveat 819](#source-819) · [local-readback 825](#source-825) | — | [Strict 10](../../fixtures/research/sonic.json#L2502) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 232](#source-232) · [local-readback 634](#source-634) · [local-readback 678](#source-678) · [local-readback 679](#source-679) · [local-readback 680](#source-680) · [local-readback 681](#source-681) | — | [Strict 7](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | [local-readback 607](#source-607) | — | [Strict 4](../../fixtures/research/sonic.json#L1809) · [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -2120,3 +2120,21 @@ The documented NAT pool and translation schema uses IPv4 addresses. A CONFIG_DB 
 **caveat** · [Dell Enterprise SONiC NAT](https://www.dell.com/support/kbdoc/en-ca/000220835/dell-networking-sonic-network-address-translation-nat?lang=en)
 
 The illustrated IPv4 translations do not establish IPv6 translation support. Check the software bundle, switch family and exact CLI.
+
+### Source 818
+
+**documented** · [Community SONiC dual-ToR link prober](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-linkmgr.yang)
+
+The upstream schema defines heartbeat intervals, signal counts, source MAC selection and loss reporting for ICMP link probes. Verify the installed link manager and peer topology.
+
+### Source 819
+
+**caveat** · [Community SONiC MUX cable](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-mux-cable.yang)
+
+Per-port server and system-on-chip host routes require matching cable and endpoint capabilities. Hardware probing and switchover need compatible equipment on both sides.
+
+### Source 825
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 link probes](../../fixtures/captures/sonic/campaigns/sonic-mux-10/manifest.json)
+
+All ten MUX cable and link probe examples matched CONFIG_DB values and types in isolation. No dual-ToR pair, probes, NIC, hardware driver or failure transition was exercised.

@@ -297,7 +297,7 @@ iosxe,IP,FHRP VRRP,V,,,vrrp-1 vrrp-255,iosxe-vrrp-v2-timer-priority iosxe-vrrpv3
 iosxe,IP,FHRP GLBP,P,,,glbp-host-dependent glbp-round-robin glbp-weighted,iosxe-glbp-host-dependent iosxe-glbp-weighted-forwarder-track,,,
 iosxe,IP,Anycast gateway,P,,,,iosxe-evpn-bdi-dual-stack iosxe-evpn-distributed-anycast-gateway,,,
 iosxe,IP,NAT44,T,CML Catalyst 8000V (vendor-pass),12,,iosxe-nat-overload iosxe-nat44-host-only iosxe-nat44-pool-pat iosxe-nat44-static-two-ports,,,
-iosxe,IP,NAT64 and NPTv6,P,Autonomous IOS XE 17.x stateful NAT64 (caveat) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-readback) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-mismatch) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-rejection) / Catalyst 8000V 17.18.5 NAT64 trial 2 (local-incomplete),793 802 803 804 816,,iosxe-17-nat64-dynamic-pat iosxe-17-nat64-static-v6v4 iosxe-17-nat64-vrf-aware-pat iosxe-nat64-ethernet-translation iosxe-nat64-ethernet-vrf-tagged iosxe-nat64-synthesis-32 iosxe-nat64-synthesis-40 iosxe-nat64-synthesis-48 iosxe-nat64-synthesis-56 iosxe-nat64-synthesis-64 iosxe-nat64-synthesis-96,,iosxe-nat64-prefix,
+iosxe,IP,NAT64 and NPTv6,P,Autonomous IOS XE 17.x stateful NAT64 (caveat) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-readback) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-mismatch) / Catalyst 8000V 17.18.5 NAT64 trial 1 (local-rejection) / Catalyst 8000V 17.18.5 NAT64 trial 2 (local-incomplete) / Catalyst 8000V 17.18.5 NAT64 trial 3 (local-incomplete),793 802 803 804 816 824,,iosxe-17-nat64-dynamic-pat iosxe-17-nat64-static-v6v4 iosxe-17-nat64-vrf-aware-pat iosxe-nat64-ethernet-translation iosxe-nat64-ethernet-vrf-tagged iosxe-nat64-synthesis-32 iosxe-nat64-synthesis-40 iosxe-nat64-synthesis-48 iosxe-nat64-synthesis-56 iosxe-nat64-synthesis-64 iosxe-nat64-synthesis-96,,iosxe-nat64-prefix,
 iosxe,IP,Carrier-grade NAT,H,,,,,,,iosxe-asr-cgn-mode
 iosxe,IP,Reverse path validation,V,Catalyst 8000V 17.18.5 trial 9 (local-readback),530,,iosxe-rpf-check,,,
 iosxe,IP,ICMP and path discovery,V,CML Catalyst 8000V (vendor-pass) / CML Catalyst 8000V (caveat),12 13,icmp-df-logging icmp-disabled icmp-general icmp-independent icmp-logging-only icmp-logging-packets,iosxe-icmp-rate-limit,,,
@@ -420,7 +420,7 @@ iosxe_sdwan,System,Domain and resolver,C,cEdge qualified CLI guide (documented),
 iosxe_sdwan,System,Banners,C,cEdge qualified CLI guide (documented),168,banner-login banner-motd,iosxe-sdwan-system-banner,,,
 iosxe_sdwan,System,Clock,C,cEdge qualified CLI guide (documented),129,,iosxe-sdwan-system-clock,,,
 iosxe_sdwan,System,NTP,C,cEdge qualified CLI guide (documented),169,ntp-4 ntp-6,,,,
-iosxe_sdwan,System,PTP and SyncE,?,,,,,,,
+iosxe_sdwan,System,PTP and SyncE,C,Catalyst SD-WAN qualified CLI (documented),820,,,,,iosxe-sdwan-ptp-ordinary-sync-explicit-default iosxe-sdwan-ptp-ordinary-sync-maximum iosxe-sdwan-ptp-ordinary-sync-minimum iosxe-sdwan-ptp-ordinary-sync-minus-four iosxe-sdwan-ptp-ordinary-sync-omitted iosxe-sdwan-ptp-ordinary-sync-zero
 iosxe_sdwan,System,Management VRF,C,,,,iosxe-sdwan-oob-interface,,,
 iosxe_sdwan,System,Console and VTY,C,cEdge qualified CLI guide (documented),166,,,,,iosxe-sdwan-console-idle
 iosxe_sdwan,System,Local users and RBAC,C,cEdge qualified CLI guide (documented),131,,iosxe-sdwan-local-view-privilege,,,
@@ -996,7 +996,7 @@ iosxr,Security,IPsec and IKE,P,,,,,,iosxr-ikev2-profile-outline,
 iosxr,Security,Remote access,?,NCS 5500 IOS XR 26.x management IPsec (caveat),700,,,,,
 iosxr,Security,WireGuard,-,,,,,,,
 iosxr,Security,OpenVPN and SSTP,-,,,,,,,
-iosxr,Security,TrustSec,?,,,,,,,
+iosxr,Security,TrustSec,H,ASR 9000 Enhanced Ethernet (documented),821,,,,,iosxr-asr9k-cts-enable-enhanced-ethernet
 iosxr,Access,BNG and service policies,P,,,,,,iosxr-bng-ipoe-dual-stack,
 iosxr,QoS,Classification,P,,,,,iosxr-qos-policy-map,,
 iosxr,QoS,Marking and trust,P,,,,iosxr-qos-marking-class-policy,,,
@@ -1044,7 +1044,7 @@ eos,System,Domain and resolver,V,,,resolver-0 resolver-1,eos-system-domain-resol
 eos,System,Banners,V,,,banner-login banner-motd,eos-system-banner,,,
 eos,System,Clock,V,,,,eos-system-clock-ntp,,,
 eos,System,NTP,V,cEOSarm-lab 4.35.8M (local-readback),51,ntp-4 ntp-6 ntp-prefer,eos-ntp,,,
-eos,System,PTP and SyncE,H,,,,,,,eos-7050-ptp-boundary-clock eos-7050-ptp-boundary-p2p-delay eos-7050-ptp-gptp-ethernet eos-ptp-boundary-one-step
+eos,System,PTP and SyncE,H,EOS 4.37.0F synchronous Ethernet (caveat),822,,,,,eos-7050-ptp-boundary-clock eos-7050-ptp-boundary-p2p-delay eos-7050-ptp-gptp-ethernet eos-ptp-boundary-one-step eos-synce-disabled-source-candidate eos-synce-dual-reference-priorities eos-synce-network-option1-interface-priority eos-synce-network-option2-default-interface-priority
 eos,System,Management VRF,V,cEOSarm-lab 4.35.8M management trial 2 (local-readback),624,,eos-management-vrf-http-api,,,
 eos,System,Console and VTY,V,cEOSarm-lab 4.35.8M services trial 1 (local-readback),416,console-timeout-15 console-timeout-30 console-timeout-5,eos-console-ssh-idle-timeout,,,
 eos,System,Local users and RBAC,V,,,,eos-local-user-role-reference,,,
@@ -1279,7 +1279,7 @@ sonic,Visibility,NetFlow and IPFIX,?,,,,,,,
 sonic,Visibility,sFlow,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / SONiC VS 70edc086 CONFIG_DB (local-readback),230 231,sflow-both-0 sflow-both-30 sflow-both-300 sflow-rx-0 sflow-rx-30 sflow-rx-300 sflow-tx-0 sflow-tx-30 sflow-tx-300,sonic-sflow-dual-collectors sonic-sflow-port,,,
 sonic,Visibility,SPAN and ERSPAN,P,SONiC VS 70edc086 CONFIG_DB (local-readback),40,,sonic-mirror-session,,,
 sonic,Visibility,Packet capture,P,Docker VS master.1318746-cbd805516 routing and services (local-readback),310,,sonic-erspan-capture,,,
-sonic,Visibility,Active probes,?,,,,,,,
+sonic,Visibility,Active probes,P,Community SONiC dual-ToR link prober (documented) / Community SONiC MUX cable (caveat) / SONiC VS master.1318746-cbd805516 link probes (local-readback),818 819 825,,sonic-mux-active-active sonic-mux-active-standby sonic-mux-hardware-prober sonic-mux-heartbeat-asymmetric sonic-mux-heartbeat-dual sonic-mux-loss-reporting sonic-mux-pair-manual sonic-mux-ports sonic-mux-tor-source sonic-mux-vlan-source,,,
 sonic,Visibility,Counters and thresholds,P,SONiC VS 70edc086 CONFIG_DB (local-readback) / Docker VS master.1318746-cbd805516 policy controls trial 1 (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback) / SONiC VS 70edc086 CONFIG_DB resources (local-readback),232 634 678 679 680 681,,sonic-crm-fdb-acl sonic-crm-ip-forwarding sonic-crm-mpls-srv6 sonic-crm-nat-multicast sonic-crm-route-limits sonic-crm-route-percentage-thresholds sonic-crm-route-used-counts,,,
 sonic,Visibility,Environmental alarms,H,Docker VS master.1318746-cbd805516 chassis trial 1 (local-readback),607,,sonic-chassis-thermal-fast sonic-chassis-thermal-interval sonic-chassis-thermal-slow sonic-chassis-thermal-status,,,sonic-hw-asic-temperature-poller
 sonic,Interfaces,Ethernet identity,V,,,description-0 description-1 description-2,,,,
@@ -1460,7 +1460,7 @@ vyos,System,Domain and resolver,V,2026.12.24-0014-rolling routing (local-readbac
 vyos,System,Banners,V,,,,vyos-system-banner,,,
 vyos,System,Clock,V,,,,vyos-system-clock-ntp,,,
 vyos,System,NTP,V,2026.12.24-0014-rolling (local-readback) / 2026.12.24-0014-rolling routing (local-readback),22 208,ntp-4 ntp-6 ntp-prefer,vyos-ntp,,,
-vyos,System,PTP and SyncE,?,,,,,,,
+vyos,System,PTP and SyncE,?,VyOS rolling NTP service (platform-limit),823,,,,,
 vyos,System,Management VRF,V,VyOS rolling 2026.12.24-0014 management trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 management trial 2 (local-readback) / VyOS rolling 2026.12.24-0014 management trial 2 (local-control-plane),625 626 627,,vyos-more-vrf-admin-ssh,,,
 vyos,System,Console and VTY,P,,,console-serial-115200 console-serial-38400 console-serial-9600,vyos-more-console-serial,,,
 vyos,System,Local users and RBAC,V,,,,vyos-more-operator-group vyos-operator-show-membership,,,
@@ -1652,7 +1652,7 @@ vyos,Platform,SONiC persistence,-,,,,,,,
 vyos,Platform,SONiC ASIC namespaces,-,,,,,,,
 vyos,Platform,VyOS configuration tree,V,,,,vyos-config-tree-retain-commit-history,,,
 vyos,Platform,VyOS VPP,P,,,,vyos-monitoring-vpp-stats,,,vyos-vpp-dpdk-queue-resources
-vyos,Scale,Device resource behavior,P,VyOS rolling system conntrack (caveat),815,,vyos-conntrack-sizing-expected vyos-conntrack-sizing-hash-only vyos-conntrack-sizing-limits vyos-conntrack-sizing-table-only vyos-resource-conntrack-capacity,,,
+vyos,Scale,Device resource behavior,P,VyOS rolling system conntrack (caveat) / VyOS rolling 2026.12.24-0014 conntrack sizing (local-readback),815 817,,vyos-conntrack-sizing-expected vyos-conntrack-sizing-hash-only vyos-conntrack-sizing-limits vyos-conntrack-sizing-table-only vyos-resource-conntrack-capacity,,,
 vyos,Scale,Failure and upgrade behavior,P,VyOS rolling 2026.12.24-0014 bond trial 1 (local-readback) / VyOS rolling 2026.12.24-0014 active-backup trial 1 (local-incomplete) / VyOS rolling 2026.12.24-0014 active-backup trial 2 (local-readback) / VyOS rolling 2026.12.24-0014 active-backup trial 2 (local-software-forwarding),501 505 506 507,,vyos-recovery-reboot vyos-recovery-reload vyos-recovery-software-watchdog,,,vyos-recovery-hardware-watchdog
 vyos,Services,Voice and SIP,-,,,,,,,
 vyos,Services,Application hosting,P,,,,,,vyos-container-log-policy-placeholder,

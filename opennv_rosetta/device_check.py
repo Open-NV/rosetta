@@ -9,6 +9,7 @@ from . import (
     nat64_checks,
     resource_controls,
     sonic_management,
+    sonic_mux,
     sonic_ops,
     sonic_paths,
     vyos_firewall_base,
@@ -135,6 +136,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     issues.update(nat64_checks.review(device))
+    if "sonic-mux" in device:
+        issues.update(sonic_mux.review(device["sonic-mux"]))
     if "resource-controls" in device:
         issues.update(resource_controls.review(device["resource-controls"]))
     if "vyos-monitoring" in device:
@@ -383,7 +386,9 @@ def _check(profile, text, implicit_vrfs):
         issues.update(ipsec_policy.issues(ipsec))
     if "pfc" in device:
         issues.add("pfc-queue-and-peer-review-required")
-    if "cisco-trustsec" in device:
+    if "xr-trustsec" in device:
+        issues.add("xr-trustsec-line-card-and-tag-propagation-review-required")
+    if device.keys() & {"cisco-trustsec", "xr-trustsec"}:
         issues.add("trustsec-tag-and-enforcement-review-required")
     if "snmp-notifications" in device:
         issues.add("snmp-notification-delivery-review-required")
@@ -422,7 +427,9 @@ def _check(profile, text, implicit_vrfs):
             issues.add("thermal-sensor-polling-review-required")
     if ops := device.get("sonic-non-bgp-ops"):
         issues.update(sonic_ops.issues(ops))
-    if device.keys() & {"eos-ptp", "cisco-ptp"}:
+    if "sdwan-ptp" in device:
+        issues.add("sdwan-ptp-manager-preview-and-port-review-required")
+    if device.keys() & {"eos-ptp", "cisco-ptp", "eos-synce", "sdwan-ptp"}:
         issues.add("clock-hardware-profile-and-lock-review-required")
     if telemetry := device.get("telemetry"):
         issues.add("telemetry-transport-authentication-and-access-review-required")

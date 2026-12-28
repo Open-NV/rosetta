@@ -385,5 +385,14 @@
     "native": "hw-module profile tcam format access-list ipv6 src-addr src-port dst-addr next-hdr tcp-flags payload-length common-acl location 0/7/CPU0",
     "scope": "NCS 5500 IOS XR with a compatible ingress user-defined ACL key on the selected line card",
     "verification": "Confirm location and reload requirements. Verify the active key and each programmed classifier after activation. Exercise allowed and denied IPv6 traffic in the intended direction."
+  },
+  {
+    "id": "iosxr-asr9k-cts-enable-enhanced-ethernet",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_010.html",
+    "assumption": "Cisco IOS XR ASR 9000 command reference. Global configuration enables CTS for all ASR 9000 Enhanced Ethernet line cards so interfaces can propagate CTS packets. This does not configure SGT classification, policy, authentication, or enforcement. Verify exact chassis and line-card support before deployment.",
+    "native": "hw-module cts-enable all",
+    "scope": "Cisco ASR 9000 IOS XR, Enhanced Ethernet line cards",
+    "verification": "Check every installed line card and the documented controller readback on each test port. Confirm observed tag propagation at a peer. Verify classification and enforcement separately."
   }
 ]

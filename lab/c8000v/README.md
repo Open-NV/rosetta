@@ -358,3 +358,26 @@ only on a licensed, isolated lab host with the prerequisites above.
 the ACL entry. The runner stopped on an unexpected prompt at the following
 exit. It never collected a final readback. That attempt cannot distinguish
 a command problem from a console synchronization problem.
+
+[Trial 2 runner](https://github.com/Open-NV/rosetta/tree/e3f80760fa3723ca72f6d376b08083fc96a2c172/lab/c8000v)
+is retained in Git. An [offline console test](../../tests/opennv/test_c8000v_nat64.py)
+reproduced a mode failure when the previous ACL prompt appeared again before
+the exit echo. An optional Tcl capture could retain the previous suffix. The
+lab did not retain a raw console transcript to prove the cause on the guest.
+The revised runner sets [terminal width](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/system-management/system-management/m_cf-cli-basics.html)
+to 160 for the session. It requires the command echo, captures the global
+mode explicitly and allows at most two redraws of the prior prompt before
+the echo. It sends each planned command once. A wrong post-echo prompt or
+absence of an echo still blocks the record.
+
+[Trial 3](../../fixtures/captures/iosxe/c8000v-nat64/trial-3.json) returned
+the expected prompt through step 8. The new echo guard saw the step 9 exit
+and the expected global configuration prompt. It also classified a
+non-success indication during the step. The runner stopped before the
+ACL declaration. A diagnostic could reflect asynchronous console output
+or a command issue. No final readback was obtained. Neither numbered
+trial establishes whether the permit would appear with a sequence.
+
+For a future completed run, the verifier's `--numbered` mode requires
+the numbered plan digest and separate alternate-ACE field. A recognized
+alternative spelling cannot set the exact-match bit.

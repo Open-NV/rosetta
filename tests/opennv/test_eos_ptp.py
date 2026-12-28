@@ -138,8 +138,17 @@ def test_ethernet_timing_profiles_do_not_imply_clock_lock(case):
 
     cfg = case["native"]
     model = parse("eos", cfg)
-    clock = model[ROOT]["eos-ptp"]
-    assert ("one-step" in clock) == (" one-step" in cfg)
+    has_ptp = any(line.startswith("ptp mode ") for line in cfg.splitlines())
+    has_synce = "sync-e" in cfg.splitlines()
+    assert has_ptp or has_synce
+    assert ("eos-ptp" in model[ROOT]) == has_ptp
+    assert ("eos-synce" in model[ROOT]) == has_synce
+    if has_ptp:
+        assert ("one-step" in model[ROOT]["eos-ptp"]) == (" one-step" in cfg)
+    if has_synce:
+        sync = model[ROOT]["eos-synce"]
+        assert f" network option {sync['network-option']}" in cfg.splitlines()
+        assert len(sync["interface"]) == cfg.splitlines().count(" sync-e")
     assert parse("eos", translate("eos", model)) == model
     assert (
         "clock-hardware-profile-and-lock-review-required"

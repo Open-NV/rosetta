@@ -62,6 +62,11 @@ and slot with CPU0. Review 8000 full-scale support by hardware revision
 and software release, particularly for 8700 K100. Exclude unsupported
 devices such as the 8010 from a route-scale trial.
 
+The [isolated VyOS trial](../lab/vyos/README.md#connection-tracking-sizes)
+on 2026.12.24-0014 rolling reproduced a 196,608 entry limit, 49,152 hash buckets
+and 3,072 expectation entries as stored configuration. The trial did not
+measure connection capacity.
+
 ## Qualification procedure
 
 1. Record SKU, release, ASIC, slots, active templates, requested templates,

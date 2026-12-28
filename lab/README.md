@@ -10,7 +10,7 @@ The [single-switch MLAG trial](../fixtures/captures/eos/mlag/trial-1.json) repro
 
 [Three Catalyst AAA attempts](c8000v/README.md#aaa-endpoint-only-probe) distinguish an incomplete console test, six rejected declarations and a complete readback after explicit AAA activation on a fresh boot. The [AAA configuration checks](../docs/aaa-servers.md#reproduce-the-observations) compare host and group selections on cEOS and independent TACACS+ and RADIUS commits on VyOS. No remote login was attempted.
 
-The [Catalyst NAT64 trial](c8000v/README.md#stateful-nat64-readback) retained an ACL mismatch and a rejected pool form. Both [cEOS routed IP counter commands](../fixtures/captures/eos/counters/trial-1.json) were unavailable on the tested image. [VyOS monitoring](vyos/README.md#local-monitoring) returned all three settings after commit. These are configuration checks only.
+The [Catalyst NAT64 trial](c8000v/README.md#stateful-nat64-readback) retained an ACL mismatch and a rejected pool form. Both [cEOS routed IP counter commands](../fixtures/captures/eos/counters/trial-1.json) were unavailable on the tested image. [VyOS monitoring](vyos/README.md#local-monitoring) returned all three settings after commit. A separate [VyOS connection tracking trial](vyos/README.md#connection-tracking-sizes) retained three sizing settings. These are configuration checks only.
 
 See the [isolated VRRP runs](../docs/virtual-gateways.md) for comparable single-router checks and failure records.
 
@@ -33,6 +33,10 @@ Each record applies only to the named build, interface type and measured operati
 These facts describe one local campaign. They are not software support statements. A reference platform supplied by Cisco Modeling Labs is [restricted to its licensed environment](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/) unless independent rights are available. Keep all images and credentials outside this repository. Local lab runs are opt-in and separate from CI.
 
 ## Confirmed local observations
+
+[SONiC VS dual-ToR](sonic/README.md#dual-tor-link-probes) matched all ten probe and cable configurations in CONFIG_DB. Heartbeats, link state changes and packet flow still need a peer topology.
+
+[Catalyst stateful NAT64](c8000v/README.md#stateful-nat64-readback) produced ten new scoped matches on the first trial. The permit entry remained unresolved. Two later attempts stopped during configuration and earned no readback credit.
 
 [Arista cEOSarm](eos/) ran with a private cgroup namespace and container-local cgroup2 mount. The guest needed extra capabilities to initialize its services. The [successful command stream](../fixtures/captures/eos/candidate.txt) is also available as an [indented candidate](../fixtures/captures/eos/candidate.cfg). The [filtered running configuration](../fixtures/captures/eos/running-readback.cfg) confirmed the hostname, loopback, description, /32 and NTP server. Explicit `no shutdown` was omitted. The test keeps this difference and makes no operational state assertion. A separate [BGP attempt](../fixtures/captures/eos/bgp-unavailable.txt) returned an unavailable-command error before a process could be created. The [follow-up trial](../fixtures/captures/eos/routing/) reached the routing agents and confirmed 16 selected lines including BGP configuration after guest-local networking changes. A [third configuration trial](eos/peer/) added an isolated IPv4 BGP peer. Both sides exchanged prefixes. EOS selected the peer path, then removed it after withdrawal while retaining its own route. Forwarding, time sync and reboot remain untested.
 

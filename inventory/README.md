@@ -44,7 +44,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Banners | V | V | C | V | V | V | P | V | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | V | C | V | V | V | V | V | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | V | C | V | V | V | V | V | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | H | ? | H | H | H | H | ? | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | H | C | H | H | H | H | ? | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | P | V | C | V | V | V | V | V | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | V | C | V | V | V | P | P | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | V | C | V | V | V | P | V | Privilege, groups, command roles, password references and SSH keys |
@@ -81,7 +81,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | sFlow | H | ? | ? | P | P | P | P | V | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | P | H | P | P | P | P | P | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | V | C | P | P | P | P | V | Embedded capture, direction, circular buffer, ACL and export |
-| Active probes | V | V | C | P | V | P | ? | P | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
+| Active probes | V | V | C | P | V | P | P | P | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | P | P | P | P | P | P | P | Counter width, refresh, clear, link transitions, rates and storms |
 | Environmental alarms | H | H | H | H | H | H | H | ? | Power budget, sensors, fan thresholds and failure notifications |
 
@@ -259,7 +259,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Remote access | P | P | C | - | ? | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | - | - | - | - | - | - | V | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | H | H | C | H | ? | ? | - | - | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | H | H | C | H | H | ? | - | - | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 

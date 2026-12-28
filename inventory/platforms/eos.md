@@ -29,7 +29,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Banners | V | — | [Path](../schema/search.md#match-eos-banners) | [Vector 2](../../fixtures/typed/eos.json#L1284) · [Strict 1](../../fixtures/research/eos.json#L339) | Login, MOTD, exec, arbitrary delimiters, empty lines and Unicode |
 | Clock | V | — | — | [Strict 1](../../fixtures/research/eos.json#L325) | Time zone, DST recurrence, UTC offset and local logging |
 | NTP | V | [local-readback 51](#source-51) | [Path](../schema/search.md#match-eos-ntp) | [Vector 3](../../fixtures/typed/eos.json#L1399) · [Strict 1](../../fixtures/research/eos.json#L178) | Server, peer, prefer, polling, version, source VRF and authentication |
-| PTP and SyncE | H | — | — | [Plan 4](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
+| PTP and SyncE | H | [caveat 822](#source-822) | — | [Plan 8](../../fixtures/hardware/eos.json#L3) | Boundary and transparent clocks, profiles, timestamping, DPLL lock |
 | Management VRF | V | [local-readback 624](#source-624) | — | [Strict 1](../../fixtures/research/eos.json#L626) | Out-of-band address, IPv6, gateway, source selection and leakage |
 | Console and VTY | V | [local-readback 416](#source-416) | — | [Vector 3](../../fixtures/typed/eos.json#L3940) · [Strict 1](../../fixtures/research/eos.json#L633) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-eos-local-users-and-rbac) | [Strict 1](../../fixtures/research/eos.json#L640) | Privilege, groups, command roles, password references and SSH keys |
@@ -1249,3 +1249,9 @@ Both configured ingress and egress Layer 3 IP counter commands were unavailable 
 **caveat** · [EOS Strata capacity logging](https://www.arista.com/en/um-eos/eos-system-event-logging)
 
 Per-slice warning controls require actual ASIC table labels. A zero threshold suppresses warnings. Verify the logging path separately from capacity.
+
+### Source 822
+
+**caveat** · [EOS 4.37.0F synchronous Ethernet](https://www.arista.com/en/um-eos/eos-ethernet-ports)
+
+Network option and Ethernet input priorities require a consistent reference topology. Verify source selection, clock lock and failover on supported timing hardware.

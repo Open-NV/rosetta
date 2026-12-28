@@ -273,6 +273,8 @@ def check_references(
         for domain in group["bridge-domain"]:
             for attachment in domain["attachment-circuit"]:
                 ref("storm-attachment-circuit", index, attachment["interface"] in interface_names)
+    for index, cable in enumerate(device.get("sonic-mux", {}).get("cable", []), start=1):
+        ref("sonic-mux-port", index, cable["interface"] in interface_names)
     for index, port in enumerate(device.get("sonic-access", {}).get("pac-port", []), start=1):
         ref("sonic-pac-port", index, port["interface"] in interface_names)
     for index, acl_binding in enumerate(device.get("mac-acl", {}).get("mac-binding", []), start=1):

@@ -421,5 +421,41 @@
     "native": "hardware capacity alert table EFP feature Slice-2 threshold 95",
     "scope": "EOS on supported Strata-based 7050X hardware with matching slice inventory",
     "verification": "Compare configured thresholds and per-slice warning delivery before and after the test. Confirm other slices continue to report. Restore alerting after the test."
+  },
+  {
+    "id": "eos-synce-network-option1-interface-priority",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. Network option must match every device in the synchronization trail. Priority 1 is the highest source-selection priority. This does not prove clock lock, holdover, or external reference availability.",
+    "native": "sync-e\n network option 1\nexit\ninterface Ethernet1\n sync-e\n  priority 1\n",
+    "scope": "Arista EOS 4.37.0F, SyncE-capable physical Ethernet1",
+    "verification": "Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware."
+  },
+  {
+    "id": "eos-synce-network-option2-default-interface-priority",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. Network option 2 must match every device in the synchronization trail. Omitted interface priority uses the documented default of 127. This does not prove clock lock, holdover, or external reference availability.",
+    "native": "sync-e\n network option 2\nexit\ninterface Ethernet2\n sync-e\n",
+    "scope": "Arista EOS 4.37.0F, SyncE-capable physical Ethernet2",
+    "verification": "Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware."
+  },
+  {
+    "id": "eos-synce-disabled-source-candidate",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Arista EOS 4.37.0F SyncE configuration on a model and physical port that support synchronous Ethernet. The documented disabled priority keeps Ethernet3 from participating in source selection and can prevent a timing loop in an intentionally designed topology. This is not a global SyncE disable and does not establish a live clock state.",
+    "native": "sync-e\n network option 1\nexit\ninterface Ethernet3\n sync-e\n  priority disabled\n",
+    "scope": "Arista EOS 4.37.0F, SyncE-capable physical Ethernet3",
+    "verification": "Use show sync-e selection to check the configured candidate state. Confirm the source topology and loop prevention with physical timing peers."
+  },
+  {
+    "id": "eos-synce-dual-reference-priorities",
+    "feature": "PTP and SyncE",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Two candidates at opposite priority bounds and one excluded port. Control quality levels and check selected input during loss and restoration of each reference.",
+    "native": "sync-e\n network option 1\nexit\ninterface Ethernet1\n description Primary reference\n sync-e\n  priority 1\ninterface Ethernet2\n sync-e\n  priority 255\ninterface Ethernet3\n sync-e\n  priority disabled\n",
+    "scope": "EOS 4.37.0F on three SyncE-capable Ethernet ports with independent timing sources.",
+    "verification": "Use show sync-e and show sync-e selection for operational state. Confirm frequency lock, quality level, source selection, and failover using compatible physical timing peers on the target hardware."
   }
 ]

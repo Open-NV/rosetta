@@ -146,6 +146,7 @@ PROFILES = json.loads((ROOT / "lab/sonic/campaign-services-5.json").read_text())
 GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
 PASSWH = json.loads((ROOT / "lab/sonic/campaign-passwh-9.json").read_text())
 RESTART_EVENTS = json.loads((ROOT / "lab/sonic/campaign-restart-events-14.json").read_text())
+MUX = json.loads((ROOT / "lab/sonic/campaign-mux-10.json").read_text())
 RESOURCES = json.loads((ROOT / "lab/sonic/campaign-resources-8.json").read_text())
 NAT44 = json.loads((ROOT / "lab/sonic/campaign-nat-4.json").read_text())
 RELAY_PAC = json.loads((ROOT / "lab/sonic/campaign-relay-pac-8.json").read_text())
@@ -176,6 +177,7 @@ CAMPAIGNS = [
     (RESTART_EVENTS, 14, 0),
     (PASSWH, 9, 0),
     (RESOURCES, 8, 0),
+    (MUX, 10, 0),
     (NAT44, 4, 0),
     (GATEWAY, 9, 0),
     (PROFILES, 5, 0),
@@ -273,7 +275,7 @@ def test_sonic_campaign_pins_exact_observed_values(plan, key):
     "plan,key",
     [
         pytest.param(plan, key, id=key)
-        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH)
+        for plan in (GATEWAY, RESOURCES, RESTART_EVENTS, PASSWH, MUX)
         for key in plan["source_fixture_ids"]
     ],
 )
@@ -300,8 +302,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 347
-    assert sum(row["status"] == "passed" for row in results) == 343
+    assert len(results) == len({row["case_id"] for row in results}) == 357
+    assert sum(row["status"] == "passed" for row in results) == 353
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 
