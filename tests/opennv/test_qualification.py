@@ -98,8 +98,25 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
                 assert row["lab_plan"] in {"P", "?"}
             elif row["feature"] == "RIP and RIPng":
                 assert row["lab_plan"] == "?"
+            elif row["feature"] in ("OSPFv3", "IS-IS"):
+                proto = "ospf6" if row["feature"] == "OSPFv3" else "isis"
+                assert row["frr_file_examples"].split() == [
+                    "lab/sonic/split/cases.json",
+                    "lab/sonic/split/interior/cases.json",
+                    f"lab/sonic/split/interior/{proto}-red.cfg",
+                    f"lab/sonic/split/interior/{proto}-blue.cfg",
+                ]
+                assert row["lab_plan"] == "P"
+                assert "native CONFIG_DB integration and persistence" in row["open_checks"]
+                assert {
+                    "local-readback",
+                    "local-control-plane",
+                    "local-reachability",
+                    "local-incomplete",
+                } <= set(row["local_observations"].split())
+                assert "local-software-forwarding" not in row["local_observations"]
             else:
-                assert row["feature"] in {"OSPFv3", "IS-IS", "Policy-based routing"}
+                assert row["feature"] == "Policy-based routing"
                 assert row["frr_file_examples"] == "lab/sonic/split/cases.json"
                 assert row["lab_plan"] == "P"
             frr.update(row["frr_file_examples"].split())
@@ -117,9 +134,15 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
         "lab/sonic/rip/partner/partner-b.cfg",
         "lab/sonic/split/cases.json",
         "lab/sonic/segment/cases.json",
+        "lab/sonic/split/interior/cases.json",
+        *(
+            f"lab/sonic/split/interior/{proto}-{side}.cfg"
+            for proto in ("ospf6", "isis")
+            for side in ("red", "blue")
+        ),
     }
     assert {
-        r["feature"] for r in rows if r["frr_file_examples"] == "lab/sonic/split/cases.json"
+        r["feature"] for r in rows if "lab/sonic/split/cases.json" in r["frr_file_examples"].split()
     } == {c["feature"] for c in json.loads((BASE / "lab/sonic/split/cases.json").read_text())}
     assert all((BASE / p).is_file() for p in manager | frr)
 

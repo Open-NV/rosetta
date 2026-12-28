@@ -1,0 +1,38 @@
+{
+  "kind": "sanitized exploratory observations",
+  "date_utc": "2026-12-28",
+  "build": "master.1318746-cbd805516",
+  "frr": "10.7.1",
+  "normal_startup": false,
+  "config_db_applied": false,
+  "trials": [
+    {
+      "protocol": "isis",
+      "change": "Both Ethernet0 interfaces used isis metric 30 level-2.",
+      "vtysh_load_exits": [2, 2],
+      "metric_rejected": true,
+      "superseded_by": "interior-isis-invalid-metric-order"
+    },
+    {
+      "protocol": "isis",
+      "change": "Both endpoints used isis metric level-2 30 with no level-1 metric or explicit LSP generation timer.",
+      "vtysh_load_exits": [0, 0],
+      "additional_running_line": "isis metric level-1 10",
+      "red_neighbor_observed": "Up",
+      "remote_host_routes_observed": 0,
+      "icmp_received": 0,
+      "icmp_transmitted": 12,
+      "qualification": "One short observation window does not establish permanent failure or its cause."
+    },
+    {
+      "protocol": "ospf6",
+      "change": "Red Ethernet0 was brought back up without restoring its two IPv6 addresses.",
+      "initial_echo_replies": [3, 3],
+      "remote_hosts_after_link_down": 0,
+      "approximate_recovery_wait_seconds": 8,
+      "red_neighbors_after_link_up": 0,
+      "remote_hosts_after_link_up": 0,
+      "qualification": "A subsequent trial verified the two missing red IPv6 addresses and restored them before checking recovery."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "captured_utc": "2026-12-28T15:52:02.789837+00:00",
+  "results": {
+    "interior-ospfv3-p2p-default": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-p2p-timers": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-area42-cost": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-loopback-passive": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-ethernet-passive": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-broadcast-timers": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-p2p-fast-timers": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-high-area-cost": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-ipv4-l2": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-ipv6-l2": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-dual-stack": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-passive-loopback": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-metric-level2": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-hello-settings": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-level1-2": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-ipv6-passive-loopback": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-ospfv3-invalid-network": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-ospfv3-invalid-hello-zero": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-ospfv3-invalid-cost-high": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-isis-invalid-multiplier": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-isis-invalid-interval": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-isis-invalid-metric": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-isis-invalid-metric-order": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-ospfv3-p2mp": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-lsp-generation": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-lsp-timers": {
+      "exit": 0,
+      "unknown_command": false,
+      "diagnostic": false
+    },
+    "interior-isis-lsp-generation-zero": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    },
+    "interior-isis-lsp-generation-121": {
+      "exit": 2,
+      "unknown_command": true,
+      "diagnostic": true
+    }
+  },
+  "matched": true,
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "cases_sha256": "22bcfd7e5aa00bf0257e73abe0333e310624432a52b2f9d6db49c0dfe68081ba",
+  "network": "none",
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "read_only_root": true,
+  "image_user": "frr",
+  "entrypoint": "python3 isolated mode",
+  "command": "vtysh -C -f",
+  "mode": "interior-frr-file-syntax-only",
+  "config_db_applied": false,
+  "routing_daemons_started": false,
+  "traffic_generated": false,
+  "daemons": {
+    "isisd": {
+      "executable": true,
+      "packaged_setting": "no"
+    },
+    "ospf6d": {
+      "executable": true,
+      "packaged_setting": "no"
+    }
+  }
+}

@@ -6,8 +6,8 @@ have different ownership and persistence requirements.
 
 | Family | Modeled configuration |
 | --- | --- |
-| [OSPFv3](https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst) | Router ID, interface area, cost and passive setting |
-| [IS-IS](https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst) | One process, NET ending in 00, level, metric style, IPv6 unicast topology and Ethernet interface attachments |
+| [OSPFv3](https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst) | Router ID, interface area, cost, passive setting, hello and dead intervals and three network types |
+| [IS-IS](https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst) | One process, NET ending in 00, levels, topology, dual-stack bindings, passive mode, per-level metrics, hello timers and LSP timers |
 | [Policy-based routing](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst) | Sequence 1–700, source or destination prefix, next hop or named group and an interface policy binding |
 
 ```python
@@ -28,5 +28,22 @@ next hops. Other combinations need separate qualification.
 
 The [SONiC VS syntax probe](../lab/sonic/split/README.md) observed
 six accepted inputs and three rejections. The startup file disabled
-all three daemons. Confirm routing mode, daemon availability, process
-startup and persistence before testing adjacencies and forwarding.
+all three daemons. The [separate live pair trials](../lab/sonic/split/interior/)
+started the packaged OSPFv3 and IS-IS processes directly. They tested
+adjacency, host route loss, endpoint echo and recovery. Native boot,
+CONFIG_DB ownership and transit behavior remain open.
+
+## Modeling details
+
+Routed interfaces can carry both IP families for the same IS-IS process.
+Separate level 1 and level 2 settings are preserved for metrics, hello
+intervals and multipliers. The adapter rejects repeated settings or a mix
+of unqualified and per-level values for one option. It keeps a lone
+generation interval distinct from a complete LSP timer tuple. It never
+fills the omitted timer fields using one guest's observed defaults.
+
+OSPFv3 network types include broadcast, point-to-point and
+point-to-multipoint. Only the point-to-point link was exercised with a
+neighbor in this trial. The [28 CLI cases](../lab/sonic/split/interior/cases.json)
+explain the assumptions and deliberate failures. The standalone model
+does not enforce agreement between separate routers' timers.

@@ -6,15 +6,15 @@ import datetime as dt
 import hashlib
 import json
 import os
-import re
 import signal
 import subprocess
 import sys
 import uuid
 from pathlib import Path
 
+from lab.sonic import frr_lab
 from lab.sonic.rip.partner import guest
-from lab.sonic.rip.probe import IMAGE, NAME, PIN, docker, require
+from lab.sonic.rip.probe import IMAGE, PIN, require
 from opennv_rosetta.frr_rip import parse_frr_rip
 
 BASE = Path(__file__).resolve().parent
@@ -24,20 +24,6 @@ HASHES = {
     "peer.py": "6e81f2ca7e012f7a502619a9ad7973d4a2035349d7909b7fc44413adc8232267",
     "partner-a.cfg": "d116fd83c7b50d14d4b89c2d0749ad19c59b47ab242f3f298c66253c990c0bc1",
     "partner-b.cfg": "b531b71531d32ad404ad9adc26a66d6dc036d7f7ae07d5fc4a8984c649b9929b",
-}
-CAPS = (
-    "SETUID",
-    "SETGID",
-    "SYS_ADMIN",
-    "KILL",
-    "CHOWN",
-    "NET_ADMIN",
-    "NET_RAW",
-    "NET_BIND_SERVICE",
-)
-TMPFS = {
-    path: f"rw,nosuid,nodev,noexec,size={size}m"
-    for path, size in (("/tmp", 12), ("/run", 16), ("/var/tmp", 8))
 }
 MASKS = ("before", "installed", "exported", "during_withdrawal", "remaining")
 
@@ -62,92 +48,8 @@ def inputs(variant):
     return args
 
 
-def owned(cid, owner):
-    (row,) = json.loads(docker("inspect", cid))
-    require(row["Id"] == cid and row["Name"] == "/" + NAME)
-    require(row["Config"]["Labels"].get(OWNER) == owner)
-    return row
-
-
-def verify(row, args):
-    host, config = row["HostConfig"], row["Config"]
-    require(row["State"]["Status"] == "created" and row["Image"] == IMAGE)
-    require(
-        config["User"] == "0:0"
-        and config["Entrypoint"] == ["/usr/bin/python3"]
-        and config["Cmd"] == args
-    )
-    require(
-        host["NetworkMode"] == "none"
-        and not host["PidMode"]
-        and host["IpcMode"] in ("private", "none")
-    )
-    require(
-        not host["Binds"] and not row["Mounts"] and not host["Devices"] and not host["PortBindings"]
-    )
-    require(host["ReadonlyRootfs"] and not host["Privileged"] and host["Tmpfs"] == TMPFS)
-    require(host["SecurityOpt"] == ["no-new-privileges"] and host["CapDrop"] == ["ALL"])
-    require({cap.removeprefix("CAP_") for cap in host["CapAdd"]} == set(CAPS))
-    require(set(host["GroupAdd"]) == {"frrvty", "frr"})
-    require(host["PidsLimit"] == 42 and host["NanoCpus"] == 500000000)
-    require(host["Memory"] == host["MemorySwap"] == 512 * 1024**2)
-
-
 def execute(args):
-    require(not docker("ps", "--all", "--filter", "name=^/" + NAME + "$", "--format", "{{.ID}}"))
-    owner = uuid.uuid4().hex
-    options = []
-    for cap in CAPS:
-        options += ["--cap-add", cap]
-    for path, flags in TMPFS.items():
-        options += ["--tmpfs", path + ":" + flags]
-    cid = docker(
-        "create",
-        "--name",
-        NAME,
-        "--label",
-        OWNER + "=" + owner,
-        "--pull",
-        "never",
-        "--platform",
-        "linux/amd64",
-        "--network",
-        "none",
-        "--cpus",
-        "0.5",
-        "--memory",
-        "512m",
-        "--memory-swap",
-        "512m",
-        "--cap-drop",
-        "ALL",
-        "--security-opt",
-        "no-new-privileges",
-        "--read-only",
-        "--pids-limit",
-        "42",
-        "--user",
-        "0:0",
-        "--group-add",
-        "frrvty",
-        "--group-add",
-        "frr",
-        *options,
-        "--entrypoint",
-        "/usr/bin/python3",
-        IMAGE,
-        *args,
-    )
-    require(re.fullmatch("[a-f0-9]{64}", cid))
-    try:
-        verify(owned(cid, owner), args)
-        raw = docker("start", "--attach", cid, timeout=85)
-        state = owned(cid, owner)["State"]
-        require(state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"])
-        return json.loads(raw)
-    finally:
-        owned(cid, owner)
-        docker("rm", "--force", cid)
+    return frr_lab.execute(args, OWNER)
 
 
 def check(variant, result):

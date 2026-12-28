@@ -127,7 +127,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
-- [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB.
+- [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
 - [FRR RIP and RIPng files](docs/frr-rip.md) replay fourteen packaged-parser cases. [Two Ethernet partner policies](lab/sonic/rip/partner/) also verify dual-stack import, export and withdrawal with FRR started directly inside SONiC VS.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.

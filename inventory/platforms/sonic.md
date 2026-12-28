@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **106** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **108** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -143,7 +143,7 @@ Example links open the first case in each group. Vector includes independent exp
 | NAT64 and NPTv6 | ? | — | — | — | Stateful/stateless translation, prefix, DNS64 and route interactions |
 | Carrier-grade NAT | ? | — | — | — | Port blocks, deterministic mappings, HA, session logging and scale |
 | Reverse path validation | ? | [caveat 704](#source-704) | — | — | Strict/loose, default exception, VRF and asymmetric path tests |
-| ICMP and path discovery | V | — | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
+| ICMP and path discovery | V | [local-reachability 753](#source-753) · [local-reachability 756](#source-756) | — | — | Redirects, unreachables, rate limits, fragmentation and PMTUD |
 
 ## Routing
 
@@ -156,10 +156,10 @@ Example links open the first case in each group. Vector includes independent exp
 | RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
-| OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
+| OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-incomplete 750](#source-750) · [local-readback 751](#source-751) · [local-control-plane 752](#source-752) · [local-reachability 753](#source-753) | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | P | [local-readback 324](#source-324) · [local-readback 325](#source-325) · [local-readback 326](#source-326) · [local-readback 327](#source-327) · [local-readback 328](#source-328) · [local-readback 329](#source-329) · [local-readback 330](#source-330) · [local-readback 331](#source-331) · [local-mismatch 342](#source-342) | — | [Strict 8](../../fixtures/research/sonic.json#L1074) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | P | [local-readback 318](#source-318) · [local-readback 319](#source-319) · [local-readback 320](#source-320) · [local-readback 321](#source-321) · [local-readback 334](#source-334) · [local-mismatch 409](#source-409) | — | [Strict 5](../../fixtures/research/sonic.json#L1032) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) · [local-syntax 748](#source-748) · [local-rejection 749](#source-749) · [local-incomplete 750](#source-750) · [local-readback 754](#source-754) · [local-control-plane 755](#source-755) · [local-reachability 756](#source-756) | — | — | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | — | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 310](#source-310) | — | [Vector 3](../../fixtures/typed/sonic.json#L2001) · [Strict 1](../../fixtures/research/sonic.json#L927) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-readback 68](#source-68) · [local-readback 69](#source-69) · [local-readback 70](#source-70) · [local-readback 71](#source-71) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-prefix-sets) | [Vector 7](../../fixtures/typed/sonic.json#L855) · [Strict 7](../../fixtures/research/sonic.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -2054,3 +2054,57 @@ The four opposite prefix selections and both protocols matched before and after 
 **local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 partner B](../../fixtures/captures/sonic/rip/partner/partner-b.json)
 
 Only the opposite IPv4 and IPv6 prefixes were learned and advertised. Both learned routes disappeared on withdrawal. No CONFIG_DB or traffic forwarding test.
+
+### Source 748
+
+**local-syntax** · [SONiC VS master.1318746-cbd805516 direct FRR interior grammar](../../fixtures/captures/sonic/split/interior/syntax.json)
+
+The packaged CLI accepted 19 inputs and rejected nine negative controls. No routing process ran in this phase.
+
+### Source 749
+
+**local-rejection** · [SONiC VS direct FRR 10.7.1 initial IS-IS metric](../../fixtures/captures/sonic/split/interior/exploration.json)
+
+Both loads rejected a metric followed by the level. The final trials place the level before the metric.
+
+### Source 750
+
+**local-incomplete** · [SONiC VS direct FRR 10.7.1 initial IS-IS and OSPFv3](../../fixtures/captures/sonic/split/interior/exploration.json)
+
+A short IS-IS observation showed an Up neighbor without remote routes. The initial OSPFv3 recovery check lacked restored IPv6 addresses. Later probes checked both route tables and both directions.
+
+### Source 751
+
+**local-readback** · [SONiC VS direct FRR 10.7.1 OSPFv3 pair](../../fixtures/captures/sonic/split/interior/ospf6.json)
+
+Router IDs, area zero, link type, timers, cost and passive loopback matched before and after the outage on both endpoints. Direct startup bypassed CONFIG_DB.
+
+### Source 752
+
+**local-control-plane** · [SONiC VS direct FRR 10.7.1 OSPFv3 pair](../../fixtures/captures/sonic/split/interior/ospf6.json)
+
+Both neighbors reached Full and IPv6 host routes were selected and installed. Routes went away with the link down and returned after interface and address restoration.
+
+### Source 753
+
+**local-reachability** · [SONiC VS direct FRR 10.7.1 OSPFv3 endpoints](../../fixtures/captures/sonic/split/interior/ospf6.json)
+
+Twelve IPv6 echo replies across two endpoints before and after recovery. No forwarding through a third interface, path MTU discovery or ASIC test.
+
+### Source 754
+
+**local-readback** · [SONiC VS direct FRR 10.7.1 level 2 pair](../../fixtures/captures/sonic/split/interior/isis.json)
+
+Both NETs, passive loopbacks, dual-stack attachments, separate level metrics and timers were checked before and after the outage. FRR expanded the generation interval into a combined timer command. No CONFIG_DB test.
+
+### Source 755
+
+**local-control-plane** · [SONiC VS direct FRR 10.7.1 level 2 pair](../../fixtures/captures/sonic/split/interior/isis.json)
+
+Level 2 adjacencies and all four remote IPv4 and IPv6 host routes were checked before outage and after restoration. Withdrawal was verified in zebra and Linux.
+
+### Source 756
+
+**local-reachability** · [SONiC VS direct FRR 10.7.1 level 2 endpoints](../../fixtures/captures/sonic/split/interior/isis.json)
+
+Twenty-four IPv4 and IPv6 echo replies across the two endpoints before and after recovery. Endpoints were in the same guest. No transit forwarding or hardware qualification.

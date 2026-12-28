@@ -1,0 +1,74 @@
+{
+  "protocol": "ospf6",
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "guest_sha256": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+  "config_sha256": {
+    "red": {
+      "input": "3294ee5a0e76a52911ea6cdc69ad971bd8858af0640e3fc4ac249f3c2a4189ae",
+      "readback": "a0aca8d4f00f8fb5beb5214eb2c63bce99a60fa36854f980c07c089b14acd6e9"
+    },
+    "blue": {
+      "input": "0bb67e5a8f8728c0a9c78380dce8c6bc8df6b11942324be54ab4c2fcb044711c",
+      "readback": "8549d483de9636e7cf95b838f245807b47be5b491bf5b377a5ef476d0f27e496"
+    }
+  },
+  "frr": "10.7.1",
+  "daemons_per_endpoint": [
+    "zebra",
+    "mgmtd",
+    "ospf6d"
+  ],
+  "normal_startup": false,
+  "config_db_applied": false,
+  "daemon_packaged_enabled": false,
+  "network": "none",
+  "read_only_root": true,
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "readback_before_and_after": true,
+  "link_fault": "red Ethernet0 administratively down",
+  "neighbor_state_checked": "Full",
+  "verified_paths": {
+    "red-ipv6": {
+      "source": "2001:db8:1::1",
+      "prefix": "2001:db8:2::1/128",
+      "via": "fe80::2",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 110
+    },
+    "blue-ipv6": {
+      "source": "2001:db8:2::1",
+      "prefix": "2001:db8:1::1/128",
+      "via": "fe80::1",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 110
+    }
+  },
+  "zebra_and_kernel_checked": true,
+  "probe": "ICMP echo between local loopbacks",
+  "payload_bytes": 1400,
+  "transit_forwarding_tested": false,
+  "hardware_tested": false,
+  "initial": {
+    "red-ipv6": "3/3",
+    "blue-ipv6": "3/3"
+  },
+  "withdrawal": {
+    "red-ipv6": "unreachable",
+    "blue-ipv6": "unreachable"
+  },
+  "ipv6_reapplied": [
+    "fe80::1",
+    "2001:db8:100::1"
+  ],
+  "recovery": {
+    "red-ipv6": "3/3",
+    "blue-ipv6": "3/3"
+  },
+  "matched": true,
+  "captured_utc": "2026-12-28T15:52:32.663805+00:00"
+}

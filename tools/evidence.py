@@ -130,6 +130,7 @@ def image_evidence(rows):
                 "local-incomplete",
                 "local-readback",
                 "local-control-plane",
+                "local-reachability",
                 "local-commit",
                 "local-software-forwarding",
                 "local-rejection",

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "interior-ospfv3-p2p-default",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic point-to-point Ethernet link. IPv4-format router ID is protocol identity.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n!\nrouter ospf6\n ospf6 router-id 192.0.2.10\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-p2p-timers",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic point-to-point timers assumed consistent at both ends.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 hello-interval 5\n ipv6 ospf6 dead-interval 20\n!\nrouter ospf6\n ospf6 router-id 192.0.2.11\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-area42-cost",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic Ethernet interface in area 0.0.0.42 with explicit cost.",
+    "native": "interface Ethernet4\n ipv6 ospf6 area 0.0.0.42\n ipv6 ospf6 cost 25\n!\nrouter ospf6\n ospf6 router-id 192.0.2.12\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-loopback-passive",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic passive loopback. no adjacency is expected.",
+    "native": "interface Loopback0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.13\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-ethernet-passive",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic passive Ethernet. no adjacency is expected.",
+    "native": "interface Ethernet4\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.14\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-broadcast-timers",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic broadcast Ethernet with conventional 10/40-second timers.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network broadcast\n ipv6 ospf6 hello-interval 10\n ipv6 ospf6 dead-interval 40\n!\nrouter ospf6\n ospf6 router-id 192.0.2.15\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-p2p-fast-timers",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic point-to-point Ethernet. timers assumed consistent at both ends.",
+    "native": "interface Ethernet4\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-point\n ipv6 ospf6 hello-interval 1\n ipv6 ospf6 dead-interval 4\n!\nrouter ospf6\n ospf6 router-id 192.0.2.16\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-high-area-cost",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Synthetic Ethernet with valid 32-bit area and 16-bit cost values.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.255.255\n ipv6 ospf6 cost 65535\n!\nrouter ospf6\n ospf6 router-id 192.0.2.17\n!\n"
+  },
+  {
+    "id": "interior-isis-ipv4-l2",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic IPv4 IS-IS point-to-point adjacency.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0009.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-ipv6-l2",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic IPv6-only IS-IS adjacency with IPv6 unicast topology.",
+    "native": "interface Ethernet4\n ipv6 router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0010.00\n is-type level-2-only\n metric-style wide\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-dual-stack",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic dual-stack Ethernet uses one LAB process. RFC 1195/5308 cover integrated IPv4/IPv6 IS-IS.",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0011.00\n is-type level-2-only\n metric-style wide\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-passive-loopback",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic passive IPv4 loopback. no adjacency expected.",
+    "native": "interface Loopback0\n ip router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0012.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-metric-level2",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic IPv4 adjacency with in-range level-2 metric.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n isis metric level-2 42\n!\nrouter isis LAB\n net 49.0001.0000.0000.0013.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-hello-settings",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic level-2 adjacency uses documented hello interval and multiplier.",
+    "native": "interface Ethernet4\n ip router isis LAB\n isis network point-to-point\n isis hello-interval level-2 10\n isis hello-multiplier level-2 3\n!\nrouter isis LAB\n net 49.0001.0000.0000.0014.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-level1-2",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic IPv4 link in an L1/L2 process. no neighbor implied.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis network point-to-point\n!\nrouter isis LAB\n net 49.0001.0000.0000.0015.00\n is-type level-1-2\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-ipv6-passive-loopback",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Synthetic passive IPv6 loopback under IPv6-enabled LAB.",
+    "native": "interface Loopback0\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0016.00\n is-type level-2-only\n metric-style wide\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-invalid-network",
+    "feature": "OSPFv3",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Network type is not one of documented choices.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-pointx\n!\nrouter ospf6\n ospf6 router-id 192.0.2.26\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-invalid-hello-zero",
+    "feature": "OSPFv3",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Zero-second Hello interval is invalid.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 hello-interval 0\n!\nrouter ospf6\n ospf6 router-id 192.0.2.27\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-invalid-cost-high",
+    "feature": "OSPFv3",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.1/ospf6d.html",
+    "assumption": "Cost exceeds documented 16-bit positive bound.",
+    "native": "interface Ethernet4\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 65536\n!\nrouter ospf6\n ospf6 router-id 192.0.2.28\n!\n"
+  },
+  {
+    "id": "interior-isis-invalid-multiplier",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Multiplier 1 is below documented 2..100.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis hello-multiplier level-2 1\n!\nrouter isis LAB\n net 49.0001.0000.0000.0020.00\n is-type level-2-only\n!\n"
+  },
+  {
+    "id": "interior-isis-invalid-interval",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "601 seconds exceeds documented 1..600.",
+    "native": "interface Ethernet4\n ipv6 router isis LAB\n isis hello-interval level-2 601\n!\nrouter isis LAB\n net 49.0001.0000.0000.0021.00\n is-type level-2-only\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-invalid-metric",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "Exceeds documented maximum wide metric 16777215.",
+    "native": "interface Ethernet0\n ip router isis LAB\n isis metric level-2 16777216\n!\nrouter isis LAB\n net 49.0001.0000.0000.0022.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-isis-invalid-metric-order",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/stable-10.2/isisd.html",
+    "assumption": "FRR requires level selector before metric value.",
+    "native": "interface Ethernet4\n ip router isis LAB\n isis metric 30 level-2\n!\nrouter isis LAB\n net 49.0001.0000.0000.0023.00\n is-type level-2-only\n metric-style wide\n!\n"
+  },
+  {
+    "id": "interior-ospfv3-p2mp",
+    "feature": "OSPFv3",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/ospf6d.html",
+    "assumption": "This tests the multipoint form on Ethernet. The live pair uses point-to-point.",
+    "native": "interface Ethernet0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 network point-to-multipoint\n ipv6 ospf6 cost 30\n ipv6 ospf6 hello-interval 2\n ipv6 ospf6 dead-interval 8\n!\ninterface Loopback0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 passive\n!\nrouter ospf6\n ospf6 router-id 192.0.2.1\n!\n"
+  },
+  {
+    "id": "interior-isis-lsp-generation",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/isisd.html",
+    "assumption": "A two-second regeneration interval keeps the test bounded.",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 2\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-lsp-timers",
+    "feature": "IS-IS",
+    "expect_syntax": true,
+    "source": "https://docs.frrouting.org/en/latest/isisd.html",
+    "assumption": "The packaged daemon expanded the single generation timer to this full form.",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-timers gen-interval 2 refresh-interval 900 max-lifetime 1200\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-lsp-generation-zero",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/isisd.html",
+    "assumption": "The minimum regeneration interval is one second.",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 0\n topology ipv6-unicast\n!\n"
+  },
+  {
+    "id": "interior-isis-lsp-generation-121",
+    "feature": "IS-IS",
+    "expect_syntax": false,
+    "source": "https://docs.frrouting.org/en/latest/isisd.html",
+    "assumption": "The maximum regeneration interval is 120 seconds.",
+    "native": "interface Ethernet0\n ip router isis LAB\n ipv6 router isis LAB\n isis network point-to-point\n isis hello-interval 2\n isis hello-multiplier 4\n isis metric level-1 10\n isis metric level-2 30\n!\ninterface Loopback0\n ip router isis LAB\n ipv6 router isis LAB\n isis passive\n!\nrouter isis LAB\n net 49.0001.0000.0000.0001.00\n is-type level-2-only\n lsp-gen-interval 121\n topology ipv6-unicast\n!\n"
+  }
+]

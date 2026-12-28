@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from lab.sonic import frr_lab
 from lab.sonic.rip.partner import guest, peer, run
 from opennv_rosetta.frr_rip import parse_frr_rip, render_frr_rip
 
@@ -111,7 +112,7 @@ def test_reject_crossed_revisions_and_arbitrary_command_lines(tmp_path, monkeypa
 def container(args, owner):
     return {
         "Id": CID,
-        "Name": "/" + run.NAME,
+        "Name": "/" + frr_lab.NAME,
         "Image": run.IMAGE,
         "Mounts": [],
         "State": {"Status": "created"},
@@ -130,10 +131,10 @@ def container(args, owner):
             "PortBindings": {},
             "Privileged": False,
             "ReadonlyRootfs": True,
-            "Tmpfs": run.TMPFS,
+            "Tmpfs": frr_lab.TMPFS,
             "SecurityOpt": ["no-new-privileges"],
             "CapDrop": ["ALL"],
-            "CapAdd": list(run.CAPS),
+            "CapAdd": list(frr_lab.CAPS),
             "GroupAdd": ["frrvty", "frr"],
             "PidsLimit": 42,
             "NanoCpus": 500000000,
@@ -157,7 +158,7 @@ def container(args, owner):
         ("Tmpfs", {}),
         ("SecurityOpt", []),
         ("CapDrop", []),
-        ("CapAdd", list(run.CAPS) + ["SYS_PTRACE"]),
+        ("CapAdd", list(frr_lab.CAPS) + ["SYS_PTRACE"]),
         ("GroupAdd", ["frr"]),
         ("PidsLimit", 100),
         ("NanoCpus", 1000000000),
@@ -170,7 +171,7 @@ def test_boundary_refuses_environment_drift(key, value):
     row = container(args, "test")
     row["HostConfig"][key] = value
     with pytest.raises(ValueError):
-        run.verify(row, args)
+        frr_lab.verify(row, args)
 
 
 @pytest.mark.parametrize(
@@ -208,7 +209,7 @@ def test_only_claimed_guest_removed_before_next_run(monkeypatch, outcome):
             return "!" if outcome == "bad-json" else json.dumps(observation("a")[0])
         assert command == ("rm", "--force", CID)
 
-    monkeypatch.setattr(run, "docker", docker)
+    monkeypatch.setattr(frr_lab, "docker", docker)
     if outcome == "ok":
         assert run.execute(args) == observation("a")[0]
     else:

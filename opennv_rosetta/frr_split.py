@@ -23,6 +23,9 @@ class Ospf6Interface:
     area: str | None = None
     cost: int | None = None
     passive: bool = False
+    network: str | None = None
+    hello_interval: int | None = None
+    dead_interval: int | None = None
 
 
 @dataclass(frozen=True)
@@ -36,6 +39,22 @@ class IsisInterface:
     process: str
     ipv6: bool = False
     point_to_point: bool = False
+    ipv4: bool | None = None
+    passive: bool = False
+    metric: int | None = None
+    hello_interval: int | None = None
+    hello_multiplier: int | None = None
+    metric_level1: int | None = None
+    metric_level2: int | None = None
+    hello_interval_level1: int | None = None
+    hello_interval_level2: int | None = None
+    hello_multiplier_level1: int | None = None
+    hello_multiplier_level2: int | None = None
+
+    def __post_init__(self):
+        # Before dual-stack bindings, ipv6=False selected IPv4 implicitly.
+        if self.ipv4 is None:
+            object.__setattr__(self, "ipv4", not self.ipv6)
 
 
 @dataclass(frozen=True)
@@ -45,6 +64,9 @@ class IsisRouter:
     level: str | None = None
     metric_style: str | None = None
     ipv6_unicast: bool = False
+    lsp_gen_interval: int | None = None
+    lsp_refresh_interval: int | None = None
+    max_lsp_lifetime: int | None = None
 
 
 @dataclass(frozen=True)
@@ -127,6 +149,37 @@ def _valid_net(value: object) -> bool:
     )
 
 
+_ISIS_LEVEL_OPTIONS = {
+    "metric": (0, 16777215),
+    "hello-interval": (1, 600),
+    "hello-multiplier": (2, 100),
+}
+_ISIS_SUFFIXES = ("", "_level1", "_level2")
+_OSPF6_NETWORKS = ("point-to-point", "point-to-multipoint", "broadcast")
+
+
+def _validate_level_options(item: IsisInterface) -> None:
+    """Check both unqualified and per-level values once for text and model inputs."""
+    for option, (lo, hi) in _ISIS_LEVEL_OPTIONS.items():
+        key = option.replace("-", "_")
+        values = [getattr(item, key + suffix) for suffix in _ISIS_SUFFIXES]
+        if values[0] is not None and any(v is not None for v in values[1:]):
+            raise _bad()
+        if any(v is not None and (type(v) is not int or not lo <= v <= hi) for v in values):
+            raise _bad()
+
+
+def _parse_level_option(current: dict[str, object], parts: list[str]) -> None:
+    option = "isis_" + parts[1].replace("-", "_")
+    if len(parts) == 4 and parts[2] in ("level-1", "level-2"):
+        option += "_" + parts[2].replace("-", "")
+    elif len(parts) != 3:
+        raise _bad()
+    if option in current or not _UINT.fullmatch(parts[-1]):
+        raise _bad()
+    current[option] = int(parts[-1])
+
+
 def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
     if not isinstance(config, FrrSplitConfig):
         raise _bad()
@@ -152,7 +205,22 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
                 and (type(item.cost) is not int or not 1 <= item.cost <= 65535)
             )
             or type(item.passive) is not bool
-            or (item.area is None and item.cost is None and not item.passive)
+            or (
+                item.area is None
+                and item.cost is None
+                and not item.passive
+                and item.network is None
+                and item.hello_interval is None
+                and item.dead_interval is None
+            )
+            or (
+                item.network is not None
+                and (not isinstance(item.network, str) or item.network not in _OSPF6_NETWORKS)
+            )
+            or any(
+                value is not None and (type(value) is not int or not 1 <= value <= 65535)
+                for value in (item.hello_interval, item.dead_interval)
+            )
         ):
             raise _bad()
         ospf_names.add(item.name)
@@ -187,6 +255,34 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
                 )
             )
             or type(router.ipv6_unicast) is not bool
+            or (
+                router.lsp_gen_interval is not None
+                and (
+                    type(router.lsp_gen_interval) is not int
+                    or not 1 <= router.lsp_gen_interval <= 120
+                )
+            )
+            or (
+                router.lsp_refresh_interval is not None
+                and (
+                    type(router.lsp_refresh_interval) is not int
+                    or not 1 <= router.lsp_refresh_interval <= 65235
+                )
+            )
+            or (
+                router.max_lsp_lifetime is not None
+                and (
+                    type(router.max_lsp_lifetime) is not int
+                    or not 350 <= router.max_lsp_lifetime <= 65535
+                )
+            )
+            or ((router.lsp_refresh_interval is None) != (router.max_lsp_lifetime is None))
+            or (router.lsp_refresh_interval is not None and router.lsp_gen_interval is None)
+            or (
+                router.lsp_refresh_interval is not None
+                and router.max_lsp_lifetime is not None
+                and router.lsp_refresh_interval >= router.max_lsp_lifetime
+            )
         ):
             raise _bad()
     if bool(config.isis_interfaces) != (config.isis_router is not None):
@@ -201,8 +297,12 @@ def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
             or item.process != config.isis_router.name
             or type(item.ipv6) is not bool
             or type(item.point_to_point) is not bool
+            or type(item.ipv4) is not bool
+            or type(item.passive) is not bool
+            or not (item.ipv4 or item.ipv6)
         ):
             raise _bad()
+        _validate_level_options(item)
         isis_names.add(item.name)
 
     group_index: dict[str, NexthopGroup] = {}
@@ -300,22 +400,27 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
     def finish() -> None:
         nonlocal current, current_type, current_name
         if current_type == "interface" and isinstance(current, dict) and current_name is not None:
-            if "area" in current or "cost" in current or "ospf6" in current:
+            if not current:
+                raise _bad()
+            if current.keys() & {
+                "area",
+                "cost",
+                "ospf6",
+                "network",
+                "hello_interval",
+                "dead_interval",
+            }:
                 if current_name in ospf_interfaces:
                     raise _bad()
                 ospf_interfaces[current_name] = current.copy()
-            if "point_to_point" in current and "isis" not in current:
-                raise _bad()
-            if "isis" in current:
-                if current_name in isis_interfaces:
+            if "point_to_point" in current or any(k.startswith("isis_") for k in current):
+                if "isis_name" not in current or current_name in isis_interfaces:
                     raise _bad()
                 isis_interfaces[current_name] = current.copy()
             if "pbr" in current:
                 if current_name in pbr_attachments:
                     raise _bad()
                 pbr_attachments[current_name] = str(current["pbr"])
-            if not any(key in current for key in ("area", "cost", "ospf6", "isis", "pbr")):
-                raise _bad()
         if current_type == "router-ospf6" and isinstance(current, dict):
             if set(current) != {"router_id"}:
                 raise _bad()
@@ -335,6 +440,11 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
         if raw.strip() == "!":
             finish()
             continue
+        if raw.strip() == "exit":
+            if current is None:
+                raise _bad()
+            finish()
+            continue
         if raw.startswith(" "):
             if current is None or raw.startswith("  "):
                 raise _bad()
@@ -346,6 +456,26 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                 assert isinstance(current, dict)
                 if parts == ["ipv6", "ospf6", "passive"] and "ospf6" not in current:
                     current["ospf6"] = True
+                elif (
+                    len(parts) == 4
+                    and parts[:3] == ["ipv6", "ospf6", "network"]
+                    and parts[3] in _OSPF6_NETWORKS
+                    and "network" not in current
+                ):
+                    current["network"] = parts[3]
+                elif (
+                    len(parts) == 4
+                    and parts[:2] == ["ipv6", "ospf6"]
+                    and parts[2] in {"hello-interval", "dead-interval"}
+                ):
+                    key = parts[2].replace("-", "_")
+                    if (
+                        key in current
+                        or not _UINT.fullmatch(parts[3])
+                        or not 1 <= int(parts[3]) <= 65535
+                    ):
+                        raise _bad()
+                    current[key] = int(parts[3])
                 elif len(parts) == 4 and parts[:2] == ["ipv6", "ospf6"]:
                     field, value = parts[2:]
                     if field not in {"area", "cost"} or field in current:
@@ -364,14 +494,22 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                     and parts[2] == "isis"
                 ):
                     name = parts[3]
-                    if not _valid_name(name) or "isis" in current:
+                    if not _valid_name(name):
                         raise _bad()
-                    current["isis"] = (name, parts[0] == "ipv6")
+                    key = "isis_ipv6" if parts[0] == "ipv6" else "isis_ipv4"
+                    if key in current or ("isis_name" in current and current["isis_name"] != name):
+                        raise _bad()
+                    current[key] = True
+                    current["isis_name"] = name
                 elif (
                     parts == ["isis", "network", "point-to-point"]
                     and "point_to_point" not in current
                 ):
                     current["point_to_point"] = True
+                elif parts == ["isis", "passive"] and "isis_passive" not in current:
+                    current["isis_passive"] = True
+                elif len(parts) >= 2 and parts[0] == "isis" and parts[1] in _ISIS_LEVEL_OPTIONS:
+                    _parse_level_option(current, parts)
                 elif len(parts) == 2 and parts[0] == "pbr-policy" and "pbr" not in current:
                     if not _valid_name(parts[1]):
                         raise _bad()
@@ -404,6 +542,40 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
                     current["metric_style"] = parts[1]
                 elif parts == ["topology", "ipv6-unicast"] and "ipv6_unicast" not in current:
                     current["ipv6_unicast"] = True
+                elif (
+                    len(parts) == 2
+                    and parts[0] == "lsp-gen-interval"
+                    and "lsp_gen_interval" not in current
+                    and "lsp_timers" not in current
+                ):
+                    if not _UINT.fullmatch(parts[1]) or not 1 <= int(parts[1]) <= 120:
+                        raise _bad()
+                    current["lsp_gen_interval"] = int(parts[1])
+                elif parts[:1] == ["lsp-timers"]:
+                    if (
+                        len(parts) != 7
+                        or parts[1] != "gen-interval"
+                        or parts[3] != "refresh-interval"
+                        or parts[5] != "max-lifetime"
+                        or "lsp_timers" in current
+                        or "lsp_gen_interval" in current
+                        or not all(
+                            _UINT.fullmatch(value) for value in (parts[2], parts[4], parts[6])
+                        )
+                    ):
+                        raise _bad()
+                    gen, refresh, lifetime = int(parts[2]), int(parts[4]), int(parts[6])
+                    if (
+                        not 1 <= gen <= 120
+                        or not 1 <= refresh <= 65235
+                        or not 350 <= lifetime <= 65535
+                        or refresh >= lifetime
+                    ):
+                        raise _bad()
+                    current["lsp_timers"] = True
+                    current["lsp_gen_interval"] = gen
+                    current["lsp_refresh_interval"] = refresh
+                    current["max_lsp_lifetime"] = lifetime
                 else:
                     raise _bad()
             elif current_type == "nexthop-group":
@@ -486,7 +658,15 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
     finish()
 
     ospf_items = tuple(
-        Ospf6Interface(name, data.get("area"), data.get("cost"), data.get("ospf6") is True)
+        Ospf6Interface(
+            name,
+            data.get("area"),
+            data.get("cost"),
+            data.get("ospf6") is True,
+            data.get("network"),
+            data.get("hello_interval"),
+            data.get("dead_interval"),
+        )
         for name, data in sorted(ospf_interfaces.items())
     )
     if ospf_router is not None and set(ospf_router) != {"router_id"}:
@@ -501,10 +681,23 @@ def parse_frr_split(text: str) -> FrrSplitConfig:
             isis_router.get("level"),
             isis_router.get("metric_style"),
             isis_router.get("ipv6_unicast") is True,
+            isis_router.get("lsp_gen_interval"),
+            isis_router.get("lsp_refresh_interval"),
+            isis_router.get("max_lsp_lifetime"),
         )
     isis_items = tuple(
         IsisInterface(
-            name, str(data["isis"][0]), bool(data["isis"][1]), data.get("point_to_point") is True
+            name,
+            str(data["isis_name"]),
+            ipv6=data.get("isis_ipv6") is True,
+            point_to_point=data.get("point_to_point") is True,
+            ipv4=data.get("isis_ipv4") is True,
+            passive=data.get("isis_passive") is True,
+            **{
+                key.removeprefix("isis_"): value
+                for key, value in data.items()
+                if key.startswith(("isis_metric", "isis_hello_"))
+            },
         )
         for name, data in sorted(isis_interfaces.items())
     )
@@ -543,18 +736,30 @@ def render_frr_split(config: FrrSplitConfig) -> str:
             lines.append(f" ipv6 ospf6 cost {item.cost}")
         if item.passive:
             lines.append(" ipv6 ospf6 passive")
+        if item.network is not None:
+            lines.append(f" ipv6 ospf6 network {item.network}")
+        if item.hello_interval is not None:
+            lines.append(f" ipv6 ospf6 hello-interval {item.hello_interval}")
+        if item.dead_interval is not None:
+            lines.append(f" ipv6 ospf6 dead-interval {item.dead_interval}")
         lines.append("!")
     if config.ospf6_router is not None:
         lines.extend(("router ospf6", f" ospf6 router-id {config.ospf6_router.router_id}", "!"))
     for item in config.isis_interfaces:
-        lines.extend(
-            (
-                f"interface {item.name}",
-                f" {'ipv6' if item.ipv6 else 'ip'} router isis {item.process}",
-            )
-        )
+        lines.extend((f"interface {item.name}",))
+        if item.ipv4:
+            lines.append(f" ip router isis {item.process}")
+        if item.ipv6:
+            lines.append(f" ipv6 router isis {item.process}")
         if item.point_to_point:
             lines.append(" isis network point-to-point")
+        if item.passive:
+            lines.append(" isis passive")
+        for option in _ISIS_LEVEL_OPTIONS:
+            for suffix, level in zip(_ISIS_SUFFIXES, ("", " level-1", " level-2"), strict=True):
+                value = getattr(item, option.replace("-", "_") + suffix)
+                if value is not None:
+                    lines.append(f" isis {option}{level} {value}")
         lines.append("!")
     if config.isis_router is not None:
         router = config.isis_router
@@ -565,6 +770,15 @@ def render_frr_split(config: FrrSplitConfig) -> str:
             lines.append(f" metric-style {router.metric_style}")
         if router.ipv6_unicast:
             lines.append(" topology ipv6-unicast")
+        if router.lsp_gen_interval is not None:
+            if router.lsp_refresh_interval is None and router.max_lsp_lifetime is None:
+                lines.append(f" lsp-gen-interval {router.lsp_gen_interval}")
+            else:
+                lines.append(
+                    " lsp-timers gen-interval "
+                    f"{router.lsp_gen_interval} refresh-interval {router.lsp_refresh_interval} "
+                    f"max-lifetime {router.max_lsp_lifetime}"
+                )
         lines.append("!")
     for group in config.nexthop_groups:
         lines.append(f"nexthop-group {group.name}")

@@ -1,0 +1,96 @@
+{
+  "protocol": "isis",
+  "build": "master.1318746-cbd805516",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "archive_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "guest_sha256": "00f078f820da1a0575a97d92bce985c8a353edfcd13067bb86efa0e724d63607",
+  "config_sha256": {
+    "red": {
+      "input": "f7f8493ff475534a3de99bd29592b0afcb26d88ae040a085b783fc36592d1519",
+      "readback": "5eb1eafb48b88a6ab287f2a3f3ec2c7aaa3379813d3bd8ffb965397528e37a42"
+    },
+    "blue": {
+      "input": "ac6e6d0848ce3d239f3b437ebd4181fe58906734c316427476ba415ca984dddb",
+      "readback": "c60167e6c1b651ece93262631545a8943891f9b637edf841167aa0303fdd7d7d"
+    }
+  },
+  "frr": "10.7.1",
+  "daemons_per_endpoint": [
+    "zebra",
+    "mgmtd",
+    "isisd"
+  ],
+  "normal_startup": false,
+  "config_db_applied": false,
+  "daemon_packaged_enabled": false,
+  "network": "none",
+  "read_only_root": true,
+  "cpu_limit": 0.5,
+  "memory_mib": 512,
+  "readback_before_and_after": true,
+  "link_fault": "red Ethernet0 administratively down",
+  "neighbor_state_checked": "Up, level 2",
+  "verified_paths": {
+    "red-ipv4": {
+      "source": "192.0.2.1",
+      "prefix": "192.0.2.2/32",
+      "via": "203.0.113.2",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 115
+    },
+    "red-ipv6": {
+      "source": "2001:db8:1::1",
+      "prefix": "2001:db8:2::1/128",
+      "via": "fe80::2",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 115
+    },
+    "blue-ipv4": {
+      "source": "192.0.2.2",
+      "prefix": "192.0.2.1/32",
+      "via": "203.0.113.1",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 115
+    },
+    "blue-ipv6": {
+      "source": "2001:db8:2::1",
+      "prefix": "2001:db8:1::1/128",
+      "via": "fe80::1",
+      "dev": "Ethernet0",
+      "metric": 40,
+      "distance": 115
+    }
+  },
+  "zebra_and_kernel_checked": true,
+  "probe": "ICMP echo between local loopbacks",
+  "payload_bytes": 1400,
+  "transit_forwarding_tested": false,
+  "hardware_tested": false,
+  "initial": {
+    "red-ipv4": "3/3",
+    "red-ipv6": "3/3",
+    "blue-ipv4": "3/3",
+    "blue-ipv6": "3/3"
+  },
+  "withdrawal": {
+    "red-ipv4": "unreachable",
+    "red-ipv6": "unreachable",
+    "blue-ipv4": "unreachable",
+    "blue-ipv6": "unreachable"
+  },
+  "ipv6_reapplied": [
+    "fe80::1",
+    "2001:db8:100::1"
+  ],
+  "recovery": {
+    "red-ipv4": "3/3",
+    "red-ipv6": "3/3",
+    "blue-ipv4": "3/3",
+    "blue-ipv6": "3/3"
+  },
+  "matched": true,
+  "captured_utc": "2026-12-28T15:52:56.807994+00:00"
+}

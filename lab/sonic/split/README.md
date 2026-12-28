@@ -6,6 +6,10 @@ The cases are FRR-native configuration fragments, not CONFIG_DB JSON. SONiC docu
 
 FRR syntax references are [OSPFv3](https://github.com/FRRouting/frr/blob/master/doc/user/ospf6d.rst), [IS-IS](https://github.com/FRRouting/frr/blob/master/doc/user/isisd.rst) and [PBR](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst). The SONiC mode definition is in the [pinned device metadata YANG](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-device_metadata.yang).
 
+The [separate OSPFv3 and IS-IS pair trials](interior/) load four fixed
+candidates into directly started daemons and exercise route loss and
+recovery. The PBR examples here remain syntax checks.
+
 ## Offline tests
 
 Run `python -m pytest -q tests/opennv/test_sonic_split_frr.py`. Tests exercise fixture hashes, expected parser outcomes, no-configuration claims and the owned-container lifecycle through a mocked Docker CLI. No guest starts during those tests.

@@ -160,6 +160,13 @@ The [packaged FRR dry run](rip/) uses a dedicated single-process entry point
 with the network disabled. It is independent of the CONFIG_DB campaigns
 and their exact-match totals.
 
+## OSPFv3 and IS-IS route exchange
+
+[Isolated endpoint trials](split/interior/) started the packaged daemons
+directly, then checked both routing tables across an Ethernet link outage.
+Endpoint reachability is recorded separately from forwarding through a
+router and from CONFIG_DB behavior.
+
 ## Separate OSPFv3, IS-IS and PBR grammar checks
 
 [Split-mode FRR syntax](split/) covers six documented configurations and three
