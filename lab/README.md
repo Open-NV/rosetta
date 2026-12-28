@@ -155,6 +155,7 @@ the successful offline parse. No policy or peer negotiation was tested.
 
 ## Ethernet queues and descriptor rings
 
+- [VyOS Ethernet offload](vyos/offload/) returned seven statements on two boots. The second boot showed both IP flowtables and only one of four requested driver flags active.
 - [VyOS ring sizes](vyos/rings/) matched configuration and driver queries on two isolated boots.
 - [EOS transmit queues](eos/campaign-queues.md) remained unavailable after bounded retries on cEOSarm.
 - [SONiC buffer tables](sonic/README.md) have isolated CONFIG_DB readbacks.

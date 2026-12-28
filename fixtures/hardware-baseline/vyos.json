@@ -27,7 +27,23 @@
     "native_sha256": "9bb4f7162093300491a5b75075f6b66cef95c8d416cafdff93bbd7f60f7195be",
     "statements": 3,
     "syntax_sha256": "3c15ce8e8cd34bd3d49560599a4184c63bf92e8b293b89cb6e5d26ccfe221d41",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "gso",
+                "tso",
+                "gro"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-ethernet-pause-frames-disabled": {
     "native_sha256": "e391fc3219c4231ac180987e056ca51eb7fd06a808985e55a74939be2cfde0b0",
@@ -99,13 +115,48 @@
     "native_sha256": "5bbc3cef0942d71148d2963b7f325a9b8722bca964737e7f5e21b265dd6a3f52",
     "statements": 1,
     "syntax_sha256": "02e8ce4e15baaea2bb00d492ccada1b3714b8e148c4af1ef0087aa7ca25d9279",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "name": "eth1",
+              "switchdev": true
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-hardware-flowtable-offload": {
     "native_sha256": "21bde106811156c0c9cb269eceecd573bcf4c46b3627d535fbf66088e26f2eed",
     "statements": 3,
     "syntax_sha256": "cf0a9f49ef00bbaa32011099bbaab516ba5027a3202cfa1c1ba2e4c8a7ef0f49",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "hw-tc-offload"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "flowtable": [
+            {
+              "interface": [
+                "eth0"
+              ],
+              "name": "LAB-HW",
+              "offload": "hardware"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-recovery-hardware-watchdog": {
     "native_sha256": "a297f896776c7c9bec5ee326a34287dd3d6b507a8d508c64c229f790a73a3954",

@@ -20,7 +20,9 @@ module opennv-rosetta {
        memory, EOS counter and VyOS exporter and event settings. Add
        selected hardware profiles, capacity alerts, SONiC dual-ToR ICMP
        probes and connection table sizes. Add managed ordinary clock,
-       EOS SyncE and IOS XR TrustSec hardware activation settings.";
+       EOS SyncE and IOS XR TrustSec hardware activation settings.
+       Add VyOS Ethernet offload and flowtable enrollment controls,
+       Ethernet supplicant references, NX-OS FEX and IOS XE OTV.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -679,7 +681,7 @@ module opennv-rosetta {
         list multicast-link {
           key "interface";
           leaf interface { type identifier; }
-          leaf pim-mode { type enumeration { enum sparse-mode; enum dense-mode; enum sparse-dense-mode; enum enabled; } }
+          leaf pim-mode { type enumeration { enum sparse-mode; enum dense-mode; enum sparse-dense-mode; enum enabled; enum passive; } }
           leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
           leaf dr-priority { type uint32; }
           leaf passive { type boolean; }
@@ -1478,6 +1480,7 @@ module opennv-rosetta {
       }
     }
     container ethernet-services {
+      leaf-list no-ipv4-interface { type string; }
       presence "Profile-bound Ethernet service instances.";
       leaf profile { type enumeration { enum ios; enum iosxe; } mandatory true; }
       list service-instance {
@@ -1893,6 +1896,142 @@ module opennv-rosetta {
         }
       }
     }
+    container nxos-fex {
+      presence "Explicit FEX activation and devices";
+      description "NX-OS Fabric Extender configuration on a parent switch.";
+      leaf profile {
+        type string { pattern 'nxos'; }
+        mandatory true;
+      }
+      leaf feature-set {
+        type boolean;
+        mandatory true;
+        description
+          "True represents install feature-set fex and feature-set fex.
+           False represents the single feature fex activation command.";
+      }
+      list fex {
+        min-elements 1;
+        key id;
+        leaf id { type uint16 { range '101..199'; } }
+        leaf max-links {
+          type uint8 { range '1..8'; }
+          description "Static pinning uplink count; platform and FEX dependent.";
+        }
+      }
+      list uplink {
+        key name;
+        leaf name { type string; }
+        leaf kind { type enumeration { enum ethernet; enum port-channel; } mandatory true; }
+        leaf fex-id { type leafref { path '../../fex/id'; } mandatory true; }
+        description "Parent fabric uplink; switchport base mode remains owned by interface switching.";
+      }
+    }
+
+    container xe-otv {
+      presence "Bounded autonomous Cisco IOS XE Overlay Transport Virtualization configuration";
+      must "overlay-interface or site-identifier or site-bridge-domain";
+      leaf profile {
+        type enumeration { enum iosxe; }
+        mandatory true;
+      }
+      leaf site-identifier {
+        type string {
+          pattern '0000(\.[0-9A-Fa-f]{4}){2}|0[xX][0-9A-Fa-f]{1,8}';
+          pattern '0000\.0000\.0000|0[xX]0+' { modifier invert-match; }
+        }
+      }
+      leaf site-bridge-domain {
+        type uint16 { range "1..4096"; }
+      }
+      list overlay-interface {
+        key "id";
+        must "(control-group and data-group and join-interface and
+               not(adjacency-server or use-adjacency-server)) or
+              ((adjacency-server or use-adjacency-server) and join-interface and
+               not(control-group or data-group)) or
+              (service-instance and not(control-group or data-group or join-interface
+               or vpn-name or isis-timers or adjacency-server or use-adjacency-server))";
+        leaf id { type uint16 { range "0..512"; } }
+        leaf vpn-name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,19}'; } }
+        leaf description { type string { length "1..200"; } }
+        leaf control-group { type string; }
+        leaf adjacency-server {
+          type boolean;
+          must ". = 'true'";
+          description "Act as a unicast-only OTV adjacency server.";
+        }
+        leaf-list use-adjacency-server {
+          type string;
+          max-elements 2;
+          ordered-by user;
+          description "Unicast-only primary IPv4 address followed by the optional secondary.";
+        }
+        leaf-list data-group { type string; max-elements 8; ordered-by user; }
+        leaf join-interface { type string; }
+        leaf enabled { type boolean; }
+        leaf no-ip-address { type boolean; must ". = 'true'"; }
+        list service-instance {
+          key "id";
+          unique "vlan";
+          leaf id { type uint16 { range "1..8000"; } }
+          leaf vlan { type uint16 { range "1..4094"; } mandatory true; }
+          leaf bridge-domain { type uint16 { range "1..4094"; } mandatory true; }
+        }
+        container isis-timers {
+          presence "Explicit IS-IS controls on an overlay";
+          leaf priority { type uint8 { range "0..127"; } }
+          leaf csnp-interval { type uint16 { range "1..65535"; } }
+          leaf hello-interval {
+            type union {
+              type uint16 { range "1..65535"; }
+              type enumeration { enum minimal; }
+            }
+          }
+          leaf hello-multiplier { type uint16 { range "1..65535"; } }
+          leaf lsp-interval { type uint16 { range "1..65535"; } }
+          leaf hello-padding { type boolean; must ". = 'false'"; }
+        }
+      }
+    }
+
+    container vyos-eapol {
+      presence "Ethernet supplicant PKI references";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list ethernet-eapol {
+        key interface;
+        min-elements 1;
+        leaf interface { type string { pattern 'eth(0|[1-9][0-9]{0,4})'; } }
+        leaf-list ca-certificate { ordered-by user; type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } }
+        leaf certificate { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]*'; } }
+        must "ca-certificate or certificate";
+      }
+    }
+    container vyos-offload {
+      presence "Explicit kernel NIC or firewall flowtable configuration";
+      must "ethernet or flowtable or state-policy-target";
+      leaf profile { type enumeration { enum vyos; } mandatory true; }
+      list ethernet {
+        key "name";
+        must "feature or switchdev";
+        leaf name { type string { pattern 'eth(0|[1-9][0-9]{0,4})'; } }
+        leaf switchdev { type boolean; must ". = 'true'"; }
+        leaf-list feature {
+          type enumeration {
+            enum rx; enum sg; enum gso; enum tso; enum gro; enum lro;
+            enum rps; enum rfs; enum hw-tc-offload;
+          }
+        }
+      }
+      list flowtable {
+        key "name";
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,62}'; } }
+        leaf description { type string { length "1..127"; } }
+        leaf-list interface { type string; min-elements 1; }
+        leaf offload { type enumeration { enum software; enum hardware; } }
+      }
+      leaf state-policy-target { type string; }
+    }
     container vyos-firewall-base {
       presence "Explicit VyOS IPv4 or IPv6 input or forward base-filter chains.";
       leaf profile { type enumeration { enum vyos; } mandatory true; }
@@ -1908,7 +2047,10 @@ module opennv-rosetta {
           key number;
           ordered-by user;
           leaf number { type uint32 { range "1..999999"; } }
-          leaf action { type enumeration { enum accept; enum drop; enum reject; } mandatory true; }
+          must "(action = 'offload' and ../hook = 'forward' and offload-target)
+                or (action != 'offload' and not(offload-target))";
+          leaf action { type enumeration { enum accept; enum drop; enum reject; enum offload; } mandatory true; }
+          leaf offload-target { type string; }
           leaf source-prefix { type prefix; }
           leaf destination-prefix { type prefix; }
           leaf protocol { type enumeration { enum tcp; enum udp; enum icmp; enum icmpv6; } }

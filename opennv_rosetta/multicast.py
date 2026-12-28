@@ -213,6 +213,8 @@ class Projection:
                 if p not in IOS and m[1] != "sparse-mode":
                     return False
                 put(link(), "pim-mode", m[1])
+            elif p == "iosxe" and line == "ip pim passive":
+                put(link(), "pim-mode", "passive")
             elif m := re.fullmatch(pim + r" dr-priority ([0-9]+)", line):
                 put(link(), "dr-priority", number(m[1]))
             elif p == "eos" and (m := re.fullmatch(r"pim ipv4 hello interval ([0-9]+)", line)):
@@ -614,6 +616,12 @@ def validate(data):
         if "mdt-data" in scope:
             check_ip(scope["mdt-data"], v, True, True)
         for row in scope.get("multicast-link", []):
+            if row.get("pim-mode") == "passive" and (
+                profile != "iosxe" or v != 4 or "dr-priority" in row or "hello-interval" in row
+            ):
+                raise ConfigError(
+                    "Passive PIM requires an autonomous IOS XE IPv4 port without active election settings"
+                )
             if len(row) == 1 or (v == 6 and row.get("version") == 3):
                 raise ConfigError("Invalid listener profile")
             if profile == "vyos":

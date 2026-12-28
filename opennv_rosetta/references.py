@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
+from . import vyos_offload
 from .model import ROOT, ConfigError
 from .model import validate as validate_model
 from .sdwan import is_service_vpn
@@ -96,6 +97,22 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    for index, row in enumerate(device.get("vyos-eapol", {}).get("ethernet-eapol", []), 1):
+        ref("vyos-eapol-ethernet-interface", index, row["interface"] in interface_names)
+        # Key material and PKI trust stores are intentionally external.
+        if "ca-certificate" in row:
+            ref("vyos-eapol-external-ca", index, False)
+        if "certificate" in row:
+            ref("vyos-eapol-external-certificate-and-key", index, False)
+    for index, row in enumerate(device.get("xe-otv", {}).get("overlay-interface", []), 1):
+        if "join-interface" in row:
+            ref(
+                "xe-otv-join-interface",
+                index,
+                row["join-interface"].replace(" ", "").casefold()
+                in {s.casefold() for s in interface_names},
+            )
+    vyos_offload.references(device, interface_names, ref)
     cli_interfaces = {name.casefold() for name in interface_names}
     for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
         if proc.get("profile") in {"nxos", "eos"}:

@@ -6864,11 +6864,174 @@
       }
     }
   },
+  "iosxe-otv-isis-timers": {
+    "native_sha256": "922107a0053ceb29f97df244fc56e58ce4bcecfead8a7b00bce085dd30d0e96e",
+    "statements": 10,
+    "syntax_sha256": "e723310f98623ccdb537bbda96c9a338437c3586d71e5cb9d65a9cbdcce44e71",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.3",
+              "data-group": [
+                "232.1.4.0/28"
+              ],
+              "enabled": true,
+              "id": 3,
+              "isis-timers": {
+                "csnp-interval": 100,
+                "hello-interval": "minimal",
+                "hello-multiplier": 30,
+                "hello-padding": false,
+                "lsp-interval": 30
+              },
+              "join-interface": "TenGigabitEthernet0/0/0"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-otv-multicast-overlay-edge": {
     "native_sha256": "7b2871cf90258ec4f318d08833211421a504bbe813adbada748bf7e82127a3c6",
     "statements": 25,
     "syntax_sha256": "9a09f7f84ba20fdbd835574bbe4f78a6fc642936430c56fbc9ccdc382276122f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/0"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 20,
+              "id": 20,
+              "interface": "GigabitEthernet0/0/0",
+              "outer-vlan": 20
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "GigabitEthernet0/0/2",
+                  "pim-mode": "passive",
+                  "version": 3
+                }
+              ],
+              "routing": "distributed",
+              "ssm-default": true,
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.1",
+              "data-group": [
+                "232.10.0.0/28"
+              ],
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/2",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 20,
+                  "id": 20,
+                  "vlan": 20
+                }
+              ],
+              "vpn-name": "LABOTV1"
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 20,
+          "site-identifier": "0000.0000.0020"
+        }
+      }
+    }
+  },
+  "iosxe-otv-multicast-overlay-projection": {
+    "native_sha256": "5d5b99167dfa739270365512ca177cd1b1d1ad1d896025b465b60b8d7188bc96",
+    "statements": 9,
+    "syntax_sha256": "0af08a02411b8ad903ecbd4b770cb391a19768a1300316c509a835c343c57d25",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.1",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "description": "synthetic OTV multicast overlay",
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/2",
+              "vpn-name": "LAB-OVERLAY"
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 100,
+          "site-identifier": "0000.0000.0100"
+        }
+      }
+    }
+  },
+  "iosxe-otv-multiple-data-groups": {
+    "native_sha256": "65cb7097118f870b523aa69ace0cf46fa89b2c90da0f9a259f9d396e03949233",
+    "statements": 7,
+    "syntax_sha256": "b108dccd6a0e50cd6556e4c1015037bb661848c68358186a04cb0f3b4fc56683",
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.2",
+              "data-group": [
+                "232.1.2.0/28",
+                "232.1.3.0/28"
+              ],
+              "enabled": true,
+              "id": 2,
+              "join-interface": "Port-channel10",
+              "vpn-name": "LAB-OVERLAY-2"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-otv-overlay": {
     "native_sha256": "f98abb56b9a523ef50731c03631ccb5f2afb9c749c24ab21be5a99a93a11953b",
@@ -6880,25 +7043,557 @@
     "native_sha256": "c309353e1259be719b6aa828432a3452aa87c2a2636c1491a1300dcce4ac1b78",
     "statements": 10,
     "syntax_sha256": "1b690a3a2f0d4b7f4332ecb865e581dadbb6b8ca5dd6cb3e3fc437d5f0581fac",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.7.1",
+              "data-group": [
+                "232.10.7.0/28"
+              ],
+              "enabled": true,
+              "id": 7,
+              "isis-timers": {
+                "hello-interval": 20,
+                "hello-multiplier": 4,
+                "priority": 32
+              },
+              "join-interface": "GigabitEthernet0/0/7",
+              "no-ip-address": true,
+              "vpn-name": "LABOTV7"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-otv-overlay-multicast": {
     "native_sha256": "0cf4154d415ea8e1fc80412a65c91c646bd77c464346ee1183bdcb3d347ade93",
     "statements": 5,
     "syntax_sha256": "cb86c4c5fe4245c27ed95c23be469326c8e1dd8ea6c23dc10e7c9d1b26db62a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "control-group": "239.1.1.1",
+              "data-group": [
+                "232.1.1.0/28"
+              ],
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/2",
+              "vpn-name": "LAB-OVERLAY"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-otv-overlay-vlan-service-instance": {
     "native_sha256": "58b60804dfc6ca2b31172f4923d70786605915bf0118e06be9ae161c7944ff07",
     "statements": 4,
     "syntax_sha256": "99b79ec4a3d60419c715625666cc3e031facb8ba5705f2747a7f96ac1e3d2b68",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "id": 8,
+              "service-instance": [
+                {
+                  "bridge-domain": 220,
+                  "id": 220,
+                  "vlan": 220
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-otv-site-id": {
     "native_sha256": "975d1279b60fcd42b34ba3d8e2a4c442124cb38dbec25725adefbe67575e8d7f",
     "statements": 2,
     "syntax_sha256": "536e2b5953bdbbe05e2aaf9805087fdd595addb4056ebd7612c374565c9660e1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "xe-otv": {
+          "profile": "iosxe",
+          "site-bridge-domain": 100,
+          "site-identifier": "0000.0000.0100"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-client-alternate-site": {
+    "native_sha256": "111915ea390b2f038fb19a81d3b7bf4f23c351585252d8bacf2c1a4b2d33abcb",
+    "statements": 23,
+    "syntax_sha256": "0e52d30e37e641df38adb310dc4310e0e3e38180fb6cbe31e1e2f0208cbb8723",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.4/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                }
+              ],
+              "use-adjacency-server": [
+                "192.0.2.1",
+                "192.0.2.2"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0x4"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-client-redundant": {
+    "native_sha256": "a1fe0d99cd9051af00993334bc9700e585679c64eae94beefc987342e22600a0",
+    "statements": 23,
+    "syntax_sha256": "3e27329a9525d15ba4a92e0ba6e95926eaf84a16580d10676b81f57db62437cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.3/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                }
+              ],
+              "use-adjacency-server": [
+                "192.0.2.1",
+                "192.0.2.2"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0000.0000.0003"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-client-single": {
+    "native_sha256": "f11bf6a85593bd5399f1ffdfef040e197aa50d9cc1ee1de618a541c61997bb75",
+    "statements": 29,
+    "syntax_sha256": "5545165bfe6c5459534c6e604512eb796a1a9bba597d1f1e05c5a193a2ee7866",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            },
+            {
+              "bridge-domain": 201,
+              "id": 11,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 101
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                },
+                {
+                  "bridge-domain": 201,
+                  "id": 11,
+                  "vlan": 101
+                }
+              ],
+              "use-adjacency-server": [
+                "192.0.2.1"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0000.0000.0002"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-server-primary": {
+    "native_sha256": "80e583df76610171cdc727e12a0a97b90c4ba5493f57eacf6f651cd1cc1295ee",
+    "statements": 23,
+    "syntax_sha256": "12e4e3437b1d77fb1afda73c0ad04d656504c34e94cf4c53778766a0a02c467b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "adjacency-server": true,
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0000.0000.0001"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-server-secondary": {
+    "native_sha256": "ed8ad66ea29729bbf48e821713cb7c152fa16451b099dbc5d46faee98ac77ba3",
+    "statements": 23,
+    "syntax_sha256": "c782ce76aa4d9ded42f8b525a86c0840daca7f04f8d73c1ace3563b35bfcc331",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "adjacency-server": true,
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                }
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0x2"
+        }
+      }
+    }
+  },
+  "iosxe-otv-unicast-server-self": {
+    "native_sha256": "72212d3fb9a3cbaf45f74ebf9906d13cc13566cbe18528f7758c625f2de1a4d2",
+    "statements": 30,
+    "syntax_sha256": "66e7370c75cadc7b39b7b3227c7f5e437768148125763f9b7fe46a1d4fc0233e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-services": {
+          "no-ipv4-interface": [
+            "GigabitEthernet0/0/1"
+          ],
+          "profile": "iosxe",
+          "service-instance": [
+            {
+              "bridge-domain": 1,
+              "id": 1,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 1
+            },
+            {
+              "bridge-domain": 200,
+              "id": 10,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 100
+            },
+            {
+              "bridge-domain": 201,
+              "id": 11,
+              "interface": "GigabitEthernet0/0/1",
+              "outer-vlan": 101
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/29"
+                ],
+                "enabled": true,
+                "mtu": 1600,
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "xe-otv": {
+          "overlay-interface": [
+            {
+              "adjacency-server": true,
+              "enabled": true,
+              "id": 1,
+              "join-interface": "GigabitEthernet0/0/0",
+              "no-ip-address": true,
+              "service-instance": [
+                {
+                  "bridge-domain": 200,
+                  "id": 10,
+                  "vlan": 100
+                },
+                {
+                  "bridge-domain": 201,
+                  "id": 11,
+                  "vlan": 101
+                }
+              ],
+              "use-adjacency-server": [
+                "192.0.2.1"
+              ]
+            }
+          ],
+          "profile": "iosxe",
+          "site-bridge-domain": 1,
+          "site-identifier": "0000.0000.0001"
+        }
+      }
+    }
   },
   "iosxe-packet-capture-epc": {
     "native_sha256": "3a2d661c408147d9f157533bbbdbc3a67a226971eed2f3612adfc04369d98eb4",

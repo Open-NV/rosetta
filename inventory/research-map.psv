@@ -2612,3 +2612,39 @@ sonic-mux-active-active|Active probes
 sonic-mux-hardware-prober|Active probes
 sonic-mux-pair-manual|Active probes
 sonic-mux-ports|Active probes
+vyos-eapol-ca-client-pki-references|802.1X and MAB
+vyos-eapol-intermediate-ca-reference|802.1X and MAB
+vyos-eapol-client-certificate-reference|802.1X and MAB
+vyos-eapol-independent-ethernet-ports|802.1X and MAB
+vyos-eapol-multiple-ca-chain-references|802.1X and MAB
+vyos-eapol-separate-ca-and-client-names|802.1X and MAB
+vyos-eapol-mac-identity-default|802.1X and MAB
+iosxe-otv-multicast-overlay-projection|OTV
+iosxe-otv-multiple-data-groups|OTV
+iosxe-otv-isis-timers|OTV
+vyos-offload-virtio-lab|NIC offload
+vyos-offload-receive-gro|NIC offload
+vyos-offload-tx-fallback|NIC offload
+vyos-offload-software-tx|NIC offload
+vyos-offload-receive-checksum|NIC offload
+vyos-offload-flow-steering|NIC offload
+vyos-offload-large-receive-endpoint|NIC offload
+vyos-offload-independent-ports|NIC offload
+vyos-flowtable-default|Hardware flow offload
+vyos-flowtable-description|Hardware flow offload
+vyos-flowtable-tagged|Hardware flow offload
+vyos-flowtable-global|Hardware flow offload
+vyos-flowtable-bond|Hardware flow offload
+vyos-flowtable-hardware-pair|Hardware flow offload
+vyos-flowtable-ipv4-tcp|Hardware flow offload
+vyos-flowtable-ipv4-udp|Hardware flow offload
+vyos-flowtable-ipv6-tcp|Hardware flow offload
+vyos-flowtable-ipv6-udp|Hardware flow offload
+iosxe-otv-unicast-server-self|OTV
+iosxe-otv-unicast-client-single|OTV
+iosxe-otv-unicast-server-primary|OTV
+iosxe-otv-unicast-server-secondary|OTV
+iosxe-otv-unicast-client-redundant|OTV
+iosxe-otv-unicast-client-alternate-site|OTV
+vyos-flowtable-tunnel|Hardware flow offload
+vyos-flowtable-wireguard|Hardware flow offload

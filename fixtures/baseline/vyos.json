@@ -2703,6 +2703,153 @@
       }
     }
   },
+  "vyos-eapol-ca-client-pki-references": {
+    "native_sha256": "21471bcc53dd464c74955183a5bf079d159fc0bc20fa4a68c5418688c00bbcc0",
+    "statements": 2,
+    "syntax_sha256": "6017aab2f7e3d346a01bf6138d8ee5f319daff23148cf535b35a582f06866a07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-ROOT"
+              ],
+              "certificate": "LAB-CLIENT",
+              "interface": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-client-certificate-reference": {
+    "native_sha256": "a509da1ffe80183352726f8e0bfd67cbd1daa21a9717e130d33e0184f7b368c5",
+    "statements": 1,
+    "syntax_sha256": "8886253ca68d0b42e75626dc0a6b9728b7f238fc0e4a7e48da4e231133b6d80f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "certificate": "LAB-CLIENT-PAIR",
+              "interface": "eth2"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-independent-ethernet-ports": {
+    "native_sha256": "af317c9a67b47de64646c087fd2be2bae2c81594c53b6cbcaad4d75d9a50c3b4",
+    "statements": 2,
+    "syntax_sha256": "0bb767f33182e266855d26225c3c3ead4f9a8b9de9219e3bf2b8271f1a442056",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-CA-A"
+              ],
+              "interface": "eth0"
+            },
+            {
+              "ca-certificate": [
+                "LAB-CA-B"
+              ],
+              "interface": "eth1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-intermediate-ca-reference": {
+    "native_sha256": "58d0b391578bcd7de711f2fe1a62adf0a3d9c47295e121c0a12584cfa89d523d",
+    "statements": 1,
+    "syntax_sha256": "4737e77a799c84677bef2354d503bdcf52ad412c328116f081b3dba8c477d2ef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-INTERMEDIATE"
+              ],
+              "interface": "eth1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-mac-identity-default": {
+    "native_sha256": "2df49a89e2362357bd8cbf1df3771744f74d9c5ba9f00c38632b27a56c3978b3",
+    "statements": 1,
+    "syntax_sha256": "fd9051583641198cacd11b0119fd54096af0664934de0857f1824e9f0e9aa4ee",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-CA"
+              ],
+              "interface": "eth4"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-multiple-ca-chain-references": {
+    "native_sha256": "b71a963780a1bd75f18391be8c97857de309a56fcf230cf8995f049da00b389e",
+    "statements": 2,
+    "syntax_sha256": "dc5a77ed9e0764d97bf893c180aaf397edc32d6f6965da6b9c637a0027b0b37e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-ROOT",
+                "LAB-INTERMEDIATE"
+              ],
+              "interface": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-eapol-separate-ca-and-client-names": {
+    "native_sha256": "67bce81c11efe8d045a174641835c0f6c81131e58ce33f5f13e37f5b6417e8aa",
+    "statements": 2,
+    "syntax_sha256": "56e76b0a3ffa11c3b194832f3a8fc9048a262664ad16e1c3adfcfd9e73559d93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-TRUST-A"
+              ],
+              "certificate": "LAB-CLIENT-A",
+              "interface": "eth3"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-ethernet-ipv4": {
     "native_sha256": "0e1cfa46d0e51c015240289196c8510908031735a69bf13ac29d182d4ae66f41",
     "statements": 2,
@@ -3299,6 +3446,428 @@
               }
             ]
           }
+        }
+      }
+    }
+  },
+  "vyos-flowtable-bond": {
+    "native_sha256": "e04aa58264db9ae29399ae051ff852028cbef9d68b0aacd3686a8b19d95ad832",
+    "statements": 2,
+    "syntax_sha256": "22fd1634de944969d7691af9f86d09fb5df6771caf794aec8011ee6dcdc0b0ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "bond0",
+                "eth1"
+              ],
+              "name": "EDGE"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-default": {
+    "native_sha256": "d0df3691851fbabe76cd838ed114de08b0c53aa8bc7899433b733ff16c8d0124",
+    "statements": 2,
+    "syntax_sha256": "5aeb0c585dae560da87e639cd033bbee2cb0dfd62ed7a1c0c301344b27a8eb88",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-description": {
+    "native_sha256": "32491e48f2a2fc0d66d27750b5ec6ff5db081cc5133ec178ad2a35c74924092a",
+    "statements": 4,
+    "syntax_sha256": "1958dc3f4f2443a6280d19946b25f24b5829dda48ffea9169cec1098b9d8b9d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "description": "Routed Ethernet",
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-global": {
+    "native_sha256": "4889a0343a4b9ba0ec1fb5ab2fa8dcc5ee42e2b5865c6ff300c625ce6ffb64f7",
+    "statements": 3,
+    "syntax_sha256": "d1504dcc5d2e20ecd7664a9d3975ff29f4e5923f6e09fe232e1581e352e513d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE"
+            }
+          ],
+          "profile": "vyos",
+          "state-policy-target": "EDGE"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-hardware-pair": {
+    "native_sha256": "608a8eaee66ee6f5231aa9bd3c9aa406e2f7777c1a9c97da3c1dc6463d3725d6",
+    "statements": 5,
+    "syntax_sha256": "e14d6495d66c644d3ef9030607e8b06696b0e73e868c59894127528b72ab401c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "hw-tc-offload"
+              ],
+              "name": "eth0"
+            },
+            {
+              "feature": [
+                "hw-tc-offload"
+              ],
+              "name": "eth1"
+            }
+          ],
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "hardware"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-ipv4-tcp": {
+    "native_sha256": "0f90d93e9860ee7f4aaa19067401166c210273484397dcee50e32ad98a48f40a",
+    "statements": 12,
+    "syntax_sha256": "58ea95806bc93ea13f000810357b335a8487918aa98f3c3ca1f9d0021912338f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "offload",
+                  "number": 10,
+                  "offload-target": "EDGE",
+                  "protocol": "tcp",
+                  "source-prefix": "192.0.2.0/24",
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "number": 20,
+                  "protocol": "tcp",
+                  "source-prefix": "192.0.2.0/24",
+                  "state": [
+                    "established"
+                  ]
+                }
+              ],
+              "family": "ipv4",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-ipv4-udp": {
+    "native_sha256": "66c53c5ac8be93b3b042662a485bcd0a2c07f2caf29ec4dca4fc034f62701713",
+    "statements": 12,
+    "syntax_sha256": "8db151e9adf1a6fccc0ca020c5c7305c9c6e43d66652c01c4b56ca588515d4d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "offload",
+                  "number": 10,
+                  "offload-target": "EDGE",
+                  "protocol": "udp",
+                  "source-prefix": "192.0.2.0/24",
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "number": 20,
+                  "protocol": "udp",
+                  "source-prefix": "192.0.2.0/24",
+                  "state": [
+                    "established"
+                  ]
+                }
+              ],
+              "family": "ipv4",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-ipv6-tcp": {
+    "native_sha256": "f8cba4eee8b8bba828e22db9e2ec5230601a8ce7fbe0562ef31f839c8eabe459",
+    "statements": 12,
+    "syntax_sha256": "d1609558b50d59e602c16b7f1740890b9b2e13f2485098e3bfe6d5821798afd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "offload",
+                  "number": 10,
+                  "offload-target": "EDGE",
+                  "protocol": "tcp",
+                  "source-prefix": "2001:db8:100::/64",
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "number": 20,
+                  "protocol": "tcp",
+                  "source-prefix": "2001:db8:100::/64",
+                  "state": [
+                    "established"
+                  ]
+                }
+              ],
+              "family": "ipv6",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-ipv6-udp": {
+    "native_sha256": "8c0b1145dc4558e084acdd3e5cd74d5fa9784e5c543bc0d83614d5c430b19a34",
+    "statements": 12,
+    "syntax_sha256": "f4a2b6150661f1da253863b809c5045d33cbe53016a64a4472edeb574b2e411a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-firewall-base": {
+          "base-chain": [
+            {
+              "base-rule": [
+                {
+                  "action": "offload",
+                  "number": 10,
+                  "offload-target": "EDGE",
+                  "protocol": "udp",
+                  "source-prefix": "2001:db8:100::/64",
+                  "state": [
+                    "established"
+                  ]
+                },
+                {
+                  "action": "accept",
+                  "number": 20,
+                  "protocol": "udp",
+                  "source-prefix": "2001:db8:100::/64",
+                  "state": [
+                    "established"
+                  ]
+                }
+              ],
+              "family": "ipv6",
+              "hook": "forward"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "eth1"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-tagged": {
+    "native_sha256": "595fae5b0f5441f4e6ed5b71a2465fb38eaac62e7e70e6cb10d0adb92b7ef1d9",
+    "statements": 2,
+    "syntax_sha256": "29cffa1e6d9bdeb32a1a5e0c88343a03ac94c4ce8acc7c0be9e6516282b715c5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0.217",
+                "eth1.318"
+              ],
+              "name": "EDGE"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-tunnel": {
+    "native_sha256": "bb738f940f7cf65cf6dc545b6da22a08cb5dc96686842729d3689baf088fb4a1",
+    "statements": 4,
+    "syntax_sha256": "e485f5a811b77ffe54c9f8cd9bc8082f991b576ef1c032e4842d10c0c723371b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "tun0"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-flowtable-wireguard": {
+    "native_sha256": "ac4168f1820a230435807c232a164b75d36006f2d8183b7304f6f3431f40fd27",
+    "statements": 4,
+    "syntax_sha256": "4892b0a2d1b29c63fb47477d2470ccc369c3255a561aa8c878ba251609eac4b7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-offload": {
+          "flowtable": [
+            {
+              "interface": [
+                "eth0",
+                "wg0"
+              ],
+              "name": "EDGE",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
         }
       }
     }
@@ -5767,6 +6336,205 @@
       }
     }
   },
+  "vyos-offload-flow-steering": {
+    "native_sha256": "6754414eaa7b7bb4a52ccefc746365c0c1df22eed389438f1024d46295ef6ede",
+    "statements": 2,
+    "syntax_sha256": "809cadbcaff2292b230049874e6948bbe4b496e5744477a1e650bbab418f29d5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "rps",
+                "rfs"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-independent-ports": {
+    "native_sha256": "71a517ec6b044c2fe8ee20367fbfbebe772b143075e5ea8bb06e637b21719d55",
+    "statements": 5,
+    "syntax_sha256": "0aeeca0725efb3f866acbb9be2b22e7c373ec49c48c36fb500489f9f6ec5b35b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "rx",
+                "gro"
+              ],
+              "name": "eth1"
+            },
+            {
+              "feature": [
+                "sg",
+                "gso",
+                "tso"
+              ],
+              "name": "eth2"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-large-receive-endpoint": {
+    "native_sha256": "8978ce3f761050e6d5c515426710555197d51258d67fcca7624ba8b7ad731137",
+    "statements": 1,
+    "syntax_sha256": "40d96b7202bc3ce70e9be3440674188426e588a09158c7a5c06ecd9d76ca6fdd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "lro"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-receive-checksum": {
+    "native_sha256": "fc2405eccc0c260f75ef57375fb7e5e23a62854401c1767eb819e44e77eb8b4b",
+    "statements": 2,
+    "syntax_sha256": "23d109333272b65c6fda05fb9944e78eaa3641e3a18ac1f2357e9c789c2779cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "rx",
+                "gro"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-receive-gro": {
+    "native_sha256": "1f68e4158901502ebfa6972ed20c9abf7d43cc680061d67f7b083e5ec054aa2a",
+    "statements": 1,
+    "syntax_sha256": "b5f5f81dea27620ca375188a2bb426d34e5cb08e2a0e575830c9370989e47421",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "gro"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-software-tx": {
+    "native_sha256": "b01ab4b608bd007a3e3b271b78522ee4724745df8206dd8f903038f911a0b4da",
+    "statements": 2,
+    "syntax_sha256": "a0e35316ec18f598fcd9c06bae540ec0dc9db6c26408677105d8a0f6a9229532",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "sg",
+                "gso"
+              ],
+              "name": "eth1"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-tx-fallback": {
+    "native_sha256": "dcb3b1e556c6fd3069ca01ae81e744ef5cb34453f92ec8b43804705fd143130d",
+    "statements": 3,
+    "syntax_sha256": "28e743467498739086149bca4dfa079d01267de82401718c1efdb734c1b7f405",
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "sg",
+                "gso",
+                "tso"
+              ],
+              "name": "eth2"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
+  "vyos-offload-virtio-lab": {
+    "native_sha256": "3aee81050513312b5864150632930f94814154b6e66904b36042cc44ac516667",
+    "statements": 7,
+    "syntax_sha256": "448f279d6e286c1a84dfdb23db32b9ace94ec97a27dabf0ab94dbbf0ed4fa975",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        },
+        "vyos-offload": {
+          "ethernet": [
+            {
+              "feature": [
+                "sg",
+                "gso",
+                "tso",
+                "gro"
+              ],
+              "name": "eth0"
+            }
+          ],
+          "flowtable": [
+            {
+              "interface": [
+                "eth0"
+              ],
+              "name": "LABFLOW",
+              "offload": "software"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
+  },
   "vyos-on-match-next-extension": {
     "native_sha256": "be54576281b53484cd691d24a22289102787e2878794b7bcc07c5bd14cae8b07",
     "statements": 4,
@@ -6440,7 +7208,22 @@
     "native_sha256": "212d1ac204f8103e820e0a067f630163dc1670c02b3fd4fdfee491d92cfb3ce3",
     "statements": 2,
     "syntax_sha256": "174b3d89b63c8f8983430aeeb85937fb2de6b17a15fbadd622a15dfc66823691",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "vyos-eapol": {
+          "ethernet-eapol": [
+            {
+              "ca-certificate": [
+                "LAB-CA"
+              ],
+              "certificate": "LAB-CLIENT",
+              "interface": "eth0"
+            }
+          ],
+          "profile": "vyos"
+        }
+      }
+    }
   },
   "vyos-phase3-ethernet-speed-duplex": {
     "native_sha256": "3b6473334de9a9eb2157af09c6c7c3792748bf90024163cb6f17b07492fca036",

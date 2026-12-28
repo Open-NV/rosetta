@@ -4,13 +4,13 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **129** have strict offline cases and **86** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **132** have strict offline cases and **87** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | V | 99 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 39 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
-| H | 5 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
+| P | 40 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| H | 4 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | N | 3 | The cited platform source expressly limits support. Check the exact vendor distribution and release. |
 | ? | 17 | Unresolved applicability or lab path. Do not assume support. |
 | - | 45 | Outside this profile's intended role. No equivalent is asserted. |
@@ -81,8 +81,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Port speed and duplex | H | — | [Path](../schema/search.md#match-vyos-port-speed-and-duplex) | [Plan 2](../../fixtures/hardware/vyos.json#L3) | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | [caveat 55](#source-55) | — | [Strict 1](../../fixtures/research/vyos.json#L1053) | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/vyos.json#L21) | Transmit and receive control, advertisement, peer response and pause counters |
-| NIC offload | H | — | [Path](../schema/search.md#match-vyos-nic-offload) | [Plan 2](../../fixtures/hardware/vyos.json#L30) | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
-| Hardware flow offload | H | — | — | [Plan 1](../../fixtures/hardware/vyos.json#L48) | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
+| NIC offload | P | [documented 826](#source-826) · [local-readback 828](#source-828) · [local-readback 833](#source-833) · [local-mismatch 834](#source-834) | [Path](../schema/search.md#match-vyos-nic-offload) | [Strict 8](../../fixtures/research/vyos.json#L2404) · [Plan 2](../../fixtures/hardware/vyos.json#L30) | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
+| Hardware flow offload | H | [caveat 827](#source-827) | — | [Strict 12](../../fixtures/research/vyos.json#L2460) · [Plan 1](../../fixtures/hardware/vyos.json#L48) | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | — | — | — | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | - | — | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | - | — | — | — | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
@@ -116,7 +116,7 @@ Example links open the first case in each group. Vector includes independent exp
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | - | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
 | Port security | ? | — | — | — | Learned MAC limits, secure MAC, aging, violation actions and recovery |
-| 802.1X and MAB | P | — | — | [Inspect 1](../../fixtures/research/vyos.json#L1060) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
+| 802.1X and MAB | P | [documented 829](#source-829) | — | [Strict 8](../../fixtures/research/vyos.json#L1060) | Authenticator, bypass, multi-auth, guest VLAN, CoA and fallback ACL |
 | DHCP snooping | ? | — | — | — | Trust, rate limits, Option 82, bindings and persistence |
 | ARP inspection and IP source guard | ? | — | — | — | Trust, ARP ACL, validation modes, static/dynamic bindings and logging |
 | IPv6 first-hop security | P | — | — | [Strict 1](../../fixtures/research/vyos.json#L1214) | RA guard, DHCPv6 guard, ND inspection, source guard and device tracking |
@@ -938,3 +938,39 @@ The table limit, hash bucket count and expected connection limit matched after a
 **platform-limit** · [VyOS rolling NTP service](https://docs.vyos.io/en/rolling/configuration/service/ntp.html)
 
 The guide explicitly excludes native PTP. NTP over PTP uses encapsulation for timestamping. SyncE applicability is still open.
+
+### Source 826
+
+**documented** · [VyOS rolling Ethernet offload controls](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html)
+
+Verify scatter-gather before enabling segmentation. Keep large receive offload off forwarding and bridge paths. Confirm switchdev separately on compatible hardware.
+
+### Source 827
+
+**caveat** · [VyOS kernel flowtables](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html)
+
+Software enrollment exercises only kernel processing. Every hardware member needs driver support and traffic-control offload enabled. Check fallback and policy ordering for each flow.
+
+### Source 828
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling virtio trial 1](../../fixtures/captures/vyos/offload/trial-1.json)
+
+The Ethernet address, four offload requests and two software flowtable settings matched after commit. Driver and post-commit kernel observations were inconclusive. No connections or traffic were generated.
+
+### Source 829
+
+**documented** · [VyOS 1.6 wired supplicant](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html)
+
+Ethernet EAPOL uses CA and client certificate references. Verify identity, key possession, trust and authentication in a lab with an authenticator. No MAB support is inferred.
+
+### Source 833
+
+**local-readback** · [VyOS 2026.12.24-0014 rolling virtio trial 2](../../fixtures/captures/vyos/offload/repeat/trial-2.json)
+
+All seven committed settings returned. Both IP families showed LABFLOW bound to eth0 at ingress. No enrollment or traffic was attempted.
+
+### Source 834
+
+**local-mismatch** · [VyOS 2026.12.24-0014 rolling virtio driver trial 2](../../fixtures/captures/vyos/offload/repeat/provenance.json)
+
+Only GRO became active. Scatter-gather and TSO stayed off. GSO was requested but inactive both before and after commit. These virtual driver states do not qualify physical acceleration.

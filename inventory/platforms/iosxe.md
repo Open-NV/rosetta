@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **143** have strict offline cases and **21** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **144** have strict offline cases and **21** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -224,7 +224,7 @@ Example links open the first case in each group. Vector includes independent exp
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | P | — | [Path](../schema/search.md#match-iosxe-lisp-and-fabric-access) | [Inspect 1](../../fixtures/research/iosxe.json#L1179) | EID, RLOC, map resolver/server, instance IDs and policy groups |
-| OTV | P | — | [Path](../schema/search.md#match-iosxe-otv) | [Inspect 6](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
+| OTV | P | [documented 831](#source-831) · [caveat 832](#source-832) · [documented 836](#source-836) | [Path](../schema/search.md#match-iosxe-otv) | [Strict 14](../../fixtures/research/iosxe.json#L1165) · [Inspect 1](../../fixtures/research/iosxe.json#L892) | Join interface, internal VLAN, adjacency server and AED election |
 | GENEVE and GRETAP | ? | — | — | — | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
@@ -584,3 +584,21 @@ The runner stopped after sending the ACL exit at step 12 due to a mode mismatch.
 **local-incomplete** · [Catalyst 8000V 17.18.5 NAT64 trial 3](../../fixtures/captures/iosxe/c8000v-nat64/trial-3.json)
 
 The runner stopped on a non-success indication at the step 9 interface exit. The intended ACL and translation declarations were never sent. No final readback was obtained.
+
+### Source 831
+
+**documented** · [Autonomous IOS XE Ethernet overlays](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html)
+
+Multicast overlays require the correct site, join interface, multicast routing, group assignments and Ethernet service bindings. Check the platform and release independently.
+
+### Source 832
+
+**caveat** · [ASR 1000 and CSR 1000V unicast adjacency](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117158-configure-otv-00.html)
+
+Cisco identifies the CSR 1000V as a virtual candidate. Require reachability between sites, path MTU and compatible licenses. Catalyst 8000V behavior remains unconfirmed.
+
+### Source 836
+
+**documented** · [IOS XE 17.x adjacency server chapter](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html)
+
+A unicast overlay may select a primary and a secondary server. Match overlay numbers and check server reachability, replication, failure detection and recovery on the intended release.

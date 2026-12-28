@@ -95,7 +95,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Port speed and duplex | H | H | H | H | H | H | H | H | Autonegotiation, advertise sets, forced mode and partner mismatch |
 | Optics and PHY | H | H | H | H | H | H | H | H | Media type, DOM, laser controls, FEC, polarity and signal loss |
 | Ethernet pause | H | H | ? | H | H | H | N | H | Transmit and receive control, advertisement, peer response and pause counters |
-| NIC offload | ? | ? | ? | ? | ? | ? | ? | H | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
+| NIC offload | ? | ? | ? | ? | ? | ? | ? | P | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | H | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |

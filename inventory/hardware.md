@@ -1900,6 +1900,46 @@ Mode and hardware support vary by ASIC. This is a separate choice from dual-host
 
 **Verification required**  Check mode eligibility, slot inventory, post-reload active profile and route, host and neighbor utilization in both families.
 
+### nxos-fex-static-pinning-4
+
+**Fabric extenders** · Nexus 6000 static pinning with 4 independent Ethernet links to one FEX. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus6000/sw/command/reference/fex/7x/n6k-fex-cr/n6k-fex_cmds_p.html)
+
+Test the documented max-links value of 4 only where this parent, extender and standalone fabric-port count are supported. This is static pinning. Use the documented Nexus 6000 `feature fex` activation command for the selected release.
+
+**Verification required**  Inspect per-port fabric status and host interface pinning. Verify redistribution and recovery when a link changes state.
+
+### nxos-n6k-fex-ethernet-fabric-uplink
+
+**Fabric extenders** · Nexus 6000 Release 6.x parent physical Ethernet1/28 FEX fabric interface. Host-facing FEX settings and port-channel member configuration are outside this example. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus6000/sw/layer2/6x/b_6k_Layer2_Config_6x/b_6k_Layer2_Config_602N12_chapter_01110.html)
+
+Nexus 6000 parent with a compatible Nexus 2000 FEX and free synthetic FEX ID 103. The cited Release 6.x guide documents separate physical Ethernet fabric links. Confirm the exact parent SKU, FEX model and release support.
+
+**Verification required**  show fex and show interface fex-intf confirm discovery and fabric status. Confirm the selected release supports the physical uplink and verify host pinning after link failure and recovery.
+
+### nxos-n9k-fex-multiple-port-channel-associations
+
+**Fabric extenders** · Parent global FEX feature set, FEX 104 and 105, and separate Port-Channel10/11 uplinks. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fex/cisco-nexus-2000-series-nx-os-fabric-extender-configuration-guide-for-cisco-nexus-9000-series-switches--release-105x/m-configuring-fex.html)
+
+Synthetic independent FEX definitions and port-channel associations. Both FEX IDs and channel numbers are free and supported by the parent.
+
+**Verification required**  Confirm parent and extender compatibility, device discovery and fabric port status. Verify every uplink and the host pinning distribution after link failure and recovery.
+
+### nxos-fex-static-pinning-8
+
+**Fabric extenders** · Nexus 6000 static pinning with 8 independent Ethernet links to one FEX. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus6000/sw/command/reference/fex/7x/n6k-fex-cr/n6k-fex_cmds_p.html)
+
+Test the documented max-links value of 8 only where this parent, extender and standalone fabric-port count are supported. This is static pinning. Use the documented Nexus 6000 `feature fex` activation command for the selected release.
+
+**Verification required**  Inspect per-port fabric status and host interface pinning. Verify redistribution and recovery when a link changes state.
+
+### nxos-n9k-fex-port-channel-fex-id-199
+
+**Fabric extenders** · FEX mode and port-channel uplink association on a physical Nexus 9000 parent. · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/fex/cisco-nexus-2000-series-nx-os-fabric-extender-configuration-guide-for-cisco-nexus-9000-series-switches--release-105x/m-configuring-fex.html)
+
+Association uses the documented FEX ID upper bound 199. Port-Channel199 is a synthetic unused interface identifier.
+
+**Verification required**  Confirm parent and extender compatibility, device discovery and fabric port status. Verify every uplink and the host pinning distribution after link failure and recovery.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock

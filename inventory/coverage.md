@@ -7,13 +7,13 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
 | ios | [179](../fixtures/typed/ios.json) | [301](../fixtures/research/ios.json) | 279 | 0 | 143 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [359](../fixtures/research/iosxe.json) | 317 | 0 | 155 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [368](../fixtures/research/iosxe.json) | 331 | 0 | 155 |
 | iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [212](../fixtures/research/iosxe_sdwan.json) | 194 | 0 | 91 |
 | nxos | [172](../fixtures/typed/nxos.json) | [322](../fixtures/research/nxos.json) | 285 | 0 | 142 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [419](../fixtures/research/iosxr.json) | 330 | 51 | 136 |
 | eos | [160](../fixtures/typed/eos.json) | [297](../fixtures/research/eos.json) | 263 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [367](../fixtures/research/sonic.json) | 360 | 0 | 171 |
-| vyos | [147](../fixtures/typed/vyos.json) | [336](../fixtures/research/vyos.json) | 310 | 0 | 161 |
+| vyos | [147](../fixtures/typed/vyos.json) | [363](../fixtures/research/vyos.json) | 338 | 0 | 163 |
 
 ## ios
 
@@ -491,8 +491,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-link-state-export | link-state | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_segment-routing-bgp-ls.html) |
 | iosxe-evpn-all-active-ethernet-segment | evpn-multihoming | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-ce-evpn-multihoming.html) |
 | iosxe-evpn-distributed-anycast-gateway | anycast-gateway | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/mpls/b-mpls/m-evpn-over-mpls.html) |
-| iosxe-otv-site-id | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
-| iosxe-otv-overlay-multicast | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-site-id | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-overlay-multicast | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
 | iosxe-lisp-ipv4-itr | lisp-and-fabric-access | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irl-cfg-lisp.html) |
 | iosxe-endpoint-tracking-policy-stub | ipv6-first-hop-security | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/security_commands.html) |
 | iosxe-system-location-contact | snmp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html) |
@@ -546,9 +546,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-igmp-snooping-address | snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
 | iosxe-igmp-snooping-two-vlans | snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
 | iosxe-igmp-snooping-querier-off | snooping | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
-| iosxe-otv-multicast-overlay-edge | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
-| iosxe-otv-overlay-isis-timers | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
-| iosxe-otv-overlay-vlan-service-instance | otv | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-multicast-overlay-edge | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-overlay-isis-timers | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-overlay-vlan-service-instance | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html) |
 | iosxe-ethernet-wan-qinq-routed-handoff | ethernet-wan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html) |
 | iosxe-ethernet-wan-evc-qos | ethernet-wan | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html) |
 | iosxe-rip-ethernet-extranet | rip-and-ripng | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html) |
@@ -684,6 +684,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-17-zbf-class-default-pass | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-zone-pol-fw-xe.html) |
 | iosxe-zbf-ethernet-membership | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-zone-pol-fw.html) |
 | iosxe-zbf-tagged-membership | firewall | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-zone-pol-fw.html) |
+| iosxe-otv-multicast-overlay-projection | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-multiple-data-groups | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-isis-timers | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html) |
+| iosxe-otv-unicast-server-self | otv | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117158-configure-otv-00.html) |
+| iosxe-otv-unicast-client-single | otv | Typed | [Source](https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117158-configure-otv-00.html) |
+| iosxe-otv-unicast-server-primary | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html) |
+| iosxe-otv-unicast-server-secondary | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html) |
+| iosxe-otv-unicast-client-redundant | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html) |
+| iosxe-otv-unicast-client-alternate-site | otv | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html) |
 
 ## iosxe_sdwan
 
@@ -2482,7 +2491,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-phase3-span-ingress-mirror | span-and-erspan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-span-egress-mirror | span-and-erspan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-ethernet-speed-duplex | optics-and-phy | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-phase3-eapol-certificate-references | 802-1x-and-mab | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-phase3-eapol-certificate-references | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-bgp-flowspec-family | flowspec | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-phase3-bgp-link-state-family | link-state | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-phase3-dmvpn-nhrp-hub | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
@@ -2667,3 +2676,30 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-conntrack-sizing-hash-only | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
 | vyos-conntrack-sizing-expected | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
 | vyos-conntrack-sizing-table-only | device-resource-behavior | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/system/conntrack.html) |
+| vyos-eapol-ca-client-pki-references | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-intermediate-ca-reference | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-client-certificate-reference | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-independent-ethernet-ports | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-multiple-ca-chain-references | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-separate-ca-and-client-names | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-eapol-mac-identity-default | 802-1x-and-mab | Typed | [Source](https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html) |
+| vyos-offload-virtio-lab | nic-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-offload-receive-gro | nic-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-offload-tx-fallback | nic-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-offload-software-tx | nic-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-offload-receive-checksum | nic-offload | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in) |
+| vyos-offload-flow-steering | nic-offload | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in) |
+| vyos-offload-large-receive-endpoint | nic-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
+| vyos-offload-independent-ports | nic-offload | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in) |
+| vyos-flowtable-default | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-description | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-tagged | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-global | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-bond | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-hardware-pair | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-ipv4-tcp | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-ipv4-udp | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-ipv6-tcp | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-ipv6-udp | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-tunnel | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |
+| vyos-flowtable-wireguard | hardware-flow-offload | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html) |

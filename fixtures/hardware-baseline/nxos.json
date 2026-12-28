@@ -195,6 +195,200 @@
       }
     }
   },
+  "nxos-fex-static-pinning-4": {
+    "native_sha256": "2f057ace3b08809bb354bb7eb434a4b5629d714e053b9aecfccb8f333f29ddb5",
+    "statements": 19,
+    "syntax_sha256": "8f7517982e6b1755ca18756d0d4148bd6bd77fb88c85b73c4390251300d7ace5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/3",
+                "routed": false
+              },
+              "name": "Ethernet1/3"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/4",
+                "routed": false
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": false,
+          "fex": [
+            {
+              "id": 102,
+              "max-links": 4
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/1"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/2"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/3"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-fex-static-pinning-8": {
+    "native_sha256": "287de5afad88c74a5fcb60212eb8af48d90081f808ad7e1cab3346bc766a916b",
+    "statements": 35,
+    "syntax_sha256": "f3b3ccfa3332c2535ba58790121534b5783deefc29e032240dbf70551d39d285",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1",
+                "routed": false
+              },
+              "name": "Ethernet1/1"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/2",
+                "routed": false
+              },
+              "name": "Ethernet1/2"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/3",
+                "routed": false
+              },
+              "name": "Ethernet1/3"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/4",
+                "routed": false
+              },
+              "name": "Ethernet1/4"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/5",
+                "routed": false
+              },
+              "name": "Ethernet1/5"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/6",
+                "routed": false
+              },
+              "name": "Ethernet1/6"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/7",
+                "routed": false
+              },
+              "name": "Ethernet1/7"
+            },
+            {
+              "config": {
+                "name": "Ethernet1/8",
+                "routed": false
+              },
+              "name": "Ethernet1/8"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": false,
+          "fex": [
+            {
+              "id": 102,
+              "max-links": 8
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/1"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/2"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/3"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/4"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/5"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/6"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/7"
+            },
+            {
+              "fex-id": 102,
+              "kind": "ethernet",
+              "name": "Ethernet1/8"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-macsec-link-a": {
     "native_sha256": "d51921ee1cbc41f3ef80fd0cfaa6dfe0d5053a81ce911d870a75dcbab80e4c53",
     "statements": 8,
@@ -355,6 +549,42 @@
     "statements": 2,
     "syntax_sha256": "2a2a3d798f94d0c395e2f04807faec3ecde4f9e5e3746f9ae31f38dd4e0e8439",
     "typed": null
+  },
+  "nxos-n6k-fex-ethernet-fabric-uplink": {
+    "native_sha256": "b638510dfd57dd03a6d7ffb3435e6fb177314814097476793537ace7075b1297",
+    "statements": 6,
+    "syntax_sha256": "38de51f98f166c9f25aeda74adf929abe794dc688a5c471c450a70e1ba9f6780",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/28",
+                "routed": false
+              },
+              "name": "Ethernet1/28"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": false,
+          "fex": [
+            {
+              "id": 103
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 103,
+              "kind": "ethernet",
+              "name": "Ethernet1/28"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n7k-cts-policy-tag": {
     "native_sha256": "6c58f1c6bff9402dd3c5bd30686cd1e0f264d9235d059e402975826528e0f7a5",
@@ -693,6 +923,93 @@
       }
     }
   },
+  "nxos-n9k-fex-multiple-port-channel-associations": {
+    "native_sha256": "4c7a60b2d7c6dab0b5160e6ef62352d18d834337e28ef1f768c74c2df5b7c650",
+    "statements": 12,
+    "syntax_sha256": "236460401ea3c8e00f63afb4c8641551f0230429d4589c0ab79b4eb71c1261bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "port-channel10",
+                "routed": false
+              },
+              "name": "port-channel10"
+            },
+            {
+              "config": {
+                "name": "port-channel11",
+                "routed": false
+              },
+              "name": "port-channel11"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": true,
+          "fex": [
+            {
+              "id": 104
+            },
+            {
+              "id": 105
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 104,
+              "kind": "port-channel",
+              "name": "port-channel10"
+            },
+            {
+              "fex-id": 105,
+              "kind": "port-channel",
+              "name": "port-channel11"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-n9k-fex-port-channel-fex-id-199": {
+    "native_sha256": "5217009845eaec26e17e59ba7a0433eeb7a4db39aea63f2580044c6019127224",
+    "statements": 7,
+    "syntax_sha256": "182b1eae794fed5612b49f8d635915bdaa318252af9461944e9fed83eb658ec6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "port-channel199",
+                "routed": false
+              },
+              "name": "port-channel199"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": true,
+          "fex": [
+            {
+              "id": 199
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 199,
+              "kind": "port-channel",
+              "name": "port-channel199"
+            }
+          ]
+        }
+      }
+    }
+  },
   "nxos-n9k-grid-redundancy": {
     "native_sha256": "944252e0ae5ebba15c249e618cb9b55e6fc4c88f4617b3876d7a0acfb1aead7d",
     "statements": 1,
@@ -729,7 +1046,38 @@
     "native_sha256": "6afd075f60d4dd5f6138041bb8dc7b77a381ef7060a466e94df6555bf47061d1",
     "statements": 8,
     "syntax_sha256": "21bc26c14f06bcef414d608acf03c97d8c0692d8bc18aa1a6363af7a148e7484",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "port-channel101",
+                "routed": false
+              },
+              "name": "port-channel101"
+            }
+          ]
+        },
+        "nxos-fex": {
+          "feature-set": true,
+          "fex": [
+            {
+              "id": 101,
+              "max-links": 1
+            }
+          ],
+          "profile": "nxos",
+          "uplink": [
+            {
+              "fex-id": 101,
+              "kind": "port-channel",
+              "name": "port-channel101"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n9k-hardware-link-level-pause-receive": {
     "native_sha256": "a687d46ef68a62af46b49806313e8bc16f108cf9c6e177dc8320dd536b592b42",

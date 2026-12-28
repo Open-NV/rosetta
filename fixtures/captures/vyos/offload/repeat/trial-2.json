@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-28T21:46:39Z",
+  "capture_time_utc": "2026-12-28T21:50:36.206805+00:00",
+  "input_sha256": {
+    "lab/vyos/Dockerfile": "79ae31e6f32916735b12bc9eb7b90ba1300f4fb9d1f589fab11d69edee76f32d",
+    "lab/vyos/run.sh": "605f5b167efbade668fa3480574ada4bf8db41bc7b5893c5164e29d3ea947e89",
+    "lab/vyos/run-container.sh": "1a5c2945ce9224e45aa2ef68c9355ae5379e75abc04c28e1e36991ac25528f87",
+    "lab/vyos/run-container.py": "c7d5773b635ff836b47c919512f8008502d187b9f70de2e86ba59b0cd735246a",
+    "lab/vyos/run-vyos-config.exp": "79cfff8f7285d15f7b30b189afd29ef399dffbebc7924425a41a06044dc2e9e2",
+    "lab/vyos/sanitize-config-capture.py": "8f2c46198d2f3d3a6de19d21e884b7985d84ac4314f718a4c4e86034bd981bb6",
+    "lab/vyos/offload/validate.py": "03152f489310dae29e0730974dddd5a7e9a257fca2a38fc0bc1ba9adf7bbf10d",
+    "lab/vyos/offload/candidate.set": "2d5bc2665d8e73f59a793a0e1bf37cc5e21df4055f376e2729540054d1f25a92"
+  },
+  "output_sha256": {
+    "provenance.json": "46e03d46f4a8ce80168c74ee870e589607e0d12c5113f7a396cf58b04cb1e765",
+    "running-readback.set": "8bed7ebff4920301facd0efdd6bdd3d53243812ad9008f1d9039701df6dbd595"
+  },
+  "input_revision": "612e7efd1a26b92b5bc53567ffe933d703d04605",
+  "guest_stopped_by_utc": "2026-12-28T21:50:43Z",
+  "initial_export": "Rejected incomplete observations",
+  "sanitizer_revision_sha256": "a4911d19611ad8aa5e2a6c889b05e79dc61fddacb96b27817ad28d0fa18b1b09",
+  "reprocessed_same_private_transcript": true
+}

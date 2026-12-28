@@ -304,10 +304,12 @@ def nic_features(text, marker):
         if name not in keys:
             continue
         key = keys[name]
-        match = re.fullmatch(r"(on|off)( \[fixed\])?", value.strip())
+        match = re.fullmatch(r"(on|off)(?: \[(fixed|requested (on|off))\])?", value.strip())
         if key in found or not match:
             return None
-        found[key] = {"enabled": match[1] == "on", "fixed": bool(match[2])}
+        found[key] = {"enabled": match[1] == "on", "fixed": match[2] == "fixed"}
+        if match[3]:
+            found[key]["requested"] = match[3] == "on"
     return found if set(found) == set(keys.values()) else None
 
 
@@ -326,7 +328,10 @@ def offload_tables(text, marker):
         return result
 
     try:
-        items = json.loads("\n".join(rows), object_pairs_hook=unique)["nftables"]
+        payload = json.loads("\n".join(rows), object_pairs_hook=unique)
+        if not isinstance(payload, dict) or set(payload) != {"nftables"}:
+            return None
+        items = payload["nftables"]
         if not isinstance(items, list):
             return None
         result = []
@@ -345,7 +350,8 @@ def offload_tables(text, marker):
                 or type(entry.get("prio")) is not int
                 or entry["prio"] != 0
                 or entry.get("hook") != "ingress"
-                or entry.get("dev") != ["eth0"]
+                or entry.get("dev") not in ("eth0", ["eth0"])
+                or "devices" in entry
             ):
                 return None
             result.append(entry["family"])
@@ -845,6 +851,14 @@ def main() -> int:
                 "readback_scope": "Exact eth0 address, four packet offloads and software flowtable configuration",
                 "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
                 **observations,
+                "capture_time_utc": datetime.fromtimestamp(
+                    raw_path.stat().st_mtime, timezone.utc
+                ).isoformat(),
+                "requested_flags_inactive_after": sorted(
+                    flag
+                    for flag, state in observations["eth0_after"].items()
+                    if not state["enabled"]
+                ),
                 "hardware_acceleration_asserted": False,
                 "test_traffic_generated": False,
                 "flow_enrollment_asserted": False,

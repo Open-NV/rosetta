@@ -139,6 +139,10 @@ The syntax references are the [VyOS VRF guide](https://docs.vyos.io/en/rolling/c
 
 [Trial 2](../../fixtures/captures/vyos/mgmt/trial-2/provenance.json) repeated the candidate in a fresh guest. The first trial compared the selected interface and VRF only. The repeat expanded rejection to any extra Ethernet interface, VRF or static route. After eight seconds it checked the exact IPv4 and IPv6 prefixes in kernel table 1001 and the main table. Each prefix had one expected next hop on eth0 in table 1001 and no exact entry in the main table. Both global forwarding settings were zero. One IPv4 TCP socket listened on the configured address and port 22. The checks store booleans only. A mismatch remains false in the evidence and a malformed or missing response fails capture.
 
+## Packet offload and software flowtables
+
+The [offload campaign](offload/) checks seven statements, effective driver flags and kernel ingress tables on an isolated Ethernet link. See the [observed driver mismatch](../../docs/vyos-offload.md) before using these results.
+
 ## Ethernet edge controls
 
 Run each named phase separately. Wait for its process to finish and confirm the owned lab container was removed before starting another. Each uses the signed live image with a single isolated Ethernet interface. The launcher checks the pinned paths and typed round trip before boot. The sanitizer compares all candidate statements, rejects extra scoped Ethernet, NAT and firewall lines, and records only the approved projection in candidate order. An unchanged boot MAC is excluded from the export. Replaying the tests needs no ISO.

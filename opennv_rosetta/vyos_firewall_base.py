@@ -6,11 +6,13 @@ import ipaddress
 import re
 
 from .model import ConfigError
+from .vyos_offload import valid_name
 
 PROFILES = {"vyos"}
 _FAMILIES = {"ipv4": 4, "ipv6": 6}
 _HOOKS = {"input", "forward"}
 _ACTIONS = {"accept", "drop", "reject"}
+_RULE_ACTIONS = _ACTIONS | {"offload"}
 _PROTOCOLS = {"tcp", "udp", "icmp", "icmpv6"}
 _STATES = {"established", "invalid", "new", "related"}
 _RATE = re.compile(r"([1-9][0-9]*)/(second|minute|hour|day)")
@@ -111,8 +113,11 @@ class Projection:
             chain["base-rule"].append(self.rules[key])
         rule = self.rules[key]
         path = tail[2:]
-        if path[0] == "action" and len(path) == 2 and path[1] in _ACTIONS:
+        if path[0] == "action" and len(path) == 2 and path[1] in _RULE_ACTIONS:
             _put(rule, "action", path[1])
+            return True
+        if path[0] == "offload-target" and len(path) == 2 and valid_name(path[1]):
+            _put(rule, "offload-target", path[1])
             return True
         if path[0] == "protocol" and len(path) == 2 and path[1] in _PROTOCOLS:
             _put(rule, "protocol", path[1])
@@ -191,6 +196,7 @@ def validate(data):
                 "state",
                 "limit-rate",
                 "set-dscp",
+                "offload-target",
             }
             if (
                 not isinstance(row, dict)
@@ -202,9 +208,15 @@ def validate(data):
             if type(n) is not int or not 1 <= n <= 999999 or n in numbers:
                 _fail("Invalid or duplicate VyOS firewall rule number")
             numbers.add(n)
-            if not isinstance(row["action"], str) or row["action"] not in _ACTIONS:
+            if not isinstance(row["action"], str) or row["action"] not in _RULE_ACTIONS:
                 _fail("Unsupported VyOS firewall action")
             out = {"number": n, "action": row["action"]}
+            if row["action"] == "offload":
+                if hook != "forward" or not valid_name(row.get("offload-target")):
+                    _fail("VyOS offload requires a forward rule and flowtable target")
+                out["offload-target"] = row["offload-target"]
+            elif "offload-target" in row:
+                _fail("Unexpected VyOS flowtable target on a non-offload rule")
             for field in ("source-prefix", "destination-prefix"):
                 if field in row:
                     out[field] = _prefix(row[field], family)
@@ -281,6 +293,8 @@ def render(profile, data):
                     lines.extend(f"{base} state {state}\n" for state in value)
                 elif field == "limit-rate":
                     lines.append(f"{base} limit rate {value}\n")
+                elif field == "offload-target":
+                    lines.append(f"{base} offload-target {value}\n")
                 elif field == "set-dscp":
                     lines.append(f"{base} set dscp {value}\n")
                 else:
@@ -298,6 +312,26 @@ def issues(data):
     }
     if any(c["hook"] == "forward" for c in checked["base-chain"]):
         result.add("vyos-firewall-forwarding-policy-review-required")
+    for chain in checked["base-chain"]:
+        rules = chain["base-rule"]
+        for i, rule in enumerate(rules):
+            if rule["action"] != "offload":
+                continue
+
+            # A subsequent drop can still leave the connection in the fast path.
+            def match(row):
+                return {
+                    k: v for k, v in row.items() if k not in {"action", "number", "offload-target"}
+                }
+
+            if (
+                i + 1 == len(rules)
+                or rules[i + 1]["action"] != "accept"
+                or match(rule) != match(rules[i + 1])
+            ):
+                result.add("vyos-offload-matching-following-accept-unconfirmed")
+            if set(rule.get("state", ())) != {"established"}:
+                result.add("vyos-offload-connection-state-review-required")
     if any("limit-rate" in r for c in checked["base-chain"] for r in c["base-rule"]):
         result.add("vyos-firewall-rate-limit-review-required")
     if any("set-dscp" in r for c in checked["base-chain"] for r in c["base-rule"]):

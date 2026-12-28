@@ -38,6 +38,7 @@ from . import (
     mpls,
     multicast,
     multichassis,
+    nxos_fex,
     nxos_l2vpn,
     nxos_segment,
     pbr_policy,
@@ -72,15 +73,18 @@ from . import (
     trust_profiles,
     vyos_bgp_policy,
     vyos_bridge_filter,
+    vyos_eapol,
     vyos_firewall_base,
     vyos_ipsec,
     vyos_management,
     vyos_monitoring,
     vyos_nat,
+    vyos_offload,
     vyos_qos,
     vyos_segment,
     vyos_vpn,
     vyos_vxlan,
+    xe_otv,
     xr_bootz,
     xr_config_groups,
     xr_evpn,
@@ -177,6 +181,10 @@ FEATURES = {
     "nxos-segment": nxos_segment,
     "vyos-bridge-filter": vyos_bridge_filter,
     "vyos-ipsec": vyos_ipsec,
+    "nxos-fex": nxos_fex,
+    "xe-otv": xe_otv,
+    "vyos-eapol": vyos_eapol,
+    "vyos-offload": vyos_offload,
     "vyos-firewall-base": vyos_firewall_base,
     "vyos-management": vyos_management,
     "vyos-monitoring": vyos_monitoring,
@@ -211,6 +219,9 @@ def validate(device):
     for key, module in FEATURES.items():
         if key in device:
             if key == "flowspec":
+                module.validate_device(device[key], device)
+                continue
+            if key == "nxos-fex":
                 module.validate_device(device[key], device)
                 continue
             if key == "xr-te":
@@ -281,6 +292,7 @@ EMBEDDED = (
     "cisco-ptp",
     "eos-ptp",
     "eos-synce",
+    "nxos-fex",
     "eos-segment",
     "ipv6-first-hop-security",
     "rpki",

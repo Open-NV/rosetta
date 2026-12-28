@@ -2511,5 +2511,68 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-9/sec-data-zbf-xe-16-9-book/sec-zone-pol-fw.html",
     "assumption": "Two routed Ethernet handoffs with synthetic 802.1Q IDs. Review the default drop and each subinterface policy before deployment.",
     "native": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any LAB-WEB\n match protocol http\npolicy-map type inspect LAB-INSIDE-OUT\n class type inspect LAB-WEB\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source INSIDE destination OUTSIDE\n service-policy type inspect LAB-INSIDE-OUT\n\ninterface GigabitEthernet1.210\n encapsulation dot1Q 210\n zone-member security INSIDE\ninterface GigabitEthernet2.220\n encapsulation dot1Q 220\n zone-member security OUTSIDE\n"
+  },
+  {
+    "id": "iosxe-otv-multicast-overlay-projection",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "Synthetic IOS XE autonomous edge configuration based on Cisco's documented OTV overlay, site identifier, site bridge-domain, IPv4 control-group, SSM data-group, and physical join-interface commands. Site ID, bridge domain, interface, and multicast values are lab placeholders. OTV support is restricted to selected hardware and releases. this does not assert classic IOS, IOSv, or IOS XE SD-WAN support.",
+    "native": "otv site bridge-domain 100\notv site-identifier 0000.0000.0100\ninterface Overlay1\n no shutdown\n otv vpn-name LAB-OVERLAY\n description synthetic OTV multicast overlay\n otv control-group 239.1.1.1\n otv data-group 232.1.1.0/28\n otv join-interface GigabitEthernet0/0/2"
+  },
+  {
+    "id": "iosxe-otv-multiple-data-groups",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "Synthetic second overlay exercises the documented allowance of up to eight OTV data-group ranges and a port-channel join interface. Address ranges and IDs are placeholders. Confirm target hardware and release support before use.",
+    "native": "interface overlay 2\n no shutdown\n otv vpn-name LAB-OVERLAY-2\n otv control-group 239.1.1.2\n otv data-group 232.1.2.0/28\n otv data-group 232.1.3.0/28\n otv join-interface Port-channel10"
+  },
+  {
+    "id": "iosxe-otv-isis-timers",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-confg.html",
+    "assumption": "Synthetic overlay uses the documented OTV IS-IS CSNP, hello, multiplier, LSP interval, and hello-padding controls. Timer values are examples from the Cisco guide, not recommended production tuning. Confirm platform and release support.",
+    "native": "interface overlay 3\n no shutdown\n otv control-group 239.1.1.3\n otv data-group 232.1.4.0/28\n otv join-interface TenGigabitEthernet0/0/0\n otv isis csnp-interval 100\n otv isis hello-interval minimal\n otv isis hello-multiplier 30\n otv isis lsp-interval 30\n no otv isis hello padding"
+  },
+  {
+    "id": "iosxe-otv-unicast-server-self",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117158-configure-otv-00.html",
+    "assumption": "Synthetic single-edge site for the two-VLAN ASR/CSR unicast-only example. The server also lists its own join address as in the support note. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0000.0000.0001\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.1 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n service instance 11 ethernet\n  encapsulation dot1q 101\n  bridge-domain 201\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv use-adjacency-server 192.0.2.1 unicast-only\n otv adjacency-server unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n service instance 11 ethernet\n  encapsulation dot1q 101\n  bridge-domain 201\n"
+  },
+  {
+    "id": "iosxe-otv-unicast-client-single",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/support/docs/routers/asr-1000-series-aggregation-services-routers/117158-configure-otv-00.html",
+    "assumption": "Synthetic single-edge site for the two-VLAN ASR/CSR unicast-only example. The server also lists its own join address as in the support note. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0000.0000.0002\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.2 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n service instance 11 ethernet\n  encapsulation dot1q 101\n  bridge-domain 201\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv use-adjacency-server 192.0.2.1 unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n service instance 11 ethernet\n  encapsulation dot1q 101\n  bridge-domain 201\n"
+  },
+  {
+    "id": "iosxe-otv-unicast-server-primary",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html",
+    "assumption": "Synthetic single-VLAN site for the XE primary/secondary adjacency example. The address order is significant and each server uses the server command. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0000.0000.0001\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.1 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv adjacency-server unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n"
+  },
+  {
+    "id": "iosxe-otv-unicast-server-secondary",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html",
+    "assumption": "Synthetic single-VLAN site for the XE primary/secondary adjacency example. The address order is significant and each server uses the server command. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0x2\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.2 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv adjacency-server unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n"
+  },
+  {
+    "id": "iosxe-otv-unicast-client-redundant",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html",
+    "assumption": "Synthetic single-VLAN site for the XE primary/secondary adjacency example. The address order is significant and each server uses the server command. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0000.0000.0003\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.3 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv use-adjacency-server 192.0.2.1 192.0.2.2 unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n"
+  },
+  {
+    "id": "iosxe-otv-unicast-client-alternate-site",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/lan-wan/b-lan-wan/m_wan-otv-adj-server.html",
+    "assumption": "Synthetic single-VLAN site for the XE primary/secondary adjacency example. The address order is significant and each server uses the server command. The join is on an assumed isolated 1600-byte Ethernet segment. Check release, license, site service, path MTU, replication and remote learning on eligible equipment.",
+    "native": "otv site bridge-domain 1\notv site-identifier 0x4\ninterface GigabitEthernet0/0/0\n no shutdown\n mtu 1600\n ip address 192.0.2.4 255.255.255.248\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 1 ethernet\n  encapsulation dot1q 1\n  bridge-domain 1\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\ninterface Overlay1\n no ip address\n no shutdown\n otv join-interface GigabitEthernet0/0/0\n otv use-adjacency-server 192.0.2.1 192.0.2.2 unicast-only\n service instance 10 ethernet\n  encapsulation dot1q 100\n  bridge-domain 200\n"
   }
 ]

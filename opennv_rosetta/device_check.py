@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from . import (
     nat64_checks,
+    nxos_fex,
     resource_controls,
     sonic_management,
     sonic_mux,
@@ -16,6 +17,7 @@ from . import (
     vyos_ipsec,
     vyos_management,
     vyos_monitoring,
+    vyos_offload,
     vyos_paths,
 )
 from .model import PLATFORMS, ROOT, ConfigError
@@ -136,6 +138,23 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     issues.update(nat64_checks.review(device))
+    if "vyos-eapol" in device:
+        issues.add("vyos-eapol-pki-and-supplicant-review-required")
+        for port in device["vyos-eapol"]["ethernet-eapol"]:
+            if not {"ca-certificate", "certificate"} <= port.keys():
+                issues.add("vyos-eapol-certificate-chain-incomplete")
+    if "nxos-fex" in device:
+        issues.update(nxos_fex.review(device["nxos-fex"]))
+    if "xe-otv" in device:
+        overlays = device["xe-otv"].get("overlay-interface", [])
+        if any("control-group" in row for row in overlays):
+            issues.add("xe-otv-site-multicast-and-ethernet-service-review-required")
+        if any("adjacency-server" in row or "use-adjacency-server" in row for row in overlays):
+            issues.add("xe-otv-unicast-server-path-mtu-and-ethernet-service-review-required")
+        if not overlays or any("join-interface" not in row for row in overlays):
+            issues.add("xe-otv-control-plane-incomplete")
+        if not {"site-identifier", "site-bridge-domain"} <= device["xe-otv"].keys():
+            issues.add("xe-otv-site-definition-incomplete")
     if "sonic-mux" in device:
         issues.update(sonic_mux.review(device["sonic-mux"]))
     if "resource-controls" in device:
@@ -403,6 +422,8 @@ def _check(profile, text, implicit_vrfs):
         issues.update(vyos_management.issues(mgmt, device))
     if ipsec := device.get("vyos-ipsec"):
         issues.update(vyos_ipsec.issues(ipsec, device))
+    if profile == "vyos":
+        issues.update(vyos_offload.issues(device))
     if firewall := device.get("vyos-firewall-base"):
         issues.update(vyos_firewall_base.issues(firewall))
     if services := device.get("sonic-management"):

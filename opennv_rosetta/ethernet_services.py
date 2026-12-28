@@ -36,6 +36,7 @@ class Projection:
         self.rows = {}
         self.active = None
         self.headers = {}
+        self.no_ipv4 = set()
 
     def consume(self, statement: Statement):
         if not isinstance(statement, Statement):
@@ -45,6 +46,11 @@ class Projection:
             return False
         interface = parents[0][10:]
         if len(parents) == 1:
+            if self.profile == "iosxe" and line == "no ip address":
+                if interface in self.no_ipv4:
+                    _fail()
+                self.no_ipv4.add(interface)
+                return True
             m = HEADER.fullmatch(line)
             if not m:
                 return False
@@ -93,18 +99,33 @@ class Projection:
         return False
 
     def data(self):
-        if not self.rows:
+        if not self.rows and not self.no_ipv4:
             return None
-        return {"profile": self.profile, "service-instance": list(self.rows.values())}
+        data = {"profile": self.profile, "service-instance": list(self.rows.values())}
+        if self.no_ipv4:
+            data["no-ipv4-interface"] = sorted(self.no_ipv4)
+        validate(data)
+        return data
 
 
 def validate(data):
     if (
         not isinstance(data, dict)
         or data.get("profile") not in PROFILES
-        or set(data) != {"profile", "service-instance"}
+        or "service-instance" not in data
+        or set(data) - {"profile", "service-instance", "no-ipv4-interface"}
     ):
         _fail()
+    if "no-ipv4-interface" in data:
+        names = data["no-ipv4-interface"]
+        if (
+            data["profile"] != "iosxe"
+            or not isinstance(names, list)
+            or not names
+            or not all(isinstance(name, str) and IFACE.fullmatch(name) for name in names)
+            or len(set(names)) != len(names)
+        ):
+            _fail()
     rows = data["service-instance"]
     if not isinstance(rows, list) or not rows:
         _fail()
@@ -165,10 +186,16 @@ def validate(data):
         ):
             _fail()
 
+    if set(data.get("no-ipv4-interface", [])) - {service["interface"] for service in rows}:
+        _fail()
+
 
 def validate_device(data, interfaces):
     validate(data)
     ports = {row["name"]: row["config"] for row in interfaces}
+    for name in data.get("no-ipv4-interface", []):
+        if any(":" not in addr for addr in ports.get(name, {}).get("address", [])):
+            raise ConfigError("Conflicting IPv4 assignment on Ethernet service interface")
     classifiers = set()
     for service in data["service-instance"]:
         name = service["interface"]
@@ -189,7 +216,7 @@ def interface_commands(profile, data):
     validate(data)
     if profile != data["profile"]:
         _fail()
-    result = {}
+    result = {name: ["no ip address"] for name in data.get("no-ipv4-interface", [])}
     for row in data["service-instance"]:
         lines = result.setdefault(row["interface"], [])
         lines.append(f"service instance {row['id']} ethernet")

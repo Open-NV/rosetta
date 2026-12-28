@@ -356,7 +356,7 @@ iosxe,Overlay,EVPN,P,Catalyst 8000V 17.18.5 trial 10 (local-incomplete) / Cataly
 iosxe,Overlay,EVPN multihoming,P,,,,iosxe-evpn-all-active-ethernet-segment iosxe-evpn-esi-all-active-port-channel-101 iosxe-evpn-esi-single-active,,,
 iosxe,Overlay,DC interconnect,?,,,,,,,
 iosxe,Overlay,LISP and fabric access,P,,,,,,iosxe-lisp-ipv4-itr,
-iosxe,Overlay,OTV,P,,,,,,iosxe-otv-multicast-overlay-edge iosxe-otv-overlay iosxe-otv-overlay-isis-timers iosxe-otv-overlay-multicast iosxe-otv-overlay-vlan-service-instance iosxe-otv-site-id,
+iosxe,Overlay,OTV,P,Autonomous IOS XE Ethernet overlays (documented) / ASR 1000 and CSR 1000V unicast adjacency (caveat) / IOS XE 17.x adjacency server chapter (documented),831 832 836,,iosxe-otv-isis-timers iosxe-otv-multicast-overlay-edge iosxe-otv-multicast-overlay-projection iosxe-otv-multiple-data-groups iosxe-otv-overlay-isis-timers iosxe-otv-overlay-multicast iosxe-otv-overlay-vlan-service-instance iosxe-otv-site-id iosxe-otv-unicast-client-alternate-site iosxe-otv-unicast-client-redundant iosxe-otv-unicast-client-single iosxe-otv-unicast-server-primary iosxe-otv-unicast-server-secondary iosxe-otv-unicast-server-self,,iosxe-otv-overlay,
 iosxe,Overlay,GENEVE and GRETAP,?,,,,,,,
 iosxe,Security,Standard IPv4 ACLs,V,,,,iosxe-acl-standard-numbered-negative iosxe-acl-standard-sequenced-wildcard,,,
 iosxe,Security,Extended IPv4 ACLs,V,,,acl4-transport-0 acl4-transport-1 acl4-transport-2 acl4-transport-3,iosxe-acl-extended-icmp-echo iosxe-acl-extended-tcp-https iosxe-acl-extended-udp-port-range,,,
@@ -690,7 +690,7 @@ nxos,Switching,Storm control,P,,,,nxos-storm-control-broadcast,,,
 nxos,Switching,CDP,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 17,,nxos-cdp-suppression nxos-cdp-v1-edge nxos-cdp-v2-edge,,,
 nxos,Switching,LLDP,V,9300v Lite 10.7(x) (documented),16,,nxos-system-lldp,,,
 nxos,Switching,Multichassis aggregation,T,CML 9500v (vendor-pass) / 9300v Lite 10.7(x) (documented),14 16,,nxos-vpc-domain,,,nxos-ethernet-pair-a nxos-ethernet-pair-b nxos-n9k-vpc-domain-priority
-nxos,Switching,Fabric extenders,H,,,,,,,nxos-n9k-hardware-fex-uplink
+nxos,Switching,Fabric extenders,H,Nexus 9000 NX-OS 10.5(x) FEX parent (documented) / Nexus 6000 static Ethernet fabric links (documented),830 835,,,,,nxos-fex-static-pinning-4 nxos-fex-static-pinning-8 nxos-n6k-fex-ethernet-fabric-uplink nxos-n9k-fex-multiple-port-channel-associations nxos-n9k-fex-port-channel-fex-id-199 nxos-n9k-hardware-fex-uplink
 nxos,Switching,TRILL and FabricPath,H,,,,,,,nxos-n7k-fabricpath-core
 nxos,Switching,Storage Ethernet,H,,,,,,,nxos-n5k-fcoe-map
 nxos,Switching,Port security,T,CML 9500v (vendor-pass),14,,nxos-port-security,,,
@@ -1496,8 +1496,8 @@ vyos,Interfaces,Frame size,V,,,mtu-1500 mtu-9000 mtu-9216,,,,
 vyos,Interfaces,Port speed and duplex,H,,,,,,,vyos-ethernet-autoneg-both vyos-ethernet-rate-and-duplex
 vyos,Interfaces,Optics and PHY,H,Ethernet transceiver inspection (caveat),55,,vyos-phase3-ethernet-speed-duplex,,,
 vyos,Interfaces,Ethernet pause,H,,,,,,,vyos-ethernet-pause-frames-disabled
-vyos,Interfaces,NIC offload,H,,,,,,,vyos-ethernet-packet-offloads vyos-ethernet-switchdev-mode
-vyos,Interfaces,Hardware flow offload,H,,,,,,,vyos-hardware-flowtable-offload
+vyos,Interfaces,NIC offload,P,VyOS rolling Ethernet offload controls (documented) / VyOS 2026.12.24-0014 rolling virtio trial 1 (local-readback) / VyOS 2026.12.24-0014 rolling virtio trial 2 (local-readback) / VyOS 2026.12.24-0014 rolling virtio driver trial 2 (local-mismatch),826 828 833 834,,vyos-offload-flow-steering vyos-offload-independent-ports vyos-offload-large-receive-endpoint vyos-offload-receive-checksum vyos-offload-receive-gro vyos-offload-software-tx vyos-offload-tx-fallback vyos-offload-virtio-lab,,,vyos-ethernet-packet-offloads vyos-ethernet-switchdev-mode
+vyos,Interfaces,Hardware flow offload,H,VyOS kernel flowtables (caveat),827,,vyos-flowtable-bond vyos-flowtable-default vyos-flowtable-description vyos-flowtable-global vyos-flowtable-hardware-pair vyos-flowtable-ipv4-tcp vyos-flowtable-ipv4-udp vyos-flowtable-ipv6-tcp vyos-flowtable-ipv6-udp vyos-flowtable-tagged vyos-flowtable-tunnel vyos-flowtable-wireguard,,,vyos-hardware-flowtable-offload
 vyos,Interfaces,Breakout and lanes,?,,,,,,,
 vyos,Interfaces,PoE,-,,,,,,,
 vyos,Interfaces,Chassis and stacking,-,,,,,,,
@@ -1526,7 +1526,7 @@ vyos,Switching,Fabric extenders,-,,,,,,,
 vyos,Switching,TRILL and FabricPath,-,,,,,,,
 vyos,Switching,Storage Ethernet,-,,,,,,,
 vyos,Switching,Port security,?,,,,,,,
-vyos,Switching,802.1X and MAB,P,,,,,,vyos-phase3-eapol-certificate-references,
+vyos,Switching,802.1X and MAB,P,VyOS 1.6 wired supplicant (documented),829,,vyos-eapol-ca-client-pki-references vyos-eapol-client-certificate-reference vyos-eapol-independent-ethernet-ports vyos-eapol-intermediate-ca-reference vyos-eapol-mac-identity-default vyos-eapol-multiple-ca-chain-references vyos-eapol-separate-ca-and-client-names vyos-phase3-eapol-certificate-references,,,
 vyos,Switching,DHCP snooping,?,,,,,,,
 vyos,Switching,ARP inspection and IP source guard,?,,,,,,,
 vyos,Switching,IPv6 first-hop security,P,,,,vyos-ipv6-ra-zero-router-lifetime,,,

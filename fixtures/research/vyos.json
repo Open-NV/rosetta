@@ -2350,5 +2350,194 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/system/conntrack.html",
     "assumption": "Rolling syntax for sizing connection tracking. A hash bucket count is independent of the connection limit. Confirm available memory, kernel limits, existing state and activation on the selected image before load testing.",
     "native": "set system conntrack table-size 262144"
+  },
+  {
+    "id": "vyos-eapol-ca-client-pki-references",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "The CA and client certificate are names of previously imported PKI objects. Private key content, passphrase, and server-side authenticator settings are omitted.",
+    "native": "set interfaces ethernet eth0 eapol ca-certificate LAB-ROOT\nset interfaces ethernet eth0 eapol certificate LAB-CLIENT"
+  },
+  {
+    "id": "vyos-eapol-intermediate-ca-reference",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "An intermediate CA is a valid trust reference when its parent chain is available in PKI. No certificate material is included.",
+    "native": "set interfaces ethernet eth1 eapol ca-certificate LAB-INTERMEDIATE"
+  },
+  {
+    "id": "vyos-eapol-client-certificate-reference",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "The client certificate reference names a PKI certificate/keypair already provisioned under one name. The private key itself is not represented.",
+    "native": "set interfaces ethernet eth2 eapol certificate LAB-CLIENT-PAIR"
+  },
+  {
+    "id": "vyos-eapol-independent-ethernet-ports",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "Each configured Ethernet port has independent EAPOL PKI references. Ordering of input statements does not define priority.",
+    "native": "set interfaces ethernet eth0 eapol ca-certificate LAB-CA-A\nset interfaces ethernet eth1 eapol ca-certificate LAB-CA-B"
+  },
+  {
+    "id": "vyos-eapol-multiple-ca-chain-references",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "The pinned interface schema marks ca-certificate as multi-valued. Multiple CA references are retained in configured order so operators can specify the available trust chain. No certificate contents are included.",
+    "native": "set interfaces ethernet eth0 eapol ca-certificate LAB-ROOT\nset interfaces ethernet eth0 eapol ca-certificate LAB-INTERMEDIATE"
+  },
+  {
+    "id": "vyos-eapol-separate-ca-and-client-names",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "Server trust and client identity references are separate PKI names and can be rendered independently.",
+    "native": "set interfaces ethernet eth3 eapol certificate LAB-CLIENT-A\nset interfaces ethernet eth3 eapol ca-certificate LAB-TRUST-A"
+  },
+  {
+    "id": "vyos-eapol-mac-identity-default",
+    "feature": "802-1x-and-mab",
+    "source": "https://docs.vyos.io/en/1.6/configuration/interfaces/ethernet.html",
+    "assumption": "Identity is omitted intentionally. VyOS uses the Ethernet interface MAC address when no identity value is configured. This case is documentation-only because the pinned schema exposes no identity leaf.",
+    "native": "set interfaces ethernet eth4 eapol ca-certificate LAB-CA"
+  },
+  {
+    "id": "vyos-offload-virtio-lab",
+    "feature": "nic-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Fixed virtual driver comparison with a software flowtable on an isolated interface. No connection enrollment rule is installed.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset interfaces ethernet eth0 offload sg\nset interfaces ethernet eth0 offload gso\nset interfaces ethernet eth0 offload tso\nset interfaces ethernet eth0 offload gro\nset firewall flowtable LABFLOW interface eth0\nset firewall flowtable LABFLOW offload software"
+  },
+  {
+    "id": "vyos-offload-receive-gro",
+    "feature": "nic-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Receive coalescing on a forwarding interface. Compare CPU and packet traces with the feature disabled.",
+    "native": "set interfaces ethernet eth0 offload gro"
+  },
+  {
+    "id": "vyos-offload-tx-fallback",
+    "feature": "nic-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Scatter-gather, kernel fallback and TCP segmentation are requested together. Confirm all three flags after commit.",
+    "native": "set interfaces ethernet eth2 offload sg\nset interfaces ethernet eth2 offload gso\nset interfaces ethernet eth2 offload tso"
+  },
+  {
+    "id": "vyos-offload-software-tx",
+    "feature": "nic-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Software segmentation without an explicit TCP segmentation request. Confirm checksum and routing constraints for the target device.",
+    "native": "set interfaces ethernet eth1 offload sg\nset interfaces ethernet eth1 offload gso"
+  },
+  {
+    "id": "vyos-offload-receive-checksum",
+    "feature": "nic-offload",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in",
+    "assumption": "The pinned Ethernet definition includes receive checksum offload. Confirm effective support and the meaning of captured checksums.",
+    "native": "set interfaces ethernet eth0 offload rx\nset interfaces ethernet eth0 offload gro"
+  },
+  {
+    "id": "vyos-offload-flow-steering",
+    "feature": "nic-offload",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in",
+    "assumption": "The pinned schema recognizes steering flags. CPU topology, per-queue maps and effective use must be measured separately.",
+    "native": "set interfaces ethernet eth0 offload rps\nset interfaces ethernet eth0 offload rfs"
+  },
+  {
+    "id": "vyos-offload-large-receive-endpoint",
+    "feature": "nic-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Non-forwarding host only. Large receive offload can alter headers and must remain blocked for forwarding or bridging workloads.",
+    "native": "set interfaces ethernet eth0 offload lro"
+  },
+  {
+    "id": "vyos-offload-independent-ports",
+    "feature": "nic-offload",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_ethernet.xml.in",
+    "assumption": "Separate receiving and transmitting feature sets. Verify each port independently on the installed NICs.",
+    "native": "set interfaces ethernet eth1 offload gro\nset interfaces ethernet eth1 offload rx\nset interfaces ethernet eth2 offload sg\nset interfaces ethernet eth2 offload gso\nset interfaces ethernet eth2 offload tso"
+  },
+  {
+    "id": "vyos-flowtable-default",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "An omitted mode has a software default in the cited guide. No firewall enrollment is configured.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1"
+  },
+  {
+    "id": "vyos-flowtable-description",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Explicit software path and named purpose. Confirm eligibility with a bidirectional flow.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE description 'Routed Ethernet'\nset firewall flowtable EDGE offload software"
+  },
+  {
+    "id": "vyos-flowtable-tagged",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Exact VLAN subinterfaces must exist. Verify the scope against the intended parent port and avoid overlapping flowtable membership.",
+    "native": "set firewall flowtable EDGE interface eth0.217\nset firewall flowtable EDGE interface eth1.318"
+  },
+  {
+    "id": "vyos-flowtable-global",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Global connection enrollment changes processing before chain evaluation. Review every family and existing state policy before enabling.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall global-options state-policy offload offload-target EDGE"
+  },
+  {
+    "id": "vyos-flowtable-bond",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Bond and Ethernet interfaces are external references. Confirm the bond driver and effective ingress device in both directions.",
+    "native": "set firewall flowtable EDGE interface bond0\nset firewall flowtable EDGE interface eth1"
+  },
+  {
+    "id": "vyos-flowtable-hardware-pair",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Both drivers must support traffic control hardware offload. An unsupported per-flow action can fall back to software. Verify observed counters and hardware programming.",
+    "native": "set interfaces ethernet eth0 offload hw-tc-offload\nset interfaces ethernet eth1 offload hw-tc-offload\nset firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE offload hardware"
+  },
+  {
+    "id": "vyos-flowtable-ipv4-tcp",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "One explicit source and established-state criterion with a following matching accept. This fragment leaves the remaining policies unspecified. Review all paths and termination before applying.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE offload software\nset firewall ipv4 forward filter rule 10 state established\nset firewall ipv4 forward filter rule 10 protocol tcp\nset firewall ipv4 forward filter rule 10 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 10 action offload\nset firewall ipv4 forward filter rule 10 offload-target EDGE\nset firewall ipv4 forward filter rule 20 state established\nset firewall ipv4 forward filter rule 20 protocol tcp\nset firewall ipv4 forward filter rule 20 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-flowtable-ipv4-udp",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "One explicit source and established-state criterion with a following matching accept. This fragment leaves the remaining policies unspecified. Review all paths and termination before applying.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE offload software\nset firewall ipv4 forward filter rule 10 state established\nset firewall ipv4 forward filter rule 10 protocol udp\nset firewall ipv4 forward filter rule 10 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 10 action offload\nset firewall ipv4 forward filter rule 10 offload-target EDGE\nset firewall ipv4 forward filter rule 20 state established\nset firewall ipv4 forward filter rule 20 protocol udp\nset firewall ipv4 forward filter rule 20 source address 192.0.2.0/24\nset firewall ipv4 forward filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-flowtable-ipv6-tcp",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "One explicit source and established-state criterion with a following matching accept. This fragment leaves the remaining policies unspecified. Review all paths and termination before applying.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE offload software\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 10 protocol tcp\nset firewall ipv6 forward filter rule 10 source address 2001:db8:100::/64\nset firewall ipv6 forward filter rule 10 action offload\nset firewall ipv6 forward filter rule 10 offload-target EDGE\nset firewall ipv6 forward filter rule 20 state established\nset firewall ipv6 forward filter rule 20 protocol tcp\nset firewall ipv6 forward filter rule 20 source address 2001:db8:100::/64\nset firewall ipv6 forward filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-flowtable-ipv6-udp",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "One explicit source and established-state criterion with a following matching accept. This fragment leaves the remaining policies unspecified. Review all paths and termination before applying.",
+    "native": "set firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface eth1\nset firewall flowtable EDGE offload software\nset firewall ipv6 forward filter rule 10 state established\nset firewall ipv6 forward filter rule 10 protocol udp\nset firewall ipv6 forward filter rule 10 source address 2001:db8:100::/64\nset firewall ipv6 forward filter rule 10 action offload\nset firewall ipv6 forward filter rule 10 offload-target EDGE\nset firewall ipv6 forward filter rule 20 state established\nset firewall ipv6 forward filter rule 20 protocol udp\nset firewall ipv6 forward filter rule 20 source address 2001:db8:100::/64\nset firewall ipv6 forward filter rule 20 action accept"
+  },
+  {
+    "id": "vyos-flowtable-tunnel",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Software flowtable with an Ethernet path and an external logical tunnel. Confirm tunnel creation, bidirectional ingress, path MTU, enrollment and return traffic. No credentials or peer settings are included.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface tun0\nset firewall flowtable EDGE offload software\n"
+  },
+  {
+    "id": "vyos-flowtable-wireguard",
+    "feature": "hardware-flow-offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/firewall/flowtables.html",
+    "assumption": "Software flowtable with an Ethernet path and an external logical tunnel. Confirm tunnel creation, bidirectional ingress, path MTU, enrollment and return traffic. No credentials or peer settings are included.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.1/30\nset firewall flowtable EDGE interface eth0\nset firewall flowtable EDGE interface wg0\nset firewall flowtable EDGE offload software\n"
   }
 ]
