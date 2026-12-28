@@ -9,6 +9,7 @@ from pathlib import Path
 from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, translate, validate
 from .audit import audit
 from .extranet import check_extranet
+from .fleet import check_fleet
 from .macsec_pair import SUPPORTED_PROFILES as MACSEC_PROFILES
 from .macsec_pair import check_macsec_pair
 from .manager import audit_preview
@@ -64,8 +65,19 @@ def main():
     macsec.add_argument("input", type=Path, metavar="left")
     macsec.add_argument("peer_platform", choices=sorted(MACSEC_PROFILES))
     macsec.add_argument("peer", type=Path, metavar="right")
+    fleet = commands.add_parser(
+        "check-fleet", help="Compare each candidate and readback listed in an offline manifest"
+    )
+    fleet.add_argument("input", type=Path, metavar="manifest")
+    fleet.add_argument("--require-all-profiles", action="store_true")
     args = cli.parse_args()
     try:
+        if args.action == "check-fleet":
+            batch = check_fleet(args.input, require_all_profiles=args.require_all_profiles)
+            print(json.dumps(asdict(batch), indent=2))
+            if not batch.passed_offline_checks:
+                raise SystemExit(1)
+            return
         text = args.input.read_bytes().decode()
         if args.action == "check-extranet":
             result = check_extranet(
@@ -124,6 +136,12 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
-        if args.action in {"check-device", "check-pair", "check-extranet", "check-macsec-pair"}:
+        if args.action in {
+            "check-device",
+            "check-pair",
+            "check-extranet",
+            "check-macsec-pair",
+            "check-fleet",
+        }:
             cli.error("Cannot read or validate a device input")
         cli.error(str(exc))

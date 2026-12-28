@@ -1,0 +1,93 @@
+{
+    "DEVICE_METADATA": {
+        "localhost": {
+            "hostname": "LAB-SONIC"
+        }
+    },
+    "DNS_NAMESERVER": {
+        "192.0.2.53": {}
+    },
+    "NTP_SERVER": {
+        "192.0.2.123": {}
+    },
+    "SNMP": {
+        "LOCATION": {
+            "Location": "Lab Hall 7"
+        },
+        "CONTACT": {
+            "Contact": "Network Operations"
+        }
+    },
+    "PORT": {
+        "Ethernet0": {
+            "description": "TRANSIT A",
+            "mtu": "1500",
+            "admin_status": "up"
+        },
+        "Ethernet4": {
+            "description": "SERVICE LAN",
+            "admin_status": "up"
+        }
+    },
+    "INTERFACE": {
+        "Ethernet0": {},
+        "Ethernet0|198.51.100.0/31": {},
+        "Ethernet0|2001:db8:1::1/64": {}
+    },
+    "VLAN": {
+        "Vlan120": {
+            "alias": "LAB_120",
+            "vlanid": "120"
+        }
+    },
+    "VLAN_MEMBER": {
+        "Vlan120|Ethernet4": {
+            "tagging_mode": "untagged"
+        }
+    },
+    "VLAN_INTERFACE": {
+        "Vlan120": {
+            "vrf_name": "VrfTenant"
+        }
+    },
+    "VRF": {
+        "VrfTenant": {
+            "vni": "50120"
+        }
+    },
+    "VXLAN_TUNNEL": {
+        "vtep1": {
+            "src_ip": "192.0.2.101"
+        }
+    },
+    "VXLAN_TUNNEL_MAP": {
+        "vtep1|map_50120_Vlan120": {
+            "vlan": "Vlan120",
+            "vni": "50120"
+        }
+    },
+    "VXLAN_EVPN_NVO": {
+        "nvo1": {
+            "source_vtep": "vtep1"
+        }
+    },
+    "STATIC_ROUTE": {
+        "203.0.113.0/24": {
+            "nexthop": "198.51.100.1"
+        }
+    },
+    "BGP_GLOBALS": {
+        "default": {
+            "local_asn": "64512",
+            "router_id": "192.0.2.101"
+        }
+    },
+    "BGP_NEIGHBOR": {
+        "default|198.51.100.1": {
+            "asn": "64513",
+            "name": "LAB PEER",
+            "keepalive": "30",
+            "holdtime": "90"
+        }
+    }
+}

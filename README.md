@@ -16,6 +16,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
 - [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement.
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) separates vendor MAC ACL examples from the community image.

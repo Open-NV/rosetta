@@ -1,0 +1,45 @@
+{
+  "input_kind": "synthetic",
+  "devices": [
+    {
+      "platform": "ios",
+      "candidate": "ios.cfg",
+      "readback": "variants/ios.cfg"
+    },
+    {
+      "platform": "iosxe",
+      "candidate": "iosxe.cfg",
+      "readback": "variants/iosxe.cfg"
+    },
+    {
+      "platform": "iosxe_sdwan",
+      "candidate": "iosxe_sdwan.cfg",
+      "readback": "variants/iosxe_sdwan.cfg"
+    },
+    {
+      "platform": "nxos",
+      "candidate": "nxos.cfg",
+      "readback": "variants/nxos.cfg"
+    },
+    {
+      "platform": "iosxr",
+      "candidate": "iosxr.cfg",
+      "readback": "variants/iosxr.cfg"
+    },
+    {
+      "platform": "eos",
+      "candidate": "eos.cfg",
+      "readback": "variants/eos.cfg"
+    },
+    {
+      "platform": "sonic",
+      "candidate": "sonic.json",
+      "readback": "variants/sonic.json"
+    },
+    {
+      "platform": "vyos",
+      "candidate": "vyos.set",
+      "readback": "variants/vyos.set"
+    }
+  ]
+}

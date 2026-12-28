@@ -15,6 +15,8 @@ These are synthetic offline inputs. Each profile combines a named device, resolv
 
 [The regression tests](../../tests/opennv/test_device_profiles.py) check independent expected values, stable repeated rendering, a single-interface edit and rejection of an unknown field without exposing the rejected value. The [inventory](../../inventory/coverage.md) links to individual syntax examples and their assumptions. See [lab evidence](../../lab/README.md) for the smaller subsets exercised on actual images.
 
+Run the [fleet comparison](../../docs/fleet.md) on all eight [synthetic variants](variants/) with `rosetta check-fleet fixtures/devices/fleet.json --require-all-profiles`. The [RIP agreement](extranet/) separately exercises reciprocal prefix filters and connected exports on two different routers.
+
 ## Access switch interactions
 
 The [IOS](access/ios.cfg), [autonomous XE](access/iosxe.cfg),
