@@ -255,14 +255,14 @@
     "id": "sonic-route-map-set-med",
     "feature": "route-map",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
-    "assumption": "Pinned SONiC YANG schema supports the set_med uint32 field in ROUTE_MAP. Setting MED is outside the parser's current SONiC subset. The route-map must be applied by a supported BGP policy reference.",
+    "assumption": "The observed MED is an explicitly stored unsigned 32-bit integer encoded as a string. Validate route-map attachment, export direction and the receiving peer before relying on it.",
     "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-MED|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"70\"\n    }\n  }\n}\n"
   },
   {
     "id": "sonic-route-map-set-community",
     "feature": "route-map",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
-    "assumption": "Pinned SONiC YANG schema supports set_community_inline as an ordered community list. Community modification is outside this parser's current SONiC subset.",
+    "assumption": "Keep the stored list order. The inline action is separate from adding a community. Verify actual replacement and export behavior on this exact image.",
     "native": "{\n  \"ROUTE_MAP\": {\n    \"LAB-COMMUNITY|10\": {\n      \"route_operation\": \"permit\",\n      \"set_community_inline\": [\n        \"64512:120\"\n      ]\n    }\n  }\n}\n"
   },
   {
@@ -2567,5 +2567,89 @@
     "source": "https://github.com/sonic-net/SONiC/blob/master/doc/dualtor/dualtor_active_standby_hld.md",
     "assumption": "Port and probe declaration only. Metadata, peer switch, routing and special cable initialization must be supplied separately.",
     "native": "{\"MUX_LINKMGR\":{\"LINK_PROBER\":{\"interval_v4\":\"100\",\"interval_v6\":\"1000\",\"positive_signal_count\":\"1\",\"negative_signal_count\":\"3\"}},\"MUX_CABLE\":{\"Ethernet24\":{\"server_ipv4\":\"192.0.2.27/32\",\"server_ipv6\":\"2001:db8:500::27/128\",\"state\":\"auto\"},\"Ethernet28\":{\"server_ipv4\":\"192.0.2.28/32\",\"server_ipv6\":\"2001:db8:500::28/128\",\"state\":\"auto\"}},\"PORT\":{\"Ethernet24\":{\"admin_status\":\"up\",\"mtu\":\"1500\"},\"Ethernet28\":{\"admin_status\":\"up\",\"mtu\":\"1500\"}}}"
+  },
+  {
+    "id": "sonic-dns-options-low",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Synthetic GLOBAL settings with explicit DNS servers. Confirm the list encoding, option ranges and effective resolv.conf on the selected image.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {},\n    \"2001:db8::53\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"attempts\": \"1\",\n      \"ndots\": \"0\",\n      \"timeout\": \"1\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dns-options-high",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Synthetic GLOBAL settings with explicit DNS servers. Confirm the list encoding, option ranges and effective resolv.conf on the selected image.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {},\n    \"2001:db8::53\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"attempts\": \"5\",\n      \"ndots\": \"15\",\n      \"timeout\": \"30\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dns-options-ordered-search",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Synthetic GLOBAL settings with explicit DNS servers. Confirm the list encoding, option ranges and effective resolv.conf on the selected image.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {},\n    \"2001:db8::53\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"search\": [\n        \"a.example.invalid\",\n        \"b.example.invalid\"\n      ],\n      \"timeout\": \"7\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-dns-options-singleton-list",
+    "feature": "domain-and-resolver",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dns.yang",
+    "assumption": "Synthetic GLOBAL settings with explicit DNS servers. Confirm the list encoding, option ranges and effective resolv.conf on the selected image.",
+    "native": "{\n  \"DNS_NAMESERVER\": {\n    \"192.0.2.53\": {},\n    \"2001:db8::53\": {}\n  },\n  \"DNS_OPTIONS\": {\n    \"GLOBAL\": {\n      \"search\": [\n        \"a.example.invalid\"\n      ],\n      \"attempts\": \"4\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-association-named",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Hostnames use reserved test domains. Confirm resolver, service reachability, association selection and clock state separately. No authentication material.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"ntp.example.invalid\": {\n      \"association_type\": \"server\",\n      \"iburst\": \"off\",\n      \"admin_state\": \"disabled\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-association-pool",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Hostnames use reserved test domains. Confirm resolver, service reachability, association selection and clock state separately. No authentication material.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"pool.example.invalid\": {\n      \"association_type\": \"pool\",\n      \"server_address\": \"pool.example.invalid\",\n      \"resolve_as\": \"192.0.2.123\",\n      \"trusted\": \"no\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-association-mixed",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Hostnames use reserved test domains. Confirm resolver, service reachability, association selection and clock state separately. No authentication material.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"ntp.example.invalid\": {\n      \"association_type\": \"pool\"\n    },\n    \"2001:db8::123\": {\n      \"iburst\": \"on\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-ntp-association-omitted",
+    "feature": "ntp",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang",
+    "assumption": "Hostnames use reserved test domains. Confirm resolver, service reachability, association selection and clock state separately. No authentication material.",
+    "native": "{\n  \"NTP_SERVER\": {\n    \"ntp.example.invalid\": {}\n  }\n}"
+  },
+  {
+    "id": "sonic-route-map-actions-metric-min",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Synthetic permit action. Compare advertised attributes on a test peer and review attachment and downstream policies. The inline list retains its input order.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"EXTRANET|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"0\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-route-map-actions-metric-max",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Synthetic permit action. Compare advertised attributes on a test peer and review attachment and downstream policies. The inline list retains its input order.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"EXTRANET|10\": {\n      \"route_operation\": \"permit\",\n      \"set_med\": \"4294967295\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-route-map-actions-inline",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Synthetic permit action. Compare advertised attributes on a test peer and review attachment and downstream policies. The inline list retains its input order.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"EXTRANET|10\": {\n      \"route_operation\": \"permit\",\n      \"set_community_inline\": [\n        \"64512:30\",\n        \"64512:20\"\n      ]\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-route-map-actions-combined",
+    "feature": "route-map",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang",
+    "assumption": "Synthetic permit action. Compare advertised attributes on a test peer and review attachment and downstream policies. The inline list retains its input order.",
+    "native": "{\n  \"ROUTE_MAP\": {\n    \"EXTRANET|10\": {\n      \"route_operation\": \"permit\",\n      \"set_local_pref\": \"125\",\n      \"set_med\": \"10\",\n      \"set_community_inline\": [\n        \"64512:1\",\n        \"64512:2\"\n      ]\n    }\n  }\n}"
   }
 ]

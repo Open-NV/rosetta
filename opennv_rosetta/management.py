@@ -3,6 +3,7 @@
 import re
 import shlex
 
+from . import sonic_resolver
 from .model import ConfigError, ip, text_value
 from .policy import decimal, store
 from .switching import expand
@@ -551,8 +552,8 @@ def sonic_uint(value, low, high):
 def sonic(cfg, table, key, fields):
     if table == "DNS_NAMESERVER" and not fields:
         append_unique(cfg, "name-server", ip(key))
-    elif table == "DNS_OPTIONS" and key == "GLOBAL" and set(fields) == {"search"}:
-        store(cfg, "domain-search", fields["search"])
+    elif sonic_resolver.consume(cfg, table, key, fields):
+        return True
     elif (
         table == "BANNER_MESSAGE"
         and key == "global"
@@ -611,6 +612,7 @@ def sonic_db(cfg, db):
         db["DNS_NAMESERVER"] = {s: {} for s in servers}
     if domains := cfg.get("domain-search"):
         db["DNS_OPTIONS"] = {"GLOBAL": {"search": domains}}
+    sonic_resolver.write(cfg, db)
     for kind in ("contact", "location"):
         if value := cfg.get("snmp-" + kind):
             db.setdefault("SNMP", {})[kind.upper()] = {kind.title(): value}

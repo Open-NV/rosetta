@@ -15,6 +15,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
+- [Compare the stored lab inputs and readbacks](docs/recorded-readbacks.md) and review [known differences](inventory/readback-exceptions.psv).
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Autonomous IOS XE OTV](docs/iosxe-otv.md) includes two-site and redundant-server checks. [Nexus fabric extenders](docs/nxos-fex.md) covers parent-specific activation and physical qualification.
 - [WireGuard and OpenVPN](docs/vyos-vpn-templates.md) covers VyOS Ethernet underlays, peer checks and external credentials. [NTP over PTP](lab/vyos/ntpptp/) keeps encapsulated time service separate from native PTP.

@@ -24,7 +24,9 @@ module opennv-rosetta {
        Add VyOS Ethernet offload and flowtable enrollment controls,
        Ethernet supplicant references, NX-OS FEX and IOS XE OTV.
        Add VyOS NTP transport options and bounded WireGuard and OpenVPN
-       configuration with external key and certificate references.";
+       configuration with external key and certificate references.
+       Model SONiC resolver options, NTP pools and explicit route-map
+       MED and inline community actions.";
   }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
@@ -5299,6 +5301,19 @@ module opennv-rosetta {
           leaf match-ipv6-prefix-list { type identifier; }
           leaf match-community { type identifier; }
           leaf match-as-path { type identifier; }
+          container sonic-actions {
+            presence "Explicit SONiC route-map set actions.";
+            leaf profile {
+              type enumeration { enum sonic; }
+              mandatory true;
+            }
+            leaf med { type uint32; }
+            leaf-list community-inline {
+              type string { pattern '[0-9]{1,5}:[0-9]{1,5}'; }
+              ordered-by user;
+            }
+            must "med or community-inline";
+          }
           leaf nxos-match-rpki {
             type enumeration { enum valid; enum invalid; enum not-found; }
             description "NX-OS inbound BGP origin validation match. Never infer a state.";
@@ -5554,6 +5569,24 @@ module opennv-rosetta {
           leaf enabled { type boolean; mandatory true; }
         }
         leaf log-all-level { type identifier; }
+        container sonic-dns-options {
+          presence "Explicit resolver knobs or a recorded scalar search field";
+          must "attempts or ndots or timeout or scalar-search";
+          leaf attempts { type uint8 { range "1..5"; } }
+          leaf ndots { type uint8 { range "0..15"; } }
+          leaf timeout { type uint8 { range "1..30"; } }
+          leaf scalar-search { type boolean; must ". = 'true' and count(../../domain-search) = 1"; }
+        }
+        list sonic-ntp-association {
+          key "host";
+          leaf host { type string { length "1..253"; } }
+          leaf explicit-address { type boolean; must ". = 'true'"; }
+          leaf association-type { type enumeration { enum server; enum pool; } }
+          leaf iburst { type enumeration { enum on; enum off; } }
+          leaf admin-state { type enumeration { enum enabled; enum disabled; } }
+          leaf resolve-as { type string { length "1..253"; } }
+          leaf trusted { type enumeration { enum yes; enum no; } }
+        }
         leaf ntp-admin-state { type enumeration { enum enabled; enum disabled; } }
         leaf-list ntp-source-interfaces { type identifier; ordered-by user; }
         leaf domain-name { type string { length "1..253"; } }

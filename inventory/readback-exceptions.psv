@@ -1,0 +1,12 @@
+record|expected|scope
+eos/running-readback.cfg|different|The filtered configuration omits an explicit no shutdown. Check effective administrative state separately.
+iosxe/c8000v-trial-5/running-readback.cfg|different|One explicit no shutdown is absent from the selected running configuration.
+iosxe/c8000v-trial-7/running-readback.cfg|different|Two administrative enables are absent from the selected RIPv2 configuration.
+iosxe/c8000v-trial-9/running-readback.cfg|different|Administrative enables and requested MPLS and LDP lines are absent from the selected readback.
+vyos/qos/trial-2/running-readback.set|unavailable|The original priority and limiter inputs exceed the typed subset. Only part of this attempt was observed.
+vyos/services-rejected/running-readback.set|unavailable|The initial candidate includes an unsupported ICMPv6 type-name form. Keep it distinct from the corrected services capture.
+sonic/campaigns/sonic-access-36/sonic-more-qos-portchannel-map.json|unavailable|The stored PortChannel key is neither global nor a reference to a physical PORT.
+sonic/campaigns/sonic-relay-pac-8/sonic-pac-db-example.json|different|The expected and observed port access control fields differ. Preserve the stored shapes and check the target release.
+sonic/campaigns/sonic-relay-pac-8/sonic-pac-db-fields.json|different|The second port access control form also failed the field comparison. No authentication conclusion follows.
+sonic/sonic-vxlan-evpn-vlan.json|unavailable|An arbitrary map name cannot supply the missing mandatory vlan or define the VLAN row, even when the NVO exists.
+sonic/sonic-vxlan-tunnel.json|unavailable|This map lacks an explicit mandatory vlan and its corresponding VLAN row.

@@ -912,6 +912,11 @@ def translate(platform, candidate):
     device = validate(candidate)[ROOT]
     system_config = device.get("system", {}).get("config", {})
     _check_ntp_target(platform, system_config)
+    if (
+        platform != "sonic"
+        and {"sonic-ntp-association", "sonic-dns-options"} & system_config.keys()
+    ):
+        raise ConfigError("SONiC resolver and time source settings require a SONiC target")
     if platform != "eos" and any(
         "eos-isis-passive" in row["config"]
         for row in device.get("interfaces", {}).get("interface", [])

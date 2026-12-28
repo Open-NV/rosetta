@@ -2670,3 +2670,15 @@ vyos-openvpn-client-negotiation|OpenVPN and SSTP
 vyos-openvpn-tls-ca-references|OpenVPN and SSTP
 vyos-openvpn-keepalive-mtu|OpenVPN and SSTP
 vyos-openvpn-fingerprint-tls-auth-ref|OpenVPN and SSTP
+sonic-dns-options-low|Domain and resolver
+sonic-dns-options-high|Domain and resolver
+sonic-dns-options-ordered-search|Domain and resolver
+sonic-dns-options-singleton-list|Domain and resolver
+sonic-ntp-association-named|NTP
+sonic-ntp-association-pool|NTP
+sonic-ntp-association-mixed|NTP
+sonic-ntp-association-omitted|NTP
+sonic-route-map-actions-metric-min|Route maps
+sonic-route-map-actions-metric-max|Route maps
+sonic-route-map-actions-inline|Route maps
+sonic-route-map-actions-combined|Route maps

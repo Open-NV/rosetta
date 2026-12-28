@@ -13,6 +13,7 @@ from . import (
     sonic_mux,
     sonic_ops,
     sonic_paths,
+    sonic_resolver,
     vyos_firewall_base,
     vyos_ipsec,
     vyos_management,
@@ -139,6 +140,13 @@ def _check(profile, text, implicit_vrfs):
         issues.add("ios-te-reservations-labels-and-forwarding-review-required")
     system = device.get("system", {}).get("config", {})
     issues.update(nat64_checks.review(device))
+    issues.update(sonic_resolver.review(system))
+    if any(
+        "sonic-actions" in statement
+        for policy in device.get("routing-policy", {}).get("route-map", [])
+        for statement in policy["statement"]
+    ):
+        issues.add("sonic-route-map-attachment-and-advertisement-review-required")
     if system.get("ntp-ptp"):
         issues.add("vyos-ntp-transport-and-timestamp-review-required")
     if "vyos-openvpn" in device:

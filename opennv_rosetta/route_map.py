@@ -82,7 +82,33 @@ def validate_maps(policy):
                     raise ConfigError("Missing definition for route-map filter match")
             if "add-community" in row:
                 community(row["add-community"])
-            if row["action"] == "deny" and {"add-community", "local-preference"}.intersection(row):
+            if "sonic-actions" in row:
+                if row.keys() - {"sequence", "action", "local-preference", "sonic-actions"}:
+                    raise ConfigError("Cannot mix SONiC set actions with other route-map dialects")
+                actions = row["sonic-actions"]
+                if not isinstance(actions, dict) or actions.get("profile") != "sonic":
+                    raise ConfigError("SONiC route-map actions require the SONiC profile")
+                if set(actions) - {"profile", "med", "community-inline"} or len(actions) == 1:
+                    raise ConfigError("Unsupported or empty SONiC route-map actions")
+                if "med" in actions and (
+                    type(actions["med"]) is not int or not 0 <= actions["med"] <= 4294967295
+                ):
+                    raise ConfigError("Route-map MED is outside the supported range")
+                if "community-inline" in actions:
+                    values = actions["community-inline"]
+                    if not isinstance(values, list) or not values:
+                        raise ConfigError(
+                            "Inline SONiC communities must be a nonempty ordered list"
+                        )
+                    for value in values:
+                        if not isinstance(value, str):
+                            raise ConfigError("Invalid inline SONiC community")
+                        community(value)
+                    if len(set(values)) != len(values):
+                        raise ConfigError("Duplicate inline SONiC community")
+            if row["action"] == "deny" and (
+                {"add-community", "local-preference"}.intersection(row) or "sonic-actions" in row
+            ):
                 raise ConfigError("Deny with set actions is outside this profile")
             if len(set(MATCH.values()).intersection(row)) > 1:
                 raise ConfigError("Combining match families is outside this profile")
@@ -103,6 +129,8 @@ class RouteMaps:
 
     def statement(self, name, number):
         index = decimal(number, 65535)
+        if not index:
+            raise ConfigError("Route-map sequence must be positive")
         return self.maps.setdefault(name, {}).setdefault(index, {"sequence": index})
 
     def iosxr(self, statement):
@@ -185,17 +213,41 @@ class RouteMaps:
 
     def sonic(self, key, fields):
         # The pinned match_prefix_set leaf references PREFIX_SET, not PREFIX_LIST.
+        if not isinstance(key, str):
+            return False
         name, sep, number = key.partition("|")
         if (
             not sep
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}", name)
+            or not isinstance(fields, dict)
             or "route_operation" not in fields
-            or set(fields) - {"route_operation", "set_local_pref"}
         ):
             return False
+        if set(fields) - {"route_operation", "set_local_pref", "set_med", "set_community_inline"}:
+            return False
+        if not isinstance(fields["route_operation"], str) or fields["route_operation"] not in {
+            "permit",
+            "deny",
+        }:
+            raise ConfigError("Invalid SONiC route-map operation")
         row = self.statement(name, number)
         store(row, "action", fields["route_operation"])
         if "set_local_pref" in fields:
             store(row, "local-preference", decimal(fields["set_local_pref"], 4294967295))
+        if "set_med" in fields or "set_community_inline" in fields:
+            actions = {"profile": "sonic"}
+            if "set_med" in fields:
+                actions["med"] = decimal(fields["set_med"], 4294967295)
+            if "set_community_inline" in fields:
+                values = fields["set_community_inline"]
+                if (
+                    not isinstance(values, list)
+                    or not values
+                    or any(not isinstance(value, str) for value in values)
+                ):
+                    raise ConfigError("Expected nonempty SONiC inline community list")
+                actions["community-inline"] = [community(value) for value in values]
+            store(row, "sonic-actions", actions)
         return True
 
     def data(self):
@@ -237,13 +289,23 @@ def render(platform, policy, db=None):
         for row in sorted(item["statement"], key=lambda x: x["sequence"]):
             name, index = item["name"], row["sequence"]
             if platform == "sonic":
-                if set(row) - {"sequence", "action", "local-preference"}:
+                if set(row) - {"sequence", "action", "local-preference", "sonic-actions"}:
                     raise ConfigError("Unsupported SONiC route map attributes")
                 fields = {"route_operation": row["action"]}
                 if "local-preference" in row:
                     fields["set_local_pref"] = str(row["local-preference"])
+                if "sonic-actions" in row:
+                    actions = row["sonic-actions"]
+                    if actions["profile"] != "sonic":
+                        raise ConfigError("SONiC route map action profile mismatch")
+                    if "med" in actions:
+                        fields["set_med"] = str(actions["med"])
+                    if "community-inline" in actions:
+                        fields["set_community_inline"] = list(actions["community-inline"])
                 store(db.setdefault("ROUTE_MAP", {}), f"{name}|{index}", fields)
                 continue
+            if platform != "sonic" and "sonic-actions" in row:
+                raise ConfigError("Observed SONiC route-map set actions require a SONiC target")
             if platform == "vyos":
                 body = f"set policy route-map {name} rule {index} "
                 lines.append(body + "action " + row["action"])

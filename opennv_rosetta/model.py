@@ -197,6 +197,9 @@ def validate(candidate):
     system = device.get("system", {}).get("config", {})
     icmp.validate(system, device.get("interfaces", {}).get("interface", []))
     eos_tracking.validate(system)
+    from . import sonic_resolver
+
+    sonic_resolver.validate(system)
     if device.get("telemetry", {}).get("nxos-subscription") and "telemetry" not in system.get(
         "nxos-feature", []
     ):
@@ -1030,6 +1033,7 @@ KEYS = {
     "ios-lfa-area": ("area-id",),
     "nvgre-map": ("endpoint", "name"),
     "ntp-options": ("address",),
+    "sonic-ntp-association": ("host",),
     "static-route": ("prefix", "next-hop"),
 }
 

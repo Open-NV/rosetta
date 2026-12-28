@@ -2216,7 +2216,23 @@
     "native_sha256": "e241c0d5affe521ab0dda693f55b2982fd71808e5993b96d03155601ba2db2bc",
     "statements": 1,
     "syntax_sha256": "72633adad31e42140262ce8d331ec177d20e6c77bce4e2903fb11ccaa1a4c4b8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "admin-state": "enabled",
+                "association-type": "pool",
+                "explicit-address": true,
+                "host": "ntp-pool.lab.invalid",
+                "iburst": "on"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "sonic-clock-timezone-configdb": {
     "native_sha256": "0ba0ad8bfa8ee23e0f19ea21e7059d7b28fa528db5c70b6463c7e8690f64855d",
@@ -2861,6 +2877,97 @@
               "state": "up"
             }
           ]
+        }
+      }
+    }
+  },
+  "sonic-dns-options-high": {
+    "native_sha256": "a0c821820bc981b232604c026fad4fd138a3bd950acd5d82a9d87c0d1b5ab91e",
+    "statements": 3,
+    "syntax_sha256": "0c69ea3d5b714c3e98c777ec251266fdf48bb4fe986a8adfc3359a55b14c3691",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53",
+              "2001:db8::53"
+            ],
+            "sonic-dns-options": {
+              "attempts": 5,
+              "ndots": 15,
+              "timeout": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "sonic-dns-options-low": {
+    "native_sha256": "13f2ff7cead9d64741e6345e9c4bceef69734f8c208bbc8f9e2ed39f51a2e53a",
+    "statements": 3,
+    "syntax_sha256": "23bd4f6f6b77dbfe953ae9fc00cebb5f9f5a94bbcea9e5cdcd9a7a4c1a93ba97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "name-server": [
+              "192.0.2.53",
+              "2001:db8::53"
+            ],
+            "sonic-dns-options": {
+              "attempts": 1,
+              "ndots": 0,
+              "timeout": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "sonic-dns-options-ordered-search": {
+    "native_sha256": "62c33bce5f9b7724aa4e6e52f95b74ca2b137de98579a1de3049996633d2c4f7",
+    "statements": 3,
+    "syntax_sha256": "8b7ac4f9aa8f73986312fd47eb50d88d26c10c87559aac6033b1a4494c58ec59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "a.example.invalid",
+              "b.example.invalid"
+            ],
+            "name-server": [
+              "192.0.2.53",
+              "2001:db8::53"
+            ],
+            "sonic-dns-options": {
+              "timeout": 7
+            }
+          }
+        }
+      }
+    }
+  },
+  "sonic-dns-options-singleton-list": {
+    "native_sha256": "7d377ae5e0d140d44ef3f14ae7309fcd35594d44c62c0a4f63884a943013e76c",
+    "statements": 3,
+    "syntax_sha256": "4011a39b70f1ab16753e60a107f54a02dacfe024119a001856b840ea97e93949",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "a.example.invalid"
+            ],
+            "name-server": [
+              "192.0.2.53",
+              "2001:db8::53"
+            ],
+            "sonic-dns-options": {
+              "attempts": 4
+            }
+          }
         }
       }
     }
@@ -5539,7 +5646,26 @@
     "native_sha256": "2d45c3d6bf7411111226e40ee8770d26a35f67a4c022ea73675cb11d3e7b17ba",
     "statements": 2,
     "syntax_sha256": "9892dcb2435f0d7ec6522047616f2902b5c87063aa0335b2552e406d6435cb2f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "domain-search": [
+              "lab.example.invalid"
+            ],
+            "name-server": [
+              "192.0.2.53"
+            ],
+            "sonic-dns-options": {
+              "attempts": 3,
+              "ndots": 1,
+              "scalar-search": true,
+              "timeout": 4
+            }
+          }
+        }
+      }
+    }
   },
   "sonic-more-mac-move-guard-disabled": {
     "native_sha256": "12a2f3f12592eae07b3467e94e6b8377f092c9d8e4574fd43723779476bbd6ee",
@@ -6558,6 +6684,97 @@
               "192.0.2.123"
             ],
             "ntp-source-interface": "Management0"
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-association-mixed": {
+    "native_sha256": "b9c1c76c03733472feb9c41518010102a0080720441d7878df5c1e26534930a9",
+    "statements": 2,
+    "syntax_sha256": "9ab480b04425bdbcede31fa4390e6c400543a7c0de8590e7d9457bc3239b89b2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "ntp-options": [
+              {
+                "address": "2001:db8::123",
+                "config": {
+                  "iburst": "on"
+                }
+              }
+            ],
+            "ntp-server": [
+              "2001:db8::123"
+            ],
+            "sonic-ntp-association": [
+              {
+                "association-type": "pool",
+                "host": "ntp.example.invalid"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-association-named": {
+    "native_sha256": "cbbb2f1ba12ba264d23909c4ddcad459852b7f0687c1a121e567ffb86d5c7e88",
+    "statements": 1,
+    "syntax_sha256": "c40902f3279392f02d4532e6eb5a81162c3df01c0e52a01ea4f0169cedd19f08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "admin-state": "disabled",
+                "association-type": "server",
+                "host": "ntp.example.invalid",
+                "iburst": "off"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-association-omitted": {
+    "native_sha256": "b7be5543bbc505ee168b440f02502bf5177937085ee72c20f851e052371954cb",
+    "statements": 1,
+    "syntax_sha256": "cc7c2e3689d2bb5b591177e57ef8692ae8860e60243066afa337478806e6da7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "host": "ntp.example.invalid"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sonic-ntp-association-pool": {
+    "native_sha256": "2a85fabb7c6baa88592d0ffc096e768ca6ea071b8ebae7348e3f7361de8582af",
+    "statements": 1,
+    "syntax_sha256": "b5f677f1bc47ff13119660a5b45ffe6348e58ec1939288715ab15bccef641cad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "sonic-ntp-association": [
+              {
+                "association-type": "pool",
+                "explicit-address": true,
+                "host": "pool.example.invalid",
+                "resolve-as": "192.0.2.123",
+                "trusted": "no"
+              }
+            ]
           }
         }
       }
@@ -7926,6 +8143,118 @@
       }
     }
   },
+  "sonic-route-map-actions-combined": {
+    "native_sha256": "debd8ffa98b2f1f720ffd82606c493261798380f6ec6fb515776973232a56416",
+    "statements": 1,
+    "syntax_sha256": "96df1173c36a1652addff0b91301702a7c3fb3634a376afd2b3c6ba78b3d3c4d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "local-preference": 125,
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "community-inline": [
+                      "64512:1",
+                      "64512:2"
+                    ],
+                    "med": 10,
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-route-map-actions-inline": {
+    "native_sha256": "c4cc8c1d6a111d7ef1b6e1eec05c35ffc1e015fa4c973a5bfa8e5dd7c99cc827",
+    "statements": 1,
+    "syntax_sha256": "f6dc7186f60f2792d5cfc7cfc3cc90456ff7718c5053a20053cd86cd7b408188",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "community-inline": [
+                      "64512:30",
+                      "64512:20"
+                    ],
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-route-map-actions-metric-max": {
+    "native_sha256": "1f4b155eb1f4c1a4e09b2ae0a72b04ace19ec166ee0312463ecfad33904ba0a5",
+    "statements": 1,
+    "syntax_sha256": "a6c412015b494797205b452ef9a6c850437879c789469a9db3e1a0b877d9f588",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "med": 4294967295,
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-route-map-actions-metric-min": {
+    "native_sha256": "eeacb9963df4aafb69ead1cc3ef2c7d87c17ef21051f1b6cf427a47215c0c5d3",
+    "statements": 1,
+    "syntax_sha256": "bea9ab87e5b17600e57357315dab391a3d0370acb25c42ca4b30a8eb699747d9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "EXTRANET",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "med": 0,
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-route-map-deny-statement": {
     "native_sha256": "e829257863c1c117b538b6e15534df88f1650813621ea0187896211fd7c2459c",
     "statements": 1,
@@ -7975,13 +8304,55 @@
     "native_sha256": "1a153995f206525b2efc2364866a278fb221bd52c8c6d8361eb3f39a4d3a4fc7",
     "statements": 1,
     "syntax_sha256": "dcbff3de64fcb341149569a41123f59646e033aba7b3c759e38c0a9da153e3dc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-COMMUNITY",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "community-inline": [
+                      "64512:120"
+                    ],
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-route-map-set-med": {
     "native_sha256": "6b576ac607c8a7c128dad7d818549c3174857b4cd952ab819800a2eff4b8a997",
     "statements": 1,
     "syntax_sha256": "11d18d4a9923988a2d3005462ab0d13df669a299c1e91a7943b3ee5e9a310189",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-MED",
+              "statement": [
+                {
+                  "action": "permit",
+                  "sequence": 10,
+                  "sonic-actions": {
+                    "med": 70,
+                    "profile": "sonic"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "sonic-routed-interface-ipv4": {
     "native_sha256": "034b6e2058714486f878d5edabc82dbd3d4fee37f0a51d267fec3c93ef6d633b",
