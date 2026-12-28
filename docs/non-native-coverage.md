@@ -25,6 +25,10 @@ See the [operations index](../inventory/operations.md) for bounded diagnostic ex
 | VyOS | Zero-touch provisioning | Rolling cloud-init documentation describes first-boot user-data and seed media supplied by the cloud or hypervisor. Those are deployment inputs, not router ZTP settings. | [VyOS cloud-init](https://docs.vyos.io/en/rolling/automation/cloud-init.html) |
 | NX-OS | DHCP server | Nexus 9000 NX-OS 10.7(x) documentation places the DHCP server process in Guest Shell or host-mode Docker. The native example is therefore empty. | [Cisco NX-OS DHCP guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-dhcp.html) |
 
+## Distribution-specific examples
+
+The [Dell Enterprise SONiC CLI fixtures](sonic-distribution.md) cover IPv4 snooping, stateful DHCPv6 snooping and a PTP boundary clock on documented platforms. They provide separate evidence for that distribution. Upstream CONFIG_DB syntax and SyncE behavior remain open.
+
 ## Unknown or release-dependent coverage
 
 | Platform | Inventory feature | What the source establishes | Source |

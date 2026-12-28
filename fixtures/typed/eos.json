@@ -2523,6 +2523,210 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "vrf instance OFFICE\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n  route-target import vpn-ipv4 64512:10\n  route-target export vpn-ipv4 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "eos",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "vrf instance OFFICE\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n  route-target import vpn-ipv4 64512:20\n  route-target export vpn-ipv4 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "eos",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-symmetric",
+    "native": "vrf instance OFFICE\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n  route-target import vpn-ipv6 64512:10\n  route-target export vpn-ipv6 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "eos",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-split",
+    "native": "vrf instance OFFICE\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n  route-target import vpn-ipv6 64512:20\n  route-target export vpn-ipv6 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE"
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "eos",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-redirect-off",
     "native": "no ip icmp redirect\n",
     "expected": {

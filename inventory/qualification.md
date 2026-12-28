@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 24 | 24 | 43 | 106 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 57 | 110 | 9 | 0 | 0 | 1 |
+| [ios](platforms/ios.md) | 173 | 24 | 24 | 41 | 108 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 56 | 111 | 9 | 0 | 0 | 1 |
 | [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 48 | 59 | 48 | 87 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 12 | 15 | 55 | 103 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 22 | 24 | 67 | 80 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 52 | 100 | 54 | 8 | 0 | 23 |
+| [nxos](platforms/nxos.md) | 173 | 12 | 15 | 54 | 104 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 171 | 22 | 24 | 66 | 81 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 16 | 18 | 51 | 101 | 54 | 8 | 0 | 23 |
 | [sonic](platforms/sonic.md) | 167 | 37 | 53 | 37 | 77 | 95 | 0 | 0 | 8 |
-| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 54 | 87 | 48 | 0 | 5 | 3 |
-| Total | 1386 | 188 | 223 | 413 | 750 | 206 | 8 | 5 | 35 |
+| [vyos](platforms/vyos.md) | 160 | 18 | 19 | 53 | 88 | 48 | 0 | 5 | 3 |
+| Total | 1386 | 188 | 223 | 406 | 757 | 206 | 8 | 5 | 35 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

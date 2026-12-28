@@ -14,6 +14,7 @@ BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
     "icmp": "ICMP and path discovery",
+    "l3vpn": "L3VPN",
     "pbr": "Policy-based routing",
     "dot1x": "802.1X and MAB",
     "macacl": "MAC ACLs",

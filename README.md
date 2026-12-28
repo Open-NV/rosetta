@@ -17,10 +17,11 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Fleet comparison](docs/fleet.md) checks pairs of complete configurations serially and reports drift and missing coverage.
+- [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
 - [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement.
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
-- [SONiC distribution scope](docs/sonic-coverage.md) separates vendor MAC ACL examples from the community image.
+- [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Source audit](docs/source-audit.md) lists the documentation behind each research and hardware fixture.

@@ -1370,5 +1370,47 @@
     "source": "https://www.arista.com/en/um-eos/eos-control-plane-security",
     "assumption": "EOS authenticator on a synthetic Ethernet access port. Check RADIUS reachability, supported switch families, hardware enforcement and successful supplicant authorization.",
     "native": "dot1x system-auth-control\ninterface Ethernet3\n switchport mode access\n dot1x pae authenticator\n dot1x port-control auto\n"
+  },
+  {
+    "id": "eos-vpn-targets-ipv4-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Shared target on import and export. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21\n  route-target import vpn-ipv4 64512:120\n  route-target export vpn-ipv4 64512:120"
+  },
+  {
+    "id": "eos-vpn-targets-ipv4-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21\n  route-target export vpn-ipv4 64512:120\n  route-target import vpn-ipv4 64512:121"
+  },
+  {
+    "id": "eos-vpn-targets-ipv4-receive",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22\n  route-target import vpn-ipv4 64512:120"
+  },
+  {
+    "id": "eos-vpn-targets-ipv6-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Shared target on import and export. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21\n  route-target import vpn-ipv6 64512:120\n  route-target export vpn-ipv6 64512:120"
+  },
+  {
+    "id": "eos-vpn-targets-ipv6-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21\n  route-target export vpn-ipv6 64512:120\n  route-target import vpn-ipv6 64512:121"
+  },
+  {
+    "id": "eos-vpn-targets-ipv6-receive",
+    "feature": "l3vpn",
+    "source": "https://www.arista.com/en/um-eos/eos-bgpmpls-l3-vpn",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf instance PARTNER\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22\n  route-target import vpn-ipv6 64512:120"
   }
 ]

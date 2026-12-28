@@ -3255,6 +3255,170 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "vrf definition OFFICE\n rd 192.0.2.10:77\n address-family ipv4\n  route-target import 64512:10\n  route-target export 64512:10\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "vrf definition OFFICE\n rd 192.0.2.10:77\n address-family ipv4\n  route-target import 64512:20\n  route-target export 64512:30\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-symmetric",
+    "native": "vrf definition OFFICE\n rd 192.0.2.10:77\n address-family ipv6\n  route-target import 64512:10\n  route-target export 64512:10\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-split",
+    "native": "vrf definition OFFICE\n rd 192.0.2.10:77\n address-family ipv6\n  route-target import 64512:20\n  route-target export 64512:30\n exit-address-family\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxe",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-general",
     "native": "ip icmp rate-limit unreachable 800\n",
     "expected": {

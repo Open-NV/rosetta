@@ -49,6 +49,10 @@ def check_references(
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
     settings = device.get("system", {}).get("config", {})
+    for index, vpn in enumerate(device.get("vyos-vpn", {}).get("vpn-family", []), 1):
+        ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
+    for index, vpn in enumerate(routing.get("bgp", {}).get("vpn-instance", []), 1):
+        ref("vpn-bgp-vrf", index, vpn["vrf"] in vrfs)
     object_names = {row["name"] for row in settings.get("eos-track", [])}
     for index, track in enumerate(settings.get("eos-track", []), start=1):
         ref("eos-track-interface", index, track["interface"] in interface_names)

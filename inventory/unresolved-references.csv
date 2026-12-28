@@ -278,6 +278,7 @@ eos,typed,dhcp-relay-profile,dhcp-relay-source-interface,1
 eos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 eos,typed,rip-wan-partner,rip-vrf,1
 eos,typed,rip-wan-partner-b,rip-vrf,1
+eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
 eos,research,eos-explicit-deny-sequence,route-map-prefix-list,1

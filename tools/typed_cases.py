@@ -510,6 +510,103 @@ def policy_probe_vectors(platform, port, case):
                 )
 
 
+def vpn_vectors(platform, case):
+    if platform not in {"ios", "iosxe", "nxos", "iosxr", "eos", "vyos"}:
+        return
+    for family in ("ipv4", "ipv6"):
+        if platform == "ios" and family == "ipv6":
+            continue
+        for variant, inbound, outbound in (
+            ("symmetric", "64512:10", "64512:10"),
+            ("split", "64512:20", "64512:30"),
+        ):
+            config = {"name": "OFFICE"}
+            expected = {
+                "network-instances": {"network-instance": [{"name": "OFFICE", "config": config}]}
+            }
+            rd = "192.0.2.10:77"
+            pairs = [("import", inbound), ("export", outbound)]
+            if platform == "vyos":
+                config["table"] = 77
+                root = f"set vrf name OFFICE protocols bgp address-family {family}-unicast"
+                lines = [
+                    "set vrf name OFFICE table 77",
+                    f"{root} rd vpn export {rd}",
+                    f"{root} import vpn",
+                    f"{root} export vpn",
+                    f"{root} label vpn export auto",
+                ]
+                lines.extend(f"{root} route-target vpn {k} {v}" for k, v in pairs)
+                expected["vyos-vpn"] = {
+                    "profile": platform,
+                    "vpn-family": [
+                        {
+                            "vrf": "OFFICE",
+                            "family": family + "-unicast",
+                            "rd": rd,
+                            "export-label": "auto",
+                            "import-vpn": True,
+                            "export-vpn": True,
+                            "route-target-import": [inbound],
+                            "route-target-export": [outbound],
+                        }
+                    ],
+                }
+            else:
+                if platform == "nxos" and variant == "symmetric":
+                    pairs = [("both", inbound)]
+                policy = {
+                    "profile": platform,
+                    "target-set": [
+                        {
+                            "family": "vrf" if platform == "ios" else family,
+                            "direction": k,
+                            "value": [v],
+                        }
+                        for k, v in pairs
+                    ],
+                }
+                if platform != "eos":
+                    config["vpn-targets"] = policy
+                if platform in {"ios", "iosxe", "nxos"}:
+                    config["route-distinguisher"] = rd
+                if platform in {"iosxe", "nxos", "iosxr"}:
+                    config["address-family"] = [family]
+                if platform in {"iosxr", "eos"}:
+                    bgp_vrf = {"vrf": "OFFICE", "route-distinguisher": rd, "profile": platform}
+                    expected["routing"] = {
+                        "bgp": {"config": {"local-as": 64512}, "vpn-instance": [bgp_vrf]}
+                    }
+                    bgp = ["router bgp 64512", " vrf OFFICE", f"  rd {rd}"]
+                    if platform == "eos":
+                        bgp_vrf["vpn-targets"] = policy
+                        lines = ["vrf instance OFFICE", *bgp]
+                        lines.extend(f"  route-target {k} vpn-{family} {v}" for k, v in pairs)
+                    else:
+                        lines = ["vrf OFFICE", f" address-family {family} unicast"]
+                        for k, v in pairs:
+                            lines.extend([f"  {k} route-target", f"   {v}"])
+                        lines.extend(bgp)
+                elif platform == "ios":
+                    lines = ["ip vrf OFFICE", f" rd {rd}"]
+                    lines.extend(f" route-target {k} {v}" for k, v in pairs)
+                else:
+                    if platform == "nxos":
+                        expected["system"] = {"config": {"nxos-feature": ["mpls l3vpn"]}}
+                        lines = [
+                            "feature mpls l3vpn",
+                            "vrf context OFFICE",
+                            f" rd {rd}",
+                            f" address-family {family} unicast",
+                        ]
+                    else:
+                        lines = ["vrf definition OFFICE", f" rd {rd}", f" address-family {family}"]
+                    lines.extend(f"  route-target {k} {v}" for k, v in pairs)
+                    if platform == "iosxe":
+                        lines.append(" exit-address-family")
+            yield case(f"l3vpn-{family}-{variant}", "\n".join(lines), **expected)
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -2147,6 +2244,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from vpn_vectors(platform, case)
     yield from policy_probe_vectors(platform, port, case)
     yield from bridge_vectors(platform, case)
     yield from access_vectors(platform, port, case)

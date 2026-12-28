@@ -4365,6 +4365,322 @@
       }
     }
   },
+  "iosxr-vpn-targets-ipv4-asymmetric": {
+    "native_sha256": "08a5aca075ef15fd88b913944d1072d5a8c07a7dbc1c4a6529b073ba376dd069",
+    "statements": 9,
+    "syntax_sha256": "c3b7aec01fedf39aead746472f720143757c423756cdbb5a53631a53c352c367",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:21",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vpn-targets-ipv4-receive": {
+    "native_sha256": "dc735829f514f3a142fb4b9bd436959f17c161456e47fbeccc42036f7a20d59b",
+    "statements": 7,
+    "syntax_sha256": "901e64252d403513bf28f68c91c7b2b7e40cd9d5d1aa7371cb265b2222bb22be",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:22",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vpn-targets-ipv4-symmetric": {
+    "native_sha256": "f62770f22c519d24c4f4355b296ec25a7328177942901408185e4ff800696933",
+    "statements": 9,
+    "syntax_sha256": "beda6a16124154e7ce76bf17ecf3e083a434a55fcdb4bedecd109c5d8090309a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:21",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vpn-targets-ipv6-asymmetric": {
+    "native_sha256": "8fb3c2e244b59010615dfdd74d35621d91fbe58539603fb58bc121de751aa056",
+    "statements": 9,
+    "syntax_sha256": "8d5fdb1e9190d2a2bbfa6b2478cf3352c8b520bbb8c09c91b4c2ab93e1489be2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:21",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vpn-targets-ipv6-receive": {
+    "native_sha256": "40d88d303210160eb0c7676dbeb729912213cf33b00e69101c41c0f4f0625f7c",
+    "statements": 7,
+    "syntax_sha256": "af837d00e69f48fdbc852daad4741f3d9e8360bdbe75270571197adea4a151f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:22",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxr-vpn-targets-ipv6-symmetric": {
+    "native_sha256": "d885b909bbaaede8103b2a743f121053c4bf45bc8457acb38cd34e788b9da993",
+    "statements": 9,
+    "syntax_sha256": "fc5b6324c28db04129f9e48b5b06aea46bbd10d86306529a4cd53f9935d54311",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "iosxr",
+                "route-distinguisher": "64512:21",
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxr-vrf-bgp": {
     "native_sha256": "f29995232b3558a9a23445f793b479ae8ac5700a85b66f999ceb8c8b49c2f63b",
     "statements": 10,
@@ -4375,7 +4691,60 @@
     "native_sha256": "6766c5828105686d9682cd9bc2687b681ecc85dda348de62abc8e02e4e4591de",
     "statements": 10,
     "syntax_sha256": "2a4e05979dcd602c45ca3dbca2bb79edd4cfe24cd18b8cc2135fb2a24c4c91e3",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "interfaces": {
+            "interface": [
+              {
+                "config": {
+                  "address": [
+                    "192.0.2.1/30"
+                  ],
+                  "name": "GigabitEthernet0/0/0/1",
+                  "vrf": "LAB-RED"
+                },
+                "name": "GigabitEthernet0/0/0/1"
+              }
+            ]
+          },
+          "network-instances": {
+            "network-instance": [
+              {
+                "config": {
+                  "address-family": [
+                    "ipv4"
+                  ],
+                  "name": "LAB-RED",
+                  "vpn-targets": {
+                    "profile": "iosxr",
+                    "target-set": [
+                      {
+                        "direction": "import",
+                        "family": "ipv4",
+                        "value": [
+                          "64512:120"
+                        ]
+                      },
+                      {
+                        "direction": "export",
+                        "family": "ipv4",
+                        "value": [
+                          "64512:120"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "name": "LAB-RED"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-vrrp-ipv6-autoconfig": {
     "native_sha256": "8876723adfa26ce9c750c44cc53d3c6cc7d0f73af4938b3e4a4ac5d5691e5c5e",

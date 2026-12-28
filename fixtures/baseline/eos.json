@@ -818,7 +818,43 @@
     "native_sha256": "673411dd2a3a27bcbdca1132c7bebf309064722e286f558e583940732a4e7636",
     "statements": 5,
     "syntax_sha256": "e5f58d2f1ae44c24cf42a66d63c337b8e83b54093eb09ca2b387fcac8cd75d79",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:120",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "LAB-VPN"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-neighbor-weights": {
     "native_sha256": "1165b735dd840776b2a1ffd7a7174c2ab9a27a01e368b63fbc9f8d542cde16c5",
@@ -4362,6 +4398,304 @@
     "statements": 2,
     "syntax_sha256": "5d4e70e453c18ae78a4c329744dd5ca051dbc63dc4243723f35ebfc68c2962a8",
     "typed": null
+  },
+  "eos-vpn-targets-ipv4-asymmetric": {
+    "native_sha256": "214937a78528943b7cc25dafa64ccb1f23dd6366a06dae00b302c59477923b4f",
+    "statements": 6,
+    "syntax_sha256": "1c7b64dd1fb174cca088a83f096f7e46d0d7aa232353a8e6dc4892aa8e90f209",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-targets-ipv4-receive": {
+    "native_sha256": "d9a3a2036d418f0172c1737c49ce905374a8423a5c647220d4e25b4dc1ab8698",
+    "statements": 5,
+    "syntax_sha256": "9c3bde86315c7fd13d55d8024a0493949d31b5cac2ffe036f9a23f2c08364a2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:22",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-targets-ipv4-symmetric": {
+    "native_sha256": "fe9734d9e4c3e060b44c447e1e5cff2046a71dccde7e961057f6ba88d6d15bea",
+    "statements": 6,
+    "syntax_sha256": "24d295c6674aa8e7e73841e067790582a8d0dc5fe958359c6a7c16abe3c66a1c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-targets-ipv6-asymmetric": {
+    "native_sha256": "982d3e3561053579573bcfeccbb7ac7b3c6f2646838be8f4878834ed979dab63",
+    "statements": 6,
+    "syntax_sha256": "9720a87545e9d1bba549ab0f7e3f211ccddd68d49b92383214a9b1605785d92f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-targets-ipv6-receive": {
+    "native_sha256": "6a5bb4205ea1644c7e9f1926a33346fb0162435d82fe6dbab4a7f680b62ce3e0",
+    "statements": 5,
+    "syntax_sha256": "6abdcbbd8bd4e34b8450335022a84e0e94ff9d219b4cf35cb962fd8b2d8788f6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:22",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-vpn-targets-ipv6-symmetric": {
+    "native_sha256": "42f62545932c1cecfa353c8d87a9d0153e2cbf174e16a6e93d968b566b67187a",
+    "statements": 6,
+    "syntax_sha256": "9a3a2bfc21cc9c10ed7ce7043debd3ee665fa749048f58d87dfee7380e253024",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER"
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "profile": "eos",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "eos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                },
+                "vrf": "PARTNER"
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-vrf-interface": {
     "native_sha256": "0438aa437630fa71db83a6f316457fb468e1234194423ccf3b0c5b44ede0c26b",

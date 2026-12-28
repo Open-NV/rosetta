@@ -3234,6 +3234,82 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "ip vrf OFFICE\n rd 192.0.2.10:77\n route-target import 64512:10\n route-target export 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "family": "vrf",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "vrf",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "ip vrf OFFICE\n rd 192.0.2.10:77\n route-target import 64512:20\n route-target export 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "family": "vrf",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "vrf",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-general",
     "native": "ip icmp rate-limit unreachable 800\n",
     "expected": {

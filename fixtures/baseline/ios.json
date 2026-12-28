@@ -2760,7 +2760,40 @@
     "native_sha256": "248f7939d24b31a81b925460f5710011fea1adb2cd426cf525377a055c08a32a",
     "statements": 4,
     "syntax_sha256": "547469aef4828f501b5179e8789d54c1ed9831ad2a2d56bb43511031540b987b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-MGMT",
+                "route-distinguisher": "64512:100",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "vrf",
+                      "value": [
+                        "64512:100"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "vrf",
+                      "value": [
+                        "64512:100"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-MGMT"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-mpls-forwarding": {
     "native_sha256": "df92ae96bf38ec3e7d92d58b41a4645ab09b715a45421ccfecacc664480a119e",
@@ -2795,7 +2828,54 @@
     "native_sha256": "bde39c62824a0aaac419ed2e8788b12de09c1e977f0a25b96325f491208181a4",
     "statements": 7,
     "syntax_sha256": "6ae00571d8dcc166d6229351f87a49a6bae2741db85c3d7eb029085e4aefa932",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/24"
+                ],
+                "name": "GigabitEthernet0/0",
+                "vrf": "LAB-CUST"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "LAB-CUST",
+                "route-distinguisher": "64512:120",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-CUST"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-mpls-te-interface-advertisement": {
     "native_sha256": "efbe37732d7d67e7c1d96a48344fefa78f1e8fb840a366c93fa13292d82c93bc",
@@ -5591,6 +5671,116 @@
                 "vlan-id": 120
               },
               "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vpn-targets-ipv4-asymmetric": {
+    "native_sha256": "20f7cd82407a5350a247a7471700c6083a1fb9f77d64b939d50b5ea11891d1f2",
+    "statements": 4,
+    "syntax_sha256": "ac0ae4100658b18197f7ecaab4ce91f280af8b6f4cec0fb34573383afd9d156a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "vrf",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vpn-targets-ipv4-receive": {
+    "native_sha256": "41278f83532f729bcca8d324909615965f5956f325748267334112d6722a3cc7",
+    "statements": 3,
+    "syntax_sha256": "a78cc6e28bdb0ff77f84e1eade0d0cee47fae0e2c1467769706c16f2ce5d3ba0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER",
+                "route-distinguisher": "64512:22",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-vpn-targets-ipv4-symmetric": {
+    "native_sha256": "ac777ee6c1d03582054e50b4962b9283ad39b0e9b02a59466e239d0c6285e545",
+    "statements": 4,
+    "syntax_sha256": "f5f8229a1565def25f4b8b53ad5da5a53fa39ff2358cbfec29bacb4d557dc24b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "ios",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "export",
+                      "family": "vrf",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
             }
           ]
         }

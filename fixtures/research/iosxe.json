@@ -1643,5 +1643,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-8/configuration_guide/cts/b_178_cts_9300_cg.pdf#page=112",
     "assumption": "Catalyst classic authentication command set. Both configured methods are explicit. Assumes RADIUS and separate authorization policy. Validate ordering, priority, fallback and IBNS configuration mode.",
     "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/19\n switchport mode access\n authentication port-control auto\n mab\n dot1x pae authenticator\n authentication order mab dot1x\n"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv4-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Shared target on import and export. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv4\n  route-target import 64512:120\n  route-target export 64512:120\n exit-address-family"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv4-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv4\n  route-target export 64512:120\n  route-target import 64512:121\n exit-address-family"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv4-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:22\n address-family ipv4\n  route-target import 64512:120\n exit-address-family"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv6-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Shared target on import and export. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv6\n  route-target import 64512:120\n  route-target export 64512:120\n exit-address-family"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv6-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:21\n address-family ipv6\n  route-target export 64512:120\n  route-target import 64512:121\n exit-address-family"
+  },
+  {
+    "id": "iosxe-vpn-targets-ipv6-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book/mpls-vpn-vrf-cli-for-ipv4-and-ipv6-vpns.html",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf definition PARTNER\n rd 64512:22\n address-family ipv6\n  route-target import 64512:120\n exit-address-family"
   }
 ]

@@ -9,6 +9,19 @@ module opennv-rosetta {
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
   }
+  grouping explicit-vpn-targets {
+    container vpn-targets {
+      presence "Literal route targets in the source configuration scope.";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; } mandatory true; }
+      list target-set {
+        key "family direction";
+        min-elements 1;
+        leaf family { type enumeration { enum vrf; enum ipv4; enum ipv6; } }
+        leaf direction { type enumeration { enum import; enum export; enum both; } }
+        leaf-list value { type string { length "3..32"; } min-elements 1; ordered-by user; }
+      }
+    }
+  }
   typedef transport-color {
     type enumeration {
       enum biz-internet; enum public-internet; enum mpls; enum lte;
@@ -816,6 +829,31 @@ module opennv-rosetta {
         key flow-address;
         leaf flow-address { type ip-literal; }
         leaf port { type uint16; mandatory true; }
+      }
+    }
+    container vyos-vpn {
+      presence "VyOS BGP VPN route policy";
+      leaf profile {
+        type enumeration { enum vyos; }
+        mandatory true;
+      }
+      list vpn-family {
+        key "vrf family";
+        leaf vrf { type string { length "1..64"; } }
+        leaf family {
+          type enumeration { enum ipv4-unicast; enum ipv6-unicast; }
+        }
+        leaf rd { type string; }
+        leaf import-vpn { type boolean; }
+        leaf export-vpn { type boolean; }
+        leaf-list route-target-import { type string; ordered-by user; }
+        leaf-list route-target-export { type string; ordered-by user; }
+        leaf export-label {
+          type union {
+            type uint32 { range "0..1048575"; }
+            type enumeration { enum auto; }
+          }
+        }
       }
     }
     container active-probes {
@@ -2066,6 +2104,7 @@ module opennv-rosetta {
         leaf name { type leafref { path "../config/name"; } }
         container config {
           leaf name { type identifier; mandatory true; }
+          uses explicit-vpn-targets;
           leaf ios-mdt-default {
             type ip-literal;
             description "Classic IOS IPv4 multicast group for the default MDT of this VRF.";
@@ -3267,6 +3306,13 @@ module opennv-rosetta {
               leaf route-map-out { type identifier; }
             }
           }
+        }
+        list vpn-instance {
+          key "vrf";
+          leaf vrf { type identifier; }
+          leaf profile { type enumeration { enum eos; enum iosxr; } mandatory true; }
+          leaf route-distinguisher { type string { length "3..32"; } mandatory true; }
+          uses explicit-vpn-targets;
         }
         list vrf-afi-safi {
           key "profile vrf name";

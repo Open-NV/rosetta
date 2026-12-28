@@ -2951,6 +2951,184 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv4 unicast\n  route-target both 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "both",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv4 unicast\n  route-target import 64512:20\n  route-target export 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-symmetric",
+    "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv6 unicast\n  route-target both 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "both",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-split",
+    "native": "feature mpls l3vpn\nvrf context OFFICE\n rd 192.0.2.10:77\n address-family ipv6 unicast\n  route-target import 64512:20\n  route-target export 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "route-distinguisher": "192.0.2.10:77",
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-tcp-path",
     "native": "ip tcp path-mtu-discovery\n",
     "expected": {

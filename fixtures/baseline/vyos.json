@@ -568,7 +568,54 @@
     "native_sha256": "3cac7beff899d9cc890c233e012d715c36b2d5c2a27781ffebec0cfea4ef364d",
     "statements": 9,
     "syntax_sha256": "247ee36deb14f0ddfce91e4f6eaa02c6e70bbe2fc9b76a7917916a83838d94c1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/24"
+                ],
+                "name": "eth2",
+                "vrf": "BLUE_LAB"
+              },
+              "name": "eth2"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "name": "BLUE_LAB",
+                "table": 420
+              },
+              "name": "BLUE_LAB"
+            }
+          ]
+        },
+        "vyos-vpn": {
+          "profile": "vyos",
+          "vpn-family": [
+            {
+              "export-label": "auto",
+              "export-vpn": true,
+              "family": "ipv4-unicast",
+              "import-vpn": true,
+              "rd": "192.0.2.10:420",
+              "route-target-export": [
+                "64512:420"
+              ],
+              "route-target-import": [
+                "64512:420"
+              ],
+              "vrf": "BLUE_LAB"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-bgp-max-prefix-ipv4": {
     "native_sha256": "edf2861875b3babee183b96b48a335a03f74390372527469693a8fb511535974",

@@ -50,6 +50,7 @@ from . import (
     tunnels,
     urpf,
     voice,
+    vpn,
     vyos_bonding,
     vyos_bridge,
     vyos_macsec,
@@ -100,6 +101,7 @@ class Projection:
     eigrp_config: eigrp.Projection = field(default_factory=eigrp.Projection)
     isis_config: isis.Projection = field(init=False)
     ospf_processes: dict = field(default_factory=dict)
+    vpn_instances: dict = field(default_factory=dict)
     instances: dict = field(default_factory=dict)
     instance_routing: dict = field(default_factory=dict)
     policies: dict = field(default_factory=dict)
@@ -473,6 +475,8 @@ class Projection:
             or self.vrf_families
         ):
             bgp = device.setdefault("routing", {}).setdefault("bgp", {"config": self.bgp})
+            if self.vpn_instances:
+                bgp["vpn-instance"] = list(self.vpn_instances.values())
             if self.templates.rows:
                 bgp["peer-templates"] = self.templates.data(self.platform)
             if self.families:
@@ -673,6 +677,10 @@ class Projection:
                 return False
             return True
         parent = s.parents[0]
+        if (name := declaration(os, parent)) and vpn.consume_vrf(
+            os, self.instances[name], s.parents, line
+        ):
+            return True
         if len(s.parents) == 1 and (name := declaration(os, parent)):
             cfg = self.instances[name]
             if (
@@ -879,6 +887,8 @@ class Projection:
                 self.route(ip(m[1], "network", 4 if "ipv4" in af else 6), m[2])
                 return True
         if re.fullmatch(r"router bgp \d+", parent):
+            if vpn.consume_bgp(os, self.vpn_instances, s.parents, line):
+                return True
             if (
                 os in {"iosxr", "nxos"}
                 and len(s.parents) == 3

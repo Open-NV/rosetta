@@ -1822,6 +1822,158 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn import 64512:10\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn export 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "table": 77
+              }
+            }
+          ]
+        },
+        "vyos-vpn": {
+          "profile": "vyos",
+          "vpn-family": [
+            {
+              "vrf": "OFFICE",
+              "family": "ipv4-unicast",
+              "rd": "192.0.2.10:77",
+              "export-label": "auto",
+              "import-vpn": true,
+              "export-vpn": true,
+              "route-target-import": [
+                "64512:10"
+              ],
+              "route-target-export": [
+                "64512:10"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv4-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv4-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn import 64512:20\nset vrf name OFFICE protocols bgp address-family ipv4-unicast route-target vpn export 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "table": 77
+              }
+            }
+          ]
+        },
+        "vyos-vpn": {
+          "profile": "vyos",
+          "vpn-family": [
+            {
+              "vrf": "OFFICE",
+              "family": "ipv4-unicast",
+              "rd": "192.0.2.10:77",
+              "export-label": "auto",
+              "import-vpn": true,
+              "export-vpn": true,
+              "route-target-import": [
+                "64512:20"
+              ],
+              "route-target-export": [
+                "64512:30"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-symmetric",
+    "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv6-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv6-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv6-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv6-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv6-unicast route-target vpn import 64512:10\nset vrf name OFFICE protocols bgp address-family ipv6-unicast route-target vpn export 64512:10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "table": 77
+              }
+            }
+          ]
+        },
+        "vyos-vpn": {
+          "profile": "vyos",
+          "vpn-family": [
+            {
+              "vrf": "OFFICE",
+              "family": "ipv6-unicast",
+              "rd": "192.0.2.10:77",
+              "export-label": "auto",
+              "import-vpn": true,
+              "export-vpn": true,
+              "route-target-import": [
+                "64512:10"
+              ],
+              "route-target-export": [
+                "64512:10"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-split",
+    "native": "set vrf name OFFICE table 77\nset vrf name OFFICE protocols bgp address-family ipv6-unicast rd vpn export 192.0.2.10:77\nset vrf name OFFICE protocols bgp address-family ipv6-unicast import vpn\nset vrf name OFFICE protocols bgp address-family ipv6-unicast export vpn\nset vrf name OFFICE protocols bgp address-family ipv6-unicast label vpn export auto\nset vrf name OFFICE protocols bgp address-family ipv6-unicast route-target vpn import 64512:20\nset vrf name OFFICE protocols bgp address-family ipv6-unicast route-target vpn export 64512:30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "table": 77
+              }
+            }
+          ]
+        },
+        "vyos-vpn": {
+          "profile": "vyos",
+          "vpn-family": [
+            {
+              "vrf": "OFFICE",
+              "family": "ipv6-unicast",
+              "rd": "192.0.2.10:77",
+              "export-label": "auto",
+              "import-vpn": true,
+              "export-vpn": true,
+              "route-target-import": [
+                "64512:20"
+              ],
+              "route-target-export": [
+                "64512:30"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "pbr-ipv4-1",
     "native": "set policy route PEERS rule 10 source address 192.0.2.0/24\nset policy route PEERS rule 10 set table 1\nset policy route PEERS interface eth0\n",
     "expected": {

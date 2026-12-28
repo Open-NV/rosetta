@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sonic-dell-dhcp-snooping-ipv4",
+    "feature": "DHCP snooping",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218723/dell-networking-sonic-dynamic-host-configuration-protocol-dhcp-snooping",
+    "assumption": "Dell Enterprise SONiC CLI example for IPv4 snooping. The documented KB uses Dell SONiC 4.1 and states that firmware before 4.2.0 needs a separate DHCP Layer 2 CoPP adjustment, while 4.2.0 and later do not. VLAN 100 must already exist. Eth1/1 is a synthetic trusted server-facing port. Confirm exact model, release, and whether any earlier-release CoPP procedure applies before use.",
+    "native": "ip dhcp snooping\nip dhcp snooping vlan 100\ninterface Eth 1/1\n ip dhcp snooping trust",
+    "scope": "Dell Enterprise SONiC management framework CLI on PowerSwitch S5048F-ON, S5148F-ON, S5212F-ON, S5224F-ON, S5232F-ON, S5248F-ON, S5296F-ON, or S5448F-ON as listed by the Dell KB. This is distribution-specific CLI evidence and not upstream SONiC CONFIG_DB.",
+    "verification": "Use show ip dhcp snooping and confirm global enablement, VLAN 100, and trusted interface Eth1/1. Validate the DHCP binding path with a controlled client and server on a lab VLAN before any deployment."
+  },
+  {
+    "id": "sonic-dell-dhcp-snooping-ipv6",
+    "feature": "DHCP snooping",
+    "source": "https://www.dell.com/support/kbdoc/en-us/000218723/dell-networking-sonic-dynamic-host-configuration-protocol-dhcp-snooping",
+    "assumption": "Dell Enterprise SONiC CLI example for stateful DHCPv6 snooping. The Dell KB says DHCPv6 snooping works only with a stateful server. VLAN 100 must already exist. Eth1/1 is a synthetic trusted server-facing port. Confirm exact model and release. Firmware before 4.2.0 needs separate DHCP Layer 2 CoPP handling; 4.2.0 and later do not.",
+    "native": "ipv6 dhcp snooping\nipv6 dhcp snooping vlan 100\ninterface Eth 1/1\n ipv6 dhcp snooping trust",
+    "scope": "Dell Enterprise SONiC management framework CLI on PowerSwitch S5048F-ON, S5148F-ON, S5212F-ON, S5224F-ON, S5232F-ON, S5248F-ON, S5296F-ON, or S5448F-ON as listed by the Dell KB. This is distribution-specific CLI evidence and not upstream SONiC CONFIG_DB.",
+    "verification": "Use show ipv6 dhcp snooping and confirm global enablement, VLAN 100, and trusted interface Eth1/1. Confirm the server is stateful and validate bindings with a controlled lab client."
+  },
+  {
+    "id": "sonic-dell-ptp-boundary-l2",
+    "feature": "PTP and SyncE",
+    "source": "https://bbpimassetsp-aza7efghcfa8c2dh.a03.azurefd.net/resources/EN_NET_Manual_EMS1G48-S_Rev1_2512_30887.pdf#page=128",
+    "assumption": "Dell Enterprise SONiC PTP boundary-clock example using the IEEE 1588 default profile and L2 multicast. Dell documents PTP in Enterprise SONiC 4.5.0 and lists supported PTP platforms as S5232F-ON, S5248F-ON, S5296F-ON, and Z9432F-ON. Ports are synthetic physical Ethernet ports and must exist on a supported SKU. The fixture covers PTP only and makes no SyncE claim.",
+    "native": "ptp mode boundary-clock\nptp domain-profile default\nptp network-transport l2 multicast\nptp port add Eth 1/1\nptp port add Eth 1/2",
+    "scope": "Dell Enterprise SONiC 4.5.0 PTP CLI on the documented S5232F-ON, S5248F-ON, S5296F-ON, or Z9432F-ON platforms with physical PTP-capable ports. Separate from upstream SONiC CONFIG_DB and not a generic SONiC profile.",
+    "verification": "Use show ptp and show ptp clock to inspect the boundary clock and port state. Confirm hardware timestamping and synchronization with an external lab grandmaster and peer. Dell documents one PTP clock per switch, a 40-port maximum, no two-step transmit mode, and no nondefault VRF support."
+  }
+]

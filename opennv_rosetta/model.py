@@ -148,6 +148,7 @@ def validate(candidate):
         port_security,
         storm_control,
         urpf,
+        vpn,
         xr_bundle,
         xr_services,
     )
@@ -364,6 +365,7 @@ def validate(candidate):
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
+        vpn.validate_targets(cfg)
         if "ios-mdt-default" in cfg:
             from .multicast import check_ip
 
@@ -505,6 +507,7 @@ def validate(candidate):
                 raise ConfigError("Reserved name for the global OSPF passive default")
     bgp = routing.get("bgp", {})
     validate_bgp(bgp)
+    vpn.validate_bgp(bgp)
     bmp.validate(routing)
     if "router-id" in bgp.get("config", {}):
         ip(bgp["config"]["router-id"], family=4)
@@ -592,6 +595,9 @@ KEYS = {
     "vyos-server": ("address",),
     "pac-port": ("interface",),
     "storm-limit": ("interface", "traffic-type"),
+    "vpn-family": ("vrf", "family"),
+    "vpn-instance": ("vrf",),
+    "target-set": ("family", "direction"),
     "targeted-neighbor": ("address",),
     "rip-process": ("id", "family", "vrf"),
     "rip-network": ("address",),
@@ -789,6 +795,8 @@ def merge(candidate, running):
                     raise ConfigError("Review replacement of forwarding policies separately")
         if member in {"ethernet-oam", "pbr-policy", "flow-export"} and old != new:
             raise ConfigError("Review replacement of port policies separately")
+        if member in {"vpn-targets", "vpn-instance", "vyos-vpn"} and old != new:
+            raise ConfigError("Review replacement of VPN route targets separately")
         if member == "icmp" and old != new:
             raise ConfigError("Review replacement of ICMP settings separately")
         if member == "prefix-list":

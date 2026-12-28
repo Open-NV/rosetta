@@ -1674,3 +1674,30 @@ vyos-policy-route-ipv4-main|Policy-based routing
 vyos-policy-route-ipv6-1|Policy-based routing
 vyos-policy-route-ipv6-200|Policy-based routing
 vyos-policy-route-ipv6-main|Policy-based routing
+ios-vpn-targets-ipv4-symmetric|L3VPN
+ios-vpn-targets-ipv4-asymmetric|L3VPN
+ios-vpn-targets-ipv4-receive|L3VPN
+iosxe-vpn-targets-ipv4-symmetric|L3VPN
+iosxe-vpn-targets-ipv4-asymmetric|L3VPN
+iosxe-vpn-targets-ipv4-receive|L3VPN
+iosxe-vpn-targets-ipv6-symmetric|L3VPN
+iosxe-vpn-targets-ipv6-asymmetric|L3VPN
+iosxe-vpn-targets-ipv6-receive|L3VPN
+nxos-vpn-targets-ipv4-symmetric|L3VPN
+nxos-vpn-targets-ipv4-asymmetric|L3VPN
+nxos-vpn-targets-ipv4-receive|L3VPN
+nxos-vpn-targets-ipv6-symmetric|L3VPN
+nxos-vpn-targets-ipv6-asymmetric|L3VPN
+nxos-vpn-targets-ipv6-receive|L3VPN
+iosxr-vpn-targets-ipv4-symmetric|L3VPN
+iosxr-vpn-targets-ipv4-asymmetric|L3VPN
+iosxr-vpn-targets-ipv4-receive|L3VPN
+iosxr-vpn-targets-ipv6-symmetric|L3VPN
+iosxr-vpn-targets-ipv6-asymmetric|L3VPN
+iosxr-vpn-targets-ipv6-receive|L3VPN
+eos-vpn-targets-ipv4-symmetric|L3VPN
+eos-vpn-targets-ipv4-asymmetric|L3VPN
+eos-vpn-targets-ipv4-receive|L3VPN
+eos-vpn-targets-ipv6-symmetric|L3VPN
+eos-vpn-targets-ipv6-asymmetric|L3VPN
+eos-vpn-targets-ipv6-receive|L3VPN

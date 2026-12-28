@@ -2079,6 +2079,222 @@
     }
   },
   {
+    "id": "l3vpn-ipv4-symmetric",
+    "native": "vrf OFFICE\n address-family ipv4 unicast\n  import route-target\n   64512:10\n  export route-target\n   64512:10\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "iosxr"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv4-split",
+    "native": "vrf OFFICE\n address-family ipv4 unicast\n  import route-target\n   64512:20\n  export route-target\n   64512:30\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv4",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv4",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "address-family": [
+                  "ipv4"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "iosxr"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-symmetric",
+    "native": "vrf OFFICE\n address-family ipv6 unicast\n  import route-target\n   64512:10\n  export route-target\n   64512:10\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:10"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:10"
+                      ]
+                    }
+                  ]
+                },
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "iosxr"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "l3vpn-ipv6-split",
+    "native": "vrf OFFICE\n address-family ipv6 unicast\n  import route-target\n   64512:20\n  export route-target\n   64512:30\nrouter bgp 64512\n vrf OFFICE\n  rd 192.0.2.10:77\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "name": "OFFICE",
+              "config": {
+                "name": "OFFICE",
+                "vpn-targets": {
+                  "profile": "iosxr",
+                  "target-set": [
+                    {
+                      "family": "ipv6",
+                      "direction": "import",
+                      "value": [
+                        "64512:20"
+                      ]
+                    },
+                    {
+                      "family": "ipv6",
+                      "direction": "export",
+                      "value": [
+                        "64512:30"
+                      ]
+                    }
+                  ]
+                },
+                "address-family": [
+                  "ipv6"
+                ]
+              }
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "vpn-instance": [
+              {
+                "vrf": "OFFICE",
+                "route-distinguisher": "192.0.2.10:77",
+                "profile": "iosxr"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "icmp-df",
     "native": "icmp ipv4 rate-limit unreachable DF 1000\n",
     "expected": {

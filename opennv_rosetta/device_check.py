@@ -54,6 +54,15 @@ def _check(profile, text, implicit_vrfs):
     device = candidate[ROOT]
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
     system = device.get("system", {}).get("config", {})
+    if (
+        "vyos-vpn" in device
+        or device.get("routing", {}).get("bgp", {}).get("vpn-instance")
+        or any(
+            "vpn-targets" in item["config"]
+            for item in device.get("network-instances", {}).get("network-instance", [])
+        )
+    ):
+        issues.add("vpn-route-leak-and-reachability-review-required")
     if "ethernet-oam" in device:
         issues.add("ethernet-oam-peer-and-hardware-review-required")
     if "icmp" in system:

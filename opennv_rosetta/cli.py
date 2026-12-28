@@ -17,6 +17,8 @@ from .manager import audit_preview
 from .native import decode_json
 from .peer_check import check_pair
 from .sonic_frr import check_ospf_template
+from .vpn_pair import EXPECTATIONS, check_vpn_pair
+from .vpn_pair import SUPPORTED_PROFILES as VPN_PROFILES
 
 
 def main():
@@ -75,6 +77,17 @@ def main():
     ethernet.add_argument("peer", type=Path, metavar="right")
     ethernet.add_argument("--left-port", help="Exact modeled left interface name")
     ethernet.add_argument("--right-port", help="Exact modeled right interface name")
+    vpn = commands.add_parser(
+        "check-vpn-pair", help="Compare literal import and export route targets for two VRFs"
+    )
+    vpn.add_argument("platform", choices=sorted(VPN_PROFILES))
+    vpn.add_argument("input", type=Path, metavar="left")
+    vpn.add_argument("peer_platform", choices=sorted(VPN_PROFILES))
+    vpn.add_argument("peer", type=Path, metavar="right")
+    vpn.add_argument("--left-vrf", required=True)
+    vpn.add_argument("--right-vrf", required=True)
+    vpn.add_argument("--family", choices=("ipv4", "ipv6"), default="ipv4")
+    vpn.add_argument("--expected", choices=sorted(EXPECTATIONS), required=True)
     fleet = commands.add_parser(
         "check-fleet", help="Compare each candidate and readback listed in an offline manifest"
     )
@@ -97,10 +110,26 @@ def main():
             if not result.passed_agreement_checks:
                 raise SystemExit(1)
             return
-        if args.action in {"check-pair", "check-macsec-pair", "check-ethernet-pair"}:
+        if args.action in {
+            "check-pair",
+            "check-macsec-pair",
+            "check-ethernet-pair",
+            "check-vpn-pair",
+        }:
             peer = args.peer.read_bytes().decode()
             if args.action == "check-pair":
                 result = check_pair(args.platform, text, peer)
+            elif args.action == "check-vpn-pair":
+                result = check_vpn_pair(
+                    args.platform,
+                    text,
+                    args.left_vrf,
+                    args.peer_platform,
+                    peer,
+                    args.right_vrf,
+                    family=args.family,
+                    expected=args.expected,
+                )
             elif args.action == "check-ethernet-pair":
                 result = check_ethernet_pair(
                     args.platform,
@@ -159,6 +188,7 @@ def main():
             "check-pair",
             "check-extranet",
             "check-macsec-pair",
+            "check-vpn-pair",
             "check-ethernet-pair",
             "check-fleet",
         }:

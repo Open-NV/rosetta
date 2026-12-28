@@ -499,8 +499,8 @@
   {
     "id": "iosxr-l3vpn-vrf-rd-route-targets",
     "feature": "l3vpn",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html",
-    "assumption": "IOS XR 8000 L3VPN guide family. A tenant VRF with documentation RTs. Requires BGP VPNv4/vpnv6 AF, an IGP/MPLS or SR transport supported by the chosen release, and matching remote import/export policy.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Retained negative scope example. The IOS XR 7.8 guide places the RD in the BGP VRF and literal route targets under the top-level VRF address family. Do not apply the combined hierarchy.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER-A\n  rd 192.0.2.1:101\n  address-family ipv4 unicast\n   import route-target\n    64512:101\n   !\n   export route-target\n    64512:101\n   !\n  !\n !\n!\n"
   },
   {
@@ -513,8 +513,8 @@
   {
     "id": "iosxr-l3vpn-vrf-ipv6-route-target",
     "feature": "l3vpn",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html",
-    "assumption": "IOS XR 8000 L3VPN. IPv6 unicast VRF route-target scope. Requires vpnv6 BGP AF and matching remote RT policy. Verify release-specific IPv6 VPN transport support.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Retained negative scope example. The IOS XR 7.8 guide places the RD in the BGP VRF and literal route targets under the top-level VRF address family. Do not apply the combined hierarchy.",
     "native": "router bgp 64512\n bgp router-id 192.0.2.1\n vrf LAB-CUSTOMER6\n  rd 192.0.2.1:106\n  address-family ipv6 unicast\n   import route-target\n    64512:106\n   !\n   export route-target\n    64512:106\n   !\n  !\n !\n!\n"
   },
   {
@@ -1447,5 +1447,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.pdf#page=8",
     "assumption": "General and DF intervals are independent when both are configured. No actual packet rate has been measured.",
     "native": "icmp ipv4 rate-limit unreachable DF 1500\nicmp ipv4 rate-limit unreachable 750"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv4-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Shared target on import and export. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv4 unicast\n  import route-target\n   64512:120\n  export route-target\n   64512:120\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv4-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv4 unicast\n  export route-target\n   64512:120\n  import route-target\n   64512:121\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv4-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv4 unicast\n  import route-target\n   64512:120\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv6-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Shared target on import and export. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv6 unicast\n  import route-target\n   64512:120\n  export route-target\n   64512:120\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv6-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv6 unicast\n  export route-target\n   64512:120\n  import route-target\n   64512:121\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:21"
+  },
+  {
+    "id": "iosxr-vpn-targets-ipv6-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/78x/b-l3vpn-cg-cisco8000-78x.pdf#page=28",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "vrf PARTNER\n address-family ipv6 unicast\n  import route-target\n   64512:120\nrouter bgp 64512\n vrf PARTNER\n  rd 64512:22"
   }
 ]

@@ -1475,5 +1475,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_2960p_2960c_cg/b_1524e_consolidated_2960p_2960c_cg_chapter_01011.pdf#page=71",
     "assumption": "Catalyst access port with system authentication control and explicit MAB. Assumes independently configured RADIUS and authorization. Verify client handling on the target software release.",
     "native": "dot1x system-auth-control\ninterface GigabitEthernet1/0/8\n switchport mode access\n authentication port-control auto\n mab\n"
+  },
+  {
+    "id": "ios-vpn-targets-ipv4-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "Shared target on import and export. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "ip vrf PARTNER\n rd 64512:21\n route-target import 64512:120\n route-target export 64512:120"
+  },
+  {
+    "id": "ios-vpn-targets-ipv4-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "ip vrf PARTNER\n rd 64512:21\n route-target export 64512:120\n route-target import 64512:121"
+  },
+  {
+    "id": "ios-vpn-targets-ipv4-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-s/mp-l3-vpns-15-s-book/mp-multi-vrf-vrf-lite.html",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "ip vrf PARTNER\n rd 64512:22\n route-target import 64512:120"
   }
 ]

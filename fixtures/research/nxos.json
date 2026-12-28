@@ -1608,5 +1608,47 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-8021x.html",
     "assumption": "NX-OS 10.7 multi-auth with prior feature activation. Verify port eligibility, AAA settings and enforcement independently on the target Nexus model.",
     "native": "feature dot1x\ndot1x system-auth-control\ninterface Ethernet1/10\n switchport mode access\n dot1x host-mode multi-auth\n dot1x pae authenticator\n dot1x port-control auto\n"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv4-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Shared target on import and export. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:21\n address-family ipv4 unicast\n  route-target both 64512:120"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv4-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:21\n address-family ipv4 unicast\n  route-target export 64512:120\n  route-target import 64512:121"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv4-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV4 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:22\n address-family ipv4 unicast\n  route-target import 64512:120"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv6-symmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Shared target on import and export. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:21\n address-family ipv6 unicast\n  route-target both 64512:120"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv6-asymmetric",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Receive a different target from the one exported. Check both policy directions. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:21\n address-family ipv6 unicast\n  route-target export 64512:120\n  route-target import 64512:121"
+  },
+  {
+    "id": "nxos-vpn-targets-ipv6-receive",
+    "feature": "l3vpn",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-106x.pdf#page=336",
+    "assumption": "Only an import is present in this fragment. Absence here does not prove an isolated VRF. Synthetic IPV6 VRF fragment. Check address-family support, RT policies, label transport and the actual VPN RIB on the selected platform.",
+    "native": "feature mpls l3vpn\nvrf context PARTNER\n rd 64512:22\n address-family ipv6 unicast\n  route-target import 64512:120"
   }
 ]

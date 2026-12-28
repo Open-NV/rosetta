@@ -1,0 +1,173 @@
+"""Literal VPN route-targets, preserving platform and address-family scope."""
+
+from __future__ import annotations
+
+import re
+
+from .model import ConfigError
+
+
+def require(condition):
+    if not condition:
+        raise ConfigError("Unresolved, conflicting or unsupported VPN target scope")
+
+
+def group(config, platform, family, direction, *, create=False):
+    targets = config.setdefault("vpn-targets", {"profile": platform, "target-set": []})
+    sets = targets["target-set"]
+    for item in sets:
+        if (item["family"], item["direction"]) == (family, direction):
+            require(not create)
+            return item
+    item = {"family": family, "direction": direction, "value": []}
+    sets.append(item)
+    return item
+
+
+def add(config, platform, family, direction, value):
+    values = group(config, platform, family, direction)["value"]
+    require(value not in values)
+    values.append(value)
+
+
+def consume_vrf(platform, config, parents, line):
+    """Consume family-specific rows below an already declared VRF."""
+    if (
+        platform == "ios"
+        and len(parents) == 1
+        and (match := re.fullmatch(r"route-target (import|export|both) (\S+)", line))
+    ):
+        add(config, platform, "vrf", match[1], match[2])
+        return True
+    if platform not in {"iosxe", "iosxr", "nxos"}:
+        return False
+    if (
+        len(parents) == 1
+        and platform != "iosxe"
+        and (af := re.fullmatch(r"address-family (ipv4|ipv6) unicast", line))
+    ):
+        families = config.setdefault("address-family", [])
+        require(af[1] not in families)
+        families.append(af[1])
+        config.setdefault("vpn-targets", {"profile": platform, "target-set": []})
+        return True
+    if len(parents) < 2:
+        return False
+    expression = r"address-family (ipv4|ipv6)" + ("" if platform == "iosxe" else " unicast")
+    af = re.fullmatch(expression, parents[1])
+    if not af:
+        return False
+    require(af[1] in config.get("address-family", []))
+    if platform == "iosxr":
+        if len(parents) == 2 and (header := re.fullmatch(r"(import|export) route-target", line)):
+            group(config, platform, af[1], header[1], create=True)
+            return True
+        if len(parents) == 3 and (
+            header := re.fullmatch(r"(import|export) route-target", parents[2])
+        ):
+            add(config, platform, af[1], header[1], line)
+            return True
+    elif len(parents) == 2 and (
+        match := re.fullmatch(r"route-target (import|export|both) (\S+)", line)
+    ):
+        add(config, platform, af[1], match[1], match[2])
+        return True
+    return False
+
+
+def consume_bgp(platform, rows, parents, line):
+    if platform not in {"iosxr", "eos"}:
+        return False
+    if len(parents) == 1 and (vrf := re.fullmatch(r"vrf (\S+)", line)):
+        require(vrf[1] not in rows)
+        rows[vrf[1]] = {"profile": platform, "vrf": vrf[1]}
+        return True
+    if len(parents) != 2 or not (vrf := re.fullmatch(r"vrf (\S+)", parents[1])):
+        return False
+    require(vrf[1] in rows)
+    row = rows[vrf[1]]
+    if rd := re.fullmatch(r"rd (\S+)", line):
+        require("route-distinguisher" not in row)
+        row["route-distinguisher"] = rd[1]
+        return True
+    if platform == "eos" and (
+        target := re.fullmatch(r"route-target (import|export) vpn-(ipv4|ipv6) (\S+)", line)
+    ):
+        add(row, platform, target[2], target[1], target[3])
+        return True
+    return False
+
+
+def validate_targets(config, *, bgp=False):
+    from .instances import validate_rd
+
+    if "vpn-targets" not in config:
+        return
+    data = config["vpn-targets"]
+    platform = data["profile"]
+    require((platform == "eos") == bgp)
+    families = set()
+    seen = set()
+    for row in data["target-set"]:
+        family = row["family"]
+        direction = row["direction"]
+        require((platform == "ios") == (family == "vrf"))
+        require(direction != "both" or platform in {"ios", "iosxe", "nxos"})
+        families.add(family)
+        for value in row["value"]:
+            validate_rd(value)
+            # ASDOT shorthand and automatic derivation are outside this literal subset.
+            for key in ("import", "export") if direction == "both" else (direction,):
+                item = (family, key, value)
+                require(item not in seen)
+                seen.add(item)
+    if platform in {"iosxr", "nxos"}:
+        require(families == set(config.get("address-family", [])))
+    if platform == "iosxe":
+        require(families <= set(config.get("address-family", [])))
+    if platform == "ios":
+        require("address-family" not in config)
+    if platform == "iosxr":
+        require("route-distinguisher" not in config)
+
+
+def validate_bgp(bgp):
+    from .instances import validate_rd
+
+    for row in bgp.get("vpn-instance", []):
+        validate_rd(row["route-distinguisher"])
+        if row["profile"] == "iosxr":
+            require("vpn-targets" not in row)
+        else:
+            require("vpn-targets" in row)
+            validate_targets(row, bgp=True)
+
+
+def lines(profile, config, family):
+    data = config.get("vpn-targets")
+    if not data:
+        return []
+    require(profile == data["profile"])
+    result = []
+    for row in data["target-set"]:
+        if family and row["family"] != family:
+            continue
+        direction = row["direction"]
+        if profile == "iosxr":
+            result.append(f"  {direction} route-target")
+            result.extend("   " + v for v in row["value"])
+        else:
+            padding = " " if profile == "ios" else "  "
+            selector = "vpn-" + row["family"] + " " if profile == "eos" else ""
+            result.extend(f"{padding}route-target {direction} {selector}{v}" for v in row["value"])
+    return result
+
+
+def bgp_lines(platform, bgp):
+    result = []
+    for row in bgp.get("vpn-instance", []):
+        require(platform == row["profile"])
+        result.extend([" vrf " + row["vrf"], "  rd " + row["route-distinguisher"]])
+        result.extend(lines(platform, row, None))
+        result.append(" !")
+    return result

@@ -20,6 +20,7 @@ from . import (
     sonic_mac,
     sonic_storm,
     vyos_bridge_filter,
+    vyos_vpn,
     xr_services,
     xr_storm,
 )
@@ -44,6 +45,7 @@ FEATURES = {
     # pending headers before attachment-specific commands are dispatched.
     "multicast": multicast,
     "vyos-bridge-filter": vyos_bridge_filter,
+    "vyos-vpn": vyos_vpn,
     "xr-services": xr_services,
     "xr-storm": xr_storm,
     "multi-chassis": multichassis,

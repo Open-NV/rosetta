@@ -53,6 +53,7 @@ from . import (
     tunnels,
     urpf,
     voice,
+    vpn,
     vyos_bonding,
     vyos_bridge,
     vyos_macsec,
@@ -385,6 +386,7 @@ def _cli(
             if os not in PEER_ACTIVATION:
                 raise ConfigError("Target requires explicit address families")
             lines.append(" " + network_line(os, prefix))
+        lines.extend(vpn.bgp_lines(os, bgp))
         lines.extend(bgp_templates.render(os, bgp))
         for peer in bgp.get("neighbor", []):
             if binding := peer["config"].get("inherit-session"):

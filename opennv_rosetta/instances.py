@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from ipaddress import ip_network
 
+from . import vpn
 from .management import ROUTING_FLAGS
 from .model import ConfigError, ip
 
@@ -61,10 +62,20 @@ def instances(platform, rows):
                 if platform != "ios":
                     raise ConfigError("Default MDT requires classic IOS VRF syntax")
                 lines.append(" mdt default " + cfg["ios-mdt-default"])
+            if "vpn-targets" in cfg:
+                vpn.require(cfg["vpn-targets"]["profile"] == platform)
+            if platform == "ios":
+                lines.extend(vpn.lines(platform, cfg, "vrf"))
             for af in cfg.get("address-family", []):
-                if platform not in {"iosxe", "iosxe_sdwan"}:
-                    raise ConfigError("Explicit VRF address family requires an IOS XE target")
-                lines.extend([" address-family " + af, " exit-address-family"])
+                if platform in {"nxos", "iosxr"} and "vpn-targets" in cfg:
+                    lines.append(f" address-family {af} unicast")
+                    lines.extend(vpn.lines(platform, cfg, af))
+                elif platform in {"iosxe", "iosxe_sdwan"}:
+                    lines.append(" address-family " + af)
+                    lines.extend(vpn.lines(platform, cfg, af))
+                    lines.append(" exit-address-family")
+                else:
+                    raise ConfigError("Explicit VRF address family requires a supported target")
             lines.append("!")
             for command, field in ROUTING_FLAGS.items():
                 if field in cfg:

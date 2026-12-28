@@ -2792,7 +2792,43 @@
     "native_sha256": "ef345527e96b24ef2f843afa249cea7bf1d4bd8ad829a3c7a097cbed5d8bb140",
     "statements": 5,
     "syntax_sha256": "ff6946bcedb397c757d6b6f7dc957aeb15291e334e40e62174554351f39b2b50",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "LAB-VPN",
+                "route-distinguisher": "64512:120",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "LAB-VPN"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-lacp-port-channel": {
     "native_sha256": "1e25a46463cb15c6b9527a3fd906deb2ed0c560894e86aee5810b93590460ba6",
@@ -5494,6 +5530,272 @@
           "config": {
             "nxos-feature": [
               "vpc"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv4-asymmetric": {
+    "native_sha256": "0c78354d19a2acef302518f61c0bbf5d3491e831730c5d1998ab340dee9cd72e",
+    "statements": 6,
+    "syntax_sha256": "bb3357ca226109cfb27e3aebcbb6585fbb6b897c255c5d145bfea3621ff3a721",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv4-receive": {
+    "native_sha256": "27d943bb2d707a656a1dc121bff3a06a493f109c988a5c15bbd102fd54cc5dc9",
+    "statements": 5,
+    "syntax_sha256": "51a8283a47d6ffa307590cffdfde827a7482aa4f9a68f2ef36ff2002aa0b9dbc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:22",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv4-symmetric": {
+    "native_sha256": "66573c8f7f06fa2939e0277580cd03de3fe551491ac07f72123c17878720db0e",
+    "statements": 5,
+    "syntax_sha256": "0d540ac4ac39ae8ac06e95844003a3edc677abef4551d080726fff1930bcac8a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv4",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv6-asymmetric": {
+    "native_sha256": "e082e6922e47fa63903bc60c1b7ef2e5c493c5202c12442ba09d3cf12f5c4797",
+    "statements": 6,
+    "syntax_sha256": "feb93bea35ee60f0736dcc5649cbcf532c9753836befd220dd898a9bd05f31de",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "export",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    },
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:121"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv6-receive": {
+    "native_sha256": "e8c43fae9d660effa71f120b7eb487e40e8c2b9aeed95d716aad9a45be64f556",
+    "statements": 5,
+    "syntax_sha256": "93aaafb7bd0217812190ca41d20d76d888b186d018d04223305d501bc5850252",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:22",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "import",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-vpn-targets-ipv6-symmetric": {
+    "native_sha256": "841204d500a081bb09fb67f7bb1a1fa06f58240614492a841d7f969ae01910b6",
+    "statements": 5,
+    "syntax_sha256": "a9f80e7bcb31ea2eceb86650201c15e5665e73a288db61007b1f00f874b64877",
+    "typed": {
+      "opennv-rosetta:device": {
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv6"
+                ],
+                "name": "PARTNER",
+                "route-distinguisher": "64512:21",
+                "vpn-targets": {
+                  "profile": "nxos",
+                  "target-set": [
+                    {
+                      "direction": "both",
+                      "family": "ipv6",
+                      "value": [
+                        "64512:120"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "name": "PARTNER"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "mpls l3vpn"
             ]
           }
         }
