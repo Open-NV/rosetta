@@ -1820,5 +1820,248 @@
         }
       }
     }
+  },
+  {
+    "id": "rip-timers-ipv4",
+    "native": "set protocols rip timers timeout 205\nset protocols rip timers garbage-collection 135\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "set",
+              "vrf": "default",
+              "timeout": 205,
+              "garbage-collection": 135
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-timers-ipv6",
+    "native": "set protocols ripng timers timeout 205\nset protocols ripng timers garbage-collection 135\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "vyos",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv6",
+              "syntax": "set",
+              "vrf": "default",
+              "timeout": 205,
+              "garbage-collection": 135
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-9600",
+    "native": "set system console device ttyS0 speed 9600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "vyos",
+          "line": [
+            {
+              "name": "serial:ttyS0",
+              "speed": 9600
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-38400",
+    "native": "set system console device ttyS0 speed 38400\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "vyos",
+          "line": [
+            {
+              "name": "serial:ttyS0",
+              "speed": 38400
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-115200",
+    "native": "set system console device ttyS0 speed 115200\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "vyos",
+          "line": [
+            {
+              "name": "serial:ttyS0",
+              "speed": 115200
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-10",
+    "native": "set protocols pim rp address 192.0.2.10 group 239.10.0.0/16\nset protocols pim rp address 192.0.2.10 group 239.20.0.0/16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10",
+                  "group-prefix": [
+                    "239.10.0.0/16",
+                    "239.20.0.0/16"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-11",
+    "native": "set protocols pim rp address 192.0.2.11 group 239.11.0.0/16\nset protocols pim rp address 192.0.2.11 group 239.21.0.0/16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.11",
+                  "group-prefix": [
+                    "239.11.0.0/16",
+                    "239.21.0.0/16"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-12",
+    "native": "set protocols pim rp address 192.0.2.12 group 239.12.0.0/16\nset protocols pim rp address 192.0.2.12 group 239.22.0.0/16\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.12",
+                  "group-prefix": [
+                    "239.12.0.0/16",
+                    "239.22.0.0/16"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "listener-mld-1-100",
+    "native": "set protocols pim6 interface eth0 mld version 1\nset protocols pim6 interface eth0 mld interval 100\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv6",
+              "multicast-link": [
+                {
+                  "interface": "eth0",
+                  "version": 1,
+                  "query-interval": 100
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "listener-mld-2-110",
+    "native": "set protocols pim6 interface eth0 mld version 2\nset protocols pim6 interface eth0 mld interval 110\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv6",
+              "multicast-link": [
+                {
+                  "interface": "eth0",
+                  "version": 2,
+                  "query-interval": 110
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "listener-mld-2-130",
+    "native": "set protocols pim6 interface eth0 mld version 2\nset protocols pim6 interface eth0 mld interval 130\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "vyos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv6",
+              "multicast-link": [
+                {
+                  "interface": "eth0",
+                  "version": 2,
+                  "query-interval": 130
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]

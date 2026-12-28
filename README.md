@@ -7,6 +7,10 @@ by **Network to Code, LLC**. It retains the original Git history, [Apache 2.0 li
 **Pre-alpha.** Use this repository for offline modeling and isolated lab evaluation.
 The eight target profiles have different evidence and implementation coverage.
 
+## Ethernet scope
+
+Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including routed ports, tags, bundles and services carried over Ethernet. A virtual port can exercise configuration and selected software behavior. Confirm physical media, MTU, link failure and forwarding on the intended platform. Management console settings are separate from network connectivity. Imported standards and raw vendor schema extracts keep their original definitions for reference.
+
 ## Coverage
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
@@ -19,6 +23,7 @@ The eight target profiles have different evidence and implementation coverage.
 - [Operational command examples](inventory/operations.md) separate diagnostics and capture commands from configuration input.
 - [Combined device configurations](fixtures/devices/) test interactions across system, interface, routing and policy settings on all eight profiles.
 - [Access lists and packet filters](docs/access-lists.md) describes same-platform policy parsing and interface bindings.
+- [SONiC counter polling](docs/sonic-flex.md) covers polling intervals, enable and delay settings, bulk reads and 30 database comparisons.
 - [SONiC port access control](docs/sonic-pac.md) covers offline 802.1X and MAB command replay.
 - [Static MAC forwarding](docs/static-fdb.md) checks VLAN membership and port type for unicast entries.
 - [DHCPv6 relay](docs/dhcpv6.md) follows each platform’s interface, profile, service VPN or table syntax.
@@ -26,6 +31,10 @@ The eight target profiles have different evidence and implementation coverage.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
 - [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.
+- [Multicast](docs/multicast.md) describes PIM, RP selection, membership, snooping, MSDP and selected multicast VPN configuration.
+- [RIP and RIPng](docs/rip.md) covers process state, timers, interfaces and VRF boundaries.
+- [QoS](docs/qos.md) covers classification, policy actions, trust, shaping and attachments.
+- [Console and management lines](docs/console.md) covers serial settings, timeouts, access controls and offline review.
 - [BFD](docs/bfd.md) distinguishes timer settings, protocol bindings and explicit peers.
 - [IS-IS](docs/isis.md) covers NETs, native levels, interface membership and metrics across six profiles.
 - [EIGRP profiles](docs/eigrp.md) cover Cisco process, family, VRF, interface and topology forms.

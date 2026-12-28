@@ -1141,18 +1141,11 @@
     "native": "crypto ipsec transform-set LAB-ESP esp-aes 256 esp-sha-hmac"
   },
   {
-    "id": "iosxr-pppoe-access-dynamic-template",
-    "feature": "pppoe-and-subscribers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf",
-    "assumption": "IOS XR broadband subscriber PPPoE dynamic-template pattern. Requires supported BNG hardware, subscriber AAA/control plane and service-policy design. No subscriber credentials are included.",
-    "native": "dynamic-template type ppp LAB-PPPOE\n ppp authentication pap chap"
-  },
-  {
-    "id": "iosxr-bng-service-policy",
+    "id": "iosxr-bng-ipoe-dual-stack",
     "feature": "bng-and-service-policies",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/deploying-qos.html",
-    "assumption": "Cisco ASR 9000 BNG dynamic-template service-policy attachment, documented for IOS XR 26.1.x through 26.4.x. LAB-SUBSCRIBER-IN and OUT must exist. subscriber activation, QoS support, and target hardware behavior remain to be checked.",
-    "native": "dynamic-template type ppp LAB-BNG-SERVICE\n service-policy input LAB-SUBSCRIBER-IN\n service-policy output LAB-SUBSCRIBER-OUT"
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf#page=570",
+    "assumption": "IOS XR 26.1 ASR 9000 dual-stack IPoE subscriber template. Ethernet access, DHCP subscriber matching, AAA accounting and numbered Loopback1 are prerequisites. Validate session initiation and anti-spoofing on the BNG.",
+    "native": "dynamic-template\n type ipsubscriber LAB-IPOE\n  accounting aaa list default type session periodic-interval 5\n  ipv4 verify unicast source reachable-via rx\n  ipv4 unnumbered Loopback1\n  ipv6 enable\n !\n!\n"
   },
   {
     "id": "iosxr-qos-marking-class-policy",
@@ -1337,13 +1330,6 @@
     "native": "router bgp 64512\n neighbor 192.0.2.83\n  remote-as 64512\n  address-family ipv4 unicast\n   route-reflector-client\n"
   },
   {
-    "id": "iosxr-ppp-subscriber-remote-pool",
-    "feature": "remote-access",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html",
-    "assumption": "ASR 9000 BNG, IOS XR 26.x. IPCP peer allocation on a dynamic PPP template. A pre-existing IPv4 pool and the subscriber policy select the actual session. L2TP control, authentication, line cards and service licensing must be qualified independently.",
-    "native": "dynamic-template type ppp LAB-REMOTE\n ppp ipcp peer-address pool LAB-CLIENTS\n!\n"
-  },
-  {
     "id": "iosxr-dci-evpn-stitching-rt",
     "feature": "dc-interconnect",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/vpn/26xx/configuration/guide/b-l3vpn-cg-ncs5500-26xx/implementing-dci-vxlan-l3gw.html",
@@ -1405,5 +1391,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-dhcp-overview/configure-dhcpv6-stateless-relay-agent.html",
     "assumption": "Bind the default-VRF helper from the DHCP IPv6 hierarchy. Verify Neighbor Discovery, access interface addresses and return route. Sharing the profile across ports requires platform confirmation.",
     "native": "dhcp ipv6\n profile LAB-RELAY relay\n  helper-address vrf default 2001:db8:100::53\n !\n interface TenGigE0/0/0/1 relay profile LAB-RELAY\n interface TenGigE0/0/0/2 relay profile LAB-RELAY\n!\n"
+  },
+  {
+    "id": "iosxr-ethernet-wan-dot1q-dual-stack-routed",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5000/interfaces/72x/configuration/guide/b-interfaces-hardware-component-cg-ncs5000-72x/b-interfaces-hardware-component-cg-ncs5000-71x_chapter_01000.html",
+    "assumption": "IOS XR 7.x routed Ethernet VLAN subinterface with a single dot1q attachment VLAN and documentation-prefix IPv4 /31 plus IPv6 /127 endpoints. Verify interface path syntax, IPv6 feature availability, and carrier VLAN on the exact ASR 9000/NCS platform and release.",
+    "native": "interface TenGigE0/0/0/1\n no shutdown\n!\ninterface TenGigE0/0/0/1.120\n encapsulation dot1q 120\n ipv4 address 192.0.2.5/31\n ipv6 address 2001:db8:120::1/127\n no shutdown\n"
+  },
+  {
+    "id": "iosxr-ethernet-wan-efp-pseudowire",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/m-implement-point-to-point-layer-2-services.html",
+    "assumption": "IOS XR ASR 9000 L2VPN point-to-point Ethernet service where a VLAN-matched EFP is attached to an xconnect and remote PE over MPLS pseudowire. Requires a supported line card, a reachable MPLS/LDP core and reciprocal remote configuration with matching pseudowire ID. 192.0.2.2 and ID 120 are lab documentation values.",
+    "native": "interface TenGigE0/0/0/1.120 l2transport\n encapsulation dot1q 120\n rewrite ingress tag pop 1 symmetric\n no shutdown\n!\nl2vpn\n xconnect group LAB-ETHERNET\n  p2p SITE-A\n   interface TenGigE0/0/0/1.120\n   neighbor 192.0.2.2 pw-id 120\n"
   }
 ]

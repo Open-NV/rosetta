@@ -212,6 +212,10 @@ def vyos(cfg, fields):
             store(cfg, "snmp-" + key, text_value(value))
         case ("set", "service", "ssh", "port", value):
             store(cfg, "ssh-port", decimal(value, 65535))
+        case ("set", "service", "lldp"):
+            store(cfg, "vyos-lldp-service", True)
+        case ("set", "service", "lldp", "legacy-protocols", "cdp"):
+            store(cfg, "vyos-lldp-cdp", True)
         case ("set", "service", "lldp", "interface", value):
             append_unique(cfg, "lldp-interface", value)
         case ("set", "system", "login", "banner", "pre-login", value):
@@ -301,6 +305,10 @@ def lines(platform, cfg):
         if "lldp-" + key in cfg:
             out.append(f"lldp {key} {cfg['lldp-' + key]}")
     if vy:
+        if cfg.get("vyos-lldp-service"):
+            out.append("set service lldp")
+        if cfg.get("vyos-lldp-cdp"):
+            out.append("set service lldp legacy-protocols cdp")
         out.extend("set service lldp interface " + name for name in cfg.get("lldp-interface", []))
         if value := cfg.get("pre-login-banner"):
             out.append("set system login banner pre-login " + shlex.quote(value))

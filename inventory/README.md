@@ -1,8 +1,8 @@
 # Rosetta feature and lab inventory
 
-215 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
+208 feature families across 8 operating profiles. Each cell is a **test plan**. Only T and X report an external virtual test result or explicit limitation. N records an explicit platform limitation. Local captures and offline translation results have separate evidence.
 
-The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
+The physical data-link scope is Ethernet, including WAN handoffs. Management consoles are a separate access path. The variation column is a set of cases to investigate across the row. A cell does not imply that every variation exists on that platform. Version, hardware, role, license, interface type and dependencies must be recorded before qualifying a feature.
 
 [Qualification gaps](qualification.md) · [Fragment dependencies](unresolved-references.csv) · [Operational examples](operations.md) · [Per-feature test cases](matrix.csv) · [Hardware and controller cases](hardware.md) · [Image evidence and limitations](virtual-evidence.psv) · [Source register](features.psv) · [Offline fixture coverage](coverage.md) · [Release-specific schema index](schema/README.md) · [Schema search by feature](schema/search.md) · [Lab status](../lab/README.md)
 
@@ -78,7 +78,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Syslog | V | V | C | V | V | V | V | V | Buffer, severity, facility, remote transport, VRF, timestamps and rate limit |
 | SNMP | V | V | C | V | V | V | V | V | v2c/v3, views, groups, contexts, trap targets, informs and source |
 | NetFlow and IPFIX | P | P | C | P | P | P | ? | V | Records, exporters, caches, sampling, templates and direction |
-| sFlow | ? | ? | ? | P | P | P | P | V | Collectors, polling, agent ID, ingress/egress and sample rates |
+| sFlow | H | ? | ? | P | P | P | P | V | Collectors, polling, agent ID, ingress/egress and sample rates |
 | SPAN and ERSPAN | X | P | ? | P | P | P | P | P | Local, remote, tunnel session ID, filtering, truncation and replication |
 | Packet capture | P | V | C | P | P | P | P | V | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | V | C | P | V | P | ? | P | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
@@ -102,19 +102,12 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Chassis and stacking | H | H | ? | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | V | C | T | V | V | V | V | Numbered, host routes, secondary addresses, VRF, source use |
+| Ethernet WAN | V | V | C | P | P | V | P | V | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
 | Routed Ethernet | T | V | C | T | V | V | V | V | No switchport, unnumbered, v4/v6, VRF, secondary address |
 | 802.1Q subinterfaces | T | T | C | V | V | V | V | V | Native, tagged, VLAN ID, TPID, parent MTU and VRF |
 | QinQ and EVC | P | P | C | P | P | P | ? | V | Inner/outer tags, service instance, match ranges, rewrite, bridge domain |
 | Port aggregation | T | P | C | T | V | V | V | V | Static bundle, min-links, fallback, member inheritance, hashing |
 | LACP | V | P | C | V | V | V | V | V | Active/passive, fast/slow, priority, max bundle, suspend and bypass |
-| PAgP | V | P | ? | N | ? | - | - | - | Desirable, auto, non-silent and negotiated suspension |
-| Serial and WAN | H | H | H | ? | H | ? | - | ? | Clocking, HDLC, PPP, multilink, Frame Relay and line coding |
-| Cellular | - | H | H | - | - | - | - | H | LTE/5G, APN, SIM profile, signal and failover |
-| Wi-Fi | H | H | H | - | - | - | - | H | SSID mapping, radios, channel, encryption references and client isolation |
-| ATM PVCs | H | H | H | - | ? | - | - | - | AAL5 encapsulation, VPI and VCI, shaping, OAM and interface state |
-| Frame Relay | H | ? | H | - | ? | - | - | - | DLCI binding, LMI type, encapsulation, MFR bundles and counters |
-| DSL controllers | H | H | H | - | - | - | - | - | SHDSL annex and line rate, VDSL training, bonding and dynamic rate changes |
-| Vehicle power management | ? | H | H | - | - | - | - | - | Ignition control, battery type, voltage thresholds and shutdown timers |
 
 ## Switching
 
@@ -125,14 +118,14 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Trunk VLANs | V | P | C | V | P | V | V | V | Native, allowed all/none, add/remove/except, disjoint ranges and tagging |
 | SVI and IRB | T | P | C | T | P | V | V | V | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | V | P | ? | P | ? | - | - | - | Version, domain, pruning, server/client/transparent and negotiation |
-| Private VLAN | X | P | ? | P | ? | P | ? | ? | Isolated, community, promiscuous, associations and trunk mapping |
+| Private VLAN | X | P | ? | P | ? | P | ? | P | Isolated, community, promiscuous, associations and trunk mapping |
 | Bridging and FDB | P | P | C | V | V | V | V | V | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | T | P | C | T | ? | V | P | V | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | V | P | C | V | ? | V | P | P | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
-| CDP | T | T | C | T | V | P | ? | ? | Version, timers, holdtime, global and per-interface overrides |
+| CDP | T | T | C | T | V | P | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | ? | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
 | Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
@@ -174,7 +167,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Policy-based routing | V | V | C | P | P | P | P | V | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | P | C | P | P | P | P | P | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | X | V | C | P | V | V | P | V | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive, offset and timers |
+| RIP and RIPng | V | V | C | P | V | V | ? | V | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | V | V | C | V | P | ? | ? | - | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | T | T | C | V | V | V | V | V | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | V | V | C | V | V | V | P | V | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -263,7 +256,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
 | MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
-| Remote access | P | P | C | - | P | - | - | V | PPP, L2TP, SSL, user pools, split routing, accounting and policy |
+| Remote access | P | P | C | - | P | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | - | - | - | - | - | ? | V | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | - | - | - | - | - | - | V | Client/server, pool, PKI references, transport and tunnel options |
 | TrustSec | H | H | C | H | ? | ? | - | - | SGT classification, exchange, inline tagging, SGACL and counters |
@@ -272,8 +265,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 
 | Feature | IOS | XE | XE SD-WAN | NX-OS | XR | EOS | SONiC | VyOS | Variations to check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| PPPoE and subscribers | V | P | C | ? | P | ? | ? | V | Server/client, discovery, session limits, virtual template, RADIUS and accounting |
-| BNG and service policies | P | P | ? | ? | P | ? | - | P | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
+| BNG and service policies | P | P | ? | ? | P | ? | - | ? | Dynamic templates, IPoE, DHCP sessions, subscriber QoS and accounting |
 
 ## QoS
 
@@ -324,6 +316,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | SONiC ASIC namespaces | - | - | - | - | - | - | H | - | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | - | - | - | - | - | - | - | V | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
 | VyOS VPP | - | - | - | - | - | - | - | P | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
+| SONiC counter polling | - | - | - | - | - | - | P | - | Flex counter groups, enable state, startup delay, polling interval, bulk size and ASIC support |
 
 ## Scale
 

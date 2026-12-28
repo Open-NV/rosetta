@@ -2521,5 +2521,197 @@
         }
       }
     }
+  },
+  {
+    "id": "rip-wan-default",
+    "native": "router rip\n   no shutdown\n   network 198.51.100.0/31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "eos",
+              "vrf": "default",
+              "enabled": true,
+              "rip-network": [
+                {
+                  "address": "198.51.100.0/31"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-wan-partner",
+    "native": "router rip vrf PARTNER\n   no shutdown\n   network 198.51.100.0/31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "eos",
+              "vrf": "PARTNER",
+              "enabled": true,
+              "rip-network": [
+                {
+                  "address": "198.51.100.0/31"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-wan-partner-b",
+    "native": "router rip vrf PARTNER-B\n   no shutdown\n   network 198.51.100.0/31\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "eos",
+              "vrf": "PARTNER-B",
+              "enabled": true,
+              "rip-network": [
+                {
+                  "address": "198.51.100.0/31"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-5",
+    "native": "management console\n   idle-timeout 5\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "eos",
+          "line": [
+            {
+              "name": "management-console",
+              "idle-timeout-minutes": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-15",
+    "native": "management console\n   idle-timeout 15\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "eos",
+          "line": [
+            {
+              "name": "management-console",
+              "idle-timeout-minutes": 15
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-30",
+    "native": "management console\n   idle-timeout 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "eos",
+          "line": [
+            {
+              "name": "management-console",
+              "idle-timeout-minutes": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-10",
+    "native": "router pim sparse-mode\n   ipv4\n      rp address 192.0.2.10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "eos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-11",
+    "native": "router pim sparse-mode\n   ipv4\n      rp address 192.0.2.11\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "eos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-12",
+    "native": "router pim sparse-mode\n   ipv4\n      rp address 192.0.2.12\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "eos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.12"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]

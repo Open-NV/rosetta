@@ -1,0 +1,22 @@
+set interfaces ethernet eth0 address 192.0.2.1/24
+set interfaces ethernet eth0 address 2001:db8:19::1/64
+set protocols pim ecmp rebalance
+set protocols pim join-prune-interval 65
+set protocols pim keep-alive-timer 205
+set protocols pim interface eth0 igmp version 3
+set protocols pim interface eth0 igmp query-interval 120
+set protocols pim interface eth0 igmp query-max-response-time 90
+set protocols pim interface eth0 igmp join 232.10.10.1 source-address 192.0.2.51
+set protocols pim interface eth0 igmp join 232.10.10.1 source-address 192.0.2.52
+set protocols pim rp address 192.0.2.50 group 239.10.0.0/16
+set protocols pim rp address 192.0.2.50 group 239.11.0.0/16
+set protocols pim6 interface eth0 mld version 2
+set protocols pim6 interface eth0 mld max-response-time 9000
+set protocols pim6 interface eth0 mld join ff3e::1234 source 2001:db8:19::51
+set protocols pim6 rp address 2001:db8:19::50 group ff3e::/32
+set protocols static mroute 198.51.100.0/24 next-hop 192.0.2.2 distance 30
+set protocols rip network 192.0.2.0/24
+set protocols rip interface eth0 send version 2
+set protocols rip interface eth0 receive version 2
+set protocols rip timers timeout 195
+set protocols rip timers garbage-collection 125

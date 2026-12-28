@@ -1227,12 +1227,6 @@
       }
     }
   },
-  "iosxe-bng-pppoe-profile": {
-    "native_sha256": "341f113a2137498e48b98a8debd451db6b419ff1206a59ddde6e23bf506ac8ee",
-    "statements": 4,
-    "syntax_sha256": "9f7757d911bceb7ebfd9c78b85d76747c5f30f2a116735969acd86d2d58f7e7e",
-    "typed": null
-  },
   "iosxe-c8000v-bundle-boot-variable": {
     "native_sha256": "199b73e2a601e61a358902dc6b373b41ff249d5a22d5ddf3899f7b5588786724",
     "statements": 1,
@@ -1330,7 +1324,20 @@
     "native_sha256": "8deca90633d3fa84d14dc9731fec221cdb83647f8643a9330d19f5c9893bcbf4",
     "statements": 2,
     "syntax_sha256": "f7932c6a8e00c782432612097b4f3d0c2c75e10f4c77e595d7733ee487683837",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "exec-timeout-minutes": 10,
+              "exec-timeout-seconds": 0,
+              "name": "console:0"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
@@ -1342,7 +1349,85 @@
     "native_sha256": "7a38b92495b17d137f04cd88c6886f4d600e92075e17643ed853ebec5ea5a88f",
     "statements": 8,
     "syntax_sha256": "942c8f90e1c26e943ca760c2cd81e32d656de1bfd4f89c5201edb3237de96258",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 161,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "151",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-all",
+              "name": "LAB-SNMP",
+              "qos-match": [
+                {
+                  "kind": "access-group",
+                  "named": false,
+                  "value": "151"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-COPP",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-SNMP",
+                  "qos-action": [
+                    {
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "100000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "input",
+              "policy-name": "LAB-COPP",
+              "policy-type": "class-based",
+              "target": "control-plane",
+              "target-kind": "control-plane"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-counters-threshold-track": {
     "native_sha256": "90c6894739bd49b60bc8f4b17b3e5af72c570d208e615566f629aedb9c92e028",
@@ -1639,6 +1724,47 @@
     "statements": 6,
     "syntax_sha256": "3bf43030147e03803506f6e1e60b6f98fa2d10b371a08b35853a3610d5193202",
     "typed": null
+  },
+  "iosxe-ethernet-wan-evc-qos": {
+    "native_sha256": "18c1aade55250370b89782ede8289b678e61b11586089c1e19f9fbc8267ce7ec",
+    "statements": 13,
+    "syntax_sha256": "80c97327a6c830896e4e04078616dab1630d08d0a881229d8c37075cfffefa3b",
+    "typed": null
+  },
+  "iosxe-ethernet-wan-qinq-routed-handoff": {
+    "native_sha256": "d49ec48df57ea1db731cedf765761f72823122bd86f5e3c32c68d37d58ceeca1",
+    "statements": 7,
+    "syntax_sha256": "c76706e86733c56b2384501a49aeba440c6d600fc540892f30ab7043dd8eda72",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet1/0/0"
+              },
+              "name": "GigabitEthernet1/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/30"
+                ],
+                "description": "Synthetic carrier Ethernet QinQ handoff",
+                "dot1q": {
+                  "inner-id": 2001,
+                  "outer-id": 101
+                },
+                "enabled": true,
+                "name": "GigabitEthernet1/0/0.101"
+              },
+              "name": "GigabitEthernet1/0/0.101"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-event-applet-syslog": {
     "native_sha256": "fccc1d0a12cf0f23938373c6a28c3411dd9e24a7d616b155f109101e6d1b742b",
@@ -1942,11 +2068,110 @@
     "syntax_sha256": "151c9b556abaf052c196c93388f1ea48c5c2c88b17f9ff4351dd15fd7d63e4b0",
     "typed": null
   },
+  "iosxe-igmp-snooping-address": {
+    "native_sha256": "3b338ecfda97dbeb6a9d68f3ef3dfa978d73ca56f243071b2263840b09d43038",
+    "statements": 3,
+    "syntax_sha256": "d48bbc50bc88cdcba638eb3917263139f5f6accb37757a8678dd14bfe7d74b9c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxe",
+          "snooping-vlan": [
+            {
+              "enabled": true,
+              "querier": true,
+              "querier-address": "192.0.2.1",
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-igmp-snooping-querier-off": {
+    "native_sha256": "c32e82aaf7c9d34d44c67bde899585837727ce8a104249c16f8f344ea89c361b",
+    "statements": 2,
+    "syntax_sha256": "1024d3120756510ae55c1daefd8846c0cc142dc1d1d1caf72a82ef11b2df2c8a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxe",
+          "snooping-vlan": [
+            {
+              "enabled": true,
+              "querier": false,
+              "vlan-id": 123
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-igmp-snooping-two-vlans": {
+    "native_sha256": "8eb37072abf36f645050eadc91cc57aef58d1333fdf861cfaf3e17492453048e",
+    "statements": 11,
+    "syntax_sha256": "da1a6aba1322d6ee5f1b96315255ea3b729aa0e226e9dbdf94179408471c9172",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxe",
+          "snooping-vlan": [
+            {
+              "querier": true,
+              "querier-address": "192.0.2.1",
+              "querier-expiry": 255,
+              "querier-max-response-time": 25,
+              "querier-query-interval": 120,
+              "querier-version": 1,
+              "vlan-id": 121
+            },
+            {
+              "querier": true,
+              "querier-address": "192.0.2.2",
+              "querier-tcn-count": 4,
+              "querier-tcn-interval": 10,
+              "querier-version": 2,
+              "vlan-id": 122
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-igmp-version": {
     "native_sha256": "d6fe2da0ae91ca26944cab83a018d413a1ae76a5614c5e187c81efc766dd67f8",
     "statements": 3,
     "syntax_sha256": "eb466e018a5c41e567f54cd531318beaa5c200a5b2aee1300b92404dc6b9b40b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Vlan120",
+                  "query-interval": 60,
+                  "version": 3
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-igp-frr": {
     "native_sha256": "a7393458129b5f938197ad974a4deeb4d87bb5c9f6c94dde0bb409bf13040a70",
@@ -1958,6 +2183,12 @@
     "native_sha256": "ca0a8934aad11e5765617002b2a2853ab167426f1555624d7a439d85df85b51e",
     "statements": 4,
     "syntax_sha256": "49d7d85b3c19f13205deec4efd06e54369f552eb46e9cc00676ab91268d44176",
+    "typed": null
+  },
+  "iosxe-ipoe-dhcp-isg-subscriber": {
+    "native_sha256": "52d6c0ec081e16219ae8a873279ffe6f811ff425358b0c96f47ae7e77e8e6328",
+    "statements": 6,
+    "syntax_sha256": "a2c6c82343d9cdec244f855c41a49e3f5e6553095c23cb9049f86a361b657239",
     "typed": null
   },
   "iosxe-ips-protection-security": {
@@ -2448,13 +2679,46 @@
     "native_sha256": "1d084e97c06fb2740542a53037f5045ec0ff6eb67741bb0039dd8f7dfabb1896",
     "statements": 2,
     "syntax_sha256": "b471fceb4d8fb4afd5fda2dff13034a183df1cb35f56c2b6fa700269f2135810",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "msdp-peer": [
+              {
+                "address": "192.0.2.102",
+                "connect-source": "Loopback0"
+              }
+            ],
+            "originator-id": "Loopback0"
+          },
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-multicast-vrf": {
     "native_sha256": "ebf076870ead1296e1cef8d49272303374cdaac8c04765b41f5572d0c303e338",
     "statements": 2,
     "syntax_sha256": "6d563185d7cf74065d70f65b6620b12ca43dc8f57dc4ecaa4c3087259e39dc97",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "routing": "enabled",
+              "static-rp": [
+                {
+                  "address": "192.0.2.100"
+                }
+              ],
+              "vrf": "LAB-RED"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-nat-overload": {
     "native_sha256": "6f0da450ea49aa409ef90c578461be10d03127c3f08114488058f7c5126b84ad",
@@ -3070,16 +3334,34 @@
       }
     }
   },
+  "iosxe-otv-multicast-overlay-edge": {
+    "native_sha256": "7b2871cf90258ec4f318d08833211421a504bbe813adbada748bf7e82127a3c6",
+    "statements": 25,
+    "syntax_sha256": "9a09f7f84ba20fdbd835574bbe4f78a6fc642936430c56fbc9ccdc382276122f",
+    "typed": null
+  },
   "iosxe-otv-overlay": {
     "native_sha256": "f98abb56b9a523ef50731c03631ccb5f2afb9c749c24ab21be5a99a93a11953b",
     "statements": 6,
     "syntax_sha256": "f8a0c36de09c7f40eaba2fb338478551925e43f05ae835a5977ee93d5fa29050",
     "typed": null
   },
+  "iosxe-otv-overlay-isis-timers": {
+    "native_sha256": "c309353e1259be719b6aa828432a3452aa87c2a2636c1491a1300dcce4ac1b78",
+    "statements": 10,
+    "syntax_sha256": "1b690a3a2f0d4b7f4332ecb865e581dadbb6b8ca5dd6cb3e3fc437d5f0581fac",
+    "typed": null
+  },
   "iosxe-otv-overlay-multicast": {
     "native_sha256": "0cf4154d415ea8e1fc80412a65c91c646bd77c464346ee1183bdcb3d347ade93",
     "statements": 5,
     "syntax_sha256": "cb86c4c5fe4245c27ed95c23be469326c8e1dd8ea6c23dc10e7c9d1b26db62a9",
+    "typed": null
+  },
+  "iosxe-otv-overlay-vlan-service-instance": {
+    "native_sha256": "58b60804dfc6ca2b31172f4923d70786605915bf0118e06be9ae161c7944ff07",
+    "statements": 4,
+    "syntax_sha256": "99b79ec4a3d60419c715625666cc3e031facb8ba5705f2747a7f96ac1e3d2b68",
     "typed": null
   },
   "iosxe-otv-site-id": {
@@ -3092,12 +3374,6 @@
     "native_sha256": "3a2d661c408147d9f157533bbbdbc3a67a226971eed2f3612adfc04369d98eb4",
     "statements": 3,
     "syntax_sha256": "0bfcf559cc6dfda3b1c108da23ad990ed38257d6ee0f7f06588cf7baa53bf75f",
-    "typed": null
-  },
-  "iosxe-pagp-channel": {
-    "native_sha256": "bea2133f303079d1c42d1bc7b70aedfaef4d5bf4ef5a27d089614b4316e7021c",
-    "statements": 5,
-    "syntax_sha256": "8fc1bd9f731e080554795d7bafe381ba69eaa4ea7bd5ce86abeb7f2d36ff6c76",
     "typed": null
   },
   "iosxe-pbr-track": {
@@ -3128,13 +3404,99 @@
     "native_sha256": "630fd9de885a7b1285026a27d84ddf005c8239c1f07ca1796d156fa0b8e529ef",
     "statements": 5,
     "syntax_sha256": "e3620c85ffdd53c96c92a555ef3090d52c78a3509b4224bdcecf94b959e9d9ca",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "99",
+              "numbered": true,
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "console": {
+          "line": [
+            {
+              "access-class": "99",
+              "access-class-direction": "in",
+              "name": "vty:0-15",
+              "transport-input": [
+                "ssh"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "system": {
+          "config": {
+            "ssh-version": 2
+          }
+        }
+      }
+    }
   },
   "iosxe-pim-rp": {
     "native_sha256": "ea64f569c17248ff32a8bb515d3e24c3f7b27799ea0289055f3478bfdc53b0da",
     "statements": 6,
     "syntax_sha256": "610148b41a282ba5dfd110add9491cf6d6939301fbece638c54eb1453ef736ae",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            },
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "GigabitEthernet0/0/0",
+                  "pim-mode": "sparse-mode"
+                },
+                {
+                  "interface": "GigabitEthernet0/0/1",
+                  "pim-mode": "sparse-mode"
+                }
+              ],
+              "routing": "enabled",
+              "static-rp": [
+                {
+                  "address": "192.0.2.100"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-pnp-https-backup-ipv6": {
     "native_sha256": "1a38a0a88d66402ba3e9deb928067baa1b8bad7d1f0777d3ef35c8fa64631698",
@@ -3213,12 +3575,6 @@
     "syntax_sha256": "5d2cf6ceb661185a4f9a8fffe45054f4d9904a712ca98d10e77afd7cc1209faa",
     "typed": null
   },
-  "iosxe-pppoe-bba": {
-    "native_sha256": "79413de3a457428b76fe488eb9d59555387c77eb23d814e9dc1c184aed6ee33d",
-    "statements": 3,
-    "syntax_sha256": "80508ac6a81674fb8369c9eae69dfecc434244c7f1e0bd2bdbcaead8b172c734",
-    "typed": null
-  },
   "iosxe-prefix-limit-default-af": {
     "native_sha256": "16071f7c67f1e1989a2bf9b4b088f14178da2b170bc06f81cd7906ed30d37074",
     "statements": 5,
@@ -3278,31 +3634,234 @@
     "native_sha256": "ce2fd2991fc44417276d561c8a905996077b4e0f6338260bc3fa7b6fbaeae30b",
     "statements": 5,
     "syntax_sha256": "111d827bb97523ebf186179bd27ed6bab2a366e8b6cefef8adaebac7056e0d12",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-VOICE",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "ef"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-EDGE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "priority-level",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-qos-classification": {
     "native_sha256": "cef422bf16a703439225847753fa8ef8401f39a929e7a4f52ca6bb805b557e9f",
     "statements": 3,
     "syntax_sha256": "4bf335f338beaab2eab8fb1a6e612dc5445a7211ad5228afdc1ab65a96071d66",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-VOICE",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "ef"
+                },
+                {
+                  "kind": "cos",
+                  "value": "5"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-qos-marking": {
     "native_sha256": "c3dd043352127369e3beb0121292ae631fd85a238ad2d89d245e9cde5a75fac9",
     "statements": 5,
     "syntax_sha256": "e172100d06e18d16f1c68dd86d67235fd971a151621db834081d5c92283caa2c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0"
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MARK",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "set-dscp",
+                      "value": "ef"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "input",
+              "policy-name": "LAB-MARK",
+              "policy-type": "class-based",
+              "target": "GigabitEthernet0/0/0",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-qos-policing": {
     "native_sha256": "73d7822694670090e5d4f3701e9ff5515bf2916103787c7e58cd7caee5252a96",
     "statements": 5,
     "syntax_sha256": "39ca89aaf8f3ea74405e7eb68b2d265840a47874799ffe76a1a884d654f3e49e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-POLICE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "burst": 125000,
+                      "burst-unit": "bytes",
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "1000000",
+                      "unit": "bps",
+                      "violate": "drop"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "input",
+              "policy-name": "LAB-POLICE",
+              "policy-type": "class-based",
+              "target": "GigabitEthernet0/0/1",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-qos-shaping": {
     "native_sha256": "79fb6ee719de4d727c8e048dcc87b7e53a95f93864dc72f410b179254fa6ff83",
     "statements": 5,
     "syntax_sha256": "a912c4df0f359e685bb21b8ffa4de6ab5eeedc32026661eefc99c4a91f1686bc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-SHAPE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "10000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "output",
+              "policy-name": "LAB-SHAPE",
+              "policy-type": "class-based",
+              "target": "GigabitEthernet0/0/1",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-radius-server": {
     "native_sha256": "552837d34b4c7b8646ea3e0c5ddc73e530b6f4046733edc7bc126daf60f4fd49",
@@ -3378,17 +3937,179 @@
       }
     }
   },
+  "iosxe-remote-access-flexvpn-ipv6-ethernet": {
+    "native_sha256": "5f836ad9984669290dc97130dfccd80faacda5a2e06bffe2f8132de196f36c69",
+    "statements": 24,
+    "syntax_sha256": "a86e256abe48059b180e1097b33228951eb53cbf17e4aab87f27acd5f449e0c3",
+    "typed": null
+  },
   "iosxe-remote-access-ssh-vty": {
     "native_sha256": "ebdfcba829c2bea344f09be3f9fb07d9aa4ec94151256954cfc68842c3622945",
     "statements": 5,
     "syntax_sha256": "5e11be1c35c317d22b0b639df9f16e301afc93e937239c3a12260399ce64c0cb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "position": 1,
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-MGMT-SOURCES",
+              "platform": "iosxe",
+              "type": "standard"
+            }
+          ]
+        },
+        "console": {
+          "line": [
+            {
+              "access-class": "LAB-MGMT-SOURCES",
+              "access-class-direction": "in",
+              "name": "vty:0-4",
+              "transport-input": [
+                "ssh"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-rip-ethernet-extranet": {
+    "native_sha256": "a5176bb5769625acb2509603b15cd4762b6132dd1809baaa8a15bae16da95ce4",
+    "statements": 17,
+    "syntax_sha256": "7f46571cbae49f7449290730b79c1038321a8493f1fa54f84239bf3f91ae6963",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "description": "Partner Ethernet handoff",
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "auto-summary": false,
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "distribute-list-in": "PARTNER-IN",
+                  "distribute-list-out": "PARTNER-OUT",
+                  "name": "GigabitEthernet1",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "rip-network": [
+                {
+                  "address": "192.0.2.0"
+                },
+                {
+                  "address": "203.0.113.0"
+                }
+              ],
+              "rip-passive-interface": [
+                {
+                  "name": "default",
+                  "passive": true
+                },
+                {
+                  "name": "GigabitEthernet1",
+                  "passive": false
+                }
+              ],
+              "syntax": "classic",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-ripng": {
     "native_sha256": "d9fe1d31976639622030e0aeeb7e252328fba61fa7e930c8ffd28f1ded497eb8",
     "statements": 3,
     "syntax_sha256": "b6fa66261764ac62a0b1fc2cf2a980cd80d66878f753733302ff0c411fb1ae26",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/1"
+              },
+              "name": "GigabitEthernet0/0/1"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-RIPNG",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/1"
+                }
+              ],
+              "syntax": "ripng",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-route-map-local-pref": {
     "native_sha256": "962fe95f0c2dd271469ba9e968b421f061826063eb7358752b91a22a909554d7",
@@ -4304,7 +5025,23 @@
     "native_sha256": "9e59b7755f765d637c10ae2e468bb758f6e6c3103f72926824f86f5bb52b8142",
     "statements": 3,
     "syntax_sha256": "74d5a2281f6240914728f5fb92c1ae37adf15065d56efd6280dc80771eff8e05",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "exec-timeout-minutes": 10,
+              "exec-timeout-seconds": 0,
+              "name": "vty:0-15",
+              "transport-input": [
+                "ssh"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-vxlan-nve": {
     "native_sha256": "4f8989e4d50bcb9e5c799501db69988958b6a14af7d47e8b482e72036316c480",

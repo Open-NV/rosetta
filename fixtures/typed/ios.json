@@ -3232,5 +3232,240 @@
         }
       }
     }
+  },
+  {
+    "id": "rip-extranet-in",
+    "native": "router rip\n version 2\n distribute-list prefix PARTNER-IN in GigabitEthernet0/1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "ios",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "classic",
+              "vrf": "default",
+              "version": 2,
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet0/1",
+                  "distribute-list-in": "PARTNER-IN"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-extranet-out",
+    "native": "router rip\n version 2\n distribute-list prefix PARTNER-OUT out GigabitEthernet0/1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "ios",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "classic",
+              "vrf": "default",
+              "version": 2,
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet0/1",
+                  "distribute-list-out": "PARTNER-OUT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-extranet-in-out",
+    "native": "router rip\n version 2\n distribute-list prefix PARTNER-IN in GigabitEthernet0/1\n distribute-list prefix PARTNER-OUT out GigabitEthernet0/1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "ios",
+          "rip-process": [
+            {
+              "id": "default",
+              "family": "ipv4",
+              "syntax": "classic",
+              "vrf": "default",
+              "version": 2,
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet0/1",
+                  "distribute-list-in": "PARTNER-IN",
+                  "distribute-list-out": "PARTNER-OUT"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-partner",
+    "native": "ipv6 router rip PARTNER\ninterface GigabitEthernet0/1\n ipv6 rip PARTNER enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet0/1",
+              "config": {
+                "name": "GigabitEthernet0/1"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "ios",
+          "rip-process": [
+            {
+              "id": "PARTNER",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet0/1",
+                  "enabled": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-5",
+    "native": "line console 0\n exec-timeout 5 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "ios",
+          "line": [
+            {
+              "name": "console:0",
+              "exec-timeout-minutes": 5,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-15",
+    "native": "line console 0\n exec-timeout 15 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "ios",
+          "line": [
+            {
+              "name": "console:0",
+              "exec-timeout-minutes": 15,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-30",
+    "native": "line console 0\n exec-timeout 30 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "ios",
+          "line": [
+            {
+              "name": "console:0",
+              "exec-timeout-minutes": 30,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-10",
+    "native": "ip pim rp-address 192.0.2.10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "ios",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-11",
+    "native": "ip pim rp-address 192.0.2.11\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "ios",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-12",
+    "native": "ip pim rp-address 192.0.2.12 override\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "ios",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.12",
+                  "override": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]

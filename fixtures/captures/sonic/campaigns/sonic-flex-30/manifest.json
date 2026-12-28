@@ -1,0 +1,162 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-flex-30",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 30,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-flex-buffer-pool-watermark",
+      "status": "passed",
+      "input_sha256": "a46553714e4f9ea184fb241b49157af297c7c228c40e9c7f57e0ede7843532f8"
+    },
+    {
+      "case_id": "sonic-flex-debug-counter",
+      "status": "passed",
+      "input_sha256": "09d0bebc79699fa9e49c5ab679aaad95bc2b6714178b21fd5962a722822bc83d"
+    },
+    {
+      "case_id": "sonic-flex-eni",
+      "status": "passed",
+      "input_sha256": "b1dc7c04b49600df5a48613015c4fefb9ca142c41debecb764280888ef55c3ef"
+    },
+    {
+      "case_id": "sonic-flex-dash-meter",
+      "status": "passed",
+      "input_sha256": "88454c8a16d03887b9e04198404ba9a4f2f576f351a58b016549ca840f9848b7"
+    },
+    {
+      "case_id": "sonic-flex-ha-set",
+      "status": "passed",
+      "input_sha256": "5a3b6e2b8bd0037c4554aeb6a69873ec17eac376cf4296ee63fe2af195b66287"
+    },
+    {
+      "case_id": "sonic-flex-icmp-session",
+      "status": "passed",
+      "input_sha256": "0cc1bc90143c8c9c6338f49e06d88041e0020251f5212e9a6acd7a2d13f0631d"
+    },
+    {
+      "case_id": "sonic-flex-pfcwd",
+      "status": "passed",
+      "input_sha256": "eb52a5543c3e794f526a61582904c7008b4fe5cdafdc7b1c4e2d7ff5cc5e91fe"
+    },
+    {
+      "case_id": "sonic-flex-pg-drop",
+      "status": "passed",
+      "input_sha256": "4eb3d1e9feaf49a2e9da168c03d5737f279f4260aae41c4a11716a211db49b1a"
+    },
+    {
+      "case_id": "sonic-flex-pg-watermark",
+      "status": "passed",
+      "input_sha256": "c2ee6a2099672abb8ffc669317f3fd43cc708512763d5f46a863fa180144789d"
+    },
+    {
+      "case_id": "sonic-flex-port",
+      "status": "passed",
+      "input_sha256": "8b2af3cf8db173d417e461627a06611758081c6045cbfce150cbecf4d71aaf09"
+    },
+    {
+      "case_id": "sonic-flex-port-rates",
+      "status": "passed",
+      "input_sha256": "4388ac20bc76c276cad073e07201f0f92883bb39e0a4a8a33e1aa779ae79b468"
+    },
+    {
+      "case_id": "sonic-flex-port-buffer-drop",
+      "status": "passed",
+      "input_sha256": "87babe666feaa620a7d1ba6aeb120350aac7b1f10bb27dd8573ae09d26a7c9ca"
+    },
+    {
+      "case_id": "sonic-flex-port-phy-attr",
+      "status": "passed",
+      "input_sha256": "5c0d71bc17fe79551c16719b22b19d5903a3239fca43acc4b9060ea8d9237442"
+    },
+    {
+      "case_id": "sonic-flex-queue",
+      "status": "passed",
+      "input_sha256": "5400eff43fbe3fcf72815d364a5236b8ae7e9bff1bb964144cfd7d2f4635f3de"
+    },
+    {
+      "case_id": "sonic-flex-queue-watermark",
+      "status": "passed",
+      "input_sha256": "76a4fe0a92914c16fcd4dfae6c0f7b32e3b055ee42dc7511777622218fd360e5"
+    },
+    {
+      "case_id": "sonic-flex-rif",
+      "status": "passed",
+      "input_sha256": "596d5548281593d7f9bd566c548a92136d5b2c631431490e1baafb70fb1bbf58"
+    },
+    {
+      "case_id": "sonic-flex-rif-rates",
+      "status": "passed",
+      "input_sha256": "dbce3191c5dcb4a36c0399d49eafc70cb74924e26482f2c73902e38782721f6d"
+    },
+    {
+      "case_id": "sonic-flex-acl",
+      "status": "passed",
+      "input_sha256": "079197cf2bf751e8b2f1e6102e11de318ce4252ab63c1b3475ff4ed035aa5928"
+    },
+    {
+      "case_id": "sonic-flex-flow-cnt-trap",
+      "status": "passed",
+      "input_sha256": "c420124ed1379b4fd17f9d3f2a041bfc267ae189b72adb7f182f0d1644ec9e53"
+    },
+    {
+      "case_id": "sonic-flex-flow-cnt-route",
+      "status": "passed",
+      "input_sha256": "da1c6715290ae1bfe32424a19bd3c3357a775ff8e05ea28939afd9944ac940ca"
+    },
+    {
+      "case_id": "sonic-flex-tunnel",
+      "status": "passed",
+      "input_sha256": "59a6ee9abdfdbad1a8334c7ee596c69818811ec51cba876b92ed35f8831e9515"
+    },
+    {
+      "case_id": "sonic-flex-wred-ecn-queue",
+      "status": "passed",
+      "input_sha256": "e297d4a8c27b43ec8d2aa807a068741e414ca5389a742f442793cd362d53e086"
+    },
+    {
+      "case_id": "sonic-flex-wred-ecn-port",
+      "status": "passed",
+      "input_sha256": "a935ef764d04d200174e0c5415a4fdb3c970a2a9e94acb609b90b388084cab1e"
+    },
+    {
+      "case_id": "sonic-flex-srv6",
+      "status": "passed",
+      "input_sha256": "a13291bfaefcac716f520ad1a03ec3e259965b1676b550347d509034ff2b8907"
+    },
+    {
+      "case_id": "sonic-flex-switch",
+      "status": "passed",
+      "input_sha256": "97a7c5b1c1472c9f3465b7650bb38a750a0136df8b14bce7a1387535ca702403"
+    },
+    {
+      "case_id": "sonic-flex-copp-stats",
+      "status": "passed",
+      "input_sha256": "1fa0d5dd0feb29c9bb25f07e17c23cf677442af3bde51c2a03fb6de182a02354"
+    },
+    {
+      "case_id": "sonic-flex-icmp-min",
+      "status": "passed",
+      "input_sha256": "d3f3e7edc2be80c0fae1a830858dcfec4b9687214753bc3862eb840c666fbc36"
+    },
+    {
+      "case_id": "sonic-flex-icmp-max",
+      "status": "passed",
+      "input_sha256": "b3bec864327bb4a06bf94f665cf973bc41049a08030677a9d5ee70aadaea69f1"
+    },
+    {
+      "case_id": "sonic-flex-queue-delay",
+      "status": "passed",
+      "input_sha256": "a98343bc17266b81bcc437d99a87e0fbe61dc7d0ac6eda1f825392db7452193b"
+    },
+    {
+      "case_id": "sonic-flex-disabled",
+      "status": "passed",
+      "input_sha256": "f060e4ac5fd4df36d57545207ccd3cbe3266a68bf9bd66f3b43a40d4243f4fcd"
+    }
+  ]
+}

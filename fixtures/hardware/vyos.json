@@ -61,23 +61,5 @@
     "native": "set vpp settings interface eth2 num-rx-queues 2\nset vpp settings interface eth2 num-tx-queues 2\nset vpp settings interface eth2 num-rx-desc 1024\nset vpp settings interface eth2 num-tx-desc 1024",
     "scope": "VyOS rolling 1.5.x VPP dataplane on a validated DPDK NIC, for example Intel E810 PCI ID 8086:1592",
     "verification": "On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host."
-  },
-  {
-    "id": "vyos-hw-cellular-wwan-dhcp",
-    "feature": "Cellular",
-    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wwan.html",
-    "assumption": "Requires a supported QMI cellular modem, working SIM, antenna and carrier service. Replace the synthetic APN with the carrier-provided APN. No SIM PIN or subscriber credential is included.",
-    "native": "set interfaces wwan wwan0 apn 'lab.example'\nset interfaces wwan wwan0 address 'dhcp'",
-    "scope": "VyOS rolling 1.5.x on a supported WWAN modem, such as the documented Sierra Wireless MC7710, with an active lab SIM and carrier profile.",
-    "verification": "show interfaces wwan wwan0 and show interfaces wwan wwan0 summary report DHCP address, modem identity and connected state. Use show interfaces wwan wwan0 signal to inspect signal. Redact device identifiers from shared output."
-  },
-  {
-    "id": "vyos-hw-wifi-access-point-wpa2",
-    "feature": "Wi-Fi",
-    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/wireless.html",
-    "assumption": "AP operation depends on a wireless chipset/driver that supports AP mode, regulatory country/channel availability and installed firmware. The password is a conspicuous lab placeholder, not a usable secret. Provision a private replacement before commit.",
-    "native": "set system wireless country-code 'us'\nset interfaces wireless wlan0 address '192.0.2.1/24'\nset interfaces wireless wlan0 type access-point\nset interfaces wireless wlan0 channel 1\nset interfaces wireless wlan0 mode n\nset interfaces wireless wlan0 ssid 'ROSETTA-LAB-AP'\nset interfaces wireless wlan0 security wpa mode wpa2\nset interfaces wireless wlan0 security wpa cipher CCMP\nset interfaces wireless wlan0 security wpa password 'LAB_ONLY_REPLACE_BEFORE_COMMIT'",
-    "scope": "VyOS rolling 1.5.x with a physical AP-capable WLAN adapter and a locally permitted 2.4 GHz channel. This fixture leaves DHCP service and bridging to a separate lab configuration.",
-    "verification": "show interfaces wireless wlan0 brief reports wlan0 state and address. Verify the SSID and WPA2 association from a controlled client, then confirm client traffic only through the intended lab bridge or DHCP service."
   }
 ]

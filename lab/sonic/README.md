@@ -137,3 +137,14 @@ All four [profile and port comparisons](macsec/) passed using disposable
 fields created in the guest. These checks are separate from the 202 general
 database comparisons. The original placeholder fixtures remain excluded.
 No MKA daemon or forwarding plane was tested.
+
+## Flexible counter settings
+
+On an idle lab host with the verified image loaded, run one campaign and wait for its exit before exporting. Use a fresh local directory for comparison with the [checked-in observations](../../fixtures/captures/sonic/campaigns/sonic-flex-30/).
+
+```sh
+bash lab/sonic/run.sh campaign lab/sonic/campaign-flex-30.json
+bash lab/sonic/run.sh export-campaign lab/sonic/campaign-flex-30.json .lab-cache/flex-comparison
+```
+
+All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/sonic-flex.md) distinguish CONFIG_DB storage from polling and ASIC support.

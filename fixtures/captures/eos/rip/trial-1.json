@@ -1,0 +1,195 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-rip-peer-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "rip-peer-link",
+      "expected_readback": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 2
+        },
+        {
+          "index": 2,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "no shutdown",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "rip-peer-local",
+      "expected_readback": [
+        "interface Loopback101",
+        "   ip address 198.51.100.1/32"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Loopback101",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip address 198.51.100.1/32",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Loopback101",
+        "   ip address 198.51.100.1/32"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "rip-peer-process",
+      "expected_readback": [
+        "router rip",
+        "   network 192.0.2.100/30",
+        "   network 198.51.100.1/32",
+        "   timers 10 45 65",
+        "   no shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "network 192.0.2.100/30",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "network 198.51.100.1/32",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "timers 10 45 65",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "no shutdown",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router rip",
+        "   timers 10 45 65",
+        "   network 192.0.2.100/30",
+        "   network 198.51.100.1/32",
+        "   no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T00:04:51.455191+00:00"
+}

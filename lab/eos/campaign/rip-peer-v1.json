@@ -1,0 +1,113 @@
+{
+  "case_set_id": "eos-rip-peer-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.10",
+    "198.51.100.",
+    "203.0.113.",
+    "router rip",
+    "Loopback101"
+  ],
+  "cases": [
+    {
+      "id": "rip-peer-link",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Use Ethernet1 for an isolated peer on the 192.0.2.100/30 transit network.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30"
+      ]
+    },
+    {
+      "id": "rip-peer-local",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Originate a single synthetic connected loopback host route.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Loopback101",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.1/32",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Loopback101",
+        "   ip address 198.51.100.1/32"
+      ]
+    },
+    {
+      "id": "rip-peer-process",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Test global IPv4 RIP on the private Ethernet and loopback subnets. Timer settings apply only to this disposable guest.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "network 192.0.2.100/30",
+          "mode": "rip"
+        },
+        {
+          "command": "network 198.51.100.1/32",
+          "mode": "rip"
+        },
+        {
+          "command": "timers 10 45 65",
+          "mode": "rip"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   network 192.0.2.100/30",
+        "   network 198.51.100.1/32",
+        "   timers 10 45 65",
+        "   no shutdown"
+      ]
+    }
+  ]
+}

@@ -47,10 +47,6 @@ Loopback|interface/loopback interfaces/loopback loopback-interface loopback-inte
 QinQ and EVC|qinq second-dot1q second-dot1q-id dot1ad vif-s service-instance
 Port aggregation|portchannel port-channel portchannel-member bonding bundle-ether aggregation/config
 LACP|lacp lacp-mode lacp-system-priority lacp-rate
-PAgP|pagp
-Serial and WAN|interface/serial serial-interface frame-relay
-Cellular|cellular wwan cellular-controller
-Wi-Fi|wireless wifi wlan
 VLAN database|vlan/vlan-list vlans/vlan vlan/vlan-id vlan/vlan-list/vlanid vlan/vlan-list/alias vlan/vlan-config system/bd/bd/bd-list/id
 Access VLAN|access-vlan switchport/access/vlan physif-list/accessvlan
 Trunk VLANs|trunk-vlans trunk-allowed-vlans allowed-vlans trunk-vlan switchport/trunk/allowed switchport/trunk/native physif-list/trunkvlans
@@ -156,7 +152,6 @@ Remote access|webvpn openconnect
 WireGuard|wireguard
 OpenVPN and SSTP|openvpn sstp
 TrustSec|cts trustsec
-PPPoE and subscribers|pppoe pppoe-server
 BNG and service policies|bng subscriber-policy ipoe-server
 Classification|class-map classifiers/classifier
 Policing|police policer
@@ -178,3 +173,5 @@ Administrative state|physif-list/adminst interface/gigabitethernet/shutdown ethe
 IPv4 addressing|gigabitethernet/ip/address interface/ipv4/addresses ipv4/addresses/address/config/ip ipv4-addresses/ipv4-address
 IPv6 addressing|gigabitethernet/ipv6/address interface/ipv6/addresses ipv6/addresses/address/config/ip ipv6-addresses/ipv6-address
 NX-OS feature activation|system/fm/bgp system/fm/ospf system/fm/lacp
+SONiC counter polling|sonic-flex-counter/flex-counter-table
+Ethernet WAN|gigabitethernet/ip/address physif-list/mtu interface/encapsulation/dot1q interface/ipv4/addresses subinterfaces/subinterface vlan-sub-interface ethernet/{key}/vif/{key}/address

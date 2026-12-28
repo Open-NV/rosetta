@@ -1,0 +1,42 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-wan-6",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-wan-routed-physical-31",
+      "status": "passed",
+      "input_sha256": "1471107c4d38ab07c57328f32161088ba1ee0521073340780b52d4d5804a172f"
+    },
+    {
+      "case_id": "sonic-wan-dot1q-subinterface-31",
+      "status": "passed",
+      "input_sha256": "137f8acfba9f413d355800dad212c5d888bb9c5a378afd609e00eb3805af5b09"
+    },
+    {
+      "case_id": "sonic-wan-tagged-down",
+      "status": "passed",
+      "input_sha256": "6865f5ebaeb2f02efbf5f647b4d49776838e26173c7e97daf6842fcf0eadb532"
+    },
+    {
+      "case_id": "sonic-wan-tagged-v6",
+      "status": "passed",
+      "input_sha256": "164581aa8a3cabfdae9b1f4a6e5a15287ca061179ca1ca9edce59b336edd33cb"
+    },
+    {
+      "case_id": "sonic-wan-tagged-partner",
+      "status": "passed",
+      "input_sha256": "484511b3d8768ef5ef5093e3f1445e3327fbc415c65153581d0bce467bb4661c"
+    },
+    {
+      "case_id": "sonic-wan-bundle-partner",
+      "status": "passed",
+      "input_sha256": "03fc43e609a3ca6141ed9bf75ced3b8df9cbab921c2a7514a1d15ec3d90226a5"
+    }
+  ]
+}

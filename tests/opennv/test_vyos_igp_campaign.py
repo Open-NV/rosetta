@@ -14,33 +14,44 @@ from opennv_rosetta.vyos_paths import require_valid
 
 ROOT = Path(__file__).parents[2]
 FIXTURE = ROOT / "fixtures/captures/vyos/igp"
+MULTICAST_FIXTURE = ROOT / "fixtures/captures/vyos/multicast"
+FIXTURES = {
+    "igp": FIXTURE,
+    "multicast": MULTICAST_FIXTURE,
+    "discovery": MULTICAST_FIXTURE.parent / "discovery",
+    "wan": MULTICAST_FIXTURE.parent / "wan",
+}
+COUNTS = {"igp": 21, "multicast": 21, "discovery": 11, "wan": 11}
 SANITIZER = ROOT / "lab/vyos/sanitize-config-capture.py"
 RUNNER = ROOT / "lab/vyos/run-vyos-config.exp"
 
 
-def _candidate() -> str:
-    return (FIXTURE / "candidate.set").read_text(encoding="utf-8")
+def _candidate(phase: str = "igp") -> str:
+    return (FIXTURES[phase] / "candidate.set").read_text(encoding="utf-8")
 
 
-def _readback(lines: list[str], *, version: str = "VyOS 2026.12.24-0014-rolling") -> str:
+def _readback(
+    lines: list[str], phase: str = "igp", *, version: str = "VyOS 2026.12.24-0014-rolling"
+) -> str:
+    tag = phase.upper()
     return "\n".join(
         [
-            "ROSETTA_IGP_INITIAL_START",
+            f"ROSETTA_{tag}_INITIAL_START",
             "show configuration commands",
-            "ROSETTA_IGP_INITIAL_END",
+            f"ROSETTA_{tag}_INITIAL_END",
             f"Version: {version}",
-            "ROSETTA_IGP_READBACK_START",
+            f"ROSETTA_{tag}_READBACK_START",
             "show configuration commands",
             *lines,
-            "ROSETTA_IGP_READBACK_END",
+            f"ROSETTA_{tag}_READBACK_END",
             "",
         ]
     )
 
 
-def _sanitize(scratch: Path, capture: Path) -> subprocess.CompletedProcess[str]:
+def _sanitize(scratch: Path, capture: Path, phase: str = "igp") -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SANITIZER), str(scratch), str(capture), "igp"],
+        [sys.executable, str(SANITIZER), str(scratch), str(capture), phase],
         capture_output=True,
         text=True,
         timeout=5,
@@ -73,22 +84,47 @@ def test_igp_candidate_has_typed_roundtrip_and_pinned_paths():
     assert all(row["profile-name"] == "LAB-FAST" for row in peers.values())
 
 
-def test_igp_sanitizer_accepts_complete_scoped_readback(tmp_path):
+def test_multicast_candidate_has_typed_roundtrip_and_pinned_paths():
+    candidate = _candidate("multicast")
+    assert len(require_valid(candidate).commands) == COUNTS["multicast"]
+    assert all(line.startswith("set ") and line.isprintable() for line in candidate.splitlines())
+    assert not any(
+        token in candidate.lower() for token in ("password", "secret", "key ", "delete ", "run ")
+    )
+    model = parse("vyos", candidate)
+    assert parse("vyos", translate("vyos", model)) == model
+
+
+@pytest.mark.parametrize("phase", list(FIXTURES))
+def test_sanitizer_accepts_complete_scoped_readback(tmp_path, phase):
     scratch, capture = tmp_path / "scratch", tmp_path / "capture"
     scratch.mkdir()
-    candidate = _candidate()
-    (scratch / "igp.set").write_text(candidate, encoding="utf-8")
-    (scratch / "igp.raw.txt").write_text(_readback(candidate.splitlines()), encoding="utf-8")
+    candidate = _candidate(phase)
+    (scratch / f"{phase}.set").write_text(candidate, encoding="utf-8")
+    (scratch / f"{phase}.raw.txt").write_text(
+        _readback(candidate.splitlines(), phase), encoding="utf-8"
+    )
 
-    result = _sanitize(scratch, capture)
+    result = _sanitize(scratch, capture, phase)
     assert result.returncode == 0, result.stderr
-    assert not (scratch / "igp.raw.txt").exists()
+    assert not (scratch / f"{phase}.raw.txt").exists()
     assert (capture / "running-readback.set").read_text(encoding="utf-8") == candidate
     provenance = json.loads((capture / "provenance.json").read_text(encoding="utf-8"))
-    assert provenance["phase"] == "igp"
-    assert provenance["readback_statement_count"] == 21
-    assert provenance["bfd_session_state_asserted"] is False
-    assert provenance["isis_adjacency_state_asserted"] is False
+    assert provenance["phase"] == phase
+    assert provenance["readback_statement_count"] == COUNTS[phase]
+    if phase == "igp":
+        assert provenance["bfd_session_state_asserted"] is False
+        assert provenance["isis_adjacency_state_asserted"] is False
+    elif phase == "wan":
+        assert not provenance["route_exchange_asserted"]
+        assert not provenance["tag_forwarding_asserted"]
+    elif phase == "discovery":
+        assert not provenance["cdp_exchange_asserted"]
+        assert not provenance["pvlan_isolation_asserted"]
+        assert not provenance["pim_adjacency_asserted"]
+    else:
+        assert provenance["multicast_forwarding_asserted"] is False
+        assert provenance["rip_adjacency_asserted"] is False
 
 
 @pytest.mark.parametrize(
@@ -102,29 +138,30 @@ def test_igp_sanitizer_accepts_complete_scoped_readback(tmp_path):
         "bad-marker",
     ],
 )
-def test_igp_sanitizer_fails_closed(tmp_path, mutation):
+@pytest.mark.parametrize("phase", list(FIXTURES))
+def test_sanitizer_fails_closed(tmp_path, mutation, phase):
     scratch, capture = tmp_path / "scratch", tmp_path / "capture"
     scratch.mkdir()
-    candidate = _candidate()
+    candidate = _candidate(phase)
     expected = candidate.splitlines()
-    source = _readback(expected)
+    source = _readback(expected, phase)
     if mutation == "missing":
-        source = _readback(expected[:-1])
+        source = _readback(expected[:-1], phase)
     elif mutation == "duplicate":
-        source = _readback(expected + [expected[-1]])
+        source = _readback(expected + [expected[-1]], phase)
     elif mutation == "unexpected-protocol":
-        source = _readback(expected + ["set protocols isis log-adjacency-changes"])
+        source = _readback(expected + ["set protocols isis log-adjacency-changes"], phase)
     elif mutation == "unexpected-interface":
-        source = _readback(expected + ["set interfaces ethernet eth0 mtu 1400"])
+        source = _readback(expected + ["set interfaces ethernet eth0 mtu 1400"], phase)
     elif mutation == "wrong-version":
-        source = _readback(expected, version="VyOS 2026.12.23-0014-rolling")
+        source = _readback(expected, phase, version="VyOS 2026.12.23-0014-rolling")
     else:
-        source = source.replace("ROSETTA_IGP_READBACK_END", "BAD_END")
-    (scratch / "igp.set").write_text(candidate, encoding="utf-8")
-    raw = scratch / "igp.raw.txt"
+        source = source.replace(f"ROSETTA_{phase.upper()}_READBACK_END", "BAD_END")
+    (scratch / f"{phase}.set").write_text(candidate, encoding="utf-8")
+    raw = scratch / f"{phase}.raw.txt"
     raw.write_text(source, encoding="utf-8")
 
-    result = _sanitize(scratch, capture)
+    result = _sanitize(scratch, capture, phase)
     assert result.returncode != 0
     assert not capture.exists()
     assert raw.exists()
@@ -138,7 +175,8 @@ def prompt(label):
     print(label, end="", flush=True)
     return input()
 
-case = os.environ["VYOS_IGP_CASE"]
+case = os.environ["VYOS_CAMPAIGN_CASE"]
+phase = os.environ["VYOS_CAMPAIGN_PHASE"]
 assert prompt("VYOS login: ") == "vyos"
 assert prompt("Password: ") == "DO_NOT_EXPORT"
 op, cfg = "vyos@unit:~$ ", "vyos@unit# "
@@ -149,7 +187,8 @@ assert prompt(op) == "configure"
 candidate = [line for line in open(os.environ["VYOS_CANDIDATE"], encoding="utf-8").read().splitlines() if line]
 for line in candidate:
     assert prompt(cfg) == line
-    if case == "reject-command" and line.startswith("set protocols bfd profile"):
+    reject_prefix = {"igp":"set protocols bfd profile","multicast":"set protocols pim ","discovery":"set protocols pim6 ","wan":"set protocols ripng "}[phase]
+    if case == "reject-command" and line.startswith(reject_prefix):
         print("Invalid command")
         raise SystemExit(8)
 assert prompt(cfg) == "commit"
@@ -173,22 +212,24 @@ assert prompt(op) == "sudo poweroff"
 
 
 @pytest.mark.skipif(not shutil.which("expect"), reason="requires Tcl Expect")
+@pytest.mark.parametrize("phase", list(FIXTURES))
 @pytest.mark.parametrize(
     "case", ["success", "reject-command", "reject-commit", "missing", "duplicate", "unexpected"]
 )
-def test_igp_expect_runner_and_sanitizer(tmp_path, case):
+def test_expect_runner_and_sanitizer(tmp_path, case, phase):
     fake = tmp_path / "qemu-system-x86_64"
     fake.write_text(FAKE_CONSOLE, encoding="utf-8")
     fake.chmod(0o700)
     (tmp_path / "vyos-password").write_text("DO_NOT_EXPORT", encoding="utf-8")
-    shutil.copyfile(FIXTURE / "candidate.set", tmp_path / "igp.set")
+    shutil.copyfile(FIXTURES[phase] / "candidate.set", tmp_path / f"{phase}.set")
     result = subprocess.run(
-        ["expect", "-f", str(RUNNER), "unused.iso", str(tmp_path), "igp"],
+        ["expect", "-f", str(RUNNER), "unused.iso", str(tmp_path), phase],
         env={
             **os.environ,
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
-            "VYOS_CANDIDATE": str(FIXTURE / "candidate.set"),
-            "VYOS_IGP_CASE": case,
+            "VYOS_CANDIDATE": str(FIXTURES[phase] / "candidate.set"),
+            "VYOS_CAMPAIGN_CASE": case,
+            "VYOS_CAMPAIGN_PHASE": phase,
         },
         capture_output=True,
         text=True,
@@ -197,25 +238,28 @@ def test_igp_expect_runner_and_sanitizer(tmp_path, case):
     assert "DO_NOT_EXPORT" not in result.stdout + result.stderr
     assert result.returncode == int(case in {"reject-command", "reject-commit"})
     capture = tmp_path / "capture"
-    sanitized = _sanitize(tmp_path, capture)
+    sanitized = _sanitize(tmp_path, capture, phase)
     passed = case == "success"
     assert sanitized.returncode == int(not passed)
-    assert (tmp_path / "igp.raw.txt").exists() != passed
+    assert (tmp_path / f"{phase}.raw.txt").exists() != passed
     if passed:
-        assert (capture / "running-readback.set").read_text(encoding="utf-8") == _candidate()
+        assert (capture / "running-readback.set").read_text(encoding="utf-8") == _candidate(phase)
         provenance = json.loads((capture / "provenance.json").read_text(encoding="utf-8"))
-        assert provenance["readback_statement_count"] == 21
+        assert provenance["phase"] == phase
+        assert provenance["readback_statement_count"] == COUNTS[phase]
     else:
         assert not capture.exists()
 
 
+@pytest.mark.parametrize("phase", list(FIXTURES))
 @pytest.mark.parametrize(
     "condition", ["boot-conflict", "identity-change", "malformed-initial", "nested-whitespace"]
 )
-def test_igp_initial_and_final_scope(tmp_path, condition):
+def test_initial_and_final_scope(tmp_path, condition, phase):
     scratch, capture = tmp_path / "scratch", tmp_path / "capture"
     scratch.mkdir()
-    lines = _candidate().splitlines()
+    candidate = _candidate(phase)
+    lines = candidate.splitlines()
     initial = ""
     if condition == "boot-conflict":
         initial = lines[0]
@@ -224,20 +268,20 @@ def test_igp_initial_and_final_scope(tmp_path, condition):
         lines.append("set interfaces ethernet eth0 hw-id 02:00:00:00:00:43")
     if condition == "nested-whitespace":
         lines.append("set   protocols   isis log-adjacency-changes")
-    source = _readback(lines).replace(
-        "ROSETTA_IGP_INITIAL_END", initial + "\nROSETTA_IGP_INITIAL_END"
+    source = _readback(lines, phase).replace(
+        f"ROSETTA_{phase.upper()}_INITIAL_END", initial + f"\nROSETTA_{phase.upper()}_INITIAL_END"
     )
     if condition == "malformed-initial":
-        source = source.replace("ROSETTA_IGP_INITIAL_START", "")
-    (scratch / "igp.set").write_text(_candidate())
-    (scratch / "igp.raw.txt").write_text(source)
-    assert _sanitize(scratch, capture).returncode != 0
+        source = source.replace(f"ROSETTA_{phase.upper()}_INITIAL_START", "")
+    (scratch / f"{phase}.set").write_text(candidate)
+    (scratch / f"{phase}.raw.txt").write_text(source)
+    assert _sanitize(scratch, capture, phase).returncode != 0
     assert not capture.exists()
 
 
 def test_shell_forwards_igp_to_the_configuration_runner():
     shell = (ROOT / "lab/vyos/run-container.sh").read_text()
-    assert "policy|ospfv3|bgpcontrols|igp)" in shell
+    assert "policy|ospfv3|bgpcontrols|igp|multicast|discovery|wan)" in shell
     assert 'run-vyos-config.exp "$iso" /scratch "$1"' in shell
 
 
@@ -282,3 +326,23 @@ def test_verified_igp_capture_replays_and_rejects_semantic_drift():
     for current, altered in [("receive '300'", "receive '500'"), ("metric '100'", "metric '101'")]:
         drift = check_device("vyos", _candidate(), readback=readback.replace(current, altered))
         assert not drift.passed_offline_checks and drift.comparison == "different"
+
+
+@pytest.mark.parametrize("initial_count,final_count", [(1, 1), (0, 1), (1, 0), (1, 2), (2, 1)])
+def test_bare_loopback_must_be_unchanged_before_exclusion(tmp_path, initial_count, final_count):
+    phase = "multicast"
+    capture = tmp_path / "sanitized"
+    candidate = _candidate(phase)
+    bare = "set interfaces loopback lo"
+    lines = candidate.splitlines() + [bare] * final_count
+    marker = "ROSETTA_MULTICAST_INITIAL_END"
+    source = _readback(lines, phase).replace(marker, (bare + "\n") * initial_count + marker)
+    (tmp_path / "multicast.set").write_text(candidate)
+    (tmp_path / "multicast.raw.txt").write_text(source)
+    result = _sanitize(tmp_path, capture, phase)
+    if initial_count == final_count == 1:
+        assert result.returncode == 0
+        assert (capture / "running-readback.set").read_text() == candidate
+    else:
+        assert result.returncode != 0
+        assert not capture.exists()

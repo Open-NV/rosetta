@@ -35,18 +35,6 @@
     "syntax_sha256": "cf0a9f49ef00bbaa32011099bbaab516ba5027a3202cfa1c1ba2e4c8a7ef0f49",
     "typed": null
   },
-  "vyos-hw-cellular-wwan-dhcp": {
-    "native_sha256": "794ecfb3fc57ff966103b942f7d0ad166ca9cb6eaa6dbcca93f7edb2f07c4b95",
-    "statements": 2,
-    "syntax_sha256": "804d54f615cff2fbcbd9d17325ddf200aa58e2d3e1266ba5924616d5a8f311d0",
-    "typed": null
-  },
-  "vyos-hw-wifi-access-point-wpa2": {
-    "native_sha256": "121706ffd8b53001b977821aa637aee0d33f0c9152ecc95073c7556a9b9e76e7",
-    "statements": 9,
-    "syntax_sha256": "aff1d9e02cdb4aa49382da3b3545c28362f79424d1c8fee1e082041374bf65b1",
-    "typed": null
-  },
   "vyos-vpp-dpdk-queue-resources": {
     "native_sha256": "d84433db76b5ad0196730ba7ac104cd63aa0646230effd3fff831c7ce15e9ba6",
     "statements": 4,

@@ -143,8 +143,8 @@
     "id": "iosxe-sdwan-transport-tunnel-interface",
     "feature": "sdwan-transport",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
-    "assumption": "The loopback acts as a transport tunnel source bound to a separate physical WAN interface. The system and underlay must already exist.",
-    "native": "sdwan\n interface Loopback4\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n   bind GigabitEthernet4\n"
+    "assumption": "The transport loopback is bound to a GigabitEthernet WAN handoff. Check the interface, transport color and Manager preview on the intended cEdge release.",
+    "native": "sdwan\n interface Loopback4\n  tunnel-interface\n   encapsulation ipsec\n   color metro-ethernet\n   bind GigabitEthernet4\n"
   },
   {
     "id": "iosxe-sdwan-sdwan-allow-service",
@@ -451,7 +451,7 @@
     "id": "iosxe-sdwan-rip-v2-service-network",
     "feature": "rip",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-rip-commands.html",
-    "assumption": "The qualified guide lists router rip as introduced in IOS XE Catalyst SD-WAN 17.7.1a. This is legacy IPv4 RIPv2 in service VPN 10. verify support on the target release and routing policy before enabling.",
+    "assumption": "The qualified guide lists router rip as introduced in IOS XE Catalyst SD-WAN 17.7.1a. This example uses IPv4 RIPv2 in service VPN 10. Verify support on the target release and routing policy before enabling.",
     "native": "router rip\n version 2\n address-family ipv4 vrf 10\n  network 198.51.100.0\n"
   },
   {
@@ -481,27 +481,6 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
     "assumption": "Cisco qualifies group tacacs+ and local login methods for SD-WAN AAA in 17.12.1a. exec accounting is documented. Assumes AAA and TACACS+ endpoints/secrets are provisioned outside this sample. local fallback requires existing local accounts.",
     "native": "aaa authentication login default group tacacs+ local\naaa accounting exec default start-stop group tacacs+\n"
-  },
-  {
-    "id": "iosxe-sdwan-wifi-wlan-enterprise-profile",
-    "feature": "wifi",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html",
-    "assumption": "WLAN profile commands are qualified for Cisco vManage templates from IOS XE Catalyst SD-WAN 17.6.1a. Requires a wireless-capable ISR/controller configuration and separately provisioned enterprise RADIUS. the fragment contains no SSID password or account.",
-    "native": "wlan-profile LAB-CORP\n ssid LAB-CORP\n data-security wpa2-enterprise\n qos-type silver\n"
-  },
-  {
-    "id": "iosxe-sdwan-wifi-management-interface",
-    "feature": "wifi",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-wireless-commands.html",
-    "assumption": "The wireless-lan mgmt command is documented in the qualified guide for wireless-capable Cisco 1000 Series ISRs. The address is a documentation-range lab value. verify platform model, management subnet and regulatory profile.",
-    "native": "wireless-lan mgmt ip address 192.0.2.40 255.255.255.0 default-gateway 192.0.2.1\n"
-  },
-  {
-    "id": "iosxe-sdwan-serial-frame-relay-lmi-dlci",
-    "feature": "serial",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html",
-    "assumption": "Cisco qualifies serial Frame Relay LMI and DLCI commands for SD-WAN Manager templates from 17.3.1a. Requires a serial-capable NIM and matching Frame Relay switch/LMI/DLCI. verify hardware and carrier support.",
-    "native": "interface Serial 0/1/0\n encapsulation frame-relay\n frame-relay lmi-type ansi\n frame-relay interface-dlci 301\n"
   },
   {
     "id": "iosxe-sdwan-evc-name",
@@ -590,8 +569,8 @@
   {
     "id": "iosxe-sdwan-dot1q-cos",
     "feature": "marking-and-trust",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html#GUID-BF65C688-1D29-4B87-B8EF-8FF5C7F53918__GUID-F4B83E17-C13A-48AE-BCCE-AD3597C25D41",
-    "assumption": "The class must exist and egress must carry a tagged frame. Verify actual CoS preservation at the peer.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide.pdf#page=683",
+    "assumption": "Qualified set cos action only. Verify the policy class exists, tagged egress, Manager preview and preservation of CoS at the peer on the selected cEdge release.",
     "native": "policy-map LAB-MARK\n class LAB-VOICE\n  set cos 5\n"
   },
   {
@@ -978,5 +957,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html",
     "assumption": "Explicit redistribution in OMP address-family mode. Verify eligible routes and control policy on a managed cEdge before advertising. Protocol operation and controller delivery require separate tests.",
     "native": "sdwan\n omp\n  address-family ipv4\n   advertise ospf external\n"
+  },
+  {
+    "id": "iosxe-sdwan-ethernet-wan-cedge-transport",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN Release 17.x cEdge only. This uses the explicitly documented sdwan tunnel-interface hierarchy on physical GigabitEthernet1 to declare an Ethernet WAN transport TLOC with biz-internet color and IPsec encapsulation. It omits the separate physical underlay IP assignment, which must be configured using the platform-supported VPN 0 interface method. This does not apply to autonomous IOS XE or vEdge. Verify model, VPN 0, transport reachability, and manager compatibility.",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   color biz-internet\n   encapsulation ipsec\n"
   }
 ]

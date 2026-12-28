@@ -1,0 +1,187 @@
+{
+  "case_set_id": "eos-services-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router rip",
+    "192.0.2.0/24",
+    "192.0.2.10",
+    "idle-timeout 30",
+    "qos trust dscp",
+    "shape rate 5000000"
+  ],
+  "cases": [
+    {
+      "id": "services-rip",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Try explicitly enabling RIP on an isolated router with no matching interface.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rip"
+        },
+        {
+          "command": "network 192.0.2.0/24",
+          "mode": "rip"
+        },
+        {
+          "command": "timers 60 90 150",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "router rip",
+        "   no shutdown",
+        "   network 192.0.2.0/24",
+        "   timers 60 90 150"
+      ]
+    },
+    {
+      "id": "services-rip-passive",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Check whether the unverified passive-interface form is accepted in RIP configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "passive-interface default",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "router rip",
+        "   passive-interface default"
+      ]
+    },
+    {
+      "id": "services-qos-trust",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Check retention of the DSCP trust directive. Queue behavior requires hardware.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "qos trust dscp",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   qos trust dscp"
+      ]
+    },
+    {
+      "id": "services-qos-shape",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Check configured shaping rate alone. Traffic enforcement requires hardware.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "shape rate 5000000",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   shape rate 5000000"
+      ]
+    },
+    {
+      "id": "services-console",
+      "source": "https://www.arista.com/en/um-eos/eos-connection-management",
+      "assumption": "Set only a finite idle timeout on a disposable console.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management console",
+          "mode": "management-console"
+        },
+        {
+          "command": "idle-timeout 30",
+          "mode": "management-console"
+        }
+      ],
+      "expected": [
+        "management console",
+        "   idle-timeout 30"
+      ]
+    },
+    {
+      "id": "services-ssh",
+      "source": "https://www.arista.com/en/um-eos/eos-connection-management",
+      "assumption": "Set only a finite idle timeout on a guest with no external network.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "management ssh",
+          "mode": "management-ssh"
+        },
+        {
+          "command": "idle-timeout 30",
+          "mode": "management-ssh"
+        }
+      ],
+      "expected": [
+        "management ssh",
+        "   idle-timeout 30"
+      ]
+    },
+    {
+      "id": "services-pim-legacy",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Probe older flat RP syntax. A hierarchical replacement requires its own fixture.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip pim rp-address 192.0.2.10 239.1.0.0/16",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "ip pim rp-address 192.0.2.10 239.1.0.0/16"
+      ]
+    }
+  ]
+}

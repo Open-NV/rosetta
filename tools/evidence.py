@@ -13,6 +13,11 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "rip": "RIP and RIPng",
+    "pim": "PIM",
+    "listener": "IGMP and MLD",
+    "snoop": "Snooping",
+    "console": "Console and VTY",
     "hsrp": "FHRP HSRP",
     "glbp": "FHRP GLBP",
     "vrrp": "FHRP VRRP",

@@ -319,6 +319,20 @@ CASES: list[dict[str, Any]] = [
 
 MODES = {
     "exec": r"#",
+    "qos-acl": r"\(config-acl-LAB-QOS-ACL\)#",
+    "qos-map": r"\(config-cmap-qos-LAB-CLASS\)#",
+    "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
+    "qos-class": r"\(config-pmap-c-quality-of-service-LAB-POLICY-LAB-CLASS\)#",
+    "rip-partner": r"\(config-router-rip(?:-router-rip)?-vrf-PARTNER\)#",
+    "rip": r"\(config-router-rip\)#",
+    "management-console": r"\(config-mgmt-console\)#",
+    "management-ssh": r"\(config-mgmt-ssh\)#",
+    "multicast": r"\(config-router-multicast\)#",
+    "multicast-v4": r"\(config-router-multicast-ipv4\)#",
+    "pim": r"\(config-router-pim-sparse\)#",
+    "pim-v4": r"\(config-router-pim-sparse-ipv4\)#",
+    "msdp": r"\(config-router-msdp\)#",
+    "msdp-peer": r"\(config-router-msdp-peer-192\.0\.2\.20\)#",
     "global": r"\(config\)#",
     "interface": r"\(config-if-[^)]*\)#",
     "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
@@ -412,6 +426,16 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         return DEFAULT_CASE_SET_ID, CASES, ()
     if case_set_id == "eos-routing-native-v1":
         manifest_path = ROUTING_CASE_SET_PATH
+    elif case_set_id == "eos-rip-peer-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
+    elif case_set_id == "eos-wan-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("wan-v1.json")
+    elif case_set_id == "eos-compat-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("compat-v1.json")
+    elif case_set_id == "eos-services-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("services-v1.json")
+    elif case_set_id == "eos-multicast-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("multicast-v1.json")
     elif case_set_id == "eos-switch-targets-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("switch-targets-v1.json")
     elif case_set_id == "eos-l2-services-v1":
@@ -504,7 +528,37 @@ def expected_scopes(expected: list[str]) -> list[tuple[str | None, str]]:
     return result
 
 
+def _scoped_lines(lines):
+    """Retain full indentation ancestry, including unrecognized intervening headers."""
+    stack = []
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        depth = len(raw.expandtabs()) - len(raw.expandtabs().lstrip())
+        while stack and stack[-1][0] >= depth:
+            stack.pop()
+        if line.startswith("!"):
+            continue
+        stack.append((depth, line))
+        yield tuple(command for _, command in stack), raw
+
+
 def filter_readback(config: str, expected: list[str]) -> tuple[list[str], list[str]]:
+    if any(line.startswith(" ") for line in expected):
+        scoped = dict(_scoped_lines(expected))
+        if len(scoped) != len(expected):
+            raise ValueError("Expected individually scoped lines")
+        actual = []
+        seen = set()
+        for path, _ in _scoped_lines(config.splitlines()):
+            if path in seen:
+                raise CampaignError("Ambiguous scoped readback")
+            if path in scoped:
+                seen.add(path)
+                actual.append(scoped.pop(path))
+        return actual, list(scoped.values())
+
     allowed = expected_scopes(expected)
     present: set[tuple[str | None, str]] = set()
     actual: list[str] = []
@@ -728,7 +782,15 @@ def run_campaign(
         # EOS can coalesce snooping VLAN selections across cases. Match
         # each target immediately after its own CLI session and discard
         # the rest of the response before moving to the next case.
-        per_case = case_set_id in {"eos-l2-services-v1", "eos-switch-targets-v1"}
+        per_case = case_set_id in {
+            "eos-multicast-v1",
+            "eos-services-v1",
+            "eos-compat-v1",
+            "eos-wan-v1",
+            "eos-rip-peer-v1",
+            "eos-l2-services-v1",
+            "eos-switch-targets-v1",
+        }
         for case in cases:
             result = new_case_report(case)
             results.append(result)

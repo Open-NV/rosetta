@@ -18,6 +18,196 @@ PORTS = {
 }
 
 
+def rip_vectors(platform, port, case):
+    # Pin expected policy directions independently of the vendor CLI renderer.
+    if platform in {"ios", "iosxe"}:
+        for directions in (["in"], ["out"], ["in", "out"]):
+            link = {"name": port}
+            commands = ["router rip", " version 2"]
+            for direction in directions:
+                label = "PARTNER-" + direction.upper()
+                link["distribute-list-" + direction] = label
+                commands.append(f" distribute-list prefix {label} {direction} {port}")
+            process = {
+                "id": "default",
+                "family": "ipv4",
+                "syntax": "classic",
+                "vrf": "default",
+                "version": 2,
+                "rip-interface": [link],
+            }
+            yield case(
+                "rip-extranet-" + "-".join(directions),
+                "\n".join(commands),
+                rip={"profile": platform, "rip-process": [process]},
+            )
+    if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        process = {
+            "id": "PARTNER",
+            "family": "ipv6",
+            "syntax": "ripng",
+            "vrf": "default",
+            "rip-interface": [{"name": port, "enabled": True}],
+        }
+        yield case(
+            "rip-ipv6-partner",
+            f"ipv6 router rip PARTNER\ninterface {port}\n ipv6 rip PARTNER enable",
+            interfaces={"interface": [{"name": port, "config": {"name": port}}]},
+            rip={"profile": platform, "rip-process": [process]},
+        )
+    if platform == "eos":
+        for vrf in ("default", "PARTNER", "PARTNER-B"):
+            header = "router rip" if vrf == "default" else f"router rip vrf {vrf}"
+            process = {
+                "id": "default",
+                "family": "ipv4",
+                "syntax": "eos",
+                "vrf": vrf,
+                "enabled": True,
+                "rip-network": [{"address": "198.51.100.0/31"}],
+            }
+            yield case(
+                "rip-wan-" + vrf.lower(),
+                header + "\n   no shutdown\n   network 198.51.100.0/31",
+                rip={"profile": platform, "rip-process": [process]},
+            )
+    if platform == "vyos":
+        for family, protocol in (("ipv4", "rip"), ("ipv6", "ripng")):
+            process = {
+                "id": "default",
+                "family": family,
+                "syntax": "set",
+                "vrf": "default",
+                "timeout": 205,
+                "garbage-collection": 135,
+            }
+            yield case(
+                "rip-timers-" + family,
+                f"set protocols {protocol} timers timeout 205\nset protocols {protocol} timers garbage-collection 135",
+                rip={"profile": platform, "rip-process": [process]},
+            )
+
+
+def extension_vectors(platform, port, case):
+    """Hand-authored expected values, independent of the CLI projection and renderer."""
+    if platform == "iosxe_sdwan":
+        yield case(
+            "listener-ssm-dns",
+            "ip igmp ssm-map query dns",
+            multicast={
+                "profile": platform,
+                "multicast-instance": [
+                    {"family": "ipv4", "vrf": "default", "ssm-map-query-dns": True}
+                ],
+            },
+        )
+        return
+    if platform == "sonic":
+        for speed in (9600, 115200):
+            for flow in (False, True):
+                yield case(
+                    f"console-serial-{speed}-{int(flow)}",
+                    {
+                        "CONSOLE_PORT": {
+                            "3": {"baud_rate": str(speed), "flow_control": str(int(flow))}
+                        }
+                    },
+                    console={
+                        "profile": platform,
+                        "remote-console-port": [
+                            {"name": 3, "baud-rate": speed, "flow-control": flow}
+                        ],
+                    },
+                )
+        return
+    if platform == "vyos":
+        for speed in (9600, 38400, 115200):
+            yield case(
+                f"console-serial-{speed}",
+                f"set system console device ttyS0 speed {speed}",
+                console={"profile": platform, "line": [{"name": "serial:ttyS0", "speed": speed}]},
+            )
+    else:
+        for minutes in (5, 15, 30):
+            if platform == "eos":
+                native = f"management console\n   idle-timeout {minutes}"
+                row = {"name": "management-console", "idle-timeout-minutes": minutes}
+            else:
+                row = {"name": "console", "exec-timeout-minutes": minutes}
+                header = "line console"
+                if platform in {"ios", "iosxe"}:
+                    row["name"] = "console:0"
+                    header += " 0"
+                native = f"{header}\n exec-timeout {minutes}"
+                if platform != "nxos":
+                    native += " 30"
+                    row["exec-timeout-seconds"] = 30
+            yield case(
+                f"console-timeout-{minutes}", native, console={"profile": platform, "line": [row]}
+            )
+    for ordinal in (10, 11, 12):
+        addr = f"192.0.2.{ordinal}"
+        rp = {"address": addr}
+        extra = {}
+        if platform == "iosxr":
+            body = f"router pim\n address-family ipv4\n  rp-address {addr}\n !\n!"
+        elif platform == "eos":
+            body = f"router pim sparse-mode\n   ipv4\n      rp address {addr}"
+        elif platform == "vyos":
+            groups = [f"239.{ordinal}.0.0/16", f"239.{ordinal + 10}.0.0/16"]
+            body = "\n".join(
+                f"set protocols pim rp address {addr} group {prefix}" for prefix in groups
+            )
+            rp["group-prefix"] = groups
+        elif platform == "nxos":
+            extra["system"] = {"config": {"nxos-feature": ["pim"]}}
+            body = f"feature pim\nip pim rp-address {addr}"
+        else:
+            body = f"ip pim rp-address {addr}"
+            if ordinal == 12:
+                body += " override"
+                rp["override"] = True
+        yield case(
+            f"pim-static-rp-{ordinal}",
+            body,
+            **extra,
+            multicast={
+                "profile": platform,
+                "multicast-instance": [{"vrf": "default", "family": "ipv4", "static-rp": [rp]}],
+            },
+        )
+    if platform == "vyos":
+        for v, interval in [(1, 100), (2, 110), (2, 130)]:
+            body = f"set protocols pim6 interface {port} mld version {v}\nset protocols pim6 interface {port} mld interval {interval}"
+            yield case(
+                f"listener-mld-{v}-{interval}",
+                body,
+                multicast={
+                    "profile": platform,
+                    "multicast-instance": [
+                        {
+                            "vrf": "default",
+                            "family": "ipv6",
+                            "multicast-link": [
+                                {"interface": port, "version": v, "query-interval": interval}
+                            ],
+                        }
+                    ],
+                },
+            )
+    if platform == "iosxe":
+        for vlan, v in [(120, 1), (700, 2), (1006, 2)]:
+            prefix = f"ip igmp snooping vlan {vlan} querier"
+            yield case(
+                f"snoop-version-{v}-vlan-{vlan}",
+                prefix + "\n" + prefix + f" version {v}",
+                multicast={
+                    "profile": platform,
+                    "snooping-vlan": [{"vlan-id": vlan, "querier": True, "querier-version": v}],
+                },
+            )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -471,7 +661,14 @@ def vectors(platform):
                 "system\n vbond " + host,
                 **{"sd-wan": {"config": {"validator": host}}},
             )
-        for color in ["biz-internet", "public-internet", "mpls", "lte", "red", "private1"]:
+        for color in [
+            "biz-internet",
+            "public-internet",
+            "mpls",
+            "metro-ethernet",
+            "red",
+            "private1",
+        ]:
             for restricted in [True, False]:
                 tunnel = {"color": color, "encapsulation": "ipsec"}
                 if restricted:
@@ -1647,6 +1844,9 @@ def vectors(platform):
                     f" fast-reroute per-prefix remote-lfa{scope} tunnel mpls-ldp\n!",
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
+
+    yield from rip_vectors(platform, port, case)
+    yield from extension_vectors(platform, port, case)
 
 
 def write():

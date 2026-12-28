@@ -1,0 +1,316 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-compat-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "compat-rip",
+      "expected_readback": [
+        "ip routing",
+        "router rip",
+        "   network 192.0.2.0/24",
+        "   no shutdown"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "network 192.0.2.7/24",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "no shutdown",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "router rip",
+        "   network 192.0.2.0/24",
+        "   no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "compat-pim",
+      "expected_readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip pim rp-address 192.0.2.10 239.1.0.0/16",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "compat-pim-groups",
+      "expected_readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16",
+        "      rp address 192.0.2.10 239.2.0.0/16"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router pim sparse-mode",
+          "mode": "pim",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv4",
+          "mode": "pim-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "rp address 192.0.2.10 239.2.0.0/16",
+          "mode": "pim-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16",
+        "      rp address 192.0.2.10 239.2.0.0/16"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "compat-qos-acl",
+      "expected_readback": [
+        "ip access-list LAB-QOS-ACL",
+        "   10 permit ip 198.51.100.0/24 any"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip access-list LAB-QOS-ACL",
+          "mode": "qos-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "qos-acl",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip access-list LAB-QOS-ACL",
+        "   10 permit ip 198.51.100.0/24 any"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "compat-qos-match",
+      "expected_readback": [
+        "class-map type qos LAB-CLASS",
+        "   match ip access-group LAB-QOS-ACL"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "class-map type qos match-any LAB-CLASS",
+          "mode": "qos-map",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "match ip access-group LAB-QOS-ACL",
+          "mode": "qos-map",
+          "status": "cli_rejected",
+          "attempts": 3,
+          "cli_reason": "unavailable_command"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [],
+      "missing": [
+        "class-map type qos LAB-CLASS",
+        "   match ip access-group LAB-QOS-ACL"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "match ip access-group LAB-QOS-ACL",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "compat-qos-mark",
+      "expected_readback": [
+        "policy-map type quality-of-service LAB-POLICY",
+        "   class LAB-CLASS",
+        "      set dscp 18"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "policy-map type quality-of-service LAB-POLICY",
+          "mode": "qos-policy",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "class LAB-CLASS",
+          "mode": "qos-class",
+          "status": "unexpected_prompt",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "set dscp 18",
+          "mode": "qos-class",
+          "status": "not_run",
+          "attempts": 0
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "unexpected_prompt",
+      "readback": [
+        "policy-map type quality-of-service LAB-POLICY",
+        "   class LAB-CLASS"
+      ],
+      "missing": [
+        "      set dscp 18"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "class LAB-CLASS",
+      "failure_category": "unexpected_prompt",
+      "status": "prompt_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-27T23:44:40.592088+00:00"
+}

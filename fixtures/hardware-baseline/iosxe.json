@@ -5,12 +5,6 @@
     "syntax_sha256": "73bf4c9514acf2b01ccb481ebd0303d144b65ee2dc3d012b174fc1da8d7c85a0",
     "typed": null
   },
-  "iosxe-atm-p2p-pvc": {
-    "native_sha256": "cd909a09488eab015883bbb76ec3d8709888ca3f84d023d1249f701573074351",
-    "statements": 2,
-    "syntax_sha256": "524125e478d30ea7e0238a6d65c360bf2e1b762cc781b391257eb634554e9e29",
-    "typed": null
-  },
   "iosxe-c9300-breakout-4x10": {
     "native_sha256": "f66edd4d0c58017364059469606d41da4a5eb3d5b3c0f0c5b2632fb28ce22651",
     "statements": 1,
@@ -71,34 +65,10 @@
     "syntax_sha256": "3509132f50c9a126ab0f084e873af2d65c3fdc5a08fb8e43f20c866dc92c2341",
     "typed": null
   },
-  "iosxe-c9800-disabled-wlan": {
-    "native_sha256": "2907e3d2e7a6221aa168f39e03bde1c5bf2b69f77b748f8166648d343550abee",
-    "statements": 2,
-    "syntax_sha256": "25b7e11ff32e7320c39d0214ea6b712c60827b41304e08d5d099b00581dab961",
-    "typed": null
-  },
-  "iosxe-ir1800-ignition-delay": {
-    "native_sha256": "9a80e76db4704bafb3063cb1ba8fa531ff6fd60d1857282716a2e051b21ab6a0",
-    "statements": 1,
-    "syntax_sha256": "25e39725d0b323dd9faa4a88adb020aa03a27814c6c04c3229ca7063777c44ec",
-    "typed": null
-  },
-  "iosxe-isr1100-vdsl2": {
-    "native_sha256": "a43d1ffd9135f69ea3c75c1f00475547f8054d18855e1124f6df13fc56cf0403",
-    "statements": 2,
-    "syntax_sha256": "847312bae296c1cd591f2265c7fe7375646ce3a919dda1db2f93b9621fbdae4b",
-    "typed": null
-  },
   "iosxe-lab-asr1000-ethernet-cfm-oam": {
     "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
     "statements": 5,
     "syntax_sha256": "2503ef6fe9aafd489d3aa25e509881ef1a975ae26559d72b6f8b5794f255fc8e",
-    "typed": null
-  },
-  "iosxe-lab-asr1000-serial-ppp": {
-    "native_sha256": "03fe4f12a57dbf7c170717a5a909d1956164e14141905aed293938c2940cd30f",
-    "statements": 2,
-    "syntax_sha256": "acbad945eac2d431abb9a22b5c87e83587d4bb071819ba45a046a804ed9457c8",
     "typed": null
   },
   "iosxe-lab-c9300-environment-traps": {
@@ -129,12 +99,6 @@
     "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
     "statements": 2,
     "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
-    "typed": null
-  },
-  "iosxe-lte-profile-pair": {
-    "native_sha256": "c324ab4cdc35cd4a5905d3dd672a9da434cfb7a6a4ef91f132162ac22c35a019",
-    "statements": 2,
-    "syntax_sha256": "f8b1a090cbb64e8487f499ba92139f0434b4a36181f1cd442e83ca7f785ca65e",
     "typed": null
   },
   "iosxe-macsec-link-a": {

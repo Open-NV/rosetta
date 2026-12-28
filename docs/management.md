@@ -26,3 +26,7 @@ The `sonic-services` container holds a named list of [policers](https://github.c
 The policer adapter pairs each rate with its burst and validates the documented meter, mode, color and packet actions. The pairing is a conservative profile constraint. Verify units, mode-specific requirements, attachment and resource limits on the release and ASIC. The REST server profile only models the port. Configure authentication and certificates separately. The path snapshot does not cover POLICER or REST_SERVER.
 
 [Five CONFIG_DB readbacks](../fixtures/captures/sonic/campaigns/sonic-services-5/) include a byte policer, an alternative REST port and a timezone. The tests compare each captured value and JSON type with Rosetta's rendered output. The database accepts rows independently of service activation or enforcement.
+
+## VyOS discovery
+
+The [discovery trial](../fixtures/captures/vyos/discovery/) retained LLDP on Ethernet, the CDP compatibility setting, proxy ARP for private VLANs on the parent and VLAN 120, and IPv6 PIM settings. The isolated guest had no remote speaker. Confirm neighbors, proxy responses, actual port isolation and multicast adjacency separately.

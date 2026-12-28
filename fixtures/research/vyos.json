@@ -528,7 +528,7 @@
     "id": "vyos-pim6-mld-listener",
     "feature": "igmp-and-mld",
     "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
-    "assumption": "VyOS rolling documentation. IPv6 MLD listener uses documentation multicast and source addresses. PIM6 must be enabled along the routed path. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
+    "assumption": "Negative test. This initial 10 ms example is below the documented 100 ms minimum. The path alone validates on rolling, so typed validation must check the value separately.",
     "native": "set protocols pim6 interface 'eth2'\nset protocols pim6 interface 'eth2' mld version '2'\nset protocols pim6 interface 'eth2' mld join 'ff3e::1234' source '2001:db8:2::51'\nset protocols pim6 interface 'eth2' mld max-response-time '10'\n"
   },
   {
@@ -607,13 +607,6 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/openvpn.html",
     "assumption": "VyOS rolling documentation. Server address pool is a documentation prefix and has no authentication material. TLS certificates and firewall rules are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
     "native": "set interfaces openvpn 'vtun20' mode 'server'\nset interfaces openvpn 'vtun20' protocol 'udp'\nset interfaces openvpn 'vtun20' local-port '1194'\nset interfaces openvpn 'vtun20' server subnet '10.23.0.0/24'\nset interfaces openvpn 'vtun20' server topology 'subnet'\nset interfaces openvpn 'vtun20' tls role 'passive'\nset interfaces openvpn 'vtun20' tls certificate 'lab-server-cert'\nset interfaces openvpn 'vtun20' tls ca-certificate 'lab-ca'\n"
-  },
-  {
-    "id": "vyos-pppoe-service-profile",
-    "feature": "pppoe-and-subscribers",
-    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/pppoe.html",
-    "assumption": "VyOS rolling documentation. PPPoE uses a lab VLAN underlay and omits subscriber credentials. ISP credentials and access concentrator/service availability are external. The candidate is syntax-only, uses safe synthetic values, and needs release-specific dependency and commit checks.",
-    "native": "set interfaces pppoe 'pppoe0' source-interface 'eth1.100'\nset interfaces pppoe 'pppoe0' service-name 'lab-access'\nset interfaces pppoe 'pppoe0' no-default-route\nset interfaces pppoe 'pppoe0' mtu '1492'\nset interfaces pppoe 'pppoe0' mru '1492'\n"
   },
   {
     "id": "vyos-dns-forwarding-restricted",
@@ -1225,13 +1218,6 @@
     "native": "set service router-advert interface eth1 default-lifetime 0\n"
   },
   {
-    "id": "vyos-bng-pppoe-session-policy-timers",
-    "feature": "bng-and-service-policies",
-    "source": "https://docs.vyos.io/en/rolling/configuration/service/pppoe-server.html",
-    "assumption": "Rolling VyOS PPPoE-server subscriber policy fragment. It sets bounded session negotiation/keepalive parameters only and does not define a listen interface, pool, authentication method, username, or secret, so it is not a complete or active BNG service. The PPPoE docs warn that selected service commits can restart the daemon and terminate live sessions. Verify production change impact.",
-    "native": "set service pppoe-server ppp-options lcp-echo-timeout 120\nset service pppoe-server ppp-options min-mtu 1400\nset service pppoe-server limits connection-limit 20/min\n"
-  },
-  {
     "id": "vyos-container-log-policy-placeholder",
     "feature": "application-hosting",
     "source": "https://docs.vyos.io/en/rolling/configuration/container/index.html",
@@ -1342,5 +1328,103 @@
     "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
     "assumption": "The mandatory TACACS+ mode denies access on an explicit reject. Timeouts and recovery logins need independent tests. No shared key or complete login configuration is included.",
     "native": "set system login tacacs server 192.0.2.20 port 49\nset system login tacacs security-mode mandatory\n"
+  },
+  {
+    "id": "vyos-mld-v2-timer",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
+    "assumption": "Documented MLDv2 response timer within bounds. The live rolling image failed to render the 9000 ms value during commit. Device checks flag this risk.",
+    "native": "set protocols pim6 interface 'eth2'\nset protocols pim6 interface 'eth2' mld version '2'\nset protocols pim6 interface 'eth2' mld join 'ff3e::1234' source '2001:db8:2::51'\nset protocols pim6 interface 'eth2' mld max-response-time '9000'\n"
+  },
+  {
+    "id": "vyos-mld-interval-count",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
+    "assumption": "MLDv2 query interval and last-member count on a separate interface. Probe receivers and kernel state before deployment.",
+    "native": "set protocols pim6 interface eth1 mld version 2\nset protocols pim6 interface eth1 mld interval 130\nset protocols pim6 interface eth1 mld last-member-query-count 3\n"
+  },
+  {
+    "id": "vyos-mld-join-multiple-sources",
+    "feature": "igmp-and-mld",
+    "source": "https://docs.vyos.io/en/latest/configuration/protocols/pim6.html",
+    "assumption": "Two source-specific listener entries for the same IPv6 group. Verify forwarding separately.",
+    "native": "set protocols pim6 interface eth0 mld version 2\nset protocols pim6 interface eth0 mld join ff3e::1234 source 2001:db8:19::51\nset protocols pim6 interface eth0 mld join ff3e::1234 source 2001:db8:19::52\n"
+  },
+  {
+    "id": "vyos-pim6-interface-priority",
+    "feature": "pim",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/protocols_pim6.xml.in",
+    "assumption": "IPv6 interface timers, bootstrap filtering and passive interface. Confirm on a release that supports these shared command definitions.",
+    "native": "set protocols pim6 interface eth1 dr-priority 200\nset protocols pim6 interface eth1 hello 45\nset protocols pim6 interface eth1 no-unicast-bsm\nset protocols pim6 interface eth2 passive\n"
+  },
+  {
+    "id": "vyos-pim-interface-source",
+    "feature": "pim",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/protocols_pim.xml.in",
+    "assumption": "Explicit IPv4 PIM source requires a local interface address. Bootstrap filtering and IPv6 secondary suppression need peer tests.",
+    "native": "set protocols pim no-v6-secondary\nset protocols pim interface eth0 source-address 192.0.2.1\nset protocols pim interface eth0 no-bsm\nset protocols pim interface eth0 dr-priority 150\nset protocols pim interface eth0 hello 30\n"
+  },
+  {
+    "id": "vyos-pim-level-timers",
+    "feature": "pim",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/protocols_pim.xml.in",
+    "assumption": "Separate register, RP and flow timers with an IGMP group watermark. Verify the alert against real membership counters.",
+    "native": "set protocols pim keep-alive-timer 400\nset protocols pim rp keep-alive-timer 300\nset protocols pim packets 16\nset protocols pim register-suppress-time 55\nset protocols pim igmp watermark-warning 5000\n"
+  },
+  {
+    "id": "vyos-pim6-level-timers",
+    "feature": "pim",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/protocols_pim6.xml.in",
+    "assumption": "Independent global and RP timers on the IPv6 tree. Requires compatible peers to observe actual pruning and expiry.",
+    "native": "set protocols pim6 keep-alive-timer 250\nset protocols pim6 rp keep-alive-timer 210\nset protocols pim6 packets 12\nset protocols pim6 register-suppress-time 45\nset protocols pim6 join-prune-interval 80\n"
+  },
+  {
+    "id": "vyos-cdp-legacy-protocol-global",
+    "feature": "cdp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "VyOS rolling LLDP supports processing the CDP legacy protocol and transmitting that protocol after receipt. This is LLDP daemon interoperability, not a standalone native CDP implementation. Verify interface availability and neighbor interoperability on the target release.",
+    "native": "set service lldp\nset service lldp legacy-protocols cdp\n"
+  },
+  {
+    "id": "vyos-cdp-legacy-interface",
+    "feature": "cdp",
+    "source": "https://docs.vyos.io/en/rolling/configuration/service/lldp.html",
+    "assumption": "VyOS rolling LLDP documents interface scoping plus CDP legacy-protocol interoperability. The setting enables CDP frame handling on this LLDP daemon scope. It does not expose Cisco-style CDP timers or per-interface CDP CLI. Verify that eth0 is a present interface before applying.",
+    "native": "set service lldp\nset service lldp interface eth0\nset service lldp legacy-protocols cdp\n"
+  },
+  {
+    "id": "vyos-private-vlan-local-proxy-arp",
+    "feature": "private-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS IPv4 local proxy ARP for upstream isolated hosts. Switch-level private VLAN roles, VLAN association and host isolation require separate configuration and physical tests. This setting alone cannot isolate hosts.",
+    "native": "set interfaces ethernet eth1 address 192.0.2.1/24\nset interfaces ethernet eth1 ip proxy-arp-pvlan\n"
+  },
+  {
+    "id": "vyos-private-vlan-local-proxy-arp-vif",
+    "feature": "private-vlan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "VyOS IPv4 local proxy ARP for upstream isolated hosts. Switch-level private VLAN roles, VLAN association and host isolation require separate configuration and physical tests. This setting alone cannot isolate hosts.",
+    "native": "set interfaces ethernet eth1 vif 120 address 192.0.2.1/24\nset interfaces ethernet eth1 vif 120 ip proxy-arp-pvlan\n"
+  },
+  {
+    "id": "vyos-wan-routed-physical-31",
+    "feature": "ethernet-wan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Synthetic untagged point-to-point handoff using the current VyOS rolling Ethernet interface model. Confirm the target release and actual interface name. The /31 is a point-to-point prefix.",
+    "native": "set interfaces ethernet eth6 description 'synthetic untagged WAN handoff'\nset interfaces ethernet eth6 address 203.0.113.8/31\n"
+  },
+  {
+    "id": "vyos-wan-dot1q-vif-31",
+    "feature": "ethernet-wan",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Synthetic 802.1Q VLAN 410 point-to-point handoff using a VyOS Ethernet VIF. Confirm target release support and that the upstream peer sends VLAN 410. The /31 is a point-to-point prefix.",
+    "native": "set interfaces ethernet eth7 vif 410 description 'synthetic VLAN 410 WAN handoff'\nset interfaces ethernet eth7 vif 410 address 198.51.100.8/31\n"
+  },
+  {
+    "id": "vyos-remote-access-ikev2-x509-ethernet",
+    "feature": "remote-access",
+    "source": "https://docs.vyos.io/en/rolling/configuration/vpn/ipsec/remoteaccess_ipsec.html",
+    "assumption": "IKEv2 remote access over Ethernet with separate IPv4 and IPv6 pools. Requires trusted CA and server certificate objects and existing compatible IKE and ESP groups. Verify client identity, traffic selectors and pool reachability on the target release.",
+    "native": "set interfaces ethernet eth0 address '192.0.2.1/24'\nset vpn ipsec remote-access pool RA-POOL-V4 prefix '198.51.100.0/24'\nset vpn ipsec remote-access pool RA-POOL-V6 prefix '2001:db8:100::/64'\nset vpn ipsec remote-access connection RA authentication local-id '192.0.2.1'\nset vpn ipsec remote-access connection RA authentication server-mode 'x509'\nset vpn ipsec remote-access connection RA authentication x509 ca-certificate 'lab-ca'\nset vpn ipsec remote-access connection RA authentication x509 certificate 'lab-server'\nset vpn ipsec remote-access connection RA esp-group 'RA-ESP'\nset vpn ipsec remote-access connection RA ike-group 'RA-IKE'\nset vpn ipsec remote-access connection RA local-address '192.0.2.1'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V4'\nset vpn ipsec remote-access connection RA pool 'RA-POOL-V6'\n"
   }
 ]

@@ -1136,8 +1136,8 @@
     }
   },
   {
-    "id": "transport-lte-True",
-    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color lte restrict\n",
+    "id": "transport-metro-ethernet-True",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color metro-ethernet restrict\n",
     "expected": {
       "opennv-rosetta:device": {
         "sd-wan": {
@@ -1145,7 +1145,7 @@
             {
               "name": "GigabitEthernet1",
               "tunnel": {
-                "color": "lte",
+                "color": "metro-ethernet",
                 "encapsulation": "ipsec",
                 "restricted": true
               }
@@ -1156,8 +1156,8 @@
     }
   },
   {
-    "id": "transport-lte-False",
-    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color lte\n",
+    "id": "transport-metro-ethernet-False",
+    "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   encapsulation ipsec\n   color metro-ethernet\n",
     "expected": {
       "opennv-rosetta:device": {
         "sd-wan": {
@@ -1165,7 +1165,7 @@
             {
               "name": "GigabitEthernet1",
               "tunnel": {
-                "color": "lte",
+                "color": "metro-ethernet",
                 "encapsulation": "ipsec"
               }
             }
@@ -3912,6 +3912,59 @@
                 "name": "GigabitEthernet2",
                 "vrf": "10"
               }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "rip-ipv6-partner",
+    "native": "ipv6 router rip PARTNER\ninterface GigabitEthernet2\n ipv6 rip PARTNER enable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2"
+              }
+            }
+          ]
+        },
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "rip-process": [
+            {
+              "id": "PARTNER",
+              "family": "ipv6",
+              "syntax": "ripng",
+              "vrf": "default",
+              "rip-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "enabled": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "listener-ssm-dns",
+    "native": "ip igmp ssm-map query dns\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxe_sdwan",
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "vrf": "default",
+              "ssm-map-query-dns": true
             }
           ]
         }

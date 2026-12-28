@@ -147,7 +147,11 @@ GATEWAY = json.loads((ROOT / "lab/sonic/campaign-gateway-9.json").read_text())
 NAT44 = json.loads((ROOT / "lab/sonic/campaign-nat-4.json").read_text())
 RELAY_PAC = json.loads((ROOT / "lab/sonic/campaign-relay-pac-8.json").read_text())
 OSPF_SCOPE = json.loads((ROOT / "lab/sonic/campaign-ospf-scope-8.json").read_text())
+FLEX = json.loads((ROOT / "lab/sonic/campaign-flex-30.json").read_text())
+WAN = json.loads((ROOT / "lab/sonic/campaign-wan-6.json").read_text())
 CAMPAIGNS = [
+    (WAN, 6, 0),
+    (FLEX, 30, 0),
     (OSPF_SCOPE, 8, 0),
     (RELAY_PAC, 8, 2),
     (NAT44, 4, 0),
@@ -267,8 +271,8 @@ def test_all_database_campaigns_are_accounted_for_without_double_counting():
         for manifest in CAPTURES.rglob("manifest.json")
         for case in json.loads(manifest.read_text())["cases"]
     ]
-    assert len(results) == len({row["case_id"] for row in results}) == 202
-    assert sum(row["status"] == "passed" for row in results) == 198
+    assert len(results) == len({row["case_id"] for row in results}) == 238
+    assert sum(row["status"] == "passed" for row in results) == 234
     assert {row["case_id"] for row in results if row["status"] == "failed"} == set(OBSERVED_TYPES)
 
 

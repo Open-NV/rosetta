@@ -36,12 +36,6 @@
       }
     }
   },
-  "iosxr-asr9k-hardware-serial-ppp": {
-    "native_sha256": "bd16b824ff2c6b25d42c7669df7b133fc872b132e8778b80616db07c54608d00",
-    "statements": 2,
-    "syntax_sha256": "8c609c5de257089abec0848e491885d932177cdb6584870bbe80164da782199f",
-    "typed": null
-  },
   "iosxr-asr9k-ingress-pause": {
     "native_sha256": "57aa210b8ba2f7b51c824d9cda24454ea702036015419c009fe863bb0307a78b",
     "statements": 2,

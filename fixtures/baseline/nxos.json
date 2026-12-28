@@ -1304,7 +1304,23 @@
     "native_sha256": "137b4eb24fa9f5488a8cdf39b32c570d7d58db0d960b3e054015271e4bb6793f",
     "statements": 4,
     "syntax_sha256": "ef4b2011ba69f17152b68da4b1da7eb697e69b53b26e9d8df5c02b388cf43901",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "exec-timeout-minutes": 10,
+              "name": "console"
+            },
+            {
+              "exec-timeout-minutes": 10,
+              "name": "vty"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-continue-clause": {
     "native_sha256": "d12abdb4e89a0a9f797a265bef1a082afed71df45f9f2d390cdbd60c200ec607",
@@ -1316,7 +1332,58 @@
     "native_sha256": "67be1ac1e09ace16aea034cf8b5467e3b45b0b54a63f527f97bdca438438fbe5",
     "statements": 4,
     "syntax_sha256": "f530f036e645c16b6261dc89e11ca258198bef411ccb2a9a1acc1d353976b578",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "destination-port": {
+                    "first": 3784,
+                    "operator": "eq"
+                  },
+                  "position": 1,
+                  "protocol": "udp",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-COPP-ACL",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "control-plane",
+              "match-mode": "match-any",
+              "name": "LAB-COPP-CLASS",
+              "qos-match": [
+                {
+                  "kind": "access-group",
+                  "named": true,
+                  "value": "LAB-COPP-ACL"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-dai-ipsg": {
     "native_sha256": "db9c3beed2e193d05f2de379dc8c820522cd2efc53fec04877f0ef2389f0eff4",
@@ -2284,13 +2351,60 @@
     "native_sha256": "8f47b81fd144708a8e7a1eb172072407ce53e46a5ee39934e8593b7480424069",
     "statements": 2,
     "syntax_sha256": "320c9885de77df9f26e883a907dc13116eb3d6889ca05712b3a0ba124bd385c9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "nxos",
+          "snooping-vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-igmp-vlan": {
     "native_sha256": "276f9c42893c16dee57fdcfa3680833b90f9d4fbef82bef7a8a79f627396dee3",
     "statements": 3,
     "syntax_sha256": "f878f46fda27c7a112764e6082634aa290bea78f3343f0465eed2a274a8cb619",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Vlan120",
+                  "version": 3
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pim"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-ip-route-management-vrf": {
     "native_sha256": "7a42984b83151ea0434f3352db03055ee92d2b442131caec5d7bf5d09c3194d5",
@@ -2793,7 +2907,29 @@
     "native_sha256": "90ef603e2c4db2746ca41cb7a4d2239a7bf9ad36d3afab9ed10ca10857d393e8",
     "statements": 3,
     "syntax_sha256": "551e330244893d8b03a972bec22e95524e3009e7e254c1c96eff83846d608667",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "msdp-peer": [
+              {
+                "address": "192.0.2.20",
+                "connect-source": "loopback0"
+              }
+            ],
+            "originator-id": "loopback0"
+          },
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "msdp"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-mst-mode": {
     "native_sha256": "1f22f7b41131820b8bbc545ddbc67f92255c328edca702b52538b6920a5cd9f4",
@@ -2813,7 +2949,20 @@
     "native_sha256": "e96b4c362d40cda021d09a332d8fae469af7230abf3ff6fbe5b08b20fd2b58cb",
     "statements": 4,
     "syntax_sha256": "45a5a3b16c56706fc42166269b419afddf2cdca6d89aa3c869be1fa60d7ecf64",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "bgp",
+              "pim",
+              "mvpn",
+              "mpls l3vpn"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-nat-dynamic-pool": {
     "native_sha256": "68f3a16dcfebad7eb8f6cac59fa540c11876ba5e47bfc7de7f28c31b4a3cd057",
@@ -3342,7 +3491,47 @@
     "native_sha256": "5e5d6666784b060f4efc3eaa8c8cf448b147caece368bff41919793d1bf7ca99",
     "statements": 4,
     "syntax_sha256": "322cb1a1c2863089fe2a605bfe00c91279ea69d6d599ed7e68e5b05213e94bee",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Ethernet1/1",
+                  "pim-mode": "sparse-mode"
+                }
+              ],
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pim"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-poap-perpetual": {
     "native_sha256": "baaade1a7925b8ffd3ed098cf8b6bf5136996e6ab17c211e79c056c2d99c4eca",
@@ -3378,7 +3567,29 @@
     "native_sha256": "df852ef134c10523540b84e5d15ead86551b04cf2df1e67b1431e15d00df585e",
     "statements": 2,
     "syntax_sha256": "b940f566d253a598754e76ad0a1f734f46fe89dc4fb7ccec52d234b989777ac3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [
+            {
+              "map-type": "qos",
+              "match-mode": "match-any",
+              "name": "LAB-VOICE",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "ef"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-qos-lossless": {
     "native_sha256": "30d690e7437aadcced376749a9a900a5c47f04e734ff2dcee5fe780f4c4305fc",
@@ -3390,19 +3601,112 @@
     "native_sha256": "b78c45c3438f9c4d9c2a597ea71982dc0c4740b36c916ca7cb9724cf1db22b69",
     "statements": 3,
     "syntax_sha256": "69b27fd08aa7d60d457c01b4e024f9ed57d1c7294b7a6c5fb809a561cc3cdd36",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MARK",
+              "policy-type": "qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "qos",
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "set-qos-group",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-qos-policing": {
     "native_sha256": "be9fbd1a29456bbd666561415dd1a0195bffa56daebd576f50e845d774150339",
     "statements": 3,
     "syntax_sha256": "b2bc7015fd429f4815a29df93530d6108149a2e2c1104d4a38a3f435a780ee4e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-POLICE",
+              "policy-type": "qos",
+              "qos-policy-class": [
+                {
+                  "class-type": "qos",
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "burst": 200,
+                      "burst-unit": "ms",
+                      "conform": "transmit",
+                      "kind": "police",
+                      "rate": "10",
+                      "unit": "mbps",
+                      "violate": "drop"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-qos-shaping-scheduling": {
     "native_sha256": "821281f8831fbc2b98e781b097432bc781f0ffd739825ee1437f011fc435b5fb",
     "statements": 4,
     "syntax_sha256": "15f843065985ae8384131d99d44bdd6687a0cf14818d31058f9085491d6a120c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "nxos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-EGRESS",
+              "policy-type": "queuing",
+              "qos-policy-class": [
+                {
+                  "class-type": "queuing",
+                  "name": "c-out-8q-q3",
+                  "qos-action": [
+                    {
+                      "kind": "bandwidth-percent",
+                      "value": "20"
+                    },
+                    {
+                      "kind": "shape-range",
+                      "maximum-rate": "500",
+                      "maximum-unit": "mbps",
+                      "rate": "100",
+                      "unit": "mbps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "nxos-qos-wred": {
     "native_sha256": "e9bbce20df8f7e9b72a81b307a7338749a23bc977ac536871e48cc3d84732c5a",
@@ -3619,31 +3923,170 @@
     "native_sha256": "2be7ec2dfa7dbe4b5d6badc4489870d4422bcbeec370e90e198ab17490824649",
     "statements": 4,
     "syntax_sha256": "9465a700226613796b1ca9908de332693f32e2314a6aad501cec879150e0ddb9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "distance": 120,
+              "family": "ipv4",
+              "id": "LAB",
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rip-maximum-paths": {
     "native_sha256": "1134d664892c4a413251a21d5ab6b20c2f160ae93b54b6cb3460bf61b41c550f",
     "statements": 4,
     "syntax_sha256": "e6118cc4676366174caca568cdc5b94162f9aeba78f6337c96b332fd286a1e64",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB",
+              "maximum-paths": 4,
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rip-passive-interface": {
     "native_sha256": "5cbcad215db80025d566f3fb0b93171fe6bfb6c30844aedf5618148a01e61512",
     "statements": 6,
     "syntax_sha256": "580aefa3d2d27fffe7d3ed3a9699ca38628a89ad5630f246274f02b68f2caa66",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/25"
+              },
+              "name": "Ethernet1/25"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/25",
+                  "passive": true
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rip-redistribution-filter": {
     "native_sha256": "b4327845afbdaa0d5ca8379a21b3d35e0d9bd37c8d6d84fbcba1c0245437facc",
     "statements": 3,
     "syntax_sha256": "9d57c946f0e778cef18437c82d633424e9c15af1dd5cf39f257e9ddfbdcdbe1a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "LAB",
+              "redistribute-static-map": "LAB-REDIST",
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-ripng-interface-multipath": {
     "native_sha256": "3b57a47f2bb205a4b7af416319878f82742cd98fe8494d92c0e096d362040cfb",
     "statements": 8,
     "syntax_sha256": "c764f5b378cbe0fa2c0b11fdf8b0e3289a7eaf1e8efb5982c5f402c5396b29cc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "2001:db8:18::1/64"
+                ],
+                "name": "Ethernet1/18",
+                "routed": true
+              },
+              "name": "Ethernet1/18"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv6",
+              "id": "LAB-V6",
+              "maximum-paths": 8,
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/18"
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-rmon-interface-counter-alarm": {
     "native_sha256": "14db7fe3ed2028864d4fd620712eb95c7981a2f15043cdaae9b585825b9b804f",
@@ -4670,5 +5113,66 @@
     "statements": 6,
     "syntax_sha256": "931d037076bb6ed76ea93e6ff8402e78ba905dcaf7cc3ab080505b21aa3dbb17",
     "typed": null
+  },
+  "nxos-wan-dot1q-subinterface-31": {
+    "native_sha256": "68629c071f33caa04cd86f124c49f10ac96313e18eec7e322f1002da354eba44",
+    "statements": 9,
+    "syntax_sha256": "f563039e61bcc2b789483e7f5c43302290d99d19818ddd852cb7a42995fed1f8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "synthetic tagged WAN parent",
+                "enabled": true,
+                "name": "Ethernet1/49",
+                "routed": true
+              },
+              "name": "Ethernet1/49"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.6/31"
+                ],
+                "description": "synthetic VLAN 410 WAN handoff",
+                "dot1q": {
+                  "outer-id": 410
+                },
+                "enabled": true,
+                "name": "Ethernet1/49.410"
+              },
+              "name": "Ethernet1/49.410"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nxos-wan-routed-physical-31": {
+    "native_sha256": "1c0ab469eab9d91d554adc5468439de74ad84d32eb381a24c1f7df8225e4718f",
+    "statements": 5,
+    "syntax_sha256": "05b71377508e827c2a821236873808c47383f34ac6e2412ff63810fd930572d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.2/31"
+                ],
+                "description": "synthetic untagged WAN handoff",
+                "enabled": true,
+                "name": "Ethernet1/48",
+                "routed": true
+              },
+              "name": "Ethernet1/48"
+            }
+          ]
+        }
+      }
+    }
   }
 }

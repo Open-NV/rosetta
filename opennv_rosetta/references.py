@@ -55,6 +55,11 @@ def check_references(
         (row["platform"], row["family"], row["name"])
         for row in device.get("access-lists", {}).get("cli-acl", [])
     }
+    acl_rows = {
+        (row["platform"], row["family"], row["name"]): row
+        for row in device.get("access-lists", {}).get("cli-acl", [])
+    }
+    nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
 
     system = device.get("system", {}).get("config", {})
     if "ios-netconf" in system:
@@ -270,6 +275,136 @@ def check_references(
         device.get("system", {}).get("config", {}).get("scoped-resolver", []), start=1
     ):
         ref("resolver-vrf", index, row["vrf"] in vrfs)
+
+    console = device.get("console", {})
+    for index, row in enumerate(console.get("line", []), start=1):
+        if "access-class" in row:
+            ref(
+                "console-access-class",
+                index,
+                (console["profile"], "ipv4", row["access-class"]) in acl_definitions,
+            )
+
+    rip = device.get("rip", {})
+    for index, process in enumerate(rip.get("rip-process", []), start=1):
+        if rip.get("profile") == "nxos":
+            ref("rip-nxos-feature", index, "rip" in nxos_features)
+        if process["vrf"] != "default":
+            ref("rip-vrf", index, process["vrf"] in vrfs)
+        for interface in process.get("rip-interface", []):
+            ref("rip-interface", index, interface["name"] in interface_names)
+            for direction in ("in", "out"):
+                field = "distribute-list-" + direction
+                if field in interface:
+                    ref("rip-prefix-list", index, ("ipv4", interface[field]) in prefix_lists)
+        for interface in process.get("rip-passive-interface", []):
+            if interface["name"] != "default":
+                ref("rip-interface", index, interface["name"] in interface_names)
+        if "redistribute-static-map" in process:
+            ref("rip-route-map", index, process["redistribute-static-map"] in route_maps)
+
+    multicast = device.get("multicast", {})
+    multicast_profile = multicast.get("profile")
+    for index, instance in enumerate(multicast.get("multicast-instance", []), start=1):
+        if multicast_profile == "nxos" and (
+            "routing" in instance
+            or instance.get("static-rp")
+            or "candidate-rp" in instance
+            or instance.get("multicast-link")
+        ):
+            ref("multicast-nxos-feature", index, "pim" in nxos_features)
+        if instance["vrf"] != "default":
+            ref("multicast-vrf", index, instance["vrf"] in vrfs)
+        for link in instance.get("multicast-link", []):
+            ref("multicast-interface", index, link["interface"] in interface_names)
+        for key in ("mdt-source",):
+            if key in instance:
+                ref("multicast-interface", index, instance[key] in interface_names)
+        if "ssm-list" in instance:
+            acl = acl_rows.get((multicast_profile, "ipv4", instance["ssm-list"]))
+            expected_acl_type = "extended" if multicast_profile == "iosxr" else "standard"
+            ref(
+                "multicast-group-acl",
+                index,
+                acl is not None and acl["type"] == expected_acl_type,
+            )
+        rp_rows = list(instance.get("static-rp", []))
+        if "candidate-rp" in instance:
+            rp_rows.append(instance["candidate-rp"])
+        for rp in rp_rows:
+            if "group-list" in rp:
+                acl = acl_rows.get((multicast_profile, "ipv4", rp["group-list"]))
+                expected_acl_type = "extended" if multicast_profile == "iosxr" else "standard"
+                ref(
+                    "multicast-group-acl",
+                    index,
+                    acl is not None and acl["type"] == expected_acl_type,
+                )
+    msdp = multicast.get("msdp", {})
+    if multicast_profile == "nxos" and msdp:
+        ref("msdp-nxos-feature", 1, "msdp" in nxos_features)
+    if "originator-id" in msdp:
+        ref("multicast-interface", 1, msdp["originator-id"] in interface_names)
+    for index, peer in enumerate(msdp.get("msdp-peer", []), start=1):
+        if "connect-source" in peer:
+            ref("multicast-interface", index, peer["connect-source"] in interface_names)
+    for index, route in enumerate(multicast.get("multicast-route", []), start=1):
+        if route["via"] == "interface":
+            ref("multicast-interface", index, route["next-hop"] in interface_names)
+    for index, binding in enumerate(multicast.get("snooping-binding", []), start=1):
+        profile_names = {row["name"] for row in multicast.get("snooping-profile", [])}
+        ref(
+            "snooping-profile",
+            index,
+            binding["snooping-profile-name"] in profile_names,
+        )
+    for index, row in enumerate(multicast.get("snooping-bridge", []), start=1):
+        for name in row.get("member-interface", []):
+            ref("snooping-bridge-interface", index, name in interface_names)
+    for index, row in enumerate(multicast.get("proxy-interface", []), start=1):
+        ref("multicast-interface", index, row["interface"] in interface_names)
+    for index, row in enumerate(multicast.get("snooping-vlan", []), start=1):
+        ref("snooping-vlan", index, row["vlan-id"] in vlans)
+
+    qos = device.get("qos", {})
+    qos_profile = qos.get("profile")
+    qos_classes = {row["name"]: row for row in qos.get("qos-class-map", [])}
+    qos_policies = {row["name"]: row for row in qos.get("qos-policy-map", [])}
+    match_position = 0
+    for class_map in qos.get("qos-class-map", []):
+        for match in class_map.get("qos-match", []):
+            match_position += 1
+            if match["kind"] != "access-group":
+                continue
+            acl = acl_rows.get((qos_profile, "ipv4", match["value"]))
+            exists = acl is not None
+            if exists and "named" in match:
+                exists = bool(match["named"]) == (not bool(acl.get("numbered")))
+            ref("qos-class-acl", match_position, exists)
+    class_position = 0
+    for policy_map in qos.get("qos-policy-map", []):
+        for policy_class in policy_map.get("qos-policy-class", []):
+            class_position += 1
+            if policy_class["name"] == "class-default":
+                continue
+            class_map = qos_classes.get(policy_class["name"])
+            exists = class_map is not None
+            if exists and qos_profile == "nxos":
+                exists = class_map["map-type"] == policy_class.get("class-type")
+            ref("qos-policy-class-map", class_position, exists)
+    for index, binding in enumerate(qos.get("qos-service-policy-binding", []), start=1):
+        policy = qos_policies.get(binding["policy-name"])
+        ref("qos-service-policy", index, policy is not None)
+        if policy is not None and "policy-type" in binding:
+            ref(
+                "qos-service-policy-type",
+                index,
+                policy["policy-type"] == binding["policy-type"],
+            )
+        if binding["target-kind"] == "interface":
+            ref("qos-interface", index, binding["target"] in interface_names)
+    for index, setting in enumerate(qos.get("qos-interface-setting", []), start=1):
+        ref("qos-interface", index, setting["interface"] in interface_names)
 
     return tuple(sorted(issues))
 

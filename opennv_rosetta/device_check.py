@@ -59,6 +59,8 @@ def _check(profile, text, implicit_vrfs):
                 issues.add("eos-fdb-port-state-unverified")
     if "ios-netconf" in device.get("system", {}).get("config", {}):
         issues.add("ios-netconf-access-review-required")
+    if "console" in device:
+        issues.add("console-access-review-required")
     aaa = device.get("aaa-servers", {})
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.
@@ -67,6 +69,12 @@ def _check(profile, text, implicit_vrfs):
     if access.get("account-privilege") or access.get("operator-membership"):
         issues.add("incomplete-account-metadata")
     if profile == "vyos":
+        for instance in device.get("multicast", {}).get("multicast-instance", []):
+            for link in instance.get("multicast-link", []):
+                if "response-milliseconds" in link:
+                    issues.add("vyos-mld-response-time-commit-risk")
+                if "last-member-milliseconds" in link:
+                    issues.add("vyos-mld-last-member-conversion-unverified")
         if not vyos_paths.validate(text).valid or not vyos_paths.validate(rendered).valid:
             issues.add("vyos-unverified-path")
     if profile == "sonic":

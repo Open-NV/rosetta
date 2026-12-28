@@ -458,7 +458,7 @@
     "id": "eos-pim-sparse-rp",
     "feature": "pim",
     "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
-    "assumption": "EOS PIM sparse-mode and static RP example with documentation addresses. Multicast routing is platform and release dependent. All routers in the multicast domain need consistent RP policy.",
+    "assumption": "cEOSarm-lab 4.35.8M accepted this flat scoped RP and read it back under router pim sparse-mode and ipv4. The separate interface requires a routed VLAN. Verify the RP policy on every router.",
     "native": "ip pim rp-address 192.0.2.10 239.1.0.0/16\ninterface Vlan120\n   pim ipv4 sparse-mode\n"
   },
   {
@@ -583,8 +583,8 @@
   {
     "id": "eos-qos-classification",
     "feature": "classification",
-    "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
-    "assumption": "EOS QoS class-map/policy-map example with a synthetic ACL. QoS policy commands and hardware realization vary by ASIC. Define and verify the ACL and class counters separately.",
+    "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+    "assumption": "The vendor documents the ACL match. cEOSarm-lab 4.35.8M reported that command unavailable. Check the hardware classifier, license, table resources, policy attachment and class counters.",
     "native": "ip access-list LAB-QOS-ACL\n   10 permit ip 198.51.100.0/24 any\nclass-map type qos LAB-CLASS\n   match ip access-group LAB-QOS-ACL\npolicy-map type quality-of-service LAB-POLICY\n   class LAB-CLASS\n      set dscp 18\n"
   },
   {
@@ -829,7 +829,7 @@
     "id": "eos-rip-v2-interface",
     "feature": "rip-and-ripng",
     "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
-    "assumption": "EOS RIP example uses a documentation-only IPv4 network and passive interface to avoid forming an adjacency. Confirm the target release includes RIP support.",
+    "assumption": "Negative regression. cEOSarm-lab 4.35.8M rejected passive-interface default in RIP mode. Use a separate process and timers fixture for the accepted subset.",
     "native": "router rip\n   network 192.0.2.0/24\n   passive-interface default\n"
   },
   {
@@ -1272,5 +1272,89 @@
     "source": "https://www.arista.com/en/um-eos/eos-data-transfer",
     "assumption": "Two VLAN-scoped entries reference the same synthetic MAC on a tagged trunk. Validate the VLAN allow list, peer configuration and FDB hardware capacity.",
     "native": "vlan 120\n!\nvlan 130\n!\ninterface Ethernet3\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface Ethernet3\nmac address-table static 0200.0000.00a1 vlan 130 interface Ethernet3\n"
+  },
+  {
+    "id": "eos-multicast-router",
+    "feature": "pim",
+    "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+    "assumption": "Global unicast routing and the separate IPv4 multicast routing selector. No routing peer is present.",
+    "native": "ip routing\nrouter multicast\n   ipv4\n      routing\n"
+  },
+  {
+    "id": "eos-multicast-pim-rp",
+    "feature": "pim",
+    "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+    "assumption": "Test the hierarchical static RP syntax. This does not prove RP reachability.",
+    "native": "router pim sparse-mode\n   ipv4\n      rp address 192.0.2.10\n"
+  },
+  {
+    "id": "eos-multicast-pim-port",
+    "feature": "pim",
+    "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+    "assumption": "Test interface parameters on a routed port in an isolated namespace. The Linux peer does not run PIM.",
+    "native": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.101/30\n   pim ipv4 sparse-mode\n   pim ipv4 dr-priority 15\n   pim ipv4 hello interval 45\n"
+  },
+  {
+    "id": "eos-multicast-igmp-port",
+    "feature": "igmp-and-mld",
+    "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+    "assumption": "Use nondefault version and query timer on the same port after the PIM attempt. No receiver joins are implied.",
+    "native": "interface Ethernet1\n   ip igmp version 2\n   ip igmp query-interval 150\n"
+  },
+  {
+    "id": "eos-multicast-snoop",
+    "feature": "snooping",
+    "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+    "assumption": "Configure the VLAN-specific snooping querier toggle. An operational querier requires addressing and an active VLAN.",
+    "native": "vlan 310\n   name LAB_MC_310\nip igmp snooping vlan 310 querier\n"
+  },
+  {
+    "id": "eos-multicast-msdp",
+    "feature": "msdp-and-anycast-rp",
+    "source": "https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp",
+    "assumption": "Retain a disabled MSDP neighbor and description. Do not establish a session.",
+    "native": "router msdp\n   peer 192.0.2.20\n      disabled\n      description LAB-MSDP-PEER\n"
+  },
+  {
+    "id": "eos-rip-explicit-timers",
+    "feature": "rip-and-ripng",
+    "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+    "assumption": "cEOSarm-lab 4.35.8M returned all five lines. The isolated guest had no matching network or peer. Confirm forwarding and expiry behavior separately.",
+    "native": "ip routing\nrouter rip\n   no shutdown\n   network 192.0.2.0/24\n   timers 60 90 150\n"
+  },
+  {
+    "id": "eos-pim-shared-rp-groups",
+    "feature": "pim",
+    "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+    "assumption": "Add a disjoint second group range on the same RP. Read back both entries before the next case.",
+    "native": "router pim sparse-mode\n   ipv4\n      rp address 192.0.2.10 239.1.0.0/16\n      rp address 192.0.2.10 239.2.0.0/16\n"
+  },
+  {
+    "id": "eos-extension-repository-url",
+    "feature": "eos-extensions",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37.1F documents management package repository with type url. This defines a synthetic repository only. The .invalid URL is deliberately non-resolving and no extension download or install is requested. Verify the command in the target EOS release and platform before use.",
+    "native": "management package repository lab-ext type url https://repo.example.invalid/eos/extensions/\n"
+  },
+  {
+    "id": "eos-extension-repository-described",
+    "feature": "eos-extensions",
+    "source": "https://www.arista.com/en/um-eos/eos-session-management-commands",
+    "assumption": "EOS 4.37.1F documents an optional repository description alongside type and URL. The example is a repository declaration only, uses a non-resolving synthetic URL, and does not retrieve or install packages. Verify release-specific CLI support.",
+    "native": "management package repository lab-tools description \"Synthetic lab source\" type url https://repo.example.invalid/eos/tools/\n"
+  },
+  {
+    "id": "eos-wan-routed-physical-31",
+    "feature": "ethernet-wan",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Synthetic untagged point-to-point handoff for EOS 4.x on a routed-capable Ethernet port. The /31 is an RFC 3021 point-to-point prefix. Confirm the physical port and peer addressing on the target platform.",
+    "native": "interface Ethernet20\n description synthetic untagged WAN handoff\n no switchport\n ip address 203.0.113.0/31\n no shutdown\n"
+  },
+  {
+    "id": "eos-wan-dot1q-subinterface-31",
+    "feature": "ethernet-wan",
+    "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+    "assumption": "Synthetic single-tag routed handoff for EOS 4.x. Arista documents that the parent Ethernet interface must be routed and administratively up. Confirm subinterface support and VLAN 410 availability on the specific SKU. The /31 is a point-to-point handoff.",
+    "native": "interface Ethernet21\n description synthetic tagged WAN parent\n no switchport\n no shutdown\ninterface Ethernet21.410\n encapsulation dot1q vlan 410\n description synthetic VLAN 410 WAN handoff\n ip address 198.51.100.4/31\n no shutdown\n"
   }
 ]

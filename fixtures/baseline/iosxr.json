@@ -1125,10 +1125,10 @@
       }
     }
   },
-  "iosxr-bng-service-policy": {
-    "native_sha256": "b4c8f4c7947911b35dcb93c006eefa1159e6516c522bb9e7f37f9c376792ec55",
-    "statements": 3,
-    "syntax_sha256": "fa02e5003f8851288a979ce821be1e3dd0ca4b463c3093db4bb65ed9107f1bac",
+  "iosxr-bng-ipoe-dual-stack": {
+    "native_sha256": "d257709e01256f1642f0c675fc6db2869c9d321a54600663dccd96477163cdaf",
+    "statements": 6,
+    "syntax_sha256": "a5b2a143da3feffbf95465cf13459f1adeaeb6c1f6170eaf3d3d8872311561fa",
     "typed": null
   },
   "iosxr-bridge-domain-mac-learning": {
@@ -1249,7 +1249,25 @@
     "native_sha256": "e9cb0b3bd7dc6f0ecc42ad83a15f875fcfe76e2b340b33bb06b1e73c2fe27c39",
     "statements": 4,
     "syntax_sha256": "d6d24f7c08aef2accecc93b3c47638c97540d414f2b4619565fdec592e599fc5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "exec-timeout-minutes": 10,
+              "exec-timeout-seconds": 0,
+              "name": "console"
+            },
+            {
+              "exec-timeout-minutes": 10,
+              "exec-timeout-seconds": 0,
+              "name": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-dci-evpn-stitching-rt": {
     "native_sha256": "db0643ce458e50a088ed978116a8a3968c45dca1f28e9189f8656c2b7d8f55fa",
@@ -1460,6 +1478,46 @@
     "syntax_sha256": "21e93ded46f1624ea3fcb3d44e2236a1e2556774c6a2eca59c25b608a7661241",
     "typed": null
   },
+  "iosxr-ethernet-wan-dot1q-dual-stack-routed": {
+    "native_sha256": "5b86c48941431451b717b7df0dd21466942a31ed5ebdeb9b8bf281a1ae136b7a",
+    "statements": 7,
+    "syntax_sha256": "02be4483a5fdfec074bd1977b083065482e3639d2e09b834dcbef0773c671f54",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "TenGigE0/0/0/1"
+              },
+              "name": "TenGigE0/0/0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.5/31",
+                  "2001:db8:120::1/127"
+                ],
+                "dot1q": {
+                  "outer-id": 120
+                },
+                "enabled": true,
+                "name": "TenGigE0/0/0/1.120"
+              },
+              "name": "TenGigE0/0/0/1.120"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ethernet-wan-efp-pseudowire": {
+    "native_sha256": "2a16b26836f555a0c860e4215ef296f4f67e4107b58a0211819c9e871fa83eb3",
+    "statements": 9,
+    "syntax_sha256": "7a2c5e76bc0c8486eaf348cc02d78d39c83d1e33ceb10f8f25f17e684d63a426",
+    "typed": null
+  },
   "iosxr-evpn-advertise-mac": {
     "native_sha256": "2013ceb3df3ae3fde6b0eb82427fde2e9d7a7a4f23f1d16d4178bb062621ffe2",
     "statements": 3,
@@ -1618,19 +1676,80 @@
     "native_sha256": "5b569cc8463f8272764a4a0d003abdfb8a4596f8ff57b6256ab0a20e2fdeb24d",
     "statements": 4,
     "syntax_sha256": "bec7678e11e7cf5e5fab06f0d0a55ce746f7e4b9b81260affd465b94084e4694",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "max-groups": 4000,
+              "multicast-link": [
+                {
+                  "interface": "TenGigE0/0/0/2",
+                  "max-groups": 3000
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-igmp-snooping-profile": {
     "native_sha256": "b0ac2f78fafa88ab38ecd7de599b0b3f3fdb39112ecbae4510b077a0f8ee9c44",
     "statements": 6,
     "syntax_sha256": "ddd342acd7064f75bf4e8cf0475a424dd536469669e2db8522ef9b4ad0d612c0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxr",
+          "snooping-binding": [
+            {
+              "bridge-domain": "LAB-BD",
+              "bridge-group": "LAB-BG",
+              "snooping-profile-name": "LAB-SNOOP"
+            }
+          ],
+          "snooping-profile": [
+            {
+              "minimum-version": 2,
+              "name": "LAB-SNOOP"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-igmp-static-group-membership": {
     "native_sha256": "16bf0a9cefc20d67d8a27646e344cdb84d9202eb1891b9c238c861a66e6c6e7d",
     "statements": 3,
     "syntax_sha256": "7e2f9d7b6558f14cc5b5aaa7f92da33d1f80ad4c4ff5f103fcbb0c6ed83e4897",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "TenGigE0/0/0/2",
+                  "multicast-group": [
+                    {
+                      "address": "239.10.1.1",
+                      "kind": "static-group"
+                    }
+                  ]
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-ikev2-profile-outline": {
     "native_sha256": "49900cf6d2bcad617f21441cc6175f0f9cde7199db59f80f92c4d81cac9c4bc1",
@@ -2021,7 +2140,26 @@
     "native_sha256": "d8bd685d29c366ec7fb089b8286ddb809deed9cd8cc955f3727a37fac21dfa07",
     "statements": 4,
     "syntax_sha256": "64deccbeb4dfcee176918ee0bffd549bb8574d1e976e5f4177ea5917002ff00a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv6",
+              "max-groups": 2000,
+              "multicast-link": [
+                {
+                  "interface": "TenGigE0/0/0/3",
+                  "max-groups": 1500
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-mpls-ldp-interface-transport-address": {
     "native_sha256": "94512954928aaf2709c8d0148345a52c02d0a79c3647c7470514969ee3cd4c0e",
@@ -2093,19 +2231,81 @@
     "native_sha256": "0aa65754c2616156f163348f600172ac77c0db2dfeb11f565cb5e33c1e5df873",
     "statements": 2,
     "syntax_sha256": "7ad5c60f37d59f4f678bb415c4d879526fd7bd4bde19e69c46753b7055009e48",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "default-peer": "192.0.2.30"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-msdp-peer-originator-id": {
     "native_sha256": "8c2e73958227688974af1126c197640e4c6ac81869d5fb91f76ca53d29d92237",
     "statements": 3,
     "syntax_sha256": "11fd1752245e5c9b707ca283f41a3cc053bf484147ebf6b4e672129abb0c04f5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "msdp-peer": [
+              {
+                "address": "192.0.2.30"
+              }
+            ],
+            "originator-id": "Loopback0"
+          },
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-multicast-routing-ssm-range": {
     "native_sha256": "56cba852ca007971541a5919b5aa4bb1c5891aa2a911027491d65d96338bc5a1",
     "statements": 6,
     "syntax_sha256": "658e43c733b90d9acfcfd614880586c62fd12a4f9839c3bf06b74cc59e31d805",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "232.10.0.0",
+                    "wildcard": "0.0.0.255"
+                  },
+                  "position": 1,
+                  "protocol": "ipv4",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-SSM",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "all-interfaces": true,
+              "family": "ipv4",
+              "ssm-list": "LAB-SSM",
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-nat44-cgn-pool-map": {
     "native_sha256": "6a759c6a33060cbef4ea08ceaa3164c3c00946801b752f68480df90c96d7f46a",
@@ -2421,31 +2621,104 @@
     "native_sha256": "d860cb65e4a0409c3e32931b1c369894dbae0a1a27633866992fe3deb227fd02",
     "statements": 5,
     "syntax_sha256": "a81862d922530729e618ad87e615dc32e0b9f675002f3656368e244327ba7e11",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "dr-priority": 40,
+                  "hello-interval": 30,
+                  "interface": "TenGigE0/0/0/1"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-pim-rp-address-and-interface": {
     "native_sha256": "b15fdb0e542607a5d8b7d168f0b72a59574380f4d45299b35c9d522038074782",
     "statements": 5,
     "syntax_sha256": "6851967301980eda3fa60f91ca5584d4e5f3e0c52368a7dd7f325462ebbb8cd3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "hello-interval": 45,
+                  "interface": "TenGigE0/0/0/1"
+                }
+              ],
+              "static-rp": [
+                {
+                  "address": "192.0.2.20"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-pim-rp-bsr-candidate": {
     "native_sha256": "0aa24005e91be3da1df182f3deff738b090963da7ac2fab14b494e755ec2319a",
     "statements": 5,
     "syntax_sha256": "11f6f02aeeebbbdf275bff0428018ce0365c32f951d9905e716b0584e84c2b99",
-    "typed": null
-  },
-  "iosxr-ppp-subscriber-remote-pool": {
-    "native_sha256": "89948773dd80c675d82ea0d57ae2ebe2ea8c9150ab0c4ff443781eecdfb119da",
-    "statements": 2,
-    "syntax_sha256": "636dc74ef4891db845d0e93683298c10ff1bc91e63347f25ba94397028d18a50",
-    "typed": null
-  },
-  "iosxr-pppoe-access-dynamic-template": {
-    "native_sha256": "056bb90ac5489ab3e468cba73f6459f537cf939eaeb70a5204b2a785fcb509c3",
-    "statements": 2,
-    "syntax_sha256": "4b68b446035e51724d89f98189bd1092b09a1be2c605f09e3ff94a53ac4cb1a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "address": "239.10.0.0",
+                    "wildcard": "0.0.255.255"
+                  },
+                  "position": 1,
+                  "protocol": "ipv4",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "4",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "candidate-rp": {
+                "address": "192.0.2.20",
+                "group-list": "4",
+                "interval": 60,
+                "priority": 100
+              },
+              "family": "ipv4",
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-prefix-set": {
     "native_sha256": "8458eaae9fec4d10d52e3eb16bafc0206056d178d02f82dee5be5decdd58da9c",
@@ -2484,25 +2757,178 @@
     "native_sha256": "fe91ceaed2fd88cccba1a6cb312af3e776a9402661e8dddaae73b8cc031cc31b",
     "statements": 5,
     "syntax_sha256": "4fda28650ad1391ec0586f689ee98808ecdcdfdd15b87316fd636d1534bdeb7b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/7"
+              },
+              "name": "TenGigE0/0/0/7"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-SHAPE-40P",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-percent",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "output",
+              "policy-name": "LAB-SHAPE-40P",
+              "policy-type": "class-based",
+              "target": "TenGigE0/0/0/7",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-qos-marking-class-policy": {
     "native_sha256": "2069fe118fea49c093cb88c6e3733fdf8632bb6854935d476888d97570004c67",
     "statements": 5,
     "syntax_sha256": "88259476c89ad02801364981691da952b0fffde66a5822d3e44a9902629f380c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-VOICE",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "ef"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MARKING",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "set-dscp",
+                      "value": "ef"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxr-qos-police-policy": {
     "native_sha256": "ee3cbf1407ca2221cad09b8794ad672c85692336c511e8876f3fb1693a7c0c94",
     "statements": 5,
     "syntax_sha256": "31faf7536118bf3e3b86ccbcad887e9fa8a3415ef0749bbcdcf29641ec7010c9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxr",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-POLICE",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "conform": "transmit",
+                      "exceed": "drop",
+                      "kind": "police",
+                      "rate": "100",
+                      "unit": "mbps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxr-qos-policy-map": {
     "native_sha256": "f52bf7a9e61bbc1f72fcc47e8220b25bae549bef0f68b066047c91bb1064cf7f",
     "statements": 9,
     "syntax_sha256": "bdd1eafd40134abf16b70ebb30d9bcf8aa716a7cdf991f5fb9d43fcddb81694d",
-    "typed": null
+    "typed": null,
+    "xr_session": {
+      "boundary": "commit\n",
+      "candidate": {
+        "opennv-rosetta:device": {
+          "qos": {
+            "profile": "iosxr",
+            "qos-class-map": [
+              {
+                "map-type": "standard",
+                "match-mode": "match-any",
+                "name": "LAB-VOICE",
+                "qos-match": [
+                  {
+                    "kind": "dscp",
+                    "value": "ef"
+                  }
+                ]
+              }
+            ],
+            "qos-interface-setting": [],
+            "qos-policy-map": [
+              {
+                "name": "LAB-EDGE",
+                "policy-type": "class-based",
+                "qos-policy-class": [
+                  {
+                    "name": "LAB-VOICE",
+                    "qos-action": [
+                      {
+                        "kind": "priority-level",
+                        "value": "1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "qos-service-policy-binding": []
+          }
+        }
+      }
+    }
   },
   "iosxr-radius-server-group": {
     "native_sha256": "c795d65b7d6de19315b489296098a01081a07f6a02ed27847e6be40dc10d162d",
@@ -2652,7 +3078,29 @@
     "native_sha256": "2091e778087680e6ca45573d44abf2967946b25910f1fdedc14f181ee2dd07f8",
     "statements": 4,
     "syntax_sha256": "d0f6c7f1540527a33dac7e38fb233a4c037ae618629e4f6653acf55db4113376",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxr",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "GigabitEthernet0/0/0/0",
+                  "receive-version": "2",
+                  "send-version": "2"
+                }
+              ],
+              "syntax": "xr",
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-route-policy": {
     "native_sha256": "fb48522e2e430eedaf335b4fcfe0b70c54e71ac9e677ae64fafe16bb2d4a78b6",
@@ -3255,19 +3703,68 @@
     "native_sha256": "9fef2f17908c03f0857bc008821159ea6a1d9bc3ab85ab7ed87f264e2678c34a",
     "statements": 6,
     "syntax_sha256": "743c5e62fd76c70fe862cb6e6cf4beae11499c2d02ef1c747cc3e7f70655f858",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "all-interfaces": true,
+              "family": "ipv4",
+              "immediate-switch": true,
+              "mdt-data": "232.200.10.0/24",
+              "mdt-source": "Loopback0",
+              "vrf": "LAB-CUSTOMER-A"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-vpn-multicast-mdt-default": {
     "native_sha256": "d84749c030350690eb3fcb56df715ec04ec461357d0cce3dc3769ecd949138ff",
     "statements": 6,
     "syntax_sha256": "acc187e3e16ee2b20768a474b9111578610487168d6fa7f5d8a3375a2314cb11",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "all-interfaces": true,
+              "family": "ipv4",
+              "mdt-default": "232.10.0.1",
+              "mdt-source": "Loopback0",
+              "vrf": "LAB-CUSTOMER-A"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-vpn-multicast-pim-vrf": {
     "native_sha256": "e686e6ef7059af2f8d2b602703f9aaac61fbf5a01b976ba60737b1447dbde207",
     "statements": 5,
     "syntax_sha256": "7c7bde339df687c294198b6910a79da2b16ae0be435fc89583a9e7a247a50f35",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "hello-interval": 30,
+              "static-rp": [
+                {
+                  "address": "192.0.2.20"
+                }
+              ],
+              "vrf": "LAB-CUSTOMER-A"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-vrf-bgp": {
     "native_sha256": "f29995232b3558a9a23445f793b479ae8ac5700a85b66f999ceb8c8b49c2f63b",

@@ -1,0 +1,342 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-services-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "services-rip",
+      "expected_readback": [
+        "ip routing",
+        "router rip",
+        "   no shutdown",
+        "   network 192.0.2.0/24",
+        "   timers 60 90 150"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no shutdown",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "network 192.0.2.0/24",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "timers 60 90 150",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "router rip",
+        "   timers 60 90 150",
+        "   network 192.0.2.0/24",
+        "   no shutdown"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "services-rip-passive",
+      "expected_readback": [
+        "router rip",
+        "   passive-interface default"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router rip",
+          "mode": "rip",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "passive-interface default",
+          "mode": "rip",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router rip"
+      ],
+      "missing": [
+        "   passive-interface default"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "passive-interface default",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "services-qos-trust",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   qos trust dscp"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "qos trust dscp",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   qos trust dscp"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "services-qos-shape",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   shape rate 5000000"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "shape rate 5000000",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   shape rate 5000000"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "services-console",
+      "expected_readback": [
+        "management console",
+        "   idle-timeout 30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management console",
+          "mode": "management-console",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "idle-timeout 30",
+          "mode": "management-console",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "management console",
+        "   idle-timeout 30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "services-ssh",
+      "expected_readback": [
+        "management ssh",
+        "   idle-timeout 30"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "management ssh",
+          "mode": "management-ssh",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "idle-timeout 30",
+          "mode": "management-ssh",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "management ssh",
+        "   idle-timeout 30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "services-pim-legacy",
+      "expected_readback": [
+        "ip pim rp-address 192.0.2.10 239.1.0.0/16"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip pim rp-address 192.0.2.10 239.1.0.0/16",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [],
+      "missing": [
+        "ip pim rp-address 192.0.2.10 239.1.0.0/16"
+      ],
+      "status": "readback_mismatch"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-27T23:40:11.088154+00:00"
+}

@@ -55,6 +55,46 @@ PHASES: dict[str, dict[str, Any]] = {
             "set interfaces loopback lo ",
         ),
     },
+    "multicast": {
+        "candidate": "multicast.set",
+        "raw": "multicast.raw.txt",
+        "fixture": "multicast/candidate.set",
+        "start": "ROSETTA_MULTICAST_READBACK_START",
+        "end": "ROSETTA_MULTICAST_READBACK_END",
+        "count": 21,
+        "strict_prefixes": (
+            "set protocols ",
+            "set interfaces ethernet eth0 ",
+            "set interfaces loopback lo ",
+        ),
+    },
+    "discovery": {
+        "candidate": "discovery.set",
+        "raw": "discovery.raw.txt",
+        "fixture": "discovery/candidate.set",
+        "start": "ROSETTA_DISCOVERY_READBACK_START",
+        "end": "ROSETTA_DISCOVERY_READBACK_END",
+        "count": 11,
+        "strict_prefixes": (
+            "set protocols ",
+            "set service lldp ",
+            "set interfaces ethernet eth0 ",
+            "set interfaces loopback lo ",
+        ),
+    },
+    "wan": {
+        "candidate": "wan.set",
+        "raw": "wan.raw.txt",
+        "fixture": "wan/candidate.set",
+        "start": "ROSETTA_WAN_READBACK_START",
+        "end": "ROSETTA_WAN_READBACK_END",
+        "count": 11,
+        "strict_prefixes": (
+            "set protocols ",
+            "set interfaces ethernet eth0 ",
+            "set interfaces loopback lo ",
+        ),
+    },
 }
 
 
@@ -120,11 +160,12 @@ def main() -> int:
     if len(expected) != spec["count"] or len(allowed) != len(expected) or () in allowed:
         print("The literal phase allowlist or statement count is invalid.", file=sys.stderr)
         return 1
-    # A live ISO can add a generated hardware address. Ignore it only when
-    # the same value was present before configuration. Never export it.
+    # An ISO can declare a bare loopback or generate a MAC. Exclude only
+    # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase == "igp":
-        before, after = "ROSETTA_IGP_INITIAL_START", "ROSETTA_IGP_INITIAL_END"
+    if phase in {"igp", "multicast", "discovery", "wan"}:
+        prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
+        before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
         initial_show = source.find("show configuration commands", first, last)
         if (
@@ -132,21 +173,29 @@ def main() -> int:
             or source.count(after) != 1
             or not 0 <= first < initial_show < last < start_index
         ):
-            print("No bounded initial IGP configuration readback.", file=sys.stderr)
+            print("No bounded initial configuration readback.", file=sys.stderr)
             return 1
         for line in source[initial_show:last].splitlines():
             tokens = normalize(line)
-            if (
+            if tokens in allowed:
+                print("The candidate overlaps the boot configuration.", file=sys.stderr)
+                return 1
+            if tokens == ("set", "interfaces", "loopback", "lo") and phase in {
+                "multicast",
+                "discovery",
+                "wan",
+            }:
+                if tokens in boot_defaults:
+                    return 1
+                boot_defaults.add(tokens)
+            elif (
                 tokens[:5] == ("set", "interfaces", "ethernet", "eth0", "hw-id")
                 and len(tokens) == 6
                 and re.fullmatch(r"(?i:[0-9a-f]{2}(?::[0-9a-f]{2}){5})", tokens[-1])
             ):
+                if any(item[:5] == tokens[:5] for item in boot_defaults):
+                    return 1
                 boot_defaults.add(tokens)
-            elif tokens in allowed:
-                print("The IGP candidate overlaps the boot configuration.", file=sys.stderr)
-                return 1
-        if len(boot_defaults) > 1:
-            return 1
     observed: dict[tuple[str, ...], str] = {}
     for line in source[show_index:end_index].splitlines():
         canonical = normalize(line)
@@ -173,7 +222,7 @@ def main() -> int:
                 return 1
             observed[canonical] = line.strip()
     if boot_defaults:
-        print("The IGP boot interface identity changed.", file=sys.stderr)
+        print("The boot interface identity changed.", file=sys.stderr)
         return 1
     if len(observed) != spec["count"]:
         print(
@@ -197,7 +246,9 @@ def main() -> int:
     provenance = {
         "guest_version": versions[0],
         "phase": phase,
-        "prerequisites": ["eth0", "lo"] if phase in {"ospfv3", "igp"} else [],
+        "prerequisites": ["eth0", "lo"]
+        if phase in {"ospfv3", "igp", "multicast", "discovery", "wan"}
+        else [],
         "iso_filename": ISO_NAME,
         "iso_url": ISO_URL,
         "iso_sha256": ISO_SHA256,
@@ -213,6 +264,31 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
+    if phase == "wan":
+        provenance.update(
+            {
+                "readback_scope": "Ethernet and RIP families excluding unchanged boot defaults",
+                "route_exchange_asserted": False,
+                "tag_forwarding_asserted": False,
+            }
+        )
+    if phase == "discovery":
+        provenance.update(
+            {
+                "readback_scope": "LLDP, protocols and Ethernet settings excluding unchanged boot defaults",
+                "cdp_exchange_asserted": False,
+                "pvlan_isolation_asserted": False,
+                "pim_adjacency_asserted": False,
+            }
+        )
+    if phase == "multicast":
+        provenance.update(
+            {
+                "readback_scope": "exact protocols and target interface, unchanged boot identity and bare loopback excluded",
+                "multicast_forwarding_asserted": False,
+                "rip_adjacency_asserted": False,
+            }
+        )
     if phase == "igp":
         provenance.update(
             {

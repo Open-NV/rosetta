@@ -45,7 +45,9 @@ def terms(path):
 
 def plausible(name, parts):
     # Suppress misleading homonyms and references outside the intended context.
-    if parts[0] in {"perf-mgmt", "performance-mgmt", "sonic-flex-counter", "tracks"}:
+    if parts[0] == "sonic-flex-counter":
+        return name == "SONiC counter polling"
+    if parts[0] in {"perf-mgmt", "performance-mgmt", "tracks"}:
         return False
     if name not in {"SNMP", "Environmental alarms"} and any(
         x in parts for x in {"snmp", "snmp-server"}

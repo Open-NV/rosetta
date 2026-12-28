@@ -457,9 +457,6 @@ iosxe-sdwan-rip-v2-interface-policy|RIP and RIPng
 iosxe-sdwan-aaa-named-local-login-list|AAA method lists
 iosxe-sdwan-aaa-radius-fallback-list|RADIUS
 iosxe-sdwan-aaa-tacacs-login-and-accounting|TACACS+
-iosxe-sdwan-wifi-wlan-enterprise-profile|Wi-Fi
-iosxe-sdwan-wifi-management-interface|Wi-Fi
-iosxe-sdwan-serial-frame-relay-lmi-dlci|Serial and WAN
 vyos-bgp-instance-private-as|Instance and AS
 vyos-bgp-peer-group-ebgp|Templates
 vyos-bgp-ipv4-ipv6-unicast|Address families
@@ -493,7 +490,6 @@ vyos-ipsec-route-based-peer|IPsec and IKE
 vyos-ipsec-policy-tunnel-description|IPsec and IKE
 vyos-openvpn-client-udp|OpenVPN and SSTP
 vyos-openvpn-server-tun-pool|OpenVPN and SSTP
-vyos-pppoe-service-profile|PPPoE and subscribers
 vyos-dns-forwarding-restricted|DNS proxy and forwarding
 vyos-dhcp-server-small-scope|DHCP server
 vyos-ssh-limited-listener|SSH
@@ -720,7 +716,6 @@ ios-gre|GRE and IP tunnels
 ios-mpls-forwarding|MPLS forwarding
 ios-ldp-router-id|LDP
 ios-nat44|NAT44
-ios-serial-ppp|Serial and WAN
 ios-gre-keepalive|GRE and IP tunnels
 ios-mac-acl|MAC ACLs
 ios-acl-bind|ACL bindings
@@ -762,7 +757,6 @@ iosxe-private-vlan-isolated|Private VLAN
 iosxe-private-vlan-promiscuous|Private VLAN
 iosxe-storm-control|Storm control
 iosxe-spanning-tree-mst|STP
-iosxe-pagp-channel|PAgP
 iosxe-port-security-sticky|Port security
 iosxe-dot1x-radius|802.1X and MAB
 iosxe-dhcp-snooping-alternate|DHCP snooping
@@ -816,7 +810,6 @@ iosxe-qos-policing|Policing
 iosxe-qos-shaping|Shaping and scheduling
 iosxe-acl-binding|ACL bindings
 iosxe-remote-access-ssh-vty|Console and VTY
-iosxe-pppoe-bba|PPPoE and subscribers
 iosxe-sdwan-evc-name|QinQ and EVC
 iosxe-sdwan-cts-manual|TrustSec
 iosxe-sdwan-pki-anchor|TLS and trust
@@ -1083,7 +1076,6 @@ ios-aaa-named-local-method-list|AAA method lists
 ios-tacacs-group-no-key|TACACS+
 ios-pki-trustpoint-stub|TLS and trust
 ios-eem-syslog-marker|Event automation
-ios-pagp-nonsilent-channel|PAgP
 ios-static-bridge-fdb|Bridging and FDB
 ios-cdp-advertisement-timer|CDP
 ios-dhcpv6-information-pool|DHCPv6
@@ -1097,7 +1089,6 @@ ios-l2vpn-static-ethernet-pseudowire|L2VPN
 ios-mvpn-default-mdt|VPN multicast
 ios-dmvpn-nhrp-mgre-base|DMVPN and NHRP
 ios-zbf-lab-zone-policy|Firewall
-ios-pppoe-profile-and-template|PPPoE and subscribers
 ios-management-aaa-session-auth|AAA method lists
 ios-tacacs-command-authorization-policy|TACACS+
 ios-l2vpn-vpls-vfi-peer|VPLS
@@ -1155,8 +1146,6 @@ iosxr-vxlan-l2-gateway|VXLAN
 iosxr-mac-acl-interface|MAC ACLs
 iosxr-lpts-control-plane-flow|Control-plane policing
 iosxr-ikev2-profile-outline|IPsec and IKE
-iosxr-pppoe-access-dynamic-template|PPPoE and subscribers
-iosxr-bng-service-policy|BNG and service policies
 iosxr-qos-marking-class-policy|Marking and trust
 iosxr-qos-police-policy|Policing
 iosxr-span-to-file-capture|Packet capture
@@ -1324,10 +1313,8 @@ vyos-anycast-gateway-pseudo-ethernet|Anycast gateway
 vyos-evpn-multihoming-uplink-tracking|EVPN multihoming
 vyos-config-tree-retain-commit-history|VyOS configuration tree
 vyos-resource-conntrack-capacity|Device resource behavior
-ios-bng-pppoe-profile|BNG and service policies
 iosxe-smart-license-offline-transport|Licensing
 iosxe-stackwise-virtual-domain|Multichassis aggregation
-iosxe-bng-pppoe-profile|BNG and service policies
 iosxe-sdwan-smart-license-offline-transport|Licensing
 iosxe-sdwan-controller-omp-send-path-limit|OMP
 nxos-smart-license-offline-transport|Licensing
@@ -1379,7 +1366,6 @@ iosxe-pnp-https-backup-ipv6|Zero-touch provisioning
 vyos-tacacs-disabled-server-endpoint|TACACS+
 vyos-tls-syslog-name-validation|TLS and trust
 vyos-ipv6-ra-zero-router-lifetime|IPv6 first-hop security
-vyos-bng-pppoe-session-policy-timers|BNG and service policies
 vyos-container-log-policy-placeholder|Application hosting
 ios-eigrp-passive-default|EIGRP
 ios-eigrp-stub-receive|EIGRP
@@ -1443,9 +1429,7 @@ sonic-bgp-af-max-prefix-restart-seconds|Prefix limits
 sonic-bgp-af-max-prefix-warning-only|Prefix limits
 sonic-bgp-af-route-reflector-client-ipv4|Route reflection
 sonic-bgp-af-route-reflector-client-ipv6|Route reflection
-ios-vpdn-ppp-client-address-pool|Remote access
 iosxe-flexvpn-authorization-pool|Remote access
-iosxr-ppp-subscriber-remote-pool|Remote access
 iosxr-dci-evpn-stitching-rt|DC interconnect
 nxos-bgp-graceful-restart-issu|Failure and upgrade behavior
 nxos-capture-cpu-physical-rx|Packet capture
@@ -1570,3 +1554,90 @@ ios-ospf-remote-lfa-mpls-ldp|IGP fast reroute
 ios-ospf-lfa-roles|IGP fast reroute
 ios-ospf-lfa-area-remote|IGP fast reroute
 ios-netconf-sshv2-minimum|NETCONF
+eos-multicast-router|PIM
+eos-multicast-pim-rp|PIM
+eos-multicast-pim-port|PIM
+eos-multicast-igmp-port|IGMP and MLD
+eos-multicast-snoop|Snooping
+eos-multicast-msdp|MSDP and anycast RP
+iosxe-igmp-snooping-address|Snooping
+iosxe-igmp-snooping-two-vlans|Snooping
+iosxe-igmp-snooping-querier-off|Snooping
+vyos-mld-v2-timer|IGMP and MLD
+vyos-mld-interval-count|IGMP and MLD
+vyos-mld-join-multiple-sources|IGMP and MLD
+eos-rip-explicit-timers|RIP and RIPng
+vyos-pim6-interface-priority|PIM
+vyos-pim-interface-source|PIM
+vyos-pim-level-timers|PIM
+vyos-pim6-level-timers|PIM
+eos-pim-shared-rp-groups|PIM
+ios-c1000-sflow-dual-collector|sFlow
+ios-c1000-sflow-interface-sampling|sFlow
+ios-catalyst6500-vss-domain-membership|Multichassis aggregation
+ios-catalyst6500-vss-deferred-activation|Multichassis aggregation
+iosxe-otv-multicast-overlay-edge|OTV
+iosxe-otv-overlay-isis-timers|OTV
+iosxe-otv-overlay-vlan-service-instance|OTV
+eos-extension-repository-url|EOS extensions
+eos-extension-repository-described|EOS extensions
+vyos-cdp-legacy-protocol-global|CDP
+vyos-cdp-legacy-interface|CDP
+vyos-private-vlan-local-proxy-arp|Private VLAN
+vyos-private-vlan-local-proxy-arp-vif|Private VLAN
+sonic-flex-buffer-pool-watermark|SONiC counter polling
+sonic-flex-debug-counter|SONiC counter polling
+sonic-flex-eni|SONiC counter polling
+sonic-flex-dash-meter|SONiC counter polling
+sonic-flex-ha-set|SONiC counter polling
+sonic-flex-icmp-session|SONiC counter polling
+sonic-flex-pfcwd|SONiC counter polling
+sonic-flex-pg-drop|SONiC counter polling
+sonic-flex-pg-watermark|SONiC counter polling
+sonic-flex-port|SONiC counter polling
+sonic-flex-port-rates|SONiC counter polling
+sonic-flex-port-buffer-drop|SONiC counter polling
+sonic-flex-port-phy-attr|SONiC counter polling
+sonic-flex-queue|SONiC counter polling
+sonic-flex-queue-watermark|SONiC counter polling
+sonic-flex-rif|SONiC counter polling
+sonic-flex-rif-rates|SONiC counter polling
+sonic-flex-acl|SONiC counter polling
+sonic-flex-flow-cnt-trap|SONiC counter polling
+sonic-flex-flow-cnt-route|SONiC counter polling
+sonic-flex-tunnel|SONiC counter polling
+sonic-flex-wred-ecn-queue|SONiC counter polling
+sonic-flex-wred-ecn-port|SONiC counter polling
+sonic-flex-srv6|SONiC counter polling
+sonic-flex-switch|SONiC counter polling
+sonic-flex-copp-stats|SONiC counter polling
+sonic-flex-icmp-min|SONiC counter polling
+sonic-flex-icmp-max|SONiC counter polling
+sonic-flex-queue-delay|SONiC counter polling
+sonic-flex-disabled|SONiC counter polling
+eos-wan-routed-physical-31|Ethernet WAN
+eos-wan-dot1q-subinterface-31|Ethernet WAN
+ios-ethernet-wan-dot1q-routed-handoff|Ethernet WAN
+ios-rip-ethernet-extranet|RIP and RIPng
+iosxe-ethernet-wan-qinq-routed-handoff|Ethernet WAN
+iosxe-ethernet-wan-evc-qos|Ethernet WAN
+iosxe-rip-ethernet-extranet|RIP and RIPng
+iosxe-sdwan-ethernet-wan-cedge-transport|Ethernet WAN
+iosxr-bng-ipoe-dual-stack|BNG and service policies
+iosxr-ethernet-wan-dot1q-dual-stack-routed|Ethernet WAN
+iosxr-ethernet-wan-efp-pseudowire|Ethernet WAN
+nxos-wan-routed-physical-31|Ethernet WAN
+nxos-wan-dot1q-subinterface-31|Ethernet WAN
+sonic-wan-routed-physical-31|Ethernet WAN
+sonic-wan-dot1q-subinterface-31|Ethernet WAN
+vyos-wan-routed-physical-31|Ethernet WAN
+vyos-wan-dot1q-vif-31|Ethernet WAN
+ios-ipoe-dhcp-isg-subscriber|BNG and service policies
+iosxe-ipoe-dhcp-isg-subscriber|BNG and service policies
+ios-remote-access-flexvpn-ipv4-ethernet|Remote access
+iosxe-remote-access-flexvpn-ipv6-ethernet|Remote access
+vyos-remote-access-ikev2-x509-ethernet|Remote access
+sonic-wan-tagged-down|Ethernet WAN
+sonic-wan-tagged-v6|Ethernet WAN
+sonic-wan-tagged-partner|Ethernet WAN
+sonic-wan-bundle-partner|Ethernet WAN

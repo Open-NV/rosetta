@@ -72,15 +72,6 @@
     "verification": "Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test."
   },
   {
-    "id": "iosxr-asr9k-hardware-serial-ppp",
-    "feature": "Serial and WAN",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-5/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-75x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_010110.html",
-    "assumption": "IOS XR 7.5 on an ASR 9000 with the supported 4xT 12-in-1 Serial SPA and an installed channelized T1/E1 or clear-channel controller. Serial0/2/1/1 is a lab interface path. Validate actual rack, slot, subslot, and port mapping. PPP requires a compatible far-end.",
-    "native": "interface Serial0/2/1/1\n encapsulation ppp",
-    "scope": "Physical Cisco ASR 9000 with supported 4xT 12-in-1 Serial SPA. IOS XR 7.5.x",
-    "verification": "show running-config interface Serial0/2/1/1 confirms encapsulation. Link and protocol state require a compatible serial cable and peer."
-  },
-  {
     "id": "iosxr-ncs5500-hardware-cfm-continuity-check",
     "feature": "Ethernet OAM",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/79x/b-interfaces-hardware-component-cg-ncs5500-79x/configuring-ethernet-oam.html",

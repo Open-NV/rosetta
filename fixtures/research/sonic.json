@@ -1433,5 +1433,257 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-frr-mgmt-framework/templates/ospfd/ospfd.conf.db.interface.j2",
     "assumption": "Change only the interface VRF attribute in this pair. Check whether the static OSPF template distinguishes the two vrf inputs. Port ownership, daemon acceptance and operational state need separate checks.",
     "native": "{\n  \"OSPFV2_ROUTER\": {\n    \"default\": {\n      \"router-id\": \"192.0.2.17\"\n    },\n    \"VrfBlue\": {\n      \"router-id\": \"192.0.2.18\"\n    }\n  },\n  \"OSPFV2_INTERFACE\": {\n    \"Ethernet8|0.0.0.0\": {\n      \"metric\": \"60\",\n      \"vrf_name\": \"VrfBlue\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-flex-buffer-pool-watermark",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable BUFFER_POOL_WATERMARK polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"BUFFER_POOL_WATERMARK\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-debug-counter",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable DEBUG_COUNTER polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"DEBUG_COUNTER\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-eni",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable ENI polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"ENI\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-dash-meter",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable DASH_METER polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"DASH_METER\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-ha-set",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable HA_SET polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"HA_SET\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-icmp-session",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable ICMP_SESSION polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"ICMP_SESSION\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-pfcwd",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PFCWD polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PFCWD\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-pg-drop",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PG_DROP polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PG_DROP\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-pg-watermark",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PG_WATERMARK polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PG_WATERMARK\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-port",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PORT polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PORT\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-port-rates",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PORT_RATES polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PORT_RATES\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-port-buffer-drop",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PORT_BUFFER_DROP polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PORT_BUFFER_DROP\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-port-phy-attr",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable PORT_PHY_ATTR polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"PORT_PHY_ATTR\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-queue",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable QUEUE polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"QUEUE\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-queue-watermark",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable QUEUE_WATERMARK polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"QUEUE_WATERMARK\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\",\n      \"BULK_CHUNK_SIZE\": \"32\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-rif",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable RIF polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"RIF\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-rif-rates",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable RIF_RATES polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"RIF_RATES\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-acl",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable ACL polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"ACL\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-flow-cnt-trap",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable FLOW_CNT_TRAP polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"FLOW_CNT_TRAP\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-flow-cnt-route",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable FLOW_CNT_ROUTE polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"FLOW_CNT_ROUTE\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-tunnel",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable TUNNEL polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"TUNNEL\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-wred-ecn-queue",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable WRED_ECN_QUEUE polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"WRED_ECN_QUEUE\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-wred-ecn-port",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable WRED_ECN_PORT polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"WRED_ECN_PORT\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-srv6",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable SRV6 polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"SRV6\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-switch",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable SWITCH polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"SWITCH\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-copp-stats",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Enable COPP_STATS polling using only group-specific fields from the pinned YANG. The settings cannot create the underlying objects. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"COPP_STATS\": {\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"POLL_INTERVAL\": \"5000\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"false\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-icmp-min",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Minimum ICMP echo session counter poll interval in milliseconds. No echo session is created. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"ICMP_SESSION\": {\n      \"POLL_INTERVAL\": \"1000\",\n      \"FLEX_COUNTER_STATUS\": \"enable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-icmp-max",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Maximum ICMP echo session interval in milliseconds with polling disabled. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"ICMP_SESSION\": {\n      \"POLL_INTERVAL\": \"30000\",\n      \"FLEX_COUNTER_STATUS\": \"disable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-queue-delay",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Delay one queue counter group and leave port rates disabled. SAI bulk size and port-rate dependencies are platform specific. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"QUEUE\": {\n      \"POLL_INTERVAL\": \"15000\",\n      \"FLEX_COUNTER_STATUS\": \"enable\",\n      \"FLEX_COUNTER_DELAY_STATUS\": \"true\",\n      \"BULK_CHUNK_SIZE\": \"64\"\n    },\n    \"PORT_RATES\": {\n      \"FLEX_COUNTER_STATUS\": \"disable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-flex-disabled",
+    "feature": "sonic-counter-polling",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-flex_counter.yang",
+    "assumption": "Disable two related groups without specifying intervals. Test hardware resource release separately. Validate SAI capabilities and actual counter movement on the target ASIC.",
+    "native": "{\n  \"FLEX_COUNTER_TABLE\": {\n    \"WRED_ECN_QUEUE\": {\n      \"FLEX_COUNTER_STATUS\": \"disable\"\n    },\n    \"WRED_ECN_PORT\": {\n      \"FLEX_COUNTER_STATUS\": \"disable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-wan-routed-physical-31",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-interface.yang",
+    "assumption": "Synthetic SONiC CONFIG_DB L3 physical Ethernet interface. The interface must be a configured port in the target platform inventory. A /31 is used for the routed point-to-point handoff. This fragment does not add a PORT entry or platform-specific port setup.",
+    "native": "{\n  \"INTERFACE\": {\n    \"Ethernet100|203.0.113.10/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-wan-dot1q-subinterface-31",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/subport/sonic-sub-port-intf-hld.md",
+    "assumption": "Synthetic SONiC CONFIG_DB long-name VLAN subinterface and IPv4 address entry for a dot1Q handoff. SONiC's sub-port design treats the suffix in the long name as the VLAN ID; `vlan` is only for short-name subinterfaces. Platform support, parent port inventory, and release behavior still require target validation. The /31 is a point-to-point prefix.",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet104.410\": {\n      \"admin_status\": \"up\"\n    },\n    \"Ethernet104.410|198.51.100.10/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-wan-tagged-down",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "SONiC long-name Ethernet subinterface Ethernet8.201 in the default VRF. Requires a routed parent and matching VLAN on the peer. Check operational carrier, address binding and forwarding separately.",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.201\": {\n      \"admin_status\": \"down\"\n    },\n    \"Ethernet8.201|203.0.113.16/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-wan-tagged-v6",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "SONiC long-name Ethernet subinterface Ethernet8.202 in the default VRF. Requires a routed parent and matching VLAN on the peer. Check operational carrier, address binding and forwarding separately.",
+    "native": "{\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.202\": {\n      \"admin_status\": \"up\"\n    },\n    \"Ethernet8.202|2001:db8:202::1/127\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-wan-tagged-partner",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "SONiC long-name Ethernet subinterface Ethernet8.203 in VrfPartner. Requires a routed parent and matching VLAN on the peer. Check operational carrier, address binding and forwarding separately.",
+    "native": "{\n  \"VRF\": {\n    \"VrfPartner\": {}\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"Ethernet8.203\": {\n      \"admin_status\": \"up\",\n      \"vrf_name\": \"VrfPartner\"\n    },\n    \"Ethernet8.203|198.51.100.20/31\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-wan-bundle-partner",
+    "feature": "ethernet-wan",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
+    "assumption": "SONiC long-name Ethernet subinterface PortChannel1.55 in VrfPartner. Requires a routed parent and matching VLAN on the peer. Check operational carrier, address binding and forwarding separately.",
+    "native": "{\n  \"VRF\": {\n    \"VrfPartner\": {}\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel1.55\": {\n      \"admin_status\": \"down\",\n      \"vrf_name\": \"VrfPartner\"\n    },\n    \"PortChannel1.55|2001:db8:55::1/127\": {}\n  }\n}\n"
   }
 ]

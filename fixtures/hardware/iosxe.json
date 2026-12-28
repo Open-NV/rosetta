@@ -117,15 +117,6 @@
     "verification": "show ethernet cfm maintenance-points reports configured local and remote maintenance points after the VLAN service and peer are present."
   },
   {
-    "id": "iosxe-lab-asr1000-serial-ppp",
-    "feature": "Serial and WAN",
-    "source": "https://www.cisco.com/c/en/us/td/docs/interfaces_modules/shared_port_adapters/configuration/ASR1000/xe-16-7/asr1000-sip-spa-16-7-book/m_asr-spa-t1serial-config.html",
-    "assumption": "ASR 1000 IOS XE 16.7.x with the 8-port channelized T1/E1 serial SPA in the documented slot/subslot/port layout. The synthetic serial interface uses PPP. Controller framing, clocking, IP addressing, and peer configuration are separate prerequisites.",
-    "native": "interface Serial2/0/0:0\n encapsulation ppp",
-    "scope": "Physical Cisco ASR 1000 with 8-port channelized T1/E1 serial SPA",
-    "verification": "show interfaces Serial2/0/0:0 reports the configured PPP encapsulation when the SPA and channel are installed and supported."
-  },
-  {
     "id": "iosxe-lab-c9300-wred-policy",
     "feature": "Buffers and WRED",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html",
@@ -142,24 +133,6 @@
     "native": "transceiver type all\n monitoring interval 1200",
     "scope": "Catalyst 9300, IOS XE 17.13, DOM-capable transceivers",
     "verification": "Check running configuration and compare actual optical monitoring timestamps against the configured cadence."
-  },
-  {
-    "id": "iosxe-c9800-disabled-wlan",
-    "feature": "Wi-Fi",
-    "source": "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-13/config-guide/b_wl_17_13_cg.pdf#page=361",
-    "assumption": "Use an unused profile name and WLAN ID. Keep the lab WLAN administratively disabled and unbound from production AP tags.",
-    "native": "wlan LAB-DISABLED 25 LAB-SSID\n shutdown",
-    "scope": "Catalyst 9800 wireless controller, IOS XE 17.13.x",
-    "verification": "Verify that the controller lists ID 25 with the intended SSID and disabled state. No RF behavior is inferred."
-  },
-  {
-    "id": "iosxe-lte-profile-pair",
-    "feature": "Cellular",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/iot-antennas/cellular-pluggable-modules/b-cellular-pluggable-interface-module-configuration-guide.pdf#page=68",
-    "assumption": "Modem data and attach profiles are pre-provisioned by a lab provider. Slot and profile ranges must be checked for each PIM.",
-    "native": "controller Cellular 0/2/0\n lte sim data-profile 2 attach-profile 1 slot 0",
-    "scope": "IOS XE router with eligible LTE pluggable module in slot 0/2/0",
-    "verification": "Inspect active SIM selection, registration and attached profile on a shielded test network with an approved test SIM."
   },
   {
     "id": "iosxe-asr-cgn-mode",
@@ -187,33 +160,6 @@
     "native": "sdm prefer nat",
     "scope": "NAT template capable Catalyst 9500, IOS XE 17.13.x",
     "verification": "Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits."
-  },
-  {
-    "id": "iosxe-atm-p2p-pvc",
-    "feature": "ATM PVCs",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/xe-16-12/atm-xe-16-12-book/atm-cfg-atm-xe.html",
-    "assumption": "Choose a compatible module and carrier-lab PVC. Encapsulation and traffic contract must be checked separately.",
-    "native": "interface ATM0/1/0.21 point-to-point\n pvc 0/66",
-    "scope": "IOS XE 16.12 router with ATM point-to-point subinterface",
-    "verification": "Check the provisioned PVC and compare traffic counters on both endpoints of the lab circuit."
-  },
-  {
-    "id": "iosxe-isr1100-vdsl2",
-    "feature": "DSL controllers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/xe-17/isr1100-sw-config-xe-17/m_configuring_adsl_vdsl.pdf#page=6",
-    "assumption": "The lab modem and DSLAM support VDSL2 and the identified controller location is populated.",
-    "native": "controller VDSL 0/3/0\n operating mode vdsl2",
-    "scope": "Cisco ISR 1100 with VDSL interface, IOS XE 17",
-    "verification": "Read the line training result and negotiated rates at each end and verify the expected modulation."
-  },
-  {
-    "id": "iosxe-ir1800-ignition-delay",
-    "feature": "Vehicle power management",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/IR1800/software/b-cisco-ir1800-scg/m-ignition-power-management.pdf#page=7",
-    "assumption": "This delay only applies when the ignition function is active. A controlled test supply must be available.",
-    "native": "ignition off-timer 240",
-    "scope": "Cisco IR1800 with an isolated ignition-sense test harness",
-    "verification": "Confirm the configured delay and measure the shutdown interval during a lab ignition-off cycle."
   },
   {
     "id": "iosxe-c9500-receive-pause",

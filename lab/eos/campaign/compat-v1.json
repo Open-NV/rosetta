@@ -1,0 +1,173 @@
+{
+  "case_set_id": "eos-compat-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.0/24",
+    "192.0.2.10",
+    "router rip",
+    "router pim",
+    "LAB-QOS-ACL",
+    "LAB-CLASS",
+    "LAB-POLICY"
+  ],
+  "cases": [
+    {
+      "id": "compat-rip",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Check the stored prefix after supplying an address with host bits. The passive setting rejected by the earlier trial is excluded.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router rip",
+          "mode": "rip"
+        },
+        {
+          "command": "network 192.0.2.7/24",
+          "mode": "rip"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rip"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "router rip",
+        "   network 192.0.2.0/24",
+        "   no shutdown"
+      ]
+    },
+    {
+      "id": "compat-pim",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Check whether EOS accepts the older flat command and returns hierarchical RP syntax with the same multicast scope.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip pim rp-address 192.0.2.10 239.1.0.0/16",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16"
+      ]
+    },
+    {
+      "id": "compat-pim-groups",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Add a disjoint second group range on the same RP. Read back both entries before the next case.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router pim sparse-mode",
+          "mode": "pim"
+        },
+        {
+          "command": "ipv4",
+          "mode": "pim-v4"
+        },
+        {
+          "command": "rp address 192.0.2.10 239.2.0.0/16",
+          "mode": "pim-v4"
+        }
+      ],
+      "expected": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10 239.1.0.0/16",
+        "      rp address 192.0.2.10 239.2.0.0/16"
+      ]
+    },
+    {
+      "id": "compat-qos-acl",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Standalone IPv4 classifier prerequisite using a documentation prefix.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip access-list LAB-QOS-ACL",
+          "mode": "qos-acl"
+        },
+        {
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "qos-acl"
+        }
+      ],
+      "expected": [
+        "ip access-list LAB-QOS-ACL",
+        "   10 permit ip 198.51.100.0/24 any"
+      ]
+    },
+    {
+      "id": "compat-qos-match",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Check match-any CLI against the stored class map and IPv4 ACL reference.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "class-map type qos match-any LAB-CLASS",
+          "mode": "qos-map"
+        },
+        {
+          "command": "match ip access-group LAB-QOS-ACL",
+          "mode": "qos-map"
+        }
+      ],
+      "expected": [
+        "class-map type qos LAB-CLASS",
+        "   match ip access-group LAB-QOS-ACL"
+      ]
+    },
+    {
+      "id": "compat-qos-mark",
+      "source": "https://www.arista.com/en/um-eos/eos-quality-of-service",
+      "assumption": "Check the stored mark under the class and policy. No interface attachment or live traffic.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type quality-of-service LAB-POLICY",
+          "mode": "qos-policy"
+        },
+        {
+          "command": "class LAB-CLASS",
+          "mode": "qos-class"
+        },
+        {
+          "command": "set dscp 18",
+          "mode": "qos-class"
+        }
+      ],
+      "expected": [
+        "policy-map type quality-of-service LAB-POLICY",
+        "   class LAB-CLASS",
+        "      set dscp 18"
+      ]
+    }
+  ]
+}

@@ -53,6 +53,21 @@ def enabled(value):
     return value == "up"
 
 
+def vlan_sub_interface_config(key, fields):
+    """Decode supported VLAN_SUB_INTERFACE base-row attributes."""
+    if interface_table(key) != "VLAN_SUB_INTERFACE" or not isinstance(fields, dict):
+        raise ConfigError("Invalid SONiC VLAN subinterface row")
+    cfg = {}
+    for field, value in fields.items():
+        if field == "admin_status":
+            cfg["enabled"] = enabled(value)
+        elif field == "vrf_name" and isinstance(value, str):
+            cfg["vrf"] = vrf_name(value)
+        else:
+            raise ConfigError("Unsupported SONiC VLAN subinterface field")
+    return cfg
+
+
 def port_config(table, key, fields):
     expected = "INTERFACE" if table == "PORT" else "PORTCHANNEL_INTERFACE"
     if interface_table(key) != expected:
@@ -103,9 +118,14 @@ def vlan_member(key, fields):
 def write_interface(result, row):
     name, cfg = row["name"], row["config"]
     table = interface_table(name)
+    if table == "VLAN_SUB_INTERFACE" and set(cfg) - {"name", "address", "enabled", "vrf"}:
+        raise ConfigError("Unsupported SONiC VLAN subinterface attribute")
     is_lag = table == "PORTCHANNEL_INTERFACE"
     fields = {}
-    for db, field in (LAG_FIELDS if is_lag else PORT_FIELDS).items():
+    aliases = LAG_FIELDS if is_lag else PORT_FIELDS
+    if table == "VLAN_SUB_INTERFACE":
+        aliases = {"admin_status": "enabled", "vrf_name": "vrf"}
+    for db, field in aliases.items():
         if field not in cfg:
             continue
         value = cfg[field]
@@ -113,15 +133,21 @@ def write_interface(result, row):
             value = value["policy"]
         elif db == "admin_status":
             value = "up" if value else "down"
+        elif db == "vrf_name":
+            value = vrf_name(value)
         fields[db] = str(value)
-    if fields and table not in {"INTERFACE", "PORTCHANNEL_INTERFACE"}:
+    if fields and table not in {"INTERFACE", "PORTCHANNEL_INTERFACE", "VLAN_SUB_INTERFACE"}:
         raise ConfigError("SONiC port attributes need a physical or aggregate port")
-    if fields or (len(cfg) == 1 and table in {"INTERFACE", "PORTCHANNEL_INTERFACE"}):
+    if table in {"INTERFACE", "PORTCHANNEL_INTERFACE"} and (fields or len(cfg) == 1):
         result.setdefault("PORTCHANNEL" if is_lag else "PORT", {})[name] = fields
     if "aggregate-id" in cfg:
         result.setdefault("PORTCHANNEL_MEMBER", {})[cfg["aggregate-id"] + "|" + name] = {}
     if "address" in cfg or "vrf" in cfg or table not in {"INTERFACE", "PORTCHANNEL_INTERFACE"}:
         entries = result.setdefault(table, {})
-        entries[name] = {"vrf_name": cfg["vrf"]} if "vrf" in cfg else {}
+        entries[name] = (
+            fields
+            if table == "VLAN_SUB_INTERFACE"
+            else ({"vrf_name": cfg["vrf"]} if "vrf" in cfg else {})
+        )
         for addr in cfg.get("address", []):
             entries[f"{name}|{addr}"] = {}

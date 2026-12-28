@@ -99,15 +99,6 @@
     "verification": "show bfd neighbors confirms the session only with a configured peer. IOSv's unsupported list is https://developer.cisco.com/docs/modeling-labs/2-4/iosv/."
   },
   {
-    "id": "ios-lab-hardware-serial-ppp",
-    "feature": "Serial and WAN",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/800/819/software/configuration/Guide/819_SCG/6ser_conf.html",
-    "assumption": "Cisco 819 ISR synchronous serial interface hardware and supported IOS release. PPP requires a compatible peer. This case configures encapsulation only and leaves addressing and activation to the lab topology.",
-    "native": "interface Serial0\n encapsulation ppp",
-    "scope": "Cisco 819 ISR synchronous serial interface",
-    "verification": "show interfaces Serial0 reports PPP encapsulation when the serial interface hardware is present."
-  },
-  {
     "id": "ios-lab-hardware-pause-receive",
     "feature": "Ethernet pause",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html",
@@ -162,15 +153,6 @@
     "verification": "Compare the observed sensor update cadence for temperature and optical power with the requested interval."
   },
   {
-    "id": "ios-ap-local-ssid",
-    "feature": "Wi-Fi",
-    "source": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/service-set-identifier-ssid/210516-SSIDs-and-VLANs-configuration-on-Autonom.html",
-    "assumption": "This is an SSID reference only. Keep the radio isolated and disabled until separate authentication, security and country profiles have been reviewed.",
-    "native": "dot11 ssid ROSETTA-LAB\n!\ninterface Dot11Radio0\n ssid ROSETTA-LAB",
-    "scope": "Aironet autonomous IOS AP, available Dot11Radio0",
-    "verification": "Check the SSID to radio binding in the running configuration. Association and encryption need an independently reviewed test plan."
-  },
-  {
     "id": "ios-ethernet-link-discovery",
     "feature": "Ethernet OAM",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/15-mt/ce-15-mt-book/ce-oam.pdf#page=14",
@@ -223,32 +205,5 @@
     "native": "interface GigabitEthernet0/2\n ip nbar protocol-discovery",
     "scope": "NBAR-enabled classic IOS router on a supported interface",
     "verification": "Use controlled traffic for known protocols and compare discovery packet counts with the test generator."
-  },
-  {
-    "id": "ios-atm-snap",
-    "feature": "ATM PVCs",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-mt/atm-15-mt-book.pdf#page=170",
-    "assumption": "VPI 1 and VCI 120 must be provisioned at both ends. Match SNAP encapsulation to the lab circuit.",
-    "native": "interface ATM1/0\n pvc 1/120\n  encapsulation aal5snap",
-    "scope": "Cisco IOS 15M&T router with ATM interface",
-    "verification": "Verify the active PVC and encapsulation, then measure cell counters on a matching switched ATM test circuit."
-  },
-  {
-    "id": "ios-frame-relay-p2p",
-    "feature": "Frame Relay",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan_frly/configuration/15-mt/wan-frly-15-mt-book/wan-mqc-fr-tfshp.html",
-    "assumption": "Use an existing point-to-point subinterface on an isolated provisioned access link. DLCIs are locally significant.",
-    "native": "interface Serial0/0.20 point-to-point\n frame-relay interface-dlci 201",
-    "scope": "Cisco IOS 15M&T serial interface, Frame Relay encapsulation already enabled",
-    "verification": "Verify DLCI 201 maps to the correct subinterface and compare local and remote PVC state after LMI exchange."
-  },
-  {
-    "id": "ios-880-vdsl-auto",
-    "feature": "DSL controllers",
-    "source": "https://www.cisco.com/en/US/docs/routers/access/800/880/software/configuration/guide/SCG_880_series.pdf#page=37",
-    "assumption": "Automatic modulation can be a default omitted from the running configuration. Record controller status independently.",
-    "native": "controller VDSL 0\n operating mode auto",
-    "scope": "Cisco 880 series with integrated VDSL controller",
-    "verification": "Check the negotiated modulation and line state against an isolated DSLAM. Keep explicit default and omitted value as separate inputs."
   }
 ]

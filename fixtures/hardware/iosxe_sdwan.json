@@ -81,15 +81,6 @@
     "verification": "Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext."
   },
   {
-    "id": "iosxe-sdwan-sim-qualified-template",
-    "feature": "Cellular",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cellular-commands.html",
-    "assumption": "Use Manager validation and preserve the controller-specific attach and data profile order. Modem, carrier authorization and valid SIM profiles are prerequisites.",
-    "native": "controller Cellular 0/2/0\n lte sim attach-profile 1 data-profile 2 slot 0",
-    "scope": "Catalyst SD-WAN IOS XE 17.6.1a or later qualified CLI template, LTE PIM",
-    "verification": "Check the device preview, attached configuration, selected modem profile and test SIM registration in an isolated controller lab."
-  },
-  {
     "id": "iosxe-sdwan-ha-application-scope",
     "feature": "Redundancy",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html",
@@ -133,42 +124,6 @@
     "native": "platform qfp utilization monitor load 80",
     "scope": "QFP-equipped cEdge and compatible SD-WAN Manager CLI template",
     "verification": "Check device preview and installed alarm threshold, then compare utilization notifications with a bounded lab traffic ramp."
-  },
-  {
-    "id": "iosxe-sdwan-atm-pvc",
-    "feature": "ATM PVCs",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-atm-native-commands.html",
-    "assumption": "The VPI and VCI identify a lab circuit and are not a generic service allocation. Confirm ATM hardware and the parent interface.",
-    "native": "interface ATM0/2/0.71 point-to-point\n pvc 0/71",
-    "scope": "ATM-capable cEdge with corresponding service module and Manager CLI template",
-    "verification": "Validate the template preview and confirm the active PVC and return traffic from an isolated ATM endpoint."
-  },
-  {
-    "id": "iosxe-sdwan-frame-relay-dlci",
-    "feature": "Frame Relay",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html",
-    "assumption": "Confirm module naming and LMI type. The DLCI is local to the test circuit. The interface is isolated from production.",
-    "native": "interface Serial0/1/0\n encapsulation frame-relay\n frame-relay lmi-type ansi\n frame-relay interface-dlci 210",
-    "scope": "Controller-managed cEdge serial service module with matched Frame Relay exchange",
-    "verification": "Confirm DLCI 210 is present after template attachment and check LMI exchange and active virtual circuit state."
-  },
-  {
-    "id": "iosxe-sdwan-vdsl-auto",
-    "feature": "DSL controllers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vdsl-commands.html",
-    "assumption": "Confirm physical slot and supported modulation. A default auto setting may be absent from generated running configuration.",
-    "native": "controller VDSL 0/0/0\n operating mode auto",
-    "scope": "VDSL controller on a supported cEdge with Manager and isolated DSLAM",
-    "verification": "Compare controller status with the selected modulation on the lab DSLAM and record startup and retraining times."
-  },
-  {
-    "id": "iosxe-sdwan-ignition-delay",
-    "feature": "Vehicle power management",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ignition-power-management-commands.html",
-    "assumption": "Confirm platform, power wiring and timer range in the target release. Keep the device isolated from vehicle operations.",
-    "native": "ignition off-timer 180",
-    "scope": "Ignition-equipped industrial cEdge with a protected power bench",
-    "verification": "Check the preview and verify the observed delay from ignition state transition to controlled shutdown under lab power."
   },
   {
     "id": "iosxe-sdwan-system-location",
@@ -304,15 +259,6 @@
     "native": "l2vpn sdwan instance 41 point-to-point",
     "scope": "Managed Catalyst IOS XE 17.16.1a qualification, point-to-point overlay",
     "verification": "Verify instance mode in the Manager preview and compare VC identifiers before forwarding any lab frames."
-  },
-  {
-    "id": "iosxe-sdwan-pppoe-access",
-    "feature": "PPPoE and subscribers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html",
-    "assumption": "An independently provisioned dialer and isolated access concentrator are required. No subscriber secrets are included.",
-    "native": "interface GigabitEthernet0/0/1.201\n encapsulation dot1Q 201\n pppoe enable group global\n pppoe-client dial-pool-number 2",
-    "scope": "Managed Catalyst IOS XE 17.2.1v qualification, VLAN access",
-    "verification": "Verify dot1Q tagging, discovery, pool binding and negotiated addressing against a synthetic subscriber."
   },
   {
     "id": "iosxe-sdwan-voice-outbound",

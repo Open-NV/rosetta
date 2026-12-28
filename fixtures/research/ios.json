@@ -721,13 +721,6 @@
     "native": "access-list 10 permit 198.51.100.0 0.0.0.255\ninterface GigabitEthernet0/0\n ip nat inside\ninterface GigabitEthernet0/1\n ip nat outside\nip nat inside source list 10 interface GigabitEthernet0/1 overload"
   },
   {
-    "id": "ios-serial-ppp",
-    "feature": "serial-and-wan",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-cfg-ser-if.html",
-    "assumption": "Serial PPP fragment for legacy IOS hardware only. Interface naming, controller configuration, and encapsulation support depend on the installed serial card.",
-    "native": "interface Serial0/0/0\n encapsulation ppp"
-  },
-  {
     "id": "ios-gre-keepalive",
     "feature": "gre-and-ip-tunnels",
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/configuration/15-sy/ir-15-sy-book/ir-impl-tun.html",
@@ -952,13 +945,6 @@
     "native": "event manager applet LAB-MARKER\n event syslog pattern \"LAB-EVENT-MARKER\"\n action 1.0 syslog msg \"LAB-EEM-MATCHED\"\n"
   },
   {
-    "id": "ios-pagp-nonsilent-channel",
-    "feature": "pagp",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swethchl.html",
-    "assumption": "Classic IOS 15.0(2)SE Catalyst PAgP channel-group candidate. `desirable non-silent` requires a compatible PAgP partner and consistent member configuration. Interface numbering is platform specific.",
-    "native": "interface GigabitEthernet0/1\n channel-group 7 mode desirable non-silent\n"
-  },
-  {
     "id": "ios-static-bridge-fdb",
     "feature": "bridging-and-fdb",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swadmin.html",
@@ -1048,13 +1034,6 @@
     "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html",
     "assumption": "IOS 15.1S zone-based policy firewall object configuration uses a narrow synthetic TCP class and inspect action. No interface is assigned to a zone, so this creates policy objects without changing forwarding on a live interface.",
     "native": "zone security LAB-INSIDE\nzone security LAB-OUTSIDE\nclass-map type inspect match-any LAB-TCP\n match protocol tcp\npolicy-map type inspect LAB-INSPECT\n class type inspect LAB-TCP\n  inspect\n class class-default\n  drop\nzone-pair security LAB-IN-OUT source LAB-INSIDE destination LAB-OUTSIDE\n service-policy type inspect LAB-INSPECT\n"
-  },
-  {
-    "id": "ios-pppoe-profile-and-template",
-    "feature": "pppoe-and-subscribers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/bba-15-mt-book/bba-pppoe-baa.html",
-    "assumption": "IOS 15M&T PPPoE profile references a virtual template and is attached to a lab Ethernet interface. No subscriber authentication credentials, address pool, or live access circuit is included.",
-    "native": "bba-group pppoe LAB-PPPOE\n virtual-template 100\ninterface Virtual-Template100\n ip unnumbered Loopback0\n ppp authentication chap\ninterface GigabitEthernet0/1\n pppoe enable group LAB-PPPOE\n"
   },
   {
     "id": "ios-management-aaa-session-auth",
@@ -1171,8 +1150,8 @@
   {
     "id": "ios-qinq-service-instance",
     "feature": "qinq-and-evc",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-s/atm-15-s-book/atm-sup-eth-infra.pdf#page=7",
-    "native": "interface GigabitEthernet0/1\n service instance 25 ethernet LAB-EVC\n  encapsulation dot1q 125 second-dot1q 25\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf#page=16",
+    "native": "interface GigabitEthernet0/1\n service instance 25 ethernet\n  encapsulation dot1q 125 second-dot1q 25\n",
     "assumption": "IOS 15S Ethernet service instance. Confirm service instance support, EVC registration and inner tag matching. No rewrite or forwarding bridge is included."
   },
   {
@@ -1188,13 +1167,6 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube_fund/configuration/15-mt/cube-fund-15-mt-book.pdf#page=79",
     "native": "dial-peer voice 701 voip\n destination-pattern 7101\n session protocol sipv2\n session target ipv4:192.0.2.71\n",
     "assumption": "IOS 15M&T CUBE-style outbound dial peer. Use only an isolated voice lab. No live provider, registration, inbound trust or codec negotiation is included."
-  },
-  {
-    "id": "ios-bng-pppoe-profile",
-    "feature": "bng-and-service-policies",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/ir-15-mt-book/bba-pppoe-baa.html",
-    "assumption": "Cisco IOS Release 15MT PPPoE BBA profile example. The profile references virtual-template 20 but does not bind the profile to an access interface or enable PPPoE, so it does not by itself initiate subscriber sessions. Platform and release support must be checked.",
-    "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
   },
   {
     "id": "ios-eigrp-passive-default",
@@ -1251,13 +1223,6 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_bgp/command/reference/irg_book/irg_bgp3.html?bookSearch=true",
     "assumption": "Classic Cisco IOS BGP route-reflector client configured in IPv4 unicast address-family mode. The client remote AS equals the local AS, so this is iBGP. Explicit activation and client marking are AF-scoped. Configure only where this router is intended to reflect routes to the client.",
     "native": "router bgp 64512\n neighbor 192.0.2.41 remote-as 64512\n address-family ipv4 unicast\n  neighbor 192.0.2.41 activate\n  neighbor 192.0.2.41 route-reflector-client\n exit-address-family\n"
-  },
-  {
-    "id": "ios-vpdn-ppp-client-address-pool",
-    "feature": "remote-access",
-    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/vpdn/configuration/15-mt/vpdn-15-mt-book.pdf#page=156",
-    "assumption": "IOS 15M&T VPDN virtual template for an L2TP endpoint with a pre-existing pool. Configure the VPDN binding, authentication, local addressing and policy separately. Verify per-user overrides on the NAS.",
-    "native": "interface Virtual-Template30\n peer default ip address pool LAB-REMOTE-PPP\n"
   },
   {
     "id": "ios-bgp-peer-af-limits-v4-v6",
@@ -1419,5 +1384,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cns/configuration/15-s/cns-15-s-book/netconf-sshv2.html",
     "assumption": "Lower limits from the IOS 15S command guide. This deliberately tiny message limit is a boundary test and could prevent real requests from succeeding.",
     "native": "ip ssh version 2\nnetconf ssh\nnetconf lock-time 1\nnetconf max-sessions 4\nnetconf max-message 1\n"
+  },
+  {
+    "id": "ios-c1000-sflow-dual-collector",
+    "feature": "sflow",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst1000/software/releases/15_2_7_e/configuration_guides/sys_mgmt/b_1527e_sys_mgmt_c1000_cg/m_sm_configuring_sflow.html",
+    "assumption": "Cisco IOS Release 15.2(7)Ex on a standalone Catalyst 1000. IOS documentation specifies a maximum of two collectors and requires routing plus a reachable collector. SFlow is unsupported when booted in stack mode. The agent address is a synthetic SVI address.",
+    "native": "sflow agent ip 192.0.2.10\nsflow collector id 1 ip 198.51.100.10 port 6343 datagram-size 1024\nsflow collector id 2 ip 198.51.100.11 port 6344 datagram-size 1400\n"
+  },
+  {
+    "id": "ios-c1000-sflow-interface-sampling",
+    "feature": "sflow",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst1000/software/releases/15_2_7_e/configuration_guides/sys_mgmt/b_1527e_sys_mgmt_c1000_cg/m_sm_configuring_sflow.html",
+    "assumption": "Cisco IOS Release 15.2(7)Ex on a standalone Catalyst 1000 with collector 1 configured and reachable. The documented physical-interface sampling commands permit direction-specific sampling and counter polling. Sample rates and header length are within the guide's stated ranges.",
+    "native": "interface GigabitEthernet1/0/15\n sflow flow-sampling input id 1 rate 512 hdr-size 128\n sflow flow-sampling output id 1 rate 1024 hdr-size 256\n sflow counter-sampling id 1 interval 30\n"
+  },
+  {
+    "id": "ios-catalyst6500-vss-domain-membership",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/virtual_switching_systems.html",
+    "assumption": "Catalyst 6500 VSS on IOS 15.5SY with Supervisor Engine 2T. Check chassis IDs, software, compatible virtual switch links and recovery policy before review. This is a fragment without conversion or reload.",
+    "native": "switch virtual domain 100\n switch 1\n switch 1 priority 150\n"
+  },
+  {
+    "id": "ios-catalyst6500-vss-deferred-activation",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/virtual_switching_systems.html",
+    "assumption": "Catalyst 6500 VSS on IOS 15.5SY with Supervisor Engine 2T. Check chassis IDs, software, compatible virtual switch links and recovery policy before review. This is a fragment without conversion or reload.",
+    "native": "switch virtual domain 100\n standby port delay 90\n standby port bringup 15 3\n"
+  },
+  {
+    "id": "ios-ethernet-wan-dot1q-routed-handoff",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-2s/lsw-vlan-cfg-rtg.html",
+    "assumption": "Classic IOS Ethernet router subinterface with a single 802.1Q service VLAN and a routed IPv4 point-to-point handoff. Uses documentation-only addressing. Confirm interface naming, VLAN handoff, and IOS image support on the target router.",
+    "native": "interface GigabitEthernet0/0\n no shutdown\n!\ninterface GigabitEthernet0/0.110\n description Synthetic carrier Ethernet IPv4 handoff\n encapsulation dot1Q 110\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n"
+  },
+  {
+    "id": "ios-rip-ethernet-extranet",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Synthetic RIPv2 over Ethernet. The local 198.51.100.0/24 must exist on a separate connected interface. Exchange only the agreed /24 in each direction. Review authentication, ingress controls and routing isolation with the partner before use. No live neighbor test.",
+    "native": "ip prefix-list PARTNER-IN seq 10 permit 203.0.113.0/24\nip prefix-list PARTNER-OUT seq 10 permit 198.51.100.0/24\ninterface GigabitEthernet0/1\n description Partner Ethernet handoff\n ip address 192.0.2.1 255.255.255.252\n ip rip send version 2\n ip rip receive version 2\n no shutdown\n!\nrouter rip\n version 2\n no auto-summary\n passive-interface default\n no passive-interface GigabitEthernet0/1\n network 192.0.2.0\n network 198.51.100.0\n distribute-list prefix PARTNER-IN in GigabitEthernet0/1\n distribute-list prefix PARTNER-OUT out GigabitEthernet0/1\n"
+  },
+  {
+    "id": "ios-ipoe-dhcp-isg-subscriber",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/isg/configuration/15-2s/isg-acess-ip-sess.html",
+    "assumption": "Ethernet access VLAN 401. DHCP initiates an ISG IP subscriber session on a directly connected network. Requires an ISG-capable image, a reachable DHCP server and matching subscriber control policy. Session activation and authorization are untested.",
+    "native": "interface GigabitEthernet0/1/0.401\n encapsulation dot1Q 401\n ip address 192.0.2.1 255.255.255.0\n no shutdown\n ip subscriber l2-connected\n  initiator dhcp\n"
+  },
+  {
+    "id": "ios-remote-access-flexvpn-ipv4-ethernet",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/en/US/docs/ios-xml/ios/sec_conn_ike2vpn/configuration/15-mt/sec-cfg-flex-serv.html",
+    "assumption": "FlexVPN over Ethernet with certificate references and a separate address pool. Requires an approved IPsec transform set, AAA policy, trusted certificates and client identity restrictions. Verify platform support and routing to the client address pool.",
+    "native": "aaa new-model\n!\naaa authorization network RA-AUTHZ local\n!\ncrypto pki certificate map RA-CERTMAP 1\n subject-name co lab-client\n!\ncrypto ikev2 authorization policy RA-AUTH\n pool RA-POOL\n!\ncrypto ikev2 profile RA-IKE\n match certificate RA-CERTMAP\n authentication local rsa-sig\n authentication remote rsa-sig\n pki trustpoint RA-TP\n aaa authorization group cert list RA-AUTHZ RA-AUTH\n virtual-template 10\n!\ncrypto ipsec profile RA-IPSEC\n set transform-set RA-TS\n set ikev2-profile RA-IKE\n!\ninterface Ethernet0/0\n ip address 192.0.2.1 255.255.255.252\n no shutdown\n!\ninterface Virtual-Template10 type tunnel\n ip unnumbered Ethernet0/0\n tunnel mode ipsec ipv4\n tunnel protection ipsec profile RA-IPSEC\n!\nip local pool RA-POOL 198.51.100.10 198.51.100.50\n"
   }
 ]

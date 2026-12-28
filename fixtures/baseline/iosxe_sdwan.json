@@ -1502,7 +1502,33 @@
     "native_sha256": "b445acb999f4c0616dfe78185340aef68d3f76bf9b4ee2a21ae7ebdc63cf0f4d",
     "statements": 3,
     "syntax_sha256": "39796dc955e774079148b679a0044eb0efcd24640676dcf4063cec7352dc3d09",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-MARK",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "set-cos",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-dot1x-global": {
     "native_sha256": "d69f56492cd4eaa5544235ac292db0f8989b5a75a83756760ea26965cd460e96",
@@ -1801,6 +1827,26 @@
               "id": "BRANCH",
               "profile": "iosxe_sdwan",
               "syntax": "named"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ethernet-wan-cedge-transport": {
+    "native_sha256": "35f34df813333c5dd6032bf3cb2f7ca9f6224786fffd2c5beb4f49adbb0fbe94",
+    "statements": 5,
+    "syntax_sha256": "5a644c79556980882ef030f2d54cf3498cecefb91db632975d033e4648a85c63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "transport": [
+            {
+              "name": "GigabitEthernet1",
+              "tunnel": {
+                "color": "biz-internet",
+                "encapsulation": "ipsec"
+              }
             }
           ]
         }
@@ -2341,13 +2387,65 @@
     "native_sha256": "4f2b74dd0313073587889e624ce085486f056bdf39107f7aae81a9db5f47463e",
     "statements": 4,
     "syntax_sha256": "18d9d65bf778d8bee4ef11647ffd71f4e6145d2eb57ad8689b0be495e9ce0e12",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "198.51.100.0"
+                }
+              ],
+              "rip-passive-interface": [
+                {
+                  "name": "GigabitEthernet2",
+                  "passive": true
+                }
+              ],
+              "syntax": "managed",
+              "version": 2,
+              "vrf": "default"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-rip-v2-service-network": {
     "native_sha256": "c072632ea9ad30062c47f99f01c105de8fa63a905353cfcbdf1c5ffa96d72f5c",
     "statements": 4,
     "syntax_sha256": "1deea638fe7a66eda3d6e87f1adb91573818e0e2790a051763d03525b015c062",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "iosxe_sdwan",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "default",
+              "syntax": "managed",
+              "version": 2,
+              "vrf": "default"
+            },
+            {
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "198.51.100.0"
+                }
+              ],
+              "syntax": "managed",
+              "vrf": "10"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-route-policy-prefix-filter": {
     "native_sha256": "4bf2f8e3eaaaabf3e36ddadccdf2699b6ddf9c02b1f913325fff13ea9501a4e1",
@@ -2429,12 +2527,6 @@
         }
       }
     }
-  },
-  "iosxe-sdwan-serial-frame-relay-lmi-dlci": {
-    "native_sha256": "0a8fc3b74f621a96dd4e3823aa4733b2218b927db62f5f4c0948ca4e107d0830",
-    "statements": 4,
-    "syntax_sha256": "ad8fbad2fe18f13e879aa3e218890d084f8988aea911c61edf3c2b93df5f8808",
-    "typed": null
   },
   "iosxe-sdwan-service-bgp": {
     "native_sha256": "580ed93a924c9ab4b245a64594036fb4c91985d9d574d2f36d0e2fb00a0600a3",
@@ -2764,7 +2856,63 @@
     "native_sha256": "53cb695bc15b62eaa573b3f32f6a0b6092a1f3654cd1198e54a3ef8db728f784",
     "statements": 7,
     "syntax_sha256": "bc3fa0ce56e9461c1f2da0d4ee26dc4edfad840b87bd227e3764f8b90c27ce45",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet3"
+              },
+              "name": "GigabitEthernet3"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [
+            {
+              "map-type": "standard",
+              "match-mode": "match-any",
+              "name": "LAB-VOICE",
+              "qos-match": [
+                {
+                  "kind": "dscp",
+                  "value": "ef"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-SERVICE-QOS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-VOICE",
+                  "qos-action": [
+                    {
+                      "kind": "priority-percent",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": [
+            {
+              "direction": "output",
+              "policy-name": "LAB-SERVICE-QOS",
+              "policy-type": "class-based",
+              "target": "GigabitEthernet3",
+              "target-kind": "interface"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-service-vrf": {
     "native_sha256": "197683a4151a550f3c4bc345c687aaced337893ac7b8ec79f1fb6d38557c535f",
@@ -2886,7 +3034,20 @@
     "native_sha256": "66951449f16ca2f22b2cc1cea4b88ed36e37d2c79a17ccebe69d81a00e3df9b5",
     "statements": 1,
     "syntax_sha256": "e2b2b13e32e858c9dc9b203590e5ea99aecf6d35d5ada7dee49f7974b3b29f97",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "ssm-map-query-dns": true,
+              "vrf": "default"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
   },
   "iosxe-sdwan-static-route-service-vrf": {
     "native_sha256": "1da189b16a7df583c28e8411ad410769d441a650f3df27166ff6f50f0a783657",
@@ -3197,9 +3358,9 @@
     }
   },
   "iosxe-sdwan-transport-tunnel-interface": {
-    "native_sha256": "9b4be2c2cdc9539e40c49d3bfff747b513c276736bdd69c95a0b7c3caaafe46a",
+    "native_sha256": "773cb2bbfdadb6bff56b4416e8ce86d3a00c8cd96f917bdcff557d0a8b7b19e7",
     "statements": 6,
-    "syntax_sha256": "3bde91c831043631a0470687bee33dbabfc744109277baf91227cbf44fed634d",
+    "syntax_sha256": "ff7c89030437737e95873e5e0fcead680a57994fb4491cf0331340f4ceffd4b6",
     "typed": {
       "opennv-rosetta:device": {
         "sd-wan": {
@@ -3208,7 +3369,7 @@
               "name": "Loopback4",
               "tunnel": {
                 "bind": "GigabitEthernet4",
-                "color": "lte",
+                "color": "metro-ethernet",
                 "encapsulation": "ipsec"
               }
             }
@@ -3221,18 +3382,6 @@
     "native_sha256": "512fece174f71d25380a733cd641832f1f0b593b4bbcea1b6ff53347e2bcc1ed",
     "statements": 6,
     "syntax_sha256": "36d34f6027e0bac2f0c21c66ea60c3ca54b855de1370aab28ec8ee24ed48611f",
-    "typed": null
-  },
-  "iosxe-sdwan-wifi-management-interface": {
-    "native_sha256": "d39cd126347eb5ad3afc92bd6b1176a692c77a5b76690e17eeba20fbe25cc660",
-    "statements": 1,
-    "syntax_sha256": "e9e2db5949ea42a5eefbadba5151c6d2c0d954ac20e0a0ac9f4434270a7478c9",
-    "typed": null
-  },
-  "iosxe-sdwan-wifi-wlan-enterprise-profile": {
-    "native_sha256": "6063c5ed19a38bd22d6bbea680f5971e3d29e7ed76b186c8d6d0fab357a35b30",
-    "statements": 4,
-    "syntax_sha256": "f45d17c9a9cf76e661125934cb0c4b71d06f496ac364798451c610124a0c1fa6",
     "typed": null
   },
   "iosxe-sdwan-zone-pair-prerequisites": {

@@ -1838,5 +1838,77 @@
         }
       }
     }
+  },
+  {
+    "id": "console-serial-9600-0",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"3\": {\n      \"baud_rate\": \"9600\",\n      \"flow_control\": \"0\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "sonic",
+          "remote-console-port": [
+            {
+              "name": 3,
+              "baud-rate": 9600,
+              "flow-control": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-9600-1",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"3\": {\n      \"baud_rate\": \"9600\",\n      \"flow_control\": \"1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "sonic",
+          "remote-console-port": [
+            {
+              "name": 3,
+              "baud-rate": 9600,
+              "flow-control": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-115200-0",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"3\": {\n      \"baud_rate\": \"115200\",\n      \"flow_control\": \"0\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "sonic",
+          "remote-console-port": [
+            {
+              "name": 3,
+              "baud-rate": 115200,
+              "flow-control": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-serial-115200-1",
+    "native": "{\n  \"CONSOLE_PORT\": {\n    \"3\": {\n      \"baud_rate\": \"115200\",\n      \"flow_control\": \"1\"\n    }\n  }\n}\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "sonic",
+          "remote-console-port": [
+            {
+              "name": 3,
+              "baud-rate": 115200,
+              "flow-control": true
+            }
+          ]
+        }
+      }
+    }
   }
 ]

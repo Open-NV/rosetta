@@ -41,9 +41,11 @@ passed.
 | [NAT](../fixtures/captures/sonic/campaigns/sonic-nat-4/manifest.json) | 4 of 4 | None |
 | [DHCPv6, PAC and scalar retries](../fixtures/captures/sonic/campaigns/sonic-relay-pac-8/manifest.json) | 6 of 8 | Two PAC cases returned strings for both numeric fields |
 | [OSPF interface scope](../fixtures/captures/sonic/campaigns/sonic-ospf-scope-8/manifest.json) | 8 of 8 | Two of four [input pairs](sonic-frr.md#interface-scope-comparisons) produced indistinguishable static commands |
-| Total | 198 of 202 | Four distinct input cases with type changes |
+| [Flexible counters](sonic-flex.md) | 30 of 30 | 26 groups and four additional cases |
+| [Ethernet handoffs](../fixtures/captures/sonic/campaigns/sonic-wan-6/manifest.json) | 6 of 6 | Routed and tagged, /31 and /127, VRFs and admin state |
+| Total | 234 of 238 | Four distinct input cases with type changes |
 
-These 202 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
+These 238 cases use the same Docker VS image. The suite compares each supplied row against an isolated CONFIG_DB write and read. It checks the serialized input digest, each observed field and its JSON type. The public projection omits unrelated rows. A matching port-channel reference, for instance, does not prove the port exists or that the switch can apply that queue map. This test covers database representation only. No MACsec profile, production configuration or key material was used.
 
 ## Database test ledger
 
@@ -51,7 +53,7 @@ These 202 cases use the same Docker VS image. The suite compares each supplied r
 
 A database match is one stage. The [OSPF rendering checks](sonic-frr.md) found two independent cases in which exact storage did not preserve the intended generated FRR configuration. Review those results separately before relying on the affected templates.
 
-In the last run, both DHCPv6 Interface-ID choices matched. Using the
+In the relay and access trial, both DHCPv6 Interface-ID choices matched. Using the
 originally observed strings for Syslog and LLDP also gave exact matches.
 Both [PAC](sonic-pac.md) spellings stored the 900-second reauthentication
 period and four-client limit as strings. Sending those fields as strings

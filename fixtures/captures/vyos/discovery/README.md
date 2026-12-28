@@ -1,0 +1,7 @@
+# VyOS discovery configuration capture
+
+This capture records an 11-line configuration trial on a signed VyOS 2026.12.24-0014 rolling live ISO. The [provenance](provenance.json) records the image digest, resource limits, isolated network setup, and readback scope. The candidate was committed in the disposable guest and compared with `show configuration commands`. The sanitized running configuration is in [running-readback.set](running-readback.set).
+
+The candidate covers interface IPv4 and IPv6 addressing, local proxy ARP settings, LLDP with CDP legacy-protocol interoperability, and IPv6 PIM interface settings. Relevant vendor references are the [VyOS LLDP guide](https://docs.vyos.io/en/rolling/configuration/service/lldp.html), [Ethernet interface guide](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html), and [PIM6 guide](https://docs.vyos.io/en/rolling/configuration/protocols/pim6.html).
+
+This is configuration readback evidence only. The run did not include neighbors or traffic, so it does not claim a CDP exchange, private-VLAN Layer 2 isolation, a PIM adjacency, or multicast forwarding. The guest used a live ISO and did not install the system or preserve configuration across reboot. `tests/opennv/test_vyos_discovery_campaign.py` checks the recorded guest metadata, exact candidate/readback semantics, typed parse-render roundtrip, and rejection of representative drift.

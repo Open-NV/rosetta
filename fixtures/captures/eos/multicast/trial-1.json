@@ -1,0 +1,381 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-multicast-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "multicast-router",
+      "expected_readback": [
+        "ip routing",
+        "router multicast",
+        "   ipv4",
+        "      routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "router multicast",
+          "mode": "multicast",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ipv4",
+          "mode": "multicast-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "routing",
+          "mode": "multicast-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing",
+        "router multicast",
+        "   ipv4",
+        "      routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "multicast-pim-rp",
+      "expected_readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router pim sparse-mode",
+          "mode": "pim",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ipv4",
+          "mode": "pim-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "rp address 192.0.2.10",
+          "mode": "pim-v4",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "multicast-pim-port",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   pim ipv4 sparse-mode",
+        "   pim ipv4 dr-priority 15",
+        "   pim ipv4 hello interval 45"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "pim ipv4 sparse-mode",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "pim ipv4 dr-priority 15",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "pim ipv4 hello interval 45",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   pim ipv4 sparse-mode",
+        "   pim ipv4 hello interval 45",
+        "   pim ipv4 dr-priority 15"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "multicast-igmp-port",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   ip igmp version 2",
+        "   ip igmp query-interval 150"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip igmp version 2",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "ip igmp query-interval 150",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   ip igmp version 2",
+        "   ip igmp query-interval 150"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "multicast-snoop",
+      "expected_readback": [
+        "vlan 310",
+        "   name LAB_MC_310",
+        "ip igmp snooping vlan 310 querier"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "name LAB_MC_310",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "exit",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "ip igmp snooping vlan 310 querier",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip igmp snooping vlan 310 querier",
+        "vlan 310",
+        "   name LAB_MC_310"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "multicast-msdp",
+      "expected_readback": [
+        "router msdp",
+        "   peer 192.0.2.20",
+        "      disabled",
+        "      description LAB-MSDP-PEER"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router msdp",
+          "mode": "msdp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "peer 192.0.2.20",
+          "mode": "msdp-peer",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "disabled",
+          "mode": "msdp-peer",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "description LAB-MSDP-PEER",
+          "mode": "msdp-peer",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router msdp",
+        "   peer 192.0.2.20",
+        "      description LAB-MSDP-PEER",
+        "      disabled"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-27T23:27:03.151702+00:00"
+}

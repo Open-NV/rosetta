@@ -80,10 +80,13 @@ def _is_string_list(value: Any) -> bool:
 
 
 def _typed_parse_status(expected: list[str]) -> str:
-    native = "".join(
-        ("   " if parent else "") + line + "\n"
-        for parent, line in campaign.expected_scopes(expected)
-    )
+    if any(line.startswith(" ") for line in expected):
+        native = "\n".join(expected) + "\n"
+    else:
+        native = "".join(
+            ("   " if parent else "") + line + "\n"
+            for parent, line in campaign.expected_scopes(expected)
+        )
     try:
         original = parse("eos", native)
     except Exception:
@@ -123,6 +126,8 @@ def _check_case(record: Any, plan: dict[str, Any]) -> tuple[list[str], list[str]
     missing = record["missing"]
     _require(len(readback) == len(set(readback)))
     _require(all(line in expected for line in readback))
+    if any(line.startswith(" ") for line in expected):
+        _require(campaign.filter_readback("\n".join(readback), expected) == (readback, missing))
     _require(missing == [line for line in expected if line not in set(readback)])
 
     planned = [*plan["steps"], {"command": "end", "mode": "exec"}]

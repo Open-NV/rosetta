@@ -2077,5 +2077,125 @@
         }
       }
     }
+  },
+  {
+    "id": "console-timeout-5",
+    "native": "line console\n exec-timeout 5 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "iosxr",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 5,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-15",
+    "native": "line console\n exec-timeout 15 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "iosxr",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 15,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-30",
+    "native": "line console\n exec-timeout 30 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "iosxr",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 30,
+              "exec-timeout-seconds": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-10",
+    "native": "router pim\n address-family ipv4\n  rp-address 192.0.2.10\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxr",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-11",
+    "native": "router pim\n address-family ipv4\n  rp-address 192.0.2.11\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxr",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-12",
+    "native": "router pim\n address-family ipv4\n  rp-address 192.0.2.12\n !\n!\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "iosxr",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.12"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]

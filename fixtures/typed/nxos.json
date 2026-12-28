@@ -2949,5 +2949,143 @@
         }
       }
     }
+  },
+  {
+    "id": "console-timeout-5",
+    "native": "line console\n exec-timeout 5\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "nxos",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-15",
+    "native": "line console\n exec-timeout 15\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "nxos",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 15
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "console-timeout-30",
+    "native": "line console\n exec-timeout 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "console": {
+          "profile": "nxos",
+          "line": [
+            {
+              "name": "console",
+              "exec-timeout-minutes": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-10",
+    "native": "feature pim\nip pim rp-address 192.0.2.10\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pim"
+            ]
+          }
+        },
+        "multicast": {
+          "profile": "nxos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-11",
+    "native": "feature pim\nip pim rp-address 192.0.2.11\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pim"
+            ]
+          }
+        },
+        "multicast": {
+          "profile": "nxos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pim-static-rp-12",
+    "native": "feature pim\nip pim rp-address 192.0.2.12\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pim"
+            ]
+          }
+        },
+        "multicast": {
+          "profile": "nxos",
+          "multicast-instance": [
+            {
+              "vrf": "default",
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.12"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   }
 ]

@@ -1,0 +1,11 @@
+set interfaces ethernet eth0 address '192.0.2.1/24'
+set interfaces ethernet eth0 address '2001:db8:19::1/64'
+set interfaces ethernet eth0 ip proxy-arp-pvlan
+set interfaces ethernet eth0 vif 120 address '198.51.100.1/24'
+set interfaces ethernet eth0 vif 120 ip proxy-arp-pvlan
+set service lldp interface eth0
+set service lldp legacy-protocols cdp
+set protocols pim6 interface eth0 dr-priority '200'
+set protocols pim6 interface eth0 hello '45'
+set protocols pim6 interface eth0 no-unicast-bsm
+set protocols pim6 join-prune-interval '80'

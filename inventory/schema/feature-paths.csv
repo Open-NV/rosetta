@@ -35,14 +35,11 @@ iosxe,PoE,power/inline,Cisco-IOS-XE-power.yang,native/power/inline/logging/globa
 iosxe,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-stackwise-virtual.yang,native/stackwise-virtual/domain/domain,uint16,2c6533207dfbea1c6d9a7e1d0ddc4598df80ff15fa6b68471a32b2591bc29893
 iosxe,Link detection,carrier-delay,Cisco-IOS-XE-track.yang,native/track/tracked-object/carrier-delay,empty,8e3cf9a76402894105b3be8bb1a3e9defeb0d2707e45207e06463a0bdd88a9b2
 iosxe,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
+iosxe,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
 iosxe,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
 iosxe,QinQ and EVC,dot1ad,Cisco-IOS-XE-ethernet-oam.yang,native/interface/BDI/ethernet/dot1ad/nni,empty,218cdb350cf5696d4aab68fbc7837824594157978740691b033ece44eb53dc9c
 iosxe,Port aggregation,port-channel,Cisco-IOS-XE-ethernet.yang,native/port-channel/auto,empty,ce4109329b227daca6069a963c19af77d264f212e9ebedd1b4ad8126f50b6d65
 iosxe,LACP,lacp,Cisco-IOS-XE-native.yang,native/lacp/system-priority,uint16,cd613a8b754ee662adfb2d3a6e06abd119b674c4e421baf394fa9478dc6c38ad
-iosxe,PAgP,pagp,Cisco-IOS-XE-switch.yang,native/switch-virtual/dual-active/detection/pagp/trust/channel-group,uint8,cb130c5d32ff6f8f11f78655173bbfc311a50d173f6e163745f8bff67181f363
-iosxe,Serial and WAN,interface/serial,Cisco-IOS-XE-interfaces.yang,native/interface/Serial/mtu,uint16,c52ad978b496a4d9b6061a88e27f1aa1e4aa5273b00e48f0cca7e96390f685e3
-iosxe,Cellular,cellular,Cisco-IOS-XE-controller.yang,native/controller/Cellular/id,string,f60267b24d78cf3b58bb944e1685ed6bae4de7c9de5cf564fa393208d61cc14d
-iosxe,Wi-Fi,wireless,Cisco-IOS-XE-sanet.yang,native/access-session/wireless/cui-enable,empty,54bd3893951b44c05abd32ea7486ae18b34ade4b8708aeff4a0c4f2bd12c91ef
 iosxe,VLAN database,vlan/vlan-list,Cisco-IOS-XE-vlan.yang,native/vlan/vlan-list/id,uint16,9661d22ec8b4172d0ac53151c4c65f2c2bc2e93a4d954ac08a258afa7d3392a7
 iosxe,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,154704792d5d6584a377f9b85582ecd2aab776b6d0254cb55153b263d3021844
 iosxe,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,154704792d5d6584a377f9b85582ecd2aab776b6d0254cb55153b263d3021844
@@ -135,7 +132,6 @@ iosxe,Firewall,zone-pair,Cisco-IOS-XE-zone.yang,native/zone-pair/security/id,str
 iosxe,MACsec policy,mka,Cisco-IOS-XE-mka.yang,native/mka/policy/name,string,6c47ddc387062f7884e5201e0f3f1a4115f81b9c32daa2af1cfea1799d070b1e
 iosxe,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,82ee61a9aeac15739adc7d7c1b4c8cc84f6c71bef5256f8ff949022dce3e4c5f
 iosxe,TrustSec,cts,Cisco-IOS-XE-cts.yang,native/cts/sgt,uint16,e5a14f3771acd1a7792116f0ad766fe1524a368d87b9c8c82c1bc58ab00082ef
-iosxe,PPPoE and subscribers,pppoe,Cisco-IOS-XE-bba-group.yang,native/bba-group/pppoe/id,union,5d8b271a127c79ba45d7d7e657f3827bd2b49d17ebeac64bd5ac00e1ee601aa2
 iosxe,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,bc53b7a7e3054639fad2037ab64acab5a31ab2f854d1e539484a5114b2ba00d9
 iosxe,Policing,police,Cisco-IOS-XE-voice.yang,native/media/profile/police/id,uint16,e20255e3e29dce5f1546cfeb1da5397356937ead2c2366f73d7206e4e84a5710
 iosxe,Shaping and scheduling,scheduler,Cisco-IOS-XE-native.yang,native/scheduler/interval,uint32,ff308856945bda80f9d16bb265b488cecb77eaa52a1585602e2521f63238a5da
@@ -176,14 +172,11 @@ iosxe_sdwan,PoE,power/inline,Cisco-IOS-XE-power.yang,native/power/inline/logging
 iosxe_sdwan,Chassis and stacking,stackwise-virtual,Cisco-IOS-XE-interfaces.yang,native/interface/SM/stackwise-virtual/link,uint8,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
 iosxe_sdwan,Link detection,carrier-delay,Cisco-IOS-XE-track.yang,native/track/tracked-object/carrier-delay,empty,f07d54cb74d88e484e06ef446ab030759c6dabdab650de058ffac378a8d9a1c7
 iosxe_sdwan,Loopback,interface/loopback,Cisco-IOS-XE-interfaces.yang,native/interface/Loopback/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
+iosxe_sdwan,Ethernet WAN,gigabitethernet/ip/address,Cisco-IOS-XE-interfaces.yang,native/interface/GigabitEthernet/ip/address/negotiated,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
 iosxe_sdwan,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XE-interfaces.yang,native/interface/SM/encapsulation/dot1Q/native,empty,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
 iosxe_sdwan,QinQ and EVC,dot1ad,Cisco-IOS-XE-ethernet-oam.yang,native/interface/BDI/ethernet/dot1ad/nni,empty,4d82612568b1b498345c88665d4d1788161e84391fb20b3a40c0f71e86087f17
 iosxe_sdwan,Port aggregation,port-channel,Cisco-IOS-XE-ethernet.yang,native/port-channel/auto,empty,815fc19e453ea13319b58779524590c3244baf7d308d76850a4ee1fbcda559f5
 iosxe_sdwan,LACP,lacp,Cisco-IOS-XE-ethernet.yang,native/interface/FastEthernet/lacp/rate,enumeration,25b295a6aa1d1ced6781582be1bc527ca1c0265a765d3f25c7fe227467a27ae0
-iosxe_sdwan,PAgP,pagp,Cisco-IOS-XE-switch.yang,native/switch-virtual/dual-active/detection/pagp/trust/channel-group,uint8,cb130c5d32ff6f8f11f78655173bbfc311a50d173f6e163745f8bff67181f363
-iosxe_sdwan,Serial and WAN,interface/serial,Cisco-IOS-XE-interfaces.yang,native/interface/Serial/mtu,uint16,c388cb78b2643dab80d23d70d8903d0980650c1e50dcbb49e8d5c7a646890f02
-iosxe_sdwan,Cellular,cellular,Cisco-IOS-XE-controller.yang,native/controller/Cellular/id,string,872140de3e2abd1a760101eeca77036c8c56909a57ea24f9ade89440c3af41db
-iosxe_sdwan,Wi-Fi,wireless,Cisco-IOS-XE-aaa.yang,native/radius-server/attribute/wireless/accounting/mac-delimiter,delimiter-option,9fbe0eee950da732afb80b14c740b2b166e7cd3eb7fb16562c2f589090946601
 iosxe_sdwan,VLAN database,vlan/vlan-list,Cisco-IOS-XE-vlan.yang,native/vlan/vlan-list/id,uint16,5b922d344f39dba9e6169916a78f42e111300e8377f393218d28624b82c45944
 iosxe_sdwan,Access VLAN,switchport/access/vlan,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/access/vlan/name,string,619e92b0f5b5f37bc2def4d27a49055a00a99cec0aeeb6ed28451ca4669a2d85
 iosxe_sdwan,Trunk VLANs,switchport/trunk/native,Cisco-IOS-XE-switch.yang,native/interface/ucse/switchport/trunk/native/vlan,union,619e92b0f5b5f37bc2def4d27a49055a00a99cec0aeeb6ed28451ca4669a2d85
@@ -272,7 +265,6 @@ iosxe_sdwan,Firewall,zone-pair,Cisco-IOS-XE-zone.yang,native/zone-pair/security/
 iosxe_sdwan,MACsec policy,mka,Cisco-IOS-XE-mka.yang,native/mka/policy/name,string,2370366b13144f4ccca7ae63e50a4e4bee575858d676a3d2c0b0f770a225d14a
 iosxe_sdwan,IPsec and IKE,ikev2,Cisco-IOS-XE-crypto.yang,native/crypto/ikev2/window,uint8,8a83b4fac46e284c5887535f91036cb16c5c388320763ed1e1855e4746ae9566
 iosxe_sdwan,TrustSec,cts,Cisco-IOS-XE-cts.yang,native/cts/sgt,uint16,e68bdb77b9c9466599f3d86aff7fe1a5678055ac4a04a933362013049d67b882
-iosxe_sdwan,PPPoE and subscribers,pppoe,Cisco-IOS-XE-bba-group.yang,native/bba-group/pppoe/id,union,14da77ec07f6d0cfe8d73fe54545db108d1c1e2cf076bb1521278f3ec72f0805
 iosxe_sdwan,Classification,class-map,Cisco-IOS-XE-policy.yang,native/policy/class-map/name,string,b713517374ef8ae719502271a2d102d8174c48548459870638a3c7770197fb8c
 iosxe_sdwan,Policing,police,Cisco-IOS-XE-policy.yang,native/policy/policy-map/class/inspect-police/police/rate,uint32,b713517374ef8ae719502271a2d102d8174c48548459870638a3c7770197fb8c
 iosxe_sdwan,Shaping and scheduling,scheduler,Cisco-IOS-XE-native.yang,native/scheduler/runtime/netinput,uint16,b1a695284290da1504cdf4af8fbc99da7f9f929ddcdb190503f57f3af1b969b7
@@ -301,6 +293,7 @@ nxos,Frame size,physif-list/mtu,Cisco-NX-OS-device.yang,System/cphys-items/PhysI
 nxos,Port speed and duplex,physif-list/speed,Cisco-NX-OS-device.yang,System/cphys-items/PhysIf-list/speed,l1_Speed,ff712072ce32df8660691cd9cf92c4b835ab1f1dd9f2ab7b2b3459ee7e517d6a
 nxos,Breakout and lanes,breakout,Cisco-NX-OS-device.yang,System/breakout-items/module-items/Mod-list/id,uint8,27db2ba3a06f774dad2c5df2467b3e0d17e4e2684ddb3927c0311a6d24bcdc18
 nxos,PoE,poe,Cisco-NX-OS-device.yang,System/poe-items/inst-items/ctrl,nw_InstCtrl,c9c30967038cd4c7a05921101bfb7c73e6c78af24181bfe5a5c49330d6c93556
+nxos,Ethernet WAN,physif-list/mtu,Cisco-NX-OS-device.yang,System/cphys-items/PhysIf-list/mtu,l1_Mtu,ff712072ce32df8660691cd9cf92c4b835ab1f1dd9f2ab7b2b3459ee7e517d6a
 nxos,LACP,lacp,Cisco-NX-OS-device.yang,System/lacp-items/inst-items/lacpctrl,lacp_LACPInstCtrl,a5afa72417fab6a303e07fee5fbae34030675749f7282fd7b98275f73bf4c2ca
 nxos,VLAN database,system/bd/bd/bd-list/id,Cisco-NX-OS-device.yang,System/bd-items/bd-items/BD-list/id,l2_DomId,2649375a293189e2dc44f6387d96c312569cd319c8ebd902ef53fd524484185c
 nxos,Access VLAN,physif-list/accessvlan,Cisco-NX-OS-device.yang,System/cphys-items/PhysIf-list/accessVlan,l1_l1IfAccessVlan,ff712072ce32df8660691cd9cf92c4b835ab1f1dd9f2ab7b2b3459ee7e517d6a
@@ -379,10 +372,10 @@ iosxr,Optics and PHY,transceiver,Cisco-IOS-XR-terminal-device-cfg.yang,transceiv
 iosxr,Breakout and lanes,breakout,Cisco-IOS-XR-um-cont-breakout-cfg.yang,controllers/controller/breakout,xr:Cisco-ios-xr-string,96564e72e6b95e914a9e85634fb6dafaaf5b006239819548a2b925390cf271e0
 iosxr,Link detection,carrier-delay,Cisco-IOS-XR-um-if-ethernet-cfg.yang,interfaces/interface/carrier-delay/up,uint32,8295b5c7f7d173d3b2eaf1c6b1dedc3c39c256829ed234932903df770d224f8a
 iosxr,Loopback,interface/loopback,Cisco-IOS-XR-um-if-ethernet-cfg.yang,interfaces/interface/loopback,enumeration,8295b5c7f7d173d3b2eaf1c6b1dedc3c39c256829ed234932903df770d224f8a
+iosxr,Ethernet WAN,interface/ipv4/addresses,Cisco-IOS-XR-um-if-ip-address-cfg.yang,interfaces/interface/ipv4/addresses/unnumbered,xr:Interface-name,1287b29e15925be432773c717bafa83c6ebfe74aff773b503a70e9455dc7f34f
 iosxr,802.1Q subinterfaces,encapsulation/dot1q,Cisco-IOS-XR-um-l2-ethernet-cfg.yang,interfaces/interface/encapsulation/dot1q/vlan-id,uint32,73c02e6ad52cc24583f1160563c2f91102155e519ca98e216b3e0deaffc50d1c
 iosxr,QinQ and EVC,dot1ad,Cisco-IOS-XR-um-l2-ethernet-cfg.yang,interfaces/interface/encapsulation/dot1ad/dot1q,uint32,73c02e6ad52cc24583f1160563c2f91102155e519ca98e216b3e0deaffc50d1c
 iosxr,LACP,lacp,Cisco-IOS-XR-bundlemgr-cfg.yang,lacp/system-mac,yang:mac-address,60b34620043dc21b6463adefdb951e8abda5a59c351bc5d7a2cb43e247c7ba3b
-iosxr,Serial and WAN,frame-relay,Cisco-IOS-XR-um-policymap-classmap-cfg.yang,class-map/type/qos/match/frame-relay/dlci,union,249598981436d2ce6c0177db126db853e540309f83ac9d2b0a2a6d4c1f103082
 iosxr,Access VLAN,access-vlan,Cisco-IOS-XR-l2-eth-infra-cfg.yang,interface-configurations/interface-configuration/vlan-trunk-configuration/vlan-switched/access-vlan,dt1:Vlan-tag,451c5dad6eceb7d3b68cb8cd01e3332cad90ce2bc04a0188f3801fe71619b64c
 iosxr,SVI and IRB,irb,Cisco-IOS-XR-fia-hw-profile-cfg.yang,hw-module-profile-config/irb/mode-l2l3,uint32,e4fe207fcd2b623f1461b9c9a39b20fab9b5914fec499dfd49fb653e71e7e0df
 iosxr,VTP and DTP,vtp,Cisco-IOS-XR-um-l2-ethernet-cfg.yang,interfaces/interface/l2transport/l2protocol/vtp/experimental/mpls-experimental-bits,uint32,73c02e6ad52cc24583f1160563c2f91102155e519ca98e216b3e0deaffc50d1c
@@ -452,7 +445,6 @@ iosxr,LISP and fabric access,lisp,Cisco-IOS-XR-um-router-bgp-cfg.yang,router/bgp
 iosxr,IPv6 ACLs,ipv6/access-list,Cisco-IOS-XR-um-xml-agent-cfg.yang,xr-xml/agent/vrfs/vrf/ipv6/access-list,xr:Cisco-ios-xr-string,1171c36e903b6c0b815cdbe16f80b48e2714b0c14c093409d3a789e29cf34250
 iosxr,MACsec policy,macsec,Cisco-IOS-XR-crypto-macsec-mka-cfg.yang,macsec/shutdown,empty,3f854ae177b8a8157379d23b1bfda242ed4472dc6dc97d240b1553a7ba801e1a
 iosxr,IPsec and IKE,ikev2,Cisco-IOS-XR-ikev2-cfg.yang,ikev2/policy-names/policy-name/name,xr:Cisco-ios-xr-string,ad08e39ffbe904e5f7f496ecada7955b1b1b5889d46db20802e6b4945e28a60a
-iosxr,PPPoE and subscribers,pppoe,Cisco-IOS-XR-um-pppoe-cfg.yang,pppoe/in-flight-window,uint32,c32073c5922ba4c8400ee1494c78aa0d0743a4865f66fdbd3f15ad6c1957d921
 iosxr,Classification,class-map,Cisco-IOS-XR-um-policymap-classmap-cfg.yang,class-map/type/qos/description,string,249598981436d2ce6c0177db126db853e540309f83ac9d2b0a2a6d4c1f103082
 iosxr,Policing,police,Cisco-IOS-XR-um-lpts-punt-cfg.yang,lpts/punt/police/bcast/rate,uint32,259faa7470491c1b69bb1ae6fdd4bc2670192c94da51e0acd4f0ce872c085566
 iosxr,Shaping and scheduling,shape,Cisco-IOS-XR-infra-policymgr-cfg.yang,policy-manager/policy-maps/policy-map/policy-map-rule/shape/rate/unit,Bandwidth-units,01565a2d3c1ecc993e245f21273504d56bb13b94fbec7d84b832a48bc42bc57b
@@ -476,6 +468,7 @@ eos,Port speed and duplex,ethernet/config/port-speed,pathreport.csv,interfaces/i
 eos,Optics and PHY,transceiver,pathreport.csv,components/component/transceiver/config/enabled,boolean,0b47c7c8eb2725ba3ca6b8bcc7381b18173bc684550e5bd5ba21f8d25b863e3e
 eos,Breakout and lanes,breakout-mode,pathreport.csv,components/component/port/breakout-mode/groups/group/index,uint8,90b3bae395fdedbfce6d7b63edafdb4c34a13a0276c051ee72e742a7d7d7c709
 eos,PoE,poe,pathreport.csv,interfaces/interface/ethernet/poe/config/enabled,boolean,211f06666d3516d7ce43bf65b56e36e4bc7111cd8f9ca271fbcc4d1e2885b75e
+eos,Ethernet WAN,subinterfaces/subinterface,pathreport.csv,interfaces/interface/subinterfaces/subinterface/index,uint32,1075debe8f2ea71c71393c49595045f2aa894db48c7a889db92856ea355c80c1
 eos,802.1Q subinterfaces,subinterfaces/subinterface,pathreport.csv,interfaces/interface/subinterfaces/subinterface/index,uint32,1075debe8f2ea71c71393c49595045f2aa894db48c7a889db92856ea355c80c1
 eos,Port aggregation,aggregation/config,pathreport.csv,interfaces/interface/aggregation/config/mlag,uint16,6af44625c88cbdc0c0b5095da88034c7f0c6cda2efc1ac6ffd10293a05b19762
 eos,LACP,lacp,pathreport.csv,lacp/config/system-priority,uint16,2375633f0ea9ebee226cd03e5de4ec82e1a796cbd1e476d56cc98326eda21f25
@@ -548,6 +541,7 @@ sonic,Optics and PHY,fec,sonic-port.yang,sonic-port/PORT/PORT_LIST/fec,string,73
 sonic,Breakout and lanes,port/port-list/lanes,sonic-port.yang,sonic-port/PORT/PORT_LIST/lanes,string,73e751031e05444239c88770e889b5dabe6ace697d65fcf2d81a17150b015815
 sonic,Chassis and stacking,chassis-module,sonic-chassis-module.yang,sonic-chassis-module/CHASSIS_MODULE/CHASSIS_MODULE_LIST/name,string,3952527f374639823cb1b4f7b49aa84e7d071815ba945144004f87922a7660d1
 sonic,Loopback,loopback-interface,sonic-loopback-interface.yang,sonic-loopback-interface/LOOPBACK_INTERFACE/LOOPBACK_INTERFACE_LIST/name,stypes:interface_name,a89061eed0b015310e4dd54fbf3a3996415010b6de29e3c1f8b6662ff2802945
+sonic,Ethernet WAN,vlan-sub-interface,sonic-vlan-sub-interface.yang,sonic-vlan-sub-interface/VLAN_SUB_INTERFACE/VLAN_SUB_INTERFACE_LIST/name,string,77d82699eac56223029cc5d7c2a54c7879f1154426758be5deddf13ce182480a
 sonic,802.1Q subinterfaces,vlan-sub-interface,sonic-vlan-sub-interface.yang,sonic-vlan-sub-interface/VLAN_SUB_INTERFACE/VLAN_SUB_INTERFACE_LIST/name,string,77d82699eac56223029cc5d7c2a54c7879f1154426758be5deddf13ce182480a
 sonic,Port aggregation,portchannel,sonic-portchannel.yang,sonic-portchannel/PORTCHANNEL/PORTCHANNEL_LIST/mtu,uint16,b117b7e243bb1fd723f087efe6f15e85ec4fd1d65d7d1109767588e2846cdc5b
 sonic,VLAN database,vlan/vlan-list/alias,sonic-vlan.yang,sonic-vlan/VLAN/VLAN_LIST/alias,string,abe1ba9182f09f499e6addb855725f6e67e6621ba078ef077b19fac6c94028b6
@@ -584,6 +578,7 @@ sonic,Policing,policer,sonic-mirror-session.yang,sonic-mirror-session/MIRROR_SES
 sonic,Shaping and scheduling,scheduler,sonic-scheduler.yang,sonic-scheduler/SCHEDULER/SCHEDULER_LIST/cbs,uint32,4eecbf0cdec247d191c600db98c42ec54d09e20fce002f3c0985b2c90e8e1368
 sonic,Buffers and WRED,buffer-pool,sonic-buffer-pool.yang,sonic-buffer-pool/BUFFER_POOL/BUFFER_POOL_LIST/mode,enumeration,a8c6fa6aef0c44b011cf821e63f0c7c45c36d4b5c513ba0d4d3cde435f5fd141
 sonic,Lossless Ethernet,pfc-wd,sonic-pfcwd.yang,sonic-pfcwd/PFC_WD/PFC_WD_LIST/action,enumeration,81e48b290a0fc52bcd006696ac2ff783ca523972dfbeff2f14106d8aa7383cf0
+sonic,SONiC counter polling,sonic-flex-counter/flex-counter-table,sonic-flex_counter.yang,sonic-flex_counter/FLEX_COUNTER_TABLE/ACL/POLL_INTERVAL,poll_interval,c61a816630114fb62755ba9df91a12cb1bf4c3dd3fee1cf261f96bfcec738ca8
 vyos,Hostname,system/host-name,system_host-name.xml.in,system/host-name,value,a918e8dafce8531c0b17e0ce85d827272b67cf273e0d54cf88358e4db92a5e9e
 vyos,Domain and resolver,domain-name,system_domain-name.xml.in,system/domain-name,value,4b77e56d4bfcb9df2f56e62acd56266a5758c15a0506faedf3e47c6d00172948
 vyos,Banners,banner,system_login_banner.xml.in,system/login/banner/pre-login,value,f0ddddcd3a0e31f52122999be192b424d3e4af6318e184a5f9ecf2e55a8e8a87
@@ -610,12 +605,11 @@ vyos,Frame size,ethernet/{key}/mtu,interfaces_ethernet.xml.in,interfaces/etherne
 vyos,Port speed and duplex,ethernet/{key}/speed,interfaces_ethernet.xml.in,interfaces/ethernet/{key}/speed,value,6edcc2b8c8a01e0eb1af8f5a39196dc9c931390bf0598f7e62875ec0e1610fa5
 vyos,NIC offload,ethernet/{key}/offload,interfaces_ethernet.xml.in,interfaces/ethernet/{key}/offload/rx,flag,6edcc2b8c8a01e0eb1af8f5a39196dc9c931390bf0598f7e62875ec0e1610fa5
 vyos,Loopback,interfaces/loopback,interfaces_loopback.xml.in,interfaces/loopback/{key}/address,multi,433458414c997816cb8b45de9b02eb2da35a179a709ad27ec634d05bec27715b
+vyos,Ethernet WAN,ethernet/{key}/vif/{key}/address,interfaces_ethernet.xml.in,interfaces/ethernet/{key}/vif/{key}/address,multi,6edcc2b8c8a01e0eb1af8f5a39196dc9c931390bf0598f7e62875ec0e1610fa5
 vyos,802.1Q subinterfaces,ethernet/{key}/vif,interfaces_ethernet.xml.in,interfaces/ethernet/{key}/vif/{key}/mac,value,6edcc2b8c8a01e0eb1af8f5a39196dc9c931390bf0598f7e62875ec0e1610fa5
 vyos,QinQ and EVC,vif-s,interfaces_bonding.xml.in,interfaces/bonding/{key}/vif-s/{key}/mac,value,fad78152cb8e272b145c33db5647f3b246f71ad4b01f6c906c8da37e36cf260b
 vyos,Port aggregation,bonding,interfaces_bonding.xml.in,interfaces/bonding/{key}/mac,value,fad78152cb8e272b145c33db5647f3b246f71ad4b01f6c906c8da37e36cf260b
 vyos,LACP,lacp-rate,interfaces_bonding.xml.in,interfaces/bonding/{key}/lacp-rate,value,fad78152cb8e272b145c33db5647f3b246f71ad4b01f6c906c8da37e36cf260b
-vyos,Cellular,wwan,interfaces_wwan.xml.in,interfaces/wwan/{key}/apn,value,722299063c1c87ff4ab670813f6bcc3f805d6ee98b8b862c6840b8607a1a6a11
-vyos,Wi-Fi,wireless,system_wireless.xml.in,system/wireless/country-code,value,88d83f7394d00e20a03a4f0094a6bfe9bb6c0d1c144ed7ae9bf4e49b7e51208f
 vyos,SVI and IRB,bvi,vpp_interface_bridge.xml.in,interfaces/vpp/bridge/{key}/member/interface/{key}/bvi,flag,283f3a298df757b530ebe038b79038bdfb419fbe32f5533f231eb8486041de6a
 vyos,STP,stp,interfaces_bridge.xml.in,interfaces/bridge/{key}/stp,flag,6b4071b43027c745498cbcfff74ce02b8e2795e812fa0f328cdc92ebf4ef7aec
 vyos,STP edge protection,bpdu-guard,interfaces_bridge.xml.in,interfaces/bridge/{key}/member/interface/{key}/bpdu-guard,flag,6b4071b43027c745498cbcfff74ce02b8e2795e812fa0f328cdc92ebf4ef7aec
@@ -676,7 +670,6 @@ vyos,IPsec and IKE,ipsec,vpn_ipsec.xml.in,vpn/ipsec/interface,multi,903c13ae0d64
 vyos,Remote access,openconnect,vpn_openconnect.xml.in,vpn/openconnect/listen-address,value,174fc24854ebe13a40d32bd65b87cc99855f7347e73fd6c29b7faceebb6879e5
 vyos,WireGuard,wireguard,interfaces_wireguard.xml.in,interfaces/wireguard/{key}/mtu,value,be4c487fb5d14cda7d7c0264b6ef765ad0c31c8d988b0eea12d29906435535c7
 vyos,OpenVPN and SSTP,sstp,vpn_sstp.xml.in,vpn/sstp/mtu,value,ea39dbcf4c179334e84805ca1990b7bd3adca0315e54b57573ffe15a20fc7416
-vyos,PPPoE and subscribers,pppoe-server,service_pppoe-server.xml.in,service/pppoe-server/mtu,value,c2fa52239ae753163ce369c274d1c894924480bfc37fc2f5d0ee9af25a457ddd
 vyos,BNG and service policies,ipoe-server,service_ipoe-server.xml.in,service/ipoe-server/lua-file,value,270a539db5a8bf2e899cfda0724204834c807c89a4427894e5d354d1c921b15f
 vyos,Shaping and scheduling,shaper,vpn_sstp.xml.in,vpn/sstp/shaper/fwmark,value,ea39dbcf4c179334e84805ca1990b7bd3adca0315e54b57573ffe15a20fc7416
 vyos,Buffers and WRED,random-detect,qos.xml.in,qos/policy/random-detect/{key}/bandwidth,value,544399fa416f6c442de7a7d2bf69ca2175fbe553fd2412621c14012b82eda95b

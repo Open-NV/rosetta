@@ -499,7 +499,7 @@
   {
     "id": "nxos-mvpn-enable",
     "feature": "vpn-multicast",
-    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/multicast-ctwg/cisco-n9000-series-nx-os-multicast-routing-configuration-guide-release-10-7-x/g_configuring-pim-and-pim6.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/configuration/label-switching/cisco-nexus-9000-series-nx-os-label-switching-configuration-guide-release-105x/m-configuring-mvpns.pdf#page=7",
     "assumption": "Feature activation fragment only. MVPN requires compatible MPLS L3VPN, BGP, PIM and platform/release prerequisites. No provider service is established here.",
     "native": "feature bgp\nfeature pim\nfeature mvpn\nfeature mpls l3vpn"
   },
@@ -1587,5 +1587,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-configuring-ripng.html",
     "assumption": "Cisco documents RIPng on Nexus 9300 and 9500 starting in 10.2(3)F. Verify feature activation, IPv6 reachability, neighboring routers and multipath limits on the specific switch and release.",
     "native": "feature rip\nrouter rip LAB-V6\n address-family ipv6 unicast\n  maximum-paths 8\n!\ninterface Ethernet1/18\n no switchport\n ipv6 address 2001:db8:18::1/64\n ipv6 router rip LAB-V6\n"
+  },
+  {
+    "id": "nxos-wan-routed-physical-31",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-104x/m_configuring_layer_3_interfaces_9x.pdf",
+    "assumption": "Synthetic untagged point-to-point handoff for Nexus 9000 NX-OS 10.4(x). The interface must be capable of routed Layer 3 operation and the example is not a platform qualification. Verify port mode and hardware support. The /31 is a point-to-point prefix.",
+    "native": "interface Ethernet1/48\n description synthetic untagged WAN handoff\n no switchport\n ip address 203.0.113.2/31\n no shutdown\n"
+  },
+  {
+    "id": "nxos-wan-dot1q-subinterface-31",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-104x/m_configuring_layer_3_interfaces_9x.pdf",
+    "assumption": "Synthetic single-tag routed handoff for Nexus 9000 NX-OS 10.4(x). Cisco documents dot1Q encapsulation and IP addressing on routed subinterfaces. Verify SKU, port mode, and subinterface limits. The /31 is a point-to-point prefix.",
+    "native": "interface Ethernet1/49\n description synthetic tagged WAN parent\n no switchport\n no shutdown\ninterface Ethernet1/49.410\n description synthetic VLAN 410 WAN handoff\n encapsulation dot1Q 410\n ip address 198.51.100.6/31\n no shutdown\n"
   }
 ]

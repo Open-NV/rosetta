@@ -57,6 +57,10 @@ def instances(platform, rows):
                 if platform not in {"ios", "iosxe", "nxos"}:
                     raise ConfigError("No route distinguisher mapping in this context")
                 lines.append(" rd " + cfg["route-distinguisher"])
+            if "ios-mdt-default" in cfg:
+                if platform != "ios":
+                    raise ConfigError("Default MDT requires classic IOS VRF syntax")
+                lines.append(" mdt default " + cfg["ios-mdt-default"])
             for af in cfg.get("address-family", []):
                 if platform not in {"iosxe", "iosxe_sdwan"}:
                     raise ConfigError("Explicit VRF address family requires an IOS XE target")

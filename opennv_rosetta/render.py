@@ -308,6 +308,10 @@ def _cli(os, system, interfaces, vlans, routing, overlay, vrfs, policies, rules,
             lines.extend(render_peer_families(os, peer))
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
+        if cfg.get("ios-ipv4-mdt"):
+            if os != "ios":
+                raise ConfigError("MDT family selection requires classic IOS")
+            lines.extend([" address-family ipv4 mdt", " exit-address-family"])
         lines.append("!")
     return "".join(line + "\n" for line in lines)
 
@@ -349,6 +353,10 @@ def _vyos(system, interfaces, vlans, routing):
                 lines.append(f"{base} {key} {cfg[key]}")
         for addr in cfg.get("address", []):
             lines.append(f"{base} address {addr}")
+        if cfg.get("vyos-proxy-arp-pvlan"):
+            if not base.startswith("set interfaces ethernet "):
+                raise ConfigError("Local proxy ARP requires VyOS Ethernet or VIF")
+            lines.append(base + " ip proxy-arp-pvlan")
         if cfg.get("enabled") is False:
             lines.append(base + " disable")
         if cfg.get("enabled") is True:
@@ -609,6 +617,11 @@ def translate(platform, candidate):
             hop == "Null0" and platform in {"vyos", "sonic"}
         ):
             raise ConfigError("Target discard behavior requires an explicit mapping")
+    if platform != "vyos" and (
+        {"vyos-lldp-service", "vyos-lldp-cdp"} & args[0].keys()
+        or any("vyos-proxy-arp-pvlan" in row["config"] for row in args[1])
+    ):
+        raise ConfigError("VyOS discovery and local proxy ARP require their source profile")
     if platform != "vyos" and any("vyos-macsec" in row["config"] for row in args[1]):
         raise ConfigError("A logical VyOS MACsec device requires the VyOS target")
     if any(proc["profile"] != platform for proc in args[3].get("eigrp-process", [])):
@@ -737,7 +750,9 @@ def translate(platform, candidate):
             result = _merge_relay_cli(result, dhcpv6_native)
         else:
             result += dhcpv6_native
-    result = voice_cli + result
+    from . import profiles
+
+    result = profiles.render(platform, device, voice_cli + result)
     if fdb := device.get("static-fdb"):
         result += static_fdb.render(
             fdb,

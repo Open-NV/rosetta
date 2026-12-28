@@ -21,6 +21,45 @@ class ConfigError(ValueError):
     """Invalid, ambiguous or unsupported data. Diagnostics omit raw configuration."""
 
 
+_NON_ETHERNET_INTERFACE = re.compile(
+    r"(?i)(?:serial|async|bri|isdn|atm|pos|sonet|hssi|dialer|"
+    r"multilink|cellular|wireless|wlan|wifi|wwan|dot11radio|"
+    r"adsl|vdsl|dsl|pppoe|ppp|t1|e1|hdlc|frame-relay|synchronous)"
+    r"(?:[0-9./:-].*|$)"
+)
+
+
+def validate_data_interface_name(name):
+    """Reject known legacy non-Ethernet data interfaces in modeled references.
+
+    Virtual interfaces, management interfaces, and console port identifiers are
+    intentionally outside this physical-media denylist.
+    """
+    if not isinstance(name, str) or _NON_ETHERNET_INTERFACE.fullmatch(name):
+        raise ConfigError("Unsupported non-Ethernet data interface")
+    return name
+
+
+def validate_interface_references(value):
+    """Check data-interface references, including named list keys and leaf-lists."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key == "interface" or key.endswith(("-interface", "-interfaces")):
+                if isinstance(child, str):
+                    validate_data_interface_name(child)
+                elif isinstance(child, list):
+                    for entry in child:
+                        if isinstance(entry, str):
+                            validate_data_interface_name(entry)
+                        elif isinstance(entry, dict) and "name" in entry:
+                            validate_data_interface_name(entry["name"])
+            if isinstance(child, (list, dict)):
+                validate_interface_references(child)
+    elif isinstance(value, list):
+        for child in value:
+            validate_interface_references(child)
+
+
 @lru_cache(maxsize=1)
 def datamodel():
     folder = Path(__file__).with_name("yang")
@@ -72,6 +111,7 @@ def validate(candidate):
     if raw != candidate:
         raise ConfigError("Candidate changed during YANG decoding")
     device = raw[ROOT]
+    validate_interface_references(device)
     system = device.get("system", {}).get("config", {})
     if "static-fdb" in device:
         from . import static_fdb
@@ -145,6 +185,9 @@ def validate(candidate):
     )
     if "bfd" in device.get("routing", {}):
         bfd.validate_parents(device)
+    from . import profiles
+
+    profiles.validate(device)
     validate_management(system)
     if "aaa-servers" in device:
         from .aaa_servers import from_candidate
@@ -252,6 +295,10 @@ def validate(candidate):
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
+        if "ios-mdt-default" in cfg:
+            from .multicast import check_ip
+
+            check_ip(cfg["ios-mdt-default"], 4, multicast=True)
         if "route-distinguisher" in cfg:
             validate_rd(cfg["route-distinguisher"])
         if "table" in cfg:
@@ -408,6 +455,31 @@ def validate(candidate):
 
 
 KEYS = {
+    "counter-group": ("name",),
+    "qos-class-map": ("name",),
+    "qos-match": ("kind", "value"),
+    "qos-policy-map": ("name",),
+    "qos-policy-class": ("name",),
+    "qos-action": ("kind",),
+    "qos-service-policy-binding": ("target-kind", "target", "direction", "policy-name"),
+    "qos-interface-setting": ("interface",),
+    "line": ("name",),
+    "remote-console-port": ("name",),
+    "rip-process": ("id", "family", "vrf"),
+    "rip-network": ("address",),
+    "rip-passive-interface": ("name",),
+    "rip-interface": ("name",),
+    "multicast-instance": ("vrf", "family"),
+    "static-rp": ("address",),
+    "multicast-link": ("interface",),
+    "multicast-group": ("kind", "address"),
+    "msdp-peer": ("address",),
+    "snooping-vlan": ("vlan-id",),
+    "snooping-profile": ("name",),
+    "snooping-binding": ("bridge-group", "bridge-domain"),
+    "snooping-bridge": ("name",),
+    "proxy-interface": ("interface",),
+    "multicast-route": ("prefix", "via", "next-hop"),
     "dial-peer": ("tag",),
     "codec-class": ("tag",),
     "codec-priority": ("rank",),
@@ -609,8 +681,18 @@ def merge(candidate, running):
             return list(index.values())
         return new
 
+    from .profiles import FEATURES
+
     previous = validate(running)
-    result = validate(overlay(previous, validate(candidate)))
+    update = validate(candidate)
+    for key in FEATURES:
+        if (
+            key in previous[ROOT]
+            and key in update[ROOT]
+            and previous[ROOT][key] != update[ROOT][key]
+        ):
+            raise ConfigError(f"Review changes to {key} as a unit")
+    result = validate(overlay(previous, update))
 
     # Combining individually representable fragments can make a previously
     # scoped network apply to every router in the static SONiC template.

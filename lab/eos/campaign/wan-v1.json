@@ -1,0 +1,150 @@
+{
+  "case_set_id": "eos-wan-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "192.0.2.100/31",
+    "198.51.100.0/31",
+    "2001:db8:410::",
+    "Ethernet1.410",
+    "PARTNER",
+    "router rip"
+  ],
+  "cases": [
+    {
+      "id": "wan-routed",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Check a routed Ethernet handoff with a point-to-point prefix on the isolated lab port.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.100/31",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.100/31"
+      ]
+    },
+    {
+      "id": "wan-partner-vrf",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Create the partner VRF and enable routing in it.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vrf instance PARTNER",
+          "mode": "vrf"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing vrf PARTNER",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vrf instance PARTNER",
+        "ip routing vrf PARTNER"
+      ]
+    },
+    {
+      "id": "wan-tagged",
+      "source": "https://www.arista.com/en/um-eos/eos-ethernet-ports",
+      "assumption": "Match VLAN 410 on the routed parent and put both point-to-point address families in the partner VRF.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1.410",
+          "mode": "interface"
+        },
+        {
+          "command": "encapsulation dot1q vlan 410",
+          "mode": "interface"
+        },
+        {
+          "command": "vrf PARTNER",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 198.51.100.0/31",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:410::1/127",
+          "mode": "interface"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1.410",
+        "   encapsulation dot1q vlan 410",
+        "   vrf PARTNER",
+        "   ip address 198.51.100.0/31",
+        "   ipv6 address 2001:db8:410::1/127"
+      ]
+    },
+    {
+      "id": "wan-rip",
+      "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
+      "assumption": "Use the tagged partner subnet in its own RIP instance. Only configuration retention is in scope.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router rip vrf PARTNER",
+          "mode": "rip-partner"
+        },
+        {
+          "command": "no shutdown",
+          "mode": "rip-partner"
+        },
+        {
+          "command": "network 198.51.100.0/31",
+          "mode": "rip-partner"
+        }
+      ],
+      "expected": [
+        "router rip vrf PARTNER",
+        "   no shutdown",
+        "   network 198.51.100.0/31"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+"""Typed, profile-scoped RIP/RIPng configuration projection."""
+
+from __future__ import annotations
+
+import ipaddress
+import re
+from dataclasses import dataclass, field
+
+from .model import ConfigError
+
+PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos"}
+CLASSIC = {"ios", "iosxe"}
+MANAGED = "iosxe_sdwan"
+_IDENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,31}")
+
+
+def _fail(message="Invalid RIP configuration"):
+    raise ConfigError(message)
+
+
+def _unique_add(rows, row, key):
+    if any(
+        tuple(existing.get(k) for k in key) == tuple(row.get(k) for k in key) for existing in rows
+    ):
+        _fail("Duplicate RIP item")
+    rows.append(row)
+
+
+def _ipv4(value, prefix=False):
+    if not isinstance(value, str):
+        _fail("Invalid RIP IPv4 address")
+    try:
+        return (
+            str(ipaddress.ip_network(value, strict=True))
+            if prefix
+            else str(ipaddress.IPv4Address(value))
+        )
+    except ValueError:
+        _fail("Invalid RIP IPv4 address")
+
+
+def _name(value):
+    if not isinstance(value, str) or not _IDENT.fullmatch(value):
+        _fail("Invalid RIP process name")
+    return value
+
+
+def _iface(value):
+    if not isinstance(value, str):
+        _fail("Invalid RIP interface")
+    if m := re.fullmatch(r"([A-Za-z][A-Za-z-]*) ([0-9]+(?:/[0-9]+){1,3}(?:\.[0-9]+)?)", value):
+        value = m[1] + m[2]
+    for prefix, canonical in (
+        ("ethernet", "Ethernet"),
+        ("gigabitethernet", "GigabitEthernet"),
+        ("tengigabitethernet", "TenGigabitEthernet"),
+        ("port-channel", "Port-channel"),
+        ("loopback", "Loopback"),
+        ("vlan", "Vlan"),
+    ):
+        if value.lower().startswith(prefix) and re.fullmatch(
+            re.escape(prefix) + r"[0-9].*", value.lower()
+        ):
+            value = canonical + value[len(prefix) :]
+            break
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9./_-]{0,63}", value):
+        _fail("Invalid RIP interface")
+    return value
+
+
+def _process(rows, ident, family, syntax, vrf="default"):
+    for row in rows:
+        if (row["id"], row["family"], row["vrf"]) == (ident, family, vrf):
+            if row["syntax"] != syntax:
+                _fail("Conflicting RIP process syntax")
+            return row
+    row = {"id": ident, "family": family, "vrf": vrf, "syntax": syntax}
+    rows.append(row)
+    return row
+
+
+def _put(row, key, value):
+    if key in row and row[key] != value:
+        _fail("Conflicting RIP setting")
+    row[key] = value
+
+
+def _network(row, address, cidr=False, strict=True):
+    if cidr and not strict:
+        try:
+            value = str(ipaddress.ip_network(address, strict=False))
+        except (TypeError, ValueError):
+            _fail("Invalid RIP IPv4 address")
+    else:
+        value = _ipv4(address, prefix=cidr)
+    _unique_add(row.setdefault("rip-network", []), {"address": value}, ("address",))
+
+
+def _attach(row, name, **values):
+    name = _iface(name)
+    links = row.setdefault("rip-interface", [])
+    found = next((x for x in links if x["name"] == name), None)
+    if found is None:
+        found = {"name": name}
+        links.append(found)
+    for key, value in values.items():
+        _put(found, key, value)
+
+
+@dataclass
+class Projection:
+    """Consume native statements in order and retain protocol/profile boundaries."""
+
+    platform: str
+    processes: list[dict] = field(default_factory=list)
+
+    def __post_init__(self):
+        if not isinstance(self.platform, str) or self.platform not in PROFILES:
+            _fail("Unsupported RIP platform")
+
+    def _get(self, ident, family, vrf="default", syntax=None):
+        for row in self.processes:
+            if (row["id"], row["family"], row["vrf"]) == (ident, family, vrf):
+                if syntax and row["syntax"] != syntax:
+                    _fail("Conflicting RIP syntax")
+                return row
+        return _process(self.processes, ident, family, syntax or self._default_syntax(family), vrf)
+
+    def _default_syntax(self, family):
+        return {
+            "ios": "classic",
+            "iosxe": "classic",
+            MANAGED: "managed",
+            "nxos": "nxos",
+            "iosxr": "xr",
+            "eos": "eos",
+            "vyos": "set",
+        }[self.platform]
+
+    def consume(self, stmt):
+        if self.platform == "vyos":
+            return self._vyos(stmt)
+        head, *tail = (*stmt.parents, stmt.command)
+
+        # Protocol attachments beneath the main parser's interface header.
+        if self.platform in CLASSIC | {MANAGED} and head.startswith("interface "):
+            name = head[len("interface ") :]
+            if len(tail) == 1 and (
+                m := re.fullmatch(r"ip rip (send|receive) version ([12])", tail[0])
+            ):
+                row = self._get(
+                    "default", "ipv4", syntax="classic" if self.platform in CLASSIC else "managed"
+                )
+                _attach(row, name, **{m[1] + "-version": m[2]})
+                return True
+            if len(tail) == 1 and (m := re.fullmatch(r"ipv6 rip (\S+) enable", tail[0])):
+                if self.platform not in {"ios", "iosxe", MANAGED}:
+                    return False
+                row = self._get(_name(m[1]), "ipv6", syntax="ripng")
+                _attach(row, name, enabled=True)
+                return True
+            return False
+        if self.platform == "nxos" and head.startswith("interface ") and len(tail) == 1:
+            if m := re.fullmatch(r"(ip|ipv6) router rip (\S+)", tail[0]):
+                name = _iface(head[len("interface ") :])
+                row = self._get(_name(m[2]), "ipv4" if m[1] == "ip" else "ipv6", syntax="nxos")
+                _attach(row, name, enabled=True)
+                return True
+            if m := re.fullmatch(r"ip rip passive-interface", tail[0]):
+                name = _iface(head[len("interface ") :])
+                # Apply to the RIP process previously attached to this interface.
+                rows = [
+                    r
+                    for r in self.processes
+                    if any(
+                        i["name"] == name and i.get("enabled") for i in r.get("rip-interface", [])
+                    )
+                ]
+                if len(rows) != 1:
+                    _fail("NX-OS passive RIP interface needs one explicit process attachment")
+                _attach(rows[0], name, passive=True)
+                return True
+            return False
+
+        # IOS/XE classic RIP and named RIPng router processes.
+        if self.platform in CLASSIC | {MANAGED}:
+            if head == "router rip":
+                if not tail:
+                    row = self._get("default", "ipv4")
+                    return True
+                if tail[0].startswith("address-family "):
+                    if self.platform != MANAGED:
+                        return False
+                    m = re.fullmatch(r"address-family ipv4(?: vrf ([0-9]+))?", tail[0])
+                    if not m:
+                        return False
+                    vrf = m[1] or "default"
+                    if vrf != "default" and not re.fullmatch(r"[1-9][0-9]{0,4}", vrf):
+                        _fail("Invalid cEdge service VPN")
+                    row = self._get("default", "ipv4", vrf, "managed")
+                    return True if len(tail) == 1 else self._classic_command(row, tail[1:])
+                if self.platform == MANAGED and tail == ["exit-address-family"]:
+                    return True
+                row = self._get("default", "ipv4")
+                return self._classic_command(row, tail)
+            if (m := re.fullmatch(r"ipv6 router rip (\S+)", head)) and not tail:
+                if self.platform not in {"ios", "iosxe", MANAGED}:
+                    return False
+                row = self._get(_name(m[1]), "ipv6", syntax="ripng")
+                return True
+            return False
+
+        if self.platform == "nxos":
+            m = re.fullmatch(r"router rip (\S+)", head)
+            if not m:
+                return False
+            ident = _name(m[1])
+            if not tail:
+                # Process header alone does not select an address family.
+                return True
+            fam = re.fullmatch(r"address-family ipv(4|6) unicast", tail[0])
+            if not fam:
+                return False
+            family = "ipv" + fam[1]
+            row = self._get(ident, family, syntax="nxos")
+            if len(tail) == 1:
+                return True
+            if len(tail) != 2:
+                return False
+            return self._nxos_command(row, tail[1])
+
+        if self.platform == "iosxr":
+            if head == "router rip":
+                row = self._get("default", "ipv4", syntax="xr")
+                if not tail:
+                    return True
+                if len(tail) >= 1 and (m := re.fullmatch(r"interface (\S+)", tail[0])):
+                    name = m[1]
+                    if len(tail) == 1:
+                        _attach(row, name, enabled=True)
+                        return True
+                    return self._xr_interface(row, name, tail[1:])
+                if len(tail) == 2 and tail[0] == "version" and tail[1] == "2":
+                    _put(row, "version", 2)
+                    return True
+            return False
+
+        if self.platform == "eos":
+            if m := re.fullmatch(r"router rip(?: vrf (\S+))?", head):
+                if m[1] == "default":
+                    _fail("Use the global RIP header for the default VRF")
+                row = self._get("default", "ipv4", _name(m[1] or "default"), "eos")
+                if not tail:
+                    return True
+                return self._eos_command(row, tail)
+            return False
+        return False
+
+    def _classic_command(self, row, tail):
+        if len(tail) != 1:
+            return False
+        cmd = tail[0]
+        if self.platform in CLASSIC and (
+            m := re.fullmatch(r"distribute-list prefix (\S+) (in|out) (.+)", cmd)
+        ):
+            key = "distribute-list-" + m[2]
+            _attach(row, m[3], **{key: _name(m[1])})
+            return True
+        if m := re.fullmatch(r"version ([12])", cmd):
+            _put(row, "version", int(m[1]))
+            return True
+        if m := re.fullmatch(r"network ([0-9.]+)", cmd):
+            _network(row, m[1])
+            return True
+        if cmd in {"auto-summary", "no auto-summary"}:
+            _put(row, "auto-summary", cmd == "auto-summary")
+            return True
+        if m := re.fullmatch(r"(no )?passive-interface (default|[A-Za-z][A-Za-z0-9./_-]*)", cmd):
+            _unique_add(
+                row.setdefault("rip-passive-interface", []),
+                {"name": m[2], "passive": not bool(m[1])},
+                ("name",),
+            )
+            return True
+        return False
+
+    def _nxos_command(self, row, cmd):
+        if m := re.fullmatch(r"distance ([1-9][0-9]{0,2})", cmd):
+            _put(row, "distance", int(m[1]))
+            return True
+        if m := re.fullmatch(r"maximum-paths ([1-9][0-9]{0,1})", cmd):
+            _put(row, "maximum-paths", int(m[1]))
+            return True
+        if m := re.fullmatch(r"redistribute static route-map (\S+)", cmd):
+            _put(row, "redistribute-static-map", _name(m[1]))
+            return True
+        return False
+
+    def _xr_interface(self, row, name, tail):
+        if len(tail) != 1:
+            return False
+        cmd = tail[0]
+        if m := re.fullmatch(r"(send|receive) version (1|2|1 2)", cmd):
+            _attach(row, name, **{m[1] + "-version": m[2]})
+            return True
+        return False
+
+    def _eos_command(self, row, tail):
+        if len(tail) != 1:
+            return False
+        cmd = tail[0]
+        if m := re.fullmatch(r"network ([0-9.]+/\d{1,2})", cmd):
+            # EOS documents interface-address prefixes such as 10.168.1.1/24.
+            # RIP uses the containing network, so canonicalize host bits here.
+            _network(row, m[1], cidr=True, strict=False)
+            return True
+        if cmd in {"shutdown", "no shutdown"}:
+            _put(row, "enabled", cmd == "no shutdown")
+            return True
+        if m := re.fullmatch(r"timers ([0-9]{1,10}) ([0-9]{1,10}) ([0-9]{1,10})", cmd):
+            for key, value in zip(
+                ("update-interval", "expiration-time", "deletion-time"), map(int, m.groups())
+            ):
+                if not 5 <= value <= 2147483647:
+                    _fail("EOS RIP timer out of range")
+                _put(row, key, value)
+            return True
+        return False
+
+    def _vyos(self, stmt):
+        fields = stmt.fields
+        if (
+            not isinstance(fields, tuple)
+            or len(fields) < 3
+            or fields[0] != "set"
+            or fields[1] != "protocols"
+        ):
+            return False
+        proto = fields[2]
+        if proto not in {"rip", "ripng"}:
+            return False
+        family = "ipv4" if proto == "rip" else "ipv6"
+        row = self._get("default", family, syntax="set")
+        rest = fields[3:]
+        if len(rest) == 2 and rest[0] == "network":
+            if family == "ipv4":
+                _network(row, rest[1], cidr=True)
+            else:
+                try:
+                    value = str(ipaddress.ip_network(rest[1], strict=True))
+                except ValueError:
+                    _fail("Invalid RIPng network")
+                _unique_add(row.setdefault("rip-network", []), {"address": value}, ("address",))
+            return True
+        if (
+            len(rest) == 5
+            and rest[0] == "interface"
+            and rest[2] in {"send", "receive"}
+            and rest[3] == "version"
+            and rest[4] in {"1", "2"}
+        ):
+            _attach(row, rest[1], **{rest[2] + "-version": rest[4]})
+            return True
+        if (
+            len(rest) == 3
+            and rest[0] == "timers"
+            and rest[1] in {"timeout", "garbage-collection"}
+            and re.fullmatch(r"[0-9]{1,5}", rest[2])
+        ):
+            _put(row, rest[1], int(rest[2]))
+            return True
+        if len(rest) == 2 and rest[0] == "interface":
+            _attach(row, rest[1], enabled=True)
+            return True
+        return False
+
+    def data(self):
+        if not self.processes:
+            return None
+        result = {"profile": self.platform, "rip-process": self.processes}
+        validate(result)
+        return result
+
+
+def validate(data):
+    if not isinstance(data, dict) or set(data) != {"profile", "rip-process"}:
+        _fail("Invalid RIP subtree")
+    profile = data["profile"]
+    if (
+        not isinstance(profile, str)
+        or profile not in PROFILES
+        or not isinstance(data["rip-process"], list)
+        or not data["rip-process"]
+    ):
+        _fail("Invalid RIP profile or process list")
+    keys = set()
+    for row in data["rip-process"]:
+        if not isinstance(row, dict) or not {"id", "family", "vrf", "syntax"} <= row.keys():
+            _fail("Incomplete RIP process")
+        if set(row) - {
+            "id",
+            "family",
+            "vrf",
+            "syntax",
+            "version",
+            "auto-summary",
+            "rip-network",
+            "rip-passive-interface",
+            "rip-interface",
+            "distance",
+            "maximum-paths",
+            "redistribute-static-map",
+            "timeout",
+            "garbage-collection",
+            "enabled",
+            "update-interval",
+            "expiration-time",
+            "deletion-time",
+        }:
+            _fail("Unsupported RIP field")
+        ident, family, vrf, syntax = row["id"], row["family"], row["vrf"], row["syntax"]
+        if (
+            not isinstance(ident, str)
+            or not isinstance(family, str)
+            or family not in {"ipv4", "ipv6"}
+            or not isinstance(vrf, str)
+            or not isinstance(syntax, str)
+        ):
+            _fail("Invalid RIP process identity")
+        _name(ident) if ident != "default" else None
+        if syntax in {"classic", "managed", "xr", "eos", "set"} and ident != "default":
+            _fail("This RIP syntax does not preserve a named process ID")
+        if profile == "eos":
+            _name(vrf)
+        elif profile == MANAGED and syntax == "ripng" and vrf != "default":
+            _fail("Named RIPng processes require explicit native VRF support")
+        elif profile != MANAGED and vrf != "default":
+            _fail("This RIP profile does not preserve a VRF scope")
+        if (ident, family, vrf) in keys:
+            _fail("Duplicate RIP process")
+        keys.add((ident, family, vrf))
+        allowed = {
+            "ios": {"classic", "ripng"},
+            "iosxe": {"classic", "ripng"},
+            MANAGED: {"managed", "ripng"},
+            "nxos": {"nxos"},
+            "iosxr": {"xr"},
+            "eos": {"eos"},
+            "vyos": {"set"},
+        }[profile]
+        if (
+            syntax not in allowed
+            or (syntax == "ripng" and family != "ipv6")
+            or (family == "ipv6" and syntax not in {"ripng", "nxos", "set"})
+        ):
+            _fail("RIP syntax is unsupported for profile or family")
+        if (
+            profile == MANAGED
+            and vrf != "default"
+            and (
+                not re.fullmatch(r"[1-9][0-9]{0,4}", vrf)
+                or not ((1 <= int(vrf) <= 511) or (513 <= int(vrf) <= 65530))
+            )
+        ):
+            _fail("Invalid cEdge service VPN")
+        if "version" in row and (
+            not isinstance(row["version"], int)
+            or isinstance(row["version"], bool)
+            or row["version"] not in {1, 2}
+        ):
+            _fail("Invalid RIP version")
+        if "version" in row and family == "ipv6":
+            _fail("RIPng has no RIPv2 version setting")
+        if "version" in row and syntax not in {"classic", "managed"}:
+            _fail("This RIP syntax does not support the version setting")
+        if "auto-summary" in row and (
+            not isinstance(row["auto-summary"], bool)
+            or family != "ipv4"
+            or syntax not in {"classic", "managed"}
+        ):
+            _fail("Unsupported RIP auto-summary setting")
+        if "enabled" in row and (
+            syntax != "eos" or family != "ipv4" or not isinstance(row["enabled"], bool)
+        ):
+            _fail("Unsupported RIP process state")
+        timer_keys = ("update-interval", "expiration-time", "deletion-time")
+        timer_count = sum(key in row for key in timer_keys)
+        if timer_count and (syntax != "eos" or timer_count != len(timer_keys)):
+            _fail("EOS RIP timers must be configured together")
+        for key in timer_keys:
+            if key in row and (
+                not isinstance(row[key], int)
+                or isinstance(row[key], bool)
+                or not 5 <= row[key] <= 2147483647
+            ):
+                _fail("EOS RIP timer out of range")
+        if "rip-network" in row:
+            if not isinstance(row["rip-network"], list) or not row["rip-network"]:
+                _fail("Invalid RIP network list")
+            seen = set()
+            for net in row["rip-network"]:
+                if not isinstance(net, dict) or set(net) != {"address"}:
+                    _fail("Invalid RIP network")
+                address = net["address"]
+                if family == "ipv4":
+                    _ipv4(address, prefix=syntax in {"eos", "set"})
+                else:
+                    if not isinstance(address, str):
+                        _fail("Invalid RIPng network")
+                    try:
+                        ipaddress.IPv6Network(address, strict=True)
+                    except ValueError:
+                        _fail("Invalid RIPng network")
+                if net["address"] in seen:
+                    _fail("Duplicate RIP network")
+                seen.add(net["address"])
+                if syntax in {"classic", "managed"} and "mask" in net:
+                    _fail("Classic RIP network command has no mask")
+                if syntax in {"nxos", "xr", "ripng"}:
+                    _fail("This profile does not use RIP network statements")
+        if "rip-passive-interface" in row:
+            if syntax not in {"classic", "managed"} or not isinstance(
+                row["rip-passive-interface"], list
+            ):
+                _fail("Unsupported RIP passive interface setting")
+            seen = set()
+            for item in row["rip-passive-interface"]:
+                if (
+                    not isinstance(item, dict)
+                    or set(item) != {"name", "passive"}
+                    or not isinstance(item["passive"], bool)
+                ):
+                    _fail("Invalid RIP passive interface")
+                if item["name"] != "default":
+                    _iface(item["name"])
+                if item["name"] in seen:
+                    _fail("Duplicate RIP passive interface")
+                seen.add(item["name"])
+        if "rip-interface" in row:
+            if not isinstance(row["rip-interface"], list):
+                _fail("Invalid RIP interfaces")
+            seen = set()
+            for link in row["rip-interface"]:
+                if not isinstance(link, dict) or "name" not in link:
+                    _fail("Invalid RIP interface")
+                _iface(link["name"])
+                if len(link) == 1:
+                    _fail("Empty RIP attachment")
+                if syntax in {"ripng", "nxos", "xr"} and not link.get("enabled"):
+                    _fail("RIP attachment is missing interface enablement")
+                if syntax == "managed" and vrf != "default":
+                    _fail("RIP interface versions require global interface scope")
+                if link["name"] in seen:
+                    _fail("Duplicate RIP interface")
+                seen.add(link["name"])
+                if set(link) - {
+                    "name",
+                    "enabled",
+                    "send-version",
+                    "receive-version",
+                    "passive",
+                    "distribute-list-in",
+                    "distribute-list-out",
+                }:
+                    _fail("Unsupported RIP interface field")
+                if "enabled" in link and (
+                    not isinstance(link["enabled"], bool)
+                    or not link["enabled"]
+                    or syntax not in {"ripng", "nxos", "set", "xr"}
+                ):
+                    _fail("Invalid RIP interface enable")
+                for key in ("send-version", "receive-version"):
+                    if key in link and (
+                        not isinstance(link[key], str)
+                        or link[key] not in ({"1", "2", "1 2"} if syntax == "xr" else {"1", "2"})
+                        or syntax not in {"classic", "managed", "xr", "set"}
+                        or (family == "ipv6" and syntax == "set")
+                    ):
+                        _fail("Invalid RIP interface version")
+                if "passive" in link and (
+                    not isinstance(link["passive"], bool) or not link["passive"] or syntax != "nxos"
+                ):
+                    _fail("Unsupported RIP passive interface")
+                for key in ("distribute-list-in", "distribute-list-out"):
+                    if key in link and (
+                        not isinstance(link[key], str)
+                        or not _IDENT.fullmatch(link[key])
+                        or profile not in CLASSIC
+                        or family != "ipv4"
+                        or syntax != "classic"
+                    ):
+                        _fail("Unsupported RIP interface distribute list")
+        for key, low, high in (
+            ("distance", 1, 255),
+            ("maximum-paths", 1, 64),
+            ("timeout", 1, 65535),
+            ("garbage-collection", 1, 65535),
+        ):
+            if key in row and (
+                not isinstance(row[key], int)
+                or isinstance(row[key], bool)
+                or not low <= row[key] <= high
+            ):
+                _fail("RIP numeric setting out of range")
+        if "distance" in row or "maximum-paths" in row:
+            if syntax != "nxos":
+                _fail("Unsupported RIP address-family setting")
+        if "redistribute-static-map" in row and (
+            syntax != "nxos"
+            or not isinstance(row["redistribute-static-map"], str)
+            or not _IDENT.fullmatch(row["redistribute-static-map"])
+        ):
+            _fail("Unsupported RIP redistribution")
+        if ("timeout" in row or "garbage-collection" in row) and syntax != "set":
+            _fail("Unsupported RIP timers")
+    return data
+
+
+def render(platform, data):
+    validate(data)
+    if platform != data["profile"]:
+        _fail("RIP translation is restricted to its source profile")
+    lines = []
+    managed_header = False
+    for row in data["rip-process"]:
+        syntax, family = row["syntax"], row["family"]
+        if syntax == "set":
+            proto = "rip" if family == "ipv4" else "ripng"
+            for net in row.get("rip-network", []):
+                lines.append(f"set protocols {proto} network '{net['address']}'")
+            for link in row.get("rip-interface", []):
+                if link.get("enabled"):
+                    lines.append(f"set protocols {proto} interface '{link['name']}'")
+                for key in ("send-version", "receive-version"):
+                    if key in link:
+                        lines.append(
+                            f"set protocols {proto} interface '{link['name']}' {key.split('-')[0]} version '{link[key]}'"
+                        )
+            for key in ("timeout", "garbage-collection"):
+                if key in row:
+                    lines.append(f"set protocols {proto} timers {key} '{row[key]}'")
+            continue
+        if syntax == "classic":
+            lines.append("router rip")
+            body = []
+            if "version" in row:
+                body.append(f"version {row['version']}")
+            for net in row.get("rip-network", []):
+                body.append(f"network {net['address']}")
+            if "auto-summary" in row:
+                body.append("auto-summary" if row["auto-summary"] else "no auto-summary")
+            for item in sorted(
+                row.get("rip-passive-interface", []), key=lambda i: i["name"] != "default"
+            ):
+                body.append(
+                    ("" if item["passive"] else "no ") + f"passive-interface {item['name']}"
+                )
+            for link in row.get("rip-interface", []):
+                for key, direction in (
+                    ("distribute-list-in", "in"),
+                    ("distribute-list-out", "out"),
+                ):
+                    if key in link:
+                        body.append(
+                            f"distribute-list prefix {link[key]} {direction} {link['name']}"
+                        )
+            for line in body:
+                lines.append(" " + line)
+            for link in row.get("rip-interface", []):
+                if not ({"send-version", "receive-version"} & link.keys()):
+                    continue
+                lines.append(f"interface {link['name']}")
+                for key in ("send-version", "receive-version"):
+                    if key in link:
+                        lines.append(f" ip rip {key.split('-')[0]} version {link[key]}")
+            continue
+        if syntax == "ripng":
+            lines.append(f"ipv6 router rip {row['id']}")
+            for link in row.get("rip-interface", []):
+                lines.append(f"interface {link['name']}")
+                lines.append(f" ipv6 rip {row['id']} enable")
+            continue
+        if syntax == "managed":
+            if managed_header:
+                continue
+            managed_header = True
+            managed = [p for p in data["rip-process"] if p["syntax"] == "managed"]
+            lines.append("router rip")
+            for process in sorted(managed, key=lambda p: p["vrf"] != "default"):
+                scoped = process["vrf"] != "default"
+                pad = "  " if scoped else " "
+                if scoped:
+                    lines.append(f" address-family ipv4 vrf {process['vrf']}")
+                if "version" in process:
+                    lines.append(f"{pad}version {process['version']}")
+                if "auto-summary" in process:
+                    lines.append(pad + ("" if process["auto-summary"] else "no ") + "auto-summary")
+                for net in process.get("rip-network", []):
+                    lines.append(f"{pad}network {net['address']}")
+                for item in sorted(
+                    process.get("rip-passive-interface", []), key=lambda i: i["name"] != "default"
+                ):
+                    lines.append(
+                        pad
+                        + ("" if item["passive"] else "no ")
+                        + f"passive-interface {item['name']}"
+                    )
+                if scoped:
+                    lines.append(" exit-address-family")
+            for process in managed:
+                for link in process.get("rip-interface", []):
+                    lines.append(f"interface {link['name']}")
+                    for key in ("send-version", "receive-version"):
+                        if key in link:
+                            lines.append(f" ip rip {key.split('-')[0]} version {link[key]}")
+            continue
+        if syntax == "nxos":
+            lines.append(f"router rip {row['id']}\n address-family {family} unicast")
+            if "distance" in row:
+                lines.append(f"  distance {row['distance']}")
+            if "maximum-paths" in row:
+                lines.append(f"  maximum-paths {row['maximum-paths']}")
+            if "redistribute-static-map" in row:
+                lines.append(f"  redistribute static route-map {row['redistribute-static-map']}")
+            for link in row.get("rip-interface", []):
+                lines.append(
+                    f"interface {link['name']}\n {'ip' if family == 'ipv4' else 'ipv6'} router rip {row['id']}"
+                )
+                if link.get("passive"):
+                    lines.append(" ip rip passive-interface")
+            continue
+        if syntax == "xr":
+            lines.append("router rip")
+            for link in row.get("rip-interface", []):
+                lines.append(f" interface {link['name']}")
+                for key in ("receive-version", "send-version"):
+                    if key in link:
+                        lines.append(f"  {key.replace('-', ' ')} {link[key]}")
+            continue
+        if syntax == "eos":
+            lines.append(
+                "router rip" if row["vrf"] == "default" else f"router rip vrf {row['vrf']}"
+            )
+            if "enabled" in row:
+                lines.append("   no shutdown" if row["enabled"] else "   shutdown")
+            for net in row.get("rip-network", []):
+                lines.append(f"   network {net['address']}")
+            if all(key in row for key in ("update-interval", "expiration-time", "deletion-time")):
+                lines.append(
+                    f"   timers {row['update-interval']} {row['expiration-time']} {row['deletion-time']}"
+                )
+    return "\n".join(lines) + ("\n" if lines else "")

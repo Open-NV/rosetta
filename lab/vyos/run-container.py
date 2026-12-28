@@ -25,6 +25,9 @@ def main() -> int:
         "ospfv3",
         "bgpcontrols",
         "igp",
+        "multicast",
+        "discovery",
+        "wan",
         "macsec",
         "nat44",
         "gre",
@@ -32,7 +35,11 @@ def main() -> int:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = phase if phase in {"macsec", "nat44", "gre"} else None
     extra = phase == "extra"
-    config_phase = phase if phase in {"policy", "ospfv3", "bgpcontrols", "igp"} else None
+    config_phase = (
+        phase
+        if phase in {"policy", "ospfv3", "bgpcontrols", "igp", "multicast", "discovery", "wan"}
+        else None
+    )
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
     iso_name = "vyos-2026.12.24-0014-rolling-generic-amd64.iso"

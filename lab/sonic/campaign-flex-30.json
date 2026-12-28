@@ -1,0 +1,51 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign/v1",
+  "campaign_id": "sonic-flex-30",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "source_fixture_ids": [
+    "sonic-flex-buffer-pool-watermark",
+    "sonic-flex-debug-counter",
+    "sonic-flex-eni",
+    "sonic-flex-dash-meter",
+    "sonic-flex-ha-set",
+    "sonic-flex-icmp-session",
+    "sonic-flex-pfcwd",
+    "sonic-flex-pg-drop",
+    "sonic-flex-pg-watermark",
+    "sonic-flex-port",
+    "sonic-flex-port-rates",
+    "sonic-flex-port-buffer-drop",
+    "sonic-flex-port-phy-attr",
+    "sonic-flex-queue",
+    "sonic-flex-queue-watermark",
+    "sonic-flex-rif",
+    "sonic-flex-rif-rates",
+    "sonic-flex-acl",
+    "sonic-flex-flow-cnt-trap",
+    "sonic-flex-flow-cnt-route",
+    "sonic-flex-tunnel",
+    "sonic-flex-wred-ecn-queue",
+    "sonic-flex-wred-ecn-port",
+    "sonic-flex-srv6",
+    "sonic-flex-switch",
+    "sonic-flex-copp-stats",
+    "sonic-flex-icmp-min",
+    "sonic-flex-icmp-max",
+    "sonic-flex-queue-delay",
+    "sonic-flex-disabled"
+  ],
+  "excluded": [
+    "MACsec fixtures"
+  ],
+  "limits": {
+    "container_name": "opennv-rosetta-lab",
+    "network": "none",
+    "cpus": 1,
+    "memory_bytes": 3221225472,
+    "host_mounts": false,
+    "privileged": false
+  }
+}

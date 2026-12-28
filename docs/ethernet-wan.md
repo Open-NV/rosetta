@@ -1,0 +1,39 @@
+# Ethernet handoffs and extranet routing
+
+Rosetta targets Ethernet for both LAN and WAN connections. A carrier handoff may be untagged, tagged, stacked or aggregated. Ethernet can carry an IP service, VPN, tunnel or a controller-managed transport. Keep the physical handoff separate from the overlay, service VRF and policy. For aggregation, use the supported static or LACP forms. Management consoles are separate from data links.
+
+The typed parser rejects recognized non-Ethernet data interfaces and unmodeled negotiation or encapsulation commands. The raw inspector can preserve an unfamiliar configuration for review. Imported IANA definitions, original NTC files and pinned vendor extracts retain the source vocabulary. A term in those files says nothing about platform support. [Scope regression tests](../tests/opennv/test_ethernet_wan.py) check the active inventory and fixture collections.
+
+## Handoff cases
+
+The [matrix](../inventory/matrix.csv) lists each example under **Ethernet WAN** with its evidence and lab requirements. A successful typed roundtrip means the modeled settings survive parsing and rendering. Check service readiness separately.
+
+| Profile | Examples and constraints |
+| --- | --- |
+| [IOS](../fixtures/research/ios.json) | Routed VLAN 110 and an independent RIPv2 partner handoff. Match the carrier VLAN and parent MTU. |
+| [Autonomous IOS XE](../fixtures/research/iosxe.json) | Routed outer 101 / inner 2001 tag pair. The separate service instance, rewrite and policer example is available for inspection. Validate EFP and policing support on the target hardware. |
+| [Managed IOS XE](../fixtures/research/iosxe_sdwan.json) | Ethernet tunnel interface, IPsec and transport color. Configure the actual VPN 0 underlay separately. Confirm the Manager preview, controller reachability and tunnel state. |
+| [NX-OS](../fixtures/research/nxos.json) | Routed /31 and a tagged /31. Check port mode, SKU and subinterface limits. |
+| [IOS XR](../fixtures/research/iosxr.json) | Routed dual stack /31 and /127. The Ethernet pseudowire case is inspection-only and needs a compatible peer and MPLS core. |
+| [EOS](../fixtures/captures/eos/wan/) | cEOS retained a routed /31, a second dual-stack link on VLAN 410, partner VRF routing and a scoped RIP instance. |
+| [SONiC](../fixtures/captures/sonic/campaigns/sonic-wan-6/) | Six CONFIG_DB comparisons covered routed and tagged addresses, admin state and partner VRFs. A long-name subinterface takes its tag from the suffix. Address rows remain separate from base attributes. |
+| [VyOS](../fixtures/research/vyos.json) | [Eleven committed commands](../fixtures/captures/vyos/wan/) matched on Ethernet and VLAN 410, including independent IPv4 RIP and RIPng timers. Use the actual interface names and confirm that the parent allows the additional tag overhead. |
+
+For broadband Ethernet access, the IOS and autonomous XE cases use DHCP initiation of an IP subscriber session. XR uses a dual-stack IPoE template. These examples assume a matching subscriber policy, AAA and reachable DHCP services. See the [IOS XE subscriber guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html) and [XR subscriber examples](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx.pdf#page=570).
+
+## Partner route exchange
+
+The [RIP model](rip.md) retains the process, interface, VRF, address family, passive settings and supported filter bindings. The paired synthetic extranet cases use documentation addresses. Each side names the shared Ethernet network and a separate connected local network. Both use version 2, disable automatic summarization, set interfaces passive by default and activate updates on the partner link.
+
+| Case | Partner link | Exact inbound prefix | Exact outbound prefix |
+| --- | --- | --- | --- |
+| `ios-rip-ethernet-extranet` | 192.0.2.1/30 | 203.0.113.0/24 | 198.51.100.0/24 |
+| `iosxe-rip-ethernet-extranet` | 192.0.2.2/30 | 198.51.100.0/24 | 203.0.113.0/24 |
+
+The local /24s must already exist on other connected interfaces. Tests check both directions, missing prefix lists, passive exceptions and drift. Treat the examples as offline fragments. Before connecting companies, agree on the exact exchange policy, isolate the routing domain, configure authentication and ingress controls, and verify both accepted and denied routes. Passive settings alone do not provide inbound filtering. Exercise withdrawal, recovery and monitoring at both ends.
+
+The [isolated EOS RIPv2 test](../fixtures/captures/eos/rip/) verified learning, advertisement and withdrawal on an untagged Ethernet link in the default VRF. It used a synthetic peer and different addresses from these Cisco examples.
+
+## Physical validation
+
+For each target release and line card, verify link negotiation, optics, FEC, MTU at the actual encapsulation depth and tagged ingress/egress with traffic. Test bundle member failure, per-service isolation, policer and queue behavior under load. Where MACsec is required, verify hardware cipher support, MKA sessions, encrypted counters, rekey, replay policy and fail-closed behavior with a compatible peer. The [hardware catalog](../inventory/hardware.md) records assumptions and required checks. The [VyOS software MACsec test](../lab/vyos/macsec/) covers a separate software implementation.

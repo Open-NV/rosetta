@@ -1106,7 +1106,23 @@
     "native_sha256": "16feadd0924bb2ba17ac5aaf3dadc07840efceb6cb7583a8488181751cdac4b7",
     "statements": 4,
     "syntax_sha256": "60252c935340c30aa74a012303e27970c1b2f80d16d48ba6f7542cdd30158941",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "console": {
+          "line": [
+            {
+              "idle-timeout-minutes": 30,
+              "name": "management-console"
+            },
+            {
+              "idle-timeout-minutes": 30,
+              "name": "management-ssh"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-continue-clause": {
     "native_sha256": "99f34f883e1bd230781edcd4f2bf305859ff720bbcd4b39c189f49902733841c",
@@ -1267,6 +1283,18 @@
       }
     }
   },
+  "eos-extension-repository-described": {
+    "native_sha256": "53342a6fb151a7b35008216ac0f85a83bcc6ca0778156798741add4d9c2c5511",
+    "statements": 1,
+    "syntax_sha256": "98987ec28dff3025d9008860a08a0ab3ac69bcc428de1678a36389107c887209",
+    "typed": null
+  },
+  "eos-extension-repository-url": {
+    "native_sha256": "e901d434c62aaf3918ea5864ec6e1e4af10ebcee81785eeafe486ccc6dc9b71e",
+    "statements": 1,
+    "syntax_sha256": "0b36e8e18cd24261a8e38e3fcd6ad081eae32ffde6949531505c5e70a4b4c02b",
+    "typed": null
+  },
   "eos-file-systems-crash-nfs": {
     "native_sha256": "61bc5819251dfb2e0c1a9bedeaa023227f9352d8ed6d2769ef7f5cc5ec0e64f5",
     "statements": 2,
@@ -1335,13 +1363,54 @@
     "native_sha256": "b741e0e4d2b034a0e1acd969ede0d3acf87c1f16a2da39be9fcc9360e4680b30",
     "statements": 2,
     "syntax_sha256": "f0ac28816cc6ed5fe63d9b5458139cdd817281beda1522e746f0a27bc2298163",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Vlan120",
+                  "version": 3
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-igmp-snooping": {
     "native_sha256": "685d6a8f59e606431c56b77b511dd86462a9535c4c691be2e82b886fd8e3bdf2",
     "statements": 2,
     "syntax_sha256": "f8c630c5260220483abf89854608d83947a00c1561d36bf291c115432e2e4697",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "igmp-snooping": true,
+          "profile": "eos",
+          "snooping-vlan": [
+            {
+              "enabled": true,
+              "vlan-id": 120
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-ip-counters-layer3": {
     "native_sha256": "4a5e5b0c21a7035c5584adb3c4a74bab324813ffe378105d56e02f4ee6933169",
@@ -1969,7 +2038,193 @@
     "native_sha256": "8631321025fb6a9cf6884f9116bddcbcc445c233540b4de90026efe3cd90e8f0",
     "statements": 3,
     "syntax_sha256": "8106344c635625673808dd114ba8f7eb772fe3febd9cc3e04a493a57dfdec8a8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "msdp-peer": [
+              {
+                "address": "192.0.2.20",
+                "description": "LAB-MSDP-PEER"
+              }
+            ]
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-multicast-igmp-port": {
+    "native_sha256": "a0d6b428a8e7761e25efe2b0b6bc75baa4dbd64cf17c79f0957d52d46af0e652",
+    "statements": 3,
+    "syntax_sha256": "b1b94ca308bd2a0196c499d9528f988d75c9f04f63100267264cd6d265dc235e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Ethernet1",
+                  "query-interval": 150,
+                  "version": 2
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-multicast-msdp": {
+    "native_sha256": "4100de553aedaed028c44604896412e3a10e935320985bed277e70cbb6a8cf56",
+    "statements": 4,
+    "syntax_sha256": "b4e80b2499c6d165ab82841dc0a4f04eaa2ef605a1591ecb277854fc18d8e837",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "msdp": {
+            "msdp-peer": [
+              {
+                "address": "192.0.2.20",
+                "description": "LAB-MSDP-PEER",
+                "disabled": true
+              }
+            ]
+          },
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-multicast-pim-port": {
+    "native_sha256": "b899d4ada429329ab47f82742d0d2e099ee752c74b646595e6345c56016924df",
+    "statements": 6,
+    "syntax_sha256": "d569cc1c1689ef845877dcacb50e9bb0636c26052535c08c97212d31f3e95943",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.101/30"
+                ],
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "dr-priority": 15,
+                  "hello-interval": 45,
+                  "interface": "Ethernet1",
+                  "pim-mode": "sparse-mode"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-multicast-pim-rp": {
+    "native_sha256": "c7558020f70049f922735efb8e59ee28aea5e13832011400766cffaa73dc13aa",
+    "statements": 3,
+    "syntax_sha256": "260e23eb4a12944d419ce44d22f736f9df7a8ff55292eff39c8d6ba3d42eb6ad",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10"
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-multicast-router": {
+    "native_sha256": "5c89ffda920f95c6e244994795f2db9a314e8e5a6b2bc27bf246123e5a7af134",
+    "statements": 4,
+    "syntax_sha256": "7e2c1c579a1a4692dc14fb93543d9e7d21cfdcef6145851fd4c64a9199b5e3a9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "routing": "enabled",
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
+  },
+  "eos-multicast-snoop": {
+    "native_sha256": "ce446dec931ae256cb8671b75be8fa9a4a79c639f995e4930b514c563529f6e7",
+    "statements": 3,
+    "syntax_sha256": "378c567af71587b8f972d7655eeee7c524c25c5b32eaa7373abdea8ceba35b08",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "profile": "eos",
+          "snooping-vlan": [
+            {
+              "querier": true,
+              "vlan-id": 310
+            }
+          ]
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB_MC_310",
+                "vlan-id": 310
+              },
+              "vlan-id": 310
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-mvpn-rsvp-p2mp": {
     "native_sha256": "cabb5a4671149bc557a34a571d8d8cff2ac680f8788b38437a333722e167d72b",
@@ -2330,11 +2585,74 @@
     "syntax_sha256": "5570ba4a4eabfb0efc7c5e8e7695ddf5a32f8427160721237d6703a6d5ec61d8",
     "typed": null
   },
+  "eos-pim-shared-rp-groups": {
+    "native_sha256": "cb5fa8174a76ec188be19ebe761a608c5d04b7c419aa322c150e21f1f1650b35",
+    "statements": 4,
+    "syntax_sha256": "7ec49831261a6b79a03a88408af4c5dca9d79413ea7be3736b6094de481883e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "static-rp": [
+                {
+                  "address": "192.0.2.10",
+                  "group-prefix": [
+                    "239.1.0.0/16",
+                    "239.2.0.0/16"
+                  ]
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-pim-sparse-rp": {
     "native_sha256": "9aef0237edac1444f2fe2cfe9e0bc527bc717467574b284a5c3275b6f777ea80",
     "statements": 3,
     "syntax_sha256": "3d9f98316655fca3b083ba1c9b38477db2b0f7e2046be65abea939eefe086b5d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120"
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "multicast": {
+          "multicast-instance": [
+            {
+              "family": "ipv4",
+              "multicast-link": [
+                {
+                  "interface": "Vlan120",
+                  "pim-mode": "sparse-mode"
+                }
+              ],
+              "static-rp": [
+                {
+                  "address": "192.0.2.10",
+                  "group-prefix": [
+                    "239.1.0.0/16"
+                  ]
+                }
+              ],
+              "vrf": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-port-channel-lacp": {
     "native_sha256": "882be17f1122dcea627e656b01152a9b096bd00eeca083aac32b0cc05e9cedbd",
@@ -2412,7 +2730,70 @@
     "native_sha256": "e4dc10c4a4d553f329c026c2b541d3286d7d0ff9593fdb06bcbe51d94a46cb50",
     "statements": 7,
     "syntax_sha256": "e3297c27b8978122a0c6c07ae934e466b3dd1363ca115f85b271e20bb356efa5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "198.51.100.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-QOS-ACL",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "eos",
+          "qos-class-map": [
+            {
+              "map-type": "qos",
+              "match-mode": "match-any",
+              "name": "LAB-CLASS",
+              "qos-match": [
+                {
+                  "ip": true,
+                  "kind": "access-group",
+                  "value": "LAB-QOS-ACL"
+                }
+              ]
+            }
+          ],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-POLICY",
+              "policy-type": "quality-of-service",
+              "qos-policy-class": [
+                {
+                  "name": "LAB-CLASS",
+                  "qos-action": [
+                    {
+                      "kind": "set-dscp",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "eos-qos-pfc": {
     "native_sha256": "342b7d59cccbe33e24498304bcef663184cde3b4873c378d2a29c4b48ae0b1a5",
@@ -2424,13 +2805,67 @@
     "native_sha256": "fb192b0bdea3bc04d192ee605ae1e4b837a3f7619246c3a49027d03da460c882",
     "statements": 3,
     "syntax_sha256": "68aa146c5c57256057129d0cab7494ab6a0dfc1f3549ad49b18683efbae9d9b6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "eos",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-POLICY",
+              "policy-type": "quality-of-service",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "burst": 100,
+                      "burst-unit": "bytes",
+                      "kind": "police",
+                      "rate": "1000",
+                      "unit": "mbps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "eos-qos-port-shaping": {
     "native_sha256": "ea5f966c3123e32b5b88d2d055a04cc7a77572b4287248a7f49c42696ba475b7",
     "statements": 2,
     "syntax_sha256": "ae4def4fee022e29b7e19ca3b2900d0da6fe36780ce2a86c3729861b2aa39cfb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "eos",
+          "qos-class-map": [],
+          "qos-interface-setting": [
+            {
+              "interface": "Ethernet1",
+              "shape-rate-kbps": 5000000
+            }
+          ],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "eos-qos-queue-shaping": {
     "native_sha256": "7a0c36868b06d806e62218f543db9ed6484c0f2a841a7523d530c86f8214c301",
@@ -2442,13 +2877,63 @@
     "native_sha256": "f819940487f645665693e675173f27224f7fedb79d71987dafb3effea348c678",
     "statements": 2,
     "syntax_sha256": "6d66b139ddc5b162135c0c3546770dfad898457a38e46fc5661aad60d7c787d2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "eos",
+          "qos-class-map": [],
+          "qos-interface-setting": [
+            {
+              "interface": "Ethernet1",
+              "trust": "dscp"
+            }
+          ],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "eos-qos-trust-dscp": {
     "native_sha256": "fa6bafd1453b8cd25ae7bf6149156ca30b75dfc0b320190647f2f075a0c81fb9",
     "statements": 2,
     "syntax_sha256": "102c1ea843aa31eeaba03bc7ca205f068ddae7d0ab4c3f07ee495552f40aac72",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet13"
+              },
+              "name": "Ethernet13"
+            }
+          ]
+        },
+        "qos": {
+          "profile": "eos",
+          "qos-class-map": [],
+          "qos-interface-setting": [
+            {
+              "interface": "Ethernet13",
+              "trust": "dscp"
+            }
+          ],
+          "qos-policy-map": [],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "eos-radius-server-group": {
     "native_sha256": "833a9cf5099b3dca77df0b9a84c86f7c44ffafb8aa0c828c9b2bcad856f65c83",
@@ -2556,6 +3041,40 @@
     "statements": 2,
     "syntax_sha256": "a5d297db10024260691dd597fe4fe45c23219e8cee531624b107494fc43ebfca",
     "typed": null
+  },
+  "eos-rip-explicit-timers": {
+    "native_sha256": "c00485c293dff10abf615bda8f1b88f11333377758f357950c868ea8f019d709",
+    "statements": 5,
+    "syntax_sha256": "61a4b4761424250ff073b93bc782202b0c331df9ac2f657eb31bbaccc3d8ede3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "rip": {
+          "profile": "eos",
+          "rip-process": [
+            {
+              "deletion-time": 150,
+              "enabled": true,
+              "expiration-time": 90,
+              "family": "ipv4",
+              "id": "default",
+              "rip-network": [
+                {
+                  "address": "192.0.2.0/24"
+                }
+              ],
+              "syntax": "eos",
+              "update-interval": 60,
+              "vrf": "default"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
   },
   "eos-rip-v2-interface": {
     "native_sha256": "c25dbfd1316614844903d3206d670a88386f1635c56ae0babdd23588b3feabc7",
@@ -3343,5 +3862,66 @@
     "statements": 5,
     "syntax_sha256": "69f56a3e6efb51423d0b3a26d34de01b2d52fbc1007811f019b063ecc5dec482",
     "typed": null
+  },
+  "eos-wan-dot1q-subinterface-31": {
+    "native_sha256": "1ca9377577ac6a9378e90c91b0d588c2ebcfe3b37680f423c71f3bc2d1514f7c",
+    "statements": 9,
+    "syntax_sha256": "4d99276a6c1a335c8c4592b3cb0adbfd06640ef2893beff6ae1d92918f5c09ba",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "description": "synthetic tagged WAN parent",
+                "enabled": true,
+                "name": "Ethernet21",
+                "routed": true
+              },
+              "name": "Ethernet21"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.4/31"
+                ],
+                "description": "synthetic VLAN 410 WAN handoff",
+                "dot1q": {
+                  "outer-id": 410
+                },
+                "enabled": true,
+                "name": "Ethernet21.410"
+              },
+              "name": "Ethernet21.410"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-wan-routed-physical-31": {
+    "native_sha256": "07215799da38f1b97fa28f27eb75e035df8dd9a3bf7f03f6222231af01fdd678",
+    "statements": 5,
+    "syntax_sha256": "782e8e8064b8eb39915c6f09e117e41c4119e7ad447dd793114428613794ce2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "203.0.113.0/31"
+                ],
+                "description": "synthetic untagged WAN handoff",
+                "enabled": true,
+                "name": "Ethernet20",
+                "routed": true
+              },
+              "name": "Ethernet20"
+            }
+          ]
+        }
+      }
+    }
   }
 }

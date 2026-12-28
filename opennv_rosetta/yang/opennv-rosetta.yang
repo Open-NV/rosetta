@@ -165,6 +165,399 @@ module opennv-rosetta {
   }
 
   container device {
+    container multicast {
+      presence "Multicast protocols on the originating operating profile";
+      leaf profile { type cli-profile; mandatory true; }
+      list multicast-instance {
+        key "vrf family";
+        leaf vrf { type identifier; description "default denotes the unqualified routing context."; }
+        leaf family { type cli-family; }
+        leaf routing { type enumeration { enum enabled; enum distributed; } }
+        leaf all-interfaces { type boolean; }
+        leaf ssm-default { type boolean; }
+        leaf ssm-list { type identifier; }
+        leaf ssm-map-query-dns { type boolean; }
+        leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+        leaf join-prune-interval { type uint16 { range "1..65535"; } units seconds; }
+        leaf keep-alive-timer { type uint16 { range "1..65535"; } units seconds; }
+        leaf rp-keep-alive-timer { type uint16 { range "1..65535"; } units seconds; }
+        leaf igmp-watermark-warning { type uint16 { range "1..65535"; } }
+        leaf no-v6-secondary { type boolean; }
+        leaf register-suppress-time { type uint16 { range "1..65535"; } units seconds; }
+        leaf packets { type uint8 { range "1..255"; } }
+        leaf ecmp { type enumeration { enum enabled; enum rebalance; } }
+        leaf max-groups { type uint32 { range "1..4294967295"; } }
+        leaf mdt-source { type identifier; }
+        leaf mdt-default { type ip-literal; }
+        leaf mdt-data { type prefix; }
+        leaf immediate-switch { type boolean; }
+        container candidate-rp {
+          presence "Bootstrap router candidate RP advertisement";
+          leaf address { type ip-literal; mandatory true; }
+          leaf group-list { type identifier; mandatory true; }
+          leaf priority { type uint8; mandatory true; }
+          leaf interval { type uint16 { range "1..65535"; } mandatory true; }
+        }
+        list static-rp {
+          key "address";
+          leaf address { type ip-literal; }
+          leaf-list group-prefix { type prefix; ordered-by user; }
+          leaf group-list { type identifier; }
+          leaf override { type boolean; }
+        }
+        list multicast-link {
+          key "interface";
+          leaf interface { type identifier; }
+          leaf pim-mode { type enumeration { enum sparse-mode; enum dense-mode; enum sparse-dense-mode; enum enabled; } }
+          leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
+          leaf dr-priority { type uint32; }
+          leaf passive { type boolean; }
+          leaf no-bsm { type boolean; }
+          leaf no-unicast-bsm { type boolean; }
+          leaf source-address { type ip-literal; }
+          leaf listener { type enumeration { enum enabled; enum disabled; } }
+          leaf version { type uint8 { range "1..3"; } }
+          leaf query-interval { type uint16 { range "1..65535"; } units seconds; }
+          leaf response-deciseconds { type uint16 { range "1..65535"; } units deciseconds; }
+          leaf response-milliseconds { type uint32 { range "100..6553500"; } units milliseconds; }
+          leaf last-member-count { type uint8 { range "1..255"; } }
+          leaf last-member-milliseconds { type uint32 { range "100..6553500"; } units milliseconds; }
+          leaf max-groups { type uint32 { range "1..4294967295"; } }
+          list multicast-group {
+            key "kind address";
+            leaf kind { type enumeration { enum static-group; enum join; enum join-group; } }
+            leaf address { type ip-literal; }
+            leaf-list source { type ip-literal; ordered-by user; }
+          }
+        }
+      }
+      container msdp {
+        presence "Multicast source discovery";
+        leaf originator-id { type identifier; }
+        leaf default-peer { type ip-literal; }
+        list msdp-peer {
+          key "address";
+          leaf address { type ip-literal; }
+          leaf connect-source { type identifier; }
+          leaf description { type string { length "1..128"; } }
+          leaf disabled { type boolean; }
+        }
+      }
+      leaf igmp-snooping { type boolean; }
+      list snooping-vlan {
+        key "vlan-id";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf enabled { type boolean; }
+        leaf querier { type boolean; }
+        leaf querier-address { type ip-literal; }
+        leaf querier-max-response-time { type uint8 { range "1..25"; } units seconds; }
+        leaf querier-query-interval { type uint16 { range "1..18000"; } units seconds; }
+        leaf querier-tcn-count { type uint8 { range "1..10"; } }
+        leaf querier-tcn-interval { type uint8 { range "1..255"; } }
+        leaf querier-expiry { type uint16 { range "60..300"; } units seconds; }
+        leaf querier-version { type uint8 { range "1..2"; } }
+      }
+      list snooping-profile {
+        key "name";
+        leaf name { type identifier; }
+        leaf minimum-version { type uint8 { range "1..3"; } mandatory true; }
+      }
+      list snooping-binding {
+        key "bridge-group bridge-domain";
+        leaf bridge-group { type identifier; }
+        leaf bridge-domain { type identifier; }
+        leaf snooping-profile-name { type identifier; mandatory true; }
+      }
+      list snooping-bridge {
+        key "name";
+        leaf name { type identifier; }
+        leaf-list member-interface { type identifier; ordered-by user; }
+        leaf snooping { type boolean; mandatory true; }
+      }
+      list proxy-interface {
+        key "interface";
+        leaf interface { type identifier; }
+        leaf role { type enumeration { enum upstream; enum downstream; } mandatory true; }
+        leaf threshold { type uint8 { range "1..255"; } }
+        leaf-list alt-subnet { type prefix; ordered-by user; }
+        leaf-list whitelist { type prefix; ordered-by user; }
+      }
+      list multicast-route {
+        key "prefix via next-hop";
+        leaf prefix { type prefix; }
+        leaf via { type enumeration { enum next-hop; enum interface; } }
+        leaf next-hop { type identifier; }
+        leaf distance { type uint8 { range "1..255"; } }
+        leaf disabled { type boolean; }
+      }
+    }
+    container rip {
+      presence "Profile-scoped RIP and RIPng configuration";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; enum vyos; } mandatory true; }
+      list rip-process {
+        key "id family vrf";
+        leaf id { type identifier; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf vrf { type string { length "1..32"; } }
+        leaf syntax { type enumeration { enum classic; enum managed; enum nxos; enum xr; enum eos; enum ripng; enum set; } mandatory true; }
+        leaf version { type uint8 { range "1..2"; } }
+        leaf enabled {
+          type boolean;
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+        }
+        leaf update-interval {
+          type uint32 { range "5..2147483647"; }
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+        }
+        leaf expiration-time {
+          type uint32 { range "5..2147483647"; }
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+        }
+        leaf deletion-time {
+          type uint32 { range "5..2147483647"; }
+          must "../../profile = 'eos' and ../syntax = 'eos' and ../family = 'ipv4'";
+        }
+        must "not(update-interval) or (expiration-time and deletion-time)";
+        must "not(expiration-time) or (update-interval and deletion-time)";
+        must "not(deletion-time) or (update-interval and expiration-time)";
+        leaf auto-summary { type boolean; }
+        leaf distance { type uint8 { range "1..255"; } }
+        leaf maximum-paths { type uint8 { range "1..64"; } }
+        leaf redistribute-static-map { type identifier; }
+        leaf timeout { type uint16 { range "1..65535"; } }
+        leaf garbage-collection { type uint16 { range "1..65535"; } }
+        list rip-network {
+          key address;
+          leaf address { type string { length "3..49"; } }
+        }
+        list rip-passive-interface {
+          key name;
+          leaf name { type identifier; }
+          leaf passive { type boolean; mandatory true; }
+        }
+        list rip-interface {
+          key name;
+          leaf name { type identifier; }
+          leaf enabled { type boolean; }
+          leaf send-version { type string { pattern '(1|2|1 2)'; } }
+          leaf receive-version { type string { pattern '(1|2|1 2)'; } }
+          leaf passive { type boolean; }
+          leaf distribute-list-in {
+            type identifier;
+            must "(../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../family = 'ipv4' and ../../syntax = 'classic'";
+          }
+          leaf distribute-list-out {
+            type identifier;
+            must "(../../../profile = 'ios' or ../../../profile = 'iosxe') and ../../family = 'ipv4' and ../../syntax = 'classic'";
+          }
+        }
+      }
+    }
+    container console {
+        presence "Explicitly modeled console and management-line configuration.";
+        leaf profile {
+            type enumeration {
+                enum ios;
+                enum iosxe;
+                enum nxos;
+                enum iosxr;
+                enum eos;
+                enum vyos;
+                enum sonic;
+            }
+            mandatory true;
+        }
+        must "line or remote-console-port or console-switch";
+        list line {
+            key "name";
+            leaf name { type string; }
+            leaf exec-timeout-minutes {
+                type uint16 { range "0..1440"; }
+                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'nxos' or ../../profile = 'iosxr'";
+            }
+            leaf exec-timeout-seconds {
+                type uint8 { range "0..59"; }
+                must "../../profile = 'ios' or ../../profile = 'iosxe' or ../../profile = 'iosxr'";
+            }
+            leaf idle-timeout-minutes {
+                type uint32 { range "1..86400"; }
+                must "../../profile = 'eos' and (../name = 'management-console' or ../name = 'management-ssh')";
+            }
+            leaf session-limit {
+                type uint8 { range "1..32"; }
+                must "../../profile = 'nxos' and ../name = 'vty'";
+            }
+            leaf-list transport-input {
+                type enumeration { enum ssh; }
+                max-elements 1;
+                must "(../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')";
+            }
+            leaf access-class {
+                type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; }
+                must "(../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')";
+            }
+            leaf access-class-direction {
+                type enumeration { enum in; }
+                must "(../../profile = 'ios' or ../../profile = 'iosxe') and starts-with(../name, 'vty:')";
+            }
+            leaf speed {
+                type uint32 { range "1200 | 2400 | 4800 | 9600 | 19200 | 38400 | 57600 | 115200"; }
+                must "../../profile = 'vyos'";
+            }
+            must "not(exec-timeout-seconds) or exec-timeout-minutes";
+            must "not(exec-timeout-minutes = 0 and (not(exec-timeout-seconds) or exec-timeout-seconds = 0))";
+            must "not(access-class) or access-class-direction = 'in'";
+            must "not(access-class-direction) or access-class";
+            must "not(exec-timeout-minutes) or ((../profile = 'ios' or ../profile = 'iosxe') and (name = 'console:0' or starts-with(name, 'vty:')) or ../profile = 'nxos' and (name = 'console' or name = 'vty') or ../profile = 'iosxr' and (name = 'console' or name = 'default'))";
+        }
+        list remote-console-port {
+            key "name";
+            must "../profile = 'sonic'";
+            leaf name { type uint16 { range "1..65535"; } }
+            leaf baud-rate { type uint32 { range "1200 | 2400 | 4800 | 9600 | 19200 | 38400 | 57600 | 115200"; } }
+            leaf flow-control { type boolean; }
+            leaf logging-enabled { type boolean; must ". = false()"; }
+            leaf logrotate-count { type uint8 { range "1..100"; } }
+            leaf logrotate-size { type string { pattern '[1-9][0-9]{0,5}[kKMG]?'; } }
+        }
+        container console-switch {
+            presence "Explicit disabled console-switch configuration.";
+            must "../profile = 'sonic'";
+            leaf enabled { type boolean; mandatory true; must ". = false()"; }
+        }
+    }
+    container qos {
+      presence "Explicit profile-bound QoS configuration.";
+      leaf profile {
+        type enumeration {
+          enum ios;
+          enum iosxe;
+          enum iosxe_sdwan;
+          enum eos;
+          enum nxos;
+          enum iosxr;
+        }
+        mandatory true;
+      }
+      list qos-class-map {
+        key "name";
+        ordered-by user;
+        leaf name { type string; }
+        leaf map-type { type string; mandatory true; }
+        leaf match-mode { type enumeration { enum match-any; enum match-all; } mandatory true; }
+        list qos-match {
+          min-elements 1;
+          key "kind value";
+          ordered-by user;
+          leaf kind { type enumeration { enum access-group; enum cos; enum dscp; enum qos-group; } }
+          leaf value { type string; }
+          leaf named { type boolean; }
+          leaf ip { type boolean; }
+        }
+      }
+      list qos-policy-map {
+        key "name";
+        ordered-by user;
+        leaf name { type string; }
+        leaf policy-type { type string; mandatory true; }
+        list qos-policy-class {
+          min-elements 1;
+          key "name";
+          ordered-by user;
+          leaf name { type string; }
+          leaf class-type { type string; }
+          list qos-action {
+            min-elements 1;
+            key "kind";
+            ordered-by user;
+            leaf kind {
+              type enumeration {
+                enum bandwidth-percent;
+                enum police;
+                enum priority-level;
+                enum priority-percent;
+                enum set-cos;
+                enum set-dscp;
+                enum set-qos-group;
+                enum shape-average;
+                enum shape-percent;
+                enum shape-range;
+              }
+            }
+            leaf value { type string; }
+            leaf rate { type string; }
+            leaf unit { type string; }
+            leaf burst { type uint32; }
+            leaf burst-unit { type string; }
+            leaf excess-burst { type uint32; }
+            leaf excess-burst-unit { type string; }
+            leaf maximum-rate { type string; }
+            leaf maximum-unit { type string; }
+            leaf conform { type string; }
+            leaf exceed { type string; }
+            leaf violate { type string; }
+          }
+        }
+      }
+      list qos-service-policy-binding {
+        key "target-kind target direction policy-name";
+        ordered-by user;
+        leaf target-kind { type enumeration { enum control-plane; enum interface; } }
+        leaf target { type string; }
+        leaf direction { type enumeration { enum input; enum output; } }
+        leaf policy-name { type string; }
+        leaf policy-type { type string; mandatory true; }
+      }
+      list qos-interface-setting {
+        key "interface";
+        leaf interface { type string; }
+        leaf trust { type enumeration { enum cos; enum dscp; } }
+        leaf shape-rate-kbps { type uint32; }
+      }
+    }
+    container sonic-flex-counters {
+      presence "Explicit polling controls in the SONiC FLEX_COUNTER_TABLE";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      list counter-group {
+        key name;
+        min-elements 1;
+        must "enabled or delayed or poll-ms or bulk-size";
+        leaf name {
+          type enumeration {
+            enum ACL;
+            enum BUFFER_POOL_WATERMARK;
+            enum COPP_STATS;
+            enum DASH_METER;
+            enum DEBUG_COUNTER;
+            enum ENI;
+            enum FLOW_CNT_ROUTE;
+            enum FLOW_CNT_TRAP;
+            enum HA_SET;
+            enum ICMP_SESSION;
+            enum PFCWD;
+            enum PG_DROP;
+            enum PG_WATERMARK;
+            enum PORT;
+            enum PORT_BUFFER_DROP;
+            enum PORT_PHY_ATTR;
+            enum PORT_RATES;
+            enum QUEUE;
+            enum QUEUE_WATERMARK;
+            enum RIF;
+            enum RIF_RATES;
+            enum SRV6;
+            enum SWITCH;
+            enum TUNNEL;
+            enum WRED_ECN_PORT;
+            enum WRED_ECN_QUEUE;
+          }
+        }
+        leaf enabled { type boolean; }
+        leaf delayed { type boolean; }
+        leaf poll-ms { type uint32 { range "100..4294967295"; } units milliseconds; }
+        leaf bulk-size { type uint32 { range "1..4294967295"; } }
+      }
+    }
     container static-fdb {
       presence "Explicit static unicast forwarding database entries.";
       description "Static VLAN-scoped MAC forwarding entries mapped to explicit Layer 2 interfaces.";
@@ -591,6 +984,7 @@ module opennv-rosetta {
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
+            enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
             enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel;
@@ -678,6 +1072,8 @@ module opennv-rosetta {
         leaf lldp-enabled { type boolean; }
         leaf lldp-timer { type uint16 { range "5..254"; } }
         leaf lldp-holdtime { type uint16 { range "10..255"; } }
+        leaf vyos-lldp-service { type boolean; must ". = 'true'"; }
+        leaf vyos-lldp-cdp { type boolean; must ". = 'true'"; }
         leaf-list lldp-interface { type identifier; ordered-by user; }
         leaf login-banner { type string { length "1..2048"; } }
         leaf motd-banner { type string { length "1..2048"; } }
@@ -733,6 +1129,10 @@ module opennv-rosetta {
         leaf name { type leafref { path "../config/name"; } }
         container config {
           leaf name { type identifier; mandatory true; }
+          leaf ios-mdt-default {
+            type ip-literal;
+            description "Classic IOS IPv4 multicast group for the default MDT of this VRF.";
+          }
           leaf route-distinguisher {
             type string { length "3..32"; }
             description "RFC 4364 route distinguisher in administrator:number notation.";
@@ -926,6 +1326,11 @@ module opennv-rosetta {
             leaf xr-legacy { type boolean; description "Preserve explicit dot1q vlan spelling on XR."; }
           }
           leaf cdp-enabled { type boolean; }
+          leaf vyos-proxy-arp-pvlan {
+            type boolean;
+            must ". = 'true'";
+            description "Local IPv4 proxy ARP for isolated hosts on an Ethernet interface or VIF.";
+          }
           leaf lldp-transmit { type boolean; }
           leaf lldp-receive { type boolean; }
           leaf mtu { type uint16 { range "68..65535"; } }
@@ -1586,6 +1991,11 @@ module opennv-rosetta {
         container config {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
           leaf router-id { type ip-literal; }
+          leaf ios-ipv4-mdt {
+            type boolean;
+            must ". = 'true'";
+            description "Explicit classic IOS BGP IPv4 MDT family selection only.";
+          }
           leaf log-neighbor-changes { type boolean; }
           container path-selection {
             presence "Process-wide native BGP decision controls.";

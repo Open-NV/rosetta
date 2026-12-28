@@ -17,12 +17,6 @@
       }
     }
   },
-  "iosxe-sdwan-atm-pvc": {
-    "native_sha256": "d9b901f803417e232f6de8006706409c39931c69fc5dd63a2de75b1d802797e2",
-    "statements": 2,
-    "syntax_sha256": "c700cfaf253f540c550223f9e808bf1523c34f0df5e9577ccca791008c987117",
-    "typed": null
-  },
   "iosxe-sdwan-bfd-syslog": {
     "native_sha256": "daa49e46a91a5aa0277e7021313a33493aca4af5bee46c60349cc3af512e2b97",
     "statements": 2,
@@ -219,12 +213,6 @@
     "syntax_sha256": "1c65d5e9015bd705fbff001ab7c20684815d21e003edf22bd26e7989948a8b9e",
     "typed": null
   },
-  "iosxe-sdwan-frame-relay-dlci": {
-    "native_sha256": "a3e666fcd45d1f7975eba421392702b7977da79f1d49b10772a125f7b05551d2",
-    "statements": 4,
-    "syntax_sha256": "14c1bd925da0b3222a5fe1503b47a8f63efa6f7eda24cc5580dec20d50686499",
-    "typed": null
-  },
   "iosxe-sdwan-ha-application-scope": {
     "native_sha256": "0b60cb0bba1db6a19066e956b5d251fb6f2cbf789079b5de8f3ea524c7600828",
     "statements": 2,
@@ -235,12 +223,6 @@
     "native_sha256": "f83f3ab0d9f19d553ee84d62f8d1bbb172fb2d074899d54345dc4e7f3cc1764d",
     "statements": 1,
     "syntax_sha256": "9e3deb0f54386007f0a6eb794a793b319614d04dc7b121f35dd389e61fc99319",
-    "typed": null
-  },
-  "iosxe-sdwan-ignition-delay": {
-    "native_sha256": "6411b8ff0e5813e7d7a92260a42388181a1f2c02122bd70b7ef6eb7456f9700e",
-    "statements": 1,
-    "syntax_sha256": "163ebee9b31624567ba4c6cf3edce0d39df13ca81e363ccd11645081dfcd584e",
     "typed": null
   },
   "iosxe-sdwan-iox-enable": {
@@ -389,12 +371,6 @@
     "syntax_sha256": "d6317797991da0eaf9e0759e1e31d69ccd60bd28fd2db7b6cd7e0c09dcbbf820",
     "typed": null
   },
-  "iosxe-sdwan-pppoe-access": {
-    "native_sha256": "934b57f7463bbd614f8e4753f74426f07880382fdcc29d46152f5320470a8ec6",
-    "statements": 4,
-    "syntax_sha256": "0108db251b8372d2fca52b629475fc0dec14779e036ee4a19fce00b7ca68ddbb",
-    "typed": null
-  },
   "iosxe-sdwan-qfp-threshold": {
     "native_sha256": "dc4533e6abd047b387b06489afe45b964befa5f36453f0c995c1212d05f173db",
     "statements": 1,
@@ -411,7 +387,34 @@
     "native_sha256": "7c8fd31d89910ded4f4f5f3c145b26c514af42a8a6257233b5279c9506bf4bc3",
     "statements": 3,
     "syntax_sha256": "f8dc5db649fe7ba07bc25d814d4ad359969b7b4d8c4ac05878abebf195e97d76",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "qos": {
+          "profile": "iosxe_sdwan",
+          "qos-class-map": [],
+          "qos-interface-setting": [],
+          "qos-policy-map": [
+            {
+              "name": "LAB-ACCESS",
+              "policy-type": "class-based",
+              "qos-policy-class": [
+                {
+                  "name": "class-default",
+                  "qos-action": [
+                    {
+                      "kind": "shape-average",
+                      "rate": "50000000",
+                      "unit": "bps"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "qos-service-policy-binding": []
+        }
+      }
+    }
   },
   "iosxe-sdwan-sdwan-police": {
     "native_sha256": "0502a6c7ba346f3b9684758d6a3b4e81c6d36063b9caf77398c0aefcb8b84963",
@@ -423,12 +426,6 @@
     "native_sha256": "0342ef0a51abfa30bc147a0ac40791f1e1ad1627b663e2f99acfc8dc0212531d",
     "statements": 4,
     "syntax_sha256": "7bfb84f5fc20e8fb1eff40060870acb76abcb858206b503e17d1a3ab0a250cb9",
-    "typed": null
-  },
-  "iosxe-sdwan-sim-qualified-template": {
-    "native_sha256": "450c5e0a992eb535e24bd0268c3710e8391800873386fa0c00d3e357eda35a72",
-    "statements": 2,
-    "syntax_sha256": "30f1a804544e2d7fc9ab2bd858efd98d73cba71b1cd7beffc06d2e36429f7e6e",
     "typed": null
   },
   "iosxe-sdwan-subslot-10g-lanes": {
@@ -629,12 +626,6 @@
         }
       }
     }
-  },
-  "iosxe-sdwan-vdsl-auto": {
-    "native_sha256": "92bef710a80e416932c8a3f2eb1751bb04830f926b722a8affb2c315d3d09587",
-    "statements": 2,
-    "syntax_sha256": "fd609f9280dfabc1b6e73681afdec41023484b6d2048a8bfef04dbad167e1c39",
-    "typed": null
   },
   "iosxe-sdwan-voice-outbound": {
     "native_sha256": "97170d9a3eb12b539d3f59bea930cc7abc63ec1c0fd1f508a6e4f24c215c6671",

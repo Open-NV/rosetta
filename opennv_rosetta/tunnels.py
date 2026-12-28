@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .model import ConfigError, ip
+from .model import ConfigError, ip, validate_data_interface_name
 
 NATIVE_MODE = {
     "ios": "gre ip",
@@ -20,7 +20,7 @@ IDENTIFIER_PROFILES = {"ios", "iosxe", "vyos"}
 VYOS_PROFILE = "vyos"
 PROFILES = CLI_PROFILES | {VYOS_PROFILE}
 IFACE_NAME = re.compile(
-    r"(?:Loopback|GigabitEthernet|FastEthernet|TenGigabitEthernet|Ethernet|Port-Channel|Port-channel|Management|Serial|Tunnel)[0-9]+(?:/[0-9]+)*(?:\.[0-9]+)?"
+    r"(?:Loopback|GigabitEthernet|FastEthernet|TenGigabitEthernet|Ethernet|Port-Channel|Port-channel|Management|Tunnel)[0-9]+(?:/[0-9]+)*(?:\.[0-9]+)?"
 )
 
 
@@ -33,12 +33,13 @@ def _source(value: str) -> tuple[str, str]:
         except ConfigError:
             if " " in value:
                 value = re.sub(
-                    r"^(Loopback|GigabitEthernet|FastEthernet|TenGigabitEthernet|Ethernet|Port-Channel|Port-channel|Management|Serial|Tunnel) (\d)",
+                    r"^(Loopback|GigabitEthernet|FastEthernet|TenGigabitEthernet|Ethernet|Port-Channel|Port-channel|Management|Tunnel) (\d)",
                     r"\1\2",
                     value,
                 )
             if not isinstance(value, str) or not IFACE_NAME.fullmatch(value):
                 raise ConfigError("Invalid tunnel source") from None
+            validate_data_interface_name(value)
             return "source-interface", value
 
 

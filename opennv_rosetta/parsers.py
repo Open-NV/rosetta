@@ -334,8 +334,12 @@ class Projection:
             hop = ip(hop)
         self.routes.append({"prefix": ip(prefix, "network"), "next-hop": hop})
 
-    def data(self):
-        device = {}
+    def data(self, extensions):
+        device = {
+            name: value
+            for name, extension in extensions.items()
+            if (value := extension.data()) is not None
+        }
         if protection := self.l2_protection.data():
             device["l2-protection"] = protection
         if bfd_data := self.bfd_config.data():
@@ -595,7 +599,7 @@ class Projection:
                 self.vrf_route(m[1], f"{m[2]}/{m[3]}", m[4], 4)
             elif legacy and (m := re.fullmatch(r"ipv6 route vrf (\S+) (\S+/[0-9]+) (\S+)", line)):
                 self.vrf_route(m[1], m[2], m[3], 6)
-            elif os == "nxos" and (m := re.fullmatch(r"feature (\S+)", line)):
+            elif os == "nxos" and (m := re.fullmatch(r"feature (\S+|mpls l3vpn)", line)):
                 append(self.system, "nxos-feature", m[1])
             elif m := re.fullmatch(r"interface (.+)", line):
                 name = ospfv3.interface_name(os, m[1])
@@ -626,6 +630,9 @@ class Projection:
             cfg = self.instances[name]
             if os in {"ios", "iosxe", "nxos"} and (m := re.fullmatch(r"rd (\S+)", line)):
                 assign(cfg, "route-distinguisher", m[1])
+                return True
+            if os == "ios" and (m := re.fullmatch(r"mdt default (\S+)", line)):
+                assign(cfg, "ios-mdt-default", ip(m[1], family=4))
                 return True
             if os in {"iosxe", "iosxe_sdwan"}:
                 if line in {"address-family ipv4", "address-family ipv6"}:
@@ -809,6 +816,10 @@ class Projection:
                 if af := family_header(os, s.parents[1]):
                     return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if os == "ios" and line == "address-family ipv4 mdt":
+                    self.open_family = s.parents
+                    assign(self.bgp, "ios-ipv4-mdt", True)
+                    return True
                 if vrf_af := vrf_family_header(os, line):
                     name, vrf = vrf_af
                     self.open_family = s.parents
@@ -999,7 +1010,9 @@ class Projection:
                     tail = tail[2:]
                     if not tail:
                         return True
-                if len(tail) == 1 and tail[0] == "disable":
+                if kind == "ethernet" and tail == ["ip", "proxy-arp-pvlan"]:
+                    assign(self.interface(name), "vyos-proxy-arp-pvlan", True)
+                elif len(tail) == 1 and tail[0] == "disable":
                     assign(self.interface(name), "enabled", False)
                 elif len(tail) == 2 and tail[0] in {"description", "mtu", "vrf", "address"}:
                     key, val = tail
@@ -1122,6 +1135,10 @@ class Projection:
                 return False
             if sep and not fields and "/" in addr:
                 append(self.interface(name), "address", ip(addr, "interface"))
+            elif not sep and table == "VLAN_SUB_INTERFACE":
+                cfg = self.interface(name)
+                for attribute, value in sonic.vlan_sub_interface_config(name, fields).items():
+                    assign(cfg, attribute, value)
             elif not sep and set(fields) == {"vrf_name"}:
                 assign(self.interface(name), "vrf", fields["vrf_name"])
             elif not sep and not fields:
@@ -1187,7 +1204,10 @@ class Projection:
 
 def parse(platform, text):
     snapshot = inspect(platform, text)
+    from .profiles import projections
+
     project = Projection(platform)
+    extensions = projections(platform)
     project.aaa = aaa_servers.parse(
         platform, aaa_servers.selected_native(platform, text, snapshot.statements)
     )
@@ -1197,6 +1217,8 @@ def parse(platform, text):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
     for index, stmt in enumerate(statements):
+        if any(extension.consume(stmt) for extension in extensions.values()):
+            continue
         if aaa_servers.is_statement(platform, stmt):
             continue
         if platform == "iosxr" and (stmt.parents or (stmt.command,))[0] in xr_gateway.ROOTS:
@@ -1208,4 +1230,4 @@ def parse(platform, text):
         elif not process(stmt):
             unit = "row" if platform == "sonic" else "line"
             raise ConfigError(f"{platform} {unit} {stmt.index} is outside the typed profile")
-    return project.data()
+    return project.data(extensions)

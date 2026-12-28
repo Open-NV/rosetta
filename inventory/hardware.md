@@ -94,14 +94,6 @@ Cisco IOS router image and hardware that support single-hop BFD, with a routed G
 
 **Verification required**  show bfd neighbors confirms the session only with a configured peer. IOSv's unsupported list is https://developer.cisco.com/docs/modeling-labs/2-4/iosv/.
 
-### ios-lab-hardware-serial-ppp
-
-**Serial and WAN** · Cisco 819 ISR synchronous serial interface · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/800/819/software/configuration/Guide/819_SCG/6ser_conf.html)
-
-Cisco 819 ISR synchronous serial interface hardware and supported IOS release. PPP requires a compatible peer. This case configures encapsulation only and leaves addressing and activation to the lab topology.
-
-**Verification required**  show interfaces Serial0 reports PPP encapsulation when the serial interface hardware is present.
-
 ### ios-lab-hardware-pause-receive
 
 **Ethernet pause** · Physical Catalyst 3750-X Ethernet port · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swint.html)
@@ -150,14 +142,6 @@ Use supported digital optical monitoring modules with sensor telemetry. A CLI in
 
 **Verification required**  Compare the observed sensor update cadence for temperature and optical power with the requested interval.
 
-### ios-ap-local-ssid
-
-**Wi-Fi** · Aironet autonomous IOS AP, available Dot11Radio0 · [Reference](https://www.cisco.com/c/en/us/support/docs/wireless-mobility/service-set-identifier-ssid/210516-SSIDs-and-VLANs-configuration-on-Autonom.html)
-
-This is an SSID reference only. Keep the radio isolated and disabled until separate authentication, security and country profiles have been reviewed.
-
-**Verification required**  Check the SSID to radio binding in the running configuration. Association and encryption need an independently reviewed test plan.
-
 ### ios-ethernet-link-discovery
 
 **Ethernet OAM** · IOS 15M&T, Ethernet OAM capable point-to-point link · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cether/configuration/15-mt/ce-15-mt-book/ce-oam.pdf#page=14)
@@ -205,30 +189,6 @@ Manual VFI definition only. An MPLS core, eligible hardware and attachment circu
 Classify applications only. This subset is not full AVC, intrusion prevention or content filtering. The IOSv AVC exclusion still applies.
 
 **Verification required**  Use controlled traffic for known protocols and compare discovery packet counts with the test generator.
-
-### ios-atm-snap
-
-**ATM PVCs** · Cisco IOS 15M&T router with ATM interface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/15-mt/atm-15-mt-book.pdf#page=170)
-
-VPI 1 and VCI 120 must be provisioned at both ends. Match SNAP encapsulation to the lab circuit.
-
-**Verification required**  Verify the active PVC and encapsulation, then measure cell counters on a matching switched ATM test circuit.
-
-### ios-frame-relay-p2p
-
-**Frame Relay** · Cisco IOS 15M&T serial interface, Frame Relay encapsulation already enabled · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan_frly/configuration/15-mt/wan-frly-15-mt-book/wan-mqc-fr-tfshp.html)
-
-Use an existing point-to-point subinterface on an isolated provisioned access link. DLCIs are locally significant.
-
-**Verification required**  Verify DLCI 201 maps to the correct subinterface and compare local and remote PVC state after LMI exchange.
-
-### ios-880-vdsl-auto
-
-**DSL controllers** · Cisco 880 series with integrated VDSL controller · [Reference](https://www.cisco.com/en/US/docs/routers/access/800/880/software/configuration/guide/SCG_880_series.pdf#page=37)
-
-Automatic modulation can be a default omitted from the running configuration. Record controller status independently.
-
-**Verification required**  Check the negotiated modulation and line state against an isolated DSLAM. Keep explicit default and omitted value as separate inputs.
 
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
@@ -336,14 +296,6 @@ Physical ASR 1000 IOS XE 17 service-provider EVC/CFM deployment. VLAN 120 and ma
 
 **Verification required**  show ethernet cfm maintenance-points reports configured local and remote maintenance points after the VLAN service and peer are present.
 
-### iosxe-lab-asr1000-serial-ppp
-
-**Serial and WAN** · Physical Cisco ASR 1000 with 8-port channelized T1/E1 serial SPA · [Reference](https://www.cisco.com/c/en/us/td/docs/interfaces_modules/shared_port_adapters/configuration/ASR1000/xe-16-7/asr1000-sip-spa-16-7-book/m_asr-spa-t1serial-config.html)
-
-ASR 1000 IOS XE 16.7.x with the 8-port channelized T1/E1 serial SPA in the documented slot/subslot/port layout. The synthetic serial interface uses PPP. Controller framing, clocking, IP addressing, and peer configuration are separate prerequisites.
-
-**Verification required**  show interfaces Serial2/0/0:0 reports the configured PPP encapsulation when the SPA and channel are installed and supported.
-
 ### iosxe-lab-c9300-wred-policy
 
 **Buffers and WRED** · Physical Catalyst 9300 wired port QoS, IOS XE 17.18.x · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/qos/b_1718_qos_9300_cg/configuring_weighted_random_early_detection.html)
@@ -359,22 +311,6 @@ Catalyst 9300 IOS XE 17.18.x wired egress queue and supported policy-map configu
 Sensor availability and range depend on the module and cage. This command sets polling for the entire transceiver type.
 
 **Verification required**  Check running configuration and compare actual optical monitoring timestamps against the configured cadence.
-
-### iosxe-c9800-disabled-wlan
-
-**Wi-Fi** · Catalyst 9800 wireless controller, IOS XE 17.13.x · [Reference](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-13/config-guide/b_wl_17_13_cg.pdf#page=361)
-
-Use an unused profile name and WLAN ID. Keep the lab WLAN administratively disabled and unbound from production AP tags.
-
-**Verification required**  Verify that the controller lists ID 25 with the intended SSID and disabled state. No RF behavior is inferred.
-
-### iosxe-lte-profile-pair
-
-**Cellular** · IOS XE router with eligible LTE pluggable module in slot 0/2/0 · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/iot-antennas/cellular-pluggable-modules/b-cellular-pluggable-interface-module-configuration-guide.pdf#page=68)
-
-Modem data and attach profiles are pre-provisioned by a lab provider. Slot and profile ranges must be checked for each PIM.
-
-**Verification required**  Inspect active SIM selection, registration and attached profile on a shielded test network with an approved test SIM.
 
 ### iosxe-asr-cgn-mode
 
@@ -399,30 +335,6 @@ Only select the core template on the listed SKUs. Verify activation and reload r
 This is an alternative to the core template. Hardware allocation changes and activation may require a reload.
 
 **Verification required**  Confirm the active template and measure simultaneous translation, route and ACL use within the verified lab limits.
-
-### iosxe-atm-p2p-pvc
-
-**ATM PVCs** · IOS XE 16.12 router with ATM point-to-point subinterface · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/atm/configuration/xe-16-12/atm-xe-16-12-book/atm-cfg-atm-xe.html)
-
-Choose a compatible module and carrier-lab PVC. Encapsulation and traffic contract must be checked separately.
-
-**Verification required**  Check the provisioned PVC and compare traffic counters on both endpoints of the lab circuit.
-
-### iosxe-isr1100-vdsl2
-
-**DSL controllers** · Cisco ISR 1100 with VDSL interface, IOS XE 17 · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/xe-17/isr1100-sw-config-xe-17/m_configuring_adsl_vdsl.pdf#page=6)
-
-The lab modem and DSLAM support VDSL2 and the identified controller location is populated.
-
-**Verification required**  Read the line training result and negotiated rates at each end and verify the expected modulation.
-
-### iosxe-ir1800-ignition-delay
-
-**Vehicle power management** · Cisco IR1800 with an isolated ignition-sense test harness · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/access/IR1800/software/b-cisco-ir1800-scg/m-ignition-power-management.pdf#page=7)
-
-This delay only applies when the ignition function is active. A controlled test supply must be available.
-
-**Verification required**  Confirm the configured delay and measure the shutdown interval during a lab ignition-off cycle.
 
 ### iosxe-c9500-receive-pause
 
@@ -506,14 +418,6 @@ Both chains are external lab dependencies. The qualified guide contains inconsis
 
 **Verification required**  Check Manager preview and the actual port configuration before traffic. Compare session status and protected octets at both ends. Verify behavior with an unavailable peer and during rollover on the same build. Reject unexpected cleartext.
 
-### iosxe-sdwan-sim-qualified-template
-
-**Cellular** · Catalyst SD-WAN IOS XE 17.6.1a or later qualified CLI template, LTE PIM · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cellular-commands.html)
-
-Use Manager validation and preserve the controller-specific attach and data profile order. Modem, carrier authorization and valid SIM profiles are prerequisites.
-
-**Verification required**  Check the device preview, attached configuration, selected modem profile and test SIM registration in an isolated controller lab.
-
 ### iosxe-sdwan-ha-application-scope
 
 **Redundancy** · cEdge HA-capable platform, Manager CLI add-on and supported peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html)
@@ -553,38 +457,6 @@ The named class is an existing test class. The policy is not attached. Queue sup
 Verify the percentage form and platform monitoring support. A monitoring threshold is distinct from tested forwarding capacity.
 
 **Verification required**  Check device preview and installed alarm threshold, then compare utilization notifications with a bounded lab traffic ramp.
-
-### iosxe-sdwan-atm-pvc
-
-**ATM PVCs** · ATM-capable cEdge with corresponding service module and Manager CLI template · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-atm-native-commands.html)
-
-The VPI and VCI identify a lab circuit and are not a generic service allocation. Confirm ATM hardware and the parent interface.
-
-**Verification required**  Validate the template preview and confirm the active PVC and return traffic from an isolated ATM endpoint.
-
-### iosxe-sdwan-frame-relay-dlci
-
-**Frame Relay** · Controller-managed cEdge serial service module with matched Frame Relay exchange · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-frame-relay-native-commands.html)
-
-Confirm module naming and LMI type. The DLCI is local to the test circuit. The interface is isolated from production.
-
-**Verification required**  Confirm DLCI 210 is present after template attachment and check LMI exchange and active virtual circuit state.
-
-### iosxe-sdwan-vdsl-auto
-
-**DSL controllers** · VDSL controller on a supported cEdge with Manager and isolated DSLAM · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-vdsl-commands.html)
-
-Confirm physical slot and supported modulation. A default auto setting may be absent from generated running configuration.
-
-**Verification required**  Compare controller status with the selected modulation on the lab DSLAM and record startup and retraining times.
-
-### iosxe-sdwan-ignition-delay
-
-**Vehicle power management** · Ignition-equipped industrial cEdge with a protected power bench · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ignition-power-management-commands.html)
-
-Confirm platform, power wiring and timer range in the target release. Keep the device isolated from vehicle operations.
-
-**Verification required**  Check the preview and verify the observed delay from ignition state transition to controlled shutdown under lab power.
 
 ### iosxe-sdwan-system-location
 
@@ -705,14 +577,6 @@ This is an IOx activation prerequisite only. An app package, virtual interfaces 
 This fragment defines a point-to-point instance. Remote endpoints, local bridges and VC membership are omitted.
 
 **Verification required**  Verify instance mode in the Manager preview and compare VC identifiers before forwarding any lab frames.
-
-### iosxe-sdwan-pppoe-access
-
-**PPPoE and subscribers** · Managed Catalyst IOS XE 17.2.1v qualification, VLAN access · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-pppoeovlan-commands.html)
-
-An independently provisioned dialer and isolated access concentrator are required. No subscriber secrets are included.
-
-**Verification required**  Verify dot1Q tagging, discovery, pool binding and negotiated addressing against a synthetic subscriber.
 
 ### iosxe-sdwan-voice-outbound
 
@@ -1238,14 +1102,6 @@ Provision a mutually valid chain called LAB-MKA separately on each peer. Check p
 
 **Verification required**  Confirm the effective policy, elected MKA role, secured association and encrypted frames in each direction. Trigger a controlled primary chain expiry and verify fallback on both peers. Roll back after the test.
 
-### iosxr-asr9k-hardware-serial-ppp
-
-**Serial and WAN** · Physical Cisco ASR 9000 with supported 4xT 12-in-1 Serial SPA. IOS XR 7.5.x · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-5/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-75x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_010110.html)
-
-IOS XR 7.5 on an ASR 9000 with the supported 4xT 12-in-1 Serial SPA and an installed channelized T1/E1 or clear-channel controller. Serial0/2/1/1 is a lab interface path. Validate actual rack, slot, subslot, and port mapping. PPP requires a compatible far-end.
-
-**Verification required**  show running-config interface Serial0/2/1/1 confirms encapsulation. Link and protocol state require a compatible serial cable and peer.
-
 ### iosxr-ncs5500-hardware-cfm-continuity-check
 
 **Ethernet OAM** · Physical Cisco NCS 5500 supported Ethernet service and line card. IOS XR 7.9.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/79x/b-interfaces-hardware-component-cg-ncs5500-79x/configuring-ethernet-oam.html)
@@ -1659,19 +1515,3 @@ This is Linux kernel flowtable hardware offload, not VPP. Every interface in the
 The interface must be an Ethernet device supported by VyOS VPP/DPDK. Queue count must fit enabled worker cores and NIC capabilities. Hugepages and CPU isolation are configured and rebooted in a separate prior step. They cannot be introduced in the same commit as VPP configuration. No unsupported-NIC bypass is used.
 
 **Verification required**  On hardware, VPP reports eth2 initialized with the requested RX/TX queues and descriptor counts. PCI/driver recognition, isolated CPU workers, and hugepages require the bare-metal NIC host.
-
-### vyos-hw-cellular-wwan-dhcp
-
-**Cellular** · VyOS rolling 1.5.x on a supported WWAN modem, such as the documented Sierra Wireless MC7710, with an active lab SIM and carrier profile. · [Reference](https://docs.vyos.io/en/rolling/configuration/interfaces/wwan.html)
-
-Requires a supported QMI cellular modem, working SIM, antenna and carrier service. Replace the synthetic APN with the carrier-provided APN. No SIM PIN or subscriber credential is included.
-
-**Verification required**  show interfaces wwan wwan0 and show interfaces wwan wwan0 summary report DHCP address, modem identity and connected state. Use show interfaces wwan wwan0 signal to inspect signal. Redact device identifiers from shared output.
-
-### vyos-hw-wifi-access-point-wpa2
-
-**Wi-Fi** · VyOS rolling 1.5.x with a physical AP-capable WLAN adapter and a locally permitted 2.4 GHz channel. This fixture leaves DHCP service and bridging to a separate lab configuration. · [Reference](https://docs.vyos.io/en/rolling/configuration/interfaces/wireless.html)
-
-AP operation depends on a wireless chipset/driver that supports AP mode, regulatory country/channel availability and installed firmware. The password is a conspicuous lab placeholder, not a usable secret. Provision a private replacement before commit.
-
-**Verification required**  show interfaces wireless wlan0 brief reports wlan0 state and address. Verify the SSID and WPA2 association from a controlled client, then confirm client traffic only through the intended lab bridge or DHCP service.

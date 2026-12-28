@@ -567,13 +567,6 @@
     "native": "spanning-tree mode mst\nspanning-tree mst configuration\n name LAB-MST\n revision 7\n instance 1 vlan 10,20\n exit"
   },
   {
-    "id": "iosxe-pagp-channel",
-    "feature": "pagp",
-    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9500_cg.html",
-    "assumption": "Catalyst EtherChannel PAgP example. Both links must be compatible and connected to the same peer. Exact PAgP support varies by platform.",
-    "native": "interface range GigabitEthernet1/0/21-22\n channel-group 12 mode desirable\n no shutdown\ninterface Port-channel12\n switchport mode trunk"
-  },
-  {
     "id": "iosxe-port-security-sticky",
     "feature": "port-security",
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-17/configuration_guide/sec/b_1717_sec_9500_cg/port_security.html",
@@ -772,8 +765,8 @@
   {
     "id": "iosxe-igmp-snooping",
     "feature": "snooping",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html",
-    "assumption": "Catalyst IGMP snooping VLAN configuration. Querier election and multicast-router ports depend on topology and switch capability.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html",
+    "assumption": "Negative test. The address lacks the mandatory address keyword in the Catalyst 9300 IOS XE 17.15 command reference. Keep the original fragment to catch accidental acceptance.",
     "native": "ip igmp snooping vlan 120\nip igmp snooping vlan 120 querier 192.0.2.1"
   },
   {
@@ -943,13 +936,6 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn.html",
     "assumption": "VTY access-list binding limits remote management source addresses to TEST-NET lab subnet. No user or secret is created.",
     "native": "ip access-list standard LAB-MGMT-SOURCES\n permit 192.0.2.0 0.0.0.255\nline vty 0 4\n transport input ssh\n access-class LAB-MGMT-SOURCES in"
-  },
-  {
-    "id": "iosxe-pppoe-bba",
-    "feature": "pppoe-and-subscribers",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-limit-legcfg-xe.html",
-    "assumption": "PPPoE access concentrator BBA group skeleton. Subscriber AAA, virtual templates, and platform support are prerequisites.",
-    "native": "bba-group pppoe LAB-PPPOE\n virtual-template 120\n sessions per-vlan limit 100"
   },
   {
     "id": "iosxe-cdp-suppression",
@@ -1309,13 +1295,6 @@
     "native": "stackwise-virtual\n domain 100"
   },
   {
-    "id": "iosxe-bng-pppoe-profile",
-    "feature": "bng-and-service-policies",
-    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_bba-pppoe-baa-xe.html",
-    "assumption": "IOS XE 17.x PPPoE BBA profile syntax on supported aggregation routers. The synthetic profile and virtual-template are configured, but the profile is not bound to an access interface and PPPoE is not enabled, so this does not initiate subscriber sessions. Exact platform support and subscriber policy dependencies need validation.",
-    "native": "bba-group pppoe LAB-BNG\n virtual-template 20\ninterface virtual-template 20\n mtu 1492"
-  },
-  {
     "id": "iosxe-c8000v-bundle-boot-variable",
     "feature": "boot-and-upgrade",
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/C8000V/config/c8000v-installation-configuration-guide/access-and-use-the-grub-mode/accessing-and-using-the-grub-mode.html",
@@ -1545,5 +1524,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg.pdf#page=55",
     "assumption": "Two VLAN-scoped entries reference the same synthetic MAC on a tagged trunk. Validate the VLAN allow list, peer configuration and FDB hardware capacity.",
     "native": "vlan 120\n!\nvlan 130\n!\ninterface GigabitEthernet1/0/1\n switchport\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n!\nmac address-table static 0200.0000.00a1 vlan 120 interface GigabitEthernet1/0/1\nmac address-table static 0200.0000.00a1 vlan 130 interface GigabitEthernet1/0/1\n"
+  },
+  {
+    "id": "iosxe-igmp-snooping-address",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html",
+    "assumption": "Catalyst 9300 17.15 syntax. Verify VLAN membership and querier election with receivers. The source address requires the address keyword.",
+    "native": "ip igmp snooping vlan 120\nip igmp snooping vlan 120 querier\nip igmp snooping vlan 120 querier address 192.0.2.1\n"
+  },
+  {
+    "id": "iosxe-igmp-snooping-two-vlans",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html",
+    "assumption": "Per-VLAN V1 and V2 timers, including topology change notifications. No forwarding or election assertion.",
+    "native": "ip igmp snooping vlan 121 querier\nip igmp snooping vlan 121 querier version 1\nip igmp snooping vlan 121 querier address 192.0.2.1\nip igmp snooping vlan 121 querier max-response-time 25\nip igmp snooping vlan 121 querier query-interval 120\nip igmp snooping vlan 121 querier timer expiry 255\nip igmp snooping vlan 122 querier\nip igmp snooping vlan 122 querier version 2\nip igmp snooping vlan 122 querier address 192.0.2.2\nip igmp snooping vlan 122 querier tcn query count 4\nip igmp snooping vlan 122 querier tcn query interval 10\n"
+  },
+  {
+    "id": "iosxe-igmp-snooping-querier-off",
+    "feature": "snooping",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html",
+    "assumption": "Disable only the snooping querier on the selected VLAN while keeping snooping active. Confirm the external router is querying.",
+    "native": "ip igmp snooping vlan 123\nno ip igmp snooping vlan 123 querier\n"
+  },
+  {
+    "id": "iosxe-otv-multicast-overlay-edge",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html",
+    "assumption": "Cisco IOS XE routing platforms with OTV support, introduced in IOS XE 3.5S. Verify current platform and image support in Cisco Feature Navigator. OTV needs an IPv4 multicast-capable transport, a routed physical join interface with PIM passive and IGMPv3, SSM, an internal service instance, and a site identifier shared by edge devices at that site. This sample defines synthetic lab values only.",
+    "native": "ip multicast-routing distributed\nip pim ssm default\notv site bridge-domain 20\notv site-identifier 0000.0000.0020\ninterface GigabitEthernet0/0/2\n no shutdown\n ip address 192.0.2.1 255.255.255.0\n ip pim passive\n ip igmp version 3\ninterface Overlay1\n no ip address\n no shutdown\n otv vpn-name LABOTV1\n otv control-group 239.1.1.1\n otv data-group 232.10.0.0/28\n otv join-interface GigabitEthernet0/0/2\n service instance 20 ethernet\n  encapsulation dot1q 20\n  bridge-domain 20\ninterface GigabitEthernet0/0/0\n no ip address\n no shutdown\n service instance 20 ethernet\n  encapsulation dot1q 20\n  bridge-domain 20\n"
+  },
+  {
+    "id": "iosxe-otv-overlay-isis-timers",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html",
+    "assumption": "Cisco IOS XE routing platforms with OTV support and an OTV-capable interface. OTV was introduced in IOS XE 3.5S. Verify platform and image support in Cisco Feature Navigator. This self-contained overlay fragment provides the minimum control/data groups and physical join interface before the optional IS-IS tuning. The joined routed interface, SSM transport, internal service instance, and same-site identifier remain deployment prerequisites.",
+    "native": "interface Overlay7\n no ip address\n no shutdown\n otv vpn-name LABOTV7\n otv control-group 239.1.7.1\n otv data-group 232.10.7.0/28\n otv join-interface GigabitEthernet0/0/7\n otv isis hello-interval 20\n otv isis hello-multiplier 4\n otv isis priority 32\n"
+  },
+  {
+    "id": "iosxe-otv-overlay-vlan-service-instance",
+    "feature": "otv",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_wan-otv-confg.html",
+    "assumption": "Cisco IOS XE router with OTV and Ethernet service-instance support. This interface submode maps a synthetic dot1q VLAN to a bridge domain on the overlay. An operational OTV edge also needs the overlay, join, multicast/SSM, and matching local site bridge-domain configuration.",
+    "native": "interface Overlay8\n service instance 220 ethernet\n  encapsulation dot1q 220\n  bridge-domain 220\n"
+  },
+  {
+    "id": "iosxe-ethernet-wan-qinq-routed-handoff",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html",
+    "assumption": "IOS XE routed Q-in-Q subinterface with one outer provider tag 101 and one inner tag 2001. Confirm support for an unambiguous tag pair and matching tag order with the carrier.",
+    "native": "interface GigabitEthernet1/0/0\n no shutdown\n!\ninterface GigabitEthernet1/0/0.101\n description Synthetic carrier Ethernet QinQ handoff\n encapsulation dot1Q 101 second-dot1q 2001\n ip address 192.0.2.5 255.255.255.252\n no shutdown\n"
+  },
+  {
+    "id": "iosxe-ethernet-wan-evc-qos",
+    "feature": "ethernet-wan",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-evc.html",
+    "assumption": "Cisco IOS XE 17.x EVC QoS example on an ASR 1000: the service instance classifies VLAN 10, symmetrically rewrites it to VLAN 300, joins bridge-domain 1, and applies an input policy-map to the EFP. The policy matches CoS 2 and applies a synthetic 3000 bps policer. EVC/QoS command availability and policer hardware behavior vary by platform/release. Verify the target router. All names and values are synthetic.",
+    "native": "class-map match-any WAN-VOICE\n match cos 2\n!\npolicy-map WAN-INGRESS\n class WAN-VOICE\n  police 3000\n!\ninterface GigabitEthernet0/0/1\n no ip address\n no shutdown\n service instance 333 ethernet evc1\n  encapsulation dot1q 10\n  rewrite ingress tag translate 1-to-1 dot1q 300 symmetric\n  bridge domain 1\n  service-policy input WAN-INGRESS\n"
+  },
+  {
+    "id": "iosxe-rip-ethernet-extranet",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios/iproute_pi/command/reference/iri_book/iri_pi1.html",
+    "assumption": "Synthetic RIPv2 over Ethernet. The local 203.0.113.0/24 must exist on a separate connected interface. Exchange only the agreed /24 in each direction. Review authentication, ingress controls and routing isolation with the partner before use. No live neighbor test.",
+    "native": "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24\nip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24\ninterface GigabitEthernet1\n description Partner Ethernet handoff\n ip address 192.0.2.2 255.255.255.252\n ip rip send version 2\n ip rip receive version 2\n no shutdown\n!\nrouter rip\n version 2\n no auto-summary\n passive-interface default\n no passive-interface GigabitEthernet1\n network 192.0.2.0\n network 203.0.113.0\n distribute-list prefix PARTNER-IN in GigabitEthernet1\n distribute-list prefix PARTNER-OUT out GigabitEthernet1\n"
+  },
+  {
+    "id": "iosxe-ipoe-dhcp-isg-subscriber",
+    "feature": "bng-and-service-policies",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_isg-acess-ip-sess-0.html",
+    "assumption": "Ethernet access VLAN 401. DHCP initiates an ISG IP subscriber session on a directly connected network. Requires an ISG-capable image, a reachable DHCP server and matching subscriber control policy. Session activation and authorization are untested.",
+    "native": "interface GigabitEthernet1/0/0.401\n encapsulation dot1Q 401\n ip address 198.51.100.1 255.255.255.0\n no shutdown\n ip subscriber l2-connected\n  initiator dhcp\n"
+  },
+  {
+    "id": "iosxe-remote-access-flexvpn-ipv6-ethernet",
+    "feature": "remote-access",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-flex-serv-0.html",
+    "assumption": "FlexVPN over Ethernet with certificate references and a separate address pool. Requires an approved IPsec transform set, AAA policy, trusted certificates and client identity restrictions. Verify platform support and routing to the client address pool.",
+    "native": "aaa new-model\n!\naaa authorization network RA-AUTHZ local\n!\ncrypto pki certificate map RA-CERTMAP 1\n subject-name co lab-client\n!\ncrypto ikev2 authorization policy RA-AUTH\n ipv6 pool RA-V6-POOL\n!\ncrypto ikev2 profile RA-IKE-V6\n match certificate RA-CERTMAP\n authentication local rsa-sig\n authentication remote rsa-sig\n pki trustpoint RA-TP\n aaa authorization group cert list RA-AUTHZ RA-AUTH\n virtual-template 20\n!\ncrypto ipsec profile RA-IPSEC-V6\n set transform-set RA-TS-V6\n set ikev2-profile RA-IKE-V6\n!\ninterface Ethernet0/0\n ipv6 address 2001:db8:40::1/64\n no shutdown\n!\ninterface Virtual-Template20 type tunnel\n ipv6 unnumbered Ethernet0/0\n tunnel mode ipsec ipv6\n tunnel protection ipsec profile RA-IPSEC-V6\n!\nipv6 local pool RA-V6-POOL 2001:db8:400::/56 64\n"
   }
 ]

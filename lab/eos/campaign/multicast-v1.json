@@ -1,0 +1,214 @@
+{
+  "case_set_id": "eos-multicast-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router pim",
+    "router multicast",
+    "router msdp",
+    "vlan 310",
+    "192.0.2.101",
+    "LAB_MC_310",
+    "ip igmp query-interval"
+  ],
+  "cases": [
+    {
+      "id": "multicast-router",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Global unicast routing and the separate IPv4 multicast routing selector. No routing peer is present.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        },
+        {
+          "command": "router multicast",
+          "mode": "multicast"
+        },
+        {
+          "command": "ipv4",
+          "mode": "multicast-v4"
+        },
+        {
+          "command": "routing",
+          "mode": "multicast-v4"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "router multicast",
+        "   ipv4",
+        "      routing"
+      ]
+    },
+    {
+      "id": "multicast-pim-rp",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Test the hierarchical static RP syntax. This does not prove RP reachability.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router pim sparse-mode",
+          "mode": "pim"
+        },
+        {
+          "command": "ipv4",
+          "mode": "pim-v4"
+        },
+        {
+          "command": "rp address 192.0.2.10",
+          "mode": "pim-v4"
+        }
+      ],
+      "expected": [
+        "router pim sparse-mode",
+        "   ipv4",
+        "      rp address 192.0.2.10"
+      ]
+    },
+    {
+      "id": "multicast-pim-port",
+      "source": "https://www.arista.com/en/um-eos/eos-protocol-independent-multicast",
+      "assumption": "Test interface parameters on a routed port in an isolated namespace. The Linux peer does not run PIM.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.101/30",
+          "mode": "interface"
+        },
+        {
+          "command": "pim ipv4 sparse-mode",
+          "mode": "interface"
+        },
+        {
+          "command": "pim ipv4 dr-priority 15",
+          "mode": "interface"
+        },
+        {
+          "command": "pim ipv4 hello interval 45",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   ip address 192.0.2.101/30",
+        "   pim ipv4 sparse-mode",
+        "   pim ipv4 dr-priority 15",
+        "   pim ipv4 hello interval 45"
+      ]
+    },
+    {
+      "id": "multicast-igmp-port",
+      "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+      "assumption": "Use nondefault version and query timer on the same port after the PIM attempt. No receiver joins are implied.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "ip igmp version 2",
+          "mode": "interface"
+        },
+        {
+          "command": "ip igmp query-interval 150",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   ip igmp version 2",
+        "   ip igmp query-interval 150"
+      ]
+    },
+    {
+      "id": "multicast-snoop",
+      "source": "https://www.arista.com/en/um-eos/eos-igmp-and-igmp-snooping",
+      "assumption": "Configure the VLAN-specific snooping querier toggle. An operational querier requires addressing and an active VLAN.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 310",
+          "mode": "vlan"
+        },
+        {
+          "command": "name LAB_MC_310",
+          "mode": "vlan"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "ip igmp snooping vlan 310 querier",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "vlan 310",
+        "   name LAB_MC_310",
+        "ip igmp snooping vlan 310 querier"
+      ]
+    },
+    {
+      "id": "multicast-msdp",
+      "source": "https://www.arista.com/en/um-eos/eos-multicast-source-discovery-protocol-msdp",
+      "assumption": "Retain a disabled MSDP neighbor and description. Do not establish a session.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router msdp",
+          "mode": "msdp"
+        },
+        {
+          "command": "peer 192.0.2.20",
+          "mode": "msdp-peer"
+        },
+        {
+          "command": "disabled",
+          "mode": "msdp-peer"
+        },
+        {
+          "command": "description LAB-MSDP-PEER",
+          "mode": "msdp-peer"
+        }
+      ],
+      "expected": [
+        "router msdp",
+        "   peer 192.0.2.20",
+        "      disabled",
+        "      description LAB-MSDP-PEER"
+      ]
+    }
+  ]
+}
