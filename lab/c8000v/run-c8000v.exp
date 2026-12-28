@@ -95,12 +95,28 @@ expect {
         exit 2
     }
     -nocase -re {enter enable secret:\s*$} {
-        if {!$initial_setup || $setup_secret ne ""} { puts stderr "Unexpected setup prompt"; exit 2 }
+        if {!$initial_setup} {
+            puts stderr "C8000V stage: stopped at an out-of-order setup prompt"
+            exit 2
+        }
+        if {$setup_secret ne ""} {
+            puts stderr "C8000V stage: stopped at a repeated setup prompt"
+            exit 2
+        }
+        # Generate a one-guest value with letters, digits and punctuation.
+        # Stay below 25 characters and avoid repeated runs in serial input.
         set fd [open /dev/urandom rb]
-        binary scan [read $fd 14] H* secret_suffix
-        set setup_secret "Aa1!$secret_suffix"
-        unset secret_suffix
+        fconfigure $fd -translation binary
+        set alphabet "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
+        set setup_secret "Aa1!"
+        while {[string length $setup_secret] < 24} {
+            binary scan [read $fd 1] cu draw
+            if {$draw >= 4*[string length $alphabet]} { continue }
+            set next [string index $alphabet [expr {$draw % [string length $alphabet]}]]
+            if {$next ne [string index $setup_secret end]} { append setup_secret $next }
+        }
         close $fd
+        unset alphabet draw next
         send -- "$setup_secret\r"
         exp_continue -continue_timer
     }

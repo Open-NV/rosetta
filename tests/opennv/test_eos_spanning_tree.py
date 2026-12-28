@@ -107,3 +107,23 @@ def test_campaign_targets_are_fixed_scoped_and_representable():
         ("Port-channel 20", "Port-Channel20"),
     ]:
         assert parse("eos", f"interface {original}\n") == parse("eos", f"interface {canonical}\n")
+
+
+def test_isolated_guest_retained_selected_settings_at_each_step():
+    import json
+    from pathlib import Path
+
+    from lab.eos.campaign.validate_report import validate_report
+
+    trial = Path(__file__).parents[2] / "fixtures/captures/eos/stp/trial-1.json"
+    report = json.loads(trial.read_text())
+    _, plans, _ = get_case_set("eos-stp-v1")
+    assert report["case_set_id"] == "eos-stp-v1" and report["network_mode"] == "none"
+    assert not report["raw_cli_output_retained"]
+    assert report["overall_status"] == "passed"
+    assert validate_report(trial) == [(p["id"], "passed", [], [], "roundtrip") for p in plans]
+    # Each plan was read separately. Merging successive RSTP and MST states would be invalid.
+    for plan, result in zip(plans, report["cases"], strict=True):
+        observed = parse("eos", "\n".join(result["readback"]) + "\n")
+        expected = parse("eos", "\n".join(plan["expected"]) + "\n")
+        assert observed == expected == parse("eos", translate("eos", observed))

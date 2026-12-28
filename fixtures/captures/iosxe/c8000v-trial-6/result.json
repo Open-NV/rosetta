@@ -1,0 +1,20 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "date_utc": "2026-12-28",
+  "runner_commit": "8ff316dc3d9fba593acdf6f29079f6af35aa65f0",
+  "evidence": "incomplete",
+  "planned_input": "lab/c8000v/rip.cfg",
+  "method": "The read-only image digest matched. The console guard stopped at the initial setup stage before a privileged CLI was confirmed. The transient container was removed.",
+  "failure": "unexpected-setup-prompt",
+  "commands": [],
+  "readback": {
+    "outcome": "not-attempted",
+    "verified_lines": []
+  },
+  "limitations": "No configuration input or readback was confirmed. The guard did not distinguish an out-of-order prompt from a repeated prompt. No cause was inferred."
+}

@@ -21,6 +21,9 @@ def prompt(value):
 
 
 scenario = os.environ["TEST_CONSOLE"]
+if scenario == "setup-out-of-order":
+    prompt("Enter enable secret: ")
+    sys.exit(8)
 if scenario == "terms":
     prompt("Do you accept the license terms? [yes/no]: ")
     sys.exit(8)
@@ -30,9 +33,13 @@ if scenario == "password":
 print("Cisco IOS XE Software, Version test")
 print("Use of this software implies acceptance of license terms.")
 assert prompt("Would you like to enter the initial configuration dialog? [yes/no]: ") == "no"
-if scenario == "setup":
+if scenario in {"setup","setup-repeat"}:
     secret = prompt("Enter enable secret: ")
-    assert len(secret) > 10
+    assert len(secret)==24
+    assert all(a!=b for a,b in zip(secret,secret[1:]))
+    if scenario=="setup-repeat":
+        prompt("Enter enable secret: ")
+        sys.exit(8)
     assert prompt("Confirm enable secret: ") == secret
     print("[0] Go to the IOS command prompt without saving this config.")
     assert prompt("Enter your selection [2]: ") == "0"
@@ -122,6 +129,8 @@ else:
     "scenario,code",
     [
         ("setup", 0),
+        ("setup-repeat", 2),
+        ("setup-out-of-order", 2),
         ("classic", 0),
         ("terms", 2),
         ("password", 2),
@@ -163,6 +172,11 @@ def test_fresh_console_responses(tmp_path, scenario, code):
         timeout=5,
     )
     assert result.returncode == code, result.stderr
+    if scenario == "setup-repeat":
+        assert "repeated setup prompt" in result.stderr
+    if scenario == "setup-out-of-order":
+        assert "out-of-order setup prompt" in result.stderr
+    assert "Aa1!" not in result.stdout + result.stderr
     assert "REDACTME" not in result.stdout + result.stderr
     assert capture.exists() == (code == 0)
     if scenario == "missing_hostname":

@@ -116,3 +116,11 @@ ROSETTA_CACHE_DIR="$HOME/Library/Caches/opennv-rosetta/c8000v-rip" bash lab/c800
 ```
 
 The runner checks the hostname, addresses, interface version settings, prefix lists, networks, passive exception and inbound and outbound policy bindings against 19 selected lines in a single streamed running configuration. It permits reordered blocks and requires a final end marker and prompt. Two explicit `no shutdown` commands are outside the projection. Explicit shutdown fails the readback. The runner retains no raw configuration and never writes startup configuration. A successful check would establish only the selected running configuration. Controller delivery, partner route exchange, traffic and restart behavior require separate tests.
+
+The [first RIP attempt](../../fixtures/captures/iosxe/c8000v-trial-6/result.json) ended before the privileged prompt. A setup guard fired before any input from the test case was sent. Its diagnostic covered two possible states. The new guard distinguishes a missing initial dialog from a second setup request and stops in both cases. The fresh guest uses a disposable 24-character setup value that avoids adjacent repetitions. The cause of the initial prompt remains unknown.
+
+The offline verifier accepts only the bounded filtered artifact. It checks 25 commands, line counts, parent scopes, model equivalence and the known administrative-state omission. Use the following after a successful run.
+
+```sh
+python -m lab.c8000v.replay_rip /path/to/c8000v-readback-verified.txt
+```
