@@ -15,7 +15,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
-- [Compare the stored lab inputs and readbacks](docs/recorded-readbacks.md) and review [known differences](inventory/readback-exceptions.psv).
+- [Compare the stored lab inputs and readbacks](docs/recorded-readbacks.md) and review [known differences](inventory/readback-exceptions.psv) or [cEOS trial outcomes](inventory/eos-campaigns.psv).
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
 - [Autonomous IOS XE OTV](docs/iosxe-otv.md) includes two-site and redundant-server checks. [Nexus fabric extenders](docs/nxos-fex.md) covers parent-specific activation and physical qualification.
 - [WireGuard and OpenVPN](docs/vyos-vpn-templates.md) covers VyOS Ethernet underlays, peer checks and external credentials. [NTP over PTP](lab/vyos/ntpptp/) keeps encapsulated time service separate from native PTP.
@@ -187,7 +187,7 @@ python -m venv .lab-cache/wheel-venv
 .lab-cache/wheel-venv/bin/python -I tools/test_wheel.py
 ```
 
-Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence, then open a row to review configurations, assumptions and sources. Run `make explorer` again after updating cases.
+Open `inventory/explorer.html` in your browser. This local report works offline. Filter by platform, lab requirement or evidence. The typed, native-only and missing filters cover the working set in the [qualification report](inventory/qualification.md). Open a row to see the test objective, open checks, examples, related files and sources. Run `make explorer` again after updating cases.
 
 This example translates a small routed interface between CLI dialects. The interface name is carried across verbatim. Check the target port map before use.
 

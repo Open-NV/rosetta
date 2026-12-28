@@ -10,8 +10,12 @@ from pathlib import Path
 if __package__:
     from .evidence import matrix
     from .inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
+    from .operations import index as operation_index
+    from .qualification import build as qualification_build
 else:
     from evidence import matrix
+    from operations import index as operation_index
+    from qualification import build as qualification_build
 
     from inventory import BASE, HEADINGS, INV, LEGEND, PLATFORMS, read_features
 
@@ -26,6 +30,13 @@ GROUPS = {
 
 def payload():
     features = read_features()
+    feature_matrix = matrix(features)
+    operation_cases = operation_index()
+    qualification_csv, _ = qualification_build(feature_matrix, operation_cases)
+    qualifications = {
+        (row["platform"], row["feature"]): row
+        for row in csv.DictReader(io.StringIO(qualification_csv))
+    }
     variants = {r["feature"]: r["variations and evidence to collect"] for r in features}
     with (INV / "virtual-evidence.psv").open() as stream:
         sources = dict(enumerate(csv.DictReader(stream, delimiter="|"), start=2))
@@ -37,8 +48,9 @@ def payload():
                 cases[platform, category, row["id"]] = row
 
     entries = []
-    for row in csv.DictReader(io.StringIO(matrix(features))):
+    for row in csv.DictReader(io.StringIO(feature_matrix)):
         p = row["platform"]
+        qualification = qualifications[p, row["feature"]]
         examples = []
         for key, (category, label) in GROUPS.items():
             for name in row[key].split():
@@ -51,6 +63,23 @@ def payload():
                 "plan": row["lab_plan"],
                 "refs": [int(s) for s in row["virtual_evidence_lines"].split()],
                 "examples": examples,
+                "primary_case": qualification["primary_case"],
+                "coverage": ""
+                if row["lab_plan"] in {"N", "-"}
+                else {
+                    "missing": "missing",
+                    "native example": "native-only",
+                    "typed fragment": "typed",
+                }[qualification["primary_case"]],
+                "typed_hardware": qualification["typed_hardware_or_controller_cases"].split(),
+                "lab_objective": qualification["lab_objective"],
+                "open_checks": [item for item in qualification["open_checks"].split(" / ") if item],
+                "operations": [item["id"] for item in operation_cases.get((p, row["feature"]), [])],
+                "host_files": qualification["host_file_examples"].split(),
+                "setup_cli": qualification["setup_cli_examples"].split(),
+                "manager_files": qualification["manager_examples"].split(),
+                "distribution_cases": qualification["distribution_case_ids"].split(),
+                "frr_files": qualification["frr_file_examples"].split(),
             }
         )
     if cases:

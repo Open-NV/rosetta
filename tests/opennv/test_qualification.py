@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from tools.qualification import classify
+from tools.qualification import LAB_OBJECTIVES, PLANS, classify, lab_objective
 
 BASE = Path(__file__).resolve().parents[2]
 
@@ -16,6 +16,16 @@ def test_gap_report_has_unique_independently_verifiable_profile_feature_keys():
         for field in ("platform", "feature", "domain", "lab_plan"):
             assert row[field] == source[field]
         assert row["evidence_lines"] == source["virtual_evidence_lines"]
+        assert row["lab_objective"] == lab_objective(
+            row["platform"], row["feature"], row["lab_plan"]
+        )
+        if row["feature"] in {
+            "MACsec policy",
+            "MACsec forwarding",
+            "RIP and RIPng",
+            "Ethernet WAN",
+        }:
+            assert row["lab_objective"] != PLANS[row["lab_plan"]]
         if row["lab_plan"] not in {"-", "N"}:
             assert "deployment qualification" in row["open_checks"]
             assert ("readback" in row["open_checks"]) == (
@@ -188,3 +198,26 @@ def test_software_measurements_and_failed_trials_remain_visible_together():
         assert key in rows["eos", "Policy attachment"]
     for key in ("local-mismatch", "local-readback"):
         assert key in rows["eos", "DHCPv6"]
+
+
+def test_missing_primary_examples_have_feature_specific_lab_objectives():
+    with (BASE / "inventory/gaps.csv").open() as stream:
+        matrix = list(csv.DictReader(stream))
+    missing = {
+        (row["platform"], row["feature"]): row["lab_plan"]
+        for row in matrix
+        if row["primary_case"] == "missing" and row["lab_plan"] not in {"?", "N", "-"}
+    }
+    assert set(missing) <= set(LAB_OBJECTIVES)
+    for key, code in missing.items():
+        objective = lab_objective(*key, code)
+        assert objective != PLANS[code]
+        assert len(objective) <= 180
+
+
+def test_sonic_rip_objective_separates_standalone_frr_from_native_evidence():
+    objective = lab_objective("sonic", "RIP and RIPng", "?")
+    assert "standalone FRR" in objective
+    assert "native SONiC CONFIG_DB or CLI integration" in objective
+    assert "persistence" in objective
+    assert lab_objective("eos", "Unmapped feature", "V") == PLANS["V"]

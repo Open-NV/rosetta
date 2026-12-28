@@ -76,6 +76,232 @@ PLANS = {
     "-": "Revisit only if the deployment uses this role",
 }
 
+LAB_OBJECTIVES = {
+    ("eos", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("eos", "Licensing"): (
+        "For the exact EOS SKU and release, verify entitlement status, feature gates, "
+        "registration behavior and operation during unavailable licensing service"
+    ),
+    ("eos", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("eos", "MACsec policy"): (
+        "Check the Ethernet profile reference, XPN cipher and MKA priority against the "
+        "intended peer. Verify support on both ports and provision secrets separately"
+    ),
+    ("eos", "RIP and RIPng"): (
+        "Reproduce the cEOS interface filter mismatch. Compare global-only, combined and "
+        "port-only policies against received and advertised prefixes before trusting the port "
+        "filter"
+    ),
+    ("eos", "Zero-touch provisioning"): (
+        "On an isolated clean EOS image, verify bootstrap source selection, identity, "
+        "downloaded configuration, failure handling and reboot persistence"
+    ),
+    ("ios", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("ios", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("ios", "MACsec policy"): (
+        "Check the LinkSec port policy and authentication dependency with an authorized "
+        "supplicant on a supported switch. Compare required and optional protection"
+    ),
+    ("ios", "RIP and RIPng"): (
+        "On Ethernet, verify RIPv2 passive defaults, the partner exception and exact inbound "
+        "and outbound prefixes. Exercise RIPng separately with an IPv6 peer"
+    ),
+    ("iosxe", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("iosxe", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("iosxe", "MACsec policy"): (
+        "Validate MKA cipher, key-server priority, attachment and replay settings on the "
+        "target Ethernet port. Resolve key-chain references privately"
+    ),
+    ("iosxe", "RIP and RIPng"): (
+        "Repeat RIPv2 prefix acceptance, rejection, withdrawal and restart checks on the "
+        "Ethernet handoff. Verify effective link state even if no shutdown is omitted"
+    ),
+    ("iosxe_sdwan", "Boot and upgrade"): (
+        "On the exact cEdge and Manager release, verify image activation, rollback selection "
+        "and recovery after restart"
+    ),
+    ("iosxe_sdwan", "Chassis and stacking"): (
+        "Verify supported module inventory, slot state, redundancy role, restart behavior and "
+        "recovery on the exact physical chassis"
+    ),
+    ("iosxe_sdwan", "Environmental alarms"): (
+        "Use supported alarm simulation on an isolated chassis to verify fan, power and "
+        "temperature events, clearance and logs"
+    ),
+    ("iosxe_sdwan", "Ethernet WAN"): (
+        "Preview and attach the intended transport or service VPN on the managed edge. Check "
+        "VLAN tags, underlay MTU, route isolation, loss and rollback"
+    ),
+    ("iosxe_sdwan", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("iosxe_sdwan", "MACsec policy"): (
+        "Review Manager preview and delivery of interface policy, rekey timing, fallback "
+        "references and tag visibility. Check running state and rollback"
+    ),
+    ("iosxe_sdwan", "Optics and PHY"): (
+        "Check exact port and optic compatibility, DOM values, FEC negotiation, link "
+        "transitions and error counters on the physical platform"
+    ),
+    ("iosxe_sdwan", "RESTCONF"): (
+        "First verify the exact managed service and YANG paths. Manager APIs and working "
+        "HTTPS alone cannot confirm general cEdge RESTCONF access"
+    ),
+    ("iosxe_sdwan", "RIP and RIPng"): (
+        "Confirm Manager preview and attachment for the intended service VPN. Verify IPv4 "
+        "partner prefixes in that VPN, isolation from other VPNs and rollback"
+    ),
+    ("iosxe_sdwan", "SPAN and ERSPAN"): (
+        "On supported physical hardware, verify source and destination roles, filters, "
+        "encapsulation, counters and packet delivery with isolated traffic"
+    ),
+    ("iosxe_sdwan", "Vendor APIs"): (
+        "Compare the documented Manager or device API operation with resulting device "
+        "configuration, readback and authorization failures"
+    ),
+    ("iosxe_sdwan", "Zero-touch provisioning"): (
+        "In an isolated cEdge onboarding workflow, verify bootstrap identity, Manager "
+        "attachment, intended template delivery and recovery from a failed step"
+    ),
+    ("iosxr", "Boot and upgrade"): (
+        "On the exact XR platform, verify install activation, rollback, configuration "
+        "retention and recovery after a controlled restart"
+    ),
+    ("iosxr", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("iosxr", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("iosxr", "MACsec policy"): (
+        "Confirm line-card cipher support, MKA priority, fallback and replay window. Compare "
+        "candidate, commit result and per-port operational state"
+    ),
+    ("iosxr", "RESTCONF"): (
+        "Respect the NCS 540, 5500 and 560 release exclusions in the evidence. Require an "
+        "explicitly supported inbound server before testing. YANG alone cannot establish "
+        "support"
+    ),
+    ("iosxr", "RIP and RIPng"): (
+        "Review the RIPv2 candidate and commit result separately. Confirm send and receive "
+        "versions, directional route policies, passive ports and rollback"
+    ),
+    ("nxos", "DHCP server"): (
+        "Keep native pools unconfirmed. Test relay to an external server or, on documented "
+        "hardware, localhost relay to a separate Guest Shell or host-mode Docker process"
+    ),
+    ("nxos", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("nxos", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("nxos", "MACsec policy"): (
+        "Verify feature enablement, policy bindings, ordered peer cipher options, SCI and "
+        "replay settings on the chosen port and release"
+    ),
+    ("nxos", "RIP and RIPng"): (
+        "Check enabled named RIP instances, interface membership and directional filters. "
+        "Verify image support for RIPng independently before testing IPv6"
+    ),
+    ("sonic", "DHCP snooping"): (
+        "On the target SONiC image, verify supported CONFIG_DB schema, trusted-port and VLAN "
+        "policy, binding creation and removal, persistence and packet enforcement"
+    ),
+    ("sonic", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("sonic", "ICMP and path discovery"): (
+        "On the target image, check IPv4 and IPv6 ping and trace behavior, source selection, "
+        "hop limits, filtering and actual packet responses"
+    ),
+    ("sonic", "IS-IS"): (
+        "Verify native SONiC configuration delivery and persistence before testing NET, "
+        "levels, adjacency, learned routes, withdrawal and restoration between peers"
+    ),
+    ("sonic", "MACsec forwarding"): (
+        "On supported physical Ethernet peers, verify protection counters, replay drops, "
+        "rekey and fallback, policy on peer loss, MTU and sustained throughput"
+    ),
+    ("sonic", "MACsec policy"): (
+        "Verify PORT references, profile metadata and backend service state. CONFIG_DB "
+        "readback alone cannot prove key provisioning or packet protection"
+    ),
+    ("sonic", "OSPFv3"): (
+        "Verify native SONiC configuration delivery and persistence before testing IPv6 "
+        "adjacency, learned routes, withdrawal and restoration between peers"
+    ),
+    ("sonic", "PTP and SyncE"): (
+        "On supported timestamping hardware, verify clock profile, port state, "
+        "synchronization and holdover, SyncE lock and measured timing error"
+    ),
+    ("sonic", "Policy-based routing"): (
+        "Verify the target image's native policy configuration and persistence, then test "
+        "matching and nonmatching flows, next-hop failure and route precedence"
+    ),
+    ("sonic", "RIP and RIPng"): (
+        "Check native SONiC CONFIG_DB or CLI integration and persistence. The standalone FRR "
+        "trials provide separate evidence for daemon syntax and peer exchange"
+    ),
+    ("sonic", "SR-MPLS"): (
+        "On the exact SONiC release, validate supported native control-plane configuration "
+        "and persistence, label allocation, forwarding and withdrawal with peer traffic"
+    ),
+    ("vyos", "Ethernet WAN"): (
+        "Check both ends of the Ethernet handoff for matching VLANs, VRF isolation, IPv4 and "
+        "IPv6 reachability, path MTU and recovery after a link interruption"
+    ),
+    ("vyos", "MACsec forwarding"): (
+        "Repeat the software MACsec traffic test with positive and negative controls. Require "
+        "physical peers and counters for line-rate or offload claims"
+    ),
+    ("vyos", "MACsec policy"): (
+        "Confirm logical MACsec interface, Ethernet parent, encryption mode, replay policy "
+        "and selected peer mode after commit and restart. Keep keys out of captures"
+    ),
+    ("vyos", "Packet capture"): (
+        "On the target image, verify capture interface and direction, filter behavior, output "
+        "rotation, export and packet contents using synthetic traffic"
+    ),
+    ("vyos", "RIP and RIPng"): (
+        "Confirm that passive Ethernet ports reject unwanted inbound routes using explicit "
+        "filters. Verify allowed partner routes, withdrawals and separate RIPng timers"
+    ),
+    ("vyos", "Zero-touch provisioning"): (
+        "On an isolated first boot, verify cloud-init input discovery, merge order, generated "
+        "configuration, failure behavior and persistence after reboot"
+    ),
+}
+
+
+def lab_objective(platform, feature, code):
+    """Return a feature-specific qualification objective or the existing plan."""
+    return LAB_OBJECTIVES.get((platform, feature), PLANS[code])
+
 
 def classify(row, hardware):
     """Primary example status and *independent* live observations for one row."""
@@ -183,7 +409,7 @@ def build(csv_data, operations=None):
                 " ".join(observations),
                 row["virtual_evidence_lines"],
                 " / ".join(gaps),
-                PLANS[code],
+                lab_objective(platform, row["feature"], code),
                 " ".join(item["id"] for item in operations.get((platform, row["feature"]), [])),
                 " ".join(
                     f"fixtures/host/{platform}/{name}.json"

@@ -1,0 +1,79 @@
+"""Preserve failed cEOS attempts separately from scoped readback and model success."""
+
+import json
+
+import pytest
+
+from tools.eos_campaign_audit import (
+    EOS,
+    HISTORY,
+    PACKET,
+    ROOT,
+    inspect_case,
+    ledger,
+    reports,
+    summary,
+)
+
+
+def test_captured_reports_are_complete_and_replayable():
+    records = list(reports())
+    assert len({r["record"] for r in records}) == len(records)
+    assert {r["record"] for r in records if r["plan_check"] == "historical"} == HISTORY
+    assert {r["record"] for r in records if r["plan_check"] == "packet-extended"} == {PACKET}
+    assert ledger(records) == (ROOT / "inventory/eos-campaigns.psv").read_text(encoding="utf-8")
+    totals = summary(records)
+    assert totals["checks"] >= 455
+    assert sum(totals["comparison"].values()) == totals["status"]["passed"]
+    assert (
+        totals["offline_pass"]
+        <= totals["comparison"]["identical"] + totals["comparison"]["equivalent-model"]
+    )
+    for record in records:
+        for case in record["cases"]:
+            assert (case["status"] == "passed") == ("comparison" in case)
+            if case.get("offline_pass"):
+                assert case["comparison"] in {"identical", "equivalent-model"}
+            assert not {"commands", "expected_readback", "readback"}.intersection(case)
+
+
+def historical_case(status):
+    trial = json.loads((EOS / "campaign/trial-1.json").read_bytes())
+    return next(c for c in trial["cases"] if c["status"] == status)
+
+
+@pytest.mark.parametrize("status", ["prompt_mismatch", "cli_rejected", "readback_mismatch"])
+def test_negative_result_cannot_be_promoted_by_relabeling(status):
+    case = historical_case(status)
+    assert inspect_case(case, "example") == {"id": case["id"], "status": status}
+    case["status"] = "passed"
+    with pytest.raises(ValueError):
+        inspect_case(case, "example")
+
+
+def test_omission_extra_output_or_skipped_command_blocks_positive_check():
+    for mutation in ("skip", "omit", "extra"):
+        case = historical_case("passed")
+        if mutation == "skip":
+            case["commands"][0]["status"] = "not_run"
+        elif mutation == "omit":
+            case["readback"].pop()
+        else:
+            case["readback"].append("unexpected configuration")
+        with pytest.raises(ValueError, match="Inconsistent cEOS evidence") as exc:
+            inspect_case(case, "historical")
+        assert "unexpected configuration" not in str(exc.value)
+
+
+def test_readback_order_and_per_trial_exceptions_are_visible():
+    trial = json.loads((EOS / "pvlan/trial-1.json").read_bytes())
+    selected = next(c for c in trial["cases"] if c["id"] == "pvlan-secondary-trunk")
+    # The attachment matches on the guest. The definitions needed to resolve
+    # the primary/secondary relationship are in separate cases in this trial.
+    assert selected["expected_readback"] != selected["readback"]
+    assert inspect_case(selected, "pvlan") == {
+        "id": "pvlan-secondary-trunk",
+        "status": "passed",
+        "comparison": "unavailable",
+        "offline_pass": False,
+    }

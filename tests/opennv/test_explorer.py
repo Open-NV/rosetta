@@ -1,4 +1,6 @@
+import csv
 import json
+from pathlib import Path
 
 from tools.explorer import payload, render
 from tools.inventory import PLATFORMS, read_features
@@ -9,6 +11,20 @@ def test_offline_explorer_keeps_all_examples_and_evidence_separate():
     keys = {(r["p"], r["feature"]) for r in data["rows"]}
     assert len(keys) == len(data["rows"]) == len(PLATFORMS) * len(read_features())
     for r in data["rows"]:
+        assert r["primary_case"] in {"missing", "native example", "typed fragment"}
+        assert r["lab_objective"]
+        assert isinstance(r["open_checks"], list)
+        assert all(
+            isinstance(r[key], list)
+            for key in (
+                "operations",
+                "host_files",
+                "setup_cli",
+                "manager_files",
+                "distribution_cases",
+                "frr_files",
+            )
+        )
         for i in r["refs"]:
             ref = data["sources"][i]
             assert ref["platform"] == r["p"] and r["feature"] in ref["feature"].split(",")
@@ -21,6 +37,36 @@ def test_offline_explorer_keeps_all_examples_and_evidence_separate():
     html = render(data)
     encoded = html.partition('type="application/json">')[2].partition("</script>")[0]
     assert json.loads(encoded)["rows"] == data["rows"]
+
+
+def test_planned_example_grades_exclude_platform_limits_and_out_of_scope_rows():
+    data = payload()
+    root = Path(__file__).resolve().parents[2]
+    with (root / "inventory/gaps.csv").open() as stream:
+        expected = {(row["platform"], row["feature"]): row for row in csv.DictReader(stream)}
+    for row in data["rows"]:
+        source = expected[row["p"], row["feature"]]
+        assert row["lab_objective"] == source["lab_objective"]
+        if source["lab_plan"] in {"N", "-"}:
+            assert not row["coverage"]
+            continue
+        assert (
+            row["coverage"]
+            == {"missing": "missing", "typed fragment": "typed", "native example": "native-only"}[
+                source["primary_case"]
+            ]
+        )
+        typed = any(
+            case["status"].startswith("Typed") or case["id"] in row["typed_hardware"]
+            for case in row["examples"]
+        )
+        assert typed == (row["coverage"] == "typed")
+    for grade in ("typed", "missing", "native-only"):
+        assert any(row["coverage"] == grade for row in data["rows"])
+    html = render(data)
+    assert 'value="native-only"' in html
+    assert "function safeRelative(path)" in html
+    assert "function references(parent,title,items)" in html
 
 
 def test_offline_explorer_treats_native_data_as_inert_text():

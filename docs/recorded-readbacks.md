@@ -24,3 +24,27 @@ The [exception ledger](../inventory/readback-exceptions.psv) records each known 
 - The [NTP model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-ntp.yang) permits pool and server associations. The [pool record](../fixtures/captures/sonic/campaigns/sonic-research-21/sonic-clock-ntp-pool.json) contains a reserved test name and a repeated address. Rosetta keeps explicit fields separate from defaults. Test resolution and time synchronization on a compatible release.
 - The [route-map model](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-route-map.yang) includes MED and inline community actions. The [MED](../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-med.json) and [community](../fixtures/captures/sonic/campaigns/sonic-extra-20/sonic-route-map-set-community.json) observations establish stored values. The typed actions stay SONiC-specific. Retain list order and verify policy attachment and actual exported attributes with a peer.
 - [PortChannel QoS](sonic-paths.md#strict-qos-translation) and the two [VXLAN](../fixtures/captures/sonic/sonic-vxlan-tunnel.json) [map observations](../fixtures/captures/sonic/sonic-vxlan-evpn-vlan.json) remain outside strict translation. The [capture image schema](https://github.com/sonic-net/sonic-buildimage/blob/cbd805516d447590cbfaa934ee0a444a66673b2f/src/sonic-yang-models/yang-models/sonic-vxlan.yang) requires the VLAN field. A map key that resembles a VLAN name cannot provide that reference.
+
+## cEOS campaign reports
+
+The [campaign audit](../tools/eos_campaign_audit.py) reads a separate archive of scoped cEOS trials. It rechecks the selected output against the recorded expectation. The reports contain only the allowlisted statements. A matching selection cannot establish the content of the rest of a running configuration. Trials can repeat statements or exercise the same feature as the CLI file pairs above. Keep the two result sets separate.
+
+```sh
+PYTHONPATH=. python tools/eos_campaign_audit.py
+PYTHONPATH=. python tools/eos_campaign_audit.py --details
+PYTHONPATH=. python tools/eos_campaign_audit.py --ledger | diff -u inventory/eos-campaigns.psv -
+python -m pytest -q tests/opennv/test_eos_campaign_audit.py
+```
+
+The [per-trial ledger](../inventory/eos-campaigns.psv) pins each report digest, counts the outcomes and identifies every matched fragment still missing a typed comparison. A report marked `current-plan` also passed the [manifest validator](../lab/eos/campaign/validate_report.py). The [first six campaigns](../fixtures/captures/eos/campaign/) used older manifests. The [QinQ report](../fixtures/captures/eos/qinq/trial-1.json) includes packet data covered by [dedicated tests](../tests/opennv/test_eos_carrier_lab.py). The audit checks the original outcomes and missing lines in all three formats. It never imports an updated command plan into a historical record.
+
+| Recorded result | Checks | What to investigate |
+|---|---:|---|
+| Selected lines matched | 353 | Confirm dependencies and behavior before using any setting. |
+| CLI rejected a command | 38 | Check image, interface type, mode and release prerequisites. |
+| Unexpected prompt | 32 | Verify the runner recognized the right mode before interpreting acceptance. |
+| Expected lines missing after accepted commands | 32 | Inspect scope, defaults, syntax normalization and active state. |
+
+Only the 353 matches enter the second comparison. Of those, 250 were identical, 78 had equivalent typed models and 25 lacked a complete standalone comparison. Just 185 passed all offline checks. The results cover 455 attempts in 73 reports, including repeat attempts.
+
+The 25 incomplete fragments come from VXLAN flooding, BMP and IS-IS, private VLANs and segment routing. Keep parent configuration and referenced objects together when reviewing those features. The [full private VLAN readback](../fixtures/captures/eos/pvlan/combined-readback.cfg) and [combined BMP and IS-IS example](nexus-isis.md) illustrate the difference between an individual setting and a larger configuration. Never fill a missing statement with an expectation from a different trial.

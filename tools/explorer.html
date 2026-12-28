@@ -66,7 +66,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;background:var(
 <option value="platform-limit">Platform limitation</option>
 <option value="typed">Typed example</option>
 <option value="research">Sourced example</option>
-<option value="missing">No primary example</option>
+<option value="missing">Missing primary example in working set</option>
+<option value="native-only">Native example only in working set</option>
 </select></label>
 </form>
 <div class="bar"><output id="count" aria-live="polite"></output><button form="filters" type="reset">Clear filters</button></div>
@@ -88,29 +89,59 @@ const add=(parent,tag,words="",style="")=>{
 for(const [k,name] of Object.entries(data.names)) byId("platform").add(new Option(name,k));
 for(const [k,name] of Object.entries(plans)) byId("plan").add(new Option(name,k));
 const records=r=>r.refs.map(i=>data.sources[i]);
-const typed=r=>r.examples.filter(c=>c.status.startsWith("Typed"));
+const typed=r=>r.examples.filter(c=>c.status.startsWith("Typed") || r.typed_hardware.includes(c.id));
 function matches(r){
   const query=byId("term").value.toLowerCase().trim();
   const scope=byId("platform").value;
   const plan=byId("plan").value;
   const grade=byId("evidence").value;
   if(scope && r.p!==scope || plan && r.plan!==plan) return false;
-  if(query && ![r.domain,r.feature,data.variants[r.feature],...r.examples.map(c=>c.id)].join(" ").toLowerCase().includes(query)) return false;
-  if(grade==="typed") return typed(r).length>0;
+  if(query && ![r.domain,r.feature,data.variants[r.feature],r.lab_objective,...r.operations,...r.distribution_cases,...r.examples.map(c=>c.id)].join(" ").toLowerCase().includes(query)) return false;
+  if(["typed","missing","native-only"].includes(grade)) return r.coverage===grade;
   if(grade==="research") return r.examples.some(c=>c.source);
-  if(grade==="missing") return !r.examples.length;
   return !grade || records(r).some(x=>x.evidence===grade);
 }
+function safeRelative(path){
+  if(typeof path!=="string" || !path || path.includes("\\")) return "";
+  if(/^https:\/\//.test(path)) return path;
+  const local=path.startsWith("../fixtures/")?path.slice(3):path;
+  if(local.split("/").some(part=>part===".." || part==="." || part==="")) return "";
+  if(!/^(fixtures|lab|docs)\/[A-Za-z0-9._/-]+$/.test(local)) return "";
+  return path.startsWith("../")?path:"../"+local;
+}
 function source(parent,path){
-  if(!path || !/^(https:\/\/|\.\.\/fixtures\/captures\/)/.test(path)) return;
+  const href=safeRelative(path);
+  if(!href) return;
   const link=add(parent,"a",path.startsWith("https:")?"Source":"Local capture");
-  link.href=path;
+  link.href=href;
   link.target="_blank";
   link.rel="noopener noreferrer";
+}
+function references(parent,title,items){
+  if(!items.length) return;
+  add(parent,"h3",title);
+  const list=add(parent,"ul");
+  for(const item of items){
+    const li=add(list,"li");
+    const href=safeRelative(item);
+    if(href){
+      const link=add(li,"a",item);
+      link.href=href;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+    } else add(li,"code",item);
+  }
 }
 function openRow(host,r){
   const body=add(host,"div","","detail");
   add(body,"p",data.legend[r.plan]);
+  add(body,"h3","Primary configuration coverage");
+  add(body,"p",r.primary_case);
+  add(body,"h3","Lab objective");
+  add(body,"p",r.lab_objective);
+  add(body,"h3","Open checks");
+  if(r.open_checks.length){const checks=add(body,"ul");for(const check of r.open_checks)add(checks,"li",check)}
+  else add(body,"p","See the scope and limitations for this profile.");
   add(body,"h3","Variations to check");
   add(body,"p",data.variants[r.feature]);
   if(r.refs.length) add(body,"h3","Image evidence");
@@ -124,7 +155,7 @@ function openRow(host,r){
   add(body,"h3",r.examples.length?"Primary examples":"No primary examples recorded");
   for(const ex of r.examples){
     const section=add(body,"details");
-    add(section,"summary",ex.id+" · "+ex.status);
+    add(section,"summary",ex.id+" · "+ex.status+(r.typed_hardware.includes(ex.id)?" · Typed":""));
     for(const key of ["scope","assumption","verification"]) if(ex[key]) add(section,"p",ex[key]);
     source(section,ex.source);
     add(section,"pre",ex.native);
@@ -133,6 +164,12 @@ function openRow(host,r){
       add(section,"pre",JSON.stringify(ex.expected,null,2));
     }
   }
+  references(body,"Operational examples",r.operations);
+  references(body,"Host files",r.host_files);
+  references(body,"Setup CLI examples",r.setup_cli);
+  references(body,"Manager examples",r.manager_files);
+  references(body,"Distribution case IDs",r.distribution_cases);
+  references(body,"FRR and partner files",r.frr_files);
 }
 let page=0;
 const size=20;
@@ -156,7 +193,7 @@ function draw(){
     const local=records(r).filter(x=>x.evidence.startsWith("local-"));
     const summary=local.length?[...new Set(local.map(x=>x.evidence.replace("local-","Local ")))].join(" / "):"No local result";
     add(head,"span",summary,local.length?"observed":"secondary");
-    add(head,"span",typed(r).length+" typed · "+r.examples.length+" total","secondary");
+    add(head,"span",r.coverage ? typed(r).length+" typed · "+r.examples.length+" total" : "Outside working set","secondary");
     row.addEventListener("toggle",()=>{if(row.open && row.children.length===1) openRow(row,r)});
   }
 }
