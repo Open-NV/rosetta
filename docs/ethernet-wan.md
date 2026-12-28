@@ -34,6 +34,23 @@ The local /24s must already exist on other connected interfaces. Tests check bot
 
 The [isolated EOS RIPv2 test](../fixtures/captures/eos/rip/) verified learning, advertisement and withdrawal on an untagged Ethernet link in the default VRF. It used a synthetic peer and different addresses from these Cisco examples.
 
+## Checking an extranet agreement
+
+The [agreement](../fixtures/devices/extranet/agreement.json) records each side’s platform, physical port, handoff address and permitted exports. Write these from the partner agreement independently of both configurations. The [IOS](../fixtures/devices/extranet/ios.cfg) and [autonomous XE](../fixtures/devices/extranet/iosxe.cfg) cases add the local connected networks to the fragments above. The XE input matches the [isolated C8000V candidate](../lab/c8000v/rip.cfg).
+
+Run the offline comparison from the repository root.
+
+```sh
+rosetta check-extranet fixtures/devices/extranet/agreement.json \
+  fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
+```
+
+The command accepts two isolated, untagged, default-VRF IPv4 fragments in either IOS profile. Each side needs one enabled /30 or /31 handoff, one enabled Ethernet interface per connected export and one RIPv2 process. Both ends must select the same subnet with distinct valid addresses. The checker requires disjoint export and transit networks, classful network selectors, explicit version settings in both directions, disabled automatic summarization and a single exception to the passive default.
+
+Each side needs separate named inbound and outbound prefix lists. Only exact permits are accepted. Each inbound set must equal the other company’s agreed exports. Each outbound set must equal its own agreed exports. A simultaneous change to both routers still fails if it differs from the agreement. The [regressions](../tests/opennv/test_extranet.py) include shared major networks, a /31, extra permits, denied routes, overlapping allocations and missing references.
+
+Exit code 0 means the selected configuration and agreement checks passed. Code 1 reports issue codes and code 2 indicates invocation or input errors. The report omits addresses, configuration and file paths. More complex policies, authentication, tagged links, redistribution, unrelated configuration and implicit interface defaults require separate review. A successful comparison provides no evidence of authentication, live exchange, suppression of unwanted routes, session recovery or packet forwarding. Verify those separately with the partner in an isolated lab.
+
 ## Physical validation
 
 For each target release and line card, verify link negotiation, optics, FEC, MTU at the actual encapsulation depth and tagged ingress/egress with traffic. Test bundle member failure, per-service isolation, policer and queue behavior under load. Where MACsec is required, verify hardware cipher support, MKA sessions, encrypted counters, rekey, replay policy and fail-closed behavior with a compatible peer. The [hardware catalog](../inventory/hardware.md) records assumptions and required checks. The [VyOS software MACsec test](../lab/vyos/macsec/) covers a separate software implementation.

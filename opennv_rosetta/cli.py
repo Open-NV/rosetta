@@ -8,6 +8,9 @@ from pathlib import Path
 
 from . import PLATFORMS, ConfigError, check_device, inspect, merge, parse, translate, validate
 from .audit import audit
+from .extranet import check_extranet
+from .macsec_pair import SUPPORTED_PROFILES as MACSEC_PROFILES
+from .macsec_pair import check_macsec_pair
 from .manager import audit_preview
 from .native import decode_json
 from .peer_check import check_pair
@@ -47,11 +50,38 @@ def main():
     pair.add_argument("platform", choices=("eos", "nxos"))
     pair.add_argument("input", type=Path)
     pair.add_argument("peer", type=Path)
+    exchange = commands.add_parser(
+        "check-extranet",
+        help="Compare two Ethernet RIP configurations with an independent agreement",
+    )
+    exchange.add_argument("agreement", type=Path)
+    exchange.add_argument("input", type=Path, metavar="left")
+    exchange.add_argument("peer", type=Path, metavar="right")
+    macsec = commands.add_parser(
+        "check-macsec-pair", help="Compare explicit MACsec settings on two Ethernet ports"
+    )
+    macsec.add_argument("platform", choices=sorted(MACSEC_PROFILES))
+    macsec.add_argument("input", type=Path, metavar="left")
+    macsec.add_argument("peer_platform", choices=sorted(MACSEC_PROFILES))
+    macsec.add_argument("peer", type=Path, metavar="right")
     args = cli.parse_args()
     try:
         text = args.input.read_bytes().decode()
-        if args.action == "check-pair":
-            result = check_pair(args.platform, text, args.peer.read_bytes().decode())
+        if args.action == "check-extranet":
+            result = check_extranet(
+                args.agreement.read_bytes().decode(), text, args.peer.read_bytes().decode()
+            )
+            print(json.dumps(asdict(result), indent=2))
+            if not result.passed_agreement_checks:
+                raise SystemExit(1)
+            return
+        if args.action in {"check-pair", "check-macsec-pair"}:
+            peer = args.peer.read_bytes().decode()
+            result = (
+                check_pair(args.platform, text, peer)
+                if args.action == "check-pair"
+                else check_macsec_pair(args.platform, text, args.peer_platform, peer)
+            )
             print(json.dumps(asdict(result), indent=2))
             if not result.passed_pair_checks:
                 raise SystemExit(1)
@@ -94,6 +124,6 @@ def main():
             result = validate(decode_json(text))
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ConfigError, OSError, UnicodeError) as exc:
-        if args.action in {"check-device", "check-pair"}:
+        if args.action in {"check-device", "check-pair", "check-extranet", "check-macsec-pair"}:
             cli.error("Cannot read or validate a device input")
         cli.error(str(exc))

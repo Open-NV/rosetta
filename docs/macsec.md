@@ -9,13 +9,21 @@ Rosetta models explicit policy fields under `device/macsec/policy[name]/config` 
 | [Cisco 8000 IOS XR](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf#page=23) | Key-chain, fallback and policy references, cipher, priority, security policy and replay window 0 through 1024 | Resolve supported ciphers per line card, port and release. Verify fallback and transaction behavior on a lab target. |
 | [Arista EOS](https://www.arista.com/en/um-eos/eos-data-plane-security) | Profile attachment, XPN cipher selection and MKA key-server priority | Confirm platform support, key source, peer capability and replay behavior. |
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md) | PORT reference to a pre-existing MACSEC_PROFILE | Two examples with placeholder keys remain inspection-only. Four separate [metadata probes](../lab/sonic/macsec/) matched the entire profile and port tables in VS. No MKA or forwarding test. |
-| [VyOS](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) | Logical interface, Ethernet source, cipher, explicit encryption, replay window, MKA priority and static peer MAC or disable | Static or MKA key material stays out of the typed model. No live MACsec claim. |
+| [VyOS](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) | Logical interface, Ethernet source, cipher, explicit encryption, replay window, MKA priority and static peer MAC or disable | Static or MKA key material stays out of the typed model. The [guest software trial](../lab/vyos/macsec/) leaves physical ports untested. |
 | [Classic IOS 3750-X and 3560-X](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html) | Explicit authentication LinkSec policy on the interface | Verify hardware, EAP-capable supplicant and separate authentication policy. |
 | [Managed IOS XE 17.12.1a](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) | Selected MKA policy flags, rekey interval, named primary and fallback key chains, physical interface access control and replay window | Verify template preview and actual delivery. Cisco's access-control descriptions are internally inconsistent. Record behavior on the target instead of inferring it from the command name. |
 
 The typed model excludes CAKs, CKNs, SAKs and all key strings. A fragment containing unsupported commands fails strict parsing. Native inspection retains input verbatim and can reveal sensitive data. Never send production configuration to the fixture generator. The reference [community example](https://community.cisco.com/t5/networking-knowledge-base/configuring-macsec-switch-to-switch-with-pre-shared-key/tac-p/5257540) illustrates a separate Catalyst family. Check the guide for the exact target.
 
 The [hardware cases](../inventory/hardware.md) include paired link fragments for autonomous XE, NX-OS and XR. They deliberately omit key provisioning. The two endpoints use different key-server priorities. The [managed XE cases](../fixtures/hardware/iosxe_sdwan.json) separate policy definition from physical interface settings. A template containing those settings requires a compatible Manager and real ports to prove end-to-end encryption. The managed guide uses both a short replay command heading and a longer interface example. The typed profile follows the example with the macsec prefix.
+
+Run the [pair comparison](macsec-pair.md) on two sanitized link configurations before scheduling physical testing.
+
+```sh
+rosetta check-macsec-pair iosxe port-a.cfg nxos port-b.cfg
+```
+
+The JSON result reports issues and required reviews independently. Exit code 0 means the explicit metadata checks passed. Provisioning, implicit defaults, peer negotiation, physical encryption and failure behavior still require verification.
 
 ## Qualification sequence
 

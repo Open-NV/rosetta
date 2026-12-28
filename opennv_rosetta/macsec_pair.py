@@ -1,0 +1,194 @@
+"""Offline comparison of two explicitly configured MACsec link endpoints."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from .model import ROOT, ConfigError
+from .parsers import parse
+from .render import translate
+
+SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos"}
+
+
+@dataclass(frozen=True)
+class MacsecPairResult:
+    """Value-free pair comparison output."""
+
+    passed_pair_checks: bool
+    issues: tuple[str, ...]
+    reviews: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class _Endpoint:
+    profile: str
+    policies: tuple[dict, ...]
+    bindings: tuple[dict, ...]
+
+
+def _endpoint(profile: str, text: str) -> _Endpoint:
+    candidate = parse(profile, text)
+    rendered = translate(profile, candidate)
+    if parse(profile, rendered) != candidate:
+        raise ConfigError("MACsec candidate changed during profile round trip")
+    device = candidate[ROOT]
+    policies = tuple(device.get("macsec", {}).get("policy", []))
+    bindings = tuple(
+        {"interface": row["name"], "config": row["config"], "macsec": row["config"]["macsec"]}
+        for row in device.get("interfaces", {}).get("interface", [])
+        if "macsec" in row["config"]
+    )
+    return _Endpoint(profile, policies, bindings)
+
+
+def _policy_for(endpoint: _Endpoint, binding: dict) -> dict | None:
+    name = binding["macsec"].get("policy")
+    return next((row["config"] for row in endpoint.policies if row["name"] == name), None)
+
+
+def _failure_policy(endpoint: _Endpoint, policy: dict) -> str | None:
+    if endpoint.profile in {"nxos", "iosxr"}:
+        return policy.get("security-policy")
+    # IOS XE expresses the explicit access-control setting at interface scope.
+    return endpoint.bindings[0]["macsec"].get("access-control") if endpoint.bindings else None
+
+
+def _replay_window(endpoint: _Endpoint, policy: dict, binding: dict) -> int | None:
+    if "replay-window" in policy:
+        return policy["replay-window"]
+    return binding["macsec"].get("replay-window")
+
+
+def _is_physical_attachment(profile: str, name: str) -> bool:
+    patterns = {
+        "eos": r"(?i)(?:Ethernet|Et)[1-9][0-9]*(?:/[0-9]+){0,2}",
+        "iosxe": r"(?i)(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)[0-9]+(?:/[0-9]+){0,3}",
+        "nxos": r"(?i)(?:Ethernet|Eth)[0-9]+(?:/[0-9]+){1,2}",
+        "iosxr": r"(?i)(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){0,3}",
+    }
+    return bool(re.fullmatch(patterns[profile], name, re.ASCII))
+
+
+def check_macsec_pair(
+    left_profile: str,
+    left_text: str,
+    right_profile: str,
+    right_text: str,
+) -> MacsecPairResult:
+    """Compare explicit MACsec metadata for two physical-link endpoints.
+
+    Policy/key-chain names are local identifiers and are never compared across
+    devices. No key material is modeled or read. Missing cipher or priority evidence blocks a pass.
+    Other omitted controls remain explicit reviews.
+    """
+    issues: set[str] = set()
+    reviews: set[str] = {"key-material-and-keychain-provisioning-review-required"}
+    endpoints = []
+    for side, profile, text in (
+        ("left", left_profile, left_text),
+        ("right", right_profile, right_text),
+    ):
+        if (
+            not isinstance(profile, str)
+            or profile not in SUPPORTED_PROFILES
+            or not isinstance(text, str)
+        ):
+            issues.add(f"{side}-profile-unsupported")
+            continue
+        try:
+            endpoint = _endpoint(profile, text)
+        except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
+            issues.add(f"{side}-configuration-invalid")
+            continue
+        if len(endpoint.bindings) != 1:
+            issues.add(f"{side}-attachment-count-invalid")
+            continue
+        binding = endpoint.bindings[0]
+        if not _is_physical_attachment(profile, binding["interface"]):
+            issues.add(f"{side}-attachment-not-physical")
+            continue
+        if binding["config"].get("enabled") is False:
+            issues.add(f"{side}-attachment-shutdown")
+            continue
+        policy = _policy_for(endpoint, binding)
+        if policy is None:
+            issues.add(f"{side}-local-policy-reference-unresolved")
+            continue
+        if binding["macsec"].get("key-chain"):
+            reviews.add(f"{side}-key-chain-material-not-modeled")
+        elif profile == "eos":
+            reviews.add(f"{side}-profile-key-source-review-required")
+        else:
+            reviews.add(f"{side}-key-chain-reference-absent")
+        if "enabled" not in binding["config"]:
+            reviews.add(f"{side}-interface-state-not-explicit")
+        endpoints.append((side, endpoint, binding, policy))
+
+    if len(endpoints) != 2:
+        return MacsecPairResult(False, tuple(sorted(issues)), tuple(sorted(reviews)))
+
+    left, right = endpoints
+    if left_profile != right_profile:
+        reviews.add("cross-platform-interoperability-review-required")
+    # A configured cipher or NX-OS allowed-peer list is explicit evidence.
+    # Compare the intersection without assuming defaults or a negotiated result.
+    left_ciphers = _cipher_options(left[3])
+    right_ciphers = _cipher_options(right[3])
+    common_ciphers = None
+    if left_ciphers is None or right_ciphers is None:
+        reviews.add("cipher-suite-not-explicit")
+    else:
+        common_ciphers = left_ciphers & right_ciphers
+        if not common_ciphers:
+            issues.add("cipher-suite-mismatch")
+
+    left_priority = left[3].get("key-server-priority")
+    right_priority = right[3].get("key-server-priority")
+    if left_priority is None or right_priority is None:
+        reviews.add("key-server-priority-not-explicit-on-both")
+    elif left_priority == right_priority:
+        issues.add("key-server-priority-not-distinct")
+
+    left_failure = _failure_policy(left[1], left[3])
+    right_failure = _failure_policy(right[1], right[3])
+    if left_failure is None or right_failure is None:
+        reviews.add("failure-policy-not-explicit-on-both")
+    elif left_failure != right_failure:
+        issues.add("failure-policy-mismatch")
+
+    left_window = _replay_window(left[1], left[3], left[2])
+    right_window = _replay_window(right[1], right[3], right[2])
+    if left_window is None or right_window is None:
+        reviews.add("replay-window-not-explicit-on-both")
+    elif left_window != right_window:
+        # Replay windows are receive-side policy. A difference is not proof of
+        # a negotiation failure, but needs explicit asymmetric-link review.
+        reviews.add("replay-window-differs-by-direction")
+
+    if any("fallback-key-chain" in item[2]["macsec"] for item in endpoints) and not all(
+        "fallback-key-chain" in item[2]["macsec"] for item in endpoints
+    ):
+        reviews.add("fallback-key-coverage-asymmetric")
+
+    if any(item[2]["macsec"].get("network-link") for item in endpoints):
+        reviews.add("link-role-semantics-review-required")
+
+    if common_ciphers is not None and len(common_ciphers) > 1:
+        reviews.add("cipher-intersection-has-multiple-options")
+
+    blocking_reviews = {
+        "cipher-suite-not-explicit",
+        "key-server-priority-not-explicit-on-both",
+    }
+    passed = not issues and not blocking_reviews.intersection(reviews)
+    return MacsecPairResult(passed, tuple(sorted(issues)), tuple(sorted(reviews)))
+
+
+def _cipher_options(policy: dict) -> set[str] | None:
+    if suite := policy.get("cipher-suite"):
+        return {suite}
+    if allowed := policy.get("allowed-peer-cipher"):
+        return set(allowed)
+    return None

@@ -3016,6 +3016,18 @@
     "syntax_sha256": "1e3953714b6d0cfbf265e17b081f2086c0527c6b1acdb40121bf30a626fa1988",
     "typed": null
   },
+  "sonic-netberg-mac-acl-destination-v6": {
+    "native_sha256": "ea544e716196f9f460df7c26c2c696f436e1287b2909ecdc7c70d01f11116cb2",
+    "statements": 2,
+    "syntax_sha256": "bb626bc7f4dcf7efea6705df909c9412e4bb97cf057352ed8743c1581207df55",
+    "typed": null
+  },
+  "sonic-netberg-mac-acl-source-match": {
+    "native_sha256": "87a3d2a221512a7dd7f0dbfafcd6364557b5805e75f73daa3daf5a63d7e11886",
+    "statements": 2,
+    "syntax_sha256": "40388259cee0a9b0f12489048d5e55b3b42852a9abd5cf61f7c9a45d4041ddf5",
+    "typed": null
+  },
   "sonic-ntp": {
     "native_sha256": "439f9173d10bc401caa9935a79729739ef7c5519655061545f2056fa08199314",
     "statements": 2,

@@ -1652,3 +1652,7 @@ iosxe-rip-partner-key-reference|RIP and RIPng
 iosxe-rip-ethernet-metrics|RIP and RIPng
 iosxe-rip-ethernet-timers|RIP and RIPng
 iosxe-rip-conditional-default|RIP and RIPng
+iosxe-sdwan-telemetry-saas-visibility|Telemetry
+iosxe-sdwan-telemetry-cxp-visibility|Telemetry
+sonic-netberg-mac-acl-source-match|MAC ACLs
+sonic-netberg-mac-acl-destination-v6|MAC ACLs

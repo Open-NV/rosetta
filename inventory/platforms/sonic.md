@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **113** have primary examples, **69** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **114** have primary examples, **69** have strict offline cases and **95** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -234,7 +234,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Standard IPv4 ACLs | V | [local-readback 76](#source-76) · [local-readback 77](#source-77) | — | [Strict 2](../../fixtures/research/sonic.json#L269) | Numbered, named, wildcard, host, remark, sequence and ordered actions |
 | Extended IPv4 ACLs | V | [local-readback 31](#source-31) · [local-readback 78](#source-78) · [local-readback 79](#source-79) | — | [Strict 3](../../fixtures/research/sonic.json#L59) | Protocols, object groups, ranges, fragments, flags, logging and time windows |
 | IPv6 ACLs | V | [local-readback 39](#source-39) · [local-readback 80](#source-80) · [local-readback 81](#source-81) | — | [Strict 3](../../fixtures/research/sonic.json#L122) | Prefix, extension headers, ND/ICMPv6, ports, fragments and direction |
-| MAC ACLs | P | — | — | — | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
+| MAC ACLs | P | [caveat 502](#source-502) | — | [Inspect 2](../../fixtures/research/sonic.json#L1690) | EtherType, VLAN, masks, port/VLAN ACLs, statistics and hardware resources |
 | ACL bindings | P | [local-readback 343](#source-343) | — | [Strict 1](../../fixtures/research/sonic.json#L1193) | Routed, bridged, management, control plane, ingress/egress and detach order |
 | Control-plane policing | P | [local-readback 282](#source-282) · [local-readback 293](#source-293) | [Path](../schema/search.md#match-sonic-control-plane-policing) | [Inspect 2](../../fixtures/research/sonic.json#L773) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | ? | — | — | — | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
@@ -1676,3 +1676,9 @@ No RIP process mapping found in the reviewed frrcfgd handlers or the separately 
 **caveat** · [Community SONiC pinned YANG 07b0b1a](https://github.com/sonic-net/SONiC/issues/2446)
 
 The pinned YANG index did not establish a DHCP snooping CONFIG_DB table. The linked issue tracks design review. Verify schema availability on the target build.
+
+### Source 502
+
+**caveat** · [Netberg Aurora 721 sonic-broadcom-202311.n0](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/)
+
+The vendor lists MAC qualifiers for L3 and L3V6. Both CONFIG_DB tables remain unverified in the pinned community index. Test ASIC capabilities and packet counters separately.

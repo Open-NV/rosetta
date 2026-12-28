@@ -3289,6 +3289,40 @@
       }
     }
   },
+  "iosxe-sdwan-telemetry-cxp-visibility": {
+    "native_sha256": "e4c4a4f48dadbb66039da9d233db5e70282744cadaedb07cb2ccd5d7c191f320",
+    "statements": 3,
+    "syntax_sha256": "c687690fb542f3bd0318a3e49e4468eb4d04341803738b278733956cb59601e4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "app-visibility": {
+            "ip-visibility": {
+              "cxp": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-telemetry-saas-visibility": {
+    "native_sha256": "da83758f49a0bd93b30eb9fbd115c7c5fb434b5d8b206a7980901c7917794b85",
+    "statements": 5,
+    "syntax_sha256": "2ecb2c8334726c26fc0ec324ac586cf1cb0f57b73bb40cac426e767bbbb4ebe1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "app-visibility": {
+            "enabled": true,
+            "ip-visibility": {
+              "cxp": true,
+              "probe-saas": true
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-transport-interface": {
     "native_sha256": "d7987b3468a7810632d54137fb191551931497876be27150a4cd366753e0771d",
     "statements": 7,

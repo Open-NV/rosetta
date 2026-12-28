@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V SD-WAN](https://software.cisco.com/download/home/286327102/type) plus managed lab.
 
-Of 208 feature families, **134** have primary examples, **72** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **135** have primary examples, **73** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -54,7 +54,7 @@ Example links open the first case in each group. Vector includes independent exp
 | RESTCONF | C | [caveat 490](#source-490) | [Path](../schema/search.md#match-iosxe_sdwan-restconf) | — | Data paths, media types, PATCH, DELETE and errors |
 | gNMI and OpenConfig | C | — | — | — | Capabilities, origin, Get/Set, replace/update/delete, ON_CHANGE |
 | Vendor APIs | C | [documented 295](#source-295) | — | — | NX-API CLI/DME, eAPI JSON-RPC, VyOS HTTPS, CONFIG_DB and management framework |
-| Telemetry | C | — | — | — | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
+| Telemetry | C | [documented 503](#source-503) | — | [Strict 2](../../fixtures/research/iosxe_sdwan.json#L969) | Dial-in/out, subscriptions, sensor paths, encoding, TLS, sample intervals |
 
 ## Visibility
 
@@ -1003,3 +1003,9 @@ Cisco IOS XE Catalyst SD-WAN Release 17.x cEdge only. This uses the explicitly d
 **caveat** · [Catalyst SD-WAN qualified CLI 17.2.1v](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html)
 
 The qualified ip http commands configure HTTPS and local authentication. Router-side RESTCONF availability still needs cEdge-specific evidence.
+
+### Source 503
+
+**documented** · [Catalyst SD-WAN Cloud OnRamp for SaaS](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/cor-saas.html)
+
+Policy application visibility with CXP and SaaS probes. Requires a supported release, cloud integration and Manager review. Generic sensor subscriptions remain open.

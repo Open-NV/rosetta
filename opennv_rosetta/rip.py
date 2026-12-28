@@ -31,6 +31,15 @@ def _ipv4(value, prefix=False):
         _fail("Invalid RIP IPv4 address")
 
 
+def major_network(ip: ipaddress.IPv4Address) -> str:
+    """Return the unmasked class A, B or C selector used by classic IOS RIP."""
+    octet = ip.packed[0]
+    if octet in {0, 127} or octet >= 224:
+        _fail("Expected a unicast RIP network")
+    width = 8 if octet < 128 else 16 if octet < 192 else 24
+    return str(ipaddress.IPv4Network((ip, width), strict=False).network_address)
+
+
 def _name(value):
     if not isinstance(value, str) or not _IDENT.fullmatch(value):
         _fail("Invalid RIP process name")
@@ -613,8 +622,8 @@ def validate(data):
                 if net["address"] in seen:
                     _fail("Duplicate RIP network")
                 seen.add(net["address"])
-                if syntax in {"classic", "managed"} and "mask" in net:
-                    _fail("Classic RIP network command has no mask")
+                if syntax == "classic" and major_network(ipaddress.IPv4Address(address)) != address:
+                    _fail("Classic RIP selector contains subnet or host bits")
                 if syntax in {"nxos", "xr", "ripng"}:
                     _fail("This profile does not use RIP network statements")
         if "rip-passive-interface" in row:

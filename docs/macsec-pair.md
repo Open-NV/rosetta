@@ -1,0 +1,50 @@
+# Offline MACsec pair comparison
+
+Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `nxos` for Nexus, `iosxr` for XR and `eos` for Arista EOS.
+
+```sh
+rosetta check-macsec-pair iosxe left.cfg nxos right.cfg
+```
+
+To replay a cross-platform case from the root of the source tree, run this Python example.
+
+```python
+import json
+from pathlib import Path
+from opennv_rosetta.macsec_pair import check_macsec_pair
+
+def endpoint(profile, side):
+    cases = json.loads(Path("fixtures/hardware", profile + ".json").read_text())
+    return next(case["native"] for case in cases
+                if case["id"] == f"{profile}-macsec-link-{side}")
+
+print(check_macsec_pair("iosxe", endpoint("iosxe", "a"), "nxos", endpoint("nxos", "b")))
+```
+
+The result contains `passed_pair_checks`, issue codes and review codes. It omits interface, policy and key-chain identifiers, addresses and native text. Check the boolean even when the issue list is empty. Exit code 0 indicates the selected checks passed. Code 1 records a failed or incomplete comparison and 2 indicates invocation or file errors.
+
+| Setting | Decision |
+| --- | --- |
+| Attachment | Require exactly one MACsec attachment per side with a recognized physical port name, a locally resolved policy and a successful typed round trip. Explicit shutdown fails. Review implicit administrative state. |
+| Cipher | Require an explicit common cipher. An NX-OS enforcement list contributes only the ciphers it explicitly allows. If several intersect, verify actual selection on the devices. |
+| Key server | Require different explicit priorities for this test. A missing priority blocks a pass. Verify the actual elected server. |
+| Failure policy | Conflicting explicit settings fail. Missing settings need review. Confirm fail-closed behavior under the intended policy on both devices. |
+| Replay and fallback | Review missing or different receive windows, asymmetric fallback references and applicable link roles. |
+| Key chains | A name is local to its device. Provision both endpoints outside the repository. The checker has no access to key material. |
+
+For EOS, the selected profile exposes the cipher and key-server priority. Key source and platform-specific behavior remain open. The cross-vendor regression pairs `eos-macsec-endpoint-a` with a Nexus policy allowing XPN ciphers. The original non-XPN Nexus case fails the cipher comparison. Verifying an explicit common option still leaves actual negotiation and traffic protection open.
+
+The source scopes are
+[Arista EOS data plane security](https://www.arista.com/en/um-eos/eos-data-plane-security),
+[Catalyst 9500 IOS XE MACsec](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/sec/b_1718_sec_9500_cg/macsec_encryption.html),
+[Nexus 9000 NX-OS 10.7 MACsec](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-macsec.html),
+and [Cisco 8000 IOS XR MACsec](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/macsec/configuration-guide/macsec-config-guide-cisco8000.pdf).
+They show cipher selection, key-server priority, security policy, and replay
+window configuration, but do not make interface names or key-chain identifiers
+portable across operating systems.
+
+This is an offline metadata comparison. It does not prove that the physical
+ports support MACsec, that the peer uses matching CAK/CKN material, that MKA
+forms, or that protected traffic forwards. Secret material is intentionally
+not accepted or compared. Hardware, license, authentication, key provisioning,
+peer negotiation, and forwarding remain separate deployment checks.

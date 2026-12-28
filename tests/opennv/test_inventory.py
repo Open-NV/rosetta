@@ -30,9 +30,14 @@ def test_research_regression(platform, case):
         "github.com",
         "arista.com",
         "sonic-net.github.io",
+        "netbergtw.com",
         "developer.cisco.com",
     }
     assert not source.username and not source.password
+    if source.hostname == "netbergtw.com":
+        assert platform == "sonic" and case["id"].startswith("sonic-netberg-mac-acl-")
+        assert source.path == "/top-support/netberg-sonic/access-control-lists-acls/"
+        assert "sonic-broadcom-202311.n0" in case["assumption"]
     assert len(case["assumption"]) > 25
     text = case["native"]
     snap = inspect(platform, text)

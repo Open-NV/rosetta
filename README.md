@@ -16,6 +16,9 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 [Deployment qualification gaps](inventory/qualification.md) shows missing examples, native-only cases, typed coverage, actual readbacks and negative evidence separately.
 
 - [Feature inventory and lab requirements](inventory/README.md) compares IOS, autonomous IOS XE, managed Catalyst SD-WAN IOS XE, Nexus NX-OS, IOS XR, Arista EOS, community SONiC and VyOS.
+- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare two IOS or autonomous XE RIPv2 configurations against an independent exchange agreement.
+- [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
+- [SONiC distribution scope](docs/sonic-coverage.md) separates vendor MAC ACL examples from the community image.
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.
 - [Source audit](docs/source-audit.md) lists the documentation behind each research and hardware fixture.
@@ -57,6 +60,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [AAA method lists](docs/aaa-method-lists.md) preserve method order, check dependencies and flag management access changes for review.
 - [AAA server configuration](docs/aaa-servers.md) models non-secret RADIUS and TACACS+ endpoints, groups and selected transport options.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
+- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR and EOS.
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC OSPFv2, PIM and IGMP](docs/sonic-frr.md) covers the FRR management tables and separate template checks.
 - [VyOS cloud-init](docs/vyos-cloud.md) preserves ordered provisioning commands and validates their paths offline.

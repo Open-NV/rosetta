@@ -8,11 +8,11 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 |---|---:|---:|---:|---:|---:|
 | ios | [161](../fixtures/typed/ios.json) | [210](../fixtures/research/ios.json) | 141 | 0 | 131 |
 | iosxe | [165](../fixtures/typed/iosxe.json) | [233](../fixtures/research/iosxe.json) | 133 | 0 | 141 |
-| iosxe_sdwan | [195](../fixtures/typed/iosxe_sdwan.json) | [138](../fixtures/research/iosxe_sdwan.json) | 108 | 0 | 73 |
+| iosxe_sdwan | [195](../fixtures/typed/iosxe_sdwan.json) | [140](../fixtures/research/iosxe_sdwan.json) | 110 | 0 | 74 |
 | nxos | [145](../fixtures/typed/nxos.json) | [229](../fixtures/research/nxos.json) | 136 | 0 | 135 |
 | iosxr | [104](../fixtures/typed/iosxr.json) | [201](../fixtures/research/iosxr.json) | 76 | 29 | 125 |
 | eos | [127](../fixtures/typed/eos.json) | [194](../fixtures/research/eos.json) | 105 | 0 | 138 |
-| sonic | [95](../fixtures/typed/sonic.json) | [241](../fixtures/research/sonic.json) | 176 | 0 | 104 |
+| sonic | [95](../fixtures/typed/sonic.json) | [243](../fixtures/research/sonic.json) | 176 | 0 | 105 |
 | vyos | [96](../fixtures/typed/vyos.json) | [207](../fixtures/research/vyos.json) | 105 | 0 | 137 |
 
 ## ios
@@ -610,6 +610,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-sdwan-omp-advertise-isis-ipv6 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 | iosxe-sdwan-omp-advertise-ospf-external-ipv4 | omp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-omp-commands.html) |
 | iosxe-sdwan-ethernet-wan-cedge-transport | ethernet-wan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html) |
+| iosxe-sdwan-telemetry-saas-visibility | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/cor-saas.html) |
+| iosxe-sdwan-telemetry-cxp-visibility | telemetry | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html) |
 
 ## nxos
 
@@ -1495,6 +1497,8 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-wan-tagged-v6 | ethernet-wan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang) |
 | sonic-wan-tagged-partner | ethernet-wan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang) |
 | sonic-wan-bundle-partner | ethernet-wan | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang) |
+| sonic-netberg-mac-acl-source-match | mac-acl | Inspect only | [Source](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/) |
+| sonic-netberg-mac-acl-destination-v6 | mac-acl | Inspect only | [Source](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/) |
 
 ## vyos
 

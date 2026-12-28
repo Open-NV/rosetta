@@ -27,6 +27,10 @@ _NON_ETHERNET_INTERFACE = re.compile(
     r"adsl|vdsl|dsl|pppoe|ppp|t1|e1|hdlc|frame-relay|synchronous)"
     r"(?:[0-9./:-].*|$)"
 )
+_NON_ETHERNET_ABBREVIATION = re.compile(
+    r"(?i)(?:s|se|ser|seri|seria|d|di|dia|dial|diale|at|as|asy|asyn)[0-9](?:[0-9./:-].*|$)"
+)
+_ETHERNET_SHORT_NAME = re.compile(r"(?i)e1(?:/[0-9]+)*(?:\.[0-9]+)?")
 
 
 def validate_data_interface_name(name):
@@ -35,7 +39,11 @@ def validate_data_interface_name(name):
     Virtual interfaces, management interfaces, and console port identifiers are
     intentionally outside this physical-media denylist.
     """
-    if not isinstance(name, str) or _NON_ETHERNET_INTERFACE.fullmatch(name):
+    if not isinstance(name, str):
+        raise ConfigError("Unsupported non-Ethernet data interface")
+    if not _ETHERNET_SHORT_NAME.fullmatch(name) and (
+        _NON_ETHERNET_INTERFACE.fullmatch(name) or _NON_ETHERNET_ABBREVIATION.fullmatch(name)
+    ):
         raise ConfigError("Unsupported non-Ethernet data interface")
     return name
 
@@ -43,8 +51,27 @@ def validate_data_interface_name(name):
 def validate_interface_references(value):
     """Check data-interface references, including named list keys and leaf-lists."""
     if isinstance(value, dict):
+        if value.get("target-kind") == "interface" and isinstance(value.get("target"), str):
+            # QoS bindings encode their interface in a generic `target` leaf.
+            validate_data_interface_name(value["target"])
         for key, child in value.items():
-            if key == "interface" or key.endswith(("-interface", "-interfaces")):
+            if (
+                key
+                in {
+                    "interface",
+                    "transport",
+                    "tloc-extension",
+                    "bind",
+                    "eigrp-passive",
+                    "connect-source",
+                    "mdt-source",
+                    "update-source",
+                    "source-port",
+                    "destination-port",
+                }
+                or key.endswith(("-interface", "-interfaces"))
+                or (key == "next-hop" and value.get("via") == "interface")
+            ):
                 if isinstance(child, str):
                     validate_data_interface_name(child)
                 elif isinstance(child, list):

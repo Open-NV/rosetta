@@ -1,0 +1,17 @@
+# SONiC distribution and hardware limits
+
+The [SONiC cases](../fixtures/research/sonic.json) identify their sources and assumptions. Check the distribution, build, configuration plane and ASIC before applying any example.
+
+## MAC ACLs
+
+[Netberg’s guide](https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/) lists source and destination MAC qualifiers on L3 and L3V6 ACL tables for Aurora 721 running `sonic-broadcom-202311.n0`. Two synthetic cases combine them with IP type selection on an ingress port. Verify rule installation, direction, priority and hardware counters with matching and nonmatching packets. These examples cover MAC qualifiers on IP traffic. Non-IP Ethernet frames require separate tests.
+
+The [upstream ACL design](https://github.com/sonic-net/SONiC/blob/master/doc/acl/acl.md) describes an L3 subset. The [pinned community path index](../inventory/schema/sonic.json) leaves both `ACL_TABLE` and `ACL_RULE` unverified. The [tests](../tests/opennv/test_sonic_coverage.py) keep that limitation visible. No local device evidence is attached to the Netberg cases.
+
+## Other unverified configuration paths
+
+| Area | Evidence and open question |
+| --- | --- |
+| IGMP snooping | The [upstream issue](https://github.com/sonic-net/SONiC/issues/2528) discusses the feature. The pinned community index has no snooping table. Verify the actual release and its configuration interface. |
+| PTP and SyncE | The [PTP design](https://github.com/sonic-net/SONiC/blob/master/doc/ptp/ptp.md) describes LinuxPTP, hardware clocks, driver and timestamp requirements. Confirm the hardware clock, trapping and device-specific persistence. The index has no PTP or SyncE table. |
+| Policy-based routing | The [SONiC FRR guide](https://github.com/sonic-net/sonic-frr/blob/master/doc/user/pbr.rst) documents FRR commands. Check daemon availability, integrated configuration ownership, restart and actual forwarding before proposing a CONFIG_DB mapping. |

@@ -1685,5 +1685,19 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-vlan-sub-interface.yang",
     "assumption": "SONiC long-name Ethernet subinterface PortChannel1.55 in VrfPartner. Requires a routed parent and matching VLAN on the peer. Check operational carrier, address binding and forwarding separately.",
     "native": "{\n  \"VRF\": {\n    \"VrfPartner\": {}\n  },\n  \"VLAN_SUB_INTERFACE\": {\n    \"PortChannel1.55\": {\n      \"admin_status\": \"down\",\n      \"vrf_name\": \"VrfPartner\"\n    },\n    \"PortChannel1.55|2001:db8:55::1/127\": {}\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netberg-mac-acl-source-match",
+    "feature": "mac-acl",
+    "source": "https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/",
+    "assumption": "Netberg SONiC sonic-broadcom-202311.n0 on Aurora 721. Synthetic ingress L3 table combining a source MAC with an IP packet selector. The pinned community model leaves both ACL tables unverified. Confirm ASIC qualifiers, rule priority, action, counters and port binding on the exact release.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"MAC_LAB\": {\n      \"policy_desc\": \"synthetic source MAC filter\",\n      \"type\": \"L3\",\n      \"stage\": \"ingress\",\n      \"ports\": [\n        \"Ethernet0\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"MAC_LAB|RULE_10\": {\n      \"PACKET_ACTION\": \"DROP\",\n      \"PRIORITY\": \"10\",\n      \"SRC_MAC\": \"02:00:5e:10:00:01\",\n      \"IP_TYPE\": \"IP\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-netberg-mac-acl-destination-v6",
+    "feature": "mac-acl",
+    "source": "https://netbergtw.com/top-support/netberg-sonic/access-control-lists-acls/",
+    "assumption": "Netberg SONiC sonic-broadcom-202311.n0 on Aurora 721. Synthetic ingress L3V6 table using two qualifiers from the vendor matrix. Verify simultaneous matching, packet action and counters on the target ASIC. The pinned community model leaves these tables unverified.",
+    "native": "{\n  \"ACL_TABLE\": {\n    \"MAC_LAB\": {\n      \"policy_desc\": \"synthetic IPv6 destination MAC filter\",\n      \"type\": \"L3V6\",\n      \"stage\": \"ingress\",\n      \"ports\": [\n        \"Ethernet4\"\n      ]\n    }\n  },\n  \"ACL_RULE\": {\n    \"MAC_LAB|RULE_10\": {\n      \"PACKET_ACTION\": \"DROP\",\n      \"PRIORITY\": \"10\",\n      \"IP_TYPE\": \"IPV6ANY\",\n      \"DST_MAC\": \"02:00:5e:10:00:02\"\n    }\n  }\n}\n"
   }
 ]

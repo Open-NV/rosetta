@@ -2373,6 +2373,15 @@ module opennv-rosetta {
     }
     container sd-wan {
       presence "Controller-managed IOS XE candidate, for offline preview only.";
+      container app-visibility {
+        presence "Cisco IOS XE Catalyst SD-WAN application visibility policy.";
+        leaf enabled { type boolean; }
+        container ip-visibility {
+          presence "SaaS IP visibility features.";
+          leaf cxp { type boolean; }
+          leaf probe-saas { type boolean; }
+        }
+      }
       list prefix-object {
         key "kind name";
         leaf kind { type enumeration {

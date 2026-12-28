@@ -80,12 +80,12 @@ OBJECT = r"((?:data-)?(?:ipv6-)?prefix-list) (\S+)"
 
 def prefix_object(state, parents, line):
     if not parents:
-        if line != "policy":
-            return False
-        state.setdefault("prefix-object", {})
-        return True
+        return line == "policy"
     if parents == ("policy",):
-        return line == "lists"
+        if line == "lists":
+            state.setdefault("prefix-object", {})
+            return True
+        return False
     if parents == ("policy", "lists") and (m := re.fullmatch(OBJECT, line)):
         set_once(state["prefix-object"], m.groups(), [])
         return True
@@ -105,6 +105,27 @@ def prefix_object(state, parents, line):
         rule.update(qualifiers(parts[2], "iosxe_sdwan"))
     rows.append(rule)
     return True
+
+
+def app_visibility(state, parents, line):
+    """Parse the qualified cEdge policy application-visibility commands."""
+    if parents == ("policy",):
+        if line == "app-visibility":
+            set_once(state.setdefault("app-visibility", {}), "enabled", True)
+            return True
+        if line == "ip visibility features":
+            set_once(state.setdefault("app-visibility", {}), "ip-visibility", {})
+            return True
+    if parents == ("policy", "ip visibility features") and (
+        m := re.fullmatch(r"(cxp|probe-saas) enable", line)
+    ):
+        set_once(
+            state.setdefault("app-visibility", {}).setdefault("ip-visibility", {}),
+            m[1],
+            True,
+        )
+        return True
+    return False
 
 
 def parse_statement(state, stmt):
@@ -138,7 +159,10 @@ def parse_statement(state, stmt):
             return parse_option(tracker, line, PROBE_NUMBERS)
         return True
     if top == "policy":
-        return prefix_object(state, parents, line)
+        if not parents:
+            state["policy-seen"] = True
+            return True
+        return app_visibility(state, parents, line) or prefix_object(state, parents, line)
     if not parents:
         return line == "sdwan"
     if parents == ("sdwan",):
@@ -214,6 +238,8 @@ def data(state):
     wan = {
         key: list(state[key].values()) for key in ("bfd-color", "endpoint-tracker") if key in state
     }
+    if state.get("policy-seen") and not ("prefix-object" in state or "app-visibility" in state):
+        raise ConfigError("Empty cEdge policy fragment")
     if "prefix-object" in state:
         if not state["prefix-object"]:
             raise ConfigError("Expected at least one managed prefix object")
@@ -221,6 +247,11 @@ def data(state):
             {"kind": k, "name": n, "prefix-entry": entries}
             for (k, n), entries in state["prefix-object"].items()
         ]
+    if "app-visibility" in state:
+        visibility = state["app-visibility"]
+        if not visibility:
+            raise ConfigError("Empty application visibility policy")
+        wan["app-visibility"] = visibility
     if "transport" in state:
         wan["transport"] = list(state["transport"].values())
     if "omp" in state:
@@ -232,6 +263,22 @@ def data(state):
 
 
 def validate_wan(wan):
+    if "app-visibility" in wan:
+        visibility = wan["app-visibility"]
+        if not visibility:
+            raise ConfigError("Empty application visibility policy")
+        if visibility.get("enabled") is not True and "enabled" in visibility:
+            raise ConfigError("Application visibility can only be enabled in this profile")
+        if not set(visibility) <= {"enabled", "ip-visibility"}:
+            raise ConfigError("Unsupported application visibility setting")
+        if "ip-visibility" in visibility and not visibility["ip-visibility"]:
+            raise ConfigError("IP visibility needs an enabled feature")
+        if features := visibility.get("ip-visibility"):
+            if any(
+                key not in {"cxp", "probe-saas"} or value is not True
+                for key, value in features.items()
+            ):
+                raise ConfigError("Unsupported IP visibility feature")
     for af in wan.get("omp", {}).get("omp-family", []):
         for protocol in OMP_EXPORTS:
             key = "advertise-" + protocol.replace(" ", "-")
@@ -286,13 +333,24 @@ def toggle(command, enabled):
 
 def lines(wan):
     result = []
+    if wan.get("prefix-object") or wan.get("app-visibility"):
+        result.append("policy")
     if groups := wan.get("prefix-object"):
-        result.extend(["policy", " lists"])
+        result.append(" lists")
         for group in groups:
             result.append(f"  {group['kind']} {group['name']}")
             cmd = "ipv6-prefix" if "ipv6" in group["kind"] else "ip-prefix"
             result.extend("   " + cmd + " " + clause(entry) for entry in group["prefix-entry"])
             result.append("  !")
+    if visibility := wan.get("app-visibility"):
+        if visibility.get("enabled"):
+            result.append(" app-visibility")
+        if features := visibility.get("ip-visibility"):
+            result.append(" ip visibility features")
+            for name in ("cxp", "probe-saas"):
+                if name in features:
+                    result.append(f"  {name} enable")
+    if result:
         result.append("!")
     for row in wan.get("bfd-color", []):
         result.append("bfd color " + row["color"])

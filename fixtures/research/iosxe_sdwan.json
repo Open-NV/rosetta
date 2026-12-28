@@ -964,5 +964,19 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html",
     "assumption": "Cisco IOS XE Catalyst SD-WAN Release 17.x cEdge only. This uses the explicitly documented sdwan tunnel-interface hierarchy on physical GigabitEthernet1 to declare an Ethernet WAN transport TLOC with biz-internet color and IPsec encapsulation. It omits the separate physical underlay IP assignment, which must be configured using the platform-supported VPN 0 interface method. This does not apply to autonomous IOS XE or vEdge. Verify model, VPN 0, transport reachability, and manager compatibility.",
     "native": "sdwan\n interface GigabitEthernet1\n  tunnel-interface\n   color biz-internet\n   encapsulation ipsec\n"
+  },
+  {
+    "id": "iosxe-sdwan-telemetry-saas-visibility",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/cor-saas.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge Cloud OnRamp for SaaS visibility. Cisco documents this exact hierarchy for SaaS telemetry and application visibility. Verify the relevant Cloud OnRamp integration, supported device and release, and manager template handling.",
+    "native": "policy\n app-visibility\n ip visibility features\n  cxp enable\n  probe-saas enable\n"
+  },
+  {
+    "id": "iosxe-sdwan-telemetry-cxp-visibility",
+    "feature": "telemetry",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-policy-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN cEdge qualified `policy ip visibility features` syntax, introduced in IOS XE Catalyst SD-WAN 17.9.1a. CXP feature visibility is modeled as enabled. Verify device release and manager CLI-template handling.",
+    "native": "policy\n ip visibility features\n  cxp enable\n"
   }
 ]
