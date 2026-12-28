@@ -9,7 +9,7 @@ from .native import Statement
 
 PROFILES = {"ios", "iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos"}
 LINK_PROFILES = {"ios", "iosxe_sdwan", "nxos"}
-CFM_PROFILES = {"iosxe", "iosxr"}
+CFM_PROFILES = {"iosxe", "iosxr", "iosxe_sdwan"}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,31}")
 IFACE = re.compile(
     r"(?i)(?:(?:GigabitEthernet|TenGigE|Ethernet|Gi|Te|Eth)"
@@ -75,7 +75,7 @@ def _domain(data: dict, name: str, level: int, mdid: str | None = None) -> dict:
 def _service(domain: dict, name: str, kind: str, vlan: int | None = None) -> dict:
     row = _find(domain.setdefault("service", []), "name", _name(name))
     _put(row, "kind", kind)
-    if kind == "vlan":
+    if kind in {"vlan", "evc-vlan"}:
         if type(vlan) is not int or not 1 <= vlan <= 4094:
             _fail("Invalid CFM VLAN")
         _put(row, "vlan-id", vlan)
@@ -109,6 +109,7 @@ class Projection:
         self._active_domain_header = None
         self._active_service_header = None
         self._cfm_enabled = False
+        self._managed_domains_seen: set[str] = set()
 
     def data(self) -> dict | None:
         if set(self.tree) == {"profile"}:
@@ -177,7 +178,93 @@ class Projection:
                     return True
             return False
 
-        if profile in LINK_PROFILES:
+        # Managed cEdge CFM is a separately qualified CLI-template feature.
+        # Keep its EVC/VLAN service syntax distinct from autonomous IOS XE.
+        if profile == "iosxe_sdwan":
+            if not parents:
+                if line == "ethernet cfm ieee":
+                    _put(self.tree, "cfm-ieee", True)
+                    return True
+                if line == "ethernet cfm global":
+                    _put(self.tree, "cfm-global", True)
+                    self._cfm_enabled = True
+                    return True
+                if m := re.fullmatch(r"ethernet evc (\S+)", line):
+                    name = _name(m[1])
+                    evcs = self.tree.setdefault("cfm-evc", [])
+                    if any(existing.casefold() == name.casefold() for existing in evcs):
+                        _fail("Duplicate CFM EVC")
+                    evcs.append(name)
+                    return True
+                if m := re.fullmatch(r"ethernet cfm domain (\S+) level ([0-7])", line):
+                    domain_name = _name(m[1])
+                    if domain_name.casefold() in self._managed_domains_seen:
+                        _fail("Duplicate managed XE CFM domain")
+                    self._managed_domains_seen.add(domain_name.casefold())
+                    self._active_domain = _domain(self.tree, m[1], int(m[2]))
+                    self._active_domain_header = line
+                    self._active_service = None
+                    self._active_service_header = None
+                    return True
+                if line.startswith(("ethernet cfm", "ethernet evc")):
+                    _fail("Unsupported managed XE CFM command")
+                return False
+            if self._active_domain and parents == (self._active_domain_header,):
+                m = re.fullmatch(r"service (\S+) evc (\S+) vlan ([0-9]+) direction down", line)
+                if m:
+                    service = _service(self._active_domain, m[1], "evc-vlan", int(m[3]))
+                    _put(service, "evc", _name(m[2]))
+                    self._active_service = service
+                    self._active_service_header = line
+                    return True
+            if (
+                self._active_service
+                and parents == (self._active_domain_header, self._active_service_header)
+                and line == "continuity-check"
+            ):
+                _put(self._active_service, "continuity-check", True)
+                return True
+            if (
+                self._active_service
+                and parents == (self._active_domain_header, self._active_service_header)
+                and (m := re.fullmatch(r"continuity-check interval (\S+)", line))
+            ):
+                _interval(self._active_service, m[1], None)
+                return True
+            interface = re.fullmatch(r"interface (\S+)", parents[0]) if parents else None
+            if interface and len(parents) == 1 and line == "ethernet oam mode passive":
+                row = _port(self.tree, interface[1])
+                _put(row, "mode", "passive")
+                return True
+            if interface and len(parents) == 1 and line == "ethernet oam":
+                row = _port(self.tree, interface[1])
+                _put(row, "oam-enabled", True)
+                return True
+            if interface and len(parents) == 1:
+                m = re.fullmatch(r"cfm mep domain (\S+) mpid ([0-9]+) service (\S+)", line)
+                if m:
+                    row = _port(self.tree, interface[1])
+                    _put(row, "managed-cfm-enabled", True)
+                    _put(
+                        row,
+                        "mep",
+                        {"domain": _name(m[1]), "id": _uint(m[2], 1, 8191), "service": _name(m[3])},
+                    )
+                    return True
+            if interface and len(parents) == 2 and parents[1].startswith("cfm mep domain "):
+                if line == "alarm notification all":
+                    row = _port(self.tree, interface[1])
+                    _put(row, "cfm-alarm-all", True)
+                    return True
+                if line.startswith("alarm "):
+                    _fail("Unsupported managed XE CFM alarm setting")
+            if line.startswith(
+                ("ethernet oam", "cfm mep", "alarm notification", "service ", "continuity-check")
+            ):
+                _fail("Unsupported or incorrectly scoped managed XE CFM command")
+            return False
+
+        if profile in LINK_PROFILES and profile != "iosxe_sdwan":
             is_nxos_mode = (
                 profile == "nxos"
                 and len(parents) == 2
@@ -346,6 +433,8 @@ def validate(data: dict) -> None:
     allowed = {"profile", "oam-port"}
     if profile in CFM_PROFILES:
         allowed |= {"cfm-ieee", "cfm-global", "cfm-domain"}
+    if profile == "iosxe_sdwan":
+        allowed |= {"cfm-ieee", "cfm-global", "cfm-domain", "cfm-evc"}
     if profile == "eos":
         allowed.add("lfs-profile")
     if set(data) - allowed:
@@ -364,8 +453,31 @@ def validate(data: dict) -> None:
         names.add(name.casefold())
         if profile in LINK_PROFILES:
             if profile == "iosxe_sdwan":
-                if set(row) != {"name", "mode"}:
-                    _fail("Managed XE Ethernet OAM enablement is implicit")
+                cfm_fields = {"managed-cfm-enabled", "mep", "cfm-alarm-all"}
+                if row.get("mode") != "passive" or row.get("enabled") not in {None, True}:
+                    _fail("Managed XE Ethernet OAM supports passive mode only")
+                if "oam-enabled" in row and row["oam-enabled"] is not True:
+                    _fail("Invalid managed XE Ethernet OAM enablement")
+                if cfm_fields & set(row):
+                    if not re.fullmatch(r"GigabitEthernet[0-9]+(?:/[0-9]+){0,3}", name):
+                        _fail("Managed CFM requires a qualified GigabitEthernet interface")
+                    if set(row) - cfm_fields - {"name", "mode", "oam-enabled"}:
+                        _fail("Unexpected managed CFM port setting")
+                    if not {"managed-cfm-enabled", "mep", "cfm-alarm-all"} <= set(row):
+                        _fail("Managed XE CFM interface requires a MEP and all-defect alarm")
+                    if row["managed-cfm-enabled"] is not True or row["cfm-alarm-all"] is not True:
+                        _fail("Invalid managed XE CFM interface flags")
+                    mep = row["mep"]
+                    if not isinstance(mep, dict) or set(mep) != {"domain", "service", "id"}:
+                        _fail("Invalid managed XE CFM MEP")
+                    _name(mep["domain"])
+                    _name(mep["service"])
+                    if type(mep["id"]) is not int or not 1 <= mep["id"] <= 8191:
+                        _fail("Invalid managed XE MEP identifier")
+                elif set(row) != {"name", "mode"}:
+                    _fail("Invalid managed XE Ethernet OAM interface")
+                if "enabled" in row:
+                    _fail("Managed XE Ethernet OAM enablement must be true")
             elif set(row) - {"name", "enabled", "mode"} or row.get("enabled") is not True:
                 _fail("Invalid Ethernet Link OAM interface")
             if profile == "ios" and row.get("mode") not in {"active", "passive"}:
@@ -392,7 +504,12 @@ def validate(data: dict) -> None:
             _name(row["profile-ref"])
 
     domains = data.get("cfm-domain", [])
-    if profile in CFM_PROFILES:
+    has_cfm = bool(
+        domains
+        or any("mep" in port for port in ports)
+        or any(key in data for key in {"cfm-ieee", "cfm-global", "cfm-evc"})
+    )
+    if profile in CFM_PROFILES and (profile != "iosxe_sdwan" or has_cfm):
         if not isinstance(domains, list) or not domains:
             _fail("CFM profile requires at least one domain")
         domain_names = set()
@@ -414,6 +531,8 @@ def validate(data: dict) -> None:
             if profile == "iosxr" and "id-string" not in domain:
                 _fail("IOS XR CFM domain identifier is required")
             if "id-string" in domain:
+                if profile != "iosxr":
+                    _fail("Unsupported CFM domain identifier")
                 _name(domain["id-string"])
             services = domain.get("service")
             if not isinstance(services, list) or not services:
@@ -422,8 +541,23 @@ def validate(data: dict) -> None:
             for service in services:
                 if not isinstance(service, dict):
                     _fail()
+                if profile == "iosxe_sdwan" and set(service) != {
+                    "name",
+                    "kind",
+                    "vlan-id",
+                    "interval",
+                    "evc",
+                    "continuity-check",
+                }:
+                    _fail("Invalid managed CFM service fields")
+                if profile != "iosxe_sdwan" and {"evc", "continuity-check"} & set(service):
+                    _fail("Unsupported CFM service fields")
                 keys = {"name", "kind", "vlan-id", "interval", "loss-threshold"}
-                if set(service) - keys or not {"name", "kind", "interval"} <= set(service):
+                if set(service) - keys - {"evc", "continuity-check"} or not {
+                    "name",
+                    "kind",
+                    "interval",
+                } <= set(service):
                     _fail("Invalid CFM service fields")
                 service_name = _name(service["name"])
                 if service_name.casefold() in service_names:
@@ -437,6 +571,18 @@ def validate(data: dict) -> None:
                         or not 1 <= service["vlan-id"] <= 4094
                     ):
                         _fail("Invalid IOS XE CFM VLAN service")
+                elif kind == "evc-vlan":
+                    if (
+                        profile != "iosxe_sdwan"
+                        or type(service.get("vlan-id")) is not int
+                        or not 1 <= service["vlan-id"] <= 4094
+                        or "evc" not in service
+                        or service.get("continuity-check") is not True
+                    ):
+                        _fail("Invalid managed XE CFM EVC/VLAN service")
+                    _name(service["evc"])
+                    if service["evc"] not in data.get("cfm-evc", []):
+                        _fail("Managed XE CFM service references an unknown EVC")
                 elif kind == "down-meps":
                     if profile != "iosxr" or "vlan-id" in service:
                         _fail("Invalid IOS XR CFM service kind")
@@ -449,18 +595,33 @@ def validate(data: dict) -> None:
                     or not 2 <= service["loss-threshold"] <= 255
                 ):
                     _fail("Invalid CFM loss threshold")
-        if profile == "iosxe" and (
+        if profile in {"iosxe", "iosxe_sdwan"} and (
             data.get("cfm-ieee") is not True or data.get("cfm-global") is not True
         ):
             _fail("IOS XE CFM requires IEEE and global activation")
-        if profile == "iosxr":
+        if profile in {"iosxr", "iosxe_sdwan"}:
+            endpoints = set()
             for port in ports:
+                if "mep" not in port:
+                    if profile == "iosxe_sdwan":
+                        continue
+                    _fail("IOS XR CFM interface requires a MEP")
                 mep = port["mep"]
+                endpoint = (mep["domain"], mep["service"], mep["id"])
+                if endpoint in endpoints:
+                    _fail("Duplicate MEP identifier within the service")
+                endpoints.add(endpoint)
                 domain = next((d for d in domains if d["name"] == mep["domain"]), None)
                 if domain is None or not any(
                     s["name"] == mep["service"] for s in domain["service"]
                 ):
-                    _fail("IOS XR MEP references an unknown CFM service")
+                    _fail("CFM MEP references an unknown CFM service")
+        if profile == "iosxe_sdwan":
+            if not isinstance(data.get("cfm-evc", []), list):
+                _fail("Invalid managed XE CFM EVC list")
+            evc_names = [_name(value) for value in data.get("cfm-evc", [])]
+            if len({name.casefold() for name in evc_names}) != len(evc_names):
+                _fail("Duplicate managed XE CFM EVC")
     elif domains or any(key in data for key in {"cfm-ieee", "cfm-global"}):
         _fail("CFM settings require a supported CFM profile")
 
@@ -526,16 +687,27 @@ def render(profile: str, data: dict) -> str:
                     " exit",
                 ]
             )
-    elif profile == "iosxe":
+    elif profile in {"iosxe", "iosxe_sdwan"}:
         if data.get("cfm-ieee"):
             output.append("ethernet cfm ieee")
         if data.get("cfm-global"):
             output.append("ethernet cfm global")
-        for domain in data["cfm-domain"]:
+        if profile == "iosxe_sdwan":
+            for evc in data.get("cfm-evc", []):
+                output.append(f"ethernet evc {evc}")
+        for domain in data.get("cfm-domain", []):
             output.append(f"ethernet cfm domain {domain['name']} level {domain['level']}")
             for service in domain["service"]:
-                output.append(f" service {service['name']} vlan {service['vlan-id']}")
-                output.append(f"  continuity-check interval {service['interval']}")
+                if service["kind"] == "evc-vlan":
+                    output.append(
+                        f" service {service['name']} evc {service['evc']} vlan {service['vlan-id']} direction down"
+                    )
+                    if service.get("continuity-check"):
+                        output.append("  continuity-check")
+                    output.append(f"  continuity-check interval {service['interval']}")
+                else:
+                    output.append(f" service {service['name']} vlan {service['vlan-id']}")
+                    output.append(f"  continuity-check interval {service['interval']}")
     elif profile == "iosxr":
         output.append("ethernet cfm")
         for domain in data["cfm-domain"]:
@@ -566,7 +738,17 @@ def interface_lines(profile: str, name: str, data: dict) -> list[str]:
             if profile == "nxos":
                 return ["ethernet oam", f" mode {port['mode']}"]
             if profile == "iosxe_sdwan":
-                return [f"ethernet oam mode {port['mode']}"]
+                lines = [f"ethernet oam mode {port['mode']}"]
+                if port.get("oam-enabled"):
+                    lines.append("ethernet oam")
+                if "mep" in port:
+                    mep = port["mep"]
+                    lines.append(
+                        f"cfm mep domain {mep['domain']} mpid {mep['id']} service {mep['service']}"
+                    )
+                    if port.get("cfm-alarm-all"):
+                        lines.append(" alarm notification all")
+                return lines
             if profile == "eos":
                 return [f"monitor ethernet oam profile {port['profile-ref']}"]
             if profile == "iosxr":

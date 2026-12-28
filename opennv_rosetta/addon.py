@@ -14,6 +14,8 @@ EDGE = "iosxe_sdwan"
 # emits separators after some global commands, so replacing every ! is unsafe.
 ROOT_MODES = (
     r"system",
+    r"l2vpn sdwan instance [0-9]+ (point-to-point|multipoint)",
+    r"bridge-domain [0-9]+",
     r"voice class codec [0-9]+",
     r"dial-peer voice [0-9]+ voip",
     r"interface \S+",
@@ -51,6 +53,10 @@ def _opening(parents, line):
         if line not in {"cdp run", "no cdp run"} and not line.startswith(GLOBAL_LEAVES):
             raise ConfigError("Unsupported top-level CLI add-on command")
     elif len(parents) == 1:
+        if parents[0].startswith("interface ") and re.fullmatch(
+            r"service instance [0-9]+ ethernet", line
+        ):
+            return "exit"
         if parents[0].startswith(("router bgp ", "vrf definition ")) and line.startswith(
             "address-family "
         ):

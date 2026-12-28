@@ -16,3 +16,17 @@ VyOS forwarding includes listener addresses, allowed client prefixes, upstream n
 This is configuration syntax validation. It does not test DNS resolution, packet reachability, service ACLs, local listener ownership, or target-release behavior.
 
 [VyOS rolling guest evidence](../fixtures/captures/vyos/edge-services/) confirms a committed listener, client prefix and upstream alongside OSPF settings. The isolated guest has no path to the upstream server. An exact readback still requires a review of DNS listeners and allowed client networks.
+
+## Isolated VyOS forwarding trial
+
+The [separate DNS probe](../lab/vyos/dns_probe/) used a local Ethernet
+bridge with a guest-only client and a fixed upstream server. In
+[trial 1](../fixtures/captures/vyos/dns-probe/trial-1/) VyOS rolling
+2026.12.24-0014 committed all five settings. It returned the client
+prefix before the listener, preserving the same typed model. Two allowed
+UDP A requests received the synthetic answer. A request from outside the
+permitted prefix between them did not reach the upstream.
+
+The archived projection deliberately omits boot configuration, so offline
+review still flags the pre-existing eth0 member. A real deployment also
+needs review of the listener, allowed networks, routing and bridge topology.

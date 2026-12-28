@@ -105,7 +105,7 @@ Example links open the first case in each group. Vector includes independent exp
 | SVI and IRB | V | — | [Path](../schema/search.md#match-vyos-svi-and-irb) | [Vector 6](../../fixtures/typed/vyos.json#L2737) · [Strict 1](../../fixtures/research/vyos.json#L773) | Autostate, bridge virtual interface, VLAN interface, anycast and VRF |
 | VTP and DTP | - | — | — | — | Version, domain, pruning, server/client/transparent and negotiation |
 | Private VLAN | P | [caveat 430](#source-430) · [local-readback 446](#source-446) | — | [Strict 2](../../fixtures/research/vyos.json#L1396) | Isolated, community, promiscuous, associations and trunk mapping |
-| Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) | — | [Vector 2](../../fixtures/typed/vyos.json#L2683) · [Strict 3](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
+| Bridging and FDB | V | [local-readback 529](#source-529) · [local-readback 582](#source-582) · [local-readback 620](#source-620) | — | [Vector 2](../../fixtures/typed/vyos.json#L2683) · [Strict 3](../../fixtures/research/vyos.json#L24) | Bridge groups, STP domains, aging, static MAC and unknown unicast |
 | STP | V | — | [Path](../schema/search.md#match-vyos-stp) | [Vector 12](../../fixtures/typed/vyos.json#L2365) · [Strict 2](../../fixtures/research/vyos.json#L1018) | Root priority, cost, IEEE STP, RSTP, MST regions, PVST and rapid PVST |
 | STP edge protection | P | — | [Path](../schema/search.md#match-vyos-stp-edge-protection) | [Vector 2](../../fixtures/typed/vyos.json#L2629) · [Strict 1](../../fixtures/research/vyos.json#L759) | PortFast/edge, BPDU guard/filter, root/loop guard and recovery |
 | Storm control | ? | — | — | — | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
@@ -134,7 +134,7 @@ Example links open the first case in each group. Vector includes independent exp
 | DHCP server | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) · [local-control-plane 583](#source-583) | [Path](../schema/search.md#match-vyos-dhcp-server) | [Vector 1](../../fixtures/typed/vyos.json#L2005) · [Strict 6](../../fixtures/research/vyos.json#L80) | Pools, exclusions, leases, relay classes, reservations, options and conflicts |
 | DHCP relay | V | — | [Path](../schema/search.md#match-vyos-dhcp-relay) | [Vector 1](../../fixtures/typed/vyos.json#L1795) · [Inspect 1](../../fixtures/research/vyos.json#L143) | Multiple helpers, VRF select, giaddr, Option 82 and source address |
 | DHCPv6 | V | — | [Path](../schema/search.md#match-vyos-dhcpv6) | [Strict 3](../../fixtures/research/vyos.json#L150) | Stateful/stateless server, relay, prefix delegation, IAID and DUID |
-| DNS proxy and forwarding | V | [local-readback 615](#source-615) | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Strict 2](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
+| DNS proxy and forwarding | V | [local-readback 615](#source-615) · [local-readback 620](#source-620) · [local-control-plane 621](#source-621) | [Path](../schema/search.md#match-vyos-dns-proxy-and-forwarding) | [Strict 2](../../fixtures/research/vyos.json#L157) | Listen addresses, conditional forwarding, cache and static mappings |
 | FHRP HSRP | - | — | — | — | v1/v2, group ID, authentication, preempt, timers, virtual MAC and tracking |
 | FHRP VRRP | V | [local-readback 210](#source-210) | [Path](../schema/search.md#match-vyos-fhrp-vrrp) | [Vector 2](../../fixtures/typed/vyos.json#L945) · [Strict 3](../../fixtures/research/vyos.json#L122) | v2/v3, VRID, owner, sync group, authentication and preemption |
 | FHRP GLBP | - | — | — | — | Weighting, forwarder preempt, load balancing, timers and tracking |
@@ -698,3 +698,15 @@ Three replies before peer eth1 went down, zero while down and three after restor
 **local-readback** · [2026.12.24-0014-rolling edge services](../../fixtures/captures/vyos/edge-services/provenance.json)
 
 Nine selected statements matched after commit, including OSPF area 0, explicit cost and timers, a local DNS listener, restricted clients and a synthetic upstream. No peer adjacency or DNS response was tested.
+
+### Source 620
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 DNS trial 1](../../fixtures/captures/vyos/dns-probe/trial-1/running-readback.set)
+
+A guest Ethernet bridge, address and three forwarding settings matched after commit in observed order. No dynamic FDB behavior was checked.
+
+### Source 621
+
+**local-control-plane** · [VyOS rolling 2026.12.24-0014 DNS trial 1](../../fixtures/captures/vyos/dns-probe/trial-1/trial.json)
+
+Two allowed UDP A queries reached a guest-only upstream and returned the synthetic answer. The out-of-prefix query between them never reached the upstream. No public resolution, DNSSEC or external traffic.

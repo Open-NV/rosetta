@@ -43,12 +43,15 @@ def main() -> int:
         "edge-services",
         "dhcp-rpki",
         "dhcp-lease",
+        "dns-probe",
         "rip",
         "rip-tagged",
     } or len(sys.argv) not in {5, 6}:
         raise SystemExit("Unsupported VyOS lab phase")
     guest_probe = (
-        phase
+        "dns_probe"
+        if phase == "dns-probe"
+        else phase
         if phase
         in {"macsec", "nat44", "gre", "vxlan", "failover", "dhcp-lease", "rip", "rip-tagged"}
         else None

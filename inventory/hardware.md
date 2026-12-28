@@ -762,6 +762,54 @@ This fragment defines a point-to-point instance. Remote endpoints, local bridges
 
 **Verification required**  Verify instance mode in the Manager preview and compare VC identifiers before forwarding any lab frames.
 
+### iosxe-sdwan-l2vpn-forward
+
+**L2VPN** · Managed Catalyst IOS XE 17.18.1a, multipoint overlay · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-l2vpn-sdwan-commands.html)
+
+The forward action concerns DTP and VTP packets inside this service. Local trunk and VLAN negotiation are outside this fragment.
+
+**Verification required**  Check Manager preview, bridge-domain and circuit membership, then observe local and remote packet handling on isolated Ethernet endpoints.
+
+### iosxe-sdwan-l2vpn-peer
+
+**L2VPN** · Managed Catalyst IOS XE 17.18.1a, point-to-point overlay · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-l2vpn-sdwan-commands.html)
+
+The peer action concerns DTP and VTP packets inside this service. Local trunk and VLAN negotiation are outside this fragment.
+
+**Verification required**  Check Manager preview, bridge-domain and circuit membership, then observe local and remote packet handling on isolated Ethernet endpoints.
+
+### iosxe-sdwan-l2vpn-point-to-point-single-homing
+
+**L2VPN** · Controller-managed IOS XE 17.16.1a, point-to-point single-homing with one Ethernet attachment · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/layer2-vpn.html)
+
+This fragment binds a tagged local service to a circuit. VLAN provisioning, site topology and the remote configuration are external. For dual homing the second router is omitted.
+
+**Verification required**  Inspect Manager preview. Verify site roles, VLAN and peer VC agreement, then test tagged traffic, isolation and any standby transition.
+
+### iosxe-sdwan-l2vpn-point-to-point-dual-homing
+
+**L2VPN** · Controller-managed IOS XE 17.16.1a, point-to-point dual-homing with one Ethernet attachment · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/layer2-vpn.html)
+
+This fragment binds a tagged local service to a circuit. VLAN provisioning, site topology and the remote configuration are external. For dual homing the second router is omitted.
+
+**Verification required**  Inspect Manager preview. Verify site roles, VLAN and peer VC agreement, then test tagged traffic, isolation and any standby transition.
+
+### iosxe-sdwan-l2vpn-multipoint-single-homing
+
+**L2VPN** · Controller-managed IOS XE 17.16.1a, multipoint single-homing with one Ethernet attachment · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/layer2-vpn.html)
+
+This fragment binds a tagged local service to a circuit. VLAN provisioning, site topology and the remote configuration are external. For dual homing the second router is omitted.
+
+**Verification required**  Inspect Manager preview. Verify site roles, VLAN and peer VC agreement, then test tagged traffic, isolation and any standby transition.
+
+### iosxe-sdwan-l2vpn-multipoint-dual-homing
+
+**L2VPN** · Controller-managed IOS XE 17.16.1a, multipoint dual-homing with one Ethernet attachment · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/layer2-vpn.html)
+
+This fragment binds a tagged local service to a circuit. VLAN provisioning, site topology and the remote configuration are external. For dual homing the second router is omitted.
+
+**Verification required**  Inspect Manager preview. Verify site roles, VLAN and peer VC agreement, then test tagged traffic, isolation and any standby transition.
+
 ### iosxe-sdwan-voice-outbound
 
 **Voice and SIP** · Managed Catalyst IOS XE 17.2.1v qualification, VoIP dial peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-voice-commands.html)
@@ -1057,6 +1105,22 @@ Assume the qualified numeric argument is milliwatts. Confirm that the approved t
 Disable power only on a disconnected, isolated test port. This can interrupt a production endpoint.
 
 **Verification required**  Verify power capability, allocated budget and the approved Manager preview before attachment. Compare running and saved configuration, port power state, negotiated class and measured draw. Restore the initial settings and verify link and load recovery.
+
+### iosxe-sdwan-c8200-cfm-down-mep-evc-vlan
+
+**Ethernet OAM** · Cisco Catalyst C8200L cEdge GigabitEthernet, IOS XE Catalyst SD-WAN 17.4.1a or later with a compatible Cisco SD-WAN Manager CLI template. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/ethernet-cfm-support-cedge.html)
+
+Cisco documents cEdge CFM from IOS XE Catalyst SD-WAN 17.4.1a and vManage 20.4.1. This synthetic CFM domain uses a down MEP and an EVC plus VLAN maintenance association. Confirm the selected C8200L GigabitEthernet port, EVC, VLAN, CLI-template acceptance, and matching remote endpoint for the target release. The MPID is in Cisco's documented 1–8191 range.
+
+**Verification required**  Inspect the Manager CLI template preview and the device configuration for the IEEE/global CFM activation, domain, EVC/VLAN down service, continuity-check interval, passive Ethernet OAM, local MEP, and alarm notification. Confirm discovery and continuity with a separately configured matching remote MEP.
+
+### iosxe-sdwan-c8200-cfm-down-mep-second-service
+
+**Ethernet OAM** · Cisco Catalyst cEdge GigabitEthernet under IOS XE Catalyst SD-WAN 17.4.1a or later and Cisco SD-WAN Manager 20.4.1 or later. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-cfm-commands.html)
+
+This uses the cEdge-qualified `service ... evc ... vlan ... direction down` and `alarm notification all` forms from IOS XE Catalyst SD-WAN 17.4.1a. Domain and service values are synthetic. Confirm the EVC/VLAN and local/remote MEP plan before applying a Manager CLI template.
+
+**Verification required**  Check the rendered Manager CLI template and running configuration. Verify the down MEP uses the intended service and VLAN, then validate remote MEP discovery and CFM alarms against a lab endpoint.
 
 ## [nxos](../fixtures/hardware/nxos.json)
 

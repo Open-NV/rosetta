@@ -118,6 +118,6 @@ def test_runner_wires_only_isolated_one_cpu_dhcp_lease_phase():
     assert '"--network",\n            "none"' in launcher
     assert '"--cpus",\n            "1"' in launcher
     assert '"--memory-swap",\n            "3g"' in launcher
-    assert 'phase eq "dhcp-lease" ? 1 : 2' in expect
+    assert "phase in {dhcp-lease dns-probe} ? 1 : 2" in expect
     assert "ROSETTA_DHCP status=PASS" in expect
     assert "-netdev user" not in expect and "hostfwd" not in expect

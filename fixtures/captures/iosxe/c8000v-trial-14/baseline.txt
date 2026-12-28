@@ -1,0 +1,29 @@
+Synthetic CLI input confirmed by IOS XE prompts:
+configure terminal
+hostname ROSETTA-C8000V
+interface GigabitEthernet2
+description LAB-DHCP-SERVER-LAN
+ip address 198.51.100.1 255.255.255.0
+no shutdown
+exit
+ip dhcp excluded-address 198.51.100.1 198.51.100.20
+ip dhcp pool LAB-CLIENTS
+network 198.51.100.0 255.255.255.0
+default-router 198.51.100.1
+dns-server 192.0.2.53 192.0.2.54
+option 150 ip 192.0.2.60
+lease 0 8
+exit
+end
+terminal length 0
+Allowlisted DHCP baseline lines matched:
+ip dhcp excluded-address 198.51.100.1 198.51.100.20
+ip dhcp pool LAB-CLIENTS
+ network 198.51.100.0 255.255.255.0
+ default-router 198.51.100.1
+ dns-server 192.0.2.53 192.0.2.54
+ option 150 ip 192.0.2.60
+ lease 0 8
+interface GigabitEthernet2
+ description LAB-DHCP-SERVER-LAN
+ ip address 198.51.100.1 255.255.255.0

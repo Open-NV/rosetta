@@ -17,6 +17,7 @@ from .macsec_pair import check_macsec_pair
 from .manager import audit_preview
 from .native import decode_json
 from .peer_check import check_pair
+from .sdwan_pair import check_sdwan_pair
 from .sonic_frr import check_ospf_template
 from .vpn_pair import EXPECTATIONS, check_vpn_pair
 from .vpn_pair import SUPPORTED_PROFILES as VPN_PROFILES
@@ -69,6 +70,13 @@ def main():
     macsec.add_argument("input", type=Path, metavar="left")
     macsec.add_argument("peer_platform", choices=sorted(MACSEC_PROFILES))
     macsec.add_argument("peer", type=Path, metavar="right")
+    sdwan_pair = commands.add_parser(
+        "check-sdwan-pair", help="Compare two single-homed managed IOS XE Ethernet L2VPN endpoints"
+    )
+    sdwan_pair.add_argument("input", type=Path, metavar="left")
+    sdwan_pair.add_argument("peer", type=Path, metavar="right")
+    sdwan_pair.add_argument("--left-site", type=int, required=True)
+    sdwan_pair.add_argument("--right-site", type=int, required=True)
     ethernet = commands.add_parser(
         "check-ethernet-pair", help="Compare explicit Ethernet link settings between two endpoints"
     )
@@ -126,12 +134,15 @@ def main():
         if args.action in {
             "check-pair",
             "check-macsec-pair",
+            "check-sdwan-pair",
             "check-ethernet-pair",
             "check-vpn-pair",
         }:
             peer = args.peer.read_bytes().decode()
             if args.action == "check-pair":
                 result = check_pair(args.platform, text, peer)
+            elif args.action == "check-sdwan-pair":
+                result = check_sdwan_pair(text, peer, args.left_site, args.right_site)
             elif args.action == "check-vpn-pair":
                 result = check_vpn_pair(
                     args.platform,
@@ -201,6 +212,7 @@ def main():
             "check-pair",
             "check-extranet",
             "check-macsec-pair",
+            "check-sdwan-pair",
             "check-vpn-pair",
             "check-ethernet-pair",
             "check-fleet",

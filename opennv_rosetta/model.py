@@ -617,6 +617,8 @@ KEYS = {
     "line": ("name",),
     "remote-console-port": ("name",),
     "session": ("name",),
+    "sdwan-bridge": ("domain-id",),
+    "sdwan-l2vpn-instance": ("id",),
     "mirror-session": ("id",),
     "mirror-source": ("sequence",),
     "port-mirror": ("interface", "direction"),

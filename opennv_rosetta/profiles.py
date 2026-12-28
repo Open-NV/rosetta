@@ -28,6 +28,7 @@ from . import (
     qos,
     rip,
     rpki,
+    sdwan_l2vpn,
     sflow,
     snmp_notifications,
     sonic_access,
@@ -55,6 +56,7 @@ from .model import ConfigError
 FEATURES = {
     "trust-profiles": trust_profiles,
     "mirroring": mirroring,
+    "sdwan-l2vpn": sdwan_l2vpn,
     "rpki": rpki,
     "cisco-dhcp": cisco_dhcp,
     "dhcp-scopes": dhcp_scopes,
@@ -126,6 +128,10 @@ def validate(device):
                     raise ConfigError("EOS CPU mirror sessions belong to the chassis profile")
             if key == "sonic-redistribution":
                 sonic_redistribution.validate_ownership(device)
+            if key == "sdwan-l2vpn":
+                sdwan_l2vpn.validate(data := device[key])
+                sdwan_l2vpn.validate_device(data, device.get("interfaces", {}).get("interface", []))
+                continue
             if key == "private-vlan":
                 private_vlan.validate_device(device[key], device)
             if key == "pfc":
@@ -141,6 +147,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "sdwan-l2vpn",
     "private-vlan",
     "pfc",
     "cisco-ptp",
@@ -173,6 +180,9 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key == "sdwan-l2vpn":
+            native += module.render_bridges(profile, data)
+            continue
         if key in EMBEDDED and profile != "vyos":
             # CLI policy definitions are emitted after the ACL, before the binding.
             continue

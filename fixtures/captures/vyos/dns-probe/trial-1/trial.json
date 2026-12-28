@@ -1,0 +1,38 @@
+{
+  "accepted_synthetic_queries_forwarded_and_answered": true,
+  "candidate_sha256": "a85a4da2fb454a102885e7059087ae5d3ee290af60b06124f973e8fcfb86fd5e",
+  "case_id": "vyos-dns-forwarding-allow-from-guest-veth",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "dns_listener_and_forwarding_commit_readback": true,
+  "external_dns_or_host_network_used": false,
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "observed_utc": "2026-12-28T07:12:24.348073+00:00",
+  "out_of_prefix_query_not_forwarded_to_stub": true,
+  "physical_network_behavior_asserted": false,
+  "probe_sha256": "514ea0d13aff28f4d9899f6f4358b7a12aab940588198571ba7e4b9a9f36bd83",
+  "public_dns_resolution_asserted": false,
+  "readback_order": [
+    1,
+    2,
+    4,
+    3,
+    5
+  ],
+  "reason": null,
+  "schema": "opennv-vyos-dns-forwarding-probe/v1",
+  "status": "pass",
+  "topology": "one VyOS guest with one guest-only Ethernet link to a Linux namespace containing a DNS client and fixed-response stub"
+}

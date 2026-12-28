@@ -204,3 +204,103 @@ def test_incomplete_link_context_rejected(profile, source):
 
     with pytest.raises(ConfigError):
         parse(profile, source)
+
+
+MANAGED_CFM = """ethernet cfm ieee
+ethernet cfm global
+ethernet evc LAB-EVC
+ethernet cfm domain LAB level 3
+ service LAB-MA evc LAB-EVC vlan 112 direction down
+  continuity-check
+  continuity-check interval 10s
+interface GigabitEthernet0/1
+ ethernet oam mode passive
+ ethernet oam
+ cfm mep domain LAB mpid 101 service LAB-MA
+  alarm notification all
+"""
+
+
+def test_managed_cfm_domain_evc_mep_alarm_roundtrip():
+    from opennv_rosetta import parse, translate
+
+    data = parse("iosxe_sdwan", MANAGED_CFM)
+    from opennv_rosetta import ROOT
+
+    oam = data[ROOT]["ethernet-oam"]
+    assert oam["cfm-domain"][0]["service"][0] == {
+        "name": "LAB-MA",
+        "kind": "evc-vlan",
+        "vlan-id": 112,
+        "evc": "LAB-EVC",
+        "continuity-check": True,
+        "interval": "10s",
+    }
+    assert oam["oam-port"][0]["mep"] == {"domain": "LAB", "id": 101, "service": "LAB-MA"}
+    assert oam["oam-port"][0]["cfm-alarm-all"] is True
+    assert parse("iosxe_sdwan", translate("iosxe_sdwan", data)) == data
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        MANAGED_CFM.replace("ethernet evc LAB-EVC\n", ""),
+        MANAGED_CFM.replace(
+            "cfm mep domain LAB mpid 101 service LAB-MA", "cfm mep domain LAB mpid 0 service LAB-MA"
+        ),
+        MANAGED_CFM.replace("alarm notification all", "alarm notification remote"),
+        MANAGED_CFM.replace("  alarm notification all", "alarm notification all"),
+        MANAGED_CFM.replace("  continuity-check\n", " continuity-check\n"),
+        MANAGED_CFM.replace(
+            "interface GigabitEthernet0/1\n ethernet oam mode passive",
+            "interface GigabitEthernet0/1\n description LAB\n  ethernet oam mode passive",
+        ),
+        MANAGED_CFM.replace("service LAB-MA evc LAB-EVC", "service LAB-MA evc OTHER-EVC"),
+        MANAGED_CFM.replace("cfm mep domain LAB", "cfm mep domain UNKNOWN"),
+        MANAGED_CFM.replace(
+            "service LAB-MA evc LAB-EVC", "service LAB-MA evc LAB-EVC\n service LAB-MA evc LAB-EVC"
+        ),
+        MANAGED_CFM.replace(
+            "ethernet evc LAB-EVC\n", "ethernet evc LAB-EVC\nethernet evc LAB-EVC\n"
+        ),
+        MANAGED_CFM.replace(
+            "ethernet evc LAB-EVC\n", "ethernet evc LAB-EVC\nethernet evc lab-evc\n"
+        ),
+        MANAGED_CFM.replace(
+            "ethernet cfm domain LAB level 3",
+            "ethernet cfm domain LAB level 3\nethernet cfm domain LAB level 3",
+        ),
+        MANAGED_CFM + "interface GigabitEthernet0/1\n cfm mep domain LAB mpid 102 service LAB-MA\n",
+    ],
+)
+def test_managed_cfm_rejects_missing_references_bad_alarm_parent_or_duplicates(native):
+    from opennv_rosetta import parse
+
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)
+
+
+def test_managed_cfm_rejects_cfm_commands_outside_interface_or_domain():
+    from opennv_rosetta import parse
+
+    for native in (
+        "cfm mep domain LAB mpid 101 service LAB-MA\n",
+        "ethernet cfm global\n service LAB-MA evc LAB-EVC vlan 112 direction down\n",
+    ):
+        with pytest.raises(ConfigError):
+            parse("iosxe_sdwan", native)
+
+
+@pytest.mark.parametrize(
+    "native",
+    [
+        "interface " + MANAGED_CFM.split("interface ")[1],
+        MANAGED_CFM.replace("GigabitEthernet0/1", "TenGigE0/1"),
+        MANAGED_CFM + "interface " + MANAGED_CFM.split("interface ")[1].replace("0/1", "0/2"),
+    ],
+)
+def test_managed_mep_requires_qualified_port_service_and_distinct_id(native):
+    from opennv_rosetta import parse
+
+    with pytest.raises(ConfigError):
+        parse("iosxe_sdwan", native)

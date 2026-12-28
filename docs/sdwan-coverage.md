@@ -48,3 +48,34 @@ The inventory groups onboarding under zero-touch provisioning. The controller-ma
 ## Packet capture
 
 Cisco lists [embedded packet capture commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html) as privileged EXEC operations. The [read-only example](../fixtures/operations/iosxe_sdwan.json) checks existing state. A capture definition is operational and should stay out of Manager template rendering. Interface and direction, match criteria, authorized scope, bounded retention and removal all need separate verification. The existence of a capture command does not establish persistent SPAN support on a given router.
+
+## Ethernet L2VPN
+
+The [qualified L2VPN commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-l2vpn-sdwan-commands.html) and the
+[17.x configuration guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/layer2-vpn.html) describe CLI templates
+and CLI add-ons. The `sdwan-l2vpn` subtree records the service mode, optional
+control-packet action and any complete local bridge attachments.
+The [fixtures](../fixtures/hardware/iosxe_sdwan.json) are synthetic. The
+[regression cases](../tests/opennv/test_sdwan_l2vpn.py) use both native
+running configuration and balanced CLI add-on modes.
+
+| Scope | Offline checks | Required lab evidence |
+| --- | --- | --- |
+| 17.16.1a instance IDs | 1–511 or 513–65527, distinct instances | Manager accepts the ID and mode on both edges |
+| Packet treatment from 17.18.1a | Point-to-point accepts `peer`, multipoint accepts `forward`. Omission leaves defaults unspecified. | Verify the protocol-specific packet path on both Ethernet handoffs |
+| Bridge membership | A single tagged Ethernet service on a GigabitEthernet port or matching SVI and one overlay circuit. Domain, attachment, VLAN on that port and virtual circuit keys must be unambiguous. | Check port capabilities, VLAN provisioning, MTU and isolation |
+| Site and redundancy | Point-to-point fixtures require the example form `remote-site`. Multipoint omits it. Single and dual homing are distinct. | Match instance and circuit IDs across peers. Verify topology restrictions, site IDs and active/standby transition on real endpoints |
+
+For bridge members, the command synopsis and the configuration examples
+spell the remote-site keyword differently. Rosetta accepts the spelling in
+the full device examples. The model currently limits service instance IDs
+to positive 16-bit integers, one tagged encapsulation per attachment and one
+control statement per instance. These are parser bounds. Verify release
+and device limits during Manager preview. Treat VTP and DTP packet handling
+as an overlay setting. Local VLAN distribution and trunk negotiation remain
+unqualified. No Manager transaction or forwarding test ran for these cases.
+
+Use the [paired site example](examples/sdwan-pair/) to compare two single-homed
+endpoints with `rosetta check-sdwan-pair`. The check takes independently
+supplied site IDs and compares remote references, service sets, control
+packets and VLAN tags without disclosing the site or service values.

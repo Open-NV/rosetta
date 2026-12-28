@@ -156,6 +156,8 @@ def _check(profile, text, implicit_vrfs):
             issues.add("management-api-exposure-review-required")
         if trust.get("nxapi", {}).get("certificate") == "sudi":
             issues.add("nxapi-sudi-certificate-replacement-review-required")
+    if "sdwan-l2vpn" in device:
+        issues.add("sdwan-l2vpn-manager-bridge-and-peer-review-required")
     if "rpki" in device or origin_maps(device):
         issues.add("rpki-cache-reachability-and-origin-policy-review-required")
     if device.keys() & {"cisco-dhcp", "dhcp-scopes"}:

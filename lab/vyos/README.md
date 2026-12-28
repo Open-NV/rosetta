@@ -120,3 +120,8 @@ covers a separate, externally controlled VXLAN device.
 `./lab/vyos/run.sh edge-services` runs the bounded, offline VyOS configuration phase for one Ethernet interface. The fixed candidate configures a local synthetic IPv4 address, OSPFv2 area 0 network and interface timers/cost, and DNS forwarding restricted to a documentation-prefix client range with a synthetic upstream. The listener uses the configured local address. The runner validates every candidate path and typed round trip before starting the signed live ISO.
 
 The capture sanitizer requires all nine candidate statements in the committed readback, verifies the initial interface identity, rejects additional protocol or DNS rows, and removes the private console transcript on success. This phase checks configuration acceptance and readback. It makes no claim about OSPF adjacency or DNS resolution.
+
+The [DNS forwarding probe](dns_probe/) exercises an isolated responder,
+a permitted source before and after an out-of-prefix request, and exact
+committed settings under a temporary Ethernet bridge. See the
+[trial archive](../../fixtures/captures/vyos/dns-probe/trial-1/).

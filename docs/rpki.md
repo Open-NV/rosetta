@@ -36,3 +36,10 @@ entries and resulting advertisements with peers before deployment.
 Vendor syntax varies by platform and release. Consult the matching command reference and feature support for the deployed hardware before applying a candidate. A parse or render round trip proves only that this modeled subset is internally representable.
 
 IOS XE documentation describes the refresh argument as seconds without giving a numeric range; the projection stores a positive uint32 value. IOS XR documents cache preference values from 1 through 10. VyOS documents preference values from 1 through 255, unique among configured caches, and requires both port and preference for each cache. NX-OS documents a default RTR port of 323 and interval semantics but does not state interval numeric bounds in the referenced guide; the projection uses positive uint32 representation bounds rather than claiming those are vendor command limits. VyOS polling period is documented from 1 through 86400 seconds.
+
+## IOS XE readback
+
+On autonomous Catalyst 8000V 17.18.5, the [combined trial](c8000v-servers.md)
+returned the configured BGP cache address, TCP port and refresh interval.
+The earlier BGP-only readback did not pass verification. No cache connection
+or effect on routing has been established.

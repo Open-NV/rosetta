@@ -167,6 +167,120 @@
     "syntax_sha256": "f3e4422cecbf37de584bba6a122e44439104af91fbd544280fbbc8e7fa9acdcf",
     "typed": null
   },
+  "iosxe-sdwan-c8200-cfm-down-mep-evc-vlan": {
+    "native_sha256": "65e65b01218b7049886c26dfd71d387d6b9baa56de923d119546b4cdf5343141",
+    "statements": 12,
+    "syntax_sha256": "e65421ef3b81a564e06ccda690b079ca1b5d2f15b1fb9aeab637300b588a79bf",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-domain": [
+            {
+              "level": 3,
+              "name": "LAB",
+              "service": [
+                {
+                  "continuity-check": true,
+                  "evc": "LAB-EVC",
+                  "interval": "10s",
+                  "kind": "evc-vlan",
+                  "name": "LAB-MA",
+                  "vlan-id": 112
+                }
+              ]
+            }
+          ],
+          "cfm-evc": [
+            "LAB-EVC"
+          ],
+          "cfm-global": true,
+          "cfm-ieee": true,
+          "oam-port": [
+            {
+              "cfm-alarm-all": true,
+              "managed-cfm-enabled": true,
+              "mep": {
+                "domain": "LAB",
+                "id": 101,
+                "service": "LAB-MA"
+              },
+              "mode": "passive",
+              "name": "GigabitEthernet0/1",
+              "oam-enabled": true
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-c8200-cfm-down-mep-second-service": {
+    "native_sha256": "895862c9a69791501ccff2c1bf340a1d521889a7179914d6ccedb5160bed62b2",
+    "statements": 12,
+    "syntax_sha256": "12f0f0cdc0c32a318dc3ad6c9aa731711f29c905e47cc8ecde495ddd82f4a514",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-domain": [
+            {
+              "level": 5,
+              "name": "LAB-EDGE",
+              "service": [
+                {
+                  "continuity-check": true,
+                  "evc": "LAB-EVC-ALT",
+                  "interval": "1m",
+                  "kind": "evc-vlan",
+                  "name": "LAB-EDGE-MA",
+                  "vlan-id": 217
+                }
+              ]
+            }
+          ],
+          "cfm-evc": [
+            "LAB-EVC-ALT"
+          ],
+          "cfm-global": true,
+          "cfm-ieee": true,
+          "oam-port": [
+            {
+              "cfm-alarm-all": true,
+              "managed-cfm-enabled": true,
+              "mep": {
+                "domain": "LAB-EDGE",
+                "id": 217,
+                "service": "LAB-EDGE-MA"
+              },
+              "mode": "passive",
+              "name": "GigabitEthernet0/0/2",
+              "oam-enabled": true
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-c8200-physical-negotiation": {
     "native_sha256": "a2f2d51bead983b2b92bf966b788f48667f93e38d4134cb9cbc3a098ffc3ba3b",
     "statements": 3,
@@ -328,11 +442,231 @@
     "syntax_sha256": "0ab99483c3ab737eb045cb7c8297749bfdcc8c08b4399c131e9bea1ae590bda0",
     "typed": null
   },
+  "iosxe-sdwan-l2vpn-forward": {
+    "native_sha256": "d77a03acef66c9a322614f3334d811fe5668201f9ad1b2631489b872e1f42c54",
+    "statements": 2,
+    "syntax_sha256": "449600267488a9dca052f874d59c9d112290faa146ac29ad215cda6249b38383",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-l2vpn-instance": [
+            {
+              "control": {
+                "action": "forward",
+                "protocol": [
+                  "dtp",
+                  "vtp"
+                ]
+              },
+              "id": 221,
+              "mode": "multipoint"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l2vpn-multipoint-dual-homing": {
+    "native_sha256": "dbce04749f123391f45bc62f8ef9fb2e66057b6aecac57eec367e2c7c1e4123b",
+    "statements": 7,
+    "syntax_sha256": "70a6c23edf2f5a44e94c484f25c83c7d5e2b8a8026fd023c7e714564a5e5a83d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan217"
+              },
+              "name": "Vlan217"
+            }
+          ]
+        },
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-bridge": [
+            {
+              "domain-id": 312,
+              "homing": "dual-homing",
+              "instance-id": 217,
+              "interface": "Vlan217",
+              "service-instance": 21,
+              "vc-id": 119,
+              "vlan-id": 217
+            }
+          ],
+          "sdwan-l2vpn-instance": [
+            {
+              "id": 217,
+              "mode": "multipoint"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l2vpn-multipoint-single-homing": {
+    "native_sha256": "78c33681930aae483e2805ebe767aafa3f7595c9f60dfa2f0e27e2164abe9909",
+    "statements": 7,
+    "syntax_sha256": "02524c038f1231d555b68936089a2d35864a594476d31bdaf96ba659eb7ce1a7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet5"
+              },
+              "name": "GigabitEthernet5"
+            }
+          ]
+        },
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-bridge": [
+            {
+              "domain-id": 312,
+              "homing": "single-homing",
+              "instance-id": 217,
+              "interface": "GigabitEthernet5",
+              "service-instance": 21,
+              "vc-id": 119,
+              "vlan-id": 217
+            }
+          ],
+          "sdwan-l2vpn-instance": [
+            {
+              "id": 217,
+              "mode": "multipoint"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l2vpn-peer": {
+    "native_sha256": "4419e967efab83d9ff486c6e98bf79b3fa2fbbad812a827d877adcd0b58b0e72",
+    "statements": 2,
+    "syntax_sha256": "e2897a951bdec74f41172109caadcb06c300c189785f5a1914359ed31a4a3d28",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-l2vpn-instance": [
+            {
+              "control": {
+                "action": "peer",
+                "protocol": [
+                  "dtp",
+                  "vtp"
+                ]
+              },
+              "id": 222,
+              "mode": "point-to-point"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l2vpn-point-to-point-dual-homing": {
+    "native_sha256": "59f705a23088ad098686e8fa0e845c41a6c80a7b674c79ab83f924394d59b2eb",
+    "statements": 7,
+    "syntax_sha256": "23115f3f28e695cc68e1bb7fbd1d33cd15383ab3a1d3d48a60d5052796dc6173",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan217"
+              },
+              "name": "Vlan217"
+            }
+          ]
+        },
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-bridge": [
+            {
+              "domain-id": 312,
+              "homing": "dual-homing",
+              "instance-id": 217,
+              "interface": "Vlan217",
+              "remote-site": 501,
+              "service-instance": 21,
+              "vc-id": 119,
+              "vlan-id": 217
+            }
+          ],
+          "sdwan-l2vpn-instance": [
+            {
+              "id": 217,
+              "mode": "point-to-point"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-l2vpn-point-to-point-single-homing": {
+    "native_sha256": "6655e757182ad43d958390337f6beb4e298d794c1669b8d841c5cbcace94e871",
+    "statements": 7,
+    "syntax_sha256": "b9eae70ca647b4ace5cc0dd111a99f022c9b2d76872e3c9671bb8ad2d2c65596",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet5"
+              },
+              "name": "GigabitEthernet5"
+            }
+          ]
+        },
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-bridge": [
+            {
+              "domain-id": 312,
+              "homing": "single-homing",
+              "instance-id": 217,
+              "interface": "GigabitEthernet5",
+              "remote-site": 501,
+              "service-instance": 21,
+              "vc-id": 119,
+              "vlan-id": 217
+            }
+          ],
+          "sdwan-l2vpn-instance": [
+            {
+              "id": 217,
+              "mode": "point-to-point"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-l2vpn-vpws": {
     "native_sha256": "dff684202657557a6ad45d2ce60d034b511eeb2e3eff0b4605d724e61f801a74",
     "statements": 1,
     "syntax_sha256": "091079e56550816debbbd38a3e0abb323bf8b5506edbdcf0aeb83887fd79d830",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sdwan-l2vpn": {
+          "profile": "iosxe_sdwan",
+          "sdwan-l2vpn-instance": [
+            {
+              "id": 41,
+              "mode": "point-to-point"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-l3-pbr": {
     "native_sha256": "f0b7814fd2bdfe46b5b56b1b6a1603c74f10ee62e068d58668854890faf276df",

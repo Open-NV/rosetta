@@ -30,8 +30,27 @@ The subsequent Docker runner allows 20 seconds after leaving configuration mode 
 
 [Trial 13](../fixtures/captures/iosxe/c8000v-trial-13/) repeated the same inputs with the settling period. The initial ten-line DHCP and LAN checkpoint was byte-for-byte identical to trial 12. The verifier stopped during the subsequent combined readback with `final-incomplete-ethernet-lan`. The delay did not produce a complete final observation. The cause remains unresolved. This does not demonstrate removal of interface settings or rejection of the cache command. No cache connection or DHCP lease was measured.
 
+[Trial 14](../fixtures/captures/iosxe/c8000v-trial-14/result.json) returned the
+same ten DHCP and LAN lines. Its first BGP-only checkpoint did not match.
+The later [combined readback](../fixtures/captures/iosxe/c8000v-trial-14/final-readback.cfg)
+matched all twelve selected lines, including AS 64512 and the TCP cache
+at `192.0.2.200`, port 3323, refresh 600. The verifier stored both results
+independently. The reason for the early mismatch is unknown. The guest
+used isolated interfaces and stopped after the trial. The lab did not check
+cache sessions, route validation, client leases, port forwarding or persistence.
+
 ## Independent cache checkpoint
 
 After an accepted cache command and a validated DHCP baseline, the server runner now asks for the BGP section with `show running-config | section router bgp`. The [Cisco IOS XE 17 routing guide](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=1085) illustrates this output filter. The runner requires the exact BGP process and one exact cache child. The optional default neighbor logging statement is recognized. Extra commands, mismatched ports or refresh intervals, a prematurely ended parent and duplicate rows invalidate the checkpoint.
 
 A returned prompt with a mismatched section records a fixed status and still allows the independent combined readback. A timed-out serial exchange stops the test. Replaying a successful checkpoint requires `python -m lab.c8000v.replay_servers PATH --rpki-checkpoint`. The separate status file uses `--checkpoint-status`. The final projection still requires the entire original DHCP, Ethernet and BGP subset. These three observations answer different questions and should be reported separately.
+
+## Preparing a regression archive
+
+After the guest stops, use the exact reviewed revision of the runner and a new trial number. The command below assumes a fresh checkout of the runner revision and a private capture directory from that run.
+
+```sh
+python -m tools.archive_xe_servers "$ROSETTA_CACHE_DIR/captures" 14 --runner-commit "$(git rev-parse HEAD)"
+```
+
+Choose an unused number starting at 14. The tool checks the fixed status categories, independent cache result, verified projections and tracked runner revision. It requires a verified initial DHCP checkpoint and does not overwrite prior trials. It also ignores unrelated files such as the console log. It cannot attest to the origin of a capture. Independently confirm the pinned image and release, isolated run, recorded date and revision. Inspect the proposed files before adding them to source control.

@@ -1,0 +1,23 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "runner_commit": "7914ee584f5f21daa6d0323b98cd478324c1bc22",
+  "date_utc": "2026-12-28",
+  "status": "complete",
+  "rpki_checkpoint": "readback-mismatch",
+  "planned_inputs": [
+    "lab/c8000v/servers/dhcp.cfg",
+    "lab/c8000v/servers/rpki.cfg"
+  ],
+  "evidence": "readback",
+  "verified_lines": {
+    "baseline": 10,
+    "rpki": 0,
+    "final": 12
+  },
+  "limitations": "Selected configuration lines only. No lease, cache connectivity, origin validation, packet flow or persistence was verified."
+}

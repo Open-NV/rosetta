@@ -20,6 +20,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [NETCONF and management APIs](docs/netconf.md) distinguish service configuration, transport bindings and accounting policies.
 - [Telemetry and gNMI](docs/telemetry.md) maps selected subscriptions and service settings across autonomous IOS XE, IOS XR, NX-OS and EOS.
 - [IPv6 first-hop security](docs/ipv6-first-hop-security.md) covers Cisco RA Guard and EOS IPv6 address locking on Ethernet ports.
+- [Managed Ethernet L2VPN](docs/sdwan-coverage.md#ethernet-l2vpn) covers point-to-point and multipoint services, tagged bridge membership and packet handling.
 - [Manager Cyber Vision](docs/cybervision.md) checks documented SD-WAN Ethernet monitoring profiles and device-specific variables.
 - [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
 - [OSPFv2 area and timer settings](docs/ospfv2-convergence.md) cover ABR controls, managed startup metrics, interface overrides and XR scheduling.

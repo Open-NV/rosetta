@@ -1,0 +1,5 @@
+set interfaces bridge br10 address 192.0.2.1/24
+set interfaces bridge br10 member interface eth0
+set service dns forwarding listen-address 192.0.2.1
+set service dns forwarding allow-from 192.0.2.0/24
+set service dns forwarding name-server 192.0.2.53

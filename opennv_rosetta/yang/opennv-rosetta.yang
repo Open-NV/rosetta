@@ -762,15 +762,15 @@ module opennv-rosetta {
         mandatory true;
       }
       leaf cfm-ieee {
-        when "../profile = 'iosxe'";
+        when "../profile = 'iosxe' or ../profile = 'iosxe_sdwan'";
         type boolean;
       }
       leaf cfm-global {
-        when "../profile = 'iosxe'";
+        when "../profile = 'iosxe' or ../profile = 'iosxe_sdwan'";
         type boolean;
       }
       list cfm-domain {
-        when "../profile = 'iosxe' or ../profile = 'iosxr'";
+        when "../profile = 'iosxe' or ../profile = 'iosxr' or ../profile = 'iosxe_sdwan'";
         key name;
         leaf name { type identifier; }
         leaf level { type uint8 { range "0..7"; } mandatory true; }
@@ -778,18 +778,25 @@ module opennv-rosetta {
         list service {
           key name;
           leaf name { type identifier; }
-          leaf kind { type enumeration { enum vlan; enum down-meps; } mandatory true; }
+          leaf kind { type enumeration { enum vlan; enum down-meps; enum evc-vlan; } mandatory true; }
           leaf vlan-id {
-            when "../kind = 'vlan'";
+            when "../kind = 'vlan' or ../kind = 'evc-vlan'";
             type uint16 { range "1..4094"; }
             mandatory true;
           }
+          leaf evc { when "../kind = 'evc-vlan'"; type identifier; mandatory true; }
+          leaf continuity-check { when "../kind = 'evc-vlan'"; type boolean; must ". = 'true'"; }
           leaf interval { type enumeration { enum 100ms; enum 1s; enum 10s; enum 1m; enum 10m; } mandatory true; }
           leaf loss-threshold {
             when "../kind = 'down-meps'";
             type uint8 { range "2..255"; }
           }
         }
+      }
+      leaf-list cfm-evc {
+        when "../profile = 'iosxe_sdwan'";
+        type identifier;
+        ordered-by user;
       }
       list lfs-profile {
         when "../profile = 'eos'";
@@ -813,6 +820,11 @@ module opennv-rosetta {
           must ". = 'true'";
           mandatory true;
         }
+        leaf oam-enabled {
+          when "../../profile = 'iosxe_sdwan'";
+          type boolean;
+          must ". = 'true'";
+        }
         leaf mode {
           when "../../profile = 'ios' or ../../profile = 'iosxe_sdwan' or ../../profile = 'nxos'";
           type enumeration { enum active; enum passive; }
@@ -828,9 +840,19 @@ module opennv-rosetta {
           must ". = 'true'";
           mandatory true;
         }
+        leaf managed-cfm-enabled {
+          when "../../profile = 'iosxe_sdwan'";
+          type boolean;
+          must ". = 'true'";
+        }
+        leaf cfm-alarm-all {
+          when "../../profile = 'iosxe_sdwan'";
+          type boolean;
+          must ". = 'true'";
+        }
         container mep {
-          when "../cfm-enabled = 'true'";
-          presence "IOS XR local down MEP configuration.";
+          when "../cfm-enabled = 'true' or ../managed-cfm-enabled = 'true'";
+          presence "Local CFM MEP configuration.";
           leaf domain { type leafref { path "../../../cfm-domain/name"; } mandatory true; }
           leaf service { type identifier; mandatory true; }
           leaf id { type uint16 { range "1..8191"; } mandatory true; }
@@ -2617,6 +2639,60 @@ module opennv-rosetta {
           type uint16 { range "2..4094"; }
           min-elements 1;
           ordered-by user;
+        }
+      }
+    }
+    container sdwan-l2vpn {
+      presence "Explicit managed IOS XE Ethernet L2VPN services.";
+      description
+        "L2 control packets carried by an overlay do not enable local
+         protocol negotiation. An absent control stanza preserves defaults.";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      list sdwan-bridge {
+        key "domain-id";
+        unique "interface service-instance";
+        unique "interface vlan-id";
+        unique "instance-id vc-id";
+        description
+          "One local tagged Ethernet attachment and one overlay circuit.
+           Point-to-point circuits require a remote site in this profile.";
+        leaf domain-id { type uint16 { range "1..16000"; } }
+        leaf interface { type string; mandatory true; }
+        leaf service-instance { type uint16 { range "1..65535"; } mandatory true; }
+        leaf vlan-id { type uint16 { range "1..4094"; } mandatory true; }
+        leaf instance-id {
+          type leafref { path "../../sdwan-l2vpn-instance/id"; }
+          mandatory true;
+        }
+        leaf remote-site { type uint32; }
+        leaf vc-id { type uint32; mandatory true; }
+        leaf homing {
+          type enumeration { enum single-homing; enum dual-homing; }
+          mandatory true;
+        }
+      }
+      list sdwan-l2vpn-instance {
+        key "id";
+        min-elements 1;
+        leaf id { type uint16 { range "1..511 | 513..65527"; } }
+        leaf mode {
+          type enumeration { enum point-to-point; enum multipoint; }
+          mandatory true;
+        }
+        container control {
+          presence "Explicit control packet treatment.";
+          must "(../mode = 'point-to-point' and action = 'peer') or "
+             + "(../mode = 'multipoint' and action = 'forward')";
+          leaf action { type enumeration { enum peer; enum forward; } mandatory true; }
+          leaf-list protocol {
+            min-elements 1;
+            type enumeration {
+              enum R4; enum R5; enum R6; enum R8; enum R9; enum RA;
+              enum RB; enum RC; enum RD; enum RF; enum cdp; enum dot1x;
+              enum dtp; enum elmi; enum esmc; enum lacp; enum lldp;
+              enum ptppd; enum stp; enum udld; enum vtp;
+            }
+          }
         }
       }
     }
