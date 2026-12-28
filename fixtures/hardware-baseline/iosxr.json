@@ -263,7 +263,50 @@
     "native_sha256": "a4db3488035f7059dc634ddf01fa20806b4237166b71c5bf5ce419ca436c6e0f",
     "statements": 7,
     "syntax_sha256": "fb2e6ee8138e20b9275fb6a46ed475be0f4cc8b858d04cbeb56805f8a3a01d0b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-domain": [
+            {
+              "id-string": "LAB-DOMAIN",
+              "level": 3,
+              "name": "LAB",
+              "service": [
+                {
+                  "interval": "1m",
+                  "kind": "down-meps",
+                  "loss-threshold": 3,
+                  "name": "LAB-SVC"
+                }
+              ]
+            }
+          ],
+          "oam-port": [
+            {
+              "cfm-enabled": true,
+              "mep": {
+                "domain": "LAB",
+                "id": 1,
+                "service": "LAB-SVC"
+              },
+              "name": "TenGigE0/0/0/1"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/1",
+                "xr-l2transport": true
+              },
+              "name": "TenGigE0/0/0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ncs5500-ptp-clock": {
     "native_sha256": "86c250c2e47a96d34047e4207790ad12ea1f137c5e68526d531611f69af45875",

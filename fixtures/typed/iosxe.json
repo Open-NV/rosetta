@@ -3255,6 +3255,204 @@
     }
   },
   {
+    "id": "icmp-general",
+    "native": "ip icmp rate-limit unreachable 800\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-rate-ms": 800
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-disabled",
+    "native": "no ip icmp rate-limit unreachable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-limit-enabled": false
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-logging-only",
+    "native": "ip icmp rate-limit unreachable log\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-logging": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-logging-packets",
+    "native": "ip icmp rate-limit unreachable 700 log 900\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-rate-ms": 700,
+              "unreachable-logging": {
+                "packets": 900
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-df-logging",
+    "native": "ip icmp rate-limit unreachable df 900 log 1200 120000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-df-rate-ms": 900,
+              "unreachable-df-logging": {
+                "packets": 1200,
+                "interval-ms": 120000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-independent",
+    "native": "ip icmp rate-limit unreachable 800\nip icmp rate-limit unreachable df 1500\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-rate-ms": 800,
+              "unreachable-df-rate-ms": 1500
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-binding-ipv4",
+    "native": "interface GigabitEthernet1\n ip policy route-map RELAY\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet1",
+              "config": {
+                "name": "GigabitEthernet1",
+                "pbr-attachment": [
+                  {
+                    "profile": "iosxe",
+                    "family": "ipv4",
+                    "route-map": "RELAY"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-direct",
+    "native": "route-map RELAY permit 10\n match ip address PARTNERS\n set ip next-hop 192.0.2.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "RELAY",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "pbr": {
+                    "profile": "iosxe",
+                    "family": "ipv4",
+                    "access-list": "PARTNERS",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.9"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-tracked",
+    "native": "route-map RELAY permit 10\n match ip address PARTNERS\n set ip next-hop verify-availability 192.0.2.9 10 track 7\n set ip next-hop verify-availability 192.0.2.10 20 track 9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "RELAY",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "pbr": {
+                    "profile": "iosxe",
+                    "family": "ipv4",
+                    "access-list": "PARTNERS",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.9",
+                        "preference": 10,
+                        "track": 7
+                      },
+                      {
+                        "address": "192.0.2.10",
+                        "preference": 20,
+                        "track": 9
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "dot1x-system",
     "native": "dot1x system-auth-control\n",
     "expected": {

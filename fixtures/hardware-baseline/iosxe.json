@@ -182,7 +182,29 @@
     "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
     "statements": 5,
     "syntax_sha256": "2503ef6fe9aafd489d3aa25e509881ef1a975ae26559d72b6f8b5794f255fc8e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "cfm-domain": [
+            {
+              "level": 3,
+              "name": "LAB",
+              "service": [
+                {
+                  "interval": "1s",
+                  "kind": "vlan",
+                  "name": "lab",
+                  "vlan-id": 120
+                }
+              ]
+            }
+          ],
+          "cfm-global": true,
+          "cfm-ieee": true,
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-lab-c9300-environment-traps": {
     "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",

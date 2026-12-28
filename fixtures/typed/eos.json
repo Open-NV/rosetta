@@ -2523,6 +2523,22 @@
     }
   },
   {
+    "id": "icmp-redirect-off",
+    "native": "no ip icmp redirect\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "eos",
+              "redirects-enabled": false
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "dot1x-system",
     "native": "dot1x system-auth-control\n",
     "expected": {

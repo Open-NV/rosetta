@@ -230,7 +230,7 @@ def parse_statement(state, stmt):
     return True
 
 
-def data(state):
+def data(state, *, flow_visibility=False):
     for name in state.get("tracked", {}):
         if name not in state.get("endpoint-tracker", {}):
             raise ConfigError("Track object requires a matching endpoint tracker")
@@ -238,7 +238,9 @@ def data(state):
     wan = {
         key: list(state[key].values()) for key in ("bfd-color", "endpoint-tracker") if key in state
     }
-    if state.get("policy-seen") and not ("prefix-object" in state or "app-visibility" in state):
+    if state.get("policy-seen") and not (
+        flow_visibility or "prefix-object" in state or "app-visibility" in state
+    ):
         raise ConfigError("Empty cEdge policy fragment")
     if "prefix-object" in state:
         if not state["prefix-object"]:
@@ -331,10 +333,11 @@ def toggle(command, enabled):
     return ("" if enabled else "no ") + command
 
 
-def lines(wan):
+def lines(wan, *, flow_commands=()):
     result = []
-    if wan.get("prefix-object") or wan.get("app-visibility"):
+    if wan.get("prefix-object") or wan.get("app-visibility") or flow_commands:
         result.append("policy")
+        result.extend(flow_commands)
     if groups := wan.get("prefix-object"):
         result.append(" lists")
         for group in groups:

@@ -265,7 +265,41 @@
     "native_sha256": "21d5cb3ead90dfbb023e602bae69f1d97622da09f8e6780ac4acc38c3ae64964",
     "statements": 9,
     "syntax_sha256": "83bb6d330d4534d45dad99db32c5206c2959128bed46347abc12641ac87f69f0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "lfs-profile": [
+            {
+              "name": "LAB-LFS",
+              "recovery-time": 40,
+              "symbol-action": "log",
+              "symbol-period": {
+                "unit": "frames",
+                "value": 300
+              },
+              "symbol-threshold": 20
+            }
+          ],
+          "oam-port": [
+            {
+              "name": "Ethernet1/1",
+              "profile-ref": "LAB-LFS"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-ethernet-pause-negotiation": {
     "native_sha256": "6c83f023806c9ba3c228d2a5a0f97b5d6f38c10691ed77d4fac1219afb3c8850",

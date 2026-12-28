@@ -1838,7 +1838,25 @@
     "native_sha256": "c3ad7dd0e67faa1e99e962ec3f9cab4bddfb9d4f1e8e290909cc027f5649b4d3",
     "statements": 3,
     "syntax_sha256": "ad0ca9f27fd91606e7e7b17fc1dc2a62269721889f3bfa3d2bda70f871fe0439",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.70",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
   },
   "vyos-more-geneve-basic": {
     "native_sha256": "9df86f3347eef358389d6f2474e9c5db2e40ff9c9b1a833164b93b37c508b48a",
@@ -2347,7 +2365,25 @@
     "native_sha256": "df00effd60f305eb12cda352096f14fea36ac892bda8faa4dc1fa8fed6ae94fd",
     "statements": 3,
     "syntax_sha256": "4f27f2ef3a663169d8032785421d58d12c7ed427b029aa062b5039061efb0a42",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-collector": [
+            {
+              "flow-address": "192.0.2.110",
+              "port": 2055
+            }
+          ],
+          "flow-interface": [
+            {
+              "flow-name": "eth1"
+            }
+          ],
+          "profile": "vyos",
+          "version": 9
+        }
+      }
+    }
   },
   "vyos-ntp": {
     "native_sha256": "cc3a58a80ded0c6def1c05cd4992e83e883414a9f398d2852803786937246576",
@@ -3045,6 +3081,174 @@
     "statements": 3,
     "syntax_sha256": "7897c0b616464b9e3ce5f173bd1f2f5a8f701ae730be570f9b3e44f1eb064e2a",
     "typed": null
+  },
+  "vyos-policy-route-ipv4-1": {
+    "native_sha256": "b067707f91c045b83bf1996c5b4dacd0aa41f891734895dbec58ec716dc3d690",
+    "statements": 3,
+    "syntax_sha256": "cd13c31bcbd0ade55f858cae264a3a793a773c81864dca2dbd7a6bf36508f074",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv4",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "192.0.2.0/24",
+                  "table": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-route-ipv4-200": {
+    "native_sha256": "82db2582bca0a05ed50d7b439caf28d9b86cec709959972610be0bb9c8e0e790",
+    "statements": 3,
+    "syntax_sha256": "e19a76411f82a53febfa483c1a47e780d864c64123af2ef5b45067d972235070",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv4",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "destination-prefix": "192.0.2.0/24",
+                  "sequence": 10,
+                  "table": 200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-route-ipv4-main": {
+    "native_sha256": "3b2477e7cba76a3d8f8f8a8c0e19885a516623001a453f18e855130dd66fa87b",
+    "statements": 3,
+    "syntax_sha256": "25dedf353d3598f1705e6951e1b1f0893152cb078a20ec44bc275fbc8561f480",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv4",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "192.0.2.0/24",
+                  "table": "main"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-route-ipv6-1": {
+    "native_sha256": "9af77b413503d0b53b2b254b24feccbf00417b1e881aba76a95cd08935954093",
+    "statements": 3,
+    "syntax_sha256": "bd687720a5d97846fd8c5efa2f04929b7ca05311c4ed08b952141a6681529546",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv6",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "2001:db8:100::/64",
+                  "table": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-route-ipv6-200": {
+    "native_sha256": "c7ff7c172f8bcf60d31dcb62ced333af594a89cf607d54deec96fffa97c82e85",
+    "statements": 3,
+    "syntax_sha256": "d9090c8d52aa2ba5be7709ddeec0540e8dc87a6f3589ba0c66aa0ed0233800e8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv6",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "destination-prefix": "2001:db8:100::/64",
+                  "sequence": 10,
+                  "table": 200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-policy-route-ipv6-main": {
+    "native_sha256": "bdb4e0280e129084d3c174a30feac69cf3a7fc18eb917d91f0e669de3a42338c",
+    "statements": 3,
+    "syntax_sha256": "a1861d9ed006fc911e3ab0e4b2957a45e3cf6d88ad22dfd1eaaad7f7897d08c3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "family": "ipv6",
+              "interface": [
+                "eth1"
+              ],
+              "name": "LAB",
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "2001:db8:100::/64",
+                  "table": "main"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-prefix-v4-exact": {
     "native_sha256": "766af35898c2a147d5c75ee8d4424b4e715f68bd39434269748f9a9587b36947",

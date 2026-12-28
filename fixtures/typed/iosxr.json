@@ -2079,6 +2079,55 @@
     }
   },
   {
+    "id": "icmp-df",
+    "native": "icmp ipv4 rate-limit unreachable DF 1000\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-df-rate-ms": 1000
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-general",
+    "native": "icmp ipv4 rate-limit unreachable 500\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-rate-ms": 500
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-independent",
+    "native": "icmp ipv4 rate-limit unreachable DF 800\nicmp ipv4 rate-limit unreachable 600\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-rate-ms": 600,
+              "unreachable-df-rate-ms": 800
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "id": "efp-1-0-0",
     "native": "interface GigabitEthernet0/0/0/0.888 l2transport\n encapsulation dot1q 1\n",
     "expected": {

@@ -123,3 +123,14 @@ and Ethernet3 authenticator cases each omitted the explicit access mode
 line. The [observed replay](../../../tests/opennv/test_eos_access_evidence.py)
 requires that exact difference. Effective mode, enforcement, authorization
 and sample delivery need separate verification.
+
+## Routed Ethernet policies and ICMP
+
+Run `bash lab/eos/run.sh campaign-pbr` in the exclusive lab slot. The
+[fixed manifest](pbr-v1.json) requests a global ICMP redirect setting and
+two independent policies on Ethernet2 and Ethernet3. Each policy has one
+named ACL, class, policy, next hop and ingress binding. The prompt checks
+use the synthetic names in the [Arista PBR command forms](https://www.arista.com/en/um-eos/eos-traffic-management).
+Every selected line must appear under its original ancestors. The internal
+ports have no uplink. The experiment does not test a neighbor, forwarding,
+redirect generation, hardware programming or traffic counters.

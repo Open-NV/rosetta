@@ -1665,3 +1665,12 @@ iosxe-auth-mab-dot1x-order|802.1X and MAB
 nxos-dot1x-feature-multi-auth|802.1X and MAB
 eos-dot1x-authenticator-edge|802.1X and MAB
 iosxr-efp-zero-index|QinQ and EVC
+iosxr-icmp-interval-general|ICMP and path discovery
+iosxr-icmp-interval-df|ICMP and path discovery
+iosxr-icmp-interval-paired|ICMP and path discovery
+vyos-policy-route-ipv4-1|Policy-based routing
+vyos-policy-route-ipv4-200|Policy-based routing
+vyos-policy-route-ipv4-main|Policy-based routing
+vyos-policy-route-ipv6-1|Policy-based routing
+vyos-policy-route-ipv6-200|Policy-based routing
+vyos-policy-route-ipv6-main|Policy-based routing

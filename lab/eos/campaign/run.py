@@ -319,6 +319,14 @@ CASES: list[dict[str, Any]] = [
 
 MODES = {
     "exec": r"#",
+    "pbr-4-acl": r"\(config-acl-PBRA4\)#",
+    "pbr-6-acl": r"\(config-ipv6-acl-PBRA6\)#",
+    "pbr-4-class": r"\(config-cmap-PBR-PBRC4\)#",
+    "pbr-6-class": r"\(config-cmap-PBR-PBRC6\)#",
+    "pbr-4-policy": r"\(config-pmap-PBRP4\)#",
+    "pbr-6-policy": r"\(config-pmap-PBRP6\)#",
+    "pbr-4-action": r"\(config-pmap-c-PBRP4-PBRC4\)#",
+    "pbr-6-action": r"\(config-pmap-c-PBRP6-PBRC6\)#",
     "qos-acl": r"\(config-acl-LAB-QOS-ACL\)#",
     "qos-map": r"\(config-cmap-qos-LAB-CLASS\)#",
     "qos-policy": r"\(config-pmap-quality-of-service-LAB-POLICY\)#",
@@ -450,6 +458,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-retry-v1.json")
     elif case_set_id == "eos-link-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("link-v1.json")
+    elif case_set_id == "eos-pbr-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("pbr-v1.json")
     elif case_set_id == "eos-access-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("access-v1.json")
     else:
@@ -827,6 +837,7 @@ def run_campaign(
             "eos-link-v1",
             "eos-link-retry-v1",
             "eos-link-storm-v1",
+            "eos-pbr-v1",
             "eos-access-v1",
         }
         for case in cases:

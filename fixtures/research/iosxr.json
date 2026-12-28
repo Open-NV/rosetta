@@ -1003,8 +1003,8 @@
   {
     "id": "iosxr-icmp-rate-limit",
     "feature": "icmp-and-path-discovery",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html",
-    "assumption": "IOS XR IPv4 ICMP unreachable rate limiting is global control-plane behavior. Confirm the timer/rate units and platform defaults before tuning.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.pdf#page=8",
+    "assumption": "Historical negative example. The Cisco 8000 command guide places icmp before ipv4. Preserve the incorrect order to detect accidental acceptance.",
     "native": "ipv4 icmp rate-limit unreachable 1000"
   },
   {
@@ -1426,5 +1426,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-4/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-74x/b-interfaces-hardware-component-cg-asr9000-71x_chapter_0110.html",
     "assumption": "ASR 9000 IOS XR permits an Ethernet flow point with subinterface index zero. Only tags in the explicit VLAN range are matched. Check EFP ranges and hardware scale for the chosen release.",
     "native": "interface GigabitEthernet0/0/0/0.0 l2transport\n encapsulation dot1q 201-209\n"
+  },
+  {
+    "id": "iosxr-icmp-interval-general",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.pdf#page=8",
+    "assumption": "General timer also covers DF errors until a separate DF timer is configured. The interval is measured in milliseconds.",
+    "native": "icmp ipv4 rate-limit unreachable 500"
+  },
+  {
+    "id": "iosxr-icmp-interval-df",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.pdf#page=8",
+    "assumption": "Separate timer for code 4 fragmentation-needed messages with the DF bit set. Confirm on target hardware.",
+    "native": "icmp ipv4 rate-limit unreachable DF 1000"
+  },
+  {
+    "id": "iosxr-icmp-interval-paired",
+    "feature": "icmp-and-path-discovery",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/b-ip-addresses-cr-8k/network-stack-commands.pdf#page=8",
+    "assumption": "General and DF intervals are independent when both are configured. No actual packet rate has been measured.",
+    "native": "icmp ipv4 rate-limit unreachable DF 1500\nicmp ipv4 rate-limit unreachable 750"
   }
 ]

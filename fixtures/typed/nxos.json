@@ -2951,6 +2951,134 @@
     }
   },
   {
+    "id": "icmp-tcp-path",
+    "native": "ip tcp path-mtu-discovery\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "nxos",
+              "tcp-path-mtu-discovery": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-binding-ipv4",
+    "native": "interface Ethernet1/1\n ip policy route-map RELAY\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "pbr-attachment": [
+                  {
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "route-map": "RELAY"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-direct",
+    "native": "route-map RELAY permit 10\n match ip address PARTNERS\n set ip next-hop 192.0.2.9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "RELAY",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "pbr": {
+                    "profile": "nxos",
+                    "family": "ipv4",
+                    "access-list": "PARTNERS",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.9"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-binding-ipv6",
+    "native": "interface Ethernet1/1\n ipv6 policy route-map RELAY\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "Ethernet1/1",
+              "config": {
+                "name": "Ethernet1/1",
+                "pbr-attachment": [
+                  {
+                    "profile": "nxos",
+                    "family": "ipv6",
+                    "route-map": "RELAY"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-direct",
+    "native": "route-map RELAY permit 10\n match ipv6 address PARTNERS\n set ipv6 next-hop 2001:db8::9\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "RELAY",
+              "statement": [
+                {
+                  "sequence": 10,
+                  "action": "permit",
+                  "pbr": {
+                    "profile": "nxos",
+                    "family": "ipv6",
+                    "access-list": "PARTNERS",
+                    "pbr-hop": [
+                      {
+                        "address": "2001:db8::9"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "dot1x-system",
     "native": "feature dot1x\ndot1x system-auth-control\n",
     "expected": {

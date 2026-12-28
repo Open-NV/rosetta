@@ -3919,6 +3919,63 @@
     }
   },
   {
+    "id": "icmp-general",
+    "native": "ip icmp rate-limit unreachable 800\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe_sdwan",
+              "unreachable-rate-ms": 800
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "icmp-disabled",
+    "native": "no ip icmp rate-limit unreachable\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe_sdwan",
+              "unreachable-limit-enabled": false
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-binding-ipv4",
+    "native": "interface GigabitEthernet2\n ip policy route-map RELAY\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "name": "GigabitEthernet2",
+              "config": {
+                "name": "GigabitEthernet2",
+                "pbr-attachment": [
+                  {
+                    "profile": "iosxe_sdwan",
+                    "family": "ipv4",
+                    "route-map": "RELAY"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "dot1x-system",
     "native": "dot1x system-auth-control\n",
     "expected": {

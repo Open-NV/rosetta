@@ -13,6 +13,8 @@ from opennv_rosetta import PLATFORMS
 BASE = Path(__file__).resolve().parents[1]
 
 VECTOR_FEATURE = {
+    "icmp": "ICMP and path discovery",
+    "pbr": "Policy-based routing",
     "dot1x": "802.1X and MAB",
     "macacl": "MAC ACLs",
     "sflow": "sFlow",

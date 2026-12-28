@@ -192,7 +192,7 @@
     "id": "vyos-policy-route",
     "feature": "policy-routing",
     "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
-    "assumption": "Policy route must be attached to ingress interface and match intended traffic; next hop is lab-only.",
+    "assumption": "Negative example retained from the original assumption. Table 1001 is outside the documented PBR range of 1 through 200 or main.",
     "native": "set policy route LAB rule 10 source address 192.0.2.0/24\nset policy route LAB rule 10 set table 1001\nset policy route LAB interface eth1\n"
   },
   {
@@ -1447,5 +1447,47 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/system/watchdog.html",
     "assumption": "The guest kernel must provide softdog and an available watchdog device. Inspect the driver and check that all three timeouts are honored. This offline fragment does not arm a device.",
     "native": "set system watchdog module softdog\nset system watchdog timeout 45\nset system watchdog shutdown-timeout 240\nset system watchdog reboot-timeout 300\n"
+  },
+  {
+    "id": "vyos-policy-route-ipv4-1",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route LAB rule 10 source address 192.0.2.0/24\nset policy route LAB rule 10 set table 1\nset policy route LAB interface eth1"
+  },
+  {
+    "id": "vyos-policy-route-ipv4-200",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route LAB rule 10 destination address 192.0.2.0/24\nset policy route LAB rule 10 set table 200\nset policy route LAB interface eth1"
+  },
+  {
+    "id": "vyos-policy-route-ipv4-main",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route LAB rule 10 source address 192.0.2.0/24\nset policy route LAB rule 10 set table main\nset policy route LAB interface eth1"
+  },
+  {
+    "id": "vyos-policy-route-ipv6-1",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route6 LAB rule 10 source address 2001:db8:100::/64\nset policy route6 LAB rule 10 set table 1\nset policy route6 LAB interface eth1"
+  },
+  {
+    "id": "vyos-policy-route-ipv6-200",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route6 LAB rule 10 destination address 2001:db8:100::/64\nset policy route6 LAB rule 10 set table 200\nset policy route6 LAB interface eth1"
+  },
+  {
+    "id": "vyos-policy-route-ipv6-main",
+    "feature": "policy-routing",
+    "source": "https://docs.vyos.io/en/rolling/configuration/policy/route.html",
+    "assumption": "Use a documented table selector. Confirm route installation, ingress attachment and a matching lookup on the running image.",
+    "native": "set policy route6 LAB rule 10 source address 2001:db8:100::/64\nset policy route6 LAB rule 10 set table main\nset policy route6 LAB interface eth1"
   }
 ]

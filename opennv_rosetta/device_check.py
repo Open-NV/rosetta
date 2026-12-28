@@ -54,6 +54,22 @@ def _check(profile, text, implicit_vrfs):
     device = candidate[ROOT]
     port_configs = [row["config"] for row in device.get("interfaces", {}).get("interface", [])]
     system = device.get("system", {}).get("config", {})
+    if "ethernet-oam" in device:
+        issues.add("ethernet-oam-peer-and-hardware-review-required")
+    if "icmp" in system:
+        issues.add("icmp-control-plane-review-required")
+    if (
+        "pbr-policy" in device
+        or any("pbr-attachment" in cfg for cfg in port_configs)
+        or any(
+            "pbr" in row
+            for group in device.get("routing-policy", {}).get("route-map", [])
+            for row in group["statement"]
+        )
+    ):
+        issues.add("pbr-forwarding-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("pbr-manager-delivery-review-required")
     if (
         "ethernet" in system
         or "eos-track" in system
@@ -97,6 +113,10 @@ def _check(profile, text, implicit_vrfs):
         issues.add("dot1x-aaa-and-access-policy-review-required")
     if "mac-acl" in device:
         issues.add("mac-acl-policy-and-hardware-review-required")
+    if "flow-export" in device:
+        issues.add("flow-export-collector-and-resource-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("flow-export-manager-delivery-review-required")
     if "sflow" in device:
         issues.add("sflow-export-and-sampling-review-required")
     if any("port-security" in cfg for cfg in port_configs):

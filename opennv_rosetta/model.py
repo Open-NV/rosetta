@@ -143,6 +143,8 @@ def validate(candidate):
         dot1x,
         eos_tracking,
         ethernet,
+        icmp,
+        pbr,
         port_security,
         storm_control,
         urpf,
@@ -152,6 +154,7 @@ def validate(candidate):
 
     xr_bundle.validate_interfaces(device.get("interfaces", {}).get("interface", []))
     system = device.get("system", {}).get("config", {})
+    icmp.validate(system, device.get("interfaces", {}).get("interface", []))
     eos_tracking.validate(system)
     ethernet.validate(system, device.get("interfaces", {}).get("interface", []))
     if "static-fdb" in device:
@@ -233,6 +236,9 @@ def validate(candidate):
 
     profiles.validate(device)
     dot1x.validate(system, device.get("interfaces", {}).get("interface", []))
+    xr_services.validate_cfm(
+        device.get("interfaces", {}).get("interface", []), device.get("ethernet-oam", {})
+    )
     xr_services.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("xr-services", {})
     )
@@ -345,11 +351,16 @@ def validate(candidate):
             if row["profile"] == "sonic" and row["interface"] not in vlan_names:
                 raise ConfigError("SONiC DHCPv6 relay interface must reference a configured VLAN")
     fhrp.validate_system(system)
+    if {row["id"] for row in system.get("interface-track", [])} & {
+        row["id"] for row in device.get("active-probes", {}).get("track", [])
+    }:
+        raise ConfigError("A tracking object cannot have multiple sources")
     if "packet-filters" in device:
         validate_filters(device["packet-filters"])
     validate_lists(device.get("access-lists", {}).get("cli-acl", []))
     validate_policy(device.get("routing-policy", {}))
     validate_maps(device.get("routing-policy", {}))
+    pbr.validate_bindings(device)
     tables = set()
     for row in device.get("network-instances", {}).get("network-instance", []):
         cfg = row["config"]
@@ -531,6 +542,20 @@ def validate(candidate):
 
 KEYS = {
     "counter-group": ("name",),
+    "flow-record": ("flow-name",),
+    "flow-exporter": ("flow-name",),
+    "flow-monitor": ("flow-name",),
+    "flow-sampler": ("flow-name",),
+    "flow-interface": ("flow-name",),
+    "flow-tracker": ("flow-name",),
+    "flow-collector": ("flow-address",),
+    "cfm-domain": ("name",),
+    "lfs-profile": ("name",),
+    "oam-port": ("name",),
+    "class-map": ("name",),
+    "policy-map": ("name",),
+    "class": ("name",),
+    "route": ("name",),
     "qos-class-map": ("name",),
     "qos-match": ("kind", "value"),
     "qos-policy-map": ("name",),
@@ -592,6 +617,8 @@ KEYS = {
     "bridge-member": ("interface",),
     "bridge-vif": ("vlan-id",),
     "bond-member": ("interface",),
+    "pbr-hop": ("address",),
+    "pbr-attachment": ("family",),
     "interface-track": ("id",),
     "priority-track": ("object",),
     "vrrp-group": ("name",),
@@ -699,6 +726,7 @@ def merge(candidate, running):
                 "ethernet",
                 "urpf",
                 "storm-control",
+                "pbr-attachment",
                 "port-security",
                 "xr-efp",
                 "dot1x",
@@ -749,6 +777,20 @@ def merge(candidate, running):
             raise ConfigError("Review replacement of local access metadata separately")
         if member == "path-selection" and old != new:
             raise ConfigError("Review replacement of BGP path selection separately")
+        if member == "route-map" and isinstance(new, list):
+            previous = {group["name"]: group for group in old}
+            for group in new:
+                prior = previous.get(group["name"])
+                if (
+                    prior
+                    and prior != group
+                    and any("pbr" in row for row in prior["statement"] + group["statement"])
+                ):
+                    raise ConfigError("Review replacement of forwarding policies separately")
+        if member in {"ethernet-oam", "pbr-policy", "flow-export"} and old != new:
+            raise ConfigError("Review replacement of port policies separately")
+        if member == "icmp" and old != new:
+            raise ConfigError("Review replacement of ICMP settings separately")
         if member == "prefix-list":
             previous = {(group["family"], group["name"]): group for group in old}
             for group in new:

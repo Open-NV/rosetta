@@ -37,6 +37,10 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [VyOS bridges and anycast](docs/vyos-bridge.md) covers VLAN membership, port guards, spanning tree and pseudo-Ethernet gateways.
 - [VyOS bridge filters](docs/vyos-bridge-filter.md) and [SONiC MAC matches](docs/sonic-mac.md) cover platform-specific filtering.
 - [Port security](docs/port-security.md) covers limits, learning and violation actions.
+- [Policy-based routing](docs/pbr-policy.md) covers Cisco route maps, EOS and XR policies and VyOS table selection.
+- [ICMP controls](docs/icmp.md) distinguish the general and fragmentation-needed timers, logging and path discovery.
+- [Ethernet OAM](docs/ethernet-oam.md) covers link discovery, CFM and EOS link fault signaling.
+- [NetFlow and IPFIX](docs/flow-export.md) describes source-specific exporters and managed traffic visibility.
 - [sFlow](docs/sflow.md) covers collectors, sampling and export settings on six profiles.
 - [Ethernet controls](docs/ethernet-controls.md) covers speed, duplex, negotiation, pause, FEC, optical monitoring and link detection.
 - [Storm control](docs/storm-control.md) covers interface rates and bridge attachments.

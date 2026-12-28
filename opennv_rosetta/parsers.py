@@ -25,6 +25,7 @@ from . import (
     ethernet,
     fhrp,
     filter_native,
+    icmp,
     isis,
     l2_protection,
     local_access,
@@ -33,6 +34,7 @@ from . import (
     neighbor_discovery,
     ospf,
     ospfv3,
+    pbr,
     port_security,
     sdwan,
     sonic,
@@ -403,7 +405,11 @@ class Projection:
         if self.wan:
             device["sd-wan"] = {"config": self.wan}
         if self.overlay:
-            device.setdefault("sd-wan", {}).update(sdwan.data(self.overlay))
+            overlay = sdwan.data(
+                self.overlay, flow_visibility="visibility" in device.get("flow-export", {})
+            )
+            if overlay:
+                device.setdefault("sd-wan", {}).update(overlay)
         for name, values in self.instance_routing.items():
             if name not in self.instances:
                 raise ConfigError("Per-VRF forwarding requires an explicit VRF declaration")
@@ -514,6 +520,8 @@ class Projection:
         xr = os == "iosxr"
         legacy = os in {"ios", "iosxe", "iosxe_sdwan"}
         if not s.parents and os in dot1x.PROFILES and dot1x.global_command(os, line, self.system):
+            return True
+        if not s.parents and os in icmp.PROFILES and icmp.global_command(os, line, self.system):
             return True
         if ethernet.global_command(os, s, self.system):
             return True
@@ -631,14 +639,19 @@ class Projection:
             elif os == "nxos" and (m := re.fullmatch(r"feature (\S+|mpls l3vpn)", line)):
                 append(self.system, "nxos-feature", m[1])
             elif xr and (m := re.fullmatch(r"interface (\S+) l2transport", line)):
-                if m[1] in self.interfaces or not xr_services.PORT.fullmatch(m[1]):
-                    raise ConfigError("Duplicate or unsupported XR Ethernet flow point")
-                self.interface(m[1])["xr-efp"] = {}
+                if m[1] in self.interfaces:
+                    raise ConfigError("Duplicate IOS XR Ethernet attachment")
+                if xr_services.PORT.fullmatch(m[1]):
+                    self.interface(m[1])["xr-efp"] = {}
+                elif xr_services.PHYSICAL.fullmatch(m[1]):
+                    self.interface(m[1])["xr-l2transport"] = True
+                else:
+                    raise ConfigError("Unsupported IOS XR Ethernet attachment")
             elif m := re.fullmatch(r"interface (.+)", line):
                 name = ospfv3.interface_name(os, m[1])
                 if not re.fullmatch(r"\S+", name) or name.lower() == "range":
                     return False
-                if "xr-efp" in self.interface(name):
+                if {"xr-efp", "xr-l2transport"} & self.interface(name).keys():
                     raise ConfigError("Conflicting Layer 2 and routed XR interface sections")
             elif (m := re.fullmatch(r"vlan (\d+)", line)) and os in {"ios", "iosxe", "nxos", "eos"}:
                 self.vlan(m[1])
@@ -695,6 +708,8 @@ class Projection:
                 and not line.startswith("authentication linksec ")
                 and dot1x.consume(os, interface_name, line, cfg)
             ):
+                return True
+            if pbr.consume_interface(os, cfg, line):
                 return True
             if port_security.consume(os, interface_name, line, cfg):
                 return True
@@ -1331,6 +1346,8 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
+    if "flow-export" in extensions:
+        extensions["flow-export"].prepare(statements)
     if platform == "sonic":
         extensions["sonic-mac"].prepare(statements)
     if platform == "sonic" and any(s.parents[0] == "ACL_TABLE_TYPE" for s in statements):

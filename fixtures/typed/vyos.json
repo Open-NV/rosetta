@@ -1822,6 +1822,168 @@
     }
   },
   {
+    "id": "pbr-ipv4-1",
+    "native": "set policy route PEERS rule 10 source address 192.0.2.0/24\nset policy route PEERS rule 10 set table 1\nset policy route PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv4",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "192.0.2.0/24",
+                  "table": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-200",
+    "native": "set policy route PEERS rule 10 source address 192.0.2.0/24\nset policy route PEERS rule 10 set table 200\nset policy route PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv4",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "192.0.2.0/24",
+                  "table": 200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv4-main",
+    "native": "set policy route PEERS rule 10 source address 192.0.2.0/24\nset policy route PEERS rule 10 set table main\nset policy route PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv4",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "192.0.2.0/24",
+                  "table": "main"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-1",
+    "native": "set policy route6 PEERS rule 10 source address 2001:db8:12::/64\nset policy route6 PEERS rule 10 set table 1\nset policy route6 PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv6",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "2001:db8:12::/64",
+                  "table": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-200",
+    "native": "set policy route6 PEERS rule 10 source address 2001:db8:12::/64\nset policy route6 PEERS rule 10 set table 200\nset policy route6 PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv6",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "2001:db8:12::/64",
+                  "table": 200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "pbr-ipv6-main",
+    "native": "set policy route6 PEERS rule 10 source address 2001:db8:12::/64\nset policy route6 PEERS rule 10 set table main\nset policy route6 PEERS interface eth0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "pbr-policy": {
+          "profile": "vyos",
+          "route": [
+            {
+              "name": "PEERS",
+              "family": "ipv6",
+              "interface": [
+                "eth0"
+              ],
+              "rule": [
+                {
+                  "sequence": 10,
+                  "source-prefix": "2001:db8:12::/64",
+                  "table": "main"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "id": "brstp-hello-time-1",
     "native": "set interfaces bridge br12 stp\nset interfaces bridge br12 hello-time 1\n",
     "expected": {

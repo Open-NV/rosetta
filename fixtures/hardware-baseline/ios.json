@@ -156,7 +156,30 @@
     "native_sha256": "47ab246663d2ee3b87ac465a77b0d440abbc6a3f64f2c27d389ce09746ce3f35",
     "statements": 3,
     "syntax_sha256": "36a42c84c7b853e4ecc306ff0a0377280fbaab38152dba2bdea009f2fbb5dcf8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "oam-port": [
+            {
+              "enabled": true,
+              "mode": "active",
+              "name": "GigabitEthernet0/1"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/1"
+              },
+              "name": "GigabitEthernet0/1"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ie4000-peer-clock": {
     "native_sha256": "c993f5434d8f989d8d2743bc7ec1de070b53aa37c6802cf4bba7c3c856d6ea9c",

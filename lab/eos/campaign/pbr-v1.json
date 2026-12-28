@@ -1,0 +1,211 @@
+{
+  "case_set_id": "eos-pbr-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "PBRA4",
+    "PBRA6",
+    "PBRC4",
+    "PBRC6",
+    "PBRP4",
+    "PBRP6",
+    "no ip icmp redirect"
+  ],
+  "cases": [
+    {
+      "id": "icmp-redirect-disable",
+      "source": "https://www.arista.com/en/um-eos/eos-ipv4",
+      "assumption": "Read back the global redirect setting. No ICMP messages are measured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "no ip icmp redirect",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "no ip icmp redirect"
+      ]
+    },
+    {
+      "id": "ipv4-pbr-routed",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Ingress policy on a guest-only Ethernet port. The next hop uses a documentation prefix with no neighbor. No packet forwarding or hardware capability is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global"
+        },
+        {
+          "command": "ip access-list PBRA4",
+          "mode": "pbr-4-acl"
+        },
+        {
+          "command": "10 permit ip 198.51.100.0/24 any",
+          "mode": "pbr-4-acl"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "class-map type pbr match-any PBRC4",
+          "mode": "pbr-4-class"
+        },
+        {
+          "command": "match ip access-group PBRA4",
+          "mode": "pbr-4-class"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type pbr PBRP4",
+          "mode": "pbr-4-policy"
+        },
+        {
+          "command": "class PBRC4",
+          "mode": "pbr-4-action"
+        },
+        {
+          "command": "set nexthop 192.0.2.2",
+          "mode": "pbr-4-action"
+        },
+        {
+          "command": "exit",
+          "mode": "pbr-4-policy"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet2",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface"
+        },
+        {
+          "command": "service-policy type pbr input PBRP4",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ip routing",
+        "ip access-list PBRA4",
+        "   10 permit ip 198.51.100.0/24 any",
+        "class-map type pbr match-any PBRC4",
+        "   match ip access-group PBRA4",
+        "policy-map type pbr PBRP4",
+        "   class PBRC4",
+        "      set nexthop 192.0.2.2",
+        "interface Ethernet2",
+        "   no switchport",
+        "   ip address 192.0.2.1/30",
+        "   service-policy type pbr input PBRP4"
+      ]
+    },
+    {
+      "id": "ipv6-pbr-routed",
+      "source": "https://www.arista.com/en/um-eos/eos-traffic-management",
+      "assumption": "Ingress policy on a guest-only Ethernet port. The next hop uses a documentation prefix with no neighbor. No packet forwarding or hardware capability is inferred.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 unicast-routing",
+          "mode": "global"
+        },
+        {
+          "command": "ipv6 access-list PBRA6",
+          "mode": "pbr-6-acl"
+        },
+        {
+          "command": "10 permit ipv6 2001:db8:123::/64 any",
+          "mode": "pbr-6-acl"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "class-map type pbr match-any PBRC6",
+          "mode": "pbr-6-class"
+        },
+        {
+          "command": "match ipv6 access-group PBRA6",
+          "mode": "pbr-6-class"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "policy-map type pbr PBRP6",
+          "mode": "pbr-6-policy"
+        },
+        {
+          "command": "class PBRC6",
+          "mode": "pbr-6-action"
+        },
+        {
+          "command": "set nexthop 2001:db8:aa::2",
+          "mode": "pbr-6-action"
+        },
+        {
+          "command": "exit",
+          "mode": "pbr-6-policy"
+        },
+        {
+          "command": "exit",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet3",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "ipv6 address 2001:db8:aa::1/64",
+          "mode": "interface"
+        },
+        {
+          "command": "service-policy type pbr input PBRP6",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "ipv6 unicast-routing",
+        "ipv6 access-list PBRA6",
+        "   10 permit ipv6 2001:db8:123::/64 any",
+        "class-map type pbr match-any PBRC6",
+        "   match ipv6 access-group PBRA6",
+        "policy-map type pbr PBRP6",
+        "   class PBRC6",
+        "      set nexthop 2001:db8:aa::2",
+        "interface Ethernet3",
+        "   no switchport",
+        "   ipv6 address 2001:db8:aa::1/64",
+        "   service-policy type pbr input PBRP6"
+      ]
+    }
+  ]
+}

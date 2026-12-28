@@ -24,6 +24,7 @@ from . import (
     ethernet,
     fhrp,
     filter_native,
+    icmp,
     isis,
     l2_protection,
     local_access,
@@ -33,6 +34,7 @@ from . import (
     neighbor_discovery,
     ospf,
     ospfv3,
+    pbr,
     policy,
     port_security,
     route_map,
@@ -93,6 +95,7 @@ def _cli(
     label_settings=None,
     mac_filters=None,
     sampling=None,
+    embedded=(),
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -143,10 +146,25 @@ def _cli(
         label_ports = {entry["name"] for entry in label_settings.get("interface", [])}
     if "dot1x" in system:
         lines.extend(dot1x.global_lines(os, system).splitlines())
+    if "icmp" in system:
+        lines.extend(icmp.global_lines(os, system))
     lines.extend(ethernet.global_lines(system))
     lines.extend(eos_tracking.lines(system))
     lines.extend(fhrp.global_lines(os, system))
     lines.extend(acl.render(os, lists))
+    embedded_ports = {}
+    flow_commands = []
+    for module, settings in embedded:
+        commands = module.render(os, settings).splitlines()
+        if os == "iosxe_sdwan" and "visibility" in settings:
+            if not commands or commands[0] != "policy":
+                raise ConfigError("Expected managed flow visibility under policy")
+            flow_commands = commands[1:]
+        else:
+            lines.extend(commands)
+        for name in module.interface_names(settings):
+            commands = module.interface_lines(os, name, settings)
+            embedded_ports.setdefault(name, []).extend(" " + line for line in commands)
     lines.extend(management.classic_netconf_lines(os, system))
     lines.extend(policy_lines(os, policies))
     lines.extend(policy.render(os, rules))
@@ -181,7 +199,11 @@ def _cli(
         lines.append("!")
     for row in interfaces:
         cfg = row["config"]
-        lines.append("interface " + row["name"] + (" l2transport" if "xr-efp" in cfg else ""))
+        lines.append(
+            "interface "
+            + row["name"]
+            + (" l2transport" if "xr-efp" in cfg or "xr-l2transport" in cfg else "")
+        )
         if "xr-efp" in cfg:
             lines.extend(xr_services.lines(cfg["xr-efp"]))
         if "storm-control" in cfg:
@@ -295,6 +317,8 @@ def _cli(
                 command = "ipv4" if xr else "ip"
                 lines.append(f" {command} address {pair}" + (" secondary" if seen else ""))
                 seen = True
+        lines.extend(embedded_ports.pop(row["name"], ()))
+        lines.extend(pbr.interface_lines(os, cfg))
         if row["name"] in label_ports:
             lines.append(" mpls ip")
         if "urpf" in cfg:
@@ -306,7 +330,7 @@ def _cli(
         if "enabled" in cfg:
             lines.append(" no shutdown" if cfg["enabled"] else " shutdown")
         lines.append("!")
-    lines.extend(sdwan.lines(overlay))
+    lines.extend(sdwan.lines(overlay, flow_commands=flow_commands))
     lines.extend(xr_gateway.lines(os, routing.get("xr-gateway", [])))
     lines.extend(eigrp.settings(os, routing.get("eigrp-process", [])))
     lines.extend(isis.settings(os, routing.get("isis-process", [])))
@@ -315,6 +339,8 @@ def _cli(
         lines.extend(bfd_processes.pop(ospf_line, []))
     if isis_links:
         raise ConfigError("IS-IS attachment requires a matching interface")
+    if embedded_ports:
+        raise ConfigError("Missing interface for a bound feature")
     if bfd_interfaces or bfd_processes:
         raise ConfigError("BFD requires a matching interface or routing process")
     lines.extend(ospfv3.settings(os, routing.get("ospfv3-process", [])))
@@ -694,6 +720,8 @@ def normalized(data, field=None):
 
 
 def translate(platform, candidate):
+    from . import profiles
+
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
@@ -709,8 +737,12 @@ def translate(platform, candidate):
         device.get("vlans", {}).get("vlan", []),
         device.get("routing", {}),
     )
+    if "icmp" in args[0] and args[0]["icmp"]["profile"] != platform:
+        raise ConfigError("ICMP controls require their original platform")
     ethernet.require_profile(platform, args[0], args[1])
-    if platform != "iosxr" and any("xr-efp" in row["config"] for row in args[1]):
+    if platform != "iosxr" and any(
+        {"xr-efp", "xr-l2transport"} & row["config"].keys() for row in args[1]
+    ):
         raise ConfigError("IOS XR Ethernet flow points require an IOS XR renderer")
     if platform != "eos" and (
         "eos-spanning-tree" in args[0]
@@ -836,6 +868,7 @@ def translate(platform, candidate):
             device.get("mpls"),
             device.get("mac-acl"),
             device.get("sflow"),
+            profiles.embedded(platform, device),
         )
     if translation:
         if platform == "sonic":
@@ -896,7 +929,6 @@ def translate(platform, candidate):
             result = _merge_relay_cli(result, dhcpv6_native)
         else:
             result += dhcpv6_native
-    from . import profiles
 
     result = profiles.render(platform, device, voice_cli + result)
     if chassis := device.get("eos-chassis"):

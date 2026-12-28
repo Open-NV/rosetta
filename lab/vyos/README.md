@@ -56,6 +56,10 @@ The candidate, source, expected typed model, and sanitized live evidence are in 
 
 The fresh run used the signature-verified `2026.12.24-0014-rolling` ISO. Sanitization confirmed the commit and exact five-statement readback. The configuration was not installed or saved across reboot. The offline frozen evidence checks are in `tests/opennv/test_vyos_ospfv3_campaign.py`.
 
+## Policy-based routing readback campaign
+
+Run `./lab/vyos/run.sh pbr` for the isolated dual-stack PBR candidate. It adds documentation-only addresses to `eth0`, applies separate IPv4 and IPv6 source-prefix rules selecting table 100 or `main`, and attaches both policies to `eth0`. It creates no route table, next hop, second interface, external connection, or traffic. The exact pinned-path candidate and synthetic console/readback checks are documented in [the PBR mode](pbr/README.md). Sanitized run output is kept under `.lab-cache/vyos-pbr`; no live run is claimed here.
+
 ## Evidence
 
 The latest successful capture is in [fixtures/captures/vyos](../../fixtures/captures/vyos/).

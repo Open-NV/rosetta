@@ -1472,13 +1472,132 @@
     "native_sha256": "baeaefb1cf99b164f1e8bde1b5492b42b27849fb14061da89c3ecb1cbd6fb67c",
     "statements": 14,
     "syntax_sha256": "a50947885636f91ed29ed17fa4f17f8b68a371d687f849b6a5577ac9956f2a3a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "enabled": true,
+          "flow-exporter": [
+            {
+              "collector": {
+                "address": "192.0.2.200",
+                "port": 4739
+              },
+              "flow-name": "LAB-EXPORT",
+              "source-interface": "Loopback0",
+              "template-interval": 5000
+            }
+          ],
+          "flow-interface": [
+            {
+              "attachment": {
+                "mode": "hardware",
+                "tracker": "LAB-HARDWARE"
+              },
+              "flow-name": "Ethernet48"
+            }
+          ],
+          "flow-tracker": [
+            {
+              "exporter-name": "LAB-EXPORT",
+              "flow-name": "LAB-HARDWARE",
+              "inactive-timeout": 60000,
+              "interval": 30000
+            }
+          ],
+          "mode": "hardware",
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "Ethernet48"
+              },
+              "name": "Ethernet48"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
   },
   "eos-ipfix-sampled-tracker": {
     "native_sha256": "ce8403e9023db97a8bb1b983a603efcad6394d2360cfeed430846cb754bb6b27",
     "statements": 13,
     "syntax_sha256": "27a1259716d79dd33cc9ee96e360adb2ae1e2f714fa7712abf87b4bf793a6933",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "collector": {
+                "address": "192.0.2.200",
+                "port": 4739
+              },
+              "enabled": true,
+              "flow-name": "LAB-EXPORT",
+              "source-interface": "Loopback0",
+              "template-interval": 60000
+            }
+          ],
+          "flow-interface": [
+            {
+              "attachment": {
+                "mode": "sampled",
+                "tracker": "LAB-SAMPLED"
+              },
+              "flow-name": "Ethernet1"
+            }
+          ],
+          "flow-tracker": [
+            {
+              "exporter-name": "LAB-EXPORT",
+              "flow-name": "LAB-SAMPLED"
+            }
+          ],
+          "mode": "sampled",
+          "profile": "eos",
+          "sample-rate": 1024
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "ipv4-routing": true
+          }
+        }
+      }
+    }
   },
   "eos-ipsec-key-length-check": {
     "native_sha256": "02a16fa535053d3b24ed2d10acda3f198343547df9acea6f41735e9d245b84f2",
@@ -1569,7 +1688,18 @@
     "native_sha256": "b43811f399ec9ab5f88d506ef6396673744f778f823a2ca79169cb1ab929e2e2",
     "statements": 1,
     "syntax_sha256": "d1955f1af2f62e56d98a3302a0295143f0a1eea43c2aa71e55f7214e57ed667e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "eos",
+              "redirects-enabled": false
+            }
+          }
+        }
+      }
+    }
   },
   "eos-ipv6-acl": {
     "native_sha256": "7ed3d5fa7e1acf3a85c63a83778f402e3489fb5dffef3c308e09a79045124aa8",
@@ -2796,13 +2926,129 @@
     "native_sha256": "60180cd648aaf4c85ea9c6db909915b658bb66fc6dc862f8616340b1ea121b4e",
     "statements": 9,
     "syntax_sha256": "7317873afa832b4eaaa860e96d84b403e10a4e4f9715bdd7ba7fffcee39c9a37",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR-MATCH",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan100"
+              },
+              "name": "Vlan100"
+            }
+          ]
+        },
+        "pbr-policy": {
+          "class-map": [
+            {
+              "acl": "LAB-PBR-MATCH",
+              "family": "ipv4",
+              "match-mode": "match-any",
+              "name": "LAB-PBR-CLASS"
+            }
+          ],
+          "interface": [
+            {
+              "name": "Vlan100",
+              "policy": "LAB-PBR"
+            }
+          ],
+          "policy-map": [
+            {
+              "class": [
+                {
+                  "action": "nexthop",
+                  "name": "LAB-PBR-CLASS",
+                  "value": "192.0.2.254"
+                }
+              ],
+              "name": "LAB-PBR"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-pbr-ipv6-policy": {
     "native_sha256": "398d5d7331ee90e5fb51b5c37573a0b3f8ab4d8e728cafe23c05a3b047eff702",
     "statements": 7,
     "syntax_sha256": "5570ba4a4eabfb0efc7c5e8e7695ddf5a32f8427160721237d6703a6d5ec61d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "sequence": 10,
+                  "source": {
+                    "prefix": "2001:db8:100::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-PBR-V6",
+              "platform": "eos",
+              "type": "extended"
+            }
+          ]
+        },
+        "pbr-policy": {
+          "class-map": [
+            {
+              "acl": "LAB-PBR-V6",
+              "family": "ipv6",
+              "match-mode": "match-any",
+              "name": "LAB-PBR-V6-CLASS"
+            }
+          ],
+          "policy-map": [
+            {
+              "class": [
+                {
+                  "action": "nexthop",
+                  "name": "LAB-PBR-V6-CLASS",
+                  "value": "2001:db8:ffff::1"
+                }
+              ],
+              "name": "LAB-PBR-V6"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-pim-shared-rp-groups": {
     "native_sha256": "cb5fa8174a76ec188be19ebe761a608c5d04b7c419aa322c150e21f1f1650b35",

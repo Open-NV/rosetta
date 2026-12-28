@@ -2528,7 +2528,18 @@
     "native_sha256": "322616f424c54143e1bb1056cef55056ec7cdf89786e80ebe80a4d227d5765bf",
     "statements": 1,
     "syntax_sha256": "66c568cca2bddb8d5734024579e0b39e4c53d817783730b0e069a19e5f9d8505",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "nxos",
+              "tcp-path-mtu-discovery": true
+            }
+          }
+        }
+      }
+    }
   },
   "nxos-ipv6-dhcp-relay-source": {
     "native_sha256": "f3cadf59a693efb06eec5863764086650aee1cc6e19d9e662757df1a9516e52a",
@@ -3346,19 +3357,87 @@
     "native_sha256": "bd2b8bf1ef18a667c77c44c502d1c404d02d7834d538f84e01d9ddfaa8977ac3",
     "statements": 7,
     "syntax_sha256": "6a107501da1eb9e7db2369e4c696e6f49cd4639332f7ba972d38221048d6e005",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-record": [
+            {
+              "collect": [
+                "counter bytes long",
+                "counter packets long"
+              ],
+              "flow-name": "LAB-IPV4",
+              "match": [
+                "ipv4 source address",
+                "ipv4 destination address",
+                "transport source-port",
+                "transport destination-port"
+              ]
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-netflow-monitor-attach": {
     "native_sha256": "76610192f087574f24788b8a5e6ae0717d969dc578d6e79927b9cffa98017a1f",
     "statements": 5,
     "syntax_sha256": "603b5e892faeac9d3c09752cd5ecde5b9d8be59bc91de3601a6cfd39e6b2d8cb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-interface": [
+            {
+              "attachment": {
+                "direction": "input",
+                "monitor": "LAB-MONITOR"
+              },
+              "flow-name": "Ethernet1/32"
+            }
+          ],
+          "flow-monitor": [
+            {
+              "exporter": "LAB-EXPORT",
+              "flow-name": "LAB-MONITOR",
+              "record": "LAB-IPV4"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/32"
+              },
+              "name": "Ethernet1/32"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-netflow-v9-exporter": {
     "native_sha256": "cf65dd01f098fb142aaf5c41b6f64c75e3f545e6c37826553515ebc4c650dae4",
     "statements": 5,
     "syntax_sha256": "40ed0fefb7973ee236098eb11011979c0781c86a15e5cf47d64c6513e2bc03fe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.30",
+              "flow-name": "LAB-EXPORT",
+              "port": 2055,
+              "source-interface": "loopback0",
+              "version": "netflow-v9"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-ntp-server": {
     "native_sha256": "1576ccc4af42b86a0767adc91b3357bb9a9400beb5bae16e4ac953c29490c9b4",
@@ -3636,13 +3715,159 @@
     "native_sha256": "c2e2fc98b6b29972ab80af3b32ec4ebdad41f1a375c50a5d512d026f585a46ba",
     "statements": 8,
     "syntax_sha256": "b240287c346148c4bea86bf4012be962942748d30de933e20c10c3522d0cb0ca",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "prefix": "192.0.2.0/24"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120",
+                "pbr-attachment": [
+                  {
+                    "family": "ipv4",
+                    "profile": "nxos",
+                    "route-map": "LAB-PBR"
+                  }
+                ]
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PBR",
+              "statement": [
+                {
+                  "action": "permit",
+                  "pbr": {
+                    "access-list": "LAB-PBR",
+                    "family": "ipv4",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.254"
+                      }
+                    ],
+                    "profile": "nxos"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pbr"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-pbr-ipv6-next-hop": {
     "native_sha256": "fb2c1e56ec2418266f2b4145e235a2775a2f75c2500c8eab31ebe5b58dd2d6c8",
     "statements": 8,
     "syntax_sha256": "04bcc7619cb1bc0d163157e84b69a97090a5f3cb0fb87bb8fd17cda0c7f87e99",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ipv6",
+                  "source": {
+                    "prefix": "2001:db8:120::/64"
+                  }
+                }
+              ],
+              "family": "ipv6",
+              "name": "LAB-PBR6",
+              "platform": "nxos",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Vlan120",
+                "pbr-attachment": [
+                  {
+                    "family": "ipv6",
+                    "profile": "nxos",
+                    "route-map": "LAB-PBR6"
+                  }
+                ]
+              },
+              "name": "Vlan120"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PBR6",
+              "statement": [
+                {
+                  "action": "permit",
+                  "pbr": {
+                    "access-list": "LAB-PBR6",
+                    "family": "ipv6",
+                    "pbr-hop": [
+                      {
+                        "address": "2001:db8::fe"
+                      }
+                    ],
+                    "profile": "nxos"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "pbr"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-pim-sparse-rp": {
     "native_sha256": "5e5d6666784b060f4efc3eaa8c8cf448b147caece368bff41919793d1bf7ca99",

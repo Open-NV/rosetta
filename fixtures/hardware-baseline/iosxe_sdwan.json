@@ -241,7 +241,18 @@
     "native_sha256": "f83f3ab0d9f19d553ee84d62f8d1bbb172fb2d074899d54345dc4e7f3cc1764d",
     "statements": 1,
     "syntax_sha256": "9e3deb0f54386007f0a6eb794a793b319614d04dc7b121f35dd389e61fc99319",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe_sdwan",
+              "unreachable-rate-ms": 250
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-iox-enable": {
     "native_sha256": "df406e6b6ef6bfecc6a8b41624f7c70d854333dc99eed32b8ad79a9a85fd16d7",
@@ -289,13 +300,55 @@
     "native_sha256": "f0b7814fd2bdfe46b5b56b1b6a1603c74f10ee62e068d58668854890faf276df",
     "statements": 2,
     "syntax_sha256": "4d48ef35282fb7db1e8e36ded2ca922ce200dd759904750d9fa0d70f5f96ad78",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet2.210",
+                "pbr-attachment": [
+                  {
+                    "family": "ipv4",
+                    "profile": "iosxe_sdwan",
+                    "route-map": "LAB-PBR"
+                  }
+                ]
+              },
+              "name": "GigabitEthernet2.210"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-link-oam-passive": {
     "native_sha256": "d3238e97559658cf0b6ab48fab013411649d82f9886770a327c2a788ef239368",
     "statements": 2,
     "syntax_sha256": "eb4ffb4f1275f14a8ca76edfb29af9581878bcbda8b36e0da468cc697c4e022d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "oam-port": [
+            {
+              "mode": "passive",
+              "name": "GigabitEthernet0/0/2"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/2"
+              },
+              "name": "GigabitEthernet0/0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-macsec-edge-must-secure": {
     "native_sha256": "c90db3b6810fd73ae39f8ac474bdce32a1417968236e91367001949a048759c6",

@@ -390,6 +390,126 @@ def bridge_vectors(platform, case):
         )
 
 
+def policy_probe_vectors(platform, port, case):
+    base = "ip icmp rate-limit unreachable"
+    forms = []
+    if platform in {"ios", "iosxe", "iosxe_sdwan"}:
+        forms.extend(
+            [
+                ("general", base + " 800", {"unreachable-rate-ms": 800}),
+                ("disabled", "no " + base, {"unreachable-limit-enabled": False}),
+            ]
+        )
+    if platform in {"ios", "iosxe"}:
+        forms.extend(
+            [
+                ("logging-only", base + " log", {"unreachable-logging": {}}),
+                (
+                    "logging-packets",
+                    base + " 700 log 900",
+                    {"unreachable-rate-ms": 700, "unreachable-logging": {"packets": 900}},
+                ),
+                (
+                    "df-logging",
+                    base + " df 900 log 1200 120000",
+                    {
+                        "unreachable-df-rate-ms": 900,
+                        "unreachable-df-logging": {"packets": 1200, "interval-ms": 120000},
+                    },
+                ),
+                (
+                    "independent",
+                    base + " 800\n" + base + " df 1500",
+                    {"unreachable-rate-ms": 800, "unreachable-df-rate-ms": 1500},
+                ),
+            ]
+        )
+    if platform == "iosxr":
+        base = "icmp ipv4 rate-limit unreachable"
+        forms = [
+            ("df", base + " DF 1000", {"unreachable-df-rate-ms": 1000}),
+            ("general", base + " 500", {"unreachable-rate-ms": 500}),
+            (
+                "independent",
+                base + " DF 800\n" + base + " 600",
+                {"unreachable-rate-ms": 600, "unreachable-df-rate-ms": 800},
+            ),
+        ]
+    if platform == "nxos":
+        forms = [("tcp-path", "ip tcp path-mtu-discovery", {"tcp-path-mtu-discovery": True})]
+    if platform == "eos":
+        forms = [("redirect-off", "no ip icmp redirect", {"redirects-enabled": False})]
+    for name, native, settings in forms:
+        yield case(
+            "icmp-" + name, native, system={"config": {"icmp": {"profile": platform, **settings}}}
+        )
+    if platform in {"ios", "iosxe", "iosxe_sdwan", "nxos"}:
+        for family, syntax, hop in [("ipv4", "ip", "192.0.2.9"), ("ipv6", "ipv6", "2001:db8::9")]:
+            if family == "ipv6" and platform != "nxos":
+                continue
+            attachment = {"profile": platform, "family": family, "route-map": "RELAY"}
+            yield case(
+                "pbr-binding-" + family,
+                f"interface {port}\n {syntax} policy route-map RELAY",
+                interfaces={
+                    "interface": [
+                        {"name": port, "config": {"name": port, "pbr-attachment": [attachment]}}
+                    ]
+                },
+            )
+            if platform == "iosxe_sdwan":
+                continue
+            for tracked in [False, True] if platform == "iosxe" else [False]:
+                values = [{"address": hop}]
+                cmd = f"set {syntax} next-hop {hop}"
+                if tracked:
+                    values = [
+                        {"address": "192.0.2.9", "preference": 10, "track": 7},
+                        {"address": "192.0.2.10", "preference": 20, "track": 9},
+                    ]
+                    cmd = "set ip next-hop verify-availability 192.0.2.9 10 track 7\n set ip next-hop verify-availability 192.0.2.10 20 track 9"
+                clause = {
+                    "profile": platform,
+                    "family": family,
+                    "access-list": "PARTNERS",
+                    "pbr-hop": values,
+                }
+                yield case(
+                    "pbr-" + family + ("-tracked" if tracked else "-direct"),
+                    f"route-map RELAY permit 10\n match {syntax} address PARTNERS\n {cmd}",
+                    **{
+                        "routing-policy": {
+                            "route-map": [
+                                {
+                                    "name": "RELAY",
+                                    "statement": [
+                                        {"sequence": 10, "action": "permit", "pbr": clause}
+                                    ],
+                                }
+                            ]
+                        }
+                    },
+                )
+    if platform == "vyos":
+        for family, keyword, prefix in [
+            ("ipv4", "route", "192.0.2.0/24"),
+            ("ipv6", "route6", "2001:db8:12::/64"),
+        ]:
+            for table in (1, 200, "main"):
+                key = f"set policy {keyword} PEERS"
+                route = {
+                    "name": "PEERS",
+                    "family": family,
+                    "interface": [port],
+                    "rule": [{"sequence": 10, "source-prefix": prefix, "table": table}],
+                }
+                yield case(
+                    f"pbr-{family}-{table}",
+                    f"{key} rule 10 source address {prefix}\n{key} rule 10 set table {table}\n{key} interface {port}",
+                    **{"pbr-policy": {"profile": platform, "route": [route]}},
+                )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -2027,6 +2147,7 @@ def vectors(platform):
                     routing={"ospfv2-process": [{"id": "33", "ios-lfa": settings}]},
                 )
 
+    yield from policy_probe_vectors(platform, port, case)
     yield from bridge_vectors(platform, case)
     yield from access_vectors(platform, port, case)
     yield from rip_vectors(platform, port, case)

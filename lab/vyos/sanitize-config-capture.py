@@ -123,6 +123,19 @@ PHASES: dict[str, dict[str, Any]] = {
             "set system sflow ",
         ),
     },
+    "pbr": {
+        "candidate": "pbr.set",
+        "raw": "pbr.raw.txt",
+        "fixture": None,
+        "start": "ROSETTA_PBR_READBACK_START",
+        "end": "ROSETTA_PBR_READBACK_END",
+        "count": 12,
+        "strict_prefixes": (
+            "set interfaces ethernet eth0 ",
+            "set policy route ",
+            "set policy route6 ",
+        ),
+    },
 }
 
 
@@ -152,7 +165,7 @@ def main() -> int:
     candidate_path = scratch_dir / spec["candidate"]
     raw_path = scratch_dir / spec["raw"]
     if spec["fixture"] is None:
-        fixture_path = Path(__file__).parent / "access/candidate.set"
+        fixture_path = Path(__file__).parent / f"{phase}/candidate.set"
     else:
         fixture_path = (
             Path(__file__).resolve().parents[2] / "fixtures/captures/vyos" / spec["fixture"]
@@ -196,7 +209,7 @@ def main() -> int:
     # An ISO can declare a bare loopback or generate a MAC. Exclude only
     # unchanged defaults from a bounded initial readback. Never export a MAC.
     boot_defaults = set()
-    if phase in {"igp", "multicast", "discovery", "wan", "links", "access"}:
+    if phase in {"igp", "multicast", "discovery", "wan", "links", "access", "pbr"}:
         prefix = f"ROSETTA_{phase.upper()}_INITIAL_"
         before, after = prefix + "START", prefix + "END"
         first, last = source.find(before), source.find(after)
@@ -213,10 +226,13 @@ def main() -> int:
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
-            if phase == "access" and tokens in {
-                ("set", "interfaces", "ethernet", "eth0"),
-                ("set", "interfaces", "ethernet", "eth1"),
-            }:
+            allowed_boot_ports = {"eth0", "eth1"} if phase == "access" else {"eth0"}
+            if (
+                phase in {"access", "pbr"}
+                and tokens[:3] == ("set", "interfaces", "ethernet")
+                and len(tokens) == 4
+                and tokens[3] in allowed_boot_ports
+            ):
                 if tokens in boot_defaults:
                     return 1
                 boot_defaults.add(tokens)
@@ -291,6 +307,8 @@ def main() -> int:
         "prerequisites": (
             ["eth0", "eth1"]
             if phase == "access"
+            else ["eth0"]
+            if phase == "pbr"
             else ["eth0", "lo"]
             if phase in {"ospfv3", "igp", "multicast", "discovery", "wan", "links"}
             else []
@@ -332,6 +350,16 @@ def main() -> int:
                 "bridge_packet_filtering_asserted": False,
                 "sflow_export_asserted": False,
                 "collector_reachability_asserted": False,
+            }
+        )
+    if phase == "pbr":
+        provenance.update(
+            {
+                "readback_scope": "dual-stack source-prefix PBR attached only to eth0, exact candidate statements",
+                "traffic_generated": False,
+                "routing_tables_created": False,
+                "pbr_forwarding_asserted": False,
+                "next_hop_reachability_asserted": False,
             }
         )
     if phase == "wan":

@@ -15,6 +15,8 @@ ios,typed,static-vrf-0,static-route-vrf,1
 ios,typed,static-vrf-1,static-route-vrf,1
 ios,typed,static-vrf-2,static-route-vrf,1
 ios,typed,policy-out,bgp-route-map,1
+ios,typed,pbr-binding-ipv4,pbr-route-map,1
+ios,typed,pbr-ipv4-direct,pbr-acl,1
 ios,typed,rip-extranet-in,rip-interface,1
 ios,typed,rip-extranet-in,rip-prefix-list,1
 ios,typed,rip-extranet-out,rip-interface,1
@@ -36,6 +38,9 @@ ios,research,ios-ip-sla-track,probe-source-interface,1
 ios,research,ios-ldp-router-id,ldp-router-id-interface,1
 ios,research,ios-management-aaa-session-auth,aaa-new-model,1
 ios,research,ios-msdp,multicast-interface,1
+ios,research,ios-netflow-interface-attach,flow-interface-monitor,1
+ios,research,ios-netflow-record-monitor,flow-monitor-exporter,1
+ios,research,ios-netflow-v9-exporter,flow-exporter-source,1
 ios,research,ios-relay6-link-local,dhcpv6-outgoing-interface,1
 ios,research,ios-rip-conditional-default,rip-default-route-map,1
 ios,research,ios-rip-partner-key-reference,rip-external-key-chain,1
@@ -61,6 +66,10 @@ iosxe,typed,static-vrf-2,static-route-vrf,1
 iosxe,typed,policy-out,bgp-route-map,1
 iosxe,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe,typed,dhcp-relay-profile,interface-vrf,1
+iosxe,typed,pbr-binding-ipv4,pbr-route-map,1
+iosxe,typed,pbr-ipv4-direct,pbr-acl,1
+iosxe,typed,pbr-ipv4-tracked,pbr-acl,1
+iosxe,typed,pbr-ipv4-tracked,pbr-track,1
 iosxe,typed,rip-extranet-in,rip-interface,1
 iosxe,typed,rip-extranet-in,rip-prefix-list,1
 iosxe,typed,rip-extranet-out,rip-interface,1
@@ -89,6 +98,11 @@ iosxe,research,iosxe-mgmt-vrf-port,interface-vrf,1
 iosxe,research,iosxe-msdp-peer,multicast-interface,1
 iosxe,research,iosxe-multicast-vrf,multicast-vrf,1
 iosxe,research,iosxe-nat-overload,nat-egress-interface,1
+iosxe,research,iosxe-netflow-exporter,flow-exporter-source,1
+iosxe,research,iosxe-netflow-interface-attach,flow-interface-monitor,1
+iosxe,research,iosxe-netflow-monitor,flow-monitor-exporter,1
+iosxe,research,iosxe-netflow-monitor,flow-monitor-record,1
+iosxe,research,iosxe-pbr-track,pbr-track,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,1
 iosxe,research,iosxe-policy-inheritance-sequence,bgp-template-route-map,2
 iosxe,research,iosxe-qos-marking,qos-policy-class-map,1
@@ -117,6 +131,7 @@ iosxe_sdwan,typed,static-vrf-1,static-route-vrf,1
 iosxe_sdwan,typed,static-vrf-2,static-route-vrf,1
 iosxe_sdwan,typed,dhcp-relay-profile,dhcp-relay-vrf,1
 iosxe_sdwan,typed,dhcp-relay-profile,interface-vrf,1
+iosxe_sdwan,typed,pbr-binding-ipv4,pbr-route-map,1
 iosxe_sdwan,research,cedge-v4-add-community,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v4-local-preference,route-map-prefix-list,1
 iosxe_sdwan,research,cedge-v6-deny-list,route-map-prefix-list,1
@@ -154,6 +169,7 @@ iosxe_sdwan,research,iosxe-sdwan-service-ethernet,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-interface,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-service-loopback,interface-vrf,1
 iosxe_sdwan,research,iosxe-sdwan-static-route-service-vrf,static-route-vrf,1
+iosxe_sdwan,hardware,iosxe-sdwan-l3-pbr,pbr-route-map,1
 nxos,typed,aclbind-ipv4-in,interface-acl,1
 nxos,typed,aclbind-ipv4-out,interface-acl,1
 nxos,typed,aclbind-ipv6-in,interface-acl,1
@@ -169,6 +185,12 @@ nxos,typed,routemap-60,route-map-prefix-list,1
 nxos,typed,vrf,interface-vrf,1
 nxos,typed,dhcp-relay-profile,dhcp-relay-source-interface,1
 nxos,typed,dhcp-relay-profile,dhcp-relay-vrf,1
+nxos,typed,pbr-binding-ipv4,pbr-nxos-feature,1
+nxos,typed,pbr-binding-ipv4,pbr-route-map,1
+nxos,typed,pbr-ipv4-direct,pbr-acl,1
+nxos,typed,pbr-binding-ipv6,pbr-nxos-feature,1
+nxos,typed,pbr-binding-ipv6,pbr-route-map,1
+nxos,typed,pbr-ipv6-direct,pbr-acl,1
 nxos,research,nxos-bgp-policy-attachment,bgp-route-map,1
 nxos,research,nxos-bgp-template,bgp-template-source-interface,1
 nxos,research,nxos-dhcp-snooping-alternate,snooping-vlan,1
@@ -178,6 +200,14 @@ nxos,research,nxos-ldp-router-id,ldp-router-id-interface,1
 nxos,research,nxos-macsec-interface,interface-macsec-policy,1
 nxos,research,nxos-macsec-port-channel-member,interface-macsec-policy,1
 nxos,research,nxos-msdp-peer,multicast-interface,1
+nxos,research,nxos-netflow-ipv4-record,flow-netflow-feature,1
+nxos,research,nxos-netflow-monitor-attach,flow-monitor-exporter,1
+nxos,research,nxos-netflow-monitor-attach,flow-monitor-record,1
+nxos,research,nxos-netflow-monitor-attach,flow-netflow-feature,1
+nxos,research,nxos-netflow-v9-exporter,flow-exporter-source,1
+nxos,research,nxos-netflow-v9-exporter,flow-netflow-feature,1
+nxos,research,nxos-pbr-ipv4-next-hop,pbr-svi-feature,1
+nxos,research,nxos-pbr-ipv6-next-hop,pbr-svi-feature,1
 nxos,research,nxos-qos-marking,qos-policy-class-map,1
 nxos,research,nxos-qos-shaping-scheduling,qos-policy-class-map,1
 nxos,research,nxos-relay6-egress,dhcpv6-outgoing-interface,1
@@ -212,6 +242,7 @@ iosxr,research,iosxr-mpls-ldp-vrf-router-id,mpls-vrf,1
 iosxr,research,iosxr-msdp-peer-originator-id,multicast-interface,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-inside-vrf,1
 iosxr,research,iosxr-nat44-cgn-pool-map,nat-outside-vrf,1
+iosxr,research,iosxr-netflow-exporter-sampler,flow-exporter-source,1
 iosxr,research,iosxr-pim-interface-dr-priority,multicast-interface,1
 iosxr,research,iosxr-pim-rp-address-and-interface,multicast-interface,1
 iosxr,research,iosxr-relay6-shared,dhcpv6-relay-interface,1
@@ -291,6 +322,12 @@ vyos,typed,routemap-60,route-map-prefix-list,1
 vyos,typed,vrf,interface-vrf,1
 vyos,typed,dhcp-relay-profile,dhcp-relay-listen-interface,1
 vyos,typed,dhcp-relay-profile,dhcp-relay-upstream-interface,1
+vyos,typed,pbr-ipv4-1,pbr-interface,1
+vyos,typed,pbr-ipv4-200,pbr-interface,1
+vyos,typed,pbr-ipv4-main,pbr-interface,1
+vyos,typed,pbr-ipv6-1,pbr-interface,1
+vyos,typed,pbr-ipv6-200,pbr-interface,1
+vyos,typed,pbr-ipv6-main,pbr-interface,1
 vyos,typed,brguard-bpdu-guard,bridge-member-interface,1
 vyos,typed,brguard-root-guard,bridge-member-interface,1
 vyos,typed,bridge-isolated,bridge-member-interface,1
@@ -316,6 +353,7 @@ vyos,research,vyos-more-bridge-isolated-member,bridge-member-interface,1
 vyos,research,vyos-more-bridge-native-vlan,bridge-member-interface,1
 vyos,research,vyos-more-bridge-root-guard,bridge-member-interface,1
 vyos,research,vyos-more-bridge-vlan-svi,bridge-member-interface,1
+vyos,research,vyos-more-flow-export-version,flow-interface,1
 vyos,research,vyos-more-source-pool,nat-interface,1
 vyos,research,vyos-mpls-forwarding-ttl-profile,mpls-interface,1
 vyos,research,vyos-mpls-ldp-router-and-interface,mpls-interface,1
@@ -324,6 +362,7 @@ vyos,research,vyos-nat44-dnat-tcp,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,1
 vyos,research,vyos-nat44-paired-loopback,nat-interface,2
 vyos,research,vyos-nat44-snat-pinned-host,nat-interface,1
+vyos,research,vyos-netflow-exporter,flow-interface,1
 vyos,research,vyos-phase3-access-port-native-vlan,bridge-member-interface,1
 vyos,research,vyos-phase3-access-port-tagged-vif,bridge-member-interface,1
 vyos,research,vyos-phase3-vlan-aware-bridge-qinq,bridge-member-interface,1
@@ -334,6 +373,12 @@ vyos,research,vyos-pim-interface-source,multicast-interface,1
 vyos,research,vyos-pim-rp-groups,multicast-interface,1
 vyos,research,vyos-pim6-interface-priority,multicast-interface,1
 vyos,research,vyos-pim6-static-rp-groups,multicast-interface,1
+vyos,research,vyos-policy-route-ipv4-1,pbr-interface,1
+vyos,research,vyos-policy-route-ipv4-200,pbr-interface,1
+vyos,research,vyos-policy-route-ipv4-main,pbr-interface,1
+vyos,research,vyos-policy-route-ipv6-1,pbr-interface,1
+vyos,research,vyos-policy-route-ipv6-200,pbr-interface,1
+vyos,research,vyos-policy-route-ipv6-main,pbr-interface,1
 vyos,research,vyos-rip-network-auth-and-timers,rip-interface,1
 vyos,research,vyos-sflow-dual-stack-export,sflow-agent-interface,1
 vyos,research,vyos-sflow-dual-stack-export,sflow-interface,1

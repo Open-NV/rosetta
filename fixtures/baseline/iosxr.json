@@ -1853,6 +1853,58 @@
     "syntax_sha256": "1f407644d5717201d8e0ba9a0bbbcdb631c713b955e22a54def7591c4762005c",
     "typed": null
   },
+  "iosxr-icmp-interval-df": {
+    "native_sha256": "ba3dae767675585b32a525ef4b09e1ca0025271aa7058579854b79723bd4d688",
+    "statements": 1,
+    "syntax_sha256": "d6ba1f0de664205b7065297366605fe01822bfbcc5b6ec5401c842f8817ad418",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-df-rate-ms": 1000
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-icmp-interval-general": {
+    "native_sha256": "8d3094a9a3515015bcbeb74b3b8540268f94966bd382fb44f97f565dd616e8ee",
+    "statements": 1,
+    "syntax_sha256": "f5080fb0832cf0e4517916d02aad68e4e2bcd4f0267a9b161da83dd6607e67cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-rate-ms": 500
+            }
+          }
+        }
+      }
+    }
+  },
+  "iosxr-icmp-interval-paired": {
+    "native_sha256": "7797ab6aa0bdd90998c2e62a6689811d9dfd900ed5ffcdb11976bb91fb3dfdbf",
+    "statements": 2,
+    "syntax_sha256": "dbc5b0de1f5f02927273562aa156121396c79d1a922289a6da915550cea86ab9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxr",
+              "unreachable-df-rate-ms": 1500,
+              "unreachable-rate-ms": 750
+            }
+          }
+        }
+      }
+    }
+  },
   "iosxr-icmp-rate-limit": {
     "native_sha256": "ebee2231a0164cc8b7c7561d787e7f1c79039e9e1a39d4f52ad8b9c61e7dcab4",
     "statements": 1,
@@ -2803,7 +2855,24 @@
     "native_sha256": "ce1840610507daf808414ebe44cbc521f6802a5230e4c88096be7581ae88f934",
     "statements": 7,
     "syntax_sha256": "8810b9b2b3b9c85422608ea8dea1d7041529a6c0197cca0035c90dce93f0dfac",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.50",
+              "flow-name": "LAB-EXPORTER",
+              "interface-table-timeout": 300,
+              "port": 2055,
+              "source-interface": "Loopback0",
+              "template-timeout": 600,
+              "version": "v9"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-nsr-process-failure-switchover": {
     "native_sha256": "f1e9bd34c93e52d70b64f1c67ec120bf544f0381b6e239c4626f6f40f05f822f",
@@ -2923,7 +2992,78 @@
     "native_sha256": "293bfe1e1f884245fe6a92fee462eb30008e4ac5222745d010b360307c8f30b6",
     "statements": 12,
     "syntax_sha256": "99e76cd2c4a00e823babaf31b982f47ec2648eabfc39bbaa70c175df3f2c36bf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "host": "192.0.2.20"
+                  },
+                  "position": 1,
+                  "protocol": "ipv4",
+                  "sequence": 10,
+                  "source": {
+                    "any": true
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR-ACL",
+              "platform": "iosxr",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigE0/0/0/9"
+              },
+              "name": "TenGigE0/0/0/9"
+            }
+          ]
+        },
+        "pbr-policy": {
+          "class-map": [
+            {
+              "acl": "LAB-PBR-ACL",
+              "family": "ipv4",
+              "match-mode": "match-any",
+              "name": "LAB-PBR-CLASS"
+            }
+          ],
+          "interface": [
+            {
+              "name": "TenGigE0/0/0/9",
+              "policy": "LAB-PBR"
+            }
+          ],
+          "policy-map": [
+            {
+              "class": [
+                {
+                  "action": "nexthop",
+                  "name": "LAB-PBR-CLASS",
+                  "value": "192.0.2.2"
+                },
+                {
+                  "action": "transmit",
+                  "name": "class-default",
+                  "value": "transmit"
+                }
+              ],
+              "name": "LAB-PBR"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-pim-interface-dr-priority": {
     "native_sha256": "d860cb65e4a0409c3e32931b1c369894dbae0a1a27633866992fe3deb227fd02",

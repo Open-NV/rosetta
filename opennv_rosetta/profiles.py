@@ -5,10 +5,13 @@ import json
 from . import (
     active_probes,
     console,
+    ethernet_oam,
+    flow_export,
     mac_acl,
     mpls,
     multicast,
     multichassis,
+    pbr_policy,
     qos,
     rip,
     sflow,
@@ -27,6 +30,9 @@ FEATURES = {
     "sonic-mac": sonic_mac,
     "sonic-storm-control": sonic_storm,
     "sonic-flex-counters": sonic_flex,
+    "flow-export": flow_export,
+    "ethernet-oam": ethernet_oam,
+    "pbr-policy": pbr_policy,
     "qos": qos,
     "active-probes": active_probes,
     "console": console,
@@ -55,7 +61,24 @@ def projections(platform):
 def validate(device):
     for key, module in FEATURES.items():
         if key in device:
-            module.validate(device[key])
+            if key == "pbr-policy":
+                pbr_policy.validate(device[key], device.get("access-lists", {}))
+            else:
+                module.validate(device[key])
+
+
+# Definitions for these subtrees have to follow ACLs and precede the port
+# stanzas. VyOS emits a flat command set through render() as usual.
+EMBEDDED = ("ethernet-oam", "pbr-policy", "flow-export")
+
+
+def embedded(profile, device):
+    for key in EMBEDDED:
+        if key in device:
+            data = device[key]
+            if data["profile"] != profile:
+                raise ConfigError("Profile-bound configuration cannot change platforms")
+            yield FEATURES[key], data
 
 
 def render(profile, device, native):
@@ -65,6 +88,9 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key in EMBEDDED and profile != "vyos":
+            # CLI policy definitions are emitted after the ACL, before the binding.
+            continue
         if profile == "sonic":
             tables = json.loads(native)
             for table, rows in module.config_db(data).items():

@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from . import bgp_filters
+from . import bgp_filters, pbr
 from .bgp_filters import community
 from .model import ConfigError
 from .policy import LIST_PLATFORMS, decimal, store
@@ -35,6 +35,7 @@ def validate_maps(policy):
         if row["profile"] in LIST_PLATFORMS
     }
     for item in policy.get("route-map", []):
+        pbr.validate_map(item)
         for row in item["statement"]:
             for kind in ("community", "as-path"):
                 name = row.get("match-" + kind)
@@ -110,7 +111,7 @@ class RouteMaps:
             if m := re.fullmatch(r"match (community|as-path) (\S+)", s.command):
                 store(row, "match-" + m[1], m[2])
                 return True
-            return action(row, s.command, False)
+            return pbr.consume_statement(platform, row, s.command) or action(row, s.command, False)
         return False
 
     def vyos(self, fields):
@@ -199,6 +200,8 @@ def render(platform, policy, db=None):
                 body = " "
             else:
                 raise ConfigError("No automatic conversion of route maps to XR routing policy")
+            if "pbr" in row:
+                lines.extend(pbr.statement_lines(platform, row["pbr"]))
             for family, key in MATCH.items():
                 if key in row:
                     lines.append(body + f"match {family} address prefix-list {row[key]}")

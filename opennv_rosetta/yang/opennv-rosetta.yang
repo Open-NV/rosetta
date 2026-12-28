@@ -600,6 +600,224 @@ module opennv-rosetta {
         leaf rate-kbps { type uint32 { range "0..100000000"; } mandatory true; units "kbit/s"; }
       }
     }
+    container pbr-policy {
+      presence "Selected policy-based routing configuration";
+      leaf profile {
+        type enumeration { enum eos; enum iosxr; enum vyos; }
+        mandatory true;
+      }
+      list class-map {
+        key "name";
+        leaf name { type string; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+        leaf match-mode { type enumeration { enum match-any; enum match-all; } mandatory true; }
+        leaf acl { type string; mandatory true; }
+      }
+      list policy-map {
+        key "name";
+        leaf name { type string; }
+        list class {
+          ordered-by user;
+          key "name";
+          leaf name { type string; }
+          leaf action { type enumeration { enum nexthop; enum transmit; } mandatory true; }
+          leaf value { type string; mandatory true; }
+        }
+      }
+      list interface {
+        key "name";
+        leaf name { type string; }
+        leaf policy { type string; mandatory true; }
+      }
+      list route {
+        key "name";
+        leaf name { type string; }
+        leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+        leaf-list interface { type string; min-elements 1; }
+        list rule {
+          key "sequence";
+          leaf sequence { type uint32 { range "1..999999"; } }
+          leaf source-prefix { type string; }
+          leaf destination-prefix { type string; }
+          leaf table { type union { type uint8 { range "1..200"; } type enumeration { enum main; } } mandatory true; }
+          must "source-prefix or destination-prefix";
+        }
+      }
+    }
+    container ethernet-oam {
+      presence "Profile-specific Ethernet OAM settings.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; enum iosxr; enum eos; }
+        mandatory true;
+      }
+      leaf cfm-ieee {
+        when "../profile = 'iosxe'";
+        type boolean;
+      }
+      leaf cfm-global {
+        when "../profile = 'iosxe'";
+        type boolean;
+      }
+      list cfm-domain {
+        when "../profile = 'iosxe' or ../profile = 'iosxr'";
+        key name;
+        leaf name { type identifier; }
+        leaf level { type uint8 { range "0..7"; } mandatory true; }
+        leaf id-string { type identifier; }
+        list service {
+          key name;
+          leaf name { type identifier; }
+          leaf kind { type enumeration { enum vlan; enum down-meps; } mandatory true; }
+          leaf vlan-id {
+            when "../kind = 'vlan'";
+            type uint16 { range "1..4094"; }
+            mandatory true;
+          }
+          leaf interval { type enumeration { enum 100ms; enum 1s; enum 10s; enum 1m; enum 10m; } mandatory true; }
+          leaf loss-threshold {
+            when "../kind = 'down-meps'";
+            type uint8 { range "2..255"; }
+          }
+        }
+      }
+      list lfs-profile {
+        when "../profile = 'eos'";
+        key name;
+        leaf name { type identifier; }
+        leaf symbol-action { type enumeration { enum log; enum linkfault; enum errdisable; } mandatory true; }
+        container symbol-period {
+          presence "EOS symbol error period.";
+          leaf value { type uint32 { range "1..4000000000"; } mandatory true; }
+          leaf unit { type enumeration { enum frames; enum seconds; } mandatory true; }
+        }
+        leaf symbol-threshold { type uint32; mandatory true; }
+        leaf recovery-time { type uint32 { range "1..86400"; } mandatory true; }
+      }
+      list oam-port {
+        key name;
+        leaf name { type identifier; }
+        leaf enabled {
+          when "../../profile = 'ios' or ../../profile = 'nxos'";
+          type boolean;
+          must ". = 'true'";
+          mandatory true;
+        }
+        leaf mode {
+          when "../../profile = 'ios' or ../../profile = 'iosxe_sdwan' or ../../profile = 'nxos'";
+          type enumeration { enum active; enum passive; }
+        }
+        leaf profile-ref {
+          when "../../profile = 'eos'";
+          type identifier;
+          mandatory true;
+        }
+        leaf cfm-enabled {
+          when "../../profile = 'iosxr'";
+          type boolean;
+          must ". = 'true'";
+          mandatory true;
+        }
+        container mep {
+          when "../cfm-enabled = 'true'";
+          presence "IOS XR local down MEP configuration.";
+          leaf domain { type leafref { path "../../../cfm-domain/name"; } mandatory true; }
+          leaf service { type identifier; mandatory true; }
+          leaf id { type uint16 { range "1..8191"; } mandatory true; }
+        }
+      }
+    }
+    container flow-export {
+      presence "Typed flow-export candidate";
+      leaf profile {
+        type enumeration {
+          enum ios;
+          enum iosxe;
+          enum iosxe_sdwan;
+          enum nxos;
+          enum iosxr;
+          enum eos;
+          enum vyos;
+        }
+        mandatory true;
+      }
+      container visibility {
+        presence "At least one visibility family is enabled";
+        leaf ipv4 { type boolean; }
+        leaf ipv6 { type boolean; }
+      }
+      container legacy-export {
+        presence "Legacy IOS exporter configuration";
+        leaf destination { type ip-literal; mandatory true; }
+        leaf port { type uint16; mandatory true; }
+        leaf version { type uint8; mandatory true; }
+      }
+      list flow-record {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf-list match { type string; ordered-by user; }
+        leaf-list collect { type string; ordered-by user; }
+      }
+      list flow-exporter {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf destination { type ip-literal; }
+        leaf source-interface { type string; }
+        leaf port { type uint16; }
+        leaf version { type string; }
+        leaf template-timeout { type uint32; }
+        leaf interface-table-timeout { type uint32; }
+        leaf enabled { type boolean; }
+        container collector {
+          presence "EOS collector configuration";
+          leaf address { type ip-literal; mandatory true; }
+          leaf port { type uint16; mandatory true; }
+        }
+        leaf template-interval { type uint32; }
+      }
+      list flow-monitor {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf record { type string; }
+        leaf exporter { type string; }
+        leaf active-timeout { type uint32; }
+      }
+      list flow-sampler {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf numerator { type uint16; mandatory true; }
+        leaf denominator { type uint16; mandatory true; }
+      }
+      leaf mode { type enumeration { enum sampled; enum hardware; } }
+      leaf enabled { type boolean; }
+      leaf sample-rate { type uint32; }
+      leaf version { type uint8; }
+      list flow-tracker {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf inactive-timeout { type uint32; }
+        leaf interval { type uint32; }
+        leaf enabled { type boolean; }
+        leaf exporter-name { type string; }
+      }
+      list flow-interface {
+        key flow-name;
+        leaf flow-name { type string; }
+        leaf direction { type enumeration { enum ingress; enum egress; } }
+        container attachment {
+          presence "Flow exporter attachment";
+          leaf monitor { type string; }
+          leaf sampler { type string; }
+          leaf direction { type enumeration { enum ingress; enum egress; enum input; enum output; } }
+          leaf tracker { type string; }
+          leaf mode { type enumeration { enum sampled; enum hardware; } }
+        }
+      }
+      list flow-collector {
+        key flow-address;
+        leaf flow-address { type ip-literal; }
+        leaf port { type uint16; mandatory true; }
+      }
+    }
     container active-probes {
         presence "Explicit active probe configuration.";
         leaf profile {
@@ -1484,6 +1702,19 @@ module opennv-rosetta {
           min-elements 1;
           leaf sequence { type uint16 { range "1..65535"; } }
           leaf action { type enumeration { enum permit; enum deny; } mandatory true; }
+          container pbr {
+            presence "Cisco ACL-based forwarding policy clause.";
+            leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; } mandatory true; }
+            leaf family { type enumeration { enum ipv4; enum ipv6; } mandatory true; }
+            leaf access-list { type identifier; mandatory true; }
+            list pbr-hop {
+              key "address";
+              ordered-by user;
+              leaf address { type ip-literal; }
+              leaf preference { type uint16 { range "1..65535"; } }
+              leaf track { type uint16 { range "1..1000"; } }
+            }
+          }
           leaf match-ipv4-prefix-list { type identifier; }
           leaf match-ipv6-prefix-list { type identifier; }
           leaf match-community { type identifier; }
@@ -1630,13 +1861,60 @@ module opennv-rosetta {
             description "NX-OS feature dot1x prerequisite.";
           }
         }
+        container icmp {
+          presence "Profile-specific global ICMP and path discovery controls.";
+          leaf profile {
+            type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum iosxr; enum nxos; enum eos; }
+            mandatory true;
+          }
+          leaf unreachable-rate-ms {
+            when "../profile = 'ios' or ../profile = 'iosxe' or ../profile = 'iosxe_sdwan' or ../profile = 'iosxr'";
+            type uint32 { range "1..4294967295"; }
+            description "Interval in milliseconds for generated ICMP unreachable messages.";
+          }
+          leaf unreachable-df-rate-ms {
+            when "../profile = 'iosxr' or ../profile = 'ios' or ../profile = 'iosxe'";
+            type uint32 { range "1..4294967295"; }
+            description "Independent interval for unreachable messages on packets with DF set.";
+          }
+          leaf unreachable-limit-enabled {
+            type boolean;
+            must ". = 'false'";
+            description "Explicit disabling of the IOS or IOS XE ICMP rate limit.";
+          }
+          container unreachable-logging {
+            presence "Logging requested for general unreachable packets.";
+            leaf packets { type uint32 { range "1..max"; } }
+            leaf interval-ms { type uint32 { range "1..max"; } must "../packets"; }
+          }
+          container unreachable-df-logging {
+            presence "Logging requested for DF unreachable packets.";
+            leaf packets { type uint32 { range "1..max"; } }
+            leaf interval-ms { type uint32 { range "1..max"; } must "../packets"; }
+          }
+          must "unreachable-rate-ms or unreachable-df-rate-ms or unreachable-limit-enabled or unreachable-logging or unreachable-df-logging or tcp-path-mtu-discovery or redirects-enabled";
+          leaf tcp-path-mtu-discovery {
+            when "../profile = 'nxos'";
+            type boolean;
+            must ". = 'true'";
+            mandatory true;
+            description "NX-OS global TCP path-MTU discovery enablement.";
+          }
+          leaf redirects-enabled {
+            when "../profile = 'eos'";
+            type boolean;
+            must ". = 'false'";
+            mandatory true;
+            description "EOS global ICMP redirect transmission state.";
+          }
+        }
         leaf-list nxos-feature {
           type enumeration {
             enum bgp; enum eigrp; enum ospf; enum ospfv3; enum isis; enum lacp;
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr;
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -2022,6 +2300,17 @@ module opennv-rosetta {
               ordered-by user;
               type enumeration { enum dot1x; enum mab; }
             }
+          }
+          list pbr-attachment {
+            key "family";
+            leaf family { type enumeration { enum ipv4; enum ipv6; } }
+            leaf profile { type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum nxos; } mandatory true; }
+            leaf route-map { type identifier; mandatory true; }
+          }
+          leaf xr-l2transport {
+            type boolean;
+            must ". = 'true'";
+            description "Physical IOS XR Layer 2 Ethernet port used for a local CFM endpoint.";
           }
           container xr-efp {
             presence "IOS XR l2transport Ethernet flow point.";

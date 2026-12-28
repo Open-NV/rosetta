@@ -6,6 +6,9 @@ import re
 from .model import ConfigError
 
 PROFILES = {"iosxr"}
+PHYSICAL = re.compile(
+    r"(?:GigabitEthernet|TenGigE|FortyGigE|HundredGigE|FourHundredGigE)[0-9]+(?:/[0-9]+){3}"
+)
 PORT = re.compile(
     r"(?:(?:GigabitEthernet|TenGigE|FortyGigE|HundredGigE|FourHundredGigE)"
     r"[0-9]+(?:/[0-9]+){3}|Bundle-Ether[1-9][0-9]{0,4})\.(?:0|[1-9][0-9]{0,8})"
@@ -56,6 +59,18 @@ def lines(efp):
     if "pop" in efp:
         result.append(f" rewrite ingress tag pop {efp['pop']} symmetric")
     return result
+
+
+def validate_cfm(rows, oam):
+    local = {item["name"] for item in oam.get("oam-port", []) if oam.get("profile") == "iosxr"}
+    physical = set()
+    for row in rows:
+        cfg = row["config"]
+        if "xr-l2transport" in cfg:
+            require(PHYSICAL.fullmatch(row["name"]) and cfg["xr-l2transport"] is True)
+            require(not set(cfg) - {"name", "xr-l2transport", "description", "mtu", "enabled"})
+            physical.add(row["name"])
+    require(physical == local)
 
 
 def validate_interfaces(rows, services):

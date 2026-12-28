@@ -2098,7 +2098,18 @@
     "native_sha256": "d1c8bc16724448b56d32d08f10d1a244bfa11a68799bd33992bae067f3e3a08c",
     "statements": 1,
     "syntax_sha256": "c0c9567e3b92c7d2becc889d3b83297766d916468aba2ac762a0998cf6e91a00",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "ios",
+              "unreachable-rate-ms": 1000
+            }
+          }
+        }
+      }
+    }
   },
   "ios-igmp-snooping": {
     "native_sha256": "2916e46a3508997201d040719ee7d1a8e868cd24345955bf7faefc3b9e3755da",
@@ -3333,31 +3344,157 @@
     "native_sha256": "4e789f7225849461e8932262a6f01effdb8824afb7613aec0280c1fce8cdce3e",
     "statements": 11,
     "syntax_sha256": "df4327150ba9c1524970a5b2fbcdfd640f1d56507370c1ffeaa813e0c40c68ca",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.50",
+              "flow-name": "LAB-EXPORT",
+              "port": 2055
+            }
+          ],
+          "flow-monitor": [
+            {
+              "exporter": "LAB-EXPORT",
+              "flow-name": "LAB-MONITOR",
+              "record": "LAB-RECORD"
+            }
+          ],
+          "flow-record": [
+            {
+              "collect": [
+                "counter packets",
+                "counter bytes"
+              ],
+              "flow-name": "LAB-RECORD",
+              "match": [
+                "ipv4 source address",
+                "ipv4 destination address"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-netflow-interface-attach": {
     "native_sha256": "b2a7e2b0f58f070370fd2e808c6bd64afb449e01a2242537f73152c110ef5b86",
     "statements": 2,
     "syntax_sha256": "a569402582387cc97b43d40fec9653b61df416d0855a95925a59684786e1ac24",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-interface": [
+            {
+              "attachment": {
+                "direction": "input",
+                "monitor": "LAB-MONITOR"
+              },
+              "flow-name": "GigabitEthernet0/0"
+            }
+          ],
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-netflow-record-monitor": {
     "native_sha256": "7cf36dfb7d0d8be0d869d49693f1b8633c91c7bc71efb325ed5020254e26fe81",
     "statements": 8,
     "syntax_sha256": "e0fb53450541233075da86c30030fd4571ea4fcae2fbbe5c7323ac6b1f7be104",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-monitor": [
+            {
+              "exporter": "LAB-EXPORT",
+              "flow-name": "LAB-MONITOR",
+              "record": "LAB-IPV4"
+            }
+          ],
+          "flow-record": [
+            {
+              "collect": [
+                "counter bytes"
+              ],
+              "flow-name": "LAB-IPV4",
+              "match": [
+                "ipv4 source address",
+                "ipv4 destination address",
+                "transport source-port"
+              ]
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-netflow-v9-exporter": {
     "native_sha256": "50135ba11f4627f598791f637f6000fc752667cb3f856d04c4558d9e45686051",
     "statements": 5,
     "syntax_sha256": "21d62a618dd9dcaaa199a2690a2adb876661f20efd70715661fcae889022b7af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.250",
+              "flow-name": "LAB-EXPORT",
+              "port": 2055,
+              "source-interface": "Loopback0",
+              "version": "netflow-v9"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-netflow-v9-ingress-export": {
     "native_sha256": "32585d263335157d1ace5767525a2d8969404b18995656ca249cdf3c3a85cd84",
     "statements": 4,
     "syntax_sha256": "b28eeeaf7922f285b916dbd2cbf8e38f80ac55fa45d4f3ae24b6e2177bb3c36f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-interface": [
+            {
+              "direction": "ingress",
+              "flow-name": "GigabitEthernet0/0"
+            }
+          ],
+          "legacy-export": {
+            "destination": "192.0.2.50",
+            "port": 2055,
+            "version": 9
+          },
+          "profile": "ios"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-ntp-server": {
     "native_sha256": "7a5646572f0d1e7a946e511f45009839ddfb44c8aa0bfe159653fea986f7481a",
@@ -3671,7 +3808,74 @@
     "native_sha256": "ec68b91a52202193fd2331ff35a0e98d4983508b81fde6c392301c605b6c5cc5",
     "statements": 7,
     "syntax_sha256": "5a0eec6122a6629a82a4b64bd5760be6ea0cdb9ff5e7d25d1490e249afce1632",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "198.51.100.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR",
+              "platform": "ios",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0",
+                "pbr-attachment": [
+                  {
+                    "family": "ipv4",
+                    "profile": "ios",
+                    "route-map": "LAB-PBR"
+                  }
+                ]
+              },
+              "name": "GigabitEthernet0/0"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PBR",
+              "statement": [
+                {
+                  "action": "permit",
+                  "pbr": {
+                    "access-list": "LAB-PBR",
+                    "family": "ipv4",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.2"
+                      }
+                    ],
+                    "profile": "ios"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-persistent-autoinstall-network-config": {
     "native_sha256": "8a9689d8dd9084e551839e2b0b530a6a42d0ccaca97eec743506bb835a11b979",

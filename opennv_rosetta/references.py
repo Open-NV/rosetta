@@ -76,6 +76,28 @@ def check_references(
             index,
             all(member["interface"] in interface_names for member in members),
         )
+    flows = device.get("flow-export", {})
+    if flows.get("profile") == "nxos":
+        ref("flow-netflow-feature", 1, flows.get("enabled") is True)
+    flow_names = {
+        key: {row["flow-name"] for row in flows.get("flow-" + key, [])}
+        for key in ("monitor", "sampler", "record", "exporter", "tracker")
+    }
+    for index, entry in enumerate(flows.get("flow-monitor", []), 1):
+        for key in ("record", "exporter"):
+            if key in entry and not (key == "record" and flows["profile"] == "iosxr"):
+                ref("flow-monitor-" + key, index, entry[key] in flow_names[key])
+    for index, entry in enumerate(flows.get("flow-interface", []), 1):
+        ref("flow-interface", index, entry["flow-name"] in interface_names)
+        for key in ("monitor", "sampler", "tracker"):
+            if key in entry.get("attachment", {}):
+                ref("flow-interface-" + key, index, entry["attachment"][key] in flow_names[key])
+    for index, entry in enumerate(flows.get("flow-exporter", []), 1):
+        if "source-interface" in entry:
+            ref("flow-exporter-source", index, entry["source-interface"] in interface_names)
+    for index, entry in enumerate(flows.get("flow-tracker", []), 1):
+        if "exporter-name" in entry:
+            ref("flow-tracker-exporter", index, entry["exporter-name"] in flow_names["exporter"])
     sampling = device.get("sflow", {})
     collectors = {row["id"] for row in sampling.get("collector", [])}
     for index, port in enumerate(sampling.get("interface", []), start=1):
@@ -129,6 +151,24 @@ def check_references(
     nxos_features = set(device.get("system", {}).get("config", {}).get("nxos-feature", []))
 
     system = device.get("system", {}).get("config", {})
+    oam = device.get("ethernet-oam", {})
+    for index, row in enumerate(oam.get("oam-port", []), 1):
+        ref("oam-interface", index, row["name"] in interface_names)
+    forwarding = device.get("pbr-policy", {})
+    for index, row in enumerate(forwarding.get("interface", []), 1):
+        ref("pbr-interface", index, row["name"] in interface_names)
+    for index, row in enumerate(forwarding.get("route", []), 1):
+        for name in row["interface"]:
+            ref("pbr-interface", index, name in interface_names)
+    tracks = {row["id"] for row in device.get("active-probes", {}).get("track", [])}
+    tracks.update(row["id"] for row in system.get("interface-track", []))
+    for index, interface in enumerate(device.get("interfaces", {}).get("interface", []), 1):
+        for binding in interface["config"].get("pbr-attachment", []):
+            ref("pbr-route-map", index, binding["route-map"] in route_maps)
+            if binding["profile"] == "nxos":
+                ref("pbr-nxos-feature", index, "pbr" in nxos_features)
+                if interface["name"].startswith("Vlan"):
+                    ref("pbr-svi-feature", index, "interface-vlan" in nxos_features)
     if "ios-netconf" in system:
         ref("ios-netconf-ssh-version", 1, system.get("ssh-version") == 2)
         service = system["ios-netconf"]
@@ -187,6 +227,15 @@ def check_references(
     for route_map in policy.get("route-map", []):
         for statement in route_map.get("statement", []):
             position += 1
+            if clause := statement.get("pbr"):
+                ref(
+                    "pbr-acl",
+                    position,
+                    (clause["profile"], clause["family"], clause["access-list"]) in acl_definitions,
+                )
+                for hop in clause.get("pbr-hop", []):
+                    if "track" in hop:
+                        ref("pbr-track", position, hop["track"] in tracks)
             for field, family in (
                 ("match-ipv4-prefix-list", "ipv4"),
                 ("match-ipv6-prefix-list", "ipv6"),

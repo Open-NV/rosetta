@@ -1874,7 +1874,17 @@
     "native_sha256": "25eec1c2efcb2f0054c02aec33519a5e88e3f81a863c117ea82712bf488506ee",
     "statements": 3,
     "syntax_sha256": "12eda84e3ba52ec6a66c047f1cf2878bfd578f3c7074fa105dfa91a35f2647cf",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "profile": "iosxe_sdwan",
+          "visibility": {
+            "ipv4": true,
+            "ipv6": true
+          }
+        }
+      }
+    }
   },
   "iosxe-sdwan-gre-service": {
     "native_sha256": "55c9dc2a6cdab9c3f035d9c89db547b863345bb346161ee4fe8d290a9559a619",

@@ -2159,7 +2159,18 @@
     "native_sha256": "39ec2ea23b075c5e2afc8c86080eff0001be82eb8de6d2617d2971cdab7383da",
     "statements": 1,
     "syntax_sha256": "c0c9567e3b92c7d2becc889d3b83297766d916468aba2ac762a0998cf6e91a00",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "system": {
+          "config": {
+            "icmp": {
+              "profile": "iosxe",
+              "unreachable-rate-ms": 1000
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-igmp-snooping": {
     "native_sha256": "79fc53c57d2c610c3aee616d5fcb1b3c73050196200e513229738bb68908a791",
@@ -3247,31 +3258,140 @@
     "native_sha256": "50135ba11f4627f598791f637f6000fc752667cb3f856d04c4558d9e45686051",
     "statements": 5,
     "syntax_sha256": "21d62a618dd9dcaaa199a2690a2adb876661f20efd70715661fcae889022b7af",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.250",
+              "flow-name": "LAB-EXPORT",
+              "port": 2055,
+              "source-interface": "Loopback0",
+              "version": "netflow-v9"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-netflow-interface-attach": {
     "native_sha256": "d901ff95b11f1a2441294e1e4f4897531cbd661785feac5e601742045e97c2bb",
     "statements": 2,
     "syntax_sha256": "b36c338f82f593d3f1e8313ff8c16153dee17437f59f30d17fd5428c508994e6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-interface": [
+            {
+              "attachment": {
+                "direction": "input",
+                "monitor": "LAB-MONITOR"
+              },
+              "flow-name": "GigabitEthernet1/0/10"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet1/0/10"
+              },
+              "name": "GigabitEthernet1/0/10"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-netflow-ipfix": {
     "native_sha256": "cade9e74736175d7c926a180ca285bfbf0a9a5c75a3659b7d9e37c0849c42302",
     "statements": 14,
     "syntax_sha256": "01535b9ba17b0be7af1da80ae46ed382d9c959fb456021d12804f4c69d51e733",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-exporter": [
+            {
+              "destination": "192.0.2.60",
+              "flow-name": "LAB-COLLECTOR",
+              "port": 2055
+            }
+          ],
+          "flow-monitor": [
+            {
+              "active-timeout": 60,
+              "exporter": "LAB-COLLECTOR",
+              "flow-name": "LAB-MONITOR",
+              "record": "LAB-IPV4"
+            }
+          ],
+          "flow-record": [
+            {
+              "collect": [
+                "counter bytes long",
+                "counter packets long"
+              ],
+              "flow-name": "LAB-IPV4",
+              "match": [
+                "ipv4 source address",
+                "ipv4 destination address",
+                "transport source-port",
+                "transport destination-port"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-netflow-monitor": {
     "native_sha256": "de1a041497ded88a1b81fd45fe5bb11148a156f9c1f07211726f38d487c27e95",
     "statements": 4,
     "syntax_sha256": "29ee6d22a0277f5bf8c92e9d7a8fbdb9d3403daadf3042cd5a596162599912c5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-monitor": [
+            {
+              "active-timeout": 60,
+              "exporter": "LAB-EXPORT",
+              "flow-name": "LAB-MONITOR",
+              "record": "LAB-IPV4"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-netflow-record": {
     "native_sha256": "c4038317a9aead1d750141c8afbdaf337315d443e659a9d9f6b9d8810167b00c",
     "statements": 5,
     "syntax_sha256": "35f7e04834febcfec3a799ab0f99a14134c6adc3b35b96b45e1687120924e63c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flow-export": {
+          "flow-record": [
+            {
+              "collect": [
+                "counter bytes"
+              ],
+              "flow-name": "LAB-IPV4",
+              "match": [
+                "ipv4 source address",
+                "ipv4 destination address",
+                "transport source-port"
+              ]
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-ntp-server": {
     "native_sha256": "7a5646572f0d1e7a946e511f45009839ddfb44c8aa0bfe159653fea986f7481a",
@@ -3617,7 +3737,76 @@
     "native_sha256": "3911fa8bf0aba5f35e4c50578917821f869239a027b0f2931b72bff274da3f77",
     "statements": 7,
     "syntax_sha256": "44b2ad7328be4b47010e957153f73e04de1e54edc39605b4ebdae72a31e09ca8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "192.0.2.0",
+                    "wildcard": "0.0.0.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR-MATCH",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet0/0/0",
+                "pbr-attachment": [
+                  {
+                    "family": "ipv4",
+                    "profile": "iosxe",
+                    "route-map": "LAB-PBR"
+                  }
+                ]
+              },
+              "name": "GigabitEthernet0/0/0"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PBR",
+              "statement": [
+                {
+                  "action": "permit",
+                  "pbr": {
+                    "access-list": "LAB-PBR-MATCH",
+                    "family": "ipv4",
+                    "pbr-hop": [
+                      {
+                        "address": "192.0.2.2",
+                        "preference": 1,
+                        "track": 101
+                      }
+                    ],
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-persistent-cns-initial-no-persist": {
     "native_sha256": "0af968de53f74cafda78ed2d4b1e092af3452f443d02e32edf9ee262dbf08ba8",
@@ -4658,7 +4847,57 @@
     "native_sha256": "15bcff4e7cc5e871ef3a73aabcba1bc8e8be789b587b7e2675d8971b21ce7ff1",
     "statements": 5,
     "syntax_sha256": "41fa3242126099ebd20a065d7f7043f7de8162e666ba546fa539b343181ee790",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "access-lists": {
+          "cli-acl": [
+            {
+              "access-entry": [
+                {
+                  "action": "permit",
+                  "destination": {
+                    "any": true
+                  },
+                  "position": 1,
+                  "protocol": "ip",
+                  "source": {
+                    "address": "10.20.0.0",
+                    "wildcard": "0.0.255.255"
+                  }
+                }
+              ],
+              "family": "ipv4",
+              "name": "LAB-PBR-SOURCES",
+              "platform": "iosxe",
+              "type": "extended"
+            }
+          ]
+        },
+        "routing-policy": {
+          "route-map": [
+            {
+              "name": "LAB-PBR",
+              "statement": [
+                {
+                  "action": "permit",
+                  "pbr": {
+                    "access-list": "LAB-PBR-SOURCES",
+                    "family": "ipv4",
+                    "pbr-hop": [
+                      {
+                        "address": "198.51.100.1"
+                      }
+                    ],
+                    "profile": "iosxe"
+                  },
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-route-redistribution": {
     "native_sha256": "5247e32971d682690f4aa5b330e493118849e56b2d25b9ee74ef87104967c058",

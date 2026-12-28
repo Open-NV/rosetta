@@ -299,13 +299,59 @@
     "native_sha256": "9496c6693a670e988d47d65f9bec927386ec7d511942ed9b2bb4e30ab1c990c2",
     "statements": 3,
     "syntax_sha256": "1d7bb21b265b7dabfcaf8e7edd61d85ffce124b9331518508d4a3df8c17bb47c",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "oam-port": [
+            {
+              "enabled": true,
+              "mode": "active",
+              "name": "Ethernet2/15"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/15"
+              },
+              "name": "Ethernet2/15"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n7k-eoam-passive": {
     "native_sha256": "96806ff55fa99e5b62622fe3ae90a9a851b27cbc05da457100ceda1b8c603831",
     "statements": 3,
     "syntax_sha256": "6b6b9a7d8a434c1c7eb18891a017270e057ab9705f381ec2588c56637b075957",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-oam": {
+          "oam-port": [
+            {
+              "enabled": true,
+              "mode": "passive",
+              "name": "Ethernet2/16"
+            }
+          ],
+          "profile": "nxos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2/16"
+              },
+              "name": "Ethernet2/16"
+            }
+          ]
+        }
+      }
+    }
   },
   "nxos-n7k-fabricpath-core": {
     "native_sha256": "ce42cf8241aade595c2de68d4ac4999ae339327c629cd03a03b8c5a102d97af2",
