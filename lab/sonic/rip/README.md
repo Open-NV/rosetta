@@ -36,5 +36,6 @@ The report goes to the private cache. A mismatch exits unsuccessfully.
 On the local build both daemon executables were present and the packaged
 `/etc/frr/daemons` file selected `no` for each. This check bypasses
 normal startup. A distribution can generate a different file at boot.
-No supported CONFIG_DB workflow, daemon activation, persistence, interface
-existence, filtering behavior or forwarding has been established.
+The [separate partner trials](partner/) started the packaged daemons
+directly and measured route filtering and withdrawal over virtual Ethernet.
+Native CONFIG_DB support, persistence and forwarding remain open.

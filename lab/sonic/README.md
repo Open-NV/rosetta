@@ -149,7 +149,12 @@ python3 lab/sonic/compare_campaign.py lab/sonic/campaign-flex-30.json
 
 All 30 cases matched on the pinned VS image. [Scope and constraints](../../docs/sonic-flex.md) distinguish CONFIG_DB storage from polling and ASIC support.
 
-## Separate RIP and RIPng grammar check
+## Direct FRR RIP and RIPng tests
+
+[Two dual-stack partner trials](rip/partner/) started the packaged daemons
+directly and checked running configuration, policy direction, advertisements
+and route withdrawal. These trials bypassed normal switch startup and left
+CONFIG_DB untouched.
 
 The [packaged FRR dry run](rip/) uses a dedicated single-process entry point
 with the network disabled. It is independent of the CONFIG_DB campaigns

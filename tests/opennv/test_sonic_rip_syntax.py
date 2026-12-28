@@ -45,8 +45,13 @@ def test_pinned_syntax_report_does_not_promote_config_db_support():
             for r in csv.DictReader(stream)
             if r["platform"] == "sonic" and r["feature"] == "RIP and RIPng"
         ]
-    assert row["primary_case"] == "missing" and row["local_observations"] == "local-syntax"
-    assert "readback" in row["open_checks"]
+    assert row["primary_case"] == "missing" and row["lab_plan"] == "?"
+    assert row["local_observations"].split() == [
+        "local-syntax",
+        "local-readback",
+        "local-control-plane",
+    ]
+    assert "native CONFIG_DB integration and persistence" in row["open_checks"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])

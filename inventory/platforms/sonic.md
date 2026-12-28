@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **105** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **117** have primary examples, **114** have strict offline cases and **106** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -153,7 +153,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policy-based routing | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | Source, destination, marks, next-hop groups, tracking and local traffic |
 | ECMP and hashing | P | [local-readback 242](#source-242) · [local-readback 631](#source-631) | [Path](../schema/search.md#match-sonic-ecmp-and-hashing) | [Strict 5](../../fixtures/research/sonic.json#L493) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | P | [local-readback 310](#source-310) · [local-mismatch 409](#source-409) · [local-readback 632](#source-632) | [Path](../schema/search.md#match-sonic-bfd) | [Strict 4](../../fixtures/research/sonic.json#L913) | Single/multihop, echo, timers, demand mode, profiles and protocol binding |
-| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
+| RIP and RIPng | ? | [caveat 485](#source-485) · [local-syntax 542](#source-542) · [local-readback 744](#source-744) · [local-control-plane 745](#source-745) · [local-readback 746](#source-746) · [local-control-plane 747](#source-747) | — | — | Versions, default origination, authentication, passive interfaces, per-partner prefix filters, offset and timers |
 | EIGRP | ? | — | — | — | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
 | OSPFv2 | V | [local-readback 315](#source-315) · [local-readback 316](#source-316) · [local-readback 317](#source-317) · [local-readback 322](#source-322) · [local-readback 323](#source-323) · [local-readback 332](#source-332) · [local-readback 333](#source-333) · [local-mismatch 341](#source-341) · [local-readback 401](#source-401) · [local-readback 402](#source-402) · [local-readback 403](#source-403) · [local-readback 404](#source-404) · [local-readback 405](#source-405) · [local-readback 406](#source-406) · [local-readback 407](#source-407) · [local-readback 408](#source-408) · [local-mismatch 410](#source-410) | — | [Strict 15](../../fixtures/research/sonic.json#L1011) | Process, router ID, network wildcard, interface mode, area ID and passive defaults |
 | OSPFv3 | P | [caveat 561](#source-561) · [local-syntax 565](#source-565) | — | — | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
@@ -2030,3 +2030,27 @@ The vtysh dry run accepted four IS-IS segment-routing fragments and rejected bot
 **local-readback** · [SONiC VS master.1318746-cbd805516 password policy](../../fixtures/captures/sonic/campaigns/sonic-passwh-9/manifest.json)
 
 Nine global PASSW_HARDENING policy configurations matched the isolated CONFIG_DB readback. No account, credential, authorization decision or policy enforcement was tested.
+
+### Source 744
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 partner A](../../fixtures/captures/sonic/rip/partner/partner-a.cfg)
+
+Both router sections, four prefix lists and the interface filter bindings matched before and after route exchange. Direct startup bypassed CONFIG_DB.
+
+### Source 745
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 partner A](../../fixtures/captures/sonic/rip/partner/partner-a.json)
+
+One IPv4 and one IPv6 route passed each direction. Both learned routes disappeared on withdrawal. No normal switch startup, CONFIG_DB or forwarding test.
+
+### Source 746
+
+**local-readback** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 partner B](../../fixtures/captures/sonic/rip/partner/partner-b.cfg)
+
+The four opposite prefix selections and both protocols matched before and after exchange on a fresh start. No normal startup or CONFIG_DB.
+
+### Source 747
+
+**local-control-plane** · [SONiC VS master.1318746-cbd805516 direct packaged FRR 10.7.1 partner B](../../fixtures/captures/sonic/rip/partner/partner-b.json)
+
+Only the opposite IPv4 and IPv6 prefixes were learned and advertised. Both learned routes disappeared on withdrawal. No CONFIG_DB or traffic forwarding test.

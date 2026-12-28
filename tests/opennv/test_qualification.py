@@ -113,6 +113,8 @@ def test_supplemental_cases_are_discoverable_with_independent_evidence_boundarie
     assert frr == {
         "lab/sonic/rip/cases.json",
         "lab/sonic/rip/dual-stack-partner.cfg",
+        "lab/sonic/rip/partner/partner-a.cfg",
+        "lab/sonic/rip/partner/partner-b.cfg",
         "lab/sonic/split/cases.json",
         "lab/sonic/segment/cases.json",
     }
