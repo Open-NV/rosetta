@@ -1,0 +1,7 @@
+set interfaces ethernet eth0 address 192.0.2.71/24
+set system login tacacs server 192.0.2.63 port 5049
+set system login tacacs server 192.0.2.64 port 5049
+set system login tacacs server 192.0.2.64 disable
+set system login tacacs security-mode mandatory
+set system login tacacs timeout 5
+set system login tacacs source-address 192.0.2.71

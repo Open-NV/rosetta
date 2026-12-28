@@ -17,7 +17,7 @@ def settings(data):
     return data[ROOT]["routing"]["bmp"]
 
 
-@pytest.mark.parametrize("platform", ["iosxe", "nxos", "iosxr", "vyos", "sonic"])
+@pytest.mark.parametrize("platform", ["ios", "iosxe", "nxos", "iosxr", "vyos", "sonic"])
 def test_research_replay_requires_explicit_original_profile(platform):
     cases = json.loads((FIXTURES / f"research/{platform}.json").read_text())
     inputs = [c["native"] for c in cases if c["feature"] == "bgp-monitoring"]
@@ -96,7 +96,7 @@ def test_xr_global_endpoints_do_not_require_bgp_process_or_invent_activation():
 @pytest.mark.parametrize(
     "profile,native",
     [
-        ("ios", XE_PREFIX),
+        ("ios", XE_PREFIX + "  initial-delay 30"),
         ("iosxe_sdwan", XE_PREFIX),
         ("iosxe", "router bgp 64512\n exit-bmp-server-mode"),
         ("iosxe", XE_PREFIX + "  activate\n  activate"),

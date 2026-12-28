@@ -4,16 +4,16 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **149** have primary examples, **122** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **151** have primary examples, **126** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
 | T | 12 | Cisco reports a passing CML test for a subset. See the image-specific references below. |
 | V | 76 | Virtual candidate. Check acceptance, persistence and software behavior on the named image. Peer tests require a test harness. |
-| P | 39 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
+| P | 41 | Partial. Try syntax and readback if available. A peer, particular build, hardware or service is needed for the rest. |
 | H | 16 | Physical platform needed for the behavior under test. Preserve candidate text and verify it against the hardware guide. |
 | X | 6 | Documented limitation of the selected virtual image. This says nothing about all physical SKUs. |
-| ? | 24 | Unresolved applicability or lab path. Do not assume support. |
+| ? | 22 | Unresolved applicability or lab path. Do not assume support. |
 | - | 35 | Outside this profile's intended role. No equivalent is asserted. |
 
 The lab plan estimates testability. A blank evidence entry leaves vendor support unverified here. The link beside each grade gives the exact image, scope and source. A readback confirms only the recorded values in that session.
@@ -37,12 +37,12 @@ Example links open the first case in each group. Vector includes independent exp
 | Local users and RBAC | V | — | — | [Strict 1](../../fixtures/research/ios.json#L913) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | [documented 2](#source-2) | — | [Strict 2](../../fixtures/research/ios.json#L920) | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | [documented 2](#source-2) | — | [Strict 5](../../fixtures/research/ios.json#L1907) · [Inspect 1](../../fixtures/research/ios.json#L143) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | [documented 2](#source-2) | — | [Strict 1](../../fixtures/research/ios.json#L927) · [Inspect 1](../../fixtures/research/ios.json#L1046) | Legacy hosts, named groups, deadtime and command authorization |
+| TACACS+ | V | [documented 2](#source-2) | — | [Strict 2](../../fixtures/research/ios.json#L927) · [Inspect 1](../../fixtures/research/ios.json#L1046) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | [documented 2](#source-2) | — | [Vector 1](../../fixtures/typed/ios.json#L1636) · [Strict 1](../../fixtures/research/ios.json#L353) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | — | [Strict 1](../../fixtures/research/ios.json#L934) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | — | [Strict 2](../../fixtures/research/ios.json#L1123) | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L138) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1130) | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Redundancy | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L138) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
+| Boot and upgrade | P | — | — | [Strict 2](../../fixtures/research/ios.json#L1130) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | — | — | [Strict 5](../../fixtures/research/ios.json#L192) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | [documented 2](#source-2) | — | [Strict 4](../../fixtures/research/ios.json#L941) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1186) | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -86,7 +86,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | — | — | — | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | — | [Plan 4](../../fixtures/hardware/ios.json#L21) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L3) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | — | — | [Plan 3](../../fixtures/hardware/ios.json#L3) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | — | [Plan 1](../../fixtures/hardware/ios.json#L48) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | — | — | [Strict 1](../../fixtures/research/ios.json#L885) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 434](#source-434) | — | [Strict 1](../../fixtures/research/ios.json#L1417) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -112,7 +112,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Storm control | P | — | — | [Strict 1](../../fixtures/research/ios.json#L458) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 7](#source-7) | — | [Strict 4](../../fixtures/research/ios.json#L864) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | — | [Vector 5](../../fixtures/typed/ios.json#L1547) · [Strict 1](../../fixtures/research/ios.json#L367) | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | H | [caveat 428](#source-428) | — | [Inspect 2](../../fixtures/research/ios.json#L1403) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | H | [caveat 428](#source-428) | — | [Strict 5](../../fixtures/research/ios.json#L1403) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
@@ -184,8 +184,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Origination | V | — | — | [Vector 3](../../fixtures/typed/ios.json#L2854) · [Strict 1](../../fixtures/research/ios.json#L647) · [Inspect 1](../../fixtures/research/ios.json#L80) | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L850) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | — | [Strict 3](../../fixtures/research/ios.json#L654) | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | ? | — | — | — | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | ? | — | — | — | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| RPKI | P | [caveat 787](#source-787) | — | [Strict 3](../../fixtures/research/ios.json#L1977) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| BGP monitoring | P | [caveat 788](#source-788) | — | [Strict 3](../../fixtures/research/ios.json#L1998) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | — | — | — | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | — | — | — | BGP-LS, topology export, traffic engineering attributes and policy |
 
@@ -240,7 +240,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | — | [Strict 1](../../fixtures/research/ios.json#L745) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | P | [caveat 6](#source-6) | — | [Inspect 1](../../fixtures/research/ios.json#L1032) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | [excluded 8](#source-8) | — | [Plan 1](../../fixtures/hardware/ios.json#L201) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec policy | P | — | — | [Strict 1](../../fixtures/research/ios.json#L892) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [documented 3](#source-3) | — | [Strict 2](../../fixtures/research/ios.json#L752) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1438) | L2TP, SSL, user pools, split routing, accounting and policy |
@@ -435,3 +435,15 @@ Check domain assignment and standby recovery with two compatible chassis.
 **documented** · [Ethernet handoff guidance](https://www.cisco.com/en/US/docs/ios-xml/ios/lanswitch/configuration/15-2s/lsw-vlan-cfg-rtg.html)
 
 Classic IOS Ethernet router subinterface with a single 802.1Q service VLAN and a routed IPv4 point-to-point handoff. Uses documentation-only addressing. Confirm interface naming, VLAN handoff, and IOS image support on the target router.
+
+### Source 787
+
+**caveat** · [Classic IOS 15.2S](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html)
+
+The 15.2S documentation covers explicit cache connections. Verify the actual IOSv command set and validate route selection and cache loss with an external validator.
+
+### Source 788
+
+**caveat** · [Classic IOS 15.4(1)S](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf#page=15)
+
+The IOS 15S guide documents BMP collectors and peer monitoring. IOSv acceptance and collector interoperability remain unverified.

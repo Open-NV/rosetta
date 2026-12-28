@@ -11,6 +11,26 @@ PEER_ACTIVATION = IOS | {"eos"}
 VRF_AFI_PROFILES = {"ios", "iosxe", "iosxe_sdwan"}
 
 
+def parse_process_setting(platform, command):
+    """Parse explicit IOS XR BGP NSR process-level state."""
+    if platform != "iosxr":
+        return None
+    if command == "nsr disable":
+        return {"iosxr-nsr-disabled": True}
+    if command == "no nsr disable":
+        return {"iosxr-nsr-disabled": False}
+    return None
+
+
+def process_lines(platform, config):
+    """Render explicitly configured IOS XR BGP NSR state."""
+    if "iosxr-nsr-disabled" not in config:
+        return []
+    if platform != "iosxr" or type(config["iosxr-nsr-disabled"]) is not bool:
+        raise ConfigError("BGP NSR disable state requires an IOS XR boolean")
+    return [" nsr disable" if config["iosxr-nsr-disabled"] else " no nsr disable"]
+
+
 def update_source(platform, command):
     """Session setting shared across unicast and EVPN address families."""
     if not command.startswith("update-source ") or platform not in evpn.FLAT | evpn.NESTED:
@@ -219,6 +239,9 @@ def render_vrf_families(platform, bgp):
 
 
 def validate_bgp(bgp):
+    config = bgp.get("config", {})
+    if "iosxr-nsr-disabled" in config and type(config["iosxr-nsr-disabled"]) is not bool:
+        raise ConfigError("IOS XR BGP NSR disable state requires a strict boolean")
     bgp_templates.validate(bgp)
     bgp_controls.validate(bgp)
     bgp_paths.validate(bgp)

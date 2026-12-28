@@ -660,11 +660,41 @@
     "syntax_sha256": "2621bda7d9df94bed09c50fcf58a96cf3f2cc32fc6e464cc3e7c3820d26b17f3",
     "typed": null
   },
+  "iosxe-asr900-install-boot-local": {
+    "native_sha256": "0350bab0486602af676f8801dbd517f457858de98191027061de0473f9e8c35f",
+    "statements": 1,
+    "syntax_sha256": "5503f67439060d035a91aa7131d5b5bac6cd298b3a9f2a08a397f44f3991dabd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:lab/packages.conf"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-asr900-install-boot-path": {
     "native_sha256": "fd4a1b7b5b47ea7671d5ef56a8c9bc5b670404ff7f7894cff99c32c6fb8b34d7",
     "statements": 1,
     "syntax_sha256": "d57a6b48ec4445c4d652c96786b61215296e5e40afcf2d878eaae2c06891dd8f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:Image/packages.conf"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-auth-mab-dot1x-order": {
     "native_sha256": "e53a6b5e1add7c8c3161b6e8f02b6ca2e9d0950c10a3714dfc83c273a5d1f3a1",
@@ -1490,7 +1520,19 @@
     "native_sha256": "199b73e2a601e61a358902dc6b373b41ff249d5a22d5ddf3899f7b5588786724",
     "statements": 1,
     "syntax_sha256": "20c2eff7ee60f0957b44e3240be9c112d01ce6b28c9993a2bb455fd945c18459",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:c8000v-universalk9.17.04.01a.SPA.bin"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-cdp-suppression": {
     "native_sha256": "a7f8052fb17683ecef1b02e83e23d957bb3e8548fbbcafb1b74f7d43818aa3f3",
@@ -2666,7 +2708,18 @@
     "native_sha256": "df8bfa4b90377c3eedad071b6562c205e3e726e12c687ceaad252228c0022cb6",
     "statements": 2,
     "syntax_sha256": "b77b7873ccf60929bceb27e0bd38d132715a39d535b0be8cd78b1093cc389dbe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "120",
+              "iosxe-maximum-paths": 8
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-eem-notice-high-watermark": {
     "native_sha256": "a3f75035060f90a2b7c39f4dac3c499e1487b72ecd3611219a1bb3ca22ed98d1",
@@ -4930,6 +4983,64 @@
       }
     }
   },
+  "iosxe-named-tacacs-ipv6": {
+    "native_sha256": "de38485e157919773068b806c3b4bc190a0ba046ef5a0f44952e4741d0ab170f",
+    "statements": 3,
+    "syntax_sha256": "63326d5157e6099332f1bbe150c588a60a4d3b563c6ee4a0cd9c6f390ad687b5",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "named-server": [
+              {
+                "address": "2001:db8:71::1",
+                "name": "LAB-V6",
+                "single-connection": true,
+                "syntax": "stanza"
+              }
+            ],
+            "profile": "iosxe"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-named-tacacs-server-group": {
+    "native_sha256": "da3afc36029f32c0dbdfe9cf8e55b1fd0fd04bbe903cead97ed7abfa61c54e9f",
+    "statements": 7,
+    "syntax_sha256": "68b548d6af1249b36bd7cf2d307dc7fe9a19001d919d4f2bb30304b497aa26bd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "named-server": [
+              {
+                "address": "192.0.2.42",
+                "name": "LAB-TAC1",
+                "port": 49,
+                "single-connection": true,
+                "syntax": "stanza",
+                "timeout": 5
+              }
+            ],
+            "profile": "iosxe",
+            "server-group": [
+              {
+                "name": "LAB-TAC",
+                "server-name": [
+                  "LAB-TAC1"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-nat-overload": {
     "native_sha256": "6f0da450ea49aa409ef90c578461be10d03127c3f08114488058f7c5126b84ad",
     "statements": 3,
@@ -5526,6 +5637,78 @@
                   "sequence": 10
                 }
               ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospf-max-paths-1": {
+    "native_sha256": "a05873c5a0d15811128bf843ee72698e1068dfb0b8086ea13919c9e772abfc8d",
+    "statements": 3,
+    "syntax_sha256": "4fa95a875339278a1f8a948dfaa2348e1e1003ba361b9075f7bb0453c0e747c8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "1",
+              "iosxe-maximum-paths": 1,
+              "router-id": "192.0.2.1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospf-max-paths-16": {
+    "native_sha256": "27255828b6edba8dbf2760110e34856224fd75672a9e1ba37e9d936018b823a4",
+    "statements": 3,
+    "syntax_sha256": "08aeea4792a8b45083c77ee50f34155804b06809808bfe727c6369258be5e86e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "16",
+              "iosxe-maximum-paths": 16,
+              "router-id": "192.0.2.16"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospf-max-paths-2": {
+    "native_sha256": "d0c7564b9dc05c07ef94e7732faae25da933629102bdfb395440cb64ecdd22af",
+    "statements": 3,
+    "syntax_sha256": "87a3092c3fbeaf5f82bab0112cd97efaed4ba0e76161fc92fb438dc5f8c4e462",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "2",
+              "iosxe-maximum-paths": 2,
+              "router-id": "192.0.2.2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-ospf-max-paths-4": {
+    "native_sha256": "bd4e561926ca408db84756079c845caa396e5a033341ef3d0a3d77913a400686",
+    "statements": 3,
+    "syntax_sha256": "93c9b011baf3c29545935c1add9ac32e320b153b41b6f4ee3339909fb2605880",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "ospfv2-process": [
+            {
+              "id": "4",
+              "iosxe-maximum-paths": 4,
+              "router-id": "192.0.2.4"
             }
           ]
         }
@@ -6297,7 +6480,14 @@
     "native_sha256": "745262fefe55019dbc6bdcdc0e599e870f00764f135bda858279c5fbfea2cc61",
     "statements": 2,
     "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "supervisor-mode": "sso"
+        }
+      }
+    }
   },
   "iosxe-persistent-vty-ssh-source-filter": {
     "native_sha256": "630fd9de885a7b1285026a27d84ddf005c8239c1f07ca1796d156fa0b8e529ef",
@@ -8566,7 +8756,14 @@
     "native_sha256": "74ed3ab7405385ab9486eb007624b7576b4e307a148e0c1a325f34722cccf0be",
     "statements": 2,
     "syntax_sha256": "0ce58bb87d5a70d617c59b28ba2a336e099acc2df060aeae547afed6815412eb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "stackwise-domain": 100
+        }
+      }
+    }
   },
   "iosxe-static-fdb-access": {
     "native_sha256": "10c9a05bd3b7e6b8160a0f60ec903be79bb61a4e1a17077a8cb3de2d2c9d116f",
@@ -8905,6 +9102,65 @@
             },
             "log-source-interface": "Loopback0",
             "log-trap-level": "notifications"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-tacacs-dual-group-order": {
+    "native_sha256": "44c79162d1db2e5ee2ffca7f8ed3471a606e4e023958c7bf920eaa7b45bcc8f0",
+    "statements": 15,
+    "syntax_sha256": "25eabb85250a71b3a96e238c0475c6f70d2f94e2a55721dd1bcbd001389fcd61",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group SECONDARY",
+                "local"
+              ],
+              "name": "PARTNERS",
+              "profile": "iosxe"
+            }
+          ],
+          "server": [],
+          "xe-tacacs": {
+            "named-server": [
+              {
+                "address": "192.0.2.43",
+                "name": "WEST",
+                "port": 5049,
+                "syntax": "stanza",
+                "timeout": 9
+              },
+              {
+                "address": "192.0.2.44",
+                "name": "EAST",
+                "syntax": "stanza",
+                "timeout": 4
+              }
+            ],
+            "profile": "iosxe",
+            "server-group": [
+              {
+                "name": "PRIMARY",
+                "server-name": [
+                  "WEST",
+                  "EAST"
+                ]
+              },
+              {
+                "name": "SECONDARY",
+                "server-name": [
+                  "EAST",
+                  "WEST"
+                ]
+              }
+            ]
           }
         }
       }

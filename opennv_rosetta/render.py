@@ -83,6 +83,7 @@ from . import (
 from .bgp import (
     PEER_ACTIVATION,
     network_line,
+    process_lines,
     render_families,
     render_peer_families,
     render_vrf_families,
@@ -194,11 +195,11 @@ def _cli(
         definitions = getattr(module, "render_definitions", None) or module.render
         if hasattr(module, "vlan_ids"):
             for tag in module.vlan_ids(settings):
-                embedded_vlans[tag] = module.vlan_lines(os, tag, settings)
+                embedded_vlans.setdefault(tag, []).extend(module.vlan_lines(os, tag, settings))
         elif hasattr(module, "vlan_lines"):
             for item in settings.get("cisco-vlan-vni", []):
                 tag = item["vlan"]
-                embedded_vlans[tag] = module.vlan_lines(os, tag, settings)
+                embedded_vlans.setdefault(tag, []).extend(module.vlan_lines(os, tag, settings))
         if hasattr(module, "bgp_lines"):
             embedded_bgp.extend(module.bgp_lines(settings))
         commands = definitions(os, settings).splitlines()
@@ -485,6 +486,7 @@ def _cli(
             lines.append(f" {command} {cfg['router-id']}")
         if cfg.get("iosxr-graceful-restart"):
             lines.append(" bgp graceful-restart")
+        lines.extend(process_lines(os, cfg))
         lines.extend(bgp_paths.process_lines(cfg, os))
         if cfg.get("log-neighbor-changes") and legacy:
             lines.append(" bgp log-neighbor-changes")
@@ -891,6 +893,8 @@ def translate(platform, candidate):
     bgp = device.get("routing", {}).get("bgp", {})
     if "eos-vpls" in bgp and platform != "eos":
         raise ConfigError("BGP VPLS address family requires an EOS target")
+    if "iosxr-nsr-disabled" in bgp.get("config", {}) and platform != "iosxr":
+        raise ConfigError("IOS XR BGP NSR controls require their source platform")
     if "iosxr-graceful-restart" in bgp.get("config", {}) and platform != "iosxr":
         raise ConfigError("BGP graceful restart requires an IOS XR target")
     if bgp.get("evpn", {}).get("profile", platform) != platform or any(
@@ -1113,6 +1117,12 @@ def translate(platform, candidate):
                     raise ConfigError("SONiC AAA row conflicts with existing table data")
                 current.setdefault(table, {}).update(rows)
             result = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
+        elif platform == "nxos" and "tacacs+" in args[0].get("nxos-feature", []):
+            # A declared feature must be active before its endpoint commands.
+            marker = re.search(r"^feature tacacs\+\n", result, re.MULTILINE)
+            if not marker:
+                raise ConfigError("Missing explicit NX-OS feature activation")
+            result = result[: marker.end()] + aaa_native + result[marker.end() :]
         else:
             result = aaa_native + result
     if relay:

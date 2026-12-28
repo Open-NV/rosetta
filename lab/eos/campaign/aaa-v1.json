@@ -1,0 +1,156 @@
+{
+  "case_set_id": "eos-aaa-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "tacacs-server host",
+    "radius-server host",
+    "aaa group server",
+    "LAB-TAC",
+    "LAB-RAD"
+  ],
+  "cases": [
+    {
+      "id": "default-tacacs",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Use an isolated documentation address with the default TCP port and explicit timeout.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "tacacs-server host 192.0.2.51 timeout 8",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "tacacs-server host 192.0.2.51 timeout 8"
+      ]
+    },
+    {
+      "id": "custom-tacacs",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Specify a non-default TCP port and request multiplexing. No TACACS+ server is running.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12"
+      ]
+    },
+    {
+      "id": "alternate-tacacs",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Add another port on the first address. Check the two entries together below.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "tacacs-server host 192.0.2.51 port 6049 timeout 11",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11"
+      ]
+    },
+    {
+      "id": "tacacs-order",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Verify all addresses and ports after adding the group. Preserve member order without changing login policy.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "aaa group server tacacs+ LAB-TAC",
+          "mode": "aaa-tacacs"
+        },
+        {
+          "command": "server 192.0.2.52 port 5049",
+          "mode": "aaa-tacacs"
+        },
+        {
+          "command": "server 192.0.2.51",
+          "mode": "aaa-tacacs"
+        },
+        {
+          "command": "server 192.0.2.51 port 6049",
+          "mode": "aaa-tacacs"
+        }
+      ],
+      "expected": [
+        "tacacs-server host 192.0.2.51 timeout 8",
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12",
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11",
+        "aaa group server tacacs+ LAB-TAC",
+        "   server 192.0.2.52 port 5049",
+        "   server 192.0.2.51",
+        "   server 192.0.2.51 port 6049"
+      ]
+    },
+    {
+      "id": "radius-hosts",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Declare RADIUS endpoints with default and explicit port pairs. No RADIUS server is running.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "radius-server host 192.0.2.61",
+          "mode": "global"
+        },
+        {
+          "command": "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813"
+      ]
+    },
+    {
+      "id": "radius-order",
+      "source": "https://www.arista.com/en/um-eos/eos-user-security",
+      "assumption": "Verify port pairs and ordered RADIUS group membership without a login or accounting policy.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "aaa group server radius LAB-RAD",
+          "mode": "aaa-radius"
+        },
+        {
+          "command": "server 192.0.2.62 auth-port 2812 acct-port 2813",
+          "mode": "aaa-radius"
+        },
+        {
+          "command": "server 192.0.2.61",
+          "mode": "aaa-radius"
+        }
+      ],
+      "expected": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813",
+        "aaa group server radius LAB-RAD",
+        "   server 192.0.2.62 auth-port 2812 acct-port 2813",
+        "   server 192.0.2.61"
+      ]
+    }
+  ]
+}

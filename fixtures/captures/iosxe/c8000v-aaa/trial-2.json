@@ -1,0 +1,41 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "resources": {
+    "cpus": 1,
+    "container_memory_gib": 6,
+    "network": "none",
+    "host_mounts": false
+  },
+  "started_utc": "2026-12-28T18:50:58Z",
+  "finished_utc": "2026-12-28T19:16:16Z",
+  "candidate": "lab/c8000v/aaa.cfg",
+  "console_steps": 26,
+  "candidate_lines": 20,
+  "commands_sent": 6,
+  "status": "endpoint-readback-partial",
+  "stage": "all-declarations-rejected",
+  "readback_verified": false,
+  "peer_tested": false,
+  "authentication_tested": false,
+  "forwarding_tested": false,
+  "persistence_tested": false,
+  "input_sha256": {
+    "lab/c8000v/Dockerfile": "2ca0cccdd83b2c472a76541cc620eb073cccab6e709a45bf1926235dc041cb79",
+    "lab/c8000v/aaa.cfg": "82c565d14d64b8b9e2e7c0a7820dab566ffbd31dee5ce8f607283168ff7e5676",
+    "lab/c8000v/run.sh": "12e1ee689a8f7dffb1573e231a7abd25aeb3da22aa790a81536556ea042fddc8",
+    "lab/c8000v/run-container.sh": "a3e2675c297966636af8a4cbf52b89492105e5af2d1cc0835762291cf93d1b10",
+    "lab/c8000v/run-c8000v.exp": "e9d067e3f89ccfd93a199eba81c4a376efe64dc3b54a5fd85e1a704dcba73e42",
+    "lab/c8000v/run-c8000v-aaa.exp": "880476c3c7ba080655238cbb35b2d39bdbe2d65da306ee03f465d850857005ed"
+  },
+  "evidence": "local-rejection",
+  "readback_sha256": "81035e537aa2b9dcd8f9f1c7dfc58648a77d179f8863685a34c7da41a6de9f79",
+  "accepted": 0,
+  "rejected": 6,
+  "skipped": 20,
+  "matched": 0
+}

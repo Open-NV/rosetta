@@ -1,0 +1,8 @@
+{
+  "rii": {
+    "GigabitEthernet7": 350
+  },
+  "trackers": {
+    "950": "ha-wan-tracker"
+  }
+}

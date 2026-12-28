@@ -22,6 +22,113 @@
       }
     }
   },
+  "eos-aaa-radius-order": {
+    "native_sha256": "13d78cb6667f9c94f7fa6d176be9a32fc829db247d373099bd843cc6328d857a",
+    "statements": 5,
+    "syntax_sha256": "89ede23c8b66e8fe45be77a4aa419e5c9c843ed26d2de1fd343e1fd4cb0d3d4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-group": [
+              {
+                "eos-member": [
+                  {
+                    "accounting-port": 2813,
+                    "address": "192.0.2.62",
+                    "auth-port": 2812,
+                    "position": 1
+                  },
+                  {
+                    "address": "192.0.2.61",
+                    "position": 2
+                  }
+                ],
+                "name": "LAB-RAD",
+                "protocol": "radius"
+              }
+            ],
+            "eos-host": [
+              {
+                "address": "192.0.2.61",
+                "position": 1,
+                "protocol": "radius"
+              },
+              {
+                "accounting-port": 2813,
+                "address": "192.0.2.62",
+                "auth-port": 2812,
+                "position": 2,
+                "protocol": "radius"
+              }
+            ]
+          },
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "eos-aaa-tacacs-order": {
+    "native_sha256": "8b515a5aae9f83cd78b67bf9ac071b829787eead6183be565274071b310f8bd0",
+    "statements": 7,
+    "syntax_sha256": "ab25ff9ac6570a621bb4674a9e9c023c59e5e165e12bf782e171977923ee9bc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-group": [
+              {
+                "eos-member": [
+                  {
+                    "address": "192.0.2.52",
+                    "port": 5049,
+                    "position": 1
+                  },
+                  {
+                    "address": "192.0.2.51",
+                    "position": 2
+                  },
+                  {
+                    "address": "192.0.2.51",
+                    "port": 6049,
+                    "position": 3
+                  }
+                ],
+                "name": "LAB-TAC",
+                "protocol": "tacacs-plus"
+              }
+            ],
+            "eos-host": [
+              {
+                "address": "192.0.2.51",
+                "position": 1,
+                "protocol": "tacacs-plus",
+                "timeout": 8
+              },
+              {
+                "address": "192.0.2.52",
+                "port": 5049,
+                "position": 2,
+                "protocol": "tacacs-plus",
+                "single-connection": true,
+                "timeout": 12
+              },
+              {
+                "address": "192.0.2.51",
+                "port": 6049,
+                "position": 3,
+                "protocol": "tacacs-plus",
+                "timeout": 11
+              }
+            ]
+          },
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
   "eos-access-vlan": {
     "native_sha256": "c62a78fd43d8b8d0e924b6361e6108edfb22839f13beab3fe212f4f655262bb1",
     "statements": 6,
@@ -1380,6 +1487,59 @@
             ],
             "profile": "eos"
           }
+        }
+      }
+    }
+  },
+  "eos-boot-console-speed": {
+    "native_sha256": "cb756f465dc01b9eaf600c747f073bcbc3bd5d4148061bcf18d894f613d61d0b",
+    "statements": 1,
+    "syntax_sha256": "f921fbde7292c3ea0a7c611c1ddba21223bc2487a2f33ebe0054d4b9e9909808",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-boot": {
+          "console-speed": 57600,
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-boot-local-swi-and-console": {
+    "native_sha256": "71b95609afb92bf78825ef77e3a66bd21cc66626b62f8b96474f320015eb63a6",
+    "statements": 2,
+    "syntax_sha256": "d344b03646774807d541ed815d6e0bd30d7db7f87c1976a23b3de04117543d35",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-boot": {
+          "console-speed": 115200,
+          "profile": "eos",
+          "system-image": "flash:/lab/EDGE.swi"
+        }
+      }
+    }
+  },
+  "eos-boot-system-file": {
+    "native_sha256": "fa77977e856fda97bb2973d9996564590852bf54009a3a03ee39b5c1d613c6f8",
+    "statements": 1,
+    "syntax_sha256": "c99a7acb4807b296964c6ddccce9e563051ea8ebd13c6911972b8fac7af29e5a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-boot": {
+          "profile": "eos",
+          "system-image": "file:/tmp/LAB-EOS.swi"
+        }
+      }
+    }
+  },
+  "eos-boot-system-usb": {
+    "native_sha256": "e5514a802f1244514ebd6891d4f75ac186720c9e11973f3a3d35a5e36ee4587e",
+    "statements": 1,
+    "syntax_sha256": "5956bcf78059dd0720e72c21545ac541e2c24569ca3662a9088913f531d5cc63",
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-boot": {
+          "profile": "eos",
+          "system-image": "usb1:LAB-EOS.swi"
         }
       }
     }
@@ -6606,6 +6766,61 @@
       }
     }
   },
+  "eos-radius-dual-vrf-identity": {
+    "native_sha256": "56098b278ed01bb8c1602099c940f181ab0bf221f0274be9b7212a527950a5ab",
+    "statements": 5,
+    "syntax_sha256": "a940118475e18b3b3cfb6e16ceb8f12fc7a01f93b8e04114a5208dab78422941",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-group": [
+              {
+                "eos-member": [
+                  {
+                    "accounting-port": 2813,
+                    "address": "192.0.2.62",
+                    "auth-port": 2812,
+                    "position": 1,
+                    "vrf": "RED"
+                  },
+                  {
+                    "accounting-port": 2813,
+                    "address": "192.0.2.62",
+                    "auth-port": 2812,
+                    "position": 2,
+                    "vrf": "BLUE"
+                  }
+                ],
+                "name": "LAB-RAD",
+                "protocol": "radius"
+              }
+            ],
+            "eos-host": [
+              {
+                "accounting-port": 2813,
+                "address": "192.0.2.62",
+                "auth-port": 2812,
+                "position": 1,
+                "protocol": "radius",
+                "vrf": "BLUE"
+              },
+              {
+                "accounting-port": 2813,
+                "address": "192.0.2.62",
+                "auth-port": 2812,
+                "position": 2,
+                "protocol": "radius",
+                "vrf": "RED"
+              }
+            ]
+          },
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
   "eos-radius-server-group": {
     "native_sha256": "833a9cf5099b3dca77df0b9a84c86f7c44ffafb8aa0c828c9b2bcad856f65c83",
     "statements": 3,
@@ -6628,6 +6843,53 @@
               "protocol": "radius"
             }
           ]
+        }
+      }
+    }
+  },
+  "eos-radius-two-port-pairs": {
+    "native_sha256": "c39253512dcecf7f9c33b2886f1794e16f6f8e30ba9c13007fa13abc338e9ce6",
+    "statements": 5,
+    "syntax_sha256": "5e9e0659e46c21c80d07ff25d6cb677997ace069785b2ce3e4112ec8a752ddd1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-group": [
+              {
+                "eos-member": [
+                  {
+                    "accounting-port": 2813,
+                    "address": "192.0.2.63",
+                    "auth-port": 2812,
+                    "position": 1
+                  },
+                  {
+                    "address": "192.0.2.63",
+                    "position": 2
+                  }
+                ],
+                "name": "PAIRS",
+                "protocol": "radius"
+              }
+            ],
+            "eos-host": [
+              {
+                "address": "192.0.2.63",
+                "position": 1,
+                "protocol": "radius"
+              },
+              {
+                "accounting-port": 2813,
+                "address": "192.0.2.63",
+                "auth-port": 2812,
+                "position": 2,
+                "protocol": "radius"
+              }
+            ]
+          },
+          "group": [],
+          "server": []
         }
       }
     }
@@ -7250,7 +7512,14 @@
     "native_sha256": "e43497ace722de1f99a2ae178a6e58cd6fb95caa708571ddb666347b66158684",
     "statements": 1,
     "syntax_sha256": "cef101baef4cf96e2edca0f06f104ed358749c697800e8f8702a674513de0e3b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-boot": {
+          "profile": "eos",
+          "system-image": "flash:LAB-EOS.swi"
+        }
+      }
+    }
   },
   "eos-sflow": {
     "native_sha256": "e68cbce5025c10e87e37775d8768fdefbd729bc59992ecba59b7755fd7cfba7c",
@@ -7852,6 +8121,87 @@
               "size": 8192
             }
           }
+        }
+      }
+    }
+  },
+  "eos-tacacs-group-order-vrf": {
+    "native_sha256": "a79c8510299bb5d51398f45d53c1d48cb4fad5ab8282c59a346ac23c76f9bcc1",
+    "statements": 5,
+    "syntax_sha256": "3c7ca2f095dbed5f0d8d6c0f9be3e94167c582c10fc7943556842f115017ea16",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-group": [
+              {
+                "eos-member": [
+                  {
+                    "address": "192.0.2.52",
+                    "position": 1,
+                    "vrf": "management"
+                  },
+                  {
+                    "address": "192.0.2.51",
+                    "port": 5049,
+                    "position": 2,
+                    "vrf": "management"
+                  }
+                ],
+                "name": "LAB-TAC",
+                "protocol": "tacacs-plus"
+              }
+            ],
+            "eos-host": [
+              {
+                "address": "192.0.2.51",
+                "port": 5049,
+                "position": 1,
+                "protocol": "tacacs-plus",
+                "timeout": 8,
+                "vrf": "management"
+              },
+              {
+                "address": "192.0.2.52",
+                "position": 2,
+                "protocol": "tacacs-plus",
+                "timeout": 12,
+                "vrf": "management"
+              }
+            ]
+          },
+          "group": [],
+          "server": []
+        }
+      }
+    }
+  },
+  "eos-tacacs-host-controls": {
+    "native_sha256": "36a29632a3534e882b1d20f0e36c5a2ea7e2357ae5c9b83ceb163a59ff479390",
+    "statements": 2,
+    "syntax_sha256": "5becfc6786b924e1af7fee7b87b318b26fe01c0e15b322901fbbc8213ad4be4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "eos-endpoints": {
+            "eos-host": [
+              {
+                "address": "192.0.2.51",
+                "port": 5049,
+                "position": 1,
+                "protocol": "tacacs-plus",
+                "timeout": 8
+              },
+              {
+                "address": "192.0.2.52",
+                "position": 2,
+                "protocol": "tacacs-plus",
+                "timeout": 12
+              }
+            ]
+          },
+          "group": [],
+          "server": []
         }
       }
     }

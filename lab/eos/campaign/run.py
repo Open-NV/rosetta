@@ -347,6 +347,7 @@ MODES = {
     "fabric-es": r"\(config-evpn-es\)#",
     "rip": r"\(config-router-rip\)#",
     "management-console": r"\(config-mgmt-console\)#",
+    "mlag": r"\(config-mlag\)#",
     "management-ssh": r"\(config-mgmt-ssh\)#",
     "mgmt-api-vrf": r"\(config-mgmt-api-http-cmds-vrf(?:-MGMT-LAB)?\)#",
     "mgmt-api": r"\(config-mgmt-api-http-cmds\)#",
@@ -385,6 +386,8 @@ MODES = {
     "vlan": r"\(config-vlan(?:-[^)]*)?\)#",
     "route-map": r"\(config-route-map-[^)]*\)#",
     "vrf": r"\(config-vrf-[^)]*\)#",
+    "aaa-tacacs": r"\(config-sg-tacacs\+-LAB-TAC\)#",
+    "aaa-radius": r"\(config-sg-radius-LAB-RAD\)#",
     "ospfv3": r"\(config-router-ospf3\)#",
     "ospf": r"\(config-router-ospf[^)]*\)#",
     "isis": r"\(config-router-isis(?:-EOS-ISIS-LAB)?\)#",
@@ -559,6 +562,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("stp-v1.json")
+    elif case_set_id == "eos-mlag-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("mlag-v1.json")
     elif case_set_id == "eos-wan-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("wan-v1.json")
     elif case_set_id == "eos-compat-v1":
@@ -589,6 +594,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
     elif case_set_id == "eos-rip-filters-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-filters-v1.json")
+    elif case_set_id == "eos-aaa-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("aaa-v1.json")
     elif case_set_id == "eos-ospfv3-v2":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("ospfv3-v2.json")
     elif case_set_id == "eos-ospfv3-v1":
@@ -1024,6 +1031,7 @@ def run_campaign(
             "eos-compat-v1",
             "eos-wan-v1",
             "eos-stp-v1",
+            "eos-mlag-v1",
             "eos-rip-peer-v1",
             "eos-l2-services-v1",
             "eos-switch-targets-v1",
@@ -1042,6 +1050,7 @@ def run_campaign(
             "eos-segment-v2",
             "eos-rip-filters-v1",
             "eos-rip-filters-v2",
+            "eos-aaa-v1",
             "eos-ospfv3-v2",
             "eos-ospfv3-v1",
             "eos-flowspec-v6",

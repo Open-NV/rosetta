@@ -44,8 +44,22 @@ def test_profiles_requiring_host_endpoint_reject_unresolved_group_members(platfo
 
 
 def test_server_options_preserve_values_and_units():
-    row = parse("iosxr", CASES["iosxr"]).servers[0]
-    assert (row.auth_port, row.accounting_port, row.timeout, row.retransmit) == (1812, 1813, 3, 2)
+    data = parse("iosxr", CASES["iosxr"]).xr_radius
+    (host,) = data["radius-host"]
+    assert (host["auth-port"], host["accounting-port"], host["timeout"], host["retransmit"]) == (
+        1812,
+        1813,
+        3,
+        2,
+    )
+    (member,) = data["radius-group"][0]["radius-member"]
+    assert member == {
+        "position": 1,
+        "scope": "private",
+        "address": "192.0.2.20",
+        "auth-port": 1812,
+        "accounting-port": 1813,
+    }
 
 
 @pytest.mark.parametrize(
@@ -102,7 +116,10 @@ def test_current_nonsecret_research_cases_are_projectable(platform, case_id):
     cases = json.loads(path.read_text())
     case = next(row for row in cases if row["id"] == case_id)
     parsed = parse(platform, case["native"])
-    assert parsed.servers
+    if case_id == "iosxr-radius-server-group":
+        assert parsed.xr_radius["radius-host"] and parsed.xr_radius["radius-group"]
+    else:
+        assert parsed.servers
 
 
 def test_research_radius_secret_placeholder_is_not_accepted():

@@ -1,0 +1,18 @@
+{
+  "left": {
+    "platform": "nxos",
+    "interface": "Ethernet1/30",
+    "address": "192.0.2.1/30",
+    "export": [
+      "198.51.100.0/24"
+    ]
+  },
+  "right": {
+    "platform": "nxos",
+    "interface": "Ethernet1/30",
+    "address": "192.0.2.2/30",
+    "export": [
+      "203.0.113.0/24"
+    ]
+  }
+}

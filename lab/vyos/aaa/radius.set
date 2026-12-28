@@ -1,0 +1,11 @@
+set interfaces ethernet eth0 address 192.0.2.71/24
+set interfaces ethernet eth0 address 2001:db8:71::1/64
+set system login radius source-address 192.0.2.71
+set system login radius source-address 2001:db8:71::1
+set system login radius server 2001:db8:71::8 port 2812
+set system login radius server 2001:db8:71::8 priority 1
+set system login radius server 2001:db8:71::8 timeout 4
+set system login radius server 192.0.2.68 port 1812
+set system login radius server 192.0.2.68 priority 255
+set system login radius server 192.0.2.68 timeout 6
+set system login radius security-mode mandatory

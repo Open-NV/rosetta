@@ -731,8 +731,8 @@
     "id": "nxos-tacacs-group-aaa",
     "feature": "tacacs",
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
-    "assumption": "NX-OS 10.6 TACACS+ feature and group reference. Server key and reachable server are intentionally absent.",
-    "native": "feature tacacs+\naaa group server tacacs+ LAB-TAC\n server 192.0.2.21\n use-vrf management\naaa authentication login default group LAB-TAC local"
+    "assumption": "Nexus 9000 host declaration and management VRF group with a single default login method. Local fallback is implicit on unreachable groups under the documented NX-OS default. Verify console recovery before use. No key or service is supplied.",
+    "native": "feature tacacs+\ntacacs-server host 192.0.2.21\naaa group server tacacs+ LAB-TAC\n server 192.0.2.21\n use-vrf management\naaa authentication login default group LAB-TAC\n"
   },
   {
     "id": "nxos-ssh-source-management",
@@ -2161,5 +2161,75 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/command-reference/config/b_n9k_config_commands_104x/m_i_cmds.html",
     "assumption": "Nexus 9000 NX-OS 10.4(x) interface filter example. Apply family-specific import maps and direct export lists. Verify both planes with allowed, denied and withdrawn routes. Local export routes and a peer are separate prerequisites.",
     "native": "feature rip\nip prefix-list N4-IN seq 10 permit 203.0.113.0/24\nroute-map FILTER-N4-IN permit 10\n match ip address prefix-list N4-IN\n!\nip prefix-list N4-OUT seq 10 permit 198.51.100.0/24\nipv6 prefix-list N6-IN seq 10 permit 2001:db8:113::/48\nroute-map FILTER-N6-IN permit 10\n match ipv6 address prefix-list N6-IN\n!\nipv6 prefix-list N6-OUT seq 10 permit 2001:db8:100::/48\nrouter rip PARTNER\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n ip router rip PARTNER\n ip rip route-filter route-map FILTER-N4-IN in\n ip rip route-filter prefix-list N4-OUT out\n ipv6 address 2001:db8:ff::1/64\n ipv6 router rip PARTNER\n ipv6 rip route-filter route-map FILTER-N6-IN in\n ipv6 rip route-filter prefix-list N6-OUT out\n"
+  },
+  {
+    "id": "nxos-tacacs-feature-hosts",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
+    "assumption": "NX-OS 10.6(x). Enable TACACS+ before declaring Nexus 9000 hosts. Credentials and service availability are external.",
+    "native": "feature tacacs+\ntacacs-server host 192.0.2.21\ntacacs-server host 192.0.2.22\n"
+  },
+  {
+    "id": "nxos-tacacs-group-order-vrf",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
+    "assumption": "NX-OS 10.6(x). Attempt the second host first in the management VRF. Neither login policy nor server reachability is established by this example.",
+    "native": "feature tacacs+\ntacacs-server host 192.0.2.21\ntacacs-server host 192.0.2.22\naaa group server tacacs+ LAB-TAC\n server 192.0.2.22\n server 192.0.2.21\n use-vrf management\n"
+  },
+  {
+    "id": "nxos-tacacs-per-server-controls",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
+    "assumption": "NX-OS 10.6(x). Combine two Nexus 9000 commands for the same address. This fragment exercises the TCP port and per-server timeout independently. Keys are omitted.",
+    "native": "feature tacacs+\ntacacs-server host 192.0.2.23 port 5049\ntacacs-server host 192.0.2.23 timeout 8\n"
+  },
+  {
+    "id": "nxos-tacacs-v6-endpoint",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-configuring-tacacs.html",
+    "assumption": "Nexus 9000 IPv6 address with separate per-host timeout and port statements. Verify transport support in the selected VRF and image. This fragment supplies no key.",
+    "native": "feature tacacs+\ntacacs-server host 2001:db8:71::5 timeout 4\ntacacs-server host 2001:db8:71::5 port 6049\n"
+  },
+  {
+    "id": "nxos-rip-ethernet-extranet-left",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "Synthetic Nexus N9324C-SE1U on NX-OS 10.7(x). Cisco documents RIP support for this model from 10.6(2)F. The routed Ethernet handoff imports and exports exact partner prefixes. The passive local LAN denies all RIP input. Verify release, negotiated policy, live updates, withdrawal and filtering independently.",
+    "native": "feature rip\nip prefix-list PARTNER-IN seq 10 permit 203.0.113.0/24\nip prefix-list PARTNER-OUT seq 10 permit 198.51.100.0/24\nip prefix-list RIP-LOCAL-BLOCK seq 10 deny 0.0.0.0/0 le 32\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.1/30\n no shutdown\n ip router rip PARTNER\n ip rip route-filter prefix-list PARTNER-IN in\n ip rip route-filter prefix-list PARTNER-OUT out\ninterface Ethernet1/31\n no switchport\n ip address 198.51.100.1/24\n no shutdown\n ip router rip PARTNER\n ip rip passive-interface\n ip rip route-filter prefix-list RIP-LOCAL-BLOCK in\n"
+  },
+  {
+    "id": "nxos-rip-ethernet-extranet-right",
+    "feature": "rip-and-ripng",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html",
+    "assumption": "Synthetic Nexus N9324C-SE1U on NX-OS 10.7(x). Cisco documents RIP support for this model from 10.6(2)F. The routed Ethernet handoff imports and exports exact partner prefixes. The passive local LAN denies all RIP input. Verify release, negotiated policy, live updates, withdrawal and filtering independently.",
+    "native": "feature rip\nip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24\nip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24\nip prefix-list RIP-LOCAL-BLOCK seq 10 deny 0.0.0.0/0 le 32\nrouter rip PARTNER\n address-family ipv4 unicast\ninterface Ethernet1/30\n no switchport\n ip address 192.0.2.2/30\n no shutdown\n ip router rip PARTNER\n ip rip route-filter prefix-list PARTNER-IN in\n ip rip route-filter prefix-list PARTNER-OUT out\ninterface Ethernet1/31\n no switchport\n ip address 203.0.113.1/24\n no shutdown\n ip router rip PARTNER\n ip rip passive-interface\n ip rip route-filter prefix-list RIP-LOCAL-BLOCK in\n"
+  },
+  {
+    "id": "nxos-boot-variable-supervisor-one",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html",
+    "assumption": "Nexus 9000 NX-OS 10.6 local boot variable explicitly scoped to supervisor one. The bootflash image name is an offline placeholder. No image transfer, startup save, or reload is included.",
+    "native": "boot nxos bootflash:nxos.10.6.primary.bin sup-1\n"
+  },
+  {
+    "id": "nxos-boot-unqualified",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html",
+    "assumption": "Synthetic Nexus 9000 NX-OS 10.6 selector. Preserve an unspecified supervisor separately from an explicit target or both targets. Verify module inventory, image compatibility, filesystem and recovery procedure. These offline declarations do not install or restart anything.",
+    "native": "boot nxos bootflash:nxos.lab.bin\n"
+  },
+  {
+    "id": "nxos-boot-both-sups",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html",
+    "assumption": "Synthetic Nexus 9000 NX-OS 10.6 selector. Preserve an unspecified supervisor separately from an explicit target or both targets. Verify module inventory, image compatibility, filesystem and recovery procedure. These offline declarations do not install or restart anything.",
+    "native": "boot nxos bootflash:nxos.lab.bin sup-1 sup-2\n"
+  },
+  {
+    "id": "nxos-boot-individual-sups",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/command-reference/config/b_n9k_config_commands_1063/m_b_cmds.html",
+    "assumption": "Synthetic Nexus 9000 NX-OS 10.6 selector. Preserve an unspecified supervisor separately from an explicit target or both targets. Verify module inventory, image compatibility, filesystem and recovery procedure. These offline declarations do not install or restart anything.",
+    "native": "boot nxos bootflash:nxos.lab.bin sup-1\nboot nxos bootflash:nxos.lab.bin sup-2\n"
   }
 ]

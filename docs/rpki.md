@@ -1,10 +1,12 @@
 # RPKI cache configuration
 
-`opennv_rosetta.rpki` models the router-to-cache endpoint configuration for IOS XE, IOS XR, NX-OS, EOS, and VyOS. The NX-OS profile also preserves selected inbound origin-state matches. The projection does not implement a validator, signaling protocol or policy engine. The projection never opens a connection to a cache.
+`opennv_rosetta.rpki` models the router-to-cache endpoint configuration for IOS, IOS XE, IOS XR, NX-OS, EOS, and VyOS. The NX-OS profile also preserves selected inbound origin-state matches. The projection does not implement a validator, signaling protocol or policy engine. The projection never opens a connection to a cache.
 
 The typed root is `rpki`, with a profile and an ordered list of cache entries. Each entry records an identifier and literal address. Platform-specific fields preserve only documented endpoint settings. IOS XE requires TCP port and refresh interval. IOS XR supports TCP port and optional preference or bind-source interface. NX-OS supports the documented cache description, TCP port, VRF, and cache intervals. EOS requires a named cache and host. VyOS requires port and preference for each cache and can set a polling period.
 
 Only literal IP addresses are accepted, including loopback addresses for a cache running locally. This excludes the documented FQDN option available on VyOS and hostname cache identifiers available on IOS XR. No DNS lookup or network request occurs during parsing or validation, so this projection has no URL or hostname fetch path. No SSH transport, SSH username, password, key, or private-key material is modeled. Unknown or malformed RPKI cache commands fail closed.
+
+The [classic IOS reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) lists the TCP cache command for 15.2(1)S and the Cisco 7200 in 15.2(4)S. The [classic IOS examples](../fixtures/research/ios.json) use literal IPv4 or IPv6 addresses with explicit ports and refresh intervals of 1 through 65535 seconds. Cache configuration can affect BGP route selection. Confirm the image and test loss of a validator in isolation. IOSv behavior remains open.
 
 The IOS XE example includes a 600 second refresh interval. An earlier example omitted that argument. The regression suite checks that the incomplete form fails. The IOS XE adapter currently accepts 1 through 86400 seconds as a conservative modeling limit. The [Cisco BGP command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html) shows the syntax and requires a separate validator. Loopback literals in syntax tests require a separately provisioned local service. They do not show that the device hosts one.
 

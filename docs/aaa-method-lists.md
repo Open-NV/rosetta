@@ -65,3 +65,7 @@ A default list can change access without an explicit line binding.
 - [Cisco NX-OS 10.7 AAA guide](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/security/cisco-n9000-series-nx-os-security-configuration-guide-release-107x/m-configuring-aaa.html)
 - [Arista EOS 4.37 User Security](https://www.arista.com/en/um-eos/eos-user-security)
 - [Cisco IOS XE Catalyst SD-WAN AAA command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html)
+
+## Server-group dependencies
+
+Check [endpoint identity and order](aaa-servers.md#endpoint-identity-and-order) alongside each method. A managed IOS XE private member can resolve its own named group. It cannot satisfy a global `group tacacs+` method. On NX-OS the corrected `nxos-tacacs-group-aaa` example declares the host before group membership and uses one login method. [Negative tests](../tests/opennv/test_nxos_tacacs.py) reject an explicit `local` suffix after a group. VyOS backend controls live under `vyos-login` and do not create CLI method lists.

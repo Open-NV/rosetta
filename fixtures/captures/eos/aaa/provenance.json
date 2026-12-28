@@ -1,0 +1,13 @@
+{
+  "profile": "eos",
+  "tag": "opennv-rosetta-eos:4.35.8M",
+  "archive_sha512": "175c78f91ee59a659bd8d23edbd99fc5d804e5bed195d2f5aecb3c73ee205f997e458687874fed6ac8e9fc8bda4d6402ab0cbe13cb4d13fb0340d689dff94d47",
+  "archive_checksum_verified": true,
+  "archive_filename": "cEOSarm-lab-4.35.8M.tar.xz",
+  "captured_utc": "2026-12-28T18:06:37.209215+00:00",
+  "report_sha256": "0098e347242e65c421f6bf1d43f1f355235db96961ff14e545615b2775fff9e9",
+  "case_set_id": "eos-aaa-v1",
+  "case_set_sha256": "437dab1bcc654924ee0345c1ff12f1907f507c0dc484bdef0e6af2b498dec04f",
+  "network_mode": "none",
+  "scope": "The launcher verified the archive and used an existing local ARM64 image tag. The running image was not independently attested. This report covers CLI acceptance and scoped readback only."
+}

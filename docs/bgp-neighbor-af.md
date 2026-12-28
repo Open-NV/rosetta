@@ -71,6 +71,10 @@ Unsupported nested statements, unsupported address families, wrong policy
 keywords, inactive rows, and conflicting assignments remain errors. Existing
 IOS, IOS XE, EOS, and global address-family handling retain their prior forms.
 
+## IOS XR Ethernet examples
+
+The [source-linked candidates](../fixtures/research/iosxr.json) prefixed `iosxr-pure-bgp-af-` cover IPv4, IPv6, parallel families and an internal neighbor. The `iosxr-pure-policy-` examples exercise prefix sets, community actions, local preference and inbound or outbound policy attachments. These are configuration fragments. An external BGP neighbor with incomplete directional policies cannot be assumed to exchange routes. Verify both policies, local RIB origination, advertised prefixes and withdrawals in a router lab. See [BGP setup](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-enabling-and-setting-up-bgp/t-enable-bgp-routing.html) and [routing policy attachment](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html).
+
 ## IOS XR commit boundary
 
 IOS XR BGP candidate changes are not active until committed. Plain `parse()`

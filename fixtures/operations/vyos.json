@@ -26,5 +26,33 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/system/syslog.html",
     "assumption": "Read-only inspection of VyOS system messages. Logs may contain sensitive details. Limit and sanitize output before sharing.",
     "native": "show log"
+  },
+  {
+    "id": "vyos-show-interfaces-ethernet",
+    "feature": "Ethernet identity",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Read-only brief status for configured Ethernet interfaces. Interface names, addresses, descriptions, and state are device-specific. Sanitize output before sharing.",
+    "native": "show interfaces ethernet"
+  },
+  {
+    "id": "vyos-show-ethernet-physical",
+    "feature": "Optics and PHY",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Read-only hardware and driver details for the explicitly named Ethernet interface, including supported and advertised modes, speed, duplex, pause capability, and link detection. Values and hardware identifiers depend on the NIC, driver, transceiver, and link partner. Sanitize output before sharing.",
+    "native": "show interfaces ethernet eth0 physical"
+  },
+  {
+    "id": "vyos-show-ethernet-offload",
+    "feature": "NIC offload",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html",
+    "assumption": "Read-only status of offloading features for the explicitly named Ethernet interface. Reported features depend on the NIC and driver and do not prove hardware flow-offload behavior. Sanitize output before sharing.",
+    "native": "show interfaces ethernet eth0 physical offload"
+  },
+  {
+    "id": "vyos-show-bonding-detail",
+    "feature": "LACP",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/bonding.html",
+    "assumption": "Read-only detailed state of a configured bonding interface and its underlying links. LACP and member state depend on a compatible NIC and driver, link partners, and switch configuration. Sanitize hardware identifiers and operational details before sharing.",
+    "native": "show interfaces bonding bond0 detail"
   }
 ]

@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "bfbe60ba628e94ed8a3de561adbac30add1518fa153335e5a28eef79afba09d5",
+  "captured_at_utc": "2026-12-28T18:26:49.675271+00:00",
+  "endpoint_key_values_recorded": false,
+  "image": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "login_attempted": false,
+  "phase": "aaa",
+  "readback_scope": "Fixed Ethernet reference and allowlisted non-key login controls/endpoints",
+  "readback_statement_count": 7
+}

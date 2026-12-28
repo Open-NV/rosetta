@@ -15,7 +15,7 @@ BASE = Path(__file__).parents[2]
 INVENTORY = BASE / "inventory"
 FIXTURES = BASE / "fixtures"
 OUT_OF_SCOPE = re.compile(
-    r"pppoe|pagp|frame[ -]?relay|\b(?:atm|hdlc|adsl|vdsl|dsl|ppp|cellular|wi-fi|isdn|sonet)\b"
+    r"pppoe|pagp|frame[ _-]?relay|\b(?:atm|hdlc|adsl|vdsl|dsl|ppp|cellular|wi-fi|isdn|sonet)\b"
     r"|\b(?:serial|atm|cellular|dialer|bri|pos|dot11radio)[0-9]|\bchannel-group \S+ mode (?:auto|desirable)\b",
     re.I,
 )

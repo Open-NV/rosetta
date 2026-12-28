@@ -639,10 +639,69 @@
     "syntax_sha256": "ec3d823c67b4293ee5ad0aec65b8de76f19b7918b4082beaf6a901c34248af23",
     "typed": null
   },
+  "ios-vss-election-chassis-1": {
+    "native_sha256": "f09862ff83fda499c5ec963cf23614c9ec26626a4f245ad775e8f7820398c296",
+    "statements": 4,
+    "syntax_sha256": "9e2270630ff411ca72eae15a5052a2d3c59682bbc516ab610a2288c12841225a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 42,
+            "local-member": 1,
+            "member-priority": [
+              {
+                "member": 1,
+                "priority": 200
+              },
+              {
+                "member": 2,
+                "priority": 100
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ios-vss-election-chassis-2": {
+    "native_sha256": "ae4e19eb8683477fbf617a2b748312496b9977768f85660e9998ed212c1c7121",
+    "statements": 4,
+    "syntax_sha256": "c00f7a732ef1d896fdb394b6b5018083b837fa5b0852b5e5a2f3798c0c6d3257",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 42,
+            "local-member": 2,
+            "member-priority": [
+              {
+                "member": 1,
+                "priority": 200
+              },
+              {
+                "member": 2,
+                "priority": 100
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-vss-supervisor-standby": {
     "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
     "statements": 2,
     "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "supervisor-mode": "sso"
+        }
+      }
+    }
   }
 }

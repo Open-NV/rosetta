@@ -1,4 +1,4 @@
-"""Expand bounded Catalyst Ethernet interface ranges into shared interface rows."""
+"""Expand bounded Catalyst and EOS Ethernet interface ranges into shared interface rows."""
 
 import re
 from dataclasses import replace
@@ -43,26 +43,52 @@ def ports(header):
     return tuple(selected)
 
 
-def expand(statements):
-    if not any(s.command.startswith(_HEADER) for s in statements):
+_EOS_RANGE = re.compile(r"interface ethernet ?([1-9][0-9]{0,3})-([1-9][0-9]{0,3})", re.I)
+_EOS_SELECTION = re.compile(r"interface (?:ethernet|eth|et) ?[0-9].*[-,]", re.I)
+
+
+def _eos_ports(header):
+    match = _EOS_RANGE.fullmatch(header)
+    if not match:
+        raise ConfigError("Unsupported EOS Ethernet range")
+    first, last = map(int, match.groups())
+    if last <= first or last - first + 1 > _MAX_SELECTION:
+        raise ConfigError("Invalid or excessive EOS Ethernet range")
+    return tuple(f"interface Ethernet{i}" for i in range(first, last + 1))
+
+
+def expand(statements, *, eos=False):
+    def selected(command):
+        if eos:
+            return _EOS_SELECTION.match(command) is not None
+        return command.startswith(_HEADER)
+
+    if not any(selected(s.command) for s in statements):
         return statements
     named = {
         s.command.casefold()
         for s in statements
         if not s.parents and s.command.startswith("interface ")
     }
+    if eos:
+        # Guard overlaps across both the spaced spelling and common aliases.
+        named.update(
+            f"interface ethernet{int(match[1])}"
+            for name in tuple(named)
+            if (match := re.fullmatch(r"interface (?:ethernet|eth|et) ?([0-9]{1,6})", name))
+        )
     result = []
     expanded = 0
     offset = 0
     while offset < len(statements):
         header = statements[offset]
         offset += 1
-        if not header.command.startswith(_HEADER):
+        if not selected(header.command):
             result.append(header)
             continue
         if header.parents:
             raise ConfigError("Invalid interface range context")
-        targets = ports(header.command)
+        targets = _eos_ports(header.command) if eos else ports(header.command)
         children = []
         while offset < len(statements) and statements[offset].parents:
             entry = statements[offset]

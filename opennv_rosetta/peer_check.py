@@ -1,15 +1,17 @@
-"""Compare a pair of Ethernet MLAG or vPC fragments without exposing identifiers."""
+"""Compare Ethernet redundancy peers without exposing identifiers."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from ipaddress import ip_interface
+from ipaddress import ip_address, ip_interface
 
 from .device_check import check_device
+from .managed_ha_pair import check_managed_ha_pair
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .switching import expand
+from .xr_iccp_pair import check_xr_iccp_pair
 
 
 @dataclass(frozen=True)
@@ -19,13 +21,75 @@ class PeerCheck:
     issues: tuple[str, ...]
 
 
-def _side(platform, text, issues):
+@dataclass(frozen=True)
+class ReviewedPeerCheck(PeerCheck):
+    reviews: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class _Endpoint:
+    domain: str | None
+    trunk: tuple
+    downstream: dict
+    control: tuple
+    heartbeat: tuple | None
+    reload_policy: tuple
+
+
+_MLAG_REVIEW = {
+    "mlag-heartbeat-reachability-review-required",
+    "mlag-reload-and-convergence-review-required",
+}
+
+
+def _heartbeat(mc, ports, control, issues):
+    """Check one directly connected, non-control heartbeat path."""
+    if not (spec := mc.get("heartbeat")):
+        return None
+    target = ip_address(spec["peer-address"])
+    vrf = spec.get("vrf")
+    candidates = []
+    for name, cfg in ports.items():
+        if not re.fullmatch(r"(?:Management|Ethernet)[1-9][0-9]*(?:/[0-9]+){0,2}", name):
+            continue
+        if cfg.get("vrf") != vrf or cfg.get("enabled") is not True:
+            continue
+        if "channel-group" in cfg or cfg.get("mode") in ("access", "trunk"):
+            continue
+        if name.startswith("Ethernet") and cfg.get("routed") is not True:
+            continue
+        for prefix in cfg.get("address", []):
+            local = ip_interface(prefix)
+            if target in local.network:
+                candidates.append(local)
+    if len(candidates) != 1:
+        issues.add("mlag-heartbeat-direct-link-unresolved")
+        return None
+    local = candidates[0]
+    network = local.network
+    if (
+        target == local.ip
+        or (network.version == control.version and network.overlaps(control.network))
+        or (
+            network.prefixlen < network.max_prefixlen - 1
+            and (
+                network.network_address in (local.ip, target)
+                or (network.version == 4 and network.broadcast_address in (local.ip, target))
+            )
+        )
+    ):
+        issues.add("mlag-heartbeat-invalid-or-shared-path")
+    return (local.ip, target, network, vrf)
+
+
+def _side(platform, text, issues, reviews):
     report = check_device(platform, text).candidate
     if not report.round_trip:
         raise ConfigError("Cannot project a peer")
     if report.unresolved:
         issues.add("unresolved-local-reference")
-    issues.update(i for i in report.issues if i != "multichassis-peer-review-required")
+    reviews.update(_MLAG_REVIEW.intersection(report.issues))
+    issues.update(set(report.issues) - _MLAG_REVIEW - {"multichassis-peer-review-required"})
     device = parse(platform, text)[ROOT]
     mc = device.get("multi-chassis")
     if not mc:
@@ -94,27 +158,60 @@ def _side(platform, text, issues):
     else:
         ka = mc.get("keepalive", {})
         endpoints = (ka.get("source"), ka.get("destination"), ka.get("vrf"))
-    return mc.get("domain"), trunk, down, endpoints
+    heartbeat = _heartbeat(mc, ports, local, issues) if platform == "eos" else None
+    delay = tuple(mc.get(k) for k in ("reload-delay", "reload-delay-non-mlag", "reload-delay-mode"))
+    if "infinity" in delay:
+        issues.add("mlag-indefinite-reload-holdoff")
+    if delay[2] and not delay[0]:
+        issues.add("mlag-standby-holdoff-not-explicit")
+    return _Endpoint(mc.get("domain"), trunk, down, endpoints, heartbeat, delay)
 
 
-def check_pair(platform: str, left: str, right: str) -> PeerCheck:
-    """Check the documented symmetric trunk and active-member profile only."""
+def check_pair(platform: str, left: str, right: str, *, topology: dict | None = None) -> PeerCheck:
+    """Check one documented design for the selected platform and role."""
+    if topology is not None and platform != "iosxe_sdwan":
+        raise ConfigError("Expected RII and tracker inventory requires managed IOS XE")
+    if platform in ("iosxr", "iosxe_sdwan"):
+        result = (
+            check_xr_iccp_pair(left, right)
+            if platform == "iosxr"
+            else check_managed_ha_pair(left, right, topology=topology)
+        )
+        return ReviewedPeerCheck(platform, result.passed_pair_checks, result.issues, result.reviews)
     if platform not in ("eos", "nxos"):
-        raise ConfigError("Peer checks require EOS or NX-OS")
+        raise ConfigError("Unsupported redundancy peer profile")
     issues = set()
+    reviews = set()
     try:
-        a = _side(platform, left, issues)
-        b = _side(platform, right, issues)
+        a = _side(platform, left, issues, reviews)
+        b = _side(platform, right, issues, reviews)
     except (ConfigError, TypeError, ValueError, KeyError, IndexError, RecursionError):
         issues.add("invalid-or-incomplete-peer")
     else:
-        if not a[0] or a[0] != b[0]:
+        if not a.domain or a.domain != b.domain:
             issues.add("domain-mismatch")
-        if a[1] != b[1]:
+        if a.trunk != b.trunk:
             issues.add("peer-trunk-mismatch")
-        if a[2] != b[2]:
+        if a.downstream != b.downstream:
             issues.add("downstream-policy-mismatch")
-        local, remote, scope = a[3]
-        if not all((local, remote, scope)) or local == remote or (remote, local, scope) != b[3]:
+        local, remote, scope = a.control
+        if (
+            not all((local, remote, scope))
+            or local == remote
+            or (remote, local, scope) != b.control
+        ):
             issues.add("control-endpoint-mismatch")
+        if a.heartbeat or b.heartbeat:
+            if (
+                not a.heartbeat
+                or not b.heartbeat
+                or (a.heartbeat[1], a.heartbeat[0], *a.heartbeat[2:]) != b.heartbeat
+            ):
+                issues.add("mlag-heartbeat-endpoint-mismatch")
+        if a.reload_policy != b.reload_policy:
+            issues.add("mlag-reload-policy-mismatch")
+    if reviews:
+        return ReviewedPeerCheck(
+            platform, not issues, tuple(sorted(issues)), tuple(sorted(reviews))
+        )
     return PeerCheck(platform, not issues, tuple(sorted(issues)))

@@ -295,5 +295,113 @@
     "native": "interface Ethernet2\n priority-flow-control on\n priority-flow-control priority 5 no-drop",
     "scope": "Arista DCS-7050X3-class physical Ethernet port, EOS 4.37.1F",
     "verification": "show interfaces priority-flow-control reports the selected PFC priority and state. Hardware support and counters require a qualified port and PFC peer."
+  },
+  {
+    "id": "eos-chassis-linecard-power-off",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Synthetic offline sample for the documented negated polarity. Powering down a populated line card can interrupt service.",
+    "native": "no power enable module linecard 4",
+    "scope": "Modular Arista EOS, global configuration, line-card module number 4 as a synthetic example",
+    "verification": "Parse the no form as powering down the specified module. Do not infer supported module-number bounds from this syntax example."
+  },
+  {
+    "id": "eos-modular-linecard-default",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.",
+    "native": "default power enable module linecard 3",
+    "scope": "Modular Arista EOS chassis equipped with the selected linecard in a compatible slot",
+    "verification": "Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately."
+  },
+  {
+    "id": "eos-modular-fabric-power-cycle-start",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.",
+    "native": "no power enable module fabric 2",
+    "scope": "Modular Arista EOS chassis equipped with the selected fabric in a compatible slot",
+    "verification": "Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately."
+  },
+  {
+    "id": "eos-modular-fabric-power-cycle-end",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.",
+    "native": "power enable module fabric 2",
+    "scope": "Modular Arista EOS chassis equipped with the selected fabric in a compatible slot",
+    "verification": "Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately."
+  },
+  {
+    "id": "eos-modular-supervisor-default",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.",
+    "native": "default power enable module supervisor 2",
+    "scope": "Modular Arista EOS chassis equipped with the selected supervisor in a compatible slot",
+    "verification": "Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately."
+  },
+  {
+    "id": "eos-modular-switchcard-enable",
+    "feature": "Chassis and stacking",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-administration-commands",
+    "assumption": "Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.",
+    "native": "power enable module switchcard 1",
+    "scope": "Modular Arista EOS chassis equipped with the selected switchcard in a compatible slot",
+    "verification": "Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately."
+  },
+  {
+    "id": "eos-mlag-heartbeat-peer-a",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Synthetic peer A in a two-switch MLAG pair. The Ethernet3 point-to-point address is a separate default-VRF path for dual-primary heartbeat messages. The reciprocal peer uses the corresponding peer B values. The sample assumes the VLAN, ports and physical links exist on compatible hardware.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.1/30\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk allowed vlan 4094\ninterface Ethernet1\n channel-group 10 mode active\ninterface Ethernet2\n channel-group 10 mode active\ninterface Ethernet3\n no switchport\n ip address 198.18.0.1/30\n no shutdown\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.2\n peer-link Port-Channel10\n peer-address heartbeat 198.18.0.2",
+    "scope": "Arista EOS 4.37.x fixed configuration switch with Ethernet peer-link members and a separate routed Ethernet heartbeat path",
+    "verification": "Confirm the exact platform supports the selected ports and that both peers reach the reciprocal heartbeat address over the separate Ethernet path. Inspect MLAG state in an isolated lab after a controlled peer-link fault."
+  },
+  {
+    "id": "eos-mlag-heartbeat-peer-b",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Synthetic peer B complementary to peer A. The Ethernet3 point-to-point address is a separate default-VRF path for dual-primary heartbeat messages. The peer address and heartbeat destination are reciprocal. The sample assumes the VLAN, ports and physical links exist on compatible hardware.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk allowed vlan 4094\ninterface Ethernet1\n channel-group 10 mode active\ninterface Ethernet2\n channel-group 10 mode active\ninterface Ethernet3\n no switchport\n ip address 198.18.0.2/30\n no shutdown\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel10\n peer-address heartbeat 198.18.0.1",
+    "scope": "Arista EOS 4.37.x fixed configuration switch with Ethernet peer-link members and a separate routed Ethernet heartbeat path",
+    "verification": "Confirm the exact platform supports the selected ports and that both peers reach the reciprocal heartbeat address over the separate Ethernet path. Inspect MLAG state in an isolated lab after a controlled peer-link fault."
+  },
+  {
+    "id": "eos-mlag-reload-delay-peer-a",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Synthetic fixed-configuration peer A. EOS documents 300 seconds as the fixed-platform default reload-delay. The explicit peer link and reciprocal domain configuration are required on peer B. The holdoff intentionally delays downstream Ethernet links after a reboot while topology state stabilizes.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.1/30\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk allowed vlan 4094\ninterface Ethernet1\n channel-group 10 mode active\ninterface Ethernet2\n channel-group 10 mode active\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.2\n peer-link Port-Channel10\n reload-delay mlag 300\n reload-delay non-mlag 300",
+    "scope": "Arista EOS fixed configuration MLAG peer with Ethernet peer-link members and Ethernet downstream ports",
+    "verification": "Confirm the platform-specific effective reload-delay on both peers. Check that non-peer links remain held until topology convergence after a planned isolated reboot test."
+  },
+  {
+    "id": "eos-mlag-reload-delay-peer-b",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "assumption": "Synthetic fixed-configuration peer B complementary to peer A. EOS documents 300 seconds as the fixed-platform default reload-delay. This example applies the same MLAG and non-MLAG holdoff values on both peers.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel10\n switchport mode trunk\n switchport trunk allowed vlan 4094\ninterface Ethernet1\n channel-group 10 mode active\ninterface Ethernet2\n channel-group 10 mode active\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel10\n reload-delay mlag 300\n reload-delay non-mlag 300",
+    "scope": "Arista EOS fixed configuration MLAG peer with Ethernet peer-link members and Ethernet downstream ports",
+    "verification": "Confirm the platform-specific effective reload-delay on both peers. Check that non-peer links remain held until topology convergence after a planned isolated reboot test."
+  },
+  {
+    "id": "eos-mlag-routed-heartbeat-a",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "scope": "Arista EOS, direct routed Ethernet heartbeat, peer trunk and one MLAG service",
+    "assumption": "Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.",
+    "verification": "Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.1/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\ninterface Ethernet4\n no switchport\n ip address 198.51.100.1/30\n no shutdown\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.2\n peer-link Port-Channel100\n peer-address heartbeat 198.51.100.2\n reload-delay mlag 300\n reload-delay non-mlag 320\n reload-delay mode lacp standby\n"
+  },
+  {
+    "id": "eos-mlag-routed-heartbeat-b",
+    "feature": "Redundancy",
+    "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+    "scope": "Arista EOS, direct routed Ethernet heartbeat, peer trunk and one MLAG service",
+    "assumption": "Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.",
+    "verification": "Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.",
+    "native": "vlan 4094\n name LAB-PEER\ninterface Vlan4094\n ip address 192.0.2.2/30\ninterface Port-Channel100\n switchport mode trunk\n switchport trunk allowed vlan 120,130,4094\ninterface Ethernet1\n channel-group 100 mode active\ninterface Ethernet2\n channel-group 100 mode active\ninterface Port-Channel120\n switchport mode trunk\n switchport trunk allowed vlan 120,130\n mlag 120\ninterface Ethernet3\n channel-group 120 mode active\ninterface Ethernet4\n no switchport\n ip address 198.51.100.2/30\n no shutdown\nmlag configuration\n domain-id LAB-PAIR\n local-interface Vlan4094\n peer-address 192.0.2.1\n peer-link Port-Channel100\n peer-address heartbeat 198.51.100.1\n reload-delay mlag 300\n reload-delay non-mlag 320\n reload-delay mode lacp standby\n"
   }
 ]

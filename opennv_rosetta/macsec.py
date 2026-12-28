@@ -12,8 +12,38 @@ MANAGED_FLAGS = {
 }
 
 
+MANAGED_PORT = re.compile(
+    r"(?:GigabitEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|HundredGigE)"
+    r"(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
+)
+
+
+MANAGED_DESTINATIONS = {"bridge-group-address", "broadcast-address", "lldp-multicast-address"}
+
+
+def check_managed_binding(name, binding):
+    check_binding_interface("iosxe_sdwan", name)
+    if "." in name and set(binding) - {"replay-window", "eapol-destination"}:
+        raise ConfigError("Unsupported managed XE subinterface MACsec field")
+    if "eapol-destination" in binding:
+        target = binding["eapol-destination"]
+        if target not in MANAGED_DESTINATIONS and (
+            not re.fullmatch(r"[0-9a-f]{4}(?:\.[0-9a-f]{4}){2}", target)
+            or target == "0000.0000.0000"
+        ):
+            raise ConfigError("Invalid managed XE EAPoL destination")
+    if "eapol-ethertype" in binding and not 1536 <= binding["eapol-ethertype"] <= 65535:
+        raise ConfigError("Invalid Ethernet II protocol type")
+
+
 def check_binding_interface(platform, name):
-    """Nexus 9000 10.7 attaches MACsec to Ethernet member/parent ports."""
+    """Keep Nexus and managed XE MACsec bindings on physical Ethernet ports."""
+    if platform == "iosxe_sdwan":
+        parent, separator, unit = name.partition(".")
+        if not MANAGED_PORT.fullmatch(parent) or (
+            separator and not re.fullmatch(r"[1-9][0-9]{0,4}", unit)
+        ):
+            raise ConfigError("Expected managed XE Ethernet MACsec port")
     if platform == "nxos" and not re.fullmatch(
         r"(?:eth|ethernet)[1-9][0-9]{0,3}/[1-9][0-9]{0,3}(?:/[1-9][0-9]{0,3})?",
         name,
@@ -24,6 +54,16 @@ def check_binding_interface(platform, name):
 
 def parse_binding(platform, command):
     if platform == "iosxe_sdwan":
+        if m := re.fullmatch(r"eapol eth-type 0[xX]([0-9a-fA-F]{4})", command):
+            return {"eapol-ethertype": int(m[1], 16)}
+        if m := re.fullmatch(r"eapol destination-address (\S+)", command):
+            return {"eapol-destination": m[1].lower()}
+        if command == "macsec":
+            return {"enabled": True}
+        if command == "macsec dot1q-in-clear 1":
+            return {"dot1q-in-clear": 1}
+        if m := re.fullmatch(r"mka policy (\S+)", command):
+            return {"policy": m[1]}
         if m := re.fullmatch(
             r"mka pre-shared-key key-chain (\S+)(?: fallback-key-chain (\S+))?", command
         ):
@@ -66,6 +106,16 @@ def parse_binding(platform, command):
 def lines(platform, binding):
     if platform == "iosxe_sdwan":
         result = []
+        if binding.get("enabled"):
+            result.append(" macsec")
+        if "policy" in binding:
+            result.append(" mka policy " + binding["policy"])
+        if "dot1q-in-clear" in binding:
+            result.append(" macsec dot1q-in-clear 1")
+        if "eapol-ethertype" in binding:
+            result.append(f" eapol eth-type 0x{binding['eapol-ethertype']:04X}")
+        if "eapol-destination" in binding:
+            result.append(" eapol destination-address " + binding["eapol-destination"])
         if primary := binding.get("key-chain"):
             fallback = (
                 " fallback-key-chain " + binding["fallback-key-chain"]

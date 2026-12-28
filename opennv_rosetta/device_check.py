@@ -88,6 +88,8 @@ def _check(profile, text, implicit_vrfs):
         issues.add("isis-adjacency-and-transit-impact-review-required")
     if "flowspec" in device:
         issues.add("flowspec-validation-actions-and-capacity-review-required")
+    if profile == "ios" and "bmp" in device.get("routing", {}):
+        issues.add("ios-bmp-collector-session-and-export-review-required")
     if profile == "eos" and "bmp" in device.get("routing", {}):
         issues.add("eos-bmp-station-connectivity-and-export-review-required")
     if "xr-te" in device:
@@ -201,6 +203,13 @@ def _check(profile, text, implicit_vrfs):
         for item in device.get("network-instances", {}).get("network-instance", [])
     ):
         issues.add("sdwan-l3vpn-manager-preview-and-route-exchange-review-required")
+    if profile == "eos" and any(
+        cfg.get("ip-tunnel", {}).get("mode") == "gre-ipv4" for cfg in port_configs
+    ):
+        if "eos-vxlan" in device or "vxlan" in device.get("overlays", {}):
+            issues.add("eos-gre-vxlan-coexistence-unsupported")
+        if "multi-chassis" in device:
+            issues.add("eos-gre-mlag-coexistence-unsupported")
     if any("nhrp" in cfg.get("ip-tunnel", {}) for cfg in port_configs):
         issues.add("nhrp-registration-reachability-and-security-review-required")
     if "vyos-bgp-policy" in device:
@@ -231,6 +240,42 @@ def _check(profile, text, implicit_vrfs):
             for row in device["sonic-fg-ecmp"].get("group", [])
         ):
             issues.add("sonic-fg-ecmp-pinned-yang-max-next-hops-required")
+    if profile == "iosxe_sdwan" and any("managed-macsec" in cfg for cfg in port_configs):
+        issues.add("sdwan-macsec-manager-key-provisioning-and-physical-link-review-required")
+        groups = {}
+        physical = {
+            port["name"]: port["config"]
+            for port in device["interfaces"]["interface"]
+            if "." not in port["name"]
+        }
+        for port in device["interfaces"]["interface"]:
+            config = port["config"]
+            link = config.get("managed-macsec")
+            if group := config.get("channel-group"):
+                groups.setdefault(group["id"], []).append(bool(link and link.get("enabled")))
+            if link:
+                if link.keys() & {"eapol-destination", "eapol-ethertype"}:
+                    issues.add("sdwan-macsec-eapol-transparency-review-required")
+                if link.get("replay-window") == 0:
+                    issues.add("sdwan-macsec-strict-replay-window-review-required")
+                if "." in port["name"]:
+                    issues.add("sdwan-macsec-parent-inheritance-review-required")
+                    parent = physical.get(port["name"].split(".")[0], {})
+                    if parent.get("managed-macsec", {}).get("enabled") is not True:
+                        issues.add("sdwan-macsec-parent-activation-unconfirmed")
+                    if parent.get("enabled") is False:
+                        issues.add("sdwan-macsec-parent-shutdown")
+                    continue
+                if link.get("access-control") != "must-secure":
+                    issues.add("sdwan-macsec-access-control-review-required")
+                if not {"policy", "key-chain", "enabled"} <= link.keys():
+                    issues.add("sdwan-macsec-incomplete-explicit-binding")
+                if "dot1q-in-clear" in link:
+                    issues.add("sdwan-macsec-clear-vlan-tag-review-required")
+        if any(any(values) for values in groups.values()):
+            issues.add("sdwan-macsec-complete-member-inventory-review-required")
+        if any(any(values) and not all(values) for values in groups.values()):
+            issues.add("sdwan-macsec-partial-bundle-protection")
     if profile == "vyos" and any("vyos-macsec" in cfg for cfg in port_configs):
         disabled = {cfg["name"] for cfg in port_configs if cfg.get("enabled") is False}
         for cfg in port_configs:
@@ -249,6 +294,54 @@ def _check(profile, text, implicit_vrfs):
                     issues.add("sdwan-transport-ntp-server-review-required")
             elif name in {"dhcp", "dns", "ntp", "stun"}:
                 issues.add("sdwan-transport-service-denial-release-review-required")
+    if "iosxr-nsr-disabled" in device.get("routing", {}).get("bgp", {}).get("config", {}):
+        issues.add("iosxr-bgp-nsr-state-synchronization-review-required")
+    if chassis := device.get("chassis-control"):
+        issues.add("chassis-hardware-and-redundancy-review-required")
+        if chassis.keys() & {"supply-redundancy", "module-power"}:
+            issues.add("chassis-power-budget-and-redundancy-review-required")
+        if any(row["state"] == "disabled" for row in chassis.get("module-power", [])):
+            issues.add("chassis-module-shutdown-review-required")
+    if stack := device.get("stackwise-ports"):
+        issues.add("stackwise-virtual-reload-and-physical-peer-review-required")
+        links = [row for row in stack["interface"] if "stackwise-virtual-link" in row]
+        if not links or len(links) == len(stack["interface"]):
+            issues.add("stackwise-virtual-link-and-dual-active-detection-review-required")
+        names = {row["name"] for row in stack["interface"]}
+        if any(cfg["name"] in names and cfg.get("enabled") is False for cfg in port_configs):
+            issues.add("stackwise-port-shutdown")
+    if "managed-ha" in device:
+        issues.add("sdwan-ha-manager-preview-and-peer-review-required")
+        if any(
+            row.keys() & {"track", "track-enable"} for row in device["managed-ha"].get("group", [])
+        ):
+            issues.add("sdwan-ha-tracker-ownership-and-failover-review-required")
+    if device.get("sd-wan", {}).keys() & {"port-channel-hash", "ipv4-algorithm", "ipv6-algorithm"}:
+        issues.add("sdwan-load-sharing-release-and-path-review-required")
+    if any(
+        "iosxe-maximum-paths" in row for row in device.get("routing", {}).get("ospfv2-process", [])
+    ):
+        issues.add("iosxe-ospf-platform-path-limit-review-required")
+    if "cisco-boot" in device:
+        issues.add("cisco-boot-filesystem-and-recovery-review-required")
+    if "eos-boot" in device:
+        issues.add("eos-boot-image-and-console-recovery-review-required")
+    if "xr-bootz" in device:
+        issues.add("xr-bootz-trust-and-provisioning-review-required")
+    if "xr-config-groups" in device:
+        issues.add("xr-group-inheritance-and-override-review-required")
+    if "xr-iccp" in device:
+        issues.add("iosxr-iccp-ldp-and-peer-review-required")
+    for config in port_configs:
+        bundle = config.get("iosxr-bundle", {})
+        if bundle.keys() & {"mlacp-iccp-group", "mlacp-port-priority"}:
+            issues.add("iosxr-mlacp-peer-and-topology-review-required")
+        if (
+            "lacp-switchover-suppress-flaps" in bundle
+            and "wait-while" in bundle
+            and bundle["lacp-switchover-suppress-flaps"] <= bundle["wait-while"]
+        ):
+            issues.add("iosxr-lacp-suppression-and-wait-timer-review-required")
     if "ethernet-breakout" in device:
         issues.add("breakout-hardware-and-port-migration-review-required")
         if profile == "iosxe_sdwan":
@@ -300,15 +393,30 @@ def _check(profile, text, implicit_vrfs):
         issues.update(sonic_ops.issues(ops))
     if device.keys() & {"eos-ptp", "cisco-ptp"}:
         issues.add("clock-hardware-profile-and-lock-review-required")
-    if "telemetry" in device:
+    if telemetry := device.get("telemetry"):
         issues.add("telemetry-transport-authentication-and-access-review-required")
+        if profile == "iosxr" and (agent := telemetry.get("gnmi")):
+            issues.add("iosxr-grpc-certificate-trust-and-authorization-review-required")
+            if not agent.get("port"):
+                issues.add("iosxr-grpc-effective-listener-unverified")
+            if not agent.get("tls-mutual"):
+                issues.add("iosxr-grpc-mutual-authentication-not-explicit")
     if "ipv6-first-hop-security" in device:
         issues.add("ipv6-first-hop-enforcement-review-required")
     if "xr-segment" in device:
         issues.add("iosxr-segment-routing-label-and-forwarding-review-required")
-    if "xr-mirroring" in device:
+    if mirrors := device.get("xr-mirroring"):
         issues.add("mirror-session-capability-and-data-exposure-review-required")
-        issues.add("mirror-remote-destination-review-required")
+        if any("destination" in row for row in mirrors["session"]):
+            issues.add("mirror-remote-destination-review-required")
+        if any("file" in row for row in mirrors["session"]):
+            issues.add("iosxr-mirror-buffer-capacity-and-retention-review-required")
+            if any(
+                src.get("file-direction") in ("both", "tx-only")
+                for row in mirrors["session"]
+                for src in row["source"]
+            ):
+                issues.add("iosxr-mirror-tx-release-and-line-card-review-required")
     if mirrors := device.get("mirroring"):
         issues.add("mirror-session-capability-and-data-exposure-review-required")
         if any(
@@ -544,8 +652,35 @@ def _check(profile, text, implicit_vrfs):
             issues.add("nxos-port-security-feature-missing")
     if "active-probes" in device:
         issues.add("probe-target-and-schedule-review-required")
+    if controls := device.get("eos-vlan-controls"):
+        issues.add("eos-vlan-control-and-loop-prevention-review-required")
+        trunks = {
+            r["name"]
+            for r in device.get("interfaces", {}).get("interface", [])
+            if r["config"].get("mode") == "trunk"
+        }
+        groups = controls.get("interface-trunk-groups", [])
+        for row in groups:
+            if row["interface"] not in trunks:
+                issues.add("eos-trunk-group-port-mode-unverified")
+        if mc := device.get("multi-chassis"):
+            svi = mc.get("local-interface")
+            peer = mc.get("peer-link")
+            disabled = set(controls.get("stp-disabled-vlans", []))
+            if disabled and {f"Vlan{value}" for value in disabled} != {svi}:
+                issues.add("mlag-stp-disabled-outside-control-vlan")
+            for row in controls.get("vlan-trunk-groups", []):
+                if f"Vlan{row['vlan-id']}" != svi:
+                    continue
+                members = {link["interface"] for link in groups if link["name"] == row["name"]}
+                if not peer or members != {peer}:
+                    issues.add("mlag-control-group-not-confined-to-peer-link")
     if mc := device.get("multi-chassis"):
         issues.add("multichassis-peer-review-required")
+        if "heartbeat" in mc:
+            issues.add("mlag-heartbeat-reachability-review-required")
+        if mc.keys() & {"reload-delay", "reload-delay-non-mlag", "reload-delay-mode"}:
+            issues.add("mlag-reload-and-convergence-review-required")
         ports = {
             entry["name"]: entry["config"]
             for entry in device.get("interfaces", {}).get("interface", [])
@@ -635,6 +770,35 @@ def _check(profile, text, implicit_vrfs):
         ):
             issues.add("eos-ssh-access-and-session-review-required")
     aaa = device.get("aaa-servers", {})
+    if (
+        profile == "iosxe"
+        and aaa.get("enabled") is not True
+        and (
+            aaa.get("xe-tacacs")
+            or aaa.get("group")
+            or any("name" in row for row in aaa.get("server", []))
+        )
+    ):
+        # The fresh C8000V rejected these declarations in the baseline probe.
+        # A partial fragment can rely on an existing global setting. Never add it.
+        issues.add("iosxe-aaa-new-model-prerequisite-unverified")
+    if profile == "vyos" and aaa:
+        from . import vyos_aaa
+
+        issues.update(vyos_aaa.issues(aaa))
+    if (
+        profile == "nxos"
+        and any(r["protocol"] == "tacacs-plus" for r in aaa.get("server", []))
+        and "tacacs+" not in device.get("system", {}).get("config", {}).get("nxos-feature", [])
+    ):
+        issues.add("nxos-tacacs-feature-review-required")
+    if profile != "vyos" and (
+        aaa.get("server")
+        or aaa.get("xe-tacacs")
+        or aaa.get("eos-endpoints")
+        or aaa.get("xr-radius")
+    ):
+        issues.add("aaa-external-credentials-review-required")
     if aaa.get("enabled") or aaa.get("method-list"):
         # The profile cannot establish console recovery or live AAA policy.
         issues.add("aaa-access-review-required")

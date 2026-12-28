@@ -215,7 +215,39 @@
     "native_sha256": "c9885cdd114ece2704734881c22873c71812675d8313f50cc3a3064fcd6e87bb",
     "statements": 1,
     "syntax_sha256": "18009bfb9456cbb13df7b56eea179aa56be6a2cafb36e760f2534b46dad13253",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "linecard",
+              "slot": 4,
+              "state": "enabled"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-chassis-linecard-power-off": {
+    "native_sha256": "069e7692cb371cd1572f56368a5d33839d49b0859a41d7abd6acf47c2824f4e6",
+    "statements": 1,
+    "syntax_sha256": "80b4eb3a8b288afc297a8d4df95e2b4faf342f5ffcc34597d29e08900245a672",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "linecard",
+              "slot": 4,
+              "state": "disabled"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-dcs7050-pfc-priority5": {
     "native_sha256": "3238bbb277e1ec35877d6c6051d82551d2910a8192cfe415f18dfeb1a4a29281",
@@ -574,13 +606,175 @@
     "native_sha256": "442c429612ccf1ad4f00c3f1182a378f45b928ec6e7606efe5165360aa33cdb1",
     "statements": 16,
     "syntax_sha256": "29aeb32fda664dd8d84928636ee75c1dc2cf6057f45fd13736b69532c58549d6",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vlan-controls": {
+          "autostate-disabled": [
+            4094
+          ],
+          "interface-trunk-groups": [
+            {
+              "interface": "Port-Channel10",
+              "name": "rosetta-peer"
+            }
+          ],
+          "profile": "eos",
+          "stp-disabled-vlans": [
+            4094
+          ],
+          "vlan-trunk-groups": [
+            {
+              "name": "rosetta-peer",
+              "vlan-id": 4094
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "rosetta-lab",
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.2",
+          "peer-link": "Port-Channel10",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-mlag-peer-b-redundancy": {
     "native_sha256": "838ab51cfd236b0614f33c2ed6c5c7d1e426118c3816bd4c185792948dd1a00e",
     "statements": 16,
     "syntax_sha256": "a444860a437518541d33464b795ad96cd591ea36315acec2596a4027ea643cfc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "eos-vlan-controls": {
+          "autostate-disabled": [
+            4094
+          ],
+          "interface-trunk-groups": [
+            {
+              "interface": "Port-Channel10",
+              "name": "rosetta-peer"
+            }
+          ],
+          "profile": "eos",
+          "stp-disabled-vlans": [
+            4094
+          ],
+          "vlan-trunk-groups": [
+            {
+              "name": "rosetta-peer",
+              "vlan-id": 4094
+            }
+          ]
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "rosetta-lab",
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.1",
+          "peer-link": "Port-Channel10",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-hw-qsfp-forced-40g": {
     "native_sha256": "8165a5c94fa5e19f79e627f9382593fa786a351419fd422d5b4ee46e36d545dd",
@@ -727,6 +921,623 @@
                   "interface": "Ethernet3"
                 }
               ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-mlag-heartbeat-peer-a": {
+    "native_sha256": "731b115b08676a2a4bf6231e428f26c44549fda695a9c5ecaac6cbe972e115ae",
+    "statements": 21,
+    "syntax_sha256": "c1eff22341bdd274757be10d3cd30c6efaee9e9c44c9453e13142644ae38941c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10",
+                "trunk-allowed": "4094"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.18.0.1/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "heartbeat": {
+            "peer-address": "198.18.0.2"
+          },
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.2",
+          "peer-link": "Port-Channel10",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mlag-heartbeat-peer-b": {
+    "native_sha256": "1df537d2a4e87e58c338be0175178b0f2bced80787fd2c22f133b8ae23d3cfa3",
+    "statements": 21,
+    "syntax_sha256": "79c92c8d50bbea8158246edebebeb126490a6221d16146df302375977ed41b11",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10",
+                "trunk-allowed": "4094"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.18.0.2/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet3",
+                "routed": true
+              },
+              "name": "Ethernet3"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "heartbeat": {
+            "peer-address": "198.18.0.1"
+          },
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.1",
+          "peer-link": "Port-Channel10",
+          "profile": "eos"
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mlag-reload-delay-peer-a": {
+    "native_sha256": "15d084de933eee6135dfc4a37f10b6e0aab999415e84cd6e7f8caadb5e958eb9",
+    "statements": 18,
+    "syntax_sha256": "2c12568c73d48e427e9286d43050ebc13f26a19816893e42f4e7a2ec1622e1ce",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10",
+                "trunk-allowed": "4094"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.2",
+          "peer-link": "Port-Channel10",
+          "profile": "eos",
+          "reload-delay": 300,
+          "reload-delay-non-mlag": 300
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mlag-reload-delay-peer-b": {
+    "native_sha256": "487f27e59f1dcb2d2a314425a3f6f36e561d3f8c7f23d3d18eb748c7dfe8a7ce",
+    "statements": 18,
+    "syntax_sha256": "bfbd91d439d9b00bbde30d46a0acbb9ac21d00c57be9c915c8212bb8e47d324b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel10",
+                "trunk-allowed": "4094"
+              },
+              "name": "Port-Channel10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "local-interface": "Vlan4094",
+          "peer-address": "192.0.2.1",
+          "peer-link": "Port-Channel10",
+          "profile": "eos",
+          "reload-delay": 300,
+          "reload-delay-non-mlag": 300
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mlag-routed-heartbeat-a": {
+    "native_sha256": "b68dd89df05f2bf568b89262bbbbc7b4237fd6bbbdd3ef773ec03f9d5b084e31",
+    "statements": 30,
+    "syntax_sha256": "e1744bc898febb14a44b7a3fa98914bf7468eae6e10f4b88256105f743186d0e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel100",
+                "trunk-allowed": "120,130,4094"
+              },
+              "name": "Port-Channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel120",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "heartbeat": {
+            "peer-address": "198.51.100.2"
+          },
+          "local-interface": "Vlan4094",
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "Port-Channel120"
+            }
+          ],
+          "peer-address": "192.0.2.2",
+          "peer-link": "Port-Channel100",
+          "profile": "eos",
+          "reload-delay": 300,
+          "reload-delay-mode": "lacp-standby",
+          "reload-delay-non-mlag": 320
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-mlag-routed-heartbeat-b": {
+    "native_sha256": "ed5303897d082dae91af9a9b17cd23acb07201d6e83d2d7c5788d416794611aa",
+    "statements": 30,
+    "syntax_sha256": "aed85d4c47fc4fb7eb16c0b81daeaef69be2ac8486813198e5df1e9d6301de4f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "name": "Vlan4094"
+              },
+              "name": "Vlan4094"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel100",
+                "trunk-allowed": "120,130,4094"
+              },
+              "name": "Port-Channel100"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 100,
+                  "mode": "active"
+                },
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "mode": "trunk",
+                "name": "Port-Channel120",
+                "trunk-allowed": "120,130"
+              },
+              "name": "Port-Channel120"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 120,
+                  "mode": "active"
+                },
+                "name": "Ethernet3"
+              },
+              "name": "Ethernet3"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet4",
+                "routed": true
+              },
+              "name": "Ethernet4"
+            }
+          ]
+        },
+        "multi-chassis": {
+          "domain": "LAB-PAIR",
+          "heartbeat": {
+            "peer-address": "198.51.100.1"
+          },
+          "local-interface": "Vlan4094",
+          "mc-member": [
+            {
+              "id": 120,
+              "interface": "Port-Channel120"
+            }
+          ],
+          "peer-address": "192.0.2.1",
+          "peer-link": "Port-Channel100",
+          "profile": "eos",
+          "reload-delay": 300,
+          "reload-delay-mode": "lacp-standby",
+          "reload-delay-non-mlag": 320
+        },
+        "vlans": {
+          "vlan": [
+            {
+              "config": {
+                "name": "LAB-PEER",
+                "vlan-id": 4094
+              },
+              "vlan-id": 4094
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-modular-fabric-power-cycle-end": {
+    "native_sha256": "78bcbe54fe510848bf2ef171eb596fb53aace1a22e145e08f2072ae9bb8055de",
+    "statements": 1,
+    "syntax_sha256": "a4a8199724c8c9be8d225309c80f00186c2df6ffe71aca15cb37fd0494b13c98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "fabric",
+              "slot": 2,
+              "state": "enabled"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-modular-fabric-power-cycle-start": {
+    "native_sha256": "43ea44efee8946e7486887a04c2843214a6a42e799951d68837baf801538db06",
+    "statements": 1,
+    "syntax_sha256": "921c35622e3e4788b9386e0b5ef0607ee74bbec8947ddf9428f21f4190ec3a98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "fabric",
+              "slot": 2,
+              "state": "disabled"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-modular-linecard-default": {
+    "native_sha256": "3cb00aa7edc1080fa9f14d745f46d2cc49bdcff132438ac2a280b50a363a9119",
+    "statements": 1,
+    "syntax_sha256": "76356e42711c8b15b373d075a5afb43470f52c96fb96ef379b8fdb3d26ab0726",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "linecard",
+              "slot": 3,
+              "state": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-modular-supervisor-default": {
+    "native_sha256": "5f5c0462a326420feeb595f262f2785179313546956f11c14f4615fbf475cdb4",
+    "statements": 1,
+    "syntax_sha256": "e67cd8c2180c4033692dfacbf1c3c5ba94a86a04166b34681bc4b517be0d3fc3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "supervisor",
+              "slot": 2,
+              "state": "default"
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
+  "eos-modular-switchcard-enable": {
+    "native_sha256": "021d03c3907b46b75db3cc57001fdca5a57b98ba93d41d5bb8b3bb304fd63bfc",
+    "statements": 1,
+    "syntax_sha256": "fbc8b28efda9de652d5cd1973c64bb108e936ccd31e9e0bfe6aa2bc00899a45b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "switchcard",
+              "slot": 1,
+              "state": "enabled"
             }
           ],
           "profile": "eos"

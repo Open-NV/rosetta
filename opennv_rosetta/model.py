@@ -24,7 +24,7 @@ class ConfigError(ValueError):
 _NON_ETHERNET_INTERFACE = re.compile(
     r"(?i)(?:serial|async|bri|isdn|atm|pos|sonet|hssi|dialer|"
     r"multilink|cellular|wireless|wlan|wifi|wwan|dot11radio|"
-    r"adsl|vdsl|dsl|pppoe|ppp|t1|e1|hdlc|frame-relay|synchronous)"
+    r"adsl|vdsl|dsl|pppoe|ppp|t1|e1|hdlc|frame[-_ ]?relay|synchronous)"
     r"(?:[0-9./:-].*|$)"
 )
 _NON_ETHERNET_ABBREVIATION = re.compile(
@@ -508,8 +508,14 @@ def validate(candidate):
         vyos_macsec.validate_interface(cfg)
         if len({"macsec", "managed-macsec", "linksec-policy"} & cfg.keys()) > 1:
             raise ConfigError("Multiple MACsec binding representations")
-        if "." in row["name"] and "access-control" in cfg.get("managed-macsec", {}):
-            raise ConfigError("Managed XE access-control is configured on the physical interface")
+        if binding := cfg.get("managed-macsec"):
+            from .macsec import check_managed_binding
+
+            check_managed_binding(row["name"], binding)
+            if "dot1q-in-clear" in binding and (
+                "native-vlan" in cfg or "native-vlan" in cfg.get("managed-switching", {})
+            ):
+                raise ConfigError("Managed XE clear-tag MACsec cannot use a native VLAN")
         if "alias" in cfg:
             text_value(cfg["alias"])
         if "lanes" in cfg:
@@ -693,6 +699,8 @@ def validate(candidate):
 
 
 KEYS = {
+    "xr-group-definition": ("name",),
+    "xr-group-interface": ("name",),
     "vyos-qos-class": ("id",),
     "vyos-qos-match": ("name",),
     "vyos-qos-binding": ("interface", "direction"),

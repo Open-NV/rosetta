@@ -5,11 +5,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .macsec import MANAGED_PORT
 from .model import ROOT, ConfigError
 from .parsers import parse
 from .render import translate
 
-SUPPORTED_PROFILES = {"iosxe", "nxos", "iosxr", "eos", "vyos", "sonic"}
+SUPPORTED_PROFILES = {"iosxe", "iosxe_sdwan", "nxos", "iosxr", "eos", "vyos", "sonic"}
 
 
 @dataclass(frozen=True)
@@ -58,10 +59,11 @@ def _endpoint(profile: str, text: str) -> _Endpoint:
         policies = tuple(
             {"name": p["name"], "config": p} for p in device.get("sonic-macsec-profile", [])
         )
+    key = "managed-macsec" if profile == "iosxe_sdwan" else "macsec"
     bindings = tuple(
-        {"interface": row["name"], "config": row["config"], "macsec": row["config"]["macsec"]}
+        {"interface": row["name"], "config": row["config"], "macsec": row["config"][key]}
         for row in device.get("interfaces", {}).get("interface", [])
-        if "macsec" in row["config"]
+        if key in row["config"]
     )
     return _Endpoint(profile, policies, bindings)
 
@@ -96,6 +98,8 @@ def _replay_window(endpoint: _Endpoint, policy: dict, binding: dict) -> int | No
 
 
 def _is_physical_attachment(profile: str, name: str) -> bool:
+    if profile == "iosxe_sdwan":
+        return bool(MANAGED_PORT.fullmatch(name))
     patterns = {
         "sonic": r"Ethernet[0-9]+",
         "vyos": r"(?:eth|lan)(?:0|[1-9][0-9]*)",
@@ -145,9 +149,27 @@ def check_macsec_pair(
         if not _is_physical_attachment(profile, binding["interface"]):
             issues.add(f"{side}-attachment-not-physical")
             continue
+        if profile == "iosxe_sdwan" and binding["config"].get("channel-group"):
+            issues.add(f"{side}-managed-macsec-channel-group-scope-unsupported")
+            continue
         if binding["config"].get("enabled") is False:
             issues.add(f"{side}-attachment-shutdown")
             continue
+        if profile == "iosxe_sdwan":
+            reviews.add(f"{side}-manager-preview-and-ethernet-transport-review-required")
+            settings = binding["macsec"]
+            if settings.get("enabled") is not True:
+                issues.add(f"{side}-macsec-not-explicitly-enabled")
+            if not settings.get("key-chain"):
+                issues.add(f"{side}-managed-key-chain-reference-absent")
+            if settings.get("access-control") != "must-secure":
+                issues.add(f"{side}-must-secure-not-explicit")
+            if settings.get("replay-window") == 0:
+                reviews.add(f"{side}-managed-replay-window-zero-review-required")
+            if settings.keys() & {"eapol-destination", "eapol-ethertype"}:
+                reviews.add(f"{side}-eapol-mapping-review-required")
+            if "dot1q-in-clear" in settings:
+                reviews.add(f"{side}-clear-vlan-tag-review-required")
         if profile == "vyos":
             if not binding["config"]:
                 issues.add(f"{side}-source-interface-unresolved")
@@ -191,6 +213,8 @@ def check_macsec_pair(
     left, right = endpoints
     if left_profile != right_profile:
         reviews.add("cross-platform-interoperability-review-required")
+    if left_profile == right_profile == "iosxe_sdwan":
+        _compare_managed_policy(left[3], right[3], issues, reviews)
     # A configured cipher or NX-OS allowed-peer list is explicit evidence.
     # Compare the intersection without assuming defaults or a negotiated result.
     left_ciphers = _cipher_options(left[3])
@@ -233,6 +257,14 @@ def check_macsec_pair(
     if any(fallback) and not all(fallback):
         reviews.add("fallback-key-coverage-asymmetric")
 
+    types = [item[2]["macsec"].get("eapol-ethertype") for item in endpoints]
+    if types[0] != types[1]:
+        if None in types:
+            reviews.add("eapol-ethertype-not-explicit-on-both")
+        else:
+            issues.add("eapol-ethertype-mismatch")
+    if left[2]["macsec"].get("dot1q-in-clear") != right[2]["macsec"].get("dot1q-in-clear"):
+        issues.add("macsec-clear-tag-policy-mismatch")
     if any(item[2]["macsec"].get("network-link") for item in endpoints):
         reviews.add("link-role-semantics-review-required")
 
@@ -245,6 +277,27 @@ def check_macsec_pair(
     }
     passed = not issues and not blocking_reviews.intersection(reviews)
     return MacsecPairResult(passed, tuple(sorted(issues)), tuple(sorted(reviews)))
+
+
+def _compare_managed_policy(left: dict, right: dict, issues: set[str], reviews: set[str]) -> None:
+    """Compare explicit managed policy leaves without assuming controller defaults."""
+    for field in ("confidentiality-offset", "include-icv-indicator", "use-updated-eth-header"):
+        has_left = field in left
+        has_right = field in right
+        if has_left and has_right:
+            if left[field] != right[field]:
+                issues.add(f"managed-policy-{field}-mismatch")
+        elif has_left != has_right:
+            reviews.add(f"managed-policy-{field}-not-explicit-on-both")
+
+    for field in ("delay-protection", "sak-rekey-interval"):
+        has_left = field in left
+        has_right = field in right
+        if has_left and has_right:
+            if left[field] != right[field]:
+                reviews.add(f"managed-directional-policy-{field}-differs")
+        elif has_left != has_right:
+            reviews.add(f"managed-directional-policy-{field}-not-explicit-on-both")
 
 
 def _cipher_options(policy: dict) -> set[str] | None:

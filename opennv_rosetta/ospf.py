@@ -247,6 +247,9 @@ def cli(platform, processes, statement):
         ):
             insert(process, "iosxr-mpls-te-router-id", ip(m[1], family=4))
             return True
+        if platform == "iosxe" and (m := re.fullmatch(r"maximum-paths ([1-9]|1[0-6])", tail[0])):
+            insert(process, "iosxe-maximum-paths", int(m[1]))
+            return True
         if platform == "iosxe" and tail[0] == "segment-routing mpls":
             insert(process, "iosxe-sr-mpls", True)
             return True
@@ -356,6 +359,10 @@ def settings(platform, processes, *, xr_repairs=()):
             lines.append(
                 ("set protocols ospf parameters router-id " if vy else " router-id ") + addr
             )
+        if "iosxe-maximum-paths" in process:
+            if platform != "iosxe":
+                raise ConfigError("This OSPF path limit requires autonomous IOS XE")
+            lines.append(f" maximum-paths {process['iosxe-maximum-paths']}")
         if te_id := process.get("iosxr-mpls-te-router-id"):
             if platform != "iosxr":
                 raise ConfigError("MPLS TE router ID requires IOS XR OSPF")

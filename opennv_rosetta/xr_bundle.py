@@ -11,6 +11,17 @@ _PARENT = re.compile(r"Bundle-Ether([1-9][0-9]{0,5})")
 _MEMBER = re.compile(ETHERNET)
 
 
+def canonical_mac(value: str) -> str:
+    if (
+        not isinstance(value, str)
+        or not re.fullmatch(r"[0-9a-fA-F]{4}(?:\.[0-9a-fA-F]{4}){2}", value)
+        or int(value[:2], 16) & 1
+        or value == "0000.0000.0000"
+    ):
+        raise ConfigError("Expected a nonzero unicast IOS XR dotted MAC")
+    return value.lower()
+
+
 def parse_minimum_active(interface: str, line: str) -> dict | None:
     if not _PARENT.fullmatch(interface):
         return None
@@ -47,6 +58,23 @@ def parse_parent_setting(interface: str, line: str) -> dict | None:
         if value > 2000:
             raise ConfigError("IOS XR bundle wait-while timer must be 0 through 2000 ms")
         return {"wait-while": value}
+    if match := re.fullmatch(r"lacp switchover suppress-flaps (0|[1-9][0-9]{0,3})", line):
+        value = int(match[1])
+        if value > 2000:
+            raise ConfigError("IOS XR flap suppression timer exceeds the modeled 2000 ms cap")
+        return {"lacp-switchover-suppress-flaps": value}
+    if match := re.fullmatch(r"mlacp iccp-group ([1-9][0-9]{0,9})", line):
+        value = int(match[1])
+        if value > 4294967295:
+            raise ConfigError("IOS XR mLACP ICCP group identifier is out of range")
+        return {"mlacp-iccp-group": value}
+    if match := re.fullmatch(r"mlacp port-priority ([1-9][0-9]{0,4})", line):
+        value = int(match[1])
+        if value > 65535:
+            raise ConfigError("IOS XR mLACP port priority must be 1 through 65535")
+        return {"mlacp-port-priority": value}
+    if match := re.fullmatch(r"mac-address (\S+)", line):
+        return {"mac-address": canonical_mac(match[1])}
     if line == "lacp non-revertive":
         return {"lacp-non-revertive": True}
     if line == "no lacp non-revertive":
@@ -129,6 +157,10 @@ def validate_interfaces(interfaces: list[dict]) -> None:
                 "lacp-non-revertive",
                 "minimum-active-bandwidth",
                 "wait-while",
+                "lacp-switchover-suppress-flaps",
+                "mlacp-iccp-group",
+                "mlacp-port-priority",
+                "mac-address",
             }
             if set(bundle) - allowed or not set(bundle) - {"profile"}:
                 raise ConfigError("Invalid IOS XR Bundle-Ether parent settings")
@@ -145,15 +177,23 @@ def validate_interfaces(interfaces: list[dict]) -> None:
             for key, low, high in (
                 ("minimum-active-bandwidth", 1, 80000000),
                 ("wait-while", 0, 2000),
+                ("lacp-switchover-suppress-flaps", 0, 2000),
+                ("mlacp-iccp-group", 1, 4294967295),
+                ("mlacp-port-priority", 1, 65535),
             ):
                 if key in bundle and (
                     type(bundle[key]) is not int or not low <= bundle[key] <= high
                 ):
-                    raise ConfigError("Invalid IOS XR bundle bandwidth or wait-while timer")
+                    raise ConfigError(f"Invalid IOS XR Bundle-Ether {key}")
             if "hot-standby" in bundle and (bundle["hot-standby"] is not True or maximum is None):
                 raise ConfigError("IOS XR hot-standby requires a maximum active link setting")
             if "lacp-non-revertive" in bundle and type(bundle["lacp-non-revertive"]) is not bool:
                 raise ConfigError("Invalid IOS XR LACP non-revertive setting")
+            if (
+                "mac-address" in bundle
+                and canonical_mac(bundle["mac-address"]) != bundle["mac-address"]
+            ):
+                raise ConfigError("Use a canonical IOS XR Bundle-Ether MAC")
             if minimum is not None and maximum is not None and minimum > maximum:
                 raise ConfigError("IOS XR minimum active links cannot exceed maximum active links")
         _validate_member_setting(name, config)
@@ -211,8 +251,16 @@ def interface_lines(platform: str, name: str, config: dict) -> list[str]:
         lines.append(f" bundle minimum-active links {bundle['minimum-active-links']}")
     if "minimum-active-bandwidth" in bundle:
         lines.append(f" bundle minimum-active bandwidth {bundle['minimum-active-bandwidth']}")
+    if "mac-address" in bundle:
+        lines.append(f" mac-address {bundle['mac-address']}")
+    if "mlacp-iccp-group" in bundle:
+        lines.append(f" mlacp iccp-group {bundle['mlacp-iccp-group']}")
+    if "mlacp-port-priority" in bundle:
+        lines.append(f" mlacp port-priority {bundle['mlacp-port-priority']}")
     if "wait-while" in bundle:
         lines.append(f" bundle wait-while {bundle['wait-while']}")
+    if "lacp-switchover-suppress-flaps" in bundle:
+        lines.append(f" lacp switchover suppress-flaps {bundle['lacp-switchover-suppress-flaps']}")
     if "maximum-active-links" in bundle:
         suffix = " hot-standby" if bundle.get("hot-standby") else ""
         lines.append(f" bundle maximum-active links {bundle['maximum-active-links']}{suffix}")

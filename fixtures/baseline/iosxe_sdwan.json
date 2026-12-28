@@ -2122,11 +2122,71 @@
     "syntax_sha256": "857c9730fecf61248ae3b95cb16e95d6261c6a784d8ca03edcb693d0f7d015ad",
     "typed": null
   },
+  "iosxe-sdwan-ip-hash-src-dst-ip": {
+    "native_sha256": "a192c02ae15ddbda68d76962569db34ee4854c28f87476318310e98bb0302e80",
+    "statements": 2,
+    "syntax_sha256": "d39915f21ed79da9b60e26e618de600fb31f84e9b92191fb7d2b97e58b29e18b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv4-algorithm": "src-dst-ip"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ip-hash-src-ip-only": {
+    "native_sha256": "90e710407f4e81f9188d7b161785a1737eabf7fea2a5e55d83c93af0d1b532be",
+    "statements": 2,
+    "syntax_sha256": "a8b811f130735a66dc1639baf6d66f02d7c92632ff9019fa5b853c054fedf5bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv4-algorithm": "src-ip-only"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-ips-unified": {
     "native_sha256": "0a6ac717a73cc6ee81e19c1f69a48c650167e53f80fd663a34afe34393948692",
     "statements": 2,
     "syntax_sha256": "34e825420dda7952752d90deeed1c6bc4f418e076007cd7be3bce36ddf49d0d9",
     "typed": null
+  },
+  "iosxe-sdwan-ipv6-hash-ip-and-ports": {
+    "native_sha256": "5df5f7492935469f62b4d1da85e2f2cb924b7a201a073a3e089c1f035a318f69",
+    "statements": 2,
+    "syntax_sha256": "d6b5963c77e188b24c2e9345240c5988de9251dee5099a2ec393f484d6fd2eef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv6-algorithm": "ip-and-ports"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ipv6-hash-src-dst-ip": {
+    "native_sha256": "cc5056b1c55cdb1691de732146e15b677211d8ac050cd0ddb078714a6d73db2a",
+    "statements": 2,
+    "syntax_sha256": "701f6c10e2f167a41ea18eea29c8fc22782ad8da8497d8dae8424900b9b03b07",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv6-algorithm": "src-dst-ip"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ipv6-hash-src-ip-only": {
+    "native_sha256": "00f4c45f1bea10baf0317606a4999a8457a8664aef3b707a0fb043ab77c167e0",
+    "statements": 2,
+    "syntax_sha256": "5f4bd45063746ef1e72168170b861eb0eadf47be3da7df0abcb6af7c88c65036",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv6-algorithm": "src-ip-only"
+        }
+      }
+    }
   },
   "iosxe-sdwan-l3vpn-vrf-export-only-target": {
     "native_sha256": "bdc3df10d4067974648517eac67e6cadecf4bf566356fa547a78d4745d84e11c",
@@ -3624,6 +3684,34 @@
       }
     }
   },
+  "iosxe-sdwan-qualified-tacacs-server-private": {
+    "native_sha256": "b9b73662bf30a30a6708718698531ce5246b88cf666a1c6969efc8de4cb81fdc",
+    "statements": 2,
+    "syntax_sha256": "b74a986a438ce28bc5ca49a5b23a3c0a27e48314788b8e080c435a293d0d29fb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "profile": "iosxe_sdwan",
+            "server-group": [
+              {
+                "name": "LAB-TAC",
+                "private-server": [
+                  {
+                    "address": "192.0.2.43",
+                    "port": 49,
+                    "timeout": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-relay6-server-vpn-1": {
     "native_sha256": "ab5ce841f645e876bbe2e84672c7b909242e4dee93578093868e76deccee003c",
     "statements": 4,
@@ -4715,6 +4803,126 @@
       }
     }
   },
+  "iosxe-sdwan-tacacs-inline-endpoint": {
+    "native_sha256": "442d9de8e19dfc1ba93b855e53d86f1271a00b6079a602152538dce8bbf8eab3",
+    "statements": 3,
+    "syntax_sha256": "4a122ec8a7fd6b2295a320e2c3506e55896180b6748525026a401f185a82c3a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "named-server": [
+              {
+                "address": "192.0.2.45",
+                "name": "NORTH",
+                "port": 5049,
+                "syntax": "inline",
+                "timeout": 20
+              }
+            ],
+            "profile": "iosxe_sdwan"
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-tacacs-private-group-order": {
+    "native_sha256": "f123a657b445c3195b4697cec3aa1b55023f1b7469b533db550a4f3783341451",
+    "statements": 3,
+    "syntax_sha256": "bfff47e44d144da23b151b73dc33b67431be442f9153121faf2fef1b776241a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "profile": "iosxe_sdwan",
+            "server-group": [
+              {
+                "name": "SOUTH",
+                "private-server": [
+                  {
+                    "address": "2001:db8:71::6",
+                    "port": 5049
+                  },
+                  {
+                    "address": "192.0.2.46",
+                    "timeout": 10
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-tacacs-private-scope": {
+    "native_sha256": "319d831c761fca3685154751b17595c857767a0cf6e4cb190ae0eae65266f912",
+    "statements": 5,
+    "syntax_sha256": "ab237414f5a2b3caa3d1bfed6b5979b1d20e6f836081e1e277168160281ce470",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "profile": "iosxe_sdwan",
+            "server-group": [
+              {
+                "name": "BLUE",
+                "private-server": [
+                  {
+                    "address": "192.0.2.47",
+                    "port": 5049
+                  },
+                  {
+                    "address": "192.0.2.48"
+                  }
+                ]
+              },
+              {
+                "name": "RED",
+                "private-server": [
+                  {
+                    "address": "192.0.2.47",
+                    "port": 6049
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-tacacs-submode": {
+    "native_sha256": "ec9068f81c910139423f8ec80135565753f84609178e721dfac04cf3463fbf0d",
+    "statements": 4,
+    "syntax_sha256": "207c986e44070c0b3eeb9481643275227e6a8c2117c09377db999824e65bbf62",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [],
+          "xe-tacacs": {
+            "named-server": [
+              {
+                "address": "192.0.2.41",
+                "name": "LAB-TAC",
+                "port": 6049,
+                "syntax": "stanza",
+                "timeout": 11
+              }
+            ],
+            "profile": "iosxe_sdwan"
+          }
+        }
+      }
+    }
+  },
   "iosxe-sdwan-telemetry-cxp-visibility": {
     "native_sha256": "e4c4a4f48dadbb66039da9d233db5e70282744cadaedb07cb2ccd5d7c191f320",
     "statements": 3,
@@ -4789,6 +4997,46 @@
               }
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-hash-dual": {
+    "native_sha256": "8576162e825fea47e09603e6cfeb0ca1ea8e332c2b5c16ec9ba91f18c1fe7e13",
+    "statements": 4,
+    "syntax_sha256": "7dad865a576f85f77d1cb2fc7e28c9b816c1e22f32c94bd897448dfd0477dd03",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv4-algorithm": "ip-and-ports",
+          "ipv6-algorithm": "src-ip-only",
+          "port-channel-hash": "sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-hash-ipv4": {
+    "native_sha256": "f83e392b48cd754f50c550ab3253b35ed0b8aeef6bc0472e6fd48e16effb243f",
+    "statements": 3,
+    "syntax_sha256": "77000ce5fd3143f2061e9bc5f650fda9aa6523562dba3ac24a796661a197f0c6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv4-algorithm": "src-dst-ip",
+          "port-channel-hash": "sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-transport-hash-ipv6": {
+    "native_sha256": "67288e8b33f60846d64a6cf1438781e94693c6b120715996bb4d4ec7d0216002",
+    "statements": 3,
+    "syntax_sha256": "c59a41521e10cf45f671df3e48c4afdf07578f468bac43d08c5775dafa586c59",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv6-algorithm": "ip-and-ports",
+          "port-channel-hash": "sdwan"
         }
       }
     }

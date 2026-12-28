@@ -1,6 +1,6 @@
 # MACsec profile boundaries
 
-Rosetta models explicit policy fields under `device/macsec/policy[name]/config` and the attachment under `device/interfaces/interface[name]/config/macsec`. A binding may refer to a policy or key chain provisioned in another configuration. A matching name does not prove that the object exists. The renderer orders policy definitions before bindings. The model leaves unspecified properties absent, including the security policy. Never infer a fail-closed default from absence.
+Rosetta models explicit policy fields under `device/macsec/policy[name]/config` and the attachment under `device/interfaces/interface[name]/config/macsec` or the managed XE `managed-macsec` sibling. A binding may refer to a policy or key chain provisioned in another configuration. A matching name does not prove that the object exists. The renderer orders policy definitions before bindings. The model leaves unspecified properties absent, including the security policy. Never infer a fail-closed default from absence.
 
 | Platform and source | Typed scope | Outstanding checks |
 |---|---|---|
@@ -11,11 +11,11 @@ Rosetta models explicit policy fields under `device/macsec/policy[name]/config` 
 | [SONiC](https://github.com/sonic-net/SONiC/blob/master/doc/macsec/MACsec_hld.md) | PORT binding and [offline MACSEC_PROFILE templates](sonic-macsec.md) | Only fixed public marker pairs round-trip. Provision credentials separately. Four separate [metadata probes](../lab/sonic/macsec/) matched the entire profile and port tables in VS. No MKA or forwarding test. |
 | [VyOS](https://docs.vyos.io/en/rolling/configuration/interfaces/macsec.html) | Logical interface, Ethernet source, cipher, explicit encryption, replay window, MKA priority and static peer MAC or disable | Static or MKA key material stays out of the typed model. The [guest software trial](../lab/vyos/macsec/) leaves physical ports untested. |
 | [Classic IOS 3750-X and 3560-X](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-0_2_se/configuration/guide/3750x_cg/swmacsec.html) | Explicit authentication LinkSec policy on the interface | Verify hardware, EAP-capable supplicant and separate authentication policy. |
-| [Managed IOS XE 17.12.1a](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) | Selected MKA policy flags, rekey interval, named primary and fallback key chains, physical interface access control and replay window | Verify template preview and actual delivery. Cisco's access-control descriptions are internally inconsistent. Record behavior on the target instead of inferring it from the command name. |
+| [Managed IOS XE 17.12.1a](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) | Explicit activation, policy name, rekey interval, primary and fallback key-chain references, access control, VLAN tag visibility, replay window and EAPoL settings | Verify template preview and actual delivery. Cisco's access-control descriptions are internally inconsistent. Record behavior on the target instead of inferring it from the command name. |
 
 The typed model excludes CAKs, CKNs, SAKs and all key strings. A fragment containing unsupported commands fails strict parsing. Native inspection retains input verbatim and can reveal sensitive data. Never send production configuration to the fixture generator. The reference [community example](https://community.cisco.com/t5/networking-knowledge-base/configuring-macsec-switch-to-switch-with-pre-shared-key/tac-p/5257540) illustrates a separate Catalyst family. Check the guide for the exact target.
 
-The [hardware cases](../inventory/hardware.md) include paired link fragments for autonomous XE, NX-OS and XR. They deliberately omit key provisioning. The two endpoints use different key-server priorities. The [managed XE cases](../fixtures/hardware/iosxe_sdwan.json) separate policy definition from physical interface settings. A template containing those settings requires a compatible Manager and real ports to prove end-to-end encryption. The managed guide uses both a short replay command heading and a longer interface example. The typed profile follows the example with the macsec prefix.
+The [hardware cases](../inventory/hardware.md) include paired link fragments for autonomous XE, NX-OS and XR. They deliberately omit key provisioning. The two endpoints use different key-server priorities. The [managed XE cases](../fixtures/hardware/iosxe_sdwan.json) cover standalone policy definitions, attached policies, default-policy assumptions and individual bundle members. A template containing those settings requires a compatible Manager and real ports to prove end-to-end encryption. The managed guide uses both a short replay command heading and a longer interface example. The typed profile follows the example with the macsec prefix.
 
 Run the [pair comparison](macsec-pair.md) on two sanitized link configurations before scheduling physical testing.
 
@@ -24,6 +24,17 @@ rosetta check-macsec-pair iosxe port-a.cfg nxos port-b.cfg
 ```
 
 The JSON result reports issues and required reviews independently. Exit code 0 means the explicit metadata checks passed. Provisioning, implicit defaults, peer negotiation, physical encryption and failure behavior still require verification.
+
+## Managed service-side Ethernet
+
+The [Catalyst SD-WAN Manager guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html) starts at IOS XE 17.12.1a with Manager 20.12.1 for listed hardware. Check the exact chassis, module, port, license and release. The service provider must carry EAPoL across the Ethernet service. A template preview cannot demonstrate that property.
+
+* The key-free physical link examples bind `mka policy` and `mka pre-shared-key key-chain` before enabling `macsec`. A fragment can omit the policy to explore device defaults. The [pair check](macsec-pair.md#managed-ios-xe) requires an explicit policy.
+* With a port-channel, inspect every physical member. The device check flags partial protection among the supplied members and requests a complete membership inventory even if every supplied member is enabled. Verify membership and counters on both peers. An EVC on the MACsec physical port and MACsec on a native subinterface are outside this profile.
+* Parent `macsec access-control` and `macsec dot1q-in-clear 1` apply to subinterfaces. The latter exposes a VLAN tag and precludes a native VLAN. Rosetta follows the Manager guide's explicit argument. A tagged child can preserve an EAPoL destination and an explicit replay window. The child window overrides the inherited setting. The model keeps each setting where it was configured.
+* The [qualified command reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html) gives both 0 and 64 for the default replay window. Omission stays unresolved. An explicit zero means strict ordering. Test delayed packets, both failure policies, and any configured EAPoL EtherType or destination rewrite on real ports.
+
+The [regressions](../tests/opennv/test_managed_macsec_binding.py) exercise the service-side profile without provisioning any key. Confirm the Manager preview, deployed running configuration, inherited values and cleartext handling independently.
 
 ## Qualification sequence
 

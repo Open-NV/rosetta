@@ -4,6 +4,8 @@ import json
 
 from . import (
     active_probes,
+    chassis_control,
+    cisco_boot,
     cisco_dhcp,
     cisco_l2vpn,
     cisco_nve,
@@ -14,8 +16,10 @@ from . import (
     dhcp_scopes,
     dns,
     edge_queues,
+    eos_boot,
     eos_ptp,
     eos_segment,
+    eos_vlan_controls,
     eos_vxlan,
     ethernet_breakout,
     ethernet_oam,
@@ -26,6 +30,7 @@ from . import (
     ipsec_policy,
     ipv6_fhs,
     mac_acl,
+    managed_ha,
     mirroring,
     mpls,
     multicast,
@@ -55,6 +60,7 @@ from . import (
     sonic_redistribution,
     sonic_storm,
     sonic_switching,
+    stackwise_ports,
     telemetry,
     trust_profiles,
     vyos_bgp_policy,
@@ -67,7 +73,10 @@ from . import (
     vyos_segment,
     vyos_vpn,
     vyos_vxlan,
+    xr_bootz,
+    xr_config_groups,
     xr_evpn,
+    xr_iccp,
     xr_mab,
     xr_mirror,
     xr_mstp,
@@ -79,6 +88,14 @@ from . import (
 from .model import ConfigError
 
 FEATURES = {
+    "xr-config-groups": xr_config_groups,
+    "xr-bootz": xr_bootz,
+    "cisco-boot": cisco_boot,
+    "eos-boot": eos_boot,
+    "chassis-control": chassis_control,
+    "stackwise-ports": stackwise_ports,
+    "managed-ha": managed_ha,
+    "xr-iccp": xr_iccp,
     "cisco-l2vpn": cisco_l2vpn,
     "trust-profiles": trust_profiles,
     "ipsec": ipsec_policy,
@@ -92,6 +109,7 @@ FEATURES = {
     "cisco-nve": cisco_nve,
     "cisco-trustsec": cisco_trustsec,
     "cisco-ptp": cisco_ptp,
+    "eos-vlan-controls": eos_vlan_controls,
     "eos-vxlan": eos_vxlan,
     "eos-ptp": eos_ptp,
     "eos-segment": eos_segment,
@@ -196,6 +214,9 @@ def validate(device):
                     device.get("interfaces", {}).get("interface", []),
                 )
                 continue
+            if key == "stackwise-ports":
+                stackwise_ports.validate_device(device[key], device)
+                continue
             if key == "private-vlan":
                 private_vlan.validate_device(device[key], device)
             if key == "pfc":
@@ -225,6 +246,8 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "stackwise-ports",
+    "managed-ha",
     "ios-te",
     "cisco-l2vpn",
     "ethernet-services",
@@ -242,6 +265,7 @@ EMBEDDED = (
     "xr-mab",
     "xr-mirroring",
     "cisco-nve",
+    "eos-vlan-controls",
     "eos-vxlan",
     "dc-queues",
 )
@@ -263,6 +287,9 @@ def render(profile, device, native):
         data = device[key]
         if data["profile"] != profile:
             raise ConfigError("Profile-bound configuration cannot change platforms")
+        if key == "chassis-control" and profile == "iosxe":
+            native = module.render(profile, data) + native
+            continue
         if key in {"sdwan-l2vpn", "cisco-l2vpn"}:
             native += module.render_bridges(profile, data)
             continue
@@ -326,7 +353,7 @@ def render(profile, device, native):
                     raise ConfigError("Duplicate SONiC table in profile renderers")
                 tables[table] = rows
             native = json.dumps(tables, indent=2, ensure_ascii=False) + "\n"
-        elif key in {"mac-acl", "sflow"} and profile != "vyos":
+        elif key in {"mac-acl", "sflow", "xr-iccp"} and profile != "vyos":
             # Definitions must exist before the referring interface commands.
             native = module.render(profile, data) + native
         elif key == "mpls" and profile in {"ios", "iosxe", "iosxe_sdwan"}:

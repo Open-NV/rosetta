@@ -1,4 +1,4 @@
-"""IOS XR ERSPAN endpoint references and explicit Ethernet source attachments."""
+"""IOS XR SPAN file destinations, ERSPAN endpoint references and explicit Ethernet source attachments."""
 
 from __future__ import annotations
 
@@ -25,18 +25,33 @@ def validate(data):
     )
     require(isinstance(data["session"], list) and data["session"])
     ids, ports = set(), set()
+    file_sessions = 0
     for row in data["session"]:
-        require(isinstance(row, dict) and set(row) == {"name", "destination", "source"})
+        require(
+            isinstance(row, dict)
+            and set(row) in ({"name", "destination", "source"}, {"name", "file", "source"})
+        )
         name = row["name"]
         require(isinstance(name, str) and re.fullmatch(_NAME, name) and name not in ids)
         ids.add(name)
-        require(isinstance(row["destination"], str) and re.fullmatch(_TUNNEL, row["destination"]))
+        if "file" in row:
+            file_sessions += 1
+            settings = row["file"]
+            require(isinstance(settings, dict) and set(settings) <= {"size-kb", "buffer-type"})
+            if "size-kb" in settings:
+                require(type(settings["size-kb"]) is int and 1 <= settings["size-kb"] <= 1000)
+            if "buffer-type" in settings:
+                require(settings["buffer-type"] in ("linear", "circular"))
+        else:
+            require(
+                isinstance(row["destination"], str) and re.fullmatch(_TUNNEL, row["destination"])
+            )
         require(isinstance(row["source"], list) and row["source"])
         for source in row["source"]:
             require(
                 isinstance(source, dict)
                 and "interface" in source
-                and set(source) <= {"interface", "receive-only", "port-level"}
+                and set(source) <= {"interface", "receive-only", "port-level", "file-direction"}
             )
             interface = source["interface"]
             require(
@@ -45,12 +60,21 @@ def validate(data):
                 and interface not in ports
             )
             ports.add(interface)
-            require(source.get("receive-only") is True or source.get("port-level") is True)
+            if "file" in row:
+                require(
+                    "receive-only" not in source
+                    and source.get("file-direction") in ("rx-only", "tx-only", "both")
+                )
+            else:
+                require("file-direction" not in source)
+                require(source.get("receive-only") is True or source.get("port-level") is True)
             for field in ("receive-only", "port-level"):
                 if field in source:
                     require(source[field] is True)
             if "port-level" in source:
                 require("." not in interface and not interface.startswith("Bundle-Ether"))
+    if file_sessions:
+        require(file_sessions <= 4 and len(ports) <= 100)
 
 
 class Projection:
@@ -70,21 +94,34 @@ class Projection:
         ):
             dest = re.fullmatch(rf"destination interface ({_TUNNEL})", line)
             row = self.sessions.get(header[1])
-            require(dest and row is not None and "destination" not in row)
-            row["destination"] = dest[1]
+            require(row is not None and not row.keys() & {"destination", "file"})
+            if dest:
+                row["destination"] = dest[1]
+            else:
+                match = re.fullmatch(
+                    r"destination file(?: size ([1-9][0-9]{0,3}))?(?: buffer-type (linear|circular))?",
+                    line,
+                )
+                require(match is not None)
+                row["file"] = {}
+                if match[1]:
+                    row["file"]["size-kb"] = int(match[1])
+                if match[2]:
+                    row["file"]["buffer-type"] = match[2]
             return True
         if (
             len(parents) == 1
             and (port := re.fullmatch(rf"interface ({_PORT})", parents[0]))
             and (
                 binding := re.fullmatch(
-                    rf"monitor-session ({_NAME}) ethernet( direction rx-only)?( port-level)?", line
+                    rf"monitor-session ({_NAME}) ethernet(?: direction (rx-only|tx-only|both))?( port-level)?",
+                    line,
                 )
             )
         ):
             source = {"interface": port[1]}
             if binding[2]:
-                source["receive-only"] = True
+                source["direction"] = binding[2]
             if binding[3]:
                 source["port-level"] = True
             self.bindings.append((binding[1], source))
@@ -97,7 +134,14 @@ class Projection:
         sessions = {k: {**v, "source": []} for k, v in self.sessions.items()}
         for name, source in self.bindings:
             require(name in sessions)
-            sessions[name]["source"].append(source)
+            row = dict(source)
+            direction = row.pop("direction", None)
+            if "file" in sessions[name]:
+                row["file-direction"] = direction
+            elif direction is not None:
+                require(direction == "rx-only")
+                row["receive-only"] = True
+            sessions[name]["source"].append(row)
         data = {"profile": "iosxr", "session": list(sessions.values())}
         validate(data)
         return data
@@ -106,10 +150,20 @@ class Projection:
 def render(profile, data):
     require(profile == "iosxr")
     validate(data)
-    return "".join(
-        f"monitor-session {row['name']} ethernet\n destination interface {row['destination']}\n!\n"
-        for row in data["session"]
-    )
+    lines = []
+    for row in data["session"]:
+        lines.append(f"monitor-session {row['name']} ethernet")
+        if "file" in row:
+            settings = row["file"]
+            command = " destination file"
+            if "size-kb" in settings:
+                command += f" size {settings['size-kb']}"
+            if "buffer-type" in settings:
+                command += f" buffer-type {settings['buffer-type']}"
+        else:
+            command = f" destination interface {row['destination']}"
+        lines.extend([command, "!"])
+    return "\n".join(lines) + "\n"
 
 
 def interface_names(data):
@@ -122,6 +176,8 @@ def interface_lines(profile, name, data):
         for source in row["source"]:
             if source["interface"] == name:
                 suffix = " direction rx-only" if source.get("receive-only") else ""
+                if "file-direction" in source:
+                    suffix = f" direction {source['file-direction']}"
                 if source.get("port-level"):
                     suffix += " port-level"
                 return [f"monitor-session {row['name']} ethernet{suffix}"]

@@ -88,3 +88,15 @@ Run `bash lab/eos/run.sh campaign-ospfv3` with the single lab slot free. The [cu
 ## Ethernet RIPv2 route maps
 
 Run `bash lab/eos/run.sh campaign-rip-filters` to check four independent policy definitions and inbound/outbound bindings at global and Ethernet1 scope. The test uses an isolated, shut Ethernet port and takes a separate projection after each case. [Trial 1](../../fixtures/captures/eos/rip-filters/trial-1.json) retained the invalid-input result for an explicit `intf` keyword. [Trial 2](../../fixtures/captures/eos/rip-filters/trial-2.json) matched all nine cases using the port name directly. The [peer trials](rip/README.md) use separate guests and measure routing behavior.
+
+## RADIUS and TACACS+ endpoint order
+
+Run `bash lab/eos/run.sh campaign-aaa` with the single guest slot free. The [fixed plan](campaign/aaa-v1.json) uses synthetic addresses and leaves credentials and login policy untouched. The [cEOSarm 4.35.8M report](../../fixtures/captures/eos/aaa/trial-1.json) contains six scoped matches. Check the group snapshots to see both ports on one TACACS+ address and the RADIUS authentication and accounting port pairs. Only the listed lines were checked. No backend participated.
+
+## Single-switch MLAG settings
+
+Run `bash lab/eos/run.sh campaign-mlag` with no other guest running. The [fixed plan](campaign/mlag-v1.json) configures one private cEOS instance and reads back the effective configuration after each case. [Trial 1](../../fixtures/captures/eos/mlag/trial-1.json) matched all 16 scoped lines on cEOSarm-lab 4.35.8M. The [replay](../../tests/opennv/test_eos_mlag_campaign.py) validates each allowlisted result before combining the five fragments offline. This check leaves peer reachability, heartbeat delivery, convergence, reload, failure recovery and customer traffic untested.
+
+### Campaign provenance
+
+The [AAA record](../../fixtures/captures/eos/aaa/provenance.json) and [MLAG record](../../fixtures/captures/eos/mlag/provenance.json) link each observation time and report digest to its fixed plan and verified archive. The launcher used an existing local image tag. Archive verification alone cannot attest the bytes in the running guest. These trials only measured the documented CLI and readback projections.

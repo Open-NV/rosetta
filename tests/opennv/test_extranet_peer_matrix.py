@@ -14,14 +14,18 @@ import pytest
 from opennv_rosetta.extranet import check_extranet
 
 ROOT = Path(__file__).parents[2]
-PROFILES = ("ios", "iosxe", "iosxr", "vyos")
+PROFILES = ("ios", "iosxe", "iosxr", "vyos", "nxos")
 
 
 @cache
 def endpoint(profile, tagged, left):
     """Keep the source dialect and assign independent local and remote prefixes."""
     suffix = "-tagged" if tagged else ""
-    if profile == "iosxr":
+    if profile == "nxos":
+        folder = ROOT / "docs/examples/extranet-nxos"
+        agreement = folder / "agreement.json"
+        source = folder / "right.cfg"
+    elif profile == "iosxr":
         folder = ROOT / "docs/examples/extranet-xr"
         agreement = folder / f"agreement{suffix}.json"
         source = folder / f"iosxr{suffix}.cfg"
@@ -58,18 +62,23 @@ def changes(profile, tagged, left, text):
     """Mutate one partner only while keeping the independent agreement fixed."""
     peer_prefix = "203.0.113.0/24" if left else "198.51.100.0/24"
     yield "unagreed-import", text.replace(peer_prefix, "198.18.10.0/24")
-    yield (
-        "wrong-version",
-        text.replace("receive version 2", "receive version 1").replace(
-            "receive version '2'", "receive version '1'"
-        ),
-    )
+    if profile == "nxos":
+        # IPv4 RIP on NX-OS does not offer a version-1 mode.
+        yield "inactive-process", text.replace("feature rip\n", "")
+    else:
+        yield (
+            "wrong-version",
+            text.replace("receive version 2", "receive version 1").replace(
+                "receive version '2'", "receive version '1'"
+            ),
+        )
     yield (
         "missing-lan-guard",
         "".join(
             line
             for line in text.splitlines(keepends=True)
             if "route-policy BLOCK in" not in line
+            and "ip rip route-filter prefix-list RIP-LOCAL-BLOCK in" not in line
             and not ("distribute-list" in line and "RIP-LOCAL-BLOCK" in line)
         ),
     )
@@ -84,6 +93,8 @@ def changes(profile, tagged, left, text):
 
 def cases():
     for a, b, tagged in product(PROFILES, PROFILES, (False, True)):
+        if tagged and "nxos" in (a, b):
+            continue
         left, ltext = endpoint(a, tagged, True)
         right, rtext = endpoint(b, tagged, False)
         agreement = json.dumps({"left": left, "right": right})

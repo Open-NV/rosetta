@@ -8,15 +8,15 @@ Each count is a platform and feature pair. The working set excludes only the N a
 
 | Profile | Working set | Unresolved | Missing example | Native only | Typed example | Local readback | Control plane | Software forwarding | Negative history |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [ios](platforms/ios.md) | 173 | 24 | 24 | 17 | 132 | 0 | 0 | 0 | 0 |
-| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 19 | 148 | 18 | 0 | 0 | 8 |
-| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 43 | 51 | 26 | 117 | 0 | 0 | 0 | 0 |
-| [nxos](platforms/nxos.md) | 173 | 14 | 15 | 18 | 140 | 0 | 0 | 0 | 0 |
-| [iosxr](platforms/iosxr.md) | 171 | 17 | 20 | 26 | 125 | 0 | 0 | 0 | 0 |
-| [eos](platforms/eos.md) | 170 | 16 | 18 | 14 | 138 | 80 | 9 | 3 | 40 |
+| [ios](platforms/ios.md) | 173 | 22 | 22 | 13 | 138 | 0 | 0 | 0 | 0 |
+| [iosxe](platforms/iosxe.md) | 178 | 11 | 11 | 14 | 153 | 20 | 0 | 0 | 10 |
+| [iosxe_sdwan](platforms/iosxe_sdwan.md) | 194 | 43 | 51 | 23 | 120 | 0 | 0 | 0 | 0 |
+| [nxos](platforms/nxos.md) | 173 | 14 | 15 | 14 | 144 | 0 | 0 | 0 | 0 |
+| [iosxr](platforms/iosxr.md) | 171 | 17 | 19 | 15 | 137 | 0 | 0 | 0 | 0 |
+| [eos](platforms/eos.md) | 170 | 16 | 18 | 11 | 141 | 83 | 9 | 3 | 40 |
 | [sonic](platforms/sonic.md) | 167 | 43 | 50 | 0 | 117 | 108 | 3 | 0 | 9 |
-| [vyos](platforms/vyos.md) | 160 | 17 | 19 | 16 | 125 | 79 | 8 | 14 | 6 |
-| Total | 1386 | 185 | 208 | 136 | 1042 | 285 | 20 | 17 | 63 |
+| [vyos](platforms/vyos.md) | 160 | 17 | 19 | 15 | 126 | 82 | 8 | 14 | 6 |
+| Total | 1386 | 183 | 205 | 105 | 1076 | 293 | 20 | 17 | 65 |
 
 Missing, native only and typed example partition the working set. The CSV indexes [SONiC PAC setup commands](../docs/sonic-pac.md), [SONiC host files](../docs/sonic-host.md), [IOS XR ZTP host files](../docs/iosxr-host.md), [VyOS cloud-init](../docs/vyos-cloud.md) and operational commands separately. These do not close a native configuration gap. A typed example requires a primary vector, a strict research fragment or a hardware/controller fragment with a typed round trip. The [platform pages](README.md#platform-and-image-references) count hardware/controller cases separately as plans. Native only includes preserved XR session boundaries. Some cases in a family can remain unsupported even when one is typed.
 

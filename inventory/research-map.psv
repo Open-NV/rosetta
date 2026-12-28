@@ -2416,3 +2416,122 @@ nxos-rip-v4-map-pair|RIP and RIPng
 nxos-rip-v6-map-pair|RIP and RIPng
 nxos-rip-dual-stack-filter-kinds|RIP and RIPng
 nxos-rip-dual-stack-map-import|RIP and RIPng
+ios-tacacs-pair-named-login|TACACS+
+iosxe-named-tacacs-server-group|TACACS+
+iosxe-named-tacacs-ipv6|TACACS+
+iosxe-tacacs-dual-group-order|TACACS+
+iosxe-sdwan-qualified-tacacs-server-private|TACACS+
+iosxe-sdwan-tacacs-inline-endpoint|TACACS+
+iosxe-sdwan-tacacs-private-group-order|TACACS+
+iosxe-sdwan-tacacs-private-scope|TACACS+
+iosxe-sdwan-tacacs-submode|TACACS+
+nxos-tacacs-feature-hosts|TACACS+
+nxos-tacacs-group-order-vrf|TACACS+
+nxos-tacacs-per-server-controls|TACACS+
+nxos-tacacs-v6-endpoint|TACACS+
+eos-tacacs-host-controls|TACACS+
+eos-tacacs-group-order-vrf|TACACS+
+eos-aaa-tacacs-order|TACACS+
+eos-aaa-radius-order|RADIUS
+eos-radius-dual-vrf-identity|RADIUS
+eos-radius-two-port-pairs|RADIUS
+vyos-aaa-radius-server-disabled-retained|RADIUS
+vyos-aaa-radius-source-timeout|RADIUS
+vyos-aaa-tacacs-source-timeout-mandatory|TACACS+
+vyos-aaa-tacacs-implicit-optional-security-mode|TACACS+
+vyos-aaa-tacacs-active-disabled|TACACS+
+vyos-aaa-tacacs-vrf|TACACS+
+vyos-aaa-radius-dual-source-priority|RADIUS
+vyos-aaa-radius-time-budget|RADIUS
+vyos-aaa-radius-vrf|RADIUS
+iosxr-radius-shared-global-two-groups|RADIUS
+iosxr-radius-same-ip-two-global-pairs|RADIUS
+iosxr-radius-private-vrf-overlap|RADIUS
+iosxr-radius-private-v6-and-v4|RADIUS
+iosxr-radius-accounting-disabled|RADIUS
+iosxr-radius-authentication-disabled|RADIUS
+iosxr-radius-private-and-global-order|RADIUS
+iosxr-radius-global-default-ports|RADIUS
+ios-c6500-vss-domain-switch-one|Multichassis aggregation
+ios-c6500-vss-domain-switch-two|Multichassis aggregation
+ios-c6500-vss-switch-priority|Multichassis aggregation
+iosxr-iccp-group-neighbor|Multichassis aggregation
+iosxr-iccp-isolation-recovery-delay|Multichassis aggregation
+iosxr-mlacp-system-mac|Multichassis aggregation
+iosxr-mlacp-system-priority-node|Multichassis aggregation
+iosxr-mlacp-bundle-binding|Multichassis aggregation
+iosxr-mlacp-bundle-timers|Multichassis aggregation
+iosxr-ethernet-bundle-member-active|Multichassis aggregation
+iosxr-iccp-backbone-ethernet-monitor|Multichassis aggregation
+iosxr-bgp-nsr-disabled|Redundancy
+iosxr-bgp-nsr-enabled-explicit|Redundancy
+nxos-rip-ethernet-extranet-left|RIP and RIPng
+nxos-rip-ethernet-extranet-right|RIP and RIPng
+iosxr-gw-candidate-hsrp-physical-a|FHRP HSRP
+iosxr-gw-candidate-hsrp-physical-b|FHRP HSRP
+iosxr-gw-candidate-hsrp-bundle-a|FHRP HSRP
+iosxr-gw-candidate-hsrp-bundle-b|FHRP HSRP
+iosxr-gw-candidate-vrrp-physical-a|FHRP VRRP
+iosxr-gw-candidate-vrrp-physical-b|FHRP VRRP
+iosxr-gw-candidate-vrrp-bundle-a|FHRP VRRP
+iosxr-gw-candidate-vrrp-bundle-b|FHRP VRRP
+iosxr-span-file-receive-linear|Packet capture
+iosxr-span-file-transit-tx|Packet capture
+iosxr-span-file-explicit-circular|Packet capture
+iosxr-span-file-two-interfaces|Packet capture
+iosxr-span-file-mixed-directions|Packet capture
+iosxr-grpc-certificate-port-zero|Vendor APIs
+iosxr-grpc-certificate-dedicated-port|Vendor APIs
+iosxr-grpc-explicit-version-control|Vendor APIs
+iosxr-grpc-mutual-dedicated-port|Vendor APIs
+iosxr-pure-isis-ipv4-l2-ptp|IS-IS
+iosxr-pure-isis-dual-stack-bundle|IS-IS
+iosxr-pure-isis-ipv6-level12|IS-IS
+iosxr-pure-isis-two-ethernet-links|IS-IS
+iosxr-pure-bgp-af-ipv4-ebgp|Address families
+iosxr-pure-bgp-af-ipv6-ebgp|Address families
+iosxr-pure-bgp-af-dual-stack-peers|Address families
+iosxr-pure-bgp-af-ipv4-ibgp|Address families
+iosxr-pure-policy-bgp-ipv4-in-out|Policy attachment
+iosxr-pure-policy-bgp-ipv6-in|Policy attachment
+iosxr-pure-policy-bgp-ipv6-out-community|Policy attachment
+iosxr-pure-policy-bgp-ipv4-in-community|Policy attachment
+iosxr-group-gige-mtu-description|IOS XR hierarchy
+iosxr-group-hundredgige-description|IOS XR hierarchy
+iosxr-group-multiple-literal-targets|IOS XR hierarchy
+iosxr-group-ordered-multiple-applications|IOS XR hierarchy
+iosxr-group-bundle-description|IOS XR hierarchy
+eos-boot-system-usb|Boot and upgrade
+eos-boot-system-file|Boot and upgrade
+eos-boot-console-speed|Boot and upgrade
+eos-boot-local-swi-and-console|Boot and upgrade
+iosxe-ospf-max-paths-1|ECMP and hashing
+iosxe-ospf-max-paths-2|ECMP and hashing
+iosxe-ospf-max-paths-4|ECMP and hashing
+iosxe-ospf-max-paths-16|ECMP and hashing
+iosxe-sdwan-ip-hash-src-ip-only|ECMP and hashing
+iosxe-sdwan-ip-hash-src-dst-ip|ECMP and hashing
+iosxe-sdwan-ipv6-hash-ip-and-ports|ECMP and hashing
+iosxe-sdwan-ipv6-hash-src-ip-only|ECMP and hashing
+iosxe-sdwan-ipv6-hash-src-dst-ip|ECMP and hashing
+iosxe-sdwan-transport-hash-ipv4|ECMP and hashing
+iosxe-sdwan-transport-hash-ipv6|ECMP and hashing
+iosxe-sdwan-transport-hash-dual|ECMP and hashing
+iosxr-cisco8000-bootz-server|Zero-touch provisioning
+iosxr-cisco8000-bootz-vrf-interface|Zero-touch provisioning
+iosxr-bootz-ipv6|Zero-touch provisioning
+iosxr-bootz-hostname|Zero-touch provisioning
+iosxr-bootz-server-inert-readback|Zero-touch provisioning
+iosxr-bootz-management-vrf-and-server|Zero-touch provisioning
+ios-boot-variable-local-fallbacks|Boot and upgrade
+iosxe-asr900-install-boot-local|Boot and upgrade
+nxos-boot-variable-supervisor-one|Boot and upgrade
+nxos-boot-unqualified|Boot and upgrade
+nxos-boot-both-sups|Boot and upgrade
+nxos-boot-individual-sups|Boot and upgrade
+ios-15s-rpki-origin-validation-7200|RPKI
+ios-15s-ipv6-rpki-server|RPKI
+ios-15s-two-rpki-servers|RPKI
+ios-15s-bmp-server-and-client|BGP monitoring
+ios-15s-ipv6-bmp-target|BGP monitoring
+ios-15s-bmp-two-servers|BGP monitoring

@@ -1,21 +1,314 @@
 {
+  "vyos-aaa-radius-dual-source-priority": {
+    "native_sha256": "08b1291c38f3fb1a40cb93ffd7a8023c70df158dff96dc8fa39a315d100b475c",
+    "statements": 9,
+    "syntax_sha256": "49d69c2b40f18a4ad6da86abcdbc62920fb00569f812cd40734bc2e75f6be705",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "2001:db8:71::8",
+              "port": 2812,
+              "priority": 1,
+              "protocol": "radius",
+              "timeout": 4
+            },
+            {
+              "address": "192.0.2.68",
+              "port": 1812,
+              "priority": 255,
+              "protocol": "radius",
+              "timeout": 6
+            }
+          ],
+          "source-address": "192.0.2.71",
+          "vyos-login": {
+            "radius-additional-source": "2001:db8:71::1",
+            "radius-security-mode": "mandatory"
+          }
+        }
+      }
+    }
+  },
+  "vyos-aaa-radius-server-disabled-retained": {
+    "native_sha256": "3242e7ecb5a496b135d966cd93a20f9c7a23900e4f2108ebaff47c6d6e6518fd",
+    "statements": 3,
+    "syntax_sha256": "7db4c95ed05bc8448a31039722b6b566f6e1ec5fd00a4b128c3ff3f6369ec598",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.61",
+              "disabled": true,
+              "port": 1812,
+              "protocol": "radius",
+              "timeout": 3
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-aaa-radius-server-failover-local-fallback": {
     "native_sha256": "61c43f6d05f1711c29659e82f3d17694fd8774107f963c1a864f95fdade9598b",
     "statements": 4,
     "syntax_sha256": "9485313d059c33c502de0485bfc240ae0f857056793fad1d863dfa95a298e4f2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.10",
+              "port": 1812,
+              "protocol": "radius",
+              "timeout": 5
+            },
+            {
+              "address": "192.0.2.11",
+              "port": 1812,
+              "protocol": "radius",
+              "timeout": 5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-aaa-radius-source-timeout": {
+    "native_sha256": "9ddf0be03d9fe20a2b100c23b7ff251202dbf3389bea93df2cd62120784dd885",
+    "statements": 3,
+    "syntax_sha256": "1fbfbdd13261b3161447588b622b3108de5b2ee67541bc9a25ac5927e6e131a2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.62",
+              "port": 1812,
+              "protocol": "radius",
+              "timeout": 5
+            }
+          ],
+          "source-address": "192.0.2.1"
+        }
+      }
+    }
+  },
+  "vyos-aaa-radius-time-budget": {
+    "native_sha256": "75c2e15084ed3d27aa036af972aaa248f78bccf66353332ba9ca81226fff399a",
+    "statements": 5,
+    "syntax_sha256": "53029eb58002b62399f3f9e0f4ade9ca86ae06c003be2d2f2fe984270f656975",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.65",
+              "protocol": "radius",
+              "timeout": 30
+            },
+            {
+              "address": "192.0.2.66",
+              "protocol": "radius",
+              "timeout": 20
+            },
+            {
+              "address": "192.0.2.67",
+              "disabled": true,
+              "protocol": "radius",
+              "timeout": 240
+            }
+          ],
+          "vyos-login": {
+            "radius-security-mode": "optional"
+          }
+        }
+      }
+    }
+  },
+  "vyos-aaa-radius-vrf": {
+    "native_sha256": "8f33c6dd565839a9d5f1a9102bb9025e9e22317ed79af401207f4891d69e356b",
+    "statements": 3,
+    "syntax_sha256": "be399b264c072c3e5d8383887f2c0f997988a33d3b2c9c14ca7c6ce564780516",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.64",
+              "port": 2812,
+              "priority": 128,
+              "protocol": "radius"
+            }
+          ],
+          "vyos-login": {
+            "radius-vrf": "MGMT"
+          }
+        }
+      }
+    }
+  },
+  "vyos-aaa-tacacs-active-disabled": {
+    "native_sha256": "bfbe60ba628e94ed8a3de561adbac30add1518fa153335e5a28eef79afba09d5",
+    "statements": 7,
+    "syntax_sha256": "a6fe95c05ebc74ba10cafcc45287f52faf35406a3daa87916ea5c694a9fa99bb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.63",
+              "port": 5049,
+              "protocol": "tacacs-plus"
+            },
+            {
+              "address": "192.0.2.64",
+              "disabled": true,
+              "port": 5049,
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "vyos-login": {
+            "tacacs-security-mode": "mandatory",
+            "tacacs-source-address": "192.0.2.71",
+            "tacacs-timeout": 5
+          }
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.71/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-aaa-tacacs-implicit-optional-security-mode": {
+    "native_sha256": "d99b7eae316c98444892549f2c275aeccfe01082a330822209f6f412a75c7fed",
+    "statements": 1,
+    "syntax_sha256": "01d4003324b163844b4f5c8c5578a1221078bfd0da5a41e85c793f81b724d11c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.64",
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-aaa-tacacs-mandatory-reject": {
     "native_sha256": "3e6e15d147a05c40fc30b927bb4ab6dfe68a78e41aabf962673a472cbf84ab59",
     "statements": 2,
     "syntax_sha256": "80d79542d5c5dc8367ec26a97ae049a4738ac9cb3dd3954e08021a3026e6a2db",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "vyos-login": {
+            "tacacs-security-mode": "mandatory"
+          }
+        }
+      }
+    }
   },
   "vyos-aaa-tacacs-optional-reject-fallback": {
     "native_sha256": "08a9d9861409b8b1763c4e0c0c2231a2a213f30cb49f2d2cfd87a588ca548371",
     "statements": 2,
     "syntax_sha256": "ef49e150cc5c83281d50ae5d51212e7e568f7ed7222335542e9465ff8501de26",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.20",
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "vyos-login": {
+            "tacacs-security-mode": "optional"
+          }
+        }
+      }
+    }
+  },
+  "vyos-aaa-tacacs-source-timeout-mandatory": {
+    "native_sha256": "11340501f3c95f2f95d5c9397b1db576b225885e404891e21e2c8f6bb4a5f187",
+    "statements": 4,
+    "syntax_sha256": "e4ce4ff280c09c05c7244d2727abc987f55b073d236933dbf0d600d29f4692d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.63",
+              "port": 49,
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "vyos-login": {
+            "tacacs-security-mode": "mandatory",
+            "tacacs-source-address": "192.0.2.1",
+            "tacacs-timeout": 5
+          }
+        }
+      }
+    }
+  },
+  "vyos-aaa-tacacs-vrf": {
+    "native_sha256": "bb5ab77a1e8f631bad70db0f05ef940740ceed01ab2a350fe1ebe1dc2c386aef",
+    "statements": 4,
+    "syntax_sha256": "3fd09dde32620bd4cc9a34684ea1f9448b348c0db94b924dc6b6be155c084ed2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.68",
+              "port": 5049,
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "vyos-login": {
+            "tacacs-security-mode": "optional",
+            "tacacs-timeout": 12,
+            "tacacs-vrf": "MGMT"
+          }
+        }
+      }
+    }
   },
   "vyos-acl-extended-icmp-filter": {
     "native_sha256": "10158dd9705d3236bbc6d51df26e587742a91b42d9c40e82dccd5365ef148734",

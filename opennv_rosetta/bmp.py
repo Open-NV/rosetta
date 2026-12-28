@@ -12,7 +12,7 @@ TABLES = {
     "bgp_rib_in_table": "rib-in",
     "bgp_rib_out_table": "rib-out",
 }
-LIMITS = {"iosxe": 2, "iosxr": 8, "nxos": 2}
+LIMITS = {"ios": 2, "iosxe": 2, "iosxr": 8, "nxos": 2}
 TIMERS = {"initial-delay", "stats-reporting-period"}
 XE_TIMERS = {"failure-retry-delay", "flapping-delay"}
 
@@ -87,14 +87,14 @@ class Projection:
                 return True
             return timer(row, m[2])
         if (
-            platform not in {"iosxe", "nxos"}
+            platform not in {"ios", "iosxe", "nxos"}
             or not parents
             or not re.fullmatch(r"router bgp [0-9]+", parents[0])
         ):
             self.opened = None
             return False
         if len(parents) == 1:
-            if platform == "iosxe" and line == "exit-bmp-server-mode":
+            if platform in {"ios", "iosxe"} and line == "exit-bmp-server-mode":
                 if self.opened is None:
                     raise ConfigError("Unexpected BMP mode exit")
                 self.opened = None
@@ -109,7 +109,7 @@ class Projection:
             ):
                 store(self.settings, "refresh-delay", decimal(m[1], 3600))
                 return True
-            if platform == "iosxe" and (
+            if platform in {"ios", "iosxe"} and (
                 m := re.fullmatch(r"neighbor (\S+) bmp-activate server ([0-9]+)", line)
             ):
                 self.bind(m[1], m[2])
@@ -129,7 +129,7 @@ class Projection:
                 store(row, "address", ip(m[1]))
                 store(row, "port", decimal(m[2], 65535))
                 return True
-            if line == "activate" and platform == "iosxe":
+            if line == "activate" and platform in {"ios", "iosxe"}:
                 store(row, "activate", True)
                 return True
             return timer(row, line)
@@ -231,7 +231,7 @@ def validate(routing):
         return
     allowed = {"bmp-target"}
     bgp = routing.get("bgp", {})
-    if platform in {"iosxe", "nxos"}:
+    if platform in {"ios", "iosxe", "nxos"}:
         if not bgp:
             raise ConfigError("BMP requires the associated BGP configuration")
         allowed.add("monitored-peer")
@@ -255,9 +255,12 @@ def validate(routing):
         else:
             if not decimal(row["name"], LIMITS[platform]) or "port" not in row:
                 raise ConfigError("Expected a numbered BMP server with port")
-            options.update(TIMERS)
+            if platform != "ios":
+                options.update(TIMERS)
             if platform == "iosxe":
-                options.update(XE_TIMERS | {"activate"})
+                options.update(XE_TIMERS)
+            if platform in {"ios", "iosxe"}:
+                options.add("activate")
                 if row.get("activate", True) is not True:
                     raise ConfigError("Unsupported BMP server deactivation")
             if platform == "nxos":
@@ -332,6 +335,6 @@ def render(settings):
         for timer_name in sorted(TIMERS | XE_TIMERS):
             if timer_name in row:
                 lines.append(f"{indent}{timer_name} {row[timer_name]}")
-        if platform == "iosxe":
+        if platform in {"ios", "iosxe"}:
             lines.append(" exit-bmp-server-mode")
     return lines

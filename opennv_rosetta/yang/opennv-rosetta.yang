@@ -6,6 +6,15 @@ module opennv-rosetta {
   description
     "An offline, explicitly scoped candidate configuration. List keys
      identify resources. Omitted configuration is unspecified.";
+  revision 2026-12-28 {
+    description
+      "Preserve platform-specific AAA endpoint identities and group order.
+       Reparse existing IOS XR RADIUS groups to recover global or private
+       membership from the source. Add selected chassis and Ethernet
+       redundancy settings, managed MACsec attachments and IOS XR
+       monitoring controls, IOS XR groups and Bootz settings, IOS XE
+       OSPF path limits, managed load sharing and local Cisco and EOS boot settings.";
+  }
   revision 2026-12-27 {
     description "Initial OpenNV common configuration profile.";
   }
@@ -97,6 +106,10 @@ module opennv-rosetta {
       length "1..128";
       pattern '[a-zA-Z0-9][a-zA-Z0-9_.:/-]*';
     }
+  }
+  typedef aaa-address {
+    type string { length "1..253"; pattern '[a-zA-Z0-9:.\-]+'; }
+    description "Canonical host name or address. The profile validates the address family and labels.";
   }
   typedef ip-literal {
     type string { length "2..45"; pattern '[0-9a-fA-F:.]+'; }
@@ -542,6 +555,31 @@ module opennv-rosetta {
         }
       }
     }
+    container eos-vlan-controls {
+      presence "EOS VLAN trunk-group, SVI autostate, and STP controls";
+      leaf profile {
+        type enumeration { enum eos; }
+        mandatory true;
+      }
+      list vlan-trunk-groups {
+        key "vlan-id name";
+        leaf vlan-id { type uint16 { range "1..4094"; } }
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+      }
+      list interface-trunk-groups {
+        key "interface name";
+        leaf interface {
+          type string { pattern 'Port-Channel([1-9][0-9]{0,5})'; }
+        }
+        leaf name { type string { pattern '[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'; } }
+      }
+      leaf-list autostate-disabled {
+        type uint16 { range "1..4094"; }
+      }
+      leaf-list stp-disabled-vlans {
+        type uint16 { range "1..4094"; }
+      }
+    }
     container multi-chassis {
       presence "An explicit EOS MLAG or NX-OS vPC fragment.";
       leaf profile { type enumeration { enum eos; enum nxos; } mandatory true; }
@@ -549,6 +587,33 @@ module opennv-rosetta {
       leaf peer-link { type identifier; }
       leaf local-interface { type identifier; must "../profile = 'eos'"; }
       leaf peer-address { type ip-literal; must "../profile = 'eos'"; }
+      container heartbeat {
+        presence "Independent dual-primary detection heartbeat destination.";
+        must "../profile = 'eos'";
+        leaf peer-address { type ip-literal; mandatory true; }
+        leaf vrf { type identifier; }
+      }
+      leaf reload-delay {
+        type union {
+          type uint32 { range "0..86400"; }
+          type enumeration { enum infinity; }
+        }
+        must "../profile = 'eos'";
+        description "MLAG link reload holdoff in seconds or infinity.";
+      }
+      leaf reload-delay-non-mlag {
+        type union {
+          type uint32 { range "0..86400"; }
+          type enumeration { enum infinity; }
+        }
+        must "../profile = 'eos'";
+        description "Non-MLAG link reload holdoff in seconds or infinity.";
+      }
+      leaf reload-delay-mode {
+        type enumeration { enum lacp-standby; }
+        must "../profile = 'eos'";
+        description "Allow MLAG LACP ports to come up in standby during reload delay.";
+      }
       leaf role-priority { type uint16 { range "1..65535"; } must "../profile = 'nxos'"; }
       container keepalive {
         presence "Explicit IPv4 keepalive endpoints and VRF.";
@@ -1535,6 +1600,13 @@ module opennv-rosetta {
       leaf eos-gnmi-enabled { type boolean; }
       container gnmi {
         presence "gNMI or gRPC agent configuration";
+        leaf port { type uint16; must "../../profile = 'iosxr'"; }
+        leaf tls-mutual { type boolean; must "../../profile = 'iosxr' and . = 'true'"; }
+        leaf certificate-authentication {
+          type boolean;
+          must ". = 'true' and ../tls-mutual = 'true'";
+        }
+        leaf tlsv1-disable { type boolean; must "../../profile = 'iosxr' and . = 'true'"; }
         leaf server-enabled { type boolean; }
         leaf grpc-enabled { type boolean; }
         leaf openconfig-enabled { type boolean; }
@@ -2906,20 +2978,30 @@ module opennv-rosetta {
         }
     }
     container xr-mirroring {
-      presence "IOS XR ERSPAN source sessions using a GRE tunnel.";
+      presence "IOS XR Ethernet mirror sessions with a GRE tunnel or a local file buffer.";
       leaf profile { type enumeration { enum iosxr; } mandatory true; }
       list session {
         key name;
         min-elements 1;
         leaf name { type identifier; }
-        leaf destination { type string { pattern 'tunnel-ip[1-9][0-9]{0,4}'; } mandatory true; }
+        choice target {
+          mandatory true;
+          leaf destination { type string { pattern 'tunnel-ip[1-9][0-9]{0,4}'; } }
+          container file {
+            presence "Local file buffer with explicit options only.";
+            leaf size-kb { type uint16 { range "1..1000"; } }
+            leaf buffer-type { type enumeration { enum linear; enum circular; } }
+          }
+        }
         list source {
           key interface;
           min-elements 1;
           leaf interface { type identifier; }
           leaf receive-only { type boolean; must ". = 'true'"; }
           leaf port-level { type boolean; must ". = 'true'"; }
-          must "receive-only or port-level";
+          leaf file-direction { type enumeration { enum rx-only; enum tx-only; enum both; } }
+          must "(../destination and not(file-direction) and (receive-only or port-level)) or "
+             + "(../file and file-direction and not(receive-only))";
         }
       }
     }
@@ -3966,12 +4048,326 @@ module opennv-rosetta {
         leaf-list group { type identifier; min-elements 1; }
       }
     }
+    container managed-ha {
+      presence "Manager-owned application redundancy on supported IOS XE SD-WAN edges.";
+      must "group or rii";
+      leaf profile { type enumeration { enum iosxe_sdwan; } mandatory true; }
+      list group {
+        key id;
+        max-elements 2;
+        leaf id { type uint8 { range "1..2"; } }
+        must "init-role or preempt or path-optimization or control or data-interface or asymmetric-routing-interface or always-divert or track or vpn or track-enable";
+        leaf init-role { type enumeration { enum active; enum standby; } }
+        leaf preempt { type boolean; must ". = 'true'"; }
+        leaf path-optimization { type boolean; must ". = 'true'"; }
+        container control {
+          presence "Explicit synchronization control link.";
+          leaf interface { type string; mandatory true; }
+          leaf protocol { type uint16 { range "1..max"; } mandatory true; }
+        }
+        leaf data-interface { type string; }
+        leaf-list asymmetric-routing-interface { type string; ordered-by user; max-elements 8; }
+        leaf always-divert { type boolean; must ". = 'true'"; }
+        list track {
+          key id;
+          ordered-by user;
+          max-elements 16;
+          leaf id { type uint16 { range "1..max"; } }
+          leaf name { type string; mandatory true; }
+        }
+        leaf-list vpn {
+          type uint16 { range "1..511 | 513..65530"; }
+          ordered-by user;
+          max-elements 64;
+        }
+        leaf track-enable { type uint16 { range "1..max"; } }
+      }
+      list rii {
+        key interface;
+        unique id;
+        max-elements 256;
+        leaf interface { type string; }
+        leaf id { type uint16 { range "1..max"; } mandatory true; }
+      }
+    }
+
+    container stackwise-ports {
+      presence "Explicit IOS XE StackWise Virtual port assignments.";
+      leaf profile { type enumeration { enum iosxe; } mandatory true; }
+      list interface {
+        key name;
+        min-elements 1;
+        max-elements 256;
+        leaf name { type string; }
+        choice role {
+          mandatory true;
+          leaf stackwise-virtual-link { type uint8 { range "1..255"; } }
+          leaf dual-active-detection { type boolean; must ". = 'true'"; }
+        }
+      }
+    }
+
+    container chassis-control {
+      presence "Explicit chassis and supervisor commands.";
+      leaf profile { type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; } mandatory true; }
+      leaf nsr-process-failure-switchover { type boolean; must ". = 'true' and ../profile = 'iosxr'"; }
+      leaf supervisor-mode { type enumeration { enum sso; } }
+      leaf stackwise-domain { type uint8 { range "1..255"; } }
+      container virtual-switch {
+        presence "Classic IOS virtual switch domain.";
+        leaf domain { type uint8 { range "1..255"; } mandatory true; }
+        leaf local-member { type uint8 { range "1..2"; } }
+        list member-priority {
+          key member;
+          ordered-by user;
+          leaf member { type uint8 { range "1..2"; } }
+          leaf priority { type uint8 { range "1..255"; } mandatory true; }
+        }
+        leaf activation-delay { type uint16 { range "30..3600"; } units seconds; }
+        container bringup {
+          presence "Explicit deferred port activation.";
+          leaf ports { type uint8 { range "1..100"; } mandatory true; }
+          leaf interval { type uint8 { range "1..10"; } units seconds; mandatory true; }
+        }
+      }
+      container supply-redundancy {
+        presence "NX-OS power supply redundancy control.";
+        leaf mode { type enumeration { enum insrc-redundant; enum ps-redundant; } mandatory true; }
+        leaf negated { type boolean; mandatory true; }
+      }
+      list module-power {
+        key "kind slot";
+        ordered-by user;
+        leaf kind { type enumeration { enum module; enum linecard; enum supervisor; enum fabric; enum switchcard; } }
+        leaf slot { type uint8 { range "1..255"; } }
+        leaf state { type enumeration { enum enabled; enum disabled; enum default; } mandatory true; }
+      }
+    }
+
+
+    container cisco-boot {
+      presence "Ordered local boot variables.";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; }
+        mandatory true;
+      }
+      list boot-entry {
+        key "order";
+        ordered-by user;
+        min-elements 1;
+        must "(../profile = 'nxos' and supervisor) or (../profile != 'nxos' and not(supervisor))";
+        leaf order { type uint16 { range "1..65535"; } }
+        leaf path {
+          type string { pattern '(flash0|bootflash):[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*'; }
+          mandatory true;
+        }
+        leaf supervisor {
+          type enumeration { enum sup-1; enum sup-2; enum both; enum unspecified; }
+          description "Keep an unqualified Nexus selector distinct from an explicit dual target.";
+        }
+      }
+    }
+    container eos-boot {
+      presence "Explicit Aboot image or console settings.";
+      must "system-image or console-speed";
+      leaf profile {
+        mandatory true;
+        type enumeration {
+          enum eos;
+        }
+      }
+      leaf system-image {
+        type string {
+          pattern '(flash|usb1|file):/?[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*[.]swi';
+        }
+      }
+      leaf console-speed {
+        type uint32 {
+          range '1200 | 2400 | 4800 | 9600 | 19200 | 38400 | 57600 | 115200';
+        }
+      }
+    }
+    container xr-bootz {
+      presence "Explicit Cisco 8000 Bootz settings.";
+      must "server or context";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      container server {
+        presence "Server information stored for Bootz.";
+        leaf host { type string { length "1..253"; } mandatory true; }
+        leaf port { type uint16 { range "1..65535"; } mandatory true; }
+        leaf trust-anchor {
+          type string { pattern '/misc/disk1/[A-Za-z0-9][A-Za-z0-9_.-]{0,120}[.](pem|cert|crt)'; }
+          mandatory true;
+          description "A local reference only. Never embed trust material.";
+        }
+      }
+      container context {
+        presence "Bind Bootz to a management Ethernet VRF.";
+        leaf vrf { type identifier; mandatory true; }
+        leaf interface {
+          type string { pattern 'MgmtEth[0-9]{1,2}/RP[0-9]/CPU[0-9]/[0-9]{1,2}'; }
+          mandatory true;
+        }
+      }
+    }
+    container xr-config-groups {
+      presence "IOS XR configuration groups and explicit top-level applications";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list xr-group-definition {
+        key "name";
+        leaf name { type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,31}'; } }
+        list xr-group-interface {
+          min-elements 1;
+          must "mtu or description";
+          key "name";
+          leaf name {
+            type string {
+              pattern '(GigabitEthernet|TenGigE|TenGigabitEthernet|TwentyFiveGigE|FortyGigE|HundredGigE|HundredGigabitEthernet|FourHundredGigE|FourHundredGigabitEthernet)[0-9]+(/[0-9]+){3}|Bundle-Ether[1-9][0-9]{0,4}';
+            }
+          }
+          leaf mtu { type uint16 { range "64..65535"; } }
+          leaf description { type string { length "1..max"; } }
+        }
+      }
+      leaf-list apply-groups {
+        ordered-by user;
+        max-elements 8;
+        type string { pattern '[A-Za-z][A-Za-z0-9_.-]{0,31}'; }
+      }
+    }
+    container xr-iccp {
+      presence "IOS XR interchassis communication groups.";
+      leaf profile { type enumeration { enum iosxr; } mandatory true; }
+      list iccp-group {
+        key id;
+        ordered-by user;
+        min-elements 1;
+        leaf id { type uint32 { range "1..max"; } }
+        leaf member-neighbor { type ip-literal; description "Peer LDP IPv4 router ID."; }
+        leaf-list backbone-interface { type string; ordered-by user; }
+        leaf isolation-recovery-delay { type uint16; units seconds; }
+        leaf system-mac { type string { pattern '[0-9a-f][02468ace][0-9a-f]{2}\.[0-9a-f]{4}\.[0-9a-f]{4}'; } must ". != '0000.0000.0000'"; }
+        leaf system-priority { type uint16 { range "1..max"; } }
+        leaf node { type uint8 { range "0..7"; } }
+        must "member-neighbor or backbone-interface or isolation-recovery-delay or system-mac or system-priority or node";
+      }
+    }
+
     container aaa-servers {
       description "Non-secret AAA endpoints and ordered login/EXEC method lists; excludes users, secrets, and line bindings.";
       leaf enabled {
         type boolean;
         must ". = 'true'";
         description "Explicit IOS or IOS XE aaa new-model command. Missing leaves activation unknown.";
+      }
+      container vyos-login {
+        presence "Explicit login controls in the pinned VyOS profile.";
+        leaf radius-security-mode { type enumeration { enum optional; enum mandatory; } }
+        leaf radius-vrf { type identifier; }
+        leaf radius-additional-source {
+          type ip-literal;
+          description "Second RADIUS address. Must be of a different family than source-address.";
+        }
+        leaf tacacs-security-mode { type enumeration { enum optional; enum mandatory; } }
+        leaf tacacs-vrf { type identifier; }
+        leaf tacacs-timeout { type uint8 { range "1..240"; } units seconds; }
+        leaf tacacs-source-address { type ip-literal; }
+      }
+      container eos-endpoints {
+        presence "Port-qualified EOS servers and group references.";
+        grouping eos-address {
+          leaf position { type uint32 { range "1..max"; } }
+          leaf address { type aaa-address; mandatory true; }
+          leaf vrf { type identifier; }
+          leaf port { type uint16 { range "1..max"; } }
+          leaf auth-port { type uint16; }
+          leaf accounting-port { type uint16; }
+        }
+        list eos-host {
+          key position;
+          ordered-by user;
+          min-elements 1;
+          uses eos-address;
+          leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }
+          leaf single-connection { type boolean; must ". = 'true'"; }
+          leaf timeout { type uint16 { range "1..1000"; } units seconds; }
+        }
+        list eos-group {
+          key "protocol name";
+          ordered-by user;
+          leaf protocol { type enumeration { enum radius; enum tacacs-plus; } }
+          leaf name { type identifier; }
+          list eos-member {
+            key position;
+            ordered-by user;
+            min-elements 1;
+            uses eos-address;
+          }
+        }
+      }
+      container xr-radius {
+        presence "IOS XR global RADIUS services and group-scoped membership.";
+        must "radius-host or radius-group";
+        grouping radius-endpoint {
+          leaf position { type uint32 { range "1..max"; } }
+          leaf address { type aaa-address; mandatory true; }
+          leaf auth-port { type uint16; }
+          leaf accounting-port { type uint16; }
+          leaf timeout { type uint16 { range "1..1000"; } units seconds; }
+          leaf retransmit { type uint8 { range "1..100"; } }
+        }
+        list radius-host {
+          key position;
+          ordered-by user;
+          uses radius-endpoint;
+        }
+        list radius-group {
+          key name;
+          ordered-by user;
+          leaf name { type identifier; }
+          leaf vrf { type identifier; }
+          list radius-member {
+            key position;
+            ordered-by user;
+            min-elements 1;
+            uses radius-endpoint;
+            leaf scope { type enumeration { enum global; enum private; } mandatory true; }
+            must "scope = 'private' or not(timeout or retransmit)";
+          }
+        }
+      }
+
+      container xe-tacacs {
+        presence "Release-specific named servers or managed group-private endpoints.";
+        leaf profile { type enumeration { enum iosxe; enum iosxe_sdwan; } mandatory true; }
+        grouping tacacs-settings {
+          leaf port { type uint16 { range "1..max"; } }
+          leaf timeout { type uint16 { range "1..1000"; } units seconds; }
+        }
+        list named-server {
+          key name;
+          ordered-by user;
+          leaf name { type identifier; }
+          leaf syntax { type enumeration { enum stanza; enum inline; } mandatory true; }
+          leaf address { type ip-literal; mandatory true; }
+          uses tacacs-settings;
+          leaf single-connection { type boolean; must ". = 'true'"; }
+        }
+        list server-group {
+          key name;
+          ordered-by user;
+          leaf name { type identifier; }
+          leaf-list server-name {
+            type leafref { path "../../named-server/name"; }
+            ordered-by user;
+          }
+          list private-server {
+            key address;
+            ordered-by user;
+            leaf address { type ip-literal; }
+            uses tacacs-settings;
+          }
+        }
       }
       list method-list {
         key "profile kind name";
@@ -3984,14 +4380,14 @@ module opennv-rosetta {
       list server {
         key "protocol address";
         leaf protocol { type enumeration { enum radius; enum tacacs-plus; } mandatory true; }
-        leaf address { type identifier; mandatory true; }
+        leaf address { type aaa-address; mandatory true; }
         leaf name { type identifier; }
         leaf port { type uint16 { range "1..65535"; } }
         leaf auth-port { type uint16 { range "1..65535"; } }
         leaf accounting-port { type uint16 { range "1..65535"; } }
-        leaf timeout { type uint8 { range "1..60"; } }
+        leaf timeout { type uint8 { range "1..240"; } }
         leaf retransmit { type uint8 { range "0..10"; } }
-        leaf priority { type uint8 { range "1..64"; } }
+        leaf priority { type uint8 { range "1..255"; } }
         leaf disabled { type boolean; }
         leaf vrf { type identifier; }
       }
@@ -4158,7 +4554,7 @@ module opennv-rosetta {
       description
         "A cache connection does not select route policy or attest to validation.";
       leaf profile {
-        type enumeration { enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
+        type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; }
         mandatory true;
       }
       must "profile = 'vyos' or ../routing/bgp/config/local-as";
@@ -4184,6 +4580,7 @@ module opennv-rosetta {
         leaf retry-interval { type uint32 { range "1..max"; } units seconds; }
         leaf expiry-interval { type uint32 { range "1..max"; } units seconds; }
         must "../profile != 'iosxe' or (port and refresh)";
+        must "../profile != 'ios' or (port and refresh and refresh <= 65535)";
         must "../profile != 'iosxr' or (transport and port)";
         must "../profile != 'vyos' or (port and preference)";
       }
@@ -4855,7 +5252,7 @@ module opennv-rosetta {
             enum pim; enum msdp; enum rip; enum mvpn; enum "mpls l3vpn";
             enum vpc; enum interface-vlan; enum dhcp; enum macsec; enum nat;
             enum hsrp; enum vrrpv3; enum glbp; enum vtp;
-            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server;
+            enum telemetry; enum nxapi; enum lldp; enum bfd; enum tunnel; enum udld; enum port-security; enum pbr; enum poe; enum scp-server; enum "tacacs+";
           }
           ordered-by user;
           description "Explicit NX-OS feature activation in dependency order.";
@@ -5865,7 +6262,17 @@ module opennv-rosetta {
           }
           container managed-macsec {
             presence "Qualified managed XE port commands. Key material is external.";
-            must "key-chain or access-control or replay-window";
+            must "enabled or policy or dot1q-in-clear or key-chain or access-control or replay-window or eapol-ethertype or eapol-destination";
+            leaf eapol-ethertype { type uint16 { range "1536..65535"; } }
+            leaf eapol-destination {
+              type union {
+                type enumeration { enum bridge-group-address; enum broadcast-address; enum lldp-multicast-address; }
+                type string { pattern '[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}'; }
+              }
+            }
+            leaf enabled { type boolean; must ". = 'true'"; }
+            leaf policy { type identifier; }
+            leaf dot1q-in-clear { type uint8 { range "1"; } }
             leaf key-chain { type identifier; }
             leaf fallback-key-chain {
               type identifier;
@@ -5917,7 +6324,7 @@ module opennv-rosetta {
           }
           container iosxr-bundle {
             presence "IOS XR Bundle-Ether parent configuration.";
-            must "profile = 'iosxr' and starts-with(../name, 'Bundle-Ether') and (minimum-active-links or maximum-active-links or lacp-non-revertive or minimum-active-bandwidth or wait-while)";
+            must "profile = 'iosxr' and starts-with(../name, 'Bundle-Ether') and (minimum-active-links or maximum-active-links or lacp-non-revertive or minimum-active-bandwidth or wait-while or lacp-switchover-suppress-flaps or mlacp-iccp-group or mlacp-port-priority or mac-address)";
             must "not(minimum-active-links and maximum-active-links) or minimum-active-links <= maximum-active-links";
             description
               "Explicit IOS XR Bundle-Ether active-link thresholds and LACP
@@ -5933,6 +6340,10 @@ module opennv-rosetta {
             leaf lacp-non-revertive { type boolean; }
             leaf minimum-active-bandwidth { type uint32 { range "1..80000000"; } }
             leaf wait-while { type uint16 { range "0..2000"; } }
+            leaf lacp-switchover-suppress-flaps { type uint16 { range "0..2000"; } units milliseconds; }
+            leaf mlacp-iccp-group { type uint32 { range "1..max"; } }
+            leaf mlacp-port-priority { type uint16 { range "1..max"; } }
+            leaf mac-address { type string { pattern '[0-9a-f][02468ace][0-9a-f]{2}\.[0-9a-f]{4}\.[0-9a-f]{4}'; } must ". != '0000.0000.0000'"; }
           }
           container iosxr-bundle-member {
             presence "Explicit IOS XR physical Ethernet LACP member settings.";
@@ -6398,7 +6809,7 @@ module opennv-rosetta {
           "BGP Monitoring Protocol. Collector configuration, peer activation
            and local table selection have different native meanings.";
         leaf profile {
-          type enumeration { enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; enum sonic; }
+          type enumeration { enum ios; enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; enum sonic; }
           mandatory true;
         }
         leaf eos-export-bestpaths { type boolean; }
@@ -6614,6 +7025,10 @@ module opennv-rosetta {
         leaf id { type identifier; }
         leaf vrf { type identifier; }
         leaf router-id { type ip-literal; }
+        leaf iosxe-maximum-paths {
+          type uint8 { range "1..16"; }
+          description "Autonomous IOS XE OSPF route limit, scoped to the Catalyst 9200 17.18 command range.";
+        }
         leaf iosxr-mpls-te-router-id { type ip-literal; }
         container iosxe-bgp-ls {
           presence "Autonomous IOS XE OSPF topology export to BGP-LS.";
@@ -6775,6 +7190,10 @@ module opennv-rosetta {
         container config {
           leaf local-as { type uint32 { range "1..4294967295"; } mandatory true; }
           leaf router-id { type ip-literal; }
+          leaf iosxr-nsr-disabled {
+            type boolean;
+            description "Explicit BGP NSR disable setting. False preserves the configured inverse.";
+          }
           leaf iosxr-graceful-restart {
             type boolean;
             must ". = 'true'";
@@ -6937,6 +7356,15 @@ module opennv-rosetta {
     }
     container sd-wan {
       presence "Controller-managed IOS XE candidate, for offline preview only.";
+      typedef hash-algorithm {
+        type enumeration { enum ip-and-ports; enum src-dst-ip; enum src-ip-only; }
+      }
+      leaf ipv4-algorithm { type hash-algorithm; }
+      leaf ipv6-algorithm { type hash-algorithm; }
+      leaf port-channel-hash {
+        type enumeration { enum sdwan; }
+        description "Explicit transport port-channel selection of the SD-WAN hash.";
+      }
       container app-visibility {
         presence "Cisco IOS XE Catalyst SD-WAN application visibility policy.";
         leaf enabled { type boolean; }

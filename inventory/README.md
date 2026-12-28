@@ -50,11 +50,11 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Local users and RBAC | V | V | C | V | V | V | P | V | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | V | C | V | V | V | P | P | Login, exec, commands, accounting, named/default and fallback |
 | RADIUS | V | V | C | V | V | V | V | V | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | V | C | V | V | V | V | P | Legacy hosts, named groups, deadtime and command authorization |
+| TACACS+ | V | V | C | V | V | V | V | P | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | V | C | V | V | V | V | V | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | P | C | P | P | P | P | P | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | V | C | V | V | V | ? | P | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF and switchover on redundant hardware |
+| Redundancy | H | H | H | H | H | H | H | - | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
 | Boot and upgrade | P | P | C | P | P | P | P | P | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | P | V | C | V | V | V | V | V | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | V | C | V | P | V | P | V | Applet, scheduler, event trigger, on-box script and restricted runtime |
@@ -99,7 +99,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Hardware flow offload | ? | ? | ? | ? | ? | ? | ? | H | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | ? | H | H | H | H | H | H | ? | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | H | H | H | ? | H | ? | - | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | H | H | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | H | H | H | H | H | H | - | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | P | ? | P | P | P | P | P | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | V | C | T | V | V | V | V | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | V | C | P | P | V | P | V | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -125,7 +125,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Storm control | P | P | ? | P | P | P | P | ? | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | T | C | T | V | ? | ? | P | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | V | C | V | V | V | V | V | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | H | P | ? | T | P | V | P | ? | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | - | ? | - | H | ? | ? | - | - | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | - | - | H | - | - | - | - | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | ? | - | H | ? | ? | ? | - | FCoE, VSAN membership, vFC, FIP snooping and zoning |
@@ -197,8 +197,8 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Origination | V | V | C | V | V | V | V | V | Network mask, aggregate, summary-only, suppress and unsuppress, default originate |
 | Path selection | V | V | C | V | V | V | V | V | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | V | ? | V | V | V | V | V | Client, cluster ID, advertise additional paths, route server and next hop |
-| RPKI | ? | P | ? | P | V | V | ? | V | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | ? | V | ? | P | V | V | V | V | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| RPKI | P | P | ? | P | V | V | ? | V | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
+| BGP monitoring | P | V | ? | P | V | V | V | V | BMP targets, pre/post policy, initial dump, VRF and timestamps |
 | FlowSpec | ? | P | ? | ? | P | P | ? | P | Match components, address families, validation, actions and TCAM distribution |
 | Link state | ? | V | ? | P | V | V | ? | P | BGP-LS, topology export, traffic engineering attributes and policy |
 
@@ -253,7 +253,7 @@ A one-guest run can prove that a particular build accepted and retained a comman
 | Control-plane policing | P | P | C | P | P | P | P | P | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | P | V | C | ? | ? | ? | ? | V | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | X | P | C | - | - | - | - | P | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec policy | P | P | C | P | P | P | P | V | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | H | H | H | H | H | H | P | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | V | C | X | P | P | ? | V | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | P | C | - | ? | - | - | V | L2TP, SSL, user pools, split routing, accounting and policy |

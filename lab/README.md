@@ -6,6 +6,10 @@ Only one network OS guest may run at a time. Every local Docker runner must clai
 
 See the [Ethernet tunnel probes](../docs/ethernet-overlays.md) and [FlowSpec and BGP monitoring trials](../docs/flowspec.md) for the saved configurations, rejected commands, and reproduction steps. Run only one guest at a time.
 
+The [single-switch MLAG trial](../fixtures/captures/eos/mlag/trial-1.json) reproduced 16 configuration lines in five separate checks. See the [peer and dependency limits](../docs/ethernet-pairs.md#independent-eos-heartbeat-and-reload-behavior).
+
+[Three Catalyst AAA attempts](c8000v/README.md#aaa-endpoint-only-probe) distinguish an incomplete console test, six rejected declarations and a complete readback after explicit AAA activation on a fresh boot. The [AAA configuration checks](../docs/aaa-servers.md#reproduce-the-observations) compare host and group selections on cEOS and independent TACACS+ and RADIUS commits on VyOS. No remote login was attempted.
+
 See the [isolated VRRP runs](../docs/virtual-gateways.md) for comparable single-router checks and failure records.
 
 Recent Ethernet evidence includes [cEOS pseudowire and VPLS readback and QinQ frames](eos/qinq/README.md),

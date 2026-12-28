@@ -286,5 +286,23 @@
     "native": "snmp-server enable traps envmon fan temperature",
     "scope": "IOS global environmental notification selection",
     "verification": "Confirm the selected running-config line and verify sensor availability and receiver configuration separately."
+  },
+  {
+    "id": "ios-vss-election-chassis-1",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T.pdf#page=117",
+    "assumption": "Paired synthetic election preferences in a single VSS domain. The local member differs on the two chassis. Domain conversion, links, dual-active detection and reload are separate operations.",
+    "native": "switch virtual domain 42\n switch 1\n switch 1 priority 200\n switch 2 priority 100",
+    "scope": "Catalyst 6500 VSS Supervisor 6T lab running IOS 15.5SY",
+    "verification": "Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill."
+  },
+  {
+    "id": "ios-vss-election-chassis-2",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T.pdf#page=117",
+    "assumption": "Paired synthetic election preferences in a single VSS domain. The local member differs on the two chassis. Domain conversion, links, dual-active detection and reload are separate operations.",
+    "native": "switch virtual domain 42\n switch 2\n switch 1 priority 200\n switch 2 priority 100",
+    "scope": "Catalyst 6500 VSS Supervisor 6T lab running IOS 15.5SY",
+    "verification": "Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill."
   }
 ]

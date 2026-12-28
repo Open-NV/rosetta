@@ -59,3 +59,16 @@ distinguishes explicitly exported routes from defaults. These settings
 cannot create LISP mappings, start an IGP or validate a service VPN.
 Compare Manager preview and post-attachment state, then check permitted
 and denied prefixes at a remote site, including withdrawal and rollback.
+
+## Flow keys and transport EtherChannels
+
+The [Catalyst SD-WAN IP reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html) documents independent IPv4 and IPv6 selections from 17.8.1a. The [interface reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html) qualifies the transport EtherChannel selection for Manager CLI templates from 17.14.1a. This synthetic combination illustrates the separate scopes.
+
+```text
+port-channel load-balance-hash-algo sdwan
+sdwan
+ ip load-sharing algorithm ip-and-ports
+ ipv6 load-sharing algorithm src-ip-only
+```
+
+Each family accepts `src-ip-only`, `src-dst-ip` or `ip-and-ports`. The model preserves an explicit default and leaves an omitted family unspecified. It never substitutes a vEdge command or a global CEF algorithm. A transport selector alone does not prove there are usable members. The [examples](../fixtures/research/iosxe_sdwan.json) still need a compatible Manager preview, attached cEdge readback and flows with varied endpoints and ports. Compare member utilization before and after failure, including a single flow that should stay on one path.

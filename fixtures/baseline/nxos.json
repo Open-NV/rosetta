@@ -1282,11 +1282,105 @@
       }
     }
   },
+  "nxos-boot-both-sups": {
+    "native_sha256": "241cb43cf4f86f8ebd89a8e35675c3d130b2e89a7c1b3d1c5a8cc2de63cdec50",
+    "statements": 1,
+    "syntax_sha256": "ca996a723d137070d6c434232a5657e9af0d6dcd1f6d91cc32f235cb76ce9fe1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:nxos.lab.bin",
+              "supervisor": "both"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-boot-individual-sups": {
+    "native_sha256": "dc406118d297bb54d2b7b20b4b6286a565aac57d6846aa8242e48ae2e786cfa9",
+    "statements": 2,
+    "syntax_sha256": "1edf6b60b389329cb64cc1e0e9eafc9c43bc3d7310441e972df8b87798313e93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:nxos.lab.bin",
+              "supervisor": "sup-1"
+            },
+            {
+              "order": 2,
+              "path": "bootflash:nxos.lab.bin",
+              "supervisor": "sup-2"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
   "nxos-boot-secondary-supervisor-variable": {
     "native_sha256": "bbff28d4767c2b199041ddde9ec656b66214ed5745e633799d2ce8bd89beac36",
     "statements": 1,
     "syntax_sha256": "06150a2ff6ce70f37e8fcbe01e61cc6b00d286c783a350b643b2993da884dd4d",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:nxos.10.6.1.bin",
+              "supervisor": "sup-2"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-boot-unqualified": {
+    "native_sha256": "bbb0a89cfc1a1a6b0f1431f84ec8dac40bc503849bc1681a2bde701594e0c72c",
+    "statements": 1,
+    "syntax_sha256": "b49d9fe9e26f51842b7283e638d80fdf8feac43deb63137c37ef6953acd5a3b0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:nxos.lab.bin",
+              "supervisor": "unspecified"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-boot-variable-supervisor-one": {
+    "native_sha256": "b872464ef621a2e8c2ef90de94e105ace2210c10de1d0fe395bf77cab8a2f92d",
+    "statements": 1,
+    "syntax_sha256": "8c2b3c625a857fcc1fa4ad2d3e7c0addfb922669972af7563f0db7d6d37a4cda",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "bootflash:nxos.10.6.primary.bin",
+              "supervisor": "sup-1"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-capture-cpu-filtered-rx": {
     "native_sha256": "18024d20e5c7c9dd909f37447db8bbaa3de838dd6fba59d07e6b49d2caa34cde",
@@ -7009,6 +7103,228 @@
       }
     }
   },
+  "nxos-rip-ethernet-extranet-left": {
+    "native_sha256": "17cffe5b7b9afc87fd32f8d1c935812797ca0c9c4f76cd1d3440b1e6be696f9b",
+    "statements": 20,
+    "syntax_sha256": "17d86ea4472ee7add02f941307f76afd323380953f39668e72ecdfb4190e6340",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            },
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/31",
+                "routed": true
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "PARTNER-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "PARTNER-OUT"
+                  }
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/31",
+                  "passive": true,
+                  "route-filter-in": {
+                    "prefix-list": "RIP-LOCAL-BLOCK"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-LOCAL-BLOCK",
+              "rule": [
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-rip-ethernet-extranet-right": {
+    "native_sha256": "7c8e8805e0dcd51bf1745f84241a0bb8d94a38d23e0f8a90a7e1fd46cda399c5",
+    "statements": 20,
+    "syntax_sha256": "1cf890650ba8d711065087a479852aa5b853e92c1bac522e3041573ae0d6b162",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/30",
+                "routed": true
+              },
+              "name": "Ethernet1/30"
+            },
+            {
+              "config": {
+                "address": [
+                  "203.0.113.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet1/31",
+                "routed": true
+              },
+              "name": "Ethernet1/31"
+            }
+          ]
+        },
+        "rip": {
+          "profile": "nxos",
+          "rip-process": [
+            {
+              "family": "ipv4",
+              "id": "PARTNER",
+              "rip-interface": [
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/30",
+                  "route-filter-in": {
+                    "prefix-list": "PARTNER-IN"
+                  },
+                  "route-filter-out": {
+                    "prefix-list": "PARTNER-OUT"
+                  }
+                },
+                {
+                  "enabled": true,
+                  "name": "Ethernet1/31",
+                  "passive": true,
+                  "route-filter-in": {
+                    "prefix-list": "RIP-LOCAL-BLOCK"
+                  }
+                }
+              ],
+              "syntax": "nxos",
+              "vrf": "default"
+            }
+          ]
+        },
+        "routing-policy": {
+          "prefix-list": [
+            {
+              "family": "ipv4",
+              "name": "PARTNER-IN",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "198.51.100.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "PARTNER-OUT",
+              "rule": [
+                {
+                  "action": "permit",
+                  "prefix": "203.0.113.0/24",
+                  "sequence": 10
+                }
+              ]
+            },
+            {
+              "family": "ipv4",
+              "name": "RIP-LOCAL-BLOCK",
+              "rule": [
+                {
+                  "action": "deny",
+                  "le": 32,
+                  "prefix": "0.0.0.0/0",
+                  "sequence": 10
+                }
+              ]
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "rip"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-rip-ipv4-process": {
     "native_sha256": "2be7ec2dfa7dbe4b5d6badc4489870d4422bcbeec370e90e198ab17490824649",
     "statements": 4,
@@ -8910,11 +9226,171 @@
       }
     }
   },
+  "nxos-tacacs-feature-hosts": {
+    "native_sha256": "19c35e1b3bd1b2fd326fc7fd599e99cda3c258531c21f1793f74ab8278a8374f",
+    "statements": 3,
+    "syntax_sha256": "6c39479746f386bd9c025a8f343cffbca7b0e95ea57476e70093b6b80b7a1597",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.21",
+              "protocol": "tacacs-plus"
+            },
+            {
+              "address": "192.0.2.22",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tacacs+"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-tacacs-group-aaa": {
-    "native_sha256": "8e02124ca6b8a2166a3c3097f5f2d704d577c67406c1e482ce01957bc84adf25",
-    "statements": 5,
-    "syntax_sha256": "0bbb066e20be4b973b391c8d600870b8681a94ededcdfceaf6b2460a5c106acc",
-    "typed": null
+    "native_sha256": "6deead872d83a6074360290fdc873e20dd920915a3ec575de6557f92e1344d92",
+    "statements": 6,
+    "syntax_sha256": "b7cffdcbf60e2a4a64217399e1454753ab42b93421bc4a883920555a58183223",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.21"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus",
+              "vrf": "management"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group LAB-TAC"
+              ],
+              "name": "default",
+              "profile": "nxos"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.21",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tacacs+"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-tacacs-group-order-vrf": {
+    "native_sha256": "7624c42df0df9535fd3a3719d6ac3da1bb9195c44a3e519c482097dad9f1f8fe",
+    "statements": 7,
+    "syntax_sha256": "5dc2fc584b063c7f5a12ad80526f6aa6cf0d9c2b7c9db2409fca961dbe7e35d6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [
+            {
+              "member": [
+                "192.0.2.22",
+                "192.0.2.21"
+              ],
+              "name": "LAB-TAC",
+              "protocol": "tacacs-plus",
+              "vrf": "management"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.21",
+              "protocol": "tacacs-plus"
+            },
+            {
+              "address": "192.0.2.22",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tacacs+"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-tacacs-per-server-controls": {
+    "native_sha256": "182682bd3bb2992a5c39a0f93ad60b94c416f449b09a71a3910ac715f095f7f7",
+    "statements": 3,
+    "syntax_sha256": "33d1439c3413816cff9322cf66895f6163551ad02784d5b560b7cec9d59d3988",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "192.0.2.23",
+              "port": 5049,
+              "protocol": "tacacs-plus",
+              "timeout": 8
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tacacs+"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-tacacs-v6-endpoint": {
+    "native_sha256": "7186f6ea3b92e9434b43bfea19abc73d76fc8c7eda9aca9ffe539cb55664af30",
+    "statements": 3,
+    "syntax_sha256": "b2c212c017f607cfecbf5f352662c54350c7bfdc96437be0b38dcf5676b830d4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "group": [],
+          "server": [
+            {
+              "address": "2001:db8:71::5",
+              "port": 6049,
+              "protocol": "tacacs-plus",
+              "timeout": 4
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "tacacs+"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-telemetry-destination": {
     "native_sha256": "7847b7dc4f2da4ca6ff8ddad4d6d0c7736c3c0f21aaa531bf3b541ac17f49912",

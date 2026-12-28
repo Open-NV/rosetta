@@ -2329,5 +2329,61 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/radius/radius-configuration-guide/radius.html",
     "assumption": "Cisco IOS XE 17 Catalyst RADIUS guide named endpoints referenced by explicit `server name` group members. The group keeps authored member order. Autonomous IOS XE only. No secret, method list, or authentication use is configured.",
     "native": "radius server XE-GROUP-B\n address ipv4 198.51.100.72 auth-port 1812 acct-port 1813\n!\nradius server XE-GROUP-C\n address ipv4 198.51.100.73 auth-port 1912 acct-port 1913\n!\naaa group server radius XE-ORDERED-GROUP\n server name XE-GROUP-C\n server name XE-GROUP-B\n"
+  },
+  {
+    "id": "iosxe-named-tacacs-server-group",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=2025",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x named IPv4 endpoint using a single connection and a group reference. Check daemon support and credentials separately.",
+    "native": "tacacs server LAB-TAC1\n address ipv4 192.0.2.42\n port 49\n timeout 5\n single-connection\n!\naaa group server tacacs+ LAB-TAC\n server name LAB-TAC1\n"
+  },
+  {
+    "id": "iosxe-named-tacacs-ipv6",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/xe-3se/3650/sec-usr-aaa-xe-3se-3650-book/ip6-tacacs.html",
+    "assumption": "Autonomous XE IPv6 endpoint on a release supporting persistent TACACS+ connections. Confirm the server family, path and software release. No key or login policy is included.",
+    "native": "tacacs server LAB-V6\n address ipv6 2001:db8:71::1\n single-connection\n!\n"
+  },
+  {
+    "id": "iosxe-tacacs-dual-group-order",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr.pdf#page=2025",
+    "assumption": "Two named servers belong to two autonomous XE groups with opposite priorities. There is no line binding or key. Test actual failover independently.",
+    "native": "aaa new-model\ntacacs server WEST\n address ipv4 192.0.2.43\n port 5049\n timeout 9\n!\ntacacs server EAST\n address ipv4 192.0.2.44\n timeout 4\n!\naaa group server tacacs+ PRIMARY\n server name WEST\n server name EAST\n!\naaa group server tacacs+ SECONDARY\n server name EAST\n server name WEST\n!\naaa authentication login PARTNERS group SECONDARY local\n"
+  },
+  {
+    "id": "iosxe-ospf-max-paths-1",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9200_cg/protocol_independent_features.html",
+    "assumption": "Catalyst 9200 IOS XE 17.18 documents a routing protocol maximum-paths range of 1 through 16. The example applies that syntax to an existing OSPF process. Confirm the target platform and release limit. This does not test route installation or hashing.",
+    "native": "router ospf 1\n router-id 192.0.2.1\n maximum-paths 1\n"
+  },
+  {
+    "id": "iosxe-ospf-max-paths-2",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9200_cg/protocol_independent_features.html",
+    "assumption": "Catalyst 9200 IOS XE 17.18 documents a routing protocol maximum-paths range of 1 through 16. The example applies that syntax to an existing OSPF process. Confirm the target platform and release limit. This does not test route installation or hashing.",
+    "native": "router ospf 2\n router-id 192.0.2.2\n maximum-paths 2\n"
+  },
+  {
+    "id": "iosxe-ospf-max-paths-4",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9200_cg/protocol_independent_features.html",
+    "assumption": "Catalyst 9200 IOS XE 17.18 documents a routing protocol maximum-paths range of 1 through 16. The example applies that syntax to an existing OSPF process. Confirm the target platform and release limit. This does not test route installation or hashing.",
+    "native": "router ospf 4\n router-id 192.0.2.4\n maximum-paths 4\n"
+  },
+  {
+    "id": "iosxe-ospf-max-paths-16",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9200_cg/protocol_independent_features.html",
+    "assumption": "Catalyst 9200 IOS XE 17.18 documents a routing protocol maximum-paths range of 1 through 16. The example applies that syntax to an existing OSPF process. Confirm the target platform and release limit. This does not test route installation or hashing.",
+    "native": "router ospf 16\n router-id 192.0.2.16\n maximum-paths 16\n"
+  },
+  {
+    "id": "iosxe-asr900-install-boot-local",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-3s/asr903/17-1-1/b-ha-xe-17-1-asr900/m_installing_upgrading_software.html",
+    "assumption": "Autonomous IOS XE ASR 900 install-mode local boot path. The packages.conf file must already exist at the stated bootflash path and match the installed package set. This offline fragment sets a boot variable only and does not copy images or reload.",
+    "native": "boot system bootflash:lab/packages.conf\n"
   }
 ]

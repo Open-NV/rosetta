@@ -18,4 +18,6 @@ The Cisco ASR 9000 interface guide documents the Bundle-Ether parent/member work
 
 When a candidate contains typed Bundle-Ether parent settings and XR member references, each modeled supported Ethernet member must name a matching parent ID. The minimum threshold cannot exceed the configured maximum threshold. A member-only fragment remains usable because some documented examples scope only a single port. `parse_xr_session` owns the trailing `commit` boundary; `translate("iosxr", candidate)` emits configuration statements only and never synthesizes a commit operation.
 
+See [ICCP and mLACP](redundancy.md#ios-xr-iccp-and-mlacp) for multichassis bundle identity, LDP endpoints, port priority and switchover timers.
+
 Offline parse, render, and validation checks do not establish an operational LACP adjacency, active-link count, bundle state, traffic flow, or hardware compatibility. `check_device` therefore marks IOS XR bundle configuration for physical review.

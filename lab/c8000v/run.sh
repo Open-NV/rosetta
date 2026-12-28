@@ -27,6 +27,8 @@ Commands:
   servers  check DHCP server scope, then probe one BGP RPKI cache command
   ipsec    verify only the independently allowlisted non-secret IKEv2 proposal and policy
   ospfv3   verify isolated classic and process-scoped OSPFv3 interface configuration
+  aaa      probe isolated TACACS+/RADIUS named endpoints and ordered groups
+  aaa-enabled   repeat the same probe with aaa new-model in the disposable guest
   status   inspect only the recorded container after ownership checks
   cleanup  stop and remove only the recorded container after ownership checks
   help     print this help
@@ -168,6 +170,12 @@ start_container() {
   elif [[ "$readback_mode" == 'ospfv3' ]]; then
     rm -f "$CAPTURE_DIR/c8000v-ospfv3-status.txt"
     readback_env=(-e ROSETTA_C8000V_READBACK=ospfv3)
+  elif [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
+    rm -f "$CAPTURE_DIR/c8000v-aaa-status.txt"
+    readback_env=(-e ROSETTA_C8000V_READBACK=aaa)
+    if [[ "$readback_mode" == 'aaa-enabled' ]]; then
+      readback_env+=(-e ROSETTA_C8000V_AAA_MODEL=1)
+    fi
   elif [[ "$readback_mode" != 'scoped' ]]; then
     echo 'Unsupported C8000V readback mode.' >&2
     exit 2
@@ -273,6 +281,16 @@ PY
       return 1
     fi
   fi
+  if [[ "$readback_mode" == 'aaa' || "$readback_mode" == 'aaa-enabled' ]]; then
+    local aaa_status_path="$CAPTURE_DIR/c8000v-aaa-status.txt"
+    if docker cp "$OWNED_CID:/captures/c8000v-aaa-status.txt" "$aaa_status_path" >/dev/null 2>&1; then
+      chmod 600 "$aaa_status_path"
+      PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_aaa.py" --status "$aaa_status_path" || return 1
+    elif [[ "$start_status" == 0 ]]; then
+      echo 'Missing independent AAA endpoint result status.' >&2
+      return 1
+    fi
+  fi
   if [[ "$start_status" != 0 ]]; then
     if [[ "$readback_mode" == 'servers' ]]; then
       local server_base="$CAPTURE_DIR/c8000v-servers-dhcp-baseline.txt"
@@ -320,6 +338,11 @@ PY
   local capture_file="$CAPTURE_DIR/c8000v-readback-verified.txt"
   docker cp "$OWNED_CID:/captures/c8000v-readback-verified.txt" "$capture_file" >/dev/null
   chmod 600 "$capture_file"
+  if [[ "$readback_mode" == 'aaa-enabled' ]]; then
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_aaa.py" --model "$capture_file" || return 1
+  elif [[ "$readback_mode" == 'aaa' ]]; then
+    PYTHONPATH="$SCRIPT_DIR/../.." python3 "$SCRIPT_DIR/replay_aaa.py" "$capture_file" || return 1
+  fi
   if [[ "$readback_mode" == 'fabric' ]]; then
     local checkpoint_file="$CAPTURE_DIR/c8000v-fabric-bgp-checkpoint.txt"
     docker cp "$OWNED_CID:/captures/c8000v-fabric-bgp-checkpoint.txt" "$checkpoint_file" >/dev/null
@@ -349,6 +372,8 @@ case "$command_name" in
   servers) start_container servers ;;
   ipsec) start_container ipsec ;;
   ospfv3) start_container ospfv3 ;;
+  aaa) start_container aaa ;;
+  aaa-enabled) start_container aaa-enabled ;;
   status)
     need_cmd docker
     if [[ ! -s "$CONTAINER_PATH" ]]; then

@@ -209,10 +209,21 @@ def parse_statement(state, stmt):
             return True
         return app_visibility(state, parents, line) or prefix_object(state, parents, line)
     if not parents:
+        if line == "port-channel load-balance-hash-algo sdwan":
+            set_once(state, "port-channel-hash", "sdwan")
+            return True
         return line == "sdwan"
+    if top != "sdwan":
+        return False
     if multicast_option(state, parents, line):
         return True
     if parents == ("sdwan",):
+        if m := re.fullmatch(
+            r"(ip|ipv6) load-sharing algorithm (ip-and-ports|src-dst-ip|src-ip-only)", line
+        ):
+            key = "ipv4-algorithm" if m[1] == "ip" else "ipv6-algorithm"
+            set_once(state, key, m[2])
+            return True
         if line == "omp":
             state.setdefault("omp", {})
             return True
@@ -285,6 +296,9 @@ def data(state, *, flow_visibility=False):
     wan = {
         key: list(state[key].values()) for key in ("bfd-color", "endpoint-tracker") if key in state
     }
+    for key in ("port-channel-hash", "ipv4-algorithm", "ipv6-algorithm"):
+        if key in state:
+            wan[key] = state[key]
     if state.get("policy-seen") and not (
         flow_visibility or "prefix-object" in state or "app-visibility" in state
     ):
@@ -430,9 +444,17 @@ def lines(wan, *, flow_commands=()):
         result.append("!")
         if row.get("tracked"):
             result.append(f"track {row['name']} endpoint-tracker")
-    if not any(key in wan for key in ("transport", "omp", "multicast-vpn")):
+    if "port-channel-hash" in wan:
+        result.append("port-channel load-balance-hash-algo sdwan")
+    if not any(
+        key in wan
+        for key in ("transport", "omp", "multicast-vpn", "ipv4-algorithm", "ipv6-algorithm")
+    ):
         return result
     result.append("sdwan")
+    for family, key in (("ip", "ipv4-algorithm"), ("ipv6", "ipv6-algorithm")):
+        if key in wan:
+            result.append(f" {family} load-sharing algorithm {wan[key]}")
     if vpns := wan.get("multicast-vpn"):
         # IOS XE documentation presents the address-family mode both ways.
         # Retain the documented CLI-template form for MSDP-only VPNs.

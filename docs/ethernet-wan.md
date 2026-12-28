@@ -47,9 +47,20 @@ rosetta check-extranet fixtures/devices/extranet/agreement.json \
   fixtures/devices/extranet/ios.cfg fixtures/devices/extranet/iosxe.cfg
 ```
 
-The command compares two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff. Supported profiles are classic IOS, autonomous IOS XE, IOS XR and VyOS. The examples below show the tested pairings. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, explicit RIPv2 send and receive version 2 on the handoff, and policy that permits exactly the agreed routes.
+The command compares two isolated, default-VRF IPv4 fragments on an untagged or single-tagged Ethernet handoff. The [peer matrix](../tests/opennv/test_extranet_peer_matrix.py) exercises all 25 ordered untagged combinations of IOS, autonomous IOS XE, IOS XR, NX-OS and VyOS. It also exercises 16 ordered combinations with a single VLAN tag on the four profiles other than NX-OS. Each Cisco side needs one explicitly enabled /30 or /31 handoff and one enabled Ethernet interface per declared connected export. VyOS uses one IPv4 address per routed port. A tagged handoff needs an addressless physical parent and a matching `ethN.VID` VIF. Absence of `disable` means the configured default. Operational state remains untested. The paired sides must use the same transit subnet with distinct valid addresses. The checker requires disjoint declared export and transit networks, RIPv2 transmission and reception on the handoff (explicit on profiles supporting version selection), and policy that permits exactly the agreed routes.
 
 For IOS and autonomous XE, classic `router rip` network selectors must cover the declared exports and transit network, `no auto-summary` is required, and `passive-interface default` must have exactly one handoff exception. For VyOS, network entries must exactly match all configured connected IPv4 networks and the transit network. Non-handoff interfaces must be passive; the handoff must have explicit per-interface filter bindings. Each VyOS handoff prefix list must contain the exact agreed permits followed by a final `0.0.0.0/0 le 32` deny. The explicit deny is required by this comparison, even though prefix-list default behavior is also deny. VyOS must set all three timers explicitly within the documented range of 5 to 2147483647 seconds.
+
+### NX-OS partner policies
+
+The [Nexus example](examples/extranet-nxos/) uses a named IPv4 unicast instance with `feature rip`, routed Ethernet ports and explicit `no shutdown`. The active handoff needs separate inbound and outbound prefix lists containing exactly the two partners’ agreed permit sets. Each local export must be connected on a passive RIP port with an explicit deny-all inbound list. The comparison rejects route maps, additional processes, extra policy and tagged NX-OS handoffs. The general device check still requires filter review.
+
+```sh
+rosetta check-extranet docs/examples/extranet-nxos/agreement.json \
+  docs/examples/extranet-nxos/left.cfg docs/examples/extranet-nxos/right.cfg
+```
+
+[NX-OS 10.7 RIP](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-rip-93x.html) excludes RIPv1. Check the exact release and platform. For example, Cisco lists support on N9324C-SE1U starting with 10.6(2)F. There is no version command in this example. The offline check assumes the default 30-second update and 180-second timeout. No Nexus guest has exchanged routes with this configuration.
 
 ### Peer timers
 

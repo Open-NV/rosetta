@@ -1965,5 +1965,75 @@
     "source": "https://www.arista.com/en/um-eos/eos-routing-information-protocol-rip",
     "assumption": "Keep process and interface bindings independent, even for equivalent prefix permits. Use distinct prefixes for a live precedence test. The maps must exist before activating RIP.",
     "native": "interface Ethernet1\n   no switchport\n   ip address 192.0.2.1/30\n   shutdown\n!\nip prefix-list EOS-RIP-G-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-G-IN permit 10\n   match ip address prefix-list EOS-RIP-G-IN\n!\nip prefix-list EOS-RIP-G-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-G-OUT permit 10\n   match ip address prefix-list EOS-RIP-G-OUT\n!\nip prefix-list EOS-RIP-I-IN seq 10 permit 198.51.100.0/24\nroute-map EOS-RIP-I-IN permit 10\n   match ip address prefix-list EOS-RIP-I-IN\n!\nip prefix-list EOS-RIP-I-OUT seq 10 permit 203.0.113.0/24\nroute-map EOS-RIP-I-OUT permit 10\n   match ip address prefix-list EOS-RIP-I-OUT\n!\nrouter rip\n   network 192.0.2.0/30\n   distribute-list in route-map EOS-RIP-G-IN\n   distribute-list out route-map EOS-RIP-G-OUT\n   distribute-list in route-map EOS-RIP-I-IN Ethernet1\n   distribute-list out route-map EOS-RIP-I-OUT Ethernet1\n"
+  },
+  {
+    "id": "eos-tacacs-host-controls",
+    "feature": "tacacs",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "Specify per-host timeout and a non-default port. Hosts are independent and lack shared keys.",
+    "native": "tacacs-server host 192.0.2.51 port 5049 timeout 8\ntacacs-server host 192.0.2.52 timeout 12\n"
+  },
+  {
+    "id": "eos-tacacs-group-order-vrf",
+    "feature": "tacacs",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "Declare hosts and reference them in reverse order with matching management VRF and TCP port. Verify the VRF exists and is reachable separately. No credentials are supplied.",
+    "native": "tacacs-server host 192.0.2.51 vrf management port 5049 timeout 8\ntacacs-server host 192.0.2.52 vrf management timeout 12\naaa group server tacacs+ LAB-TAC\n server 192.0.2.52 vrf management\n server 192.0.2.51 vrf management port 5049\n"
+  },
+  {
+    "id": "eos-aaa-tacacs-order",
+    "feature": "tacacs",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "Verify all addresses and ports after adding the group. Preserve member order without changing login policy. The cEOSarm 4.35.8M scoping test is recorded separately in the capture directory.",
+    "native": "tacacs-server host 192.0.2.51 timeout 8\ntacacs-server host 192.0.2.52 single-connection port 5049 timeout 12\ntacacs-server host 192.0.2.51 port 6049 timeout 11\naaa group server tacacs+ LAB-TAC\n   server 192.0.2.52 port 5049\n   server 192.0.2.51\n   server 192.0.2.51 port 6049\n"
+  },
+  {
+    "id": "eos-aaa-radius-order",
+    "feature": "radius",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "Verify port pairs and ordered RADIUS group membership without a login or accounting policy. The cEOSarm 4.35.8M scoping test is recorded separately in the capture directory.",
+    "native": "radius-server host 192.0.2.61\nradius-server host 192.0.2.62 auth-port 2812 acct-port 2813\naaa group server radius LAB-RAD\n   server 192.0.2.62 auth-port 2812 acct-port 2813\n   server 192.0.2.61\n"
+  },
+  {
+    "id": "eos-radius-dual-vrf-identity",
+    "feature": "radius",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "One address appears in two VRFs. Match both port pairs to the declared hosts and retain the preferred path. Routing and server credentials remain external.",
+    "native": "radius-server host 192.0.2.62 vrf BLUE auth-port 2812 acct-port 2813\nradius-server host 192.0.2.62 vrf RED auth-port 2812 acct-port 2813\naaa group server radius LAB-RAD\n   server 192.0.2.62 vrf RED auth-port 2812 acct-port 2813\n   server 192.0.2.62 vrf BLUE auth-port 2812 acct-port 2813\n"
+  },
+  {
+    "id": "eos-radius-two-port-pairs",
+    "feature": "radius",
+    "source": "https://www.arista.com/en/um-eos/eos-user-security",
+    "assumption": "Distinct RADIUS services on one address. Verify port pairs and ordered group references without directing any authentication requests.",
+    "native": "radius-server host 192.0.2.63\nradius-server host 192.0.2.63 auth-port 2812 acct-port 2813\naaa group server radius PAIRS\n   server 192.0.2.63 auth-port 2812 acct-port 2813\n   server 192.0.2.63\n"
+  },
+  {
+    "id": "eos-boot-system-usb",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Select a synthetic image path on USB device usb1. The file must already exist on supported hardware before a later boot can use it.",
+    "native": "boot system usb1:LAB-EOS.swi\n"
+  },
+  {
+    "id": "eos-boot-system-file",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Select a synthetic local switch-directory image path. This declarative selector does not perform file operations.",
+    "native": "boot system file:/tmp/LAB-EOS.swi\n"
+  },
+  {
+    "id": "eos-boot-console-speed",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Set a documented boot console baud rate using global configuration syntax. Attached terminal settings must match to communicate at boot.",
+    "native": "boot console speed 57600\n"
+  },
+  {
+    "id": "eos-boot-local-swi-and-console",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.arista.com/en/um-eos/eos-switch-booting-commands",
+    "assumption": "Synthetic local image selector with a separate terminal speed. Review the verified image, boot loader, recovery console and next-boot behavior before any change.",
+    "native": "boot system flash:/lab/EDGE.swi\nboot console speed 115200\n"
   }
 ]

@@ -815,7 +815,7 @@
     "id": "iosxr-radius-server-group",
     "feature": "radius",
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html",
-    "assumption": "IOS XR RADIUS server-group skeleton using TEST-NET addressing and no key material. Configure transport security and a real approved server separately.",
+    "assumption": "The global host and group-private definition share an address and UDP ports. Timeout and retransmits are explicit only on the global host. Keep them separate and verify inheritance on the target release. Keys are omitted.",
     "native": "radius-server host 192.0.2.20 auth-port 1812 acct-port 1813 timeout 3 retransmit 2\naaa group server radius LAB-RADIUS\n server-private 192.0.2.20 auth-port 1812 acct-port 1813"
   },
   {
@@ -2462,5 +2462,411 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/b-ncs5500-routing-cli-reference/m-rip-commands-fretta.html",
     "assumption": "A passive link can still receive updates. Require explicit drop policies on both directions of this local Ethernet port. Test import suppression on a peer before use.",
     "native": "interface TenGigE0/0/0/2\n ipv4 address 203.0.113.1 255.255.255.0\n no shutdown\n!\nroute-policy BLOCK\n drop\nend-policy\nrouter rip\n interface TenGigE0/0/0/2\n  passive-interface\n  route-policy BLOCK in\n  route-policy BLOCK out\n"
+  },
+  {
+    "id": "iosxr-radius-shared-global-two-groups",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/system-security/configuration/guide/b-system-security-cg-asr9000-24xx/configuring-aaa-services.html",
+    "assumption": "ASR 9000 XR 24.x. Both groups refer to the same explicit global port pair. Credentials, login policy and service state are external.",
+    "native": "radius-server host 192.0.2.70 auth-port 1812 acct-port 1813\naaa group server radius BRANCH\n server 192.0.2.70 auth-port 1812 acct-port 1813\n!\naaa group server radius DC\n server 192.0.2.70 auth-port 1812 acct-port 1813\n!\n"
+  },
+  {
+    "id": "iosxr-radius-same-ip-two-global-pairs",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/system-security/configuration/guide/b-system-security-cg-asr9000-711x/configuring-aaa-services.html",
+    "assumption": "ASR 9000 XR 7.11 allows different UDP port pairs for one address. Explicit references select services in reverse declaration order. Check group limits and the peer before use.",
+    "native": "radius-server host 192.0.2.71 auth-port 1812 acct-port 1813\nradius-server host 192.0.2.71 auth-port 2812 acct-port 2813\naaa group server radius RAD-TWO\n server 192.0.2.71 auth-port 2812 acct-port 2813\n server 192.0.2.71 auth-port 1812 acct-port 1813\n!\n"
+  },
+  {
+    "id": "iosxr-radius-private-vrf-overlap",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/system-security/configuration/guide/b-system-security-cg-asr9000-24xx/configuring-aaa-services.html",
+    "assumption": "Two ASR 9000 groups use the same private IPv4 address in different VRFs. Both VRFs, their routing and all keys are external. No global host is implied.",
+    "native": "aaa group server radius RED\n server-private 192.0.2.73 auth-port 1812 acct-port 1813 timeout 7 retransmit 2\n vrf RED\n!\naaa group server radius BLUE\n server-private 192.0.2.73 auth-port 2812 acct-port 2813 timeout 5 retransmit 3\n vrf BLUE\n!\n"
+  },
+  {
+    "id": "iosxr-radius-private-v6-and-v4",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/24xx/system-security/configuration/guide/b-system-security-cg-asr9000-24xx/configuring-aaa-services.html",
+    "assumption": "Ordered IPv6 and IPv4 private servers on an ASR 9000 release supporting both families. The omitted per-server properties may inherit global settings. Review the group and VRF together.",
+    "native": "aaa group server radius MGMT\n server-private 2001:db8:71::a timeout 6\n server-private 192.0.2.74 retransmit 3\n vrf MGMT\n!\n"
+  },
+  {
+    "id": "iosxr-radius-accounting-disabled",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_01.html",
+    "assumption": "ASR 9000 RADIUS private server with the accounting port explicitly disabled using zero. Authentication remains configured. No credentials or live accounting test are supplied.",
+    "native": "aaa group server radius AUTH\n server-private 192.0.2.75 auth-port 1812 acct-port 0\n!\n"
+  },
+  {
+    "id": "iosxr-radius-authentication-disabled",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_01.html",
+    "assumption": "ASR 9000 private server with the authentication port explicitly disabled. An accounting-only endpoint does not establish a login policy.",
+    "native": "aaa group server radius ACCOUNT\n server-private 192.0.2.76 auth-port 0 acct-port 1813\n!\n"
+  },
+  {
+    "id": "iosxr-radius-private-and-global-order",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_01.html",
+    "assumption": "Private and global members of the same group have independent attributes. The group starts with the private member. Per-server values remain explicit only where configured.",
+    "native": "radius-server host 192.0.2.77 auth-port 1812 acct-port 1813 timeout 5\naaa group server radius MIX\n server-private 192.0.2.78 auth-port 2812 acct-port 2813 timeout 8 retransmit 2\n server 192.0.2.77 auth-port 1812 acct-port 1813\n!\n"
+  },
+  {
+    "id": "iosxr-radius-global-default-ports",
+    "feature": "radius",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/security/command/reference/b-system-security-cr-asr9k/b-system-security-cr-71x-asr9k_chapter_01.html",
+    "assumption": "The ASR 9000 command reference documents implicit authentication and accounting ports 1645 and 1646. Only the reference spells out the pair. Confirm defaults on the target release.",
+    "native": "radius-server host 192.0.2.79\naaa group server radius MATCH\n server 192.0.2.79 auth-port 1645 acct-port 1646\n!\n"
+  },
+  {
+    "id": "iosxr-iccp-group-neighbor",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Cisco ASR 9000 IOS XR 26.1.x through 26.4.x ICCP global group with one peer. 192.0.2.2 is an RFC 5737 documentation address used as the peer LDP router ID. LDP reachability and reciprocal peer configuration are external prerequisites.",
+    "native": "redundancy iccp group 10\n member neighbor 192.0.2.2\n"
+  },
+  {
+    "id": "iosxr-iccp-isolation-recovery-delay",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Optional ICCP core-isolation recovery delay in seconds. Cisco documents a 180 second default and gives no legal numeric range in the cited reference. This example uses the documented guide value of 30 seconds.",
+    "native": "redundancy iccp group 10\n isolation recovery-delay 30\n"
+  },
+  {
+    "id": "iosxr-mlacp-system-mac",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "The non-zero locally administered unicast system MAC is the LACP system identifier for group 10. Configure the same value on both POAs. 02:00:00:00:00:10 is synthetic.",
+    "native": "redundancy iccp group 10\n mlacp system mac 0200.0000.0010\n"
+  },
+  {
+    "id": "iosxr-mlacp-system-priority-node",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Set an example system priority and unique node ID. The peer must use a different node ID from the documented 0 through 7 range. Lower system-priority numbers are higher priority. The cited command reference gives no system-priority numeric range.",
+    "native": "redundancy iccp group 10\n mlacp system priority 10\n mlacp node 1\n"
+  },
+  {
+    "id": "iosxr-mlacp-bundle-binding",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Bundle-Ether 10 references ICCP group 10. The synthetic unicast locally administered bundle MAC should match on both POAs. It is distinct from the ICCP group system MAC. Port priority 10 is within the documented 1 through 65535 range.",
+    "native": "interface Bundle-Ether10\n mac-address 0200.0000.0011\n mlacp iccp-group 10\n mlacp port-priority 10\n"
+  },
+  {
+    "id": "iosxr-mlacp-bundle-timers",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Bundle wait-while 100 ms is within the documented 0 through 2000 ms range. Cisco recommends flap suppression exceed wait-while on the local POA and DHD. The guide example uses 300 ms and the cited command reference does not state its allowed range.",
+    "native": "interface Bundle-Ether10\n bundle wait-while 100\n lacp switchover suppress-flaps 300\n"
+  },
+  {
+    "id": "iosxr-ethernet-bundle-member-active",
+    "feature": "interfaces-bundle",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Ethernet-only ASR 9000 member example. TenGigE0/0/0/0 is synthetic interface naming and must be replaced with a supported compatible local Ethernet port. Bundle ID 10 matches Bundle-Ether10 and active mode runs LACP.",
+    "native": "interface TenGigE0/0/0/0\n bundle id 10 mode active\n"
+  },
+  {
+    "id": "iosxr-iccp-backbone-ethernet-monitor",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Optional Ethernet core-isolation monitor under an ICCP group. The guide allows multiple backbone interfaces and uses their operational state for isolation detection. The port is a synthetic platform-dependent example.",
+    "native": "redundancy iccp group 10\n backbone interface TenGigE0/0/0/1\n"
+  },
+  {
+    "id": "iosxr-bgp-nsr-disabled",
+    "feature": "routing-bgp-redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp.html",
+    "assumption": "Explicit BGP NSR disable and independently configured BGP graceful restart on ASR 9000 IOS XR 26.x. The peer restart negotiation and standby synchronization state require independent checks.",
+    "native": "router bgp 64512\n bgp graceful-restart\n nsr disable\n"
+  },
+  {
+    "id": "iosxr-bgp-nsr-enabled-explicit",
+    "feature": "routing-bgp-redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp.html",
+    "assumption": "`no nsr disable` is the documented inverse form in BGP global configuration mode. BGP NSR is enabled by default from IOS XR 5.2.3, so this command explicitly restores the default state after a prior disable.",
+    "native": "router bgp 64512\n no nsr disable\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-hsrp-physical-a",
+    "feature": "iosxr-hsrp-ethernet-physical-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 physical Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface GigabitEthernet0/0/0/0\n no shutdown\n description SYNTHETIC-HSRP-PHYSICAL-a-LAN\n ipv4 address 192.0.2.2/24\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-HSRP-PHYSICAL-a-WAN\n ipv4 address 198.51.100.2/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter hsrp\n interface GigabitEthernet0/0/0/0\n  address-family ipv4\n   hsrp 20 version 2\n    address 192.0.2.1\n    priority 130\n    preempt delay 30\n    track GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-hsrp-physical-b",
+    "feature": "iosxr-hsrp-ethernet-physical-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 physical Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface GigabitEthernet0/0/0/0\n no shutdown\n description SYNTHETIC-HSRP-PHYSICAL-b-LAN\n ipv4 address 192.0.2.3/24\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-HSRP-PHYSICAL-b-WAN\n ipv4 address 198.51.100.3/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter hsrp\n interface GigabitEthernet0/0/0/0\n  address-family ipv4\n   hsrp 20 version 2\n    address 192.0.2.1\n    priority 110\n    preempt delay 30\n    track GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-hsrp-bundle-a",
+    "feature": "iosxr-hsrp-ethernet-bundle-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface Bundle-Ether10\n no shutdown\n description SYNTHETIC-HSRP-BUNDLE-a-LAN\n ipv4 address 192.0.2.2/24\ninterface TenGigE0/0/0/0\n no shutdown\n bundle id 10 mode active\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-HSRP-BUNDLE-a-WAN\n ipv4 address 198.51.100.2/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter hsrp\n interface Bundle-Ether10\n  address-family ipv4\n   hsrp 20 version 2\n    address 192.0.2.1\n    priority 130\n    preempt delay 30\n    track GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-hsrp-bundle-b",
+    "feature": "iosxr-hsrp-ethernet-bundle-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-hsrp-overview/hsrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface Bundle-Ether10\n no shutdown\n description SYNTHETIC-HSRP-BUNDLE-b-LAN\n ipv4 address 192.0.2.3/24\ninterface TenGigE0/0/0/0\n no shutdown\n bundle id 10 mode active\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-HSRP-BUNDLE-b-WAN\n ipv4 address 198.51.100.3/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter hsrp\n interface Bundle-Ether10\n  address-family ipv4\n   hsrp 20 version 2\n    address 192.0.2.1\n    priority 110\n    preempt delay 30\n    track GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-vrrp-physical-a",
+    "feature": "iosxr-vrrp-ethernet-physical-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-vrrp-overview/vrrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 physical Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface GigabitEthernet0/0/0/0\n no shutdown\n description SYNTHETIC-VRRP-PHYSICAL-a-LAN\n ipv4 address 192.0.2.2/24\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-VRRP-PHYSICAL-a-WAN\n ipv4 address 198.51.100.2/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter vrrp\n interface GigabitEthernet0/0/0/0\n  address-family ipv4 vrrp 20 version 3\n   address 192.0.2.1\n   priority 130\n   preempt delay 30\n   track interface GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-vrrp-physical-b",
+    "feature": "iosxr-vrrp-ethernet-physical-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-vrrp-overview/vrrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 physical Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface GigabitEthernet0/0/0/0\n no shutdown\n description SYNTHETIC-VRRP-PHYSICAL-b-LAN\n ipv4 address 192.0.2.3/24\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-VRRP-PHYSICAL-b-WAN\n ipv4 address 198.51.100.3/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter vrrp\n interface GigabitEthernet0/0/0/0\n  address-family ipv4 vrrp 20 version 3\n   address 192.0.2.1\n   priority 110\n   preempt delay 30\n   track interface GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-vrrp-bundle-a",
+    "feature": "iosxr-vrrp-ethernet-bundle-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-vrrp-overview/vrrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface Bundle-Ether10\n no shutdown\n description SYNTHETIC-VRRP-BUNDLE-a-LAN\n ipv4 address 192.0.2.2/24\ninterface TenGigE0/0/0/0\n no shutdown\n bundle id 10 mode active\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-VRRP-BUNDLE-a-WAN\n ipv4 address 198.51.100.2/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter vrrp\n interface Bundle-Ether10\n  address-family ipv4 vrrp 20 version 3\n   address 192.0.2.1\n   priority 130\n   preempt delay 30\n   track interface GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-gw-candidate-vrrp-bundle-b",
+    "feature": "iosxr-vrrp-ethernet-bundle-peer-candidate",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/implement-vrrp-overview/vrrp-over-physical-and-bundle-interfaces.html",
+    "assumption": "Cisco 8000 IOS XR candidate modeled on the official physical or bundle interface feature guide. Synthetic IPv4 Ethernet only, group 20, a distinct tracked Ethernet uplink with an explicit priority decrement, and an IPv4 static route are included. This is one peer of a pair. The matching peer uses the same VIP and group with a distinct interface and complementary priority. No transaction boundary is included. Exact ASIC, chassis, release, scale, uplink reachability and peer compatibility require device review.",
+    "native": "interface Bundle-Ether10\n no shutdown\n description SYNTHETIC-VRRP-BUNDLE-b-LAN\n ipv4 address 192.0.2.3/24\ninterface TenGigE0/0/0/0\n no shutdown\n bundle id 10 mode active\ninterface GigabitEthernet0/0/0/1\n no shutdown\n description SYNTHETIC-VRRP-BUNDLE-b-WAN\n ipv4 address 198.51.100.3/29\nrouter static\n address-family ipv4 unicast\n  203.0.113.0/24 198.51.100.1\nrouter vrrp\n interface Bundle-Ether10\n  address-family ipv4 vrrp 20 version 3\n   address 192.0.2.1\n   priority 110\n   preempt delay 30\n   track interface GigabitEthernet0/0/0/1 30\n"
+  },
+  {
+    "id": "iosxr-span-file-receive-linear",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "Cisco 8000 Ethernet SPAN to file. Synthetic session only. Confirm direction, buffer capacity, capture authorization and retention for the specific line card. A linear buffer stops when full. Changing buffer parameters can clear existing data.",
+    "native": "monitor-session LAB-RECEIVE-LINEAR ethernet\n destination file size 1000 buffer-type linear\n!\ninterface HundredGigE0/0/0/5\n monitor-session LAB-RECEIVE-LINEAR ethernet direction rx-only\n!\n"
+  },
+  {
+    "id": "iosxr-span-file-transit-tx",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "Cisco 8000 Ethernet SPAN to file. Synthetic session only. Confirm direction, buffer capacity, capture authorization and retention for the specific line card. Transmit capture depends on the platform and release, with transit traffic only. Verify the 7.5.3 or later feature table.",
+    "native": "monitor-session LAB-TRANSIT-TX ethernet\n destination file size 100\n!\ninterface HundredGigE0/0/0/5\n monitor-session LAB-TRANSIT-TX ethernet direction tx-only\n!\n"
+  },
+  {
+    "id": "iosxr-span-file-explicit-circular",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "Cisco 8000 Ethernet SPAN to file. Synthetic session only. Confirm direction, buffer capacity, capture authorization and retention for the specific line card. Transmit capture depends on the platform and release, with transit traffic only. Verify the 7.5.3 or later feature table.",
+    "native": "monitor-session LAB-EXPLICIT-CIRCULAR ethernet\n destination file size 1 buffer-type circular\n!\ninterface HundredGigE0/0/0/5\n monitor-session LAB-EXPLICIT-CIRCULAR ethernet direction both\n!\n"
+  },
+  {
+    "id": "iosxr-span-file-two-interfaces",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "Cisco 8000 Ethernet SPAN to file. Synthetic session only. Confirm direction, buffer capacity, capture authorization and retention for the specific line card. A linear buffer stops when full. Changing buffer parameters can clear existing data.",
+    "native": "monitor-session LAB-TWO-INTERFACES ethernet\n destination file size 256 buffer-type linear\n!\ninterface HundredGigE0/0/0/5\n monitor-session LAB-TWO-INTERFACES ethernet direction rx-only\n!\ninterface HundredGigE0/0/0/6\n monitor-session LAB-TWO-INTERFACES ethernet direction rx-only\n!\n"
+  },
+  {
+    "id": "iosxr-span-file-mixed-directions",
+    "feature": "packet-capture",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/traffic-mirroring/b-traffic-mirroring-configuration-guide-cisco8k/span-to-file-overview/span-to-file-8k.html",
+    "assumption": "Cisco 8000 Ethernet SPAN to file. Synthetic session only. Confirm direction, buffer capacity, capture authorization and retention for the specific line card. Transmit capture depends on the platform and release, with transit traffic only. Verify the 7.5.3 or later feature table.",
+    "native": "monitor-session LAB-MIXED-DIRECTIONS ethernet\n destination file size 200\n!\ninterface HundredGigE0/0/0/5\n monitor-session LAB-MIXED-DIRECTIONS ethernet direction rx-only\n!\ninterface HundredGigE0/0/0/6\n monitor-session LAB-MIXED-DIRECTIONS ethernet direction tx-only\n!\n"
+  },
+  {
+    "id": "iosxr-grpc-certificate-port-zero",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html",
+    "assumption": "NCS 5500 IOS XR 7.11.x global gRPC server. Provision certificates and AAA authorization separately, restrict management access and verify the active listener and identity mapping. Cisco uses port 0 in its example. Effective port and listener behavior are unverified.",
+    "native": "grpc\n port 0\n tls-mutual\n certificate-authentication\n"
+  },
+  {
+    "id": "iosxr-grpc-certificate-dedicated-port",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html",
+    "assumption": "NCS 5500 IOS XR 7.11.x global gRPC server. Provision certificates and AAA authorization separately, restrict management access and verify the active listener and identity mapping. Port 57400 is a local example, not an inferred default.",
+    "native": "grpc\n port 57400\n tls-mutual\n certificate-authentication\n"
+  },
+  {
+    "id": "iosxr-grpc-explicit-version-control",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html",
+    "assumption": "NCS 5500 IOS XR 7.11.x global gRPC server. Provision certificates and AAA authorization separately, restrict management access and verify the active listener and identity mapping. Port 57400 is a local example, not an inferred default.",
+    "native": "grpc\n port 57400\n tlsv1-disable\n tls-mutual\n"
+  },
+  {
+    "id": "iosxr-grpc-mutual-dedicated-port",
+    "feature": "vendor-apis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/use-grpc-protocol-to-define-network-operations-with-data-models.html",
+    "assumption": "NCS 5500 IOS XR 7.11.x global gRPC server. Provision certificates and AAA authorization separately, restrict management access and verify the active listener and identity mapping. Port 57400 is a local example, not an inferred default.",
+    "native": "grpc\n port 57400\n tls-mutual\n"
+  },
+  {
+    "id": "iosxr-pure-isis-ipv4-l2-ptp",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95",
+    "assumption": "Cisco 8000 IOS XR 25.x style. One IPv4 Ethernet link is active in level 2 only with explicit point-to-point network type and metric. Peer addressing, NET uniqueness across the area, and hardware/release support remain topology dependencies.",
+    "native": "interface GigabitEthernet0/0/0/0\n description SYNTHETIC-ISIS-L2\n ipv4 address 192.0.2.1/30\n no shutdown\nrouter isis LAB-CORE\n net 49.0001.0000.0000.0010.00\n address-family ipv4 unicast\n interface GigabitEthernet0/0/0/0\n  circuit-type level-2-only\n  point-to-point\n  address-family ipv4 unicast\n   metric 20\n"
+  },
+  {
+    "id": "iosxr-pure-isis-dual-stack-bundle",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95",
+    "assumption": "Cisco 8000 IOS XR 25.x style. One addressed Bundle-Ether link and an Ethernet member carry IPv4 and IPv6 in the same IS-IS instance. No interface metric is set because the current typed profile permits a single metric leaf per interface, not separate per-family metrics. Single-topology, adjacency, member compatibility, and line-card support need confirmation on the target.",
+    "native": "interface Bundle-Ether50\n description SYNTHETIC-ISIS-DUAL-STACK\n ipv4 address 198.51.100.1/30\n ipv6 address 2001:db8:50::1/64\n no shutdown\ninterface TenGigE0/0/0/5\n bundle id 50 mode active\n no shutdown\nrouter isis LAB-DUAL\n net 49.0001.0000.0000.0050.00\n address-family ipv4 unicast\n address-family ipv6 unicast\n interface Bundle-Ether50\n  point-to-point\n  address-family ipv4 unicast\n  address-family ipv6 unicast\n"
+  },
+  {
+    "id": "iosxr-pure-isis-ipv6-level12",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95",
+    "assumption": "Cisco IOS XR IPv6 unicast IS-IS candidate on an Ethernet point-to-point link. The current typed profile requires a global IPv4 IS-IS family even for this IPv6-focused case, so both global families and an IPv6 interface family are represented. NET, area design, IPv6 peer and matching topology must be supplied by the deployment.",
+    "native": "interface TenGigE0/0/0/1\n description SYNTHETIC-ISIS-IPV6\n ipv4 address 192.0.2.41/30\n ipv6 address 2001:db8:11::1/64\n no shutdown\nrouter isis LAB-V6\n net 49.0011.0000.0000.0011.00\n address-family ipv4 unicast\n address-family ipv6 unicast\n interface TenGigE0/0/0/1\n  circuit-type level-1-2\n  point-to-point\n  address-family ipv6 unicast\n   metric 50 level 2\n"
+  },
+  {
+    "id": "iosxr-pure-isis-two-ethernet-links",
+    "feature": "routing-isis",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95",
+    "assumption": "Cisco IOS XR two-link IPv4 IS-IS candidate with per-link level and metric settings. Link peers, NET uniqueness, area and supported interface hardware are external dependencies.",
+    "native": "interface GigabitEthernet0/0/0/2\n description SYNTHETIC-ISIS-AREA-LINK\n ipv4 address 192.0.2.9/30\n no shutdown\ninterface GigabitEthernet0/0/0/3\n description SYNTHETIC-ISIS-BACKBONE-LINK\n ipv4 address 192.0.2.13/30\n no shutdown\nrouter isis LAB-TRANSIT\n net 49.0002.0000.0000.0020.00\n address-family ipv4 unicast\n interface GigabitEthernet0/0/0/2\n  circuit-type level-1-2\n  address-family ipv4 unicast\n   metric 40\n interface GigabitEthernet0/0/0/3\n  circuit-type level-2-only\n  point-to-point\n  address-family ipv4 unicast\n   metric 10\n"
+  },
+  {
+    "id": "iosxr-pure-bgp-af-ipv4-ebgp",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-enabling-and-setting-up-bgp/t-enable-bgp-routing.html",
+    "assumption": "Cisco IOS XR hierarchical eBGP IPv4 unicast example. The synthetic loopback route must be present in the local RIB before BGP network origination. The peer address is directly connected on Ethernet. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface GigabitEthernet0/0/0/4\n description SYNTHETIC-BGP-IPV4-PEER\n ipv4 address 192.0.2.17/30\n no shutdown\ninterface Loopback100\n ipv4 address 203.0.113.1/24\n no shutdown\nrouter bgp 64512\n bgp router-id 192.0.2.100\n address-family ipv4 unicast\n  network 203.0.113.0/24\n neighbor 192.0.2.18\n  remote-as 64518\n  address-family ipv4 unicast\n"
+  },
+  {
+    "id": "iosxr-pure-bgp-af-ipv6-ebgp",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-enabling-and-setting-up-bgp/t-enable-bgp-routing.html",
+    "assumption": "Cisco IOS XR IPv6 unicast eBGP candidate. The IPv6 loopback prefix must exist in the local RIB. Neighbor reachability, IPv6 transport and peer policy are external dependencies. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface TenGigE0/0/0/6\n description SYNTHETIC-BGP-IPV6-PEER\n ipv6 address 2001:db8:16::1/64\n no shutdown\ninterface Loopback101\n ipv6 address 2001:db8:101::1/48\n no shutdown\nrouter bgp 64512\n bgp router-id 192.0.2.101\n address-family ipv6 unicast\n  network 2001:db8:101::/48\n neighbor 2001:db8:16::2\n  remote-as 64519\n  address-family ipv6 unicast\n"
+  },
+  {
+    "id": "iosxr-pure-bgp-af-dual-stack-peers",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-enabling-and-setting-up-bgp/t-enable-bgp-routing.html",
+    "assumption": "Cisco IOS XR dual-stack unicast BGP candidate with one directly connected IPv4 peer and one IPv6 peer. Each advertised network must be present in the local RIB. Route policy and peer authentication are outside this case. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface GigabitEthernet0/0/0/7\n description SYNTHETIC-BGP-DUALSTACK-V4\n ipv4 address 192.0.2.21/30\n no shutdown\ninterface TenGigE0/0/0/8\n description SYNTHETIC-BGP-DUALSTACK-V6\n ipv6 address 2001:db8:18::1/64\n no shutdown\ninterface Loopback102\n ipv4 address 203.0.113.2/24\n ipv6 address 2001:db8:102::1/48\n no shutdown\nrouter bgp 64512\n bgp router-id 192.0.2.102\n address-family ipv4 unicast\n  network 203.0.113.0/24\n address-family ipv6 unicast\n  network 2001:db8:102::/48\n neighbor 192.0.2.22\n  remote-as 64522\n  address-family ipv4 unicast\n neighbor 2001:db8:18::2\n  remote-as 64523\n  address-family ipv6 unicast\n"
+  },
+  {
+    "id": "iosxr-pure-bgp-af-ipv4-ibgp",
+    "feature": "address-families",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-enabling-and-setting-up-bgp/t-enable-bgp-routing.html",
+    "assumption": "Cisco IOS XR IPv4 unicast iBGP candidate on a directly connected Ethernet peer. The same local and remote AS is intentional. Peer mesh or route-reflector design is external.",
+    "native": "interface GigabitEthernet0/0/0/9\n description SYNTHETIC-BGP-IBGP-PEER\n ipv4 address 192.0.2.25/30\n no shutdown\ninterface Loopback103\n ipv4 address 203.0.113.3/24\n no shutdown\nrouter bgp 64512\n bgp router-id 192.0.2.103\n address-family ipv4 unicast\n  network 203.0.113.0/24\n neighbor 192.0.2.26\n  remote-as 64512\n  address-family ipv4 unicast\n"
+  },
+  {
+    "id": "iosxr-pure-policy-bgp-ipv4-in-out",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html",
+    "assumption": "Cisco IOS XR route-policy objects attach in the IPv4 neighbor address-family. Inbound policy sets local preference for the exact documented prefix and rejects other matches. Outbound policy exports only its listed prefix. eBGP route exchange is intentionally restricted by these policies.",
+    "native": "interface GigabitEthernet0/0/0/10\n description SYNTHETIC-POLICY-BGP-V4-PEER\n ipv4 address 192.0.2.29/30\n no shutdown\ninterface Loopback110\n ipv4 address 203.0.113.10/24\n no shutdown\nprefix-set LAB-V4-IN\n 198.51.100.0/24 le 28\nend-set\nprefix-set LAB-V4-OUT\n 203.0.113.0/24\nend-set\nroute-policy LAB-V4-IN\n if destination in LAB-V4-IN then\n  set local-preference 180\n  pass\n else\n  drop\n endif\nend-policy\nroute-policy LAB-V4-OUT\n if destination in LAB-V4-OUT then\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.110\n address-family ipv4 unicast\n  network 203.0.113.0/24\n neighbor 192.0.2.30\n  remote-as 64530\n  address-family ipv4 unicast\n   route-policy LAB-V4-IN in\n   route-policy LAB-V4-OUT out\n"
+  },
+  {
+    "id": "iosxr-pure-policy-bgp-ipv6-in",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html",
+    "assumption": "Cisco IOS XR IPv6 neighbor policy attachment candidate. The inbound RPL accepts the synthetic prefix range and assigns local preference. Other prefixes are explicitly dropped. Neighbor reachability and local routing policy intent remain dependencies. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface TenGigE0/0/0/11\n description SYNTHETIC-POLICY-BGP-V6-PEER\n ipv6 address 2001:db8:11::1/64\n no shutdown\nprefix-set LAB-V6-IN\n 2001:db8:200::/48 le 64\nend-set\nroute-policy LAB-V6-IN\n if destination in LAB-V6-IN then\n  set local-preference 170\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.111\n address-family ipv6 unicast\n neighbor 2001:db8:11::2\n  remote-as 64531\n  address-family ipv6 unicast\n   route-policy LAB-V6-IN in\n"
+  },
+  {
+    "id": "iosxr-pure-policy-bgp-ipv6-out-community",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html",
+    "assumption": "Cisco IOS XR IPv6 outbound neighbor policy candidate. RPL marks only the synthetic prefix with a standard community before export. The remote peer must accept the chosen community and prefix. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface TenGigE0/0/0/12\n description SYNTHETIC-POLICY-BGP-V6-OUT\n ipv6 address 2001:db8:12::1/64\n no shutdown\ninterface Loopback112\n ipv6 address 2001:db8:112::1/48\n no shutdown\nprefix-set LAB-V6-OUT\n 2001:db8:112::/48\nend-set\nroute-policy LAB-V6-OUT\n if destination in LAB-V6-OUT then\n  set community (64512:112) additive\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.112\n address-family ipv6 unicast\n  network 2001:db8:112::/48\n neighbor 2001:db8:12::2\n  remote-as 64532\n  address-family ipv6 unicast\n   route-policy LAB-V6-OUT out\n"
+  },
+  {
+    "id": "iosxr-pure-policy-bgp-ipv4-in-community",
+    "feature": "policy-attachment",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/configuration-guide/routing-config-cisco8000/applying-and-managing-routing-policies-wrapper/attaching-a-routing-policy.html",
+    "assumption": "Cisco IOS XR IPv4 inbound neighbor policy candidate. The RPL tags only the synthetic documentation prefix and explicitly drops the rest. Neighbor reachability and the receiving domain policy are external dependencies. Incomplete policy by design. Confirm explicit inbound and outbound route policies before expecting any external exchange.",
+    "native": "interface GigabitEthernet0/0/0/13\n description SYNTHETIC-POLICY-BGP-V4-COMMUNITY\n ipv4 address 192.0.2.33/30\n no shutdown\nprefix-set LAB-V4-COMMUNITY\n 198.51.100.128/25\nend-set\nroute-policy LAB-V4-COMMUNITY-IN\n if destination in LAB-V4-COMMUNITY then\n  set community (64512:44) additive\n  pass\n else\n  drop\n endif\nend-policy\nrouter bgp 64512\n bgp router-id 192.0.2.113\n address-family ipv4 unicast\n neighbor 192.0.2.34\n  remote-as 64533\n  address-family ipv4 unicast\n   route-policy LAB-V4-COMMUNITY-IN in\n"
+  },
+  {
+    "id": "iosxr-group-gige-mtu-description",
+    "feature": "ios-xr-hierarchy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/configuration/b-general-administration-configuration-ios-xr-asr9000/m-configuration-groups.html",
+    "assumption": "Cisco IOS XR configuration group targeted to one literal GigabitEthernet interface. The group contains interface description and MTU settings. Check physical hardware and release limits before commit.",
+    "native": "group ACCESS-EDGE\n interface GigabitEthernet0/0/0/3\n  description synthetic edge uplink\n  mtu 9000\n !\nend-group\napply-group ACCESS-EDGE\n"
+  },
+  {
+    "id": "iosxr-group-hundredgige-description",
+    "feature": "ios-xr-hierarchy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/configuration/b-general-administration-configuration-ios-xr-asr9000/m-configuration-groups.html",
+    "assumption": "One literal HundredGigE target inherits a descriptive interface label from a named group. No wildcard match or effective configuration is inferred.",
+    "native": "group CORE-LABEL\n interface HundredGigE0/0/0/8\n  description synthetic core transit\n !\nend-group\napply-group CORE-LABEL\n"
+  },
+  {
+    "id": "iosxr-group-multiple-literal-targets",
+    "feature": "ios-xr-hierarchy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/configuration/b-general-administration-configuration-ios-xr-asr9000/m-configuration-groups.html",
+    "assumption": "One named group has two literal Ethernet targets with the same MTU setting. Wildcard interface selectors and inherited values are outside this example.",
+    "native": "group FABRIC-MTU\n interface TenGigE0/0/0/1\n  mtu 9216\n !\n interface TenGigE0/0/0/2\n  mtu 9216\n !\nend-group\napply-group FABRIC-MTU\n"
+  },
+  {
+    "id": "iosxr-group-ordered-multiple-applications",
+    "feature": "ios-xr-hierarchy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/command/b-general-administration-command-ios-xr-asr9000/m_yr_conf.html",
+    "assumption": "Two literal group names are applied at top level in their configured order. The groups are independently defined and overlap or precedence is not calculated.",
+    "native": "group MTU-CORE\n interface Bundle-Ether19\n  mtu 9100\n !\nend-group\ngroup LABEL-CORE\n interface Bundle-Ether19\n  description synthetic transport\n !\nend-group\napply-group LABEL-CORE MTU-CORE\n"
+  },
+  {
+    "id": "iosxr-group-bundle-description",
+    "feature": "ios-xr-hierarchy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/asr9000/general-administration/configuration/b-general-administration-configuration-ios-xr-asr9000/m-configuration-groups.html",
+    "assumption": "A literal Bundle-Ether target is explicitly configured under a group with a synthetic description. Application is recorded without resolving whether the target exists.",
+    "native": "group WAN-ROLE\n interface Bundle-Ether42\n  description synthetic wan service\n !\nend-group\napply-group WAN-ROLE\n"
+  },
+  {
+    "id": "iosxr-cisco8000-bootz-server",
+    "feature": "zero-touch-provisioning",
+    "native": "ztp bootz-server ip 192.0.2.60 port 5000 trust-anchor /misc/disk1/lab-bootz-ca.pem\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Cisco 8000 IOS XR, Bootz server configuration introduced in Release 24.3.1. The RFC 5737 IPv4 address and certificate path are synthetic placeholders. This stores bootstrap server information for Bootz workflows including dynamically inserted standby cards. It does not start provisioning or provide the trust-anchor file. Verify supported platform variant, certificate provisioning, server reachability, and secure ZTP state."
+  },
+  {
+    "id": "iosxr-cisco8000-bootz-vrf-interface",
+    "feature": "zero-touch-provisioning",
+    "native": "ztp bootz\n vrf LAB-BOOTZ\n interface MgmtEth 0/RP0/CPU0/0\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Cisco 8000 IOS XR, Bootz VRF and interface selection introduced in Release 24.4.1. LAB-BOOTZ must exist and the selected management interface, DNS, and any needed static routes must provide Bootz reachability in that VRF. This selects Bootz context and does not invoke provisioning. Confirm interface naming and feature availability on the exact fixed or modular platform."
+  },
+  {
+    "id": "iosxr-bootz-ipv6",
+    "feature": "zero-touch-provisioning",
+    "native": "ztp bootz-server ip 2001:db8::100 port 8443 trust-anchor /misc/disk1/lab-bootz.cert\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Cisco 8000 24.3.1 accepts a Bootz server address or hostname. Synthetic management endpoint, custom port and local trust anchor path. Verify DNS for names, reachability, trust chain and device identity separately."
+  },
+  {
+    "id": "iosxr-bootz-hostname",
+    "feature": "zero-touch-provisioning",
+    "native": "ztp bootz-server ip onboard.example.org port 8443 trust-anchor /misc/disk1/lab-bootz.cert\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Cisco 8000 24.3.1 accepts a Bootz server address or hostname. Synthetic management endpoint, custom port and local trust anchor path. Verify DNS for names, reachability, trust chain and device identity separately."
+  },
+  {
+    "id": "iosxr-bootz-server-inert-readback",
+    "feature": "zero-touch-provisioning",
+    "native": "ztp\n bootz-server ip 192.0.2.60 port 5000 trust-anchor /misc/disk1/lab-bootz-ca.pem action none\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Synthetic Cisco 8000 stored configuration in the documented show running-config ztp format. Treat action none as the inert readback of the explicit Bootz server declaration. Other actions are outside the profile."
+  },
+  {
+    "id": "iosxr-bootz-management-vrf-and-server",
+    "feature": "zero-touch-provisioning",
+    "native": "vrf LAB-BOOTZ\n!\ninterface MgmtEth0/RP0/CPU0/0\n vrf LAB-BOOTZ\n ipv4 address 192.0.2.22 255.255.255.0\n!\nztp bootz-server ip 192.0.2.60 port 5000 trust-anchor /misc/disk1/lab-bootz-ca.pem\nztp bootz\n vrf LAB-BOOTZ\n interface MgmtEth 0/RP0/CPU0/0\n!\n",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-ztp-commands.html",
+    "assumption": "Synthetic composition of a Cisco 8000 Bootz management VRF and stored server on the same IPv4 subnet. Assumes 24.4.1 or later, compatible chassis and a provisioned trust anchor. This fragment does not perform bootstrap or verify reachability."
   }
 ]

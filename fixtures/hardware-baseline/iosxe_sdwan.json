@@ -433,6 +433,370 @@
     "syntax_sha256": "787a9218bc1603322218a1ace90a0d4650ac15c45915788ba73e8d6e3c802a2c",
     "typed": null
   },
+  "iosxe-sdwan-ha-asymmetric-routing": {
+    "native_sha256": "8d968f0d7e8973100e65fd42e2c62e77d3031fb135689cef8e499b28fcf9e850",
+    "statements": 5,
+    "syntax_sha256": "0e6bdfe22f69281bcafff4c2a17cefe1c316b1e6659a560d703ed32e17d68d43",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "always-divert": true,
+              "asymmetric-routing-interface": [
+                "GigabitEthernet6"
+              ],
+              "id": 1
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-group-control-data": {
+    "native_sha256": "6869b357c9ba057f03a40e250799eaf52eef63b2bd8dc7e7dd0facfe20c43080",
+    "statements": 5,
+    "syntax_sha256": "a9644af142fb63461fde6fc0f349539336ee1315d2a211b469b54fae19ef667c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "control": {
+                "interface": "GigabitEthernet6",
+                "protocol": 1
+              },
+              "data-interface": "GigabitEthernet6",
+              "id": 1
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-group-init-role": {
+    "native_sha256": "4a59975f0c7d53a2d143621067055f3e5d4cf403dfe17e1df4a3e820c26d1793",
+    "statements": 4,
+    "syntax_sha256": "cc5b7a367fa9245fc98e70d4a5f3aed989afa735003c6a121f3b7e2452bcbb60",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "id": 1,
+              "init-role": "active"
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-pair-active-standby-left": {
+    "native_sha256": "df05afbf3272cfc351f3c16644542d123f85804ad2ec50c4f9ae17d1769fae76",
+    "statements": 21,
+    "syntax_sha256": "8e30ef469d63c6320e59b49e970c1758d72e8cf06bbfff5f2bef51445ce6919b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet6"
+              },
+              "name": "GigabitEthernet6"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet7"
+              },
+              "name": "GigabitEthernet7"
+            }
+          ]
+        },
+        "managed-ha": {
+          "group": [
+            {
+              "always-divert": true,
+              "asymmetric-routing-interface": [
+                "GigabitEthernet6"
+              ],
+              "control": {
+                "interface": "GigabitEthernet6",
+                "protocol": 1
+              },
+              "data-interface": "GigabitEthernet6",
+              "id": 1,
+              "init-role": "active",
+              "path-optimization": true,
+              "preempt": true,
+              "track": [
+                {
+                  "id": 950,
+                  "name": "ha-wan-tracker"
+                }
+              ],
+              "track-enable": 32763,
+              "vpn": [
+                3
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan",
+          "rii": [
+            {
+              "id": 350,
+              "interface": "GigabitEthernet7"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "3"
+              },
+              "name": "3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-pair-active-standby-right": {
+    "native_sha256": "dafdd1231fd9910269ce3c8466a0a5a798127bae2bd28a883e0c50a9eda23759",
+    "statements": 21,
+    "syntax_sha256": "520962aa30ca6abdc9cb335e139fec8b380fbee3dfc4c238c2507c4dc76bf0d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet6"
+              },
+              "name": "GigabitEthernet6"
+            },
+            {
+              "config": {
+                "enabled": true,
+                "name": "GigabitEthernet7"
+              },
+              "name": "GigabitEthernet7"
+            }
+          ]
+        },
+        "managed-ha": {
+          "group": [
+            {
+              "always-divert": true,
+              "asymmetric-routing-interface": [
+                "GigabitEthernet6"
+              ],
+              "control": {
+                "interface": "GigabitEthernet6",
+                "protocol": 1
+              },
+              "data-interface": "GigabitEthernet6",
+              "id": 1,
+              "init-role": "standby",
+              "path-optimization": true,
+              "preempt": true,
+              "track": [
+                {
+                  "id": 950,
+                  "name": "ha-wan-tracker"
+                }
+              ],
+              "track-enable": 32763,
+              "vpn": [
+                3
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan",
+          "rii": [
+            {
+              "id": 350,
+              "interface": "GigabitEthernet7"
+            }
+          ]
+        },
+        "network-instances": {
+          "network-instance": [
+            {
+              "config": {
+                "address-family": [
+                  "ipv4"
+                ],
+                "name": "3"
+              },
+              "name": "3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-preempt-path-optimization": {
+    "native_sha256": "170a28a6be0b3466046e0c0bebbad3c335277fad41995bc8b27a16b2b973b937",
+    "statements": 5,
+    "syntax_sha256": "fee65859b40c2e483dded249d672f91cfb7b40f52dc644fb07812e4d23be8dc0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "id": 1,
+              "path-optimization": true,
+              "preempt": true
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-rii-port-channel": {
+    "native_sha256": "f93f588c4ee30c6e6e1b0128999b52a138def23953e2f19425f68e394ea6cbfa",
+    "statements": 2,
+    "syntax_sha256": "5dff3c7b0b0e67f383aec56335f6ad9b686b6315b75ffcf56c63785b7c10310f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Port-channel1"
+              },
+              "name": "Port-channel1"
+            }
+          ]
+        },
+        "managed-ha": {
+          "profile": "iosxe_sdwan",
+          "rii": [
+            {
+              "id": 351,
+              "interface": "Port-channel1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-rii-wan-interface": {
+    "native_sha256": "d0684bbeebb27efdb0c5973b5b7f7ed9a96db7b3e55e7e2479d2d9234aad523c",
+    "statements": 2,
+    "syntax_sha256": "bf4505f2f92723cf83a99be19ab3eddc425c16559a0e9dc702e0e77e7fc94302",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "GigabitEthernet7"
+              },
+              "name": "GigabitEthernet7"
+            }
+          ]
+        },
+        "managed-ha": {
+          "profile": "iosxe_sdwan",
+          "rii": [
+            {
+              "id": 350,
+              "interface": "GigabitEthernet7"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-service-vpns": {
+    "native_sha256": "f4f1a9a03f64a3245eff7f7c2d8ff28bf83f4a3a79cf7ed9c7adc42447bf5ac9",
+    "statements": 6,
+    "syntax_sha256": "cccf4097c78a9050bfb89d688b2498a41a08e5c872c713f754b78bd31bb58832",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "id": 1,
+              "vpn": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-tracking": {
+    "native_sha256": "34b6c60745b3ea6a3a8705e7c7c870797f6b26282ed4dab3326a5298c22bae38",
+    "statements": 5,
+    "syntax_sha256": "f8385e647df68f101bf079e8fd19e0776af620731ec4b34cf74a6568d6dd23c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "id": 1,
+              "track": [
+                {
+                  "id": 950,
+                  "name": "ha-wan-tracker"
+                }
+              ],
+              "track-enable": 32763
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-ha-two-groups": {
+    "native_sha256": "74f392cba543a5c8df7b73ee109e763b321c19cee969383bba26b5ce8115fbb7",
+    "statements": 10,
+    "syntax_sha256": "84015b6c1dd912107dd40b0cf49014bd42b389c9167fad0baf1b64f83a16973a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "managed-ha": {
+          "group": [
+            {
+              "id": 1,
+              "init-role": "active",
+              "preempt": true,
+              "vpn": [
+                3
+              ]
+            },
+            {
+              "id": 2,
+              "init-role": "standby",
+              "preempt": true,
+              "vpn": [
+                1
+              ]
+            }
+          ],
+          "profile": "iosxe_sdwan"
+        }
+      }
+    }
+  },
   "iosxe-sdwan-icmp-throttle": {
     "native_sha256": "f83f3ab0d9f19d553ee84d62f8d1bbb172fb2d074899d54345dc4e7f3cc1764d",
     "statements": 1,
@@ -528,7 +892,13 @@
     "native_sha256": "6f8502ace9a63463f6fe4e981de1685b1400c62c40a3ab060888e9461347b2f8",
     "statements": 2,
     "syntax_sha256": "0ab99483c3ab737eb045cb7c8297749bfdcc8c08b4399c131e9bea1ae590bda0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sd-wan": {
+          "ipv4-algorithm": "ip-and-ports"
+        }
+      }
+    }
   },
   "iosxe-sdwan-l2vpn-forward": {
     "native_sha256": "d77a03acef66c9a322614f3334d811fe5668201f9ad1b2631489b872e1f42c54",
@@ -810,6 +1180,154 @@
       }
     }
   },
+  "iosxe-sdwan-macsec-bundle-members": {
+    "native_sha256": "c064a244fa4cfa81c3d83b040fd769654804c90914bcbe2fc813133b3ad824bf",
+    "statements": 10,
+    "syntax_sha256": "e7b50c5697dd1a033bfe27f64991039cbdcdef76676a9fe89b9e9daa0621b944",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "managed-macsec": {
+                  "enabled": true,
+                  "key-chain": "LAB-MEMBER-2"
+                },
+                "managed-switching": {
+                  "ipv4-unassigned": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/2"
+              },
+              "name": "GigabitEthernet0/1/2"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 12,
+                  "mode": "active"
+                },
+                "managed-macsec": {
+                  "enabled": true,
+                  "key-chain": "LAB-MEMBER-3"
+                },
+                "managed-switching": {
+                  "ipv4-unassigned": true,
+                  "profile": "iosxe_sdwan"
+                },
+                "name": "GigabitEthernet0/1/3"
+              },
+              "name": "GigabitEthernet0/1/3"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-default-template": {
+    "native_sha256": "59455a436e5c83bc9531ee65ac9f3e18bbb6198564f329985cccbc32700c8933",
+    "statements": 3,
+    "syntax_sha256": "aff6e6708f59a8609f20200022778f0aa4aefaa3ff4eca607f5a5046592929a0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "enabled": true,
+                  "key-chain": "LAB-DEFAULT"
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-eapol-address": {
+    "native_sha256": "b37b2513f90c283239592804e9344f6066f03521118a02a5c35a5e56b27a4512",
+    "statements": 2,
+    "syntax_sha256": "c5febc1fc93c37c3ba8f2b529143a6b77e8b48e8070546dd5413c5e5f4c984c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "eapol-destination": "0200.0000.0020"
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-eapol-broadcast": {
+    "native_sha256": "0a3074521d318ac9e7762b6230ee9370f49bd2496b35345ea5fcfcf9dce5ccd5",
+    "statements": 2,
+    "syntax_sha256": "f3099e4d28370d22c2fa9622ef639f2a72effd86fe572002e24a773768fb52f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "eapol-destination": "broadcast-address"
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-eapol-override": {
+    "native_sha256": "35d3c15511c00059a3c1f713f5764fac14749d8fefb76ab5d5d4ec44122cdbc6",
+    "statements": 5,
+    "syntax_sha256": "08bb3b7b42d0f7ddd813731c475d6d01e7135e0c600c5dbb057ca720e6d9b1fd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "eapol-destination": "bridge-group-address",
+                  "eapol-ethertype": 47200
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            },
+            {
+              "config": {
+                "managed-macsec": {
+                  "eapol-destination": "lldp-multicast-address"
+                },
+                "name": "TenGigabitEthernet0/0/5.200"
+              },
+              "name": "TenGigabitEthernet0/0/5.200"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-macsec-edge-must-secure": {
     "native_sha256": "c90db3b6810fd73ae39f8ac474bdce32a1417968236e91367001949a048759c6",
     "statements": 4,
@@ -860,6 +1378,115 @@
       }
     }
   },
+  "iosxe-sdwan-macsec-link-a": {
+    "native_sha256": "5ac2ebf9daa892ff1681539bbe188245406ff03eaee6d479cd394bb1deeaed65",
+    "statements": 10,
+    "syntax_sha256": "97136bcace66a82099b3a9d1a5fbedfae2a986b1ea702c2b00cde4c37c773c42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "managed-macsec": {
+                  "access-control": "must-secure",
+                  "enabled": true,
+                  "key-chain": "LAB-A",
+                  "policy": "PARTNER-A",
+                  "replay-window": 64
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-128",
+                "key-server-priority": 10,
+                "name": "PARTNER-A"
+              },
+              "name": "PARTNER-A"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-link-b": {
+    "native_sha256": "29e5d4f52d9e818b2273592eb6696b6c53e8c7d6919bf5598735a38fb00c0016",
+    "statements": 10,
+    "syntax_sha256": "95e5f6720c0862a2f41d637bd69e3406a433304d7e238376ea1678af3ffa2d40",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "managed-macsec": {
+                  "access-control": "must-secure",
+                  "enabled": true,
+                  "key-chain": "LAB-B",
+                  "policy": "PARTNER-B",
+                  "replay-window": 64
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            }
+          ]
+        },
+        "macsec": {
+          "policy": [
+            {
+              "config": {
+                "cipher-suite": "GCM-AES-128",
+                "key-server-priority": 20,
+                "name": "PARTNER-B"
+              },
+              "name": "PARTNER-B"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-replay-inheritance": {
+    "native_sha256": "ac3b1259d8d8e338e74eb3141494f74f5682ca4243379fca18fe9b447bb2002d",
+    "statements": 4,
+    "syntax_sha256": "68ebebd7061a7cb63776fe8ecf85cdf4fbb6280c380f6950b2873529a3e3f8c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "replay-window": 64
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
+            },
+            {
+              "config": {
+                "managed-macsec": {
+                  "replay-window": 0
+                },
+                "name": "TenGigabitEthernet0/0/5.200"
+              },
+              "name": "TenGigabitEthernet0/0/5.200"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-macsec-template-settings": {
     "native_sha256": "44955de3818f2bb7d3b8d80836600f13ef596a3839a1314cb7dc76a3f86ab560",
     "statements": 6,
@@ -878,6 +1505,29 @@
                 "sak-rekey-interval": 300
               },
               "name": "LAB-EDGE"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-macsec-vlan-clear": {
+    "native_sha256": "cca6540395c9487eafbb73a7f88604f33ebff2357680dbbe2fb3507184eb56f1",
+    "statements": 3,
+    "syntax_sha256": "7fba130d2d1f19b78bf26f6d3ac4b2320903ec41dbf3d9a8181a36f11c833454",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "managed-macsec": {
+                  "dot1q-in-clear": 1,
+                  "enabled": true
+                },
+                "name": "TenGigabitEthernet0/0/5"
+              },
+              "name": "TenGigabitEthernet0/0/5"
             }
           ]
         }

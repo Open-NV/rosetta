@@ -452,7 +452,39 @@
     "native_sha256": "2a24c87f0df2f47551ff5e7d338143cf3f7150d690548910286af3821a2bac59",
     "statements": 1,
     "syntax_sha256": "8c1975e5b7a6a65aa4bd25603ae5994a159cefa8af785a0874afa8e16a9f3928",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "module",
+              "slot": 3,
+              "state": "enabled"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n7k-linecard-poweroff": {
+    "native_sha256": "342d4623f731b4aa80508ec1f2d296156d04b767e2cf32e46c222019ae7c6965",
+    "statements": 1,
+    "syntax_sha256": "b67bd94dc91e0469b0ecddd02a22aacff5f8c46b61b7f933c18cc50d1fb90ab0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "module-power": [
+            {
+              "kind": "module",
+              "slot": 3,
+              "state": "disabled"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n7k-rsvp-te-dynamic-tunnel": {
     "native_sha256": "de91c3b322d5f03d985bd4bdf7c9cd44fa29254cc719a337723c5c9c095be5a8",
@@ -658,7 +690,33 @@
     "native_sha256": "944252e0ae5ebba15c249e618cb9b55e6fc4c88f4617b3876d7a0acfb1aead7d",
     "statements": 1,
     "syntax_sha256": "09472868ae3d071cce4fd2294beb3f716742c56e1c74afad35610d3dba4724c3",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "nxos",
+          "supply-redundancy": {
+            "mode": "insrc-redundant",
+            "negated": false
+          }
+        }
+      }
+    }
+  },
+  "nxos-n9k-grid-redundancy-default": {
+    "native_sha256": "409650205e7f20b0ee135473ee49e5fe7a274f7772c8779eaee8f39c7c392b4b",
+    "statements": 1,
+    "syntax_sha256": "68378e5fe42ba5e9f654911d971aeb71b0a785702bf1091ec5965c1ece900df7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "nxos",
+          "supply-redundancy": {
+            "mode": "insrc-redundant",
+            "negated": true
+          }
+        }
+      }
+    }
   },
   "nxos-n9k-hardware-fex-uplink": {
     "native_sha256": "6afd075f60d4dd5f6138041bb8dc7b77a381ef7060a466e94df6555bf47061d1",
@@ -812,7 +870,33 @@
     "native_sha256": "14c9aace8dc8fc73146977eb9225c59d6e834e3d17b34ab021ce64c393377a73",
     "statements": 1,
     "syntax_sha256": "8d91beadb8f20031849cf3c2e022b41b60da906d466fc2006c8f8c393daae092",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "nxos",
+          "supply-redundancy": {
+            "mode": "ps-redundant",
+            "negated": false
+          }
+        }
+      }
+    }
+  },
+  "nxos-n9k-psu-redundancy-default": {
+    "native_sha256": "91024712e578cd9b0d48aec9f7dbe65d65990ddba7c1a047438cea1d3d57a91d",
+    "statements": 1,
+    "syntax_sha256": "e26a5b49fccaf8e573a07d4f06142321c4f3dfab70a195432fa7e966b7193ba8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "nxos",
+          "supply-redundancy": {
+            "mode": "ps-redundant",
+            "negated": true
+          }
+        }
+      }
+    }
   },
   "nxos-n9k-ptp-dynamic-unicast-peer": {
     "native_sha256": "7e845d699fc9a2b74e181d81e8fa7ad8af9a9f37d3cc161e691928e3840cbe6b",

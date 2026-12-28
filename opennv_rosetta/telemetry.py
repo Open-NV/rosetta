@@ -236,9 +236,16 @@ class Projection:
                     _fail()
                 return False
             if not parents and line == "grpc":
-                self.config.setdefault("gnmi", {})
                 self.pending_xr = True
+                self.config.setdefault("gnmi", {})
                 return True
+            if parents == ("grpc",):
+                if line in {"tls-mutual", "certificate-authentication", "tlsv1-disable"}:
+                    _put(self.config["gnmi"], line, True)
+                    return True
+                if m := re.fullmatch(r"port ([0-9]+)", line):
+                    _put(self.config["gnmi"], "port", _uint(m[1], 0, 65535))
+                    return True
             if parents == ("grpc",) and (m := re.fullmatch(r"server (\S+)", line)):
                 name = _name(m[1])
                 self.xr_servers[name] = _new(
@@ -438,7 +445,26 @@ def validate(data):
     elif p == "iosxr":
         if "explicit-commit" in data and data["explicit-commit"] is not True:
             _fail()
-        if data.get("model-driven") is not True and not data.get("gnmi-server"):
+        agent = data.get("gnmi", {})
+        if not isinstance(agent, dict):
+            _fail()
+        if agent:
+            flags = {"tls-mutual", "certificate-authentication", "tlsv1-disable"}
+            if agent.keys() - flags - {"port"} or data.get("gnmi-server"):
+                _fail()
+            if any(agent[key] is not True for key in flags & agent.keys()):
+                _fail()
+            if "port" in agent and (
+                type(agent["port"]) is not int or not 0 <= agent["port"] <= 65535
+            ):
+                _fail()
+            if "certificate-authentication" in agent and "tls-mutual" not in agent:
+                _fail()
+            if "explicit-commit" in data:
+                _fail()
+        elif ("gnmi" in data) != bool(data.get("gnmi-server")):
+            _fail()
+        if data.get("model-driven") is not True and not data.get("gnmi-server") and not agent:
             _fail()
         groups = {}
         for key, fields in (
@@ -651,6 +677,13 @@ def render(profile, data):
                 )
                 if "source-interface" in row:
                     out.append(f"  source-interface {row['source-interface']}\n")
+        if agent := data.get("gnmi"):
+            out.append("grpc\n")
+            if "port" in agent:
+                out.append(f" port {agent['port']}\n")
+            for flag in ("tlsv1-disable", "tls-mutual", "certificate-authentication"):
+                if flag in agent:
+                    out.append(f" {flag}\n")
         for row in data.get("gnmi-server", []):
             out.extend(
                 (

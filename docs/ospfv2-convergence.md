@@ -20,3 +20,9 @@ Two earlier [Nexus examples](../fixtures/research/nxos.json) used a prefix-list 
 2. Compare area types on every router. Verify route-map definitions and direction, summary component reachability, ABR behavior and both allowed and suppressed advertisements. A change from a stub to an NSSA needs coordinated testing.
 3. For managed XE, inspect the Manager preview, approved service VPN, device readback and the duration of maximum-metric advertisement after restart.
 4. Rehearse link loss, restoration and rollback on an isolated topology. Measure adjacency state, routes, CPU and packet loss before and after. Each example is synthetic and contains no measured recovery time.
+
+## Autonomous IOS XE equal-cost routes
+
+A process-level `maximum-paths` sets a route count. Rosetta keeps it on the matching OSPFv2 process as `iosxe-maximum-paths` so a second process or VRF cannot inherit it accidentally. The [Catalyst 9200 IOS XE 17.18 guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9200_cg/protocol_independent_features.html) documents a command range of 1 through 16. The [offline examples](../fixtures/research/iosxe.json) apply this range to OSPF and include the single-path and upper bounds. Other devices and releases may have different limits. A hardware limit, routing table width and number of flows observed on a link are three separate measurements.
+
+`check-device` flags the platform limit for review. Verify actual OSPF routes, FIB entries, link utilization and behavior after member loss. The [managed SD-WAN algorithms](sdwan-transport.md#flow-keys-and-transport-etherchannels) use separate configuration.

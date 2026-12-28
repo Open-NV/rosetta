@@ -727,5 +727,185 @@
     "native": "interface GigabitEthernet0/1/3\n port-settings speed 100 duplex half autoneg disable\n",
     "scope": "Cisco IOS XE Catalyst SD-WAN 26.2.1 on a compatible physical RJ45 GigabitEthernet module. The port number is illustrative.",
     "verification": "Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers."
+  },
+  {
+    "id": "iosxe-sdwan-ha-group-control-data",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic single-group case based on Cisco's active-standby CLI example. The Ethernet interface must exist on the supported device pair.",
+    "native": "redundancy\n application redundancy\n  group 1\n   control GigabitEthernet6 protocol 1\n   data GigabitEthernet6",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later with the matching supported Manager release and HA-capable peer",
+    "verification": "Check CLI add-on preview and the peer control and data link design before any lab failover evaluation."
+  },
+  {
+    "id": "iosxe-sdwan-ha-group-init-role",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic group role sample from Cisco's documented active and standby examples. Peer role coordination is outside this fragment.",
+    "native": "redundancy\n application redundancy\n  group 1\n   init-role active",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later with the matching supported Manager release and HA-capable peer",
+    "verification": "Review both peer group role assignments and priorities in the Manager preview."
+  },
+  {
+    "id": "iosxe-sdwan-ha-preempt-path-optimization",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html",
+    "assumption": "Synthetic group sample using documented preempt and path-optimization commands. Cisco recommends preempt for active-active and does not recommend it for active-standby.",
+    "native": "redundancy\n application redundancy\n  group 1\n   preempt\n   path-optimization",
+    "scope": "Cisco IOS XE Catalyst SD-WAN Release 17.15.1a qualified command grammar",
+    "verification": "Confirm the intended group mode and WAN routing behavior across both devices before evaluating failover."
+  },
+  {
+    "id": "iosxe-sdwan-ha-asymmetric-routing",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic Ethernet interface sample from Cisco's CLI examples. Always-divert behavior changes where standby-arriving traffic is handled.",
+    "native": "redundancy\n application redundancy\n  group 1\n   asymmetric-routing interface GigabitEthernet6\n   asymmetric-routing always-divert enable",
+    "scope": "Cisco IOS XE Catalyst SD-WAN firewall high availability group on an HA-capable device pair",
+    "verification": "Check the interface mapping and peer diversion policy in the configuration preview and isolated topology."
+  },
+  {
+    "id": "iosxe-sdwan-ha-tracking",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic example uses the documented tracker object and track-enable values. Tracker definitions and dependencies are external.",
+    "native": "redundancy\n application redundancy\n  group 1\n   track 950 ha-wan-tracker\n   track-enable 32763",
+    "scope": "Cisco IOS XE Catalyst SD-WAN redundancy group, explicit tracking statements only",
+    "verification": "Confirm the referenced tracker exists and understand which downstream feature consumes the track-enable identifier."
+  },
+  {
+    "id": "iosxe-sdwan-ha-service-vpns",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic VPN associations from Cisco's group example. VPN definitions and route-leaking relationships are external.",
+    "native": "redundancy\n application redundancy\n  group 1\n   vpn 3\n   vpn 4\n   vpn 5",
+    "scope": "Cisco IOS XE Catalyst SD-WAN high availability redundancy group with service VPN associations",
+    "verification": "Review the VPN-to-group mapping on both devices and confirm that route-leaking relationships remain in one group."
+  },
+  {
+    "id": "iosxe-sdwan-ha-two-groups",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic active-active pair of groups adapted from Cisco's example. Group roles and VPN assignments must be complementary on the peer.",
+    "native": "redundancy\n application redundancy\n  group 1\n   preempt\n   vpn 3\n   init-role active\n  group 2\n   preempt\n   vpn 1\n   init-role standby",
+    "scope": "Cisco IOS XE Catalyst SD-WAN active-active model with two redundancy groups",
+    "verification": "Compare group IDs, roles, preempt settings, and disjoint VPN assignments across both lab peers."
+  },
+  {
+    "id": "iosxe-sdwan-ha-rii-wan-interface",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html",
+    "assumption": "Synthetic interface binding based on the qualified command and Cisco HA guidance that LAN and WAN interfaces need matching RII values on both peers.",
+    "native": "interface GigabitEthernet7\n redundancy rii 350",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later, interface configuration, Ethernet LAN or WAN interface",
+    "verification": "Compare the interface-to-RII mapping on both peers and confirm that identifiers are unique within the HA design."
+  },
+  {
+    "id": "iosxe-sdwan-ha-rii-port-channel",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic aggregate interface binding. Cisco documents port-channel interconnect support and RII interface pairing. This does not prove that every port-channel role is eligible.",
+    "native": "interface Port-channel1\n redundancy rii 351",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later, interface configuration, Ethernet port-channel example",
+    "verification": "Confirm the aggregate is the intended HA interface and that its matching peer has the same RII."
+  },
+  {
+    "id": "iosxe-sdwan-ha-pair-active-standby-left",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic left endpoint for an active-standby pair. The peer uses the same group, VPN, tracker, protocol, track-enable value, and exact RII interface mapping with init-role standby. Control, data and diversion share a separate Ethernet interconnect. Tracker definition, HA transport, firewall policy, addressing and live state are external.",
+    "native": "redundancy\n application redundancy\n  group 1\n   preempt\n   control GigabitEthernet6 protocol 1\n   data GigabitEthernet6\n   asymmetric-routing interface GigabitEthernet6\n   asymmetric-routing always-divert enable\n   track 950 ha-wan-tracker\n   vpn 3\n   track-enable 32763\n   init-role active\n   path-optimization\n!\nvrf definition 3\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet6\n no shutdown\n!\ninterface GigabitEthernet7\n no shutdown\n redundancy rii 350",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later active-standby group intent on one HA-capable peer",
+    "verification": "Compare the pair with its peer configuration and check Manager preview, eligible matching devices, peer interface mapping, tracking definitions, and service VPN ownership."
+  },
+  {
+    "id": "iosxe-sdwan-ha-pair-active-standby-right",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html",
+    "assumption": "Synthetic right endpoint complementary to iosxe-sdwan-ha-pair-active-standby-left. This case shares its exact group settings and RII mapping while selecting standby role. Control, data and diversion share a separate Ethernet interconnect. Tracker definition, HA transport, firewall policy, addressing and live state are external.",
+    "native": "redundancy\n application redundancy\n  group 1\n   preempt\n   control GigabitEthernet6 protocol 1\n   data GigabitEthernet6\n   asymmetric-routing interface GigabitEthernet6\n   asymmetric-routing always-divert enable\n   track 950 ha-wan-tracker\n   vpn 3\n   track-enable 32763\n   init-role standby\n   path-optimization\n!\nvrf definition 3\n address-family ipv4\n exit-address-family\n!\ninterface GigabitEthernet6\n no shutdown\n!\ninterface GigabitEthernet7\n no shutdown\n redundancy rii 350",
+    "scope": "Cisco IOS XE Catalyst SD-WAN 17.15.1a or later active-standby group intent on the HA peer",
+    "verification": "Compare the pair with its peer configuration and check Manager preview, eligible matching devices, peer interface mapping, tracking definitions, and service VPN ownership."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-link-a",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html",
+    "assumption": "Synthetic managed service-side peer. Local policy and chain labels differ by endpoint. Combine the Manager attachment syntax with explicit values from the qualified reference. Actual key provisioning, transport transparency, effective access policy and port eligibility require a secure lab.",
+    "native": "mka policy PARTNER-A\n macsec-cipher-suite gcm-aes-128\n key-server priority 10\n!\ninterface TenGigabitEthernet0/0/5\n macsec\n mka policy PARTNER-A\n mka pre-shared-key key-chain LAB-A\n macsec access-control must-secure\n macsec replay-protection window-size 64\n no shutdown\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-link-b",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html",
+    "assumption": "Synthetic managed service-side peer. Local policy and chain labels differ by endpoint. Combine the Manager attachment syntax with explicit values from the qualified reference. Actual key provisioning, transport transparency, effective access policy and port eligibility require a secure lab.",
+    "native": "mka policy PARTNER-B\n macsec-cipher-suite gcm-aes-128\n key-server priority 20\n!\ninterface TenGigabitEthernet0/0/5\n macsec\n mka policy PARTNER-B\n mka pre-shared-key key-chain LAB-B\n macsec access-control must-secure\n macsec replay-protection window-size 64\n no shutdown\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-default-template",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html",
+    "assumption": "A direct key-chain reference with no explicit MKA profile. Leave policy properties unknown until a Manager preview and device readback establish effective defaults.",
+    "native": "interface TenGigabitEthernet0/0/5\n macsec\n mka pre-shared-key key-chain LAB-DEFAULT\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-vlan-clear",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html",
+    "assumption": "Explicit outer VLAN tag visibility follows the Manager configuration guide. Exclude a native VLAN, confirm the release-specific syntax and review the visibility of tags before lab use.",
+    "native": "interface TenGigabitEthernet0/0/5\n macsec\n macsec dot1q-in-clear 1\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-replay-inheritance",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "The tagged subinterface has an explicit strict receive window. Its parent has a different configured value. The command reference gives inconsistent defaults so neither value is inferred.",
+    "native": "interface TenGigabitEthernet0/0/5\n macsec replay-protection window-size 64\ninterface TenGigabitEthernet0/0/5.200\n macsec replay-protection window-size 0\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-eapol-override",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "Custom Ethernet type on the parent and subinterface destination override. Verify provider transparency, interoperability and ACL handling. The tag and service must be independently provisioned.",
+    "native": "interface TenGigabitEthernet0/0/5\n eapol eth-type 0xB860\n eapol destination-address bridge-group-address\ninterface TenGigabitEthernet0/0/5.200\n eapol destination-address lldp-multicast-address\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-eapol-broadcast",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "A synthetic provider Ethernet destination. This checks explicit formatting only. The provider must carry EAPoL between the intended peers and isolate other ports.",
+    "native": "interface TenGigabitEthernet0/0/5\n eapol destination-address broadcast-address\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-eapol-address",
+    "feature": "MACsec policy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html",
+    "assumption": "A synthetic provider Ethernet destination. This checks explicit formatting only. The provider must carry EAPoL between the intended peers and isolate other ports.",
+    "native": "interface TenGigabitEthernet0/0/5\n eapol destination-address 0200.0000.0020\n",
+    "scope": "Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
+  },
+  {
+    "id": "iosxe-sdwan-macsec-bundle-members",
+    "feature": "MACsec forwarding",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html",
+    "assumption": "Two explicit members, each with its own MKA reference. The port-channel and policies are outside this fragment. Confirm individual port capability and that every active and standby member is protected.",
+    "native": "interface GigabitEthernet0/1/2\n no ip address\n channel-group 12 mode active\n macsec\n mka pre-shared-key key-chain LAB-MEMBER-2\ninterface GigabitEthernet0/1/3\n no ip address\n channel-group 12 mode active\n macsec\n mka pre-shared-key key-chain LAB-MEMBER-3\n",
+    "scope": "Eligible C8300 C-NIM Ethernet member ports with MACsec licensing, managed IOS XE 17.12.1a and Manager 20.12.1. Verify module, channel and port combination against the deployed release.",
+    "verification": "Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys."
   }
 ]

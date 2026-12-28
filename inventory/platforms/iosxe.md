@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **137** have strict offline cases and **18** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **141** have strict offline cases and **20** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -35,13 +35,13 @@ Example links open the first case in each group. Vector includes independent exp
 | Console and VTY | V | — | [Path](../schema/search.md#match-iosxe-console-and-vty) | [Vector 3](../../fixtures/typed/iosxe.json#L4160) · [Strict 4](../../fixtures/research/iosxe.json#L934) | Line ranges, timeout, access-class, transport and terminal settings |
 | Local users and RBAC | V | — | [Path](../schema/search.md#match-iosxe-local-users-and-rbac) | [Strict 1](../../fixtures/research/iosxe.json#L1018) | Privilege, groups, command roles, password references and SSH keys |
 | AAA method lists | V | — | [Path](../schema/search.md#match-iosxe-aaa-method-lists) | [Strict 2](../../fixtures/research/iosxe.json#L1025) | Login, exec, commands, accounting, named/default and fallback |
-| RADIUS | V | — | [Path](../schema/search.md#match-iosxe-radius) | [Strict 5](../../fixtures/research/iosxe.json#L2299) · [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
-| TACACS+ | V | — | [Path](../schema/search.md#match-iosxe-tacacs) | [Strict 1](../../fixtures/research/iosxe.json#L1039) | Legacy hosts, named groups, deadtime and command authorization |
+| RADIUS | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-radius) | [Strict 5](../../fixtures/research/iosxe.json#L2299) · [Inspect 1](../../fixtures/research/iosxe.json#L101) | Servers, groups, ports, retransmit, source, VRF and failover |
+| TACACS+ | V | [local-incomplete 784](#source-784) · [local-rejection 785](#source-785) · [local-readback 791](#source-791) | [Path](../schema/search.md#match-iosxe-tacacs) | [Strict 4](../../fixtures/research/iosxe.json#L1039) | Endpoints, VRFs, ordered groups, deadtime and command authorization |
 | SSH | V | — | [Path](../schema/search.md#match-iosxe-ssh) | [Vector 1](../../fixtures/typed/iosxe.json#L1836) · [Strict 1](../../fixtures/research/iosxe.json#L339) | Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms |
 | TLS and trust | P | — | [Path](../schema/search.md#match-iosxe-tls-and-trust) | [Strict 2](../../fixtures/research/iosxe.json#L444) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | V | — | [Path](../schema/search.md#match-iosxe-file-services) | [Strict 1](../../fixtures/research/iosxe.json#L2243) · [Inspect 1](../../fixtures/research/iosxe.json#L1046) | SCP, SFTP and TFTP source, VRF and permissions |
-| Redundancy | H | — | [Path](../schema/search.md#match-iosxe-redundancy) | [Inspect 1](../../fixtures/research/iosxe.json#L1361) · [Plan 1](../../fixtures/hardware/iosxe.json#L75) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Inspect 2](../../fixtures/research/iosxe.json#L1053) | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Redundancy | H | — | [Path](../schema/search.md#match-iosxe-redundancy) | [Strict 1](../../fixtures/research/iosxe.json#L1361) · [Plan 1](../../fixtures/hardware/iosxe.json#L75) | Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA |
+| Boot and upgrade | P | — | [Path](../schema/search.md#match-iosxe-boot-and-upgrade) | [Strict 3](../../fixtures/research/iosxe.json#L1053) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | — | [Path](../schema/search.md#match-iosxe-configuration-transactions) | [Strict 5](../../fixtures/research/iosxe.json#L1060) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | V | — | — | [Strict 4](../../fixtures/research/iosxe.json#L451) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L1277) · [Inspect 3](../../fixtures/research/iosxe.json#L1305) | DHCP options, identity, bootstrap, template assignment, image drift |
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxe-breakout-and-lanes) | [Plan 4](../../fixtures/hardware/iosxe.json#L30) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | — | [Path](../schema/search.md#match-iosxe-poe) | [Plan 4](../../fixtures/hardware/iosxe.json#L12) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-chassis-and-stacking) | [Plan 5](../../fixtures/hardware/iosxe.json#L39) | Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxe-link-detection) | [Strict 1](../../fixtures/research/iosxe.json#L647) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) · [local-readback 530](#source-530) · [local-readback 591](#source-591) · [local-readback 709](#source-709) | [Path](../schema/search.md#match-iosxe-loopback) | [Strict 1](../../fixtures/research/iosxe.json#L962) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | V | [documented 435](#source-435) · [documented 436](#source-436) · [local-incomplete 497](#source-497) · [local-readback 504](#source-504) · [local-readback 530](#source-530) · [local-readback 591](#source-591) | [Path](../schema/search.md#match-iosxe-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe.json#L1571) · [Inspect 1](../../fixtures/research/iosxe.json#L1578) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -111,7 +111,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Storm control | P | — | [Path](../schema/search.md#match-iosxe-storm-control) | [Strict 1](../../fixtures/research/iosxe.json#L556) | Broadcast/multicast thresholds, pps/bps, traps and shutdown action |
 | CDP | T | [vendor-pass 12](#source-12) | [Path](../schema/search.md#match-iosxe-cdp) | [Strict 3](../../fixtures/research/iosxe.json#L941) | Version, timers, holdtime, global and per-interface overrides |
 | LLDP | V | — | [Path](../schema/search.md#match-iosxe-lldp) | [Vector 5](../../fixtures/typed/iosxe.json#L1747) · [Strict 1](../../fixtures/research/iosxe.json#L353) | Transmit/receive, timers, optional TLVs, management addresses and MED |
-| Multichassis aggregation | P | — | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Inspect 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks |
+| Multichassis aggregation | P | [caveat 782](#source-782) | [Path](../schema/search.md#match-iosxe-multichassis-aggregation) | [Strict 1](../../fixtures/research/iosxe.json#L1291) | vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks |
 | Fabric extenders | ? | — | — | — | FEX IDs, pinning, parent fabric, host ports, dual homing |
 | TRILL and FabricPath | - | — | — | — | Switch IDs, IS-IS fabric, edge ports and multi-destination trees |
 | Storage Ethernet | ? | — | — | — | FCoE, VSAN membership, vFC, FIP snooping and zoning |
@@ -151,7 +151,7 @@ Example links open the first case in each group. Vector includes independent exp
 |---|---|---|---|---|---|
 | Static routes | V | [local-incomplete 221](#source-221) · [local-incomplete 306](#source-306) · [local-incomplete 370](#source-370) · [local-readback 383](#source-383) | [Path](../schema/search.md#match-iosxe-static-routes) | [Vector 9](../../fixtures/typed/iosxe.json#L2403) · [Strict 1](../../fixtures/research/iosxe.json#L178) | v4/v6, default, recursive, discard, distance, tag, name, track and VRF |
 | Policy-based routing | V | — | [Path](../schema/search.md#match-iosxe-policy-based-routing) | [Vector 3](../../fixtures/typed/iosxe.json#L3808) · [Strict 2](../../fixtures/research/iosxe.json#L45) | Source, destination, marks, next-hop groups, tracking and local traffic |
-| ECMP and hashing | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L682) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
+| ECMP and hashing | P | — | — | [Strict 5](../../fixtures/research/iosxe.json#L682) | Max paths, unequal cost, resilient groups, hash seed, tunnels and L4 keys |
 | BFD | V | — | [Path](../schema/search.md#match-iosxe-bfd) | [Strict 1](../../fixtures/research/iosxe.json#L689) | Single/multihop, echo, timers, demand mode, bundle members, per-family destinations, profiles and protocol binding |
 | RIP and RIPng | V | [local-incomplete 497](#source-497) · [local-readback 504](#source-504) | [Path](../schema/search.md#match-iosxe-rip-and-ripng) | [Vector 4](../../fixtures/typed/iosxe.json#L4046) · [Strict 6](../../fixtures/research/iosxe.json#L696) | Versions, default origination, authentication, passive interfaces, partner prefix filters, directional route maps and policies by process and port, offset and timers |
 | EIGRP | V | — | [Path](../schema/search.md#match-iosxe-eigrp) | [Strict 4](../../fixtures/research/iosxe.json#L703) | Classic/named, AS, stub, variance, metrics, passive, summary and authentication |
@@ -239,7 +239,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Control-plane policing | P | — | [Path](../schema/search.md#match-iosxe-control-plane-policing) | [Strict 1](../../fixtures/research/iosxe.json#L612) | Class maps, system policies, ACL match, exception rates and punt paths |
 | Firewall | V | — | [Path](../schema/search.md#match-iosxe-firewall) | [Inspect 2](../../fixtures/research/iosxe.json#L423) | Zones, pairs, state, inspect, default actions, groups, logs and session timeouts |
 | Threat and content policy | P | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L1270) | IDS/IPS, URL filtering, app classification, update feeds and inspection |
-| MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay |
+| MACsec policy | P | — | [Path](../schema/search.md#match-iosxe-macsec-policy) | [Vector 9](../../fixtures/typed/iosxe.json#L397) · [Strict 2](../../fixtures/research/iosxe.json#L199) · [Inspect 1](../../fixtures/research/iosxe.json#L66) | MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay |
 | MACsec forwarding | H | — | — | [Plan 2](../../fixtures/hardware/iosxe.json#L57) | Key rollover, peer fallback, encrypted packet counters, replay drops and line rate |
 | IPsec and IKE | V | [local-rejection 638](#source-638) | [Path](../schema/search.md#match-iosxe-ipsec-and-ike) | [Strict 2](../../fixtures/research/iosxe.json#L437) | v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey |
 | Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L1396) | L2TP, SSL, user pools, split routing, accounting and policy |
@@ -518,3 +518,27 @@ The isolated baseline passed. All 31 console steps returned their expected promp
 **local-readback** · [Catalyst 8000V 17.18.5 OSPFv3 trial 2](../../fixtures/captures/iosxe/c8000v-ospfv3/trial-2.json)
 
 All 27 scoped lines matched in one query after 31 console steps. Two processes on distinct Ethernet interfaces retained the addresses, areas, timers, costs, priority zero and point-to-point network types. No peer, forwarding or persistence checks.
+
+### Source 782
+
+**caveat** · [Catalyst StackWise Virtual](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/ha/svl/svl-configuration-guide/configuring_cisco_stackwise_virtual.html)
+
+Applies to eligible Catalyst switches. Port combinations, dual-active detection and redundancy state require a switch pair. A virtual router is insufficient.
+
+### Source 784
+
+**local-incomplete** · [Catalyst 8000V 17.18.5 AAA trial 1](../../fixtures/captures/iosxe/c8000v-aaa/trial-1.json)
+
+The initial running configuration reader stopped on a control character before any endpoint command. No device support or rejection finding.
+
+### Source 785
+
+**local-rejection** · [Catalyst 8000V 17.18.5 AAA trial 2](../../fixtures/captures/iosxe/c8000v-aaa/trial-2.json)
+
+Fresh guest without sending aaa new-model. All six declarations returned invalid input. No dependent commands ran and no target line matched. Verify the AAA prerequisite separately.
+
+### Source 791
+
+**local-readback** · [Catalyst 8000V 17.18.5 AAA trial 3](../../fixtures/captures/iosxe/c8000v-aaa/trial-3.json)
+
+Explicit aaa new-model confirmed. All 26 endpoint and group steps accepted and 20 scoped lines matched, including group order. No live server, authentication or persistence check.

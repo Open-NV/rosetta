@@ -51,11 +51,14 @@ def main():
         if name == "merge":
             cmd.add_argument("running", type=Path)
     pair = commands.add_parser(
-        "check-pair", help="Compare two isolated vPC or MLAG peer configurations"
+        "check-pair", help="Compare vPC, MLAG, XR mLACP or managed XE firewall HA peers"
     )
-    pair.add_argument("platform", choices=("eos", "nxos"))
+    pair.add_argument("platform", choices=("eos", "nxos", "iosxr", "iosxe_sdwan"))
     pair.add_argument("input", type=Path)
     pair.add_argument("peer", type=Path)
+    pair.add_argument(
+        "--topology", type=Path, help="Expected managed XE RII and tracker mappings in JSON"
+    )
     exchange = commands.add_parser(
         "check-extranet",
         help="Compare two Ethernet RIP configurations with an independent agreement",
@@ -140,7 +143,15 @@ def main():
         }:
             peer = args.peer.read_bytes().decode()
             if args.action == "check-pair":
-                result = check_pair(args.platform, text, peer)
+                topology = None
+                if args.topology is not None:
+                    try:
+                        topology = decode_json(args.topology.read_bytes().decode())
+                    except ValueError:
+                        raise ConfigError("Invalid managed HA inventory") from None
+                    if not isinstance(topology, dict):
+                        raise ConfigError("Invalid managed HA inventory")
+                result = check_pair(args.platform, text, peer, topology=topology)
             elif args.action == "check-sdwan-pair":
                 result = check_sdwan_pair(text, peer, args.left_site, args.right_site)
             elif args.action == "check-vpn-pair":

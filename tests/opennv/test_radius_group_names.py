@@ -168,7 +168,12 @@ def test_named_member_keyword_is_scoped_to_autonomous_ios_and_iosxe(profile, nat
 def test_existing_plain_member_forms_for_other_profiles_stay_unchanged(profile, native):
     typed = parse(profile, native)
     assert "server name" not in render(profile, typed.data())
-    assert typed.groups[0].members == ("192.0.2.81" if profile == "eos" else "192.0.2.82",)
+    if profile == "eos":
+        assert typed.groups[0].members == ("192.0.2.81",)
+    else:
+        (member,) = typed.xr_radius["radius-group"][0]["radius-member"]
+        assert (member["scope"], member["address"]) == ("private", "192.0.2.82")
+        assert "server-private 192.0.2.82 auth-port 1812 acct-port 1813" in render(profile, typed)
 
 
 @pytest.mark.parametrize("profile", ["ios", "iosxe"])

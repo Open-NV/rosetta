@@ -440,6 +440,110 @@
       }
     }
   },
+  "iosxe-c9500-40x-svl-dad-switch-1": {
+    "native_sha256": "9008c36669c961dad7593a97786ddb9fc78c1629ca6f7e8b26c77a24bb9025be",
+    "statements": 8,
+    "syntax_sha256": "f67acb87663bed3b63f95ff7f6749ed53d818d55a2207624142330e30fd2afa6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "stackwise-domain": 10
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/38"
+              },
+              "name": "TenGigabitEthernet1/0/38"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/39"
+              },
+              "name": "TenGigabitEthernet1/0/39"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/40"
+              },
+              "name": "TenGigabitEthernet1/0/40"
+            }
+          ]
+        },
+        "stackwise-ports": {
+          "interface": [
+            {
+              "name": "TenGigabitEthernet1/0/38",
+              "stackwise-virtual-link": 1
+            },
+            {
+              "name": "TenGigabitEthernet1/0/39",
+              "stackwise-virtual-link": 1
+            },
+            {
+              "dual-active-detection": true,
+              "name": "TenGigabitEthernet1/0/40"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
+  "iosxe-c9500-40x-svl-dad-switch-2": {
+    "native_sha256": "b4d2126ab3644bf0051ab76854e6f63c2db3aa5da4a12980301e4ff2f6ff536e",
+    "statements": 8,
+    "syntax_sha256": "78b09d44ebe09738463c05a705f9073dc3b3df43aab1777303483464891cbf93",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "stackwise-domain": 10
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/0/38"
+              },
+              "name": "TenGigabitEthernet2/0/38"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/0/39"
+              },
+              "name": "TenGigabitEthernet2/0/39"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet2/0/40"
+              },
+              "name": "TenGigabitEthernet2/0/40"
+            }
+          ]
+        },
+        "stackwise-ports": {
+          "interface": [
+            {
+              "name": "TenGigabitEthernet2/0/38",
+              "stackwise-virtual-link": 1
+            },
+            {
+              "name": "TenGigabitEthernet2/0/39",
+              "stackwise-virtual-link": 1
+            },
+            {
+              "dual-active-detection": true,
+              "name": "TenGigabitEthernet2/0/40"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-c9500-receive-pause": {
     "native_sha256": "5ad766d5897192067715ea11f963ca8817705b360b304aa3be7840d145d0fb5c",
     "statements": 2,
@@ -474,6 +578,44 @@
     "statements": 1,
     "syntax_sha256": "3509132f50c9a126ab0f084e873af2d65c3fdc5a08fb8e43f20c866dc92c2341",
     "typed": null
+  },
+  "iosxe-c9500-svl-link-id-255-dad": {
+    "native_sha256": "8baeb47a483b9ec57e3303f8120063b995342f344c759526b2d57ded5308f679",
+    "statements": 4,
+    "syntax_sha256": "c75a75ffb7180327e7e638b1b062c6f82f28350d9a57c5a930d02b86f3ed4e36",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "FortyGigabitEthernet1/1/1"
+              },
+              "name": "FortyGigabitEthernet1/1/1"
+            },
+            {
+              "config": {
+                "name": "TenGigabitEthernet1/0/40"
+              },
+              "name": "TenGigabitEthernet1/0/40"
+            }
+          ]
+        },
+        "stackwise-ports": {
+          "interface": [
+            {
+              "name": "FortyGigabitEthernet1/1/1",
+              "stackwise-virtual-link": 255
+            },
+            {
+              "dual-active-detection": true,
+              "name": "TenGigabitEthernet1/0/40"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-lab-asr1000-ethernet-cfm-oam": {
     "native_sha256": "bdf7cf03f36e193ac74d6800c0188e8e894023ca1c0d52cb4126417d4e066aef",
@@ -640,7 +782,14 @@
     "native_sha256": "0370cbec531d94ed42dfef43d432e775df91c5657730b3a41238fffb7197fb12",
     "statements": 2,
     "syntax_sha256": "f3b80c67a2002407b6fc5f1b572332b5d2b719ed930a28e15d4d6c0e96c6c620",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "supervisor-mode": "sso"
+        }
+      }
+    }
   },
   "iosxe-macsec-link-a": {
     "native_sha256": "c69e04d7df8c76fa82b3f6a39c10dc8c9aa71e20afece8393c5b24522c00c617",
@@ -791,6 +940,19 @@
               "name": "GigabitEthernet1/0/12"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxe-stackwise-virtual-domain-pair": {
+    "native_sha256": "a359753139d8e71aa5821197511a06016ec0ef3ce7c873d9c82778d57d5b7450",
+    "statements": 2,
+    "syntax_sha256": "2990dc98ce148fa319a40ac4fb657ec6dcb8fac1b0fa5199d864b15de927235e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "iosxe",
+          "stackwise-domain": 42
         }
       }
     }

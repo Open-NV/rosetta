@@ -37,6 +37,34 @@ def _label(value):
         raise ConfigError("Invalid multichassis identifier")
 
 
+def _heartbeat_address(value):
+    try:
+        parsed = ip_address(value)
+    except (TypeError, ValueError):
+        raise ConfigError("Invalid MLAG heartbeat address") from None
+    if (
+        str(parsed) != value
+        or parsed.is_unspecified
+        or parsed.is_multicast
+        or parsed.is_loopback
+        or parsed.is_reserved
+        or parsed.is_link_local
+    ):
+        raise ConfigError("Invalid MLAG heartbeat address")
+    return value
+
+
+def _delay(value):
+    if value == "infinity":
+        return value
+    if not isinstance(value, str) or not re.fullmatch(r"0|[1-9][0-9]{0,4}", value):
+        raise ConfigError("Invalid MLAG reload delay")
+    number = int(value)
+    if not 0 <= number <= 86400:
+        raise ConfigError("MLAG reload delay outside documented range")
+    return number
+
+
 def _port(value):
     match = _PORT.fullmatch(value) if isinstance(value, str) else None
     if not match or int(match[1]) > 65535:
@@ -80,6 +108,26 @@ class Projection:
             ):
                 store(self.row, "peer-link", "Port-Channel" + match[1])
                 return True
+            if eos and (match := re.fullmatch(r"peer-address heartbeat (\S+)(?: vrf (\S+))?", cmd)):
+                heartbeat = {"peer-address": _heartbeat_address(match[1])}
+                if match[2] is not None:
+                    _label(match[2])
+                    heartbeat["vrf"] = match[2]
+                store(self.row, "heartbeat", heartbeat)
+                return True
+            if eos and (
+                match := re.fullmatch(r"reload-delay(?: mlag)? (infinity|0|[1-9][0-9]{0,4})", cmd)
+            ):
+                store(self.row, "reload-delay", _delay(match[1]))
+                return True
+            if eos and (
+                match := re.fullmatch(r"reload-delay non-mlag (infinity|0|[1-9][0-9]{0,4})", cmd)
+            ):
+                store(self.row, "reload-delay-non-mlag", _delay(match[1]))
+                return True
+            if eos and cmd == "reload-delay mode lacp standby":
+                store(self.row, "reload-delay-mode", "lacp-standby")
+                return True
             if not eos and (match := re.fullmatch(r"role priority ([1-9][0-9]{0,4})", cmd)):
                 store(self.row, "role-priority", int(match[1]))
                 return True
@@ -120,7 +168,18 @@ def validate(row):
         raise ConfigError("Invalid multichassis profile")
     eos = row["profile"] == "eos"
     common = {"profile", "domain", "peer-link", "mc-member"}
-    extra = {"local-interface", "peer-address"} if eos else {"keepalive", "role-priority"}
+    extra = (
+        {
+            "local-interface",
+            "peer-address",
+            "heartbeat",
+            "reload-delay",
+            "reload-delay-non-mlag",
+            "reload-delay-mode",
+        }
+        if eos
+        else {"keepalive", "role-priority"}
+    )
     if row.keys() - common - extra or len(row) == 1:
         raise ConfigError("Unsupported multichassis setting")
     if "domain" not in row and (extra & row.keys() or (eos and "peer-link" in row)):
@@ -142,6 +201,23 @@ def validate(row):
             raise ConfigError("Expected the MLAG control SVI")
     if "peer-address" in row:
         _unicast(row["peer-address"])
+    if "heartbeat" in row:
+        heartbeat = row["heartbeat"]
+        if not isinstance(heartbeat, dict) or set(heartbeat) not in (
+            {"peer-address"},
+            {"peer-address", "vrf"},
+        ):
+            raise ConfigError("Incomplete MLAG heartbeat setting")
+        _heartbeat_address(heartbeat["peer-address"])
+        if "vrf" in heartbeat:
+            _label(heartbeat["vrf"])
+    for key in ("reload-delay", "reload-delay-non-mlag"):
+        if key in row:
+            value = row[key]
+            if value != "infinity" and (type(value) is not int or not 0 <= value <= 86400):
+                raise ConfigError("MLAG reload delay outside documented range")
+    if "reload-delay-mode" in row and row["reload-delay-mode"] != "lacp-standby":
+        raise ConfigError("Invalid MLAG reload-delay mode")
     if "keepalive" in row:
         ka = row["keepalive"]
         if not isinstance(ka, dict) or set(ka) != {"destination", "source", "vrf"}:
@@ -175,6 +251,15 @@ def render(platform, row):
         for key in ("local-interface", "peer-address", "peer-link"):
             if key in row:
                 lines.append(f" {key} {row[key]}")
+        if heartbeat := row.get("heartbeat"):
+            suffix = f" vrf {heartbeat['vrf']}" if "vrf" in heartbeat else ""
+            lines.append(f" peer-address heartbeat {heartbeat['peer-address']}{suffix}")
+        if "reload-delay" in row:
+            lines.append(f" reload-delay mlag {row['reload-delay']}")
+        if "reload-delay-non-mlag" in row:
+            lines.append(f" reload-delay non-mlag {row['reload-delay-non-mlag']}")
+        if row.get("reload-delay-mode") == "lacp-standby":
+            lines.append(" reload-delay mode lacp standby")
     if platform == "nxos":
         if "domain" in row:
             lines.append("vpc domain " + row["domain"])

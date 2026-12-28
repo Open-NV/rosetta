@@ -12,7 +12,7 @@ from ipaddress import ip_address
 
 from .model import ConfigError
 
-PROFILES = {"iosxe", "iosxr", "nxos", "eos", "vyos"}
+PROFILES = {"ios", "iosxe", "iosxr", "nxos", "eos", "vyos"}
 CLI_PROFILES = PROFILES - {"vyos"}
 ASN = re.compile(r"(?:[1-9][0-9]{0,9})")
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,62}")
@@ -71,6 +71,7 @@ def _validate_rows(data: dict) -> None:
     seen_addresses = set()
     preferences = set()
     expected = {
+        "ios": {"id", "address", "port", "refresh"},
         "iosxe": {"id", "address", "port", "refresh"},
         "iosxr": {"id", "address", "port", "transport"},
         "nxos": {"id", "address"},
@@ -78,6 +79,7 @@ def _validate_rows(data: dict) -> None:
         "vyos": {"id", "address", "port", "preference"},
     }[profile]
     allowed = {
+        "ios": expected,
         "iosxe": expected,
         "iosxr": expected | {"preference", "bind-source"},
         "nxos": expected
@@ -99,7 +101,10 @@ def _validate_rows(data: dict) -> None:
         if "port" in row:
             _require(type(row["port"]) is int and 1 <= row["port"] <= 65535)
         if "refresh" in row:
-            _require(type(row["refresh"]) is int and 1 <= row["refresh"] <= 86400)
+            _require(
+                type(row["refresh"]) is int
+                and 1 <= row["refresh"] <= (65535 if profile == "ios" else 86400)
+            )
         if "transport" in row:
             _require(row["transport"] == "tcp")
         if "preference" in row:
@@ -184,7 +189,7 @@ class Projection:
         if self.profile == "vyos":
             return self._vyos(statement)
         parents, line = statement.parents, statement.command
-        if self.profile == "iosxe":
+        if self.profile in {"ios", "iosxe"}:
             if line.startswith("bgp rpki server"):
                 _require(len(parents) == 1 and _router_header(parents[0]))
                 match = re.fullmatch(
@@ -194,7 +199,7 @@ class Projection:
                 address = _host(match[1])
                 port, refresh = _port(match[2]), _seconds(match[3])
                 row = self._row(address, address)
-                _require("port" not in row and "refresh" not in row, "Duplicate IOS XE RPKI cache")
+                _require("port" not in row and "refresh" not in row, "Duplicate BGP RPKI cache")
                 _once(row, "port", port)
                 _once(row, "refresh", refresh)
                 return True
@@ -327,7 +332,7 @@ def render(profile: str, data: dict) -> str:
     validate(data)
     out = []
     for row in data["cache"]:
-        if profile == "iosxe":
+        if profile in {"ios", "iosxe"}:
             out.append(
                 f"bgp rpki server tcp {row['address']} port {row['port']} refresh {row['refresh']}"
             )

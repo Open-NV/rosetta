@@ -641,6 +641,12 @@
     "syntax_sha256": "a2bdbfc4e77d40cc3063bc3cacbd3f799f5d7390884896afa2b4d803e9c0af89",
     "typed": null
   },
+  "iosxr-asr9k-unused-slice-power-save-clear": {
+    "native_sha256": "f9ca528c0bc0689727f2c894e6853c974f4eda903d719598fe60f26e4c41e2f3",
+    "statements": 1,
+    "syntax_sha256": "71c54577335c15964c0ea760ed83dcd571d373cd11a3a1c3d2fdc85f4829e224",
+    "typed": null
+  },
   "iosxr-c8000-carrier-delay": {
     "native_sha256": "ba4569080a90d4a46db6ad69c0ec092dda5247630ee6574f27463169632dd6ec",
     "statements": 2,
@@ -704,6 +710,158 @@
             {
               "family": "sensor",
               "scope": "all"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-iccp-attachment-1": {
+    "native_sha256": "9b40f7fb06d3d91708f2a8268d8e67dd9bf105a8701233e410455b57d7fa3d31",
+    "statements": 23,
+    "syntax_sha256": "96480fd290341fb2e6bbd7e18a19f0c8ed4b0d0d830b1cfdef493a23727cd1a1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "iosxr-bundle": {
+                  "lacp-switchover-suppress-flaps": 300,
+                  "mac-address": "0200.0000.0011",
+                  "mlacp-iccp-group": 10,
+                  "mlacp-port-priority": 10,
+                  "profile": "iosxr",
+                  "wait-while": 100
+                },
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/30"
+                ],
+                "enabled": true,
+                "name": "TenGigE0/0/0/9"
+              },
+              "name": "TenGigE0/0/0/9"
+            }
+          ]
+        },
+        "mpls": {
+          "interface": [
+            {
+              "ldp-enabled": true,
+              "name": "TenGigE0/0/0/9"
+            }
+          ],
+          "ldp-enabled": true,
+          "profile": "iosxr",
+          "router-id": "192.0.2.1"
+        },
+        "xr-iccp": {
+          "iccp-group": [
+            {
+              "backbone-interface": [
+                "TenGigE0/0/0/9"
+              ],
+              "id": 10,
+              "isolation-recovery-delay": 30,
+              "member-neighbor": "192.0.2.2",
+              "node": 1,
+              "system-mac": "0200.0000.0010",
+              "system-priority": 10
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
+  "iosxr-iccp-attachment-2": {
+    "native_sha256": "5d44a26387dc00b4eccca217a7c55fa9b023d0601c37468891d0070ce3b025f0",
+    "statements": 23,
+    "syntax_sha256": "fcab8751490baee08771587e8219337a1cb246a37a4203b15d85c43e3581ee8c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": true,
+                "iosxr-bundle": {
+                  "lacp-switchover-suppress-flaps": 300,
+                  "mac-address": "0200.0000.0011",
+                  "mlacp-iccp-group": 10,
+                  "mlacp-port-priority": 20,
+                  "profile": "iosxr",
+                  "wait-while": 100
+                },
+                "name": "Bundle-Ether10"
+              },
+              "name": "Bundle-Ether10"
+            },
+            {
+              "config": {
+                "channel-group": {
+                  "id": 10,
+                  "mode": "active"
+                },
+                "enabled": true,
+                "name": "TenGigE0/0/0/0"
+              },
+              "name": "TenGigE0/0/0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/30"
+                ],
+                "enabled": true,
+                "name": "TenGigE0/0/0/9"
+              },
+              "name": "TenGigE0/0/0/9"
+            }
+          ]
+        },
+        "mpls": {
+          "interface": [
+            {
+              "ldp-enabled": true,
+              "name": "TenGigE0/0/0/9"
+            }
+          ],
+          "ldp-enabled": true,
+          "profile": "iosxr",
+          "router-id": "192.0.2.2"
+        },
+        "xr-iccp": {
+          "iccp-group": [
+            {
+              "backbone-interface": [
+                "TenGigE0/0/0/9"
+              ],
+              "id": 10,
+              "isolation-recovery-delay": 30,
+              "member-neighbor": "192.0.2.1",
+              "node": 2,
+              "system-mac": "0200.0000.0010",
+              "system-priority": 10
             }
           ],
           "profile": "iosxr"
@@ -791,7 +949,18 @@
     "native_sha256": "9731e0ea9743c7f00bb529fa0e6940f3e2f718d166b5884804813ffc72e06c85",
     "statements": 2,
     "syntax_sha256": "9e9154b5a5f4f3027e5e23e134b13bf793f5a69d2720ff5da4b7dcb7c49982bc",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "iosxr-nsr-disabled": true,
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "iosxr-ncs5500-breakout-4x10-variant": {
     "native_sha256": "37a9d41fbb56c754bb0cb1351658eab19f1bef30a06d7c02d9dc2422c2550bdb",

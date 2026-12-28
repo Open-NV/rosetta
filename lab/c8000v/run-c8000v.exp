@@ -221,6 +221,10 @@ if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) 
     ospfv3_readback
     exit 0
 }
+if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "aaa"} {
+    source [file join [file dirname [info script]] run-c8000v-aaa.exp]
+    exit 0
+}
 if {[info exists env(ROSETTA_C8000V_READBACK)] && $env(ROSETTA_C8000V_READBACK) eq "te"} {
     source [file join [file dirname [info script]] run-c8000v-te.exp]
     exit 0

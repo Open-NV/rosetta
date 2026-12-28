@@ -1,0 +1,285 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-aaa-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "default-tacacs",
+      "expected_readback": [
+        "tacacs-server host 192.0.2.51 timeout 8"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "tacacs-server host 192.0.2.51 timeout 8",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "tacacs-server host 192.0.2.51 timeout 8"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "custom-tacacs",
+      "expected_readback": [
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "alternate-tacacs",
+      "expected_readback": [
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "tacacs-server host 192.0.2.51 port 6049 timeout 11",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "tacacs-order",
+      "expected_readback": [
+        "tacacs-server host 192.0.2.51 timeout 8",
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12",
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11",
+        "aaa group server tacacs+ LAB-TAC",
+        "   server 192.0.2.52 port 5049",
+        "   server 192.0.2.51",
+        "   server 192.0.2.51 port 6049"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "aaa group server tacacs+ LAB-TAC",
+          "mode": "aaa-tacacs",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "server 192.0.2.52 port 5049",
+          "mode": "aaa-tacacs",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "server 192.0.2.51",
+          "mode": "aaa-tacacs",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "server 192.0.2.51 port 6049",
+          "mode": "aaa-tacacs",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "tacacs-server host 192.0.2.51 timeout 8",
+        "tacacs-server host 192.0.2.52 single-connection port 5049 timeout 12",
+        "tacacs-server host 192.0.2.51 port 6049 timeout 11",
+        "aaa group server tacacs+ LAB-TAC",
+        "   server 192.0.2.52 port 5049",
+        "   server 192.0.2.51",
+        "   server 192.0.2.51 port 6049"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "radius-hosts",
+      "expected_readback": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "radius-server host 192.0.2.61",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "radius-order",
+      "expected_readback": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813",
+        "aaa group server radius LAB-RAD",
+        "   server 192.0.2.62 auth-port 2812 acct-port 2813",
+        "   server 192.0.2.61"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "aaa group server radius LAB-RAD",
+          "mode": "aaa-radius",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "server 192.0.2.62 auth-port 2812 acct-port 2813",
+          "mode": "aaa-radius",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "server 192.0.2.61",
+          "mode": "aaa-radius",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "radius-server host 192.0.2.61",
+        "radius-server host 192.0.2.62 auth-port 2812 acct-port 2813",
+        "aaa group server radius LAB-RAD",
+        "   server 192.0.2.62 auth-port 2812 acct-port 2813",
+        "   server 192.0.2.61"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T18:06:37.209215+00:00"
+}

@@ -15,6 +15,7 @@ from .rip import CLASSIC, major_network
 _ETHERNET = re.compile(
     r"(?:Fast|Gigabit|TenGigabit|FortyGigabit|HundredGig)?Ethernet(?:0|[1-9][0-9]*)(?:/(?:0|[1-9][0-9]*)){0,3}"
 )
+_NEXUS_ETHERNET = re.compile(r"Ethernet[1-9][0-9]{0,2}/[1-9][0-9]{0,2}(?:/[1-9][0-9]{0,2})?")
 _XR_NUM = r"(?:0|[1-9][0-9]{0,3})"
 _XR_ETHERNET = re.compile(
     rf"(?:GigabitEthernet|TenGigE|TwentyFiveGigE|FortyGigE|HundredGigE|FourHundredGigE){_XR_NUM}(?:/{_XR_NUM}){{3}}"
@@ -50,7 +51,7 @@ class _Timers:
     timeout: int
 
 
-# This profile excludes explicit timers on IOS, autonomous XE and XR.
+# This profile excludes explicit timers on IOS, autonomous XE, NX-OS and XR.
 _CISCO_DEFAULTS = _Timers(30, 180)
 
 
@@ -68,13 +69,24 @@ def _require(condition):
         raise ConfigError("Invalid or incomplete standalone RIP fragment or agreement")
 
 
+def _physical_pattern(platform):
+    return {"iosxr": _XR_ETHERNET, "nxos": _NEXUS_ETHERNET}.get(platform, _ETHERNET)
+
+
 def _partner(data):
     keys = {"platform", "interface", "address", "export"}
     _require(isinstance(data, dict) and data.keys() in (keys, keys | {"vlan"}))
-    _require(data["platform"] in CLASSIC | {"vyos", "iosxr"} and isinstance(data["interface"], str))
+    _require(
+        data["platform"] in CLASSIC | {"vyos", "iosxr", "nxos"}
+        and isinstance(data["interface"], str)
+    )
     physical, _, unit = data["interface"].partition(".")
-    ethernet = _XR_ETHERNET if data["platform"] == "iosxr" else _ETHERNET
+    ethernet = _physical_pattern(data["platform"])
     vlan = data.get("vlan")
+    if data["platform"] == "nxos":
+        # Start with routed physical Ethernet handoffs. NX-OS dot1q subinterfaces
+        # need a separately documented and closed interface projection.
+        _require(vlan is None)
     if "vlan" in data:
         _require(type(vlan) is int and 1 <= vlan <= 4094)
         if data["platform"] == "vyos":
@@ -184,7 +196,7 @@ def _interface_addresses(device, partner, issues):
     handoff = None
     ports = set()
     parent = partner.interface.split(".")[0] if partner.vlan is not None else None
-    ethernet = _XR_ETHERNET if partner.platform == "iosxr" else _ETHERNET
+    ethernet = _physical_pattern(partner.platform)
     for port in device["interfaces"]["interface"]:
         name, cfg = port["name"], port["config"]
         _require(name not in ports and (name == partner.interface or ethernet.fullmatch(name)))
@@ -192,6 +204,9 @@ def _interface_addresses(device, partner, issues):
         if cfg.get("enabled") is not True:
             issues.add("interface-not-explicitly-enabled")
         allowed = {"name", "description", "enabled"}
+        if partner.platform == "nxos":
+            allowed.add("routed")
+            _require(cfg.get("routed") is True)
         if name == parent:
             _require(cfg.keys() <= allowed)
             continue
@@ -221,6 +236,87 @@ def _interface_addresses(device, partner, issues):
     if local != partner.exports:
         issues.add("connected-export-mismatch")
     return local
+
+
+def _nxos_exchange(device, process, partner, peer):
+    """Require a closed NX-OS RIP instance with exact Ethernet filter direction."""
+    _require(
+        process.keys() == {"id", "family", "vrf", "syntax", "rip-interface"}
+        and process["id"] != "default"
+        and process["family"] == "ipv4"
+        and process["vrf"] == "default"
+        and process["syntax"] == "nxos"
+    )
+    ports = {row["name"] for row in device["interfaces"]["interface"]}
+    links = {row["name"]: row for row in process["rip-interface"]}
+    _require(len(links) == len(process["rip-interface"]) and set(links) == ports)
+    _require(partner.interface in links)
+
+    active = links[partner.interface]
+    active_fields = {"name", "enabled", "route-filter-in", "route-filter-out"}
+    _require(active.keys() == active_fields)
+    _require(active["enabled"] is True)
+
+    filter_names = {}
+    for direction in ("in", "out"):
+        binding = active["route-filter-" + direction]
+        _require(
+            isinstance(binding, dict)
+            and binding.keys() == {"prefix-list"}
+            and isinstance(binding["prefix-list"], str)
+        )
+        filter_names[direction] = binding["prefix-list"]
+
+    local_links = {name: link for name, link in links.items() if name != partner.interface}
+    _require(local_links)
+    local_filter_names = set()
+    for link in local_links.values():
+        _require(link.keys() == {"name", "enabled", "passive", "route-filter-in"})
+        _require(link["enabled"] is True and link["passive"] is True)
+        binding = link["route-filter-in"]
+        _require(
+            isinstance(binding, dict)
+            and binding.keys() == {"prefix-list"}
+            and isinstance(binding["prefix-list"], str)
+        )
+        local_filter_names.add(binding["prefix-list"])
+
+    all_names = [*filter_names.values(), *local_filter_names]
+    _require(len(all_names) == len({name.casefold() for name in all_names}))
+    policy = device["routing-policy"]
+    _require(policy.keys() == {"prefix-list"})
+    rows = policy["prefix-list"]
+    prefix_lists = {}
+    for row in rows:
+        name = row["name"].casefold()
+        _require(name not in prefix_lists)
+        prefix_lists[name] = row
+    _require(set(prefix_lists) == {name.casefold() for name in all_names})
+
+    expected_by_direction = {"in": peer.exports, "out": partner.exports}
+    for direction, expected in expected_by_direction.items():
+        row = prefix_lists[filter_names[direction].casefold()]
+        actual = {entry["prefix"] for entry in row["rule"]}
+        _require(
+            row["family"] == "ipv4"
+            and len(row["rule"]) == len(actual) == len(expected)
+            and actual == {str(prefix) for prefix in expected}
+            and all(
+                entry.keys() == {"sequence", "action", "prefix"} and entry["action"] == "permit"
+                for entry in row["rule"]
+            )
+        )
+
+    for link in local_links.values():
+        row = prefix_lists[link["route-filter-in"]["prefix-list"].casefold()]
+        _require(
+            row["family"] == "ipv4"
+            and len(row["rule"]) == 1
+            and row["rule"][0].keys() == {"sequence", "action", "prefix", "le"}
+            and row["rule"][0]["action"] == "deny"
+            and row["rule"][0]["prefix"] == "0.0.0.0/0"
+            and row["rule"][0]["le"] == 32
+        )
 
 
 def _local_ports(device, partner):
@@ -359,14 +455,31 @@ def _side(text, partner, peer) -> tuple[set[str], _Timers | None]:
         }
         if not report.round_trip or report.unresolved or set(report.issues) != reviewed:
             return {"device-check-failed"}, None
+    elif partner.platform == "nxos":
+        # Preserve check_device's general NX-OS filter review issue. It is only
+        # reviewed here after exact process, attachment, and filter checks pass.
+        if (
+            not report.round_trip
+            or report.unresolved
+            or set(report.issues) != {"nxos-rip-route-filter-review-required"}
+        ):
+            return {"device-check-failed"}, None
     elif not report.passed:
         return {"device-check-failed"}, None
     device = parse(partner.platform, text)[ROOT]
     _require(device.keys() <= {"interfaces", "rip", "routing-policy", "system"})
     _require(device.get("system", {}).keys() <= {"config"})
-    _require(device.get("system", {}).get("config", {}).keys() <= {"hostname"})
+    system_config = device.get("system", {}).get("config", {})
+    if partner.platform == "nxos":
+        _require(system_config.keys() <= {"hostname", "nxos-feature"})
+        _require(system_config.get("nxos-feature") == ["rip"])
+    else:
+        _require(system_config.keys() <= {"hostname"})
     local_networks = _interface_addresses(device, partner, issues)
     (process,) = device["rip"]["rip-process"]
+    if partner.platform == "nxos":
+        _nxos_exchange(device, process, partner, peer)
+        return issues, _CISCO_DEFAULTS
     if partner.platform == "iosxr":
         _xr_exchange(device, process, partner, peer, issues)
         return issues, _CISCO_DEFAULTS

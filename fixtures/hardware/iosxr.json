@@ -331,5 +331,32 @@
     "native": "interface HundredGigE0/0/0/1\n priority-flow-control mode on",
     "scope": "Cisco NCS 5500 100G physical Ethernet port, IOS XR 26.x",
     "verification": "show controllers HundredGigE0/0/0/1 priority-flow-control reports per-CoS state and counters. Verify line-card prerequisites separately."
+  },
+  {
+    "id": "iosxr-asr9k-unused-slice-power-save-clear",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/system_management/command/reference/b-system-managment-cr-asr9000/hardware-redundancy-and-node-administration-commands.html",
+    "assumption": "Synthetic offline sample for the documented no form. Slice 3 is a synthetic target in the documented 1 through 3 range.",
+    "native": "no hw-module power saving location 0/1/CPU0 slice 3",
+    "scope": "Cisco ASR 9000 IOS XR admin configuration, supported line-card location, slice 1 through 3 only",
+    "verification": "Parse removal of the power-saving option offline. Physical port restoration and traffic recovery need separate lab evidence."
+  },
+  {
+    "id": "iosxr-iccp-attachment-1",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching system and bundle MACs, distinct nodes and one active Ethernet member per attachment point. The dual-homed partner and traffic tests are external.",
+    "native": "redundancy iccp group 10\n member neighbor 192.0.2.2\n backbone interface TenGigE0/0/0/9\n isolation recovery-delay 30\n mlacp system mac 0200.0000.0010\n mlacp system priority 10\n mlacp node 1\n!\ninterface Bundle-Ether10\n mac-address 0200.0000.0011\n mlacp iccp-group 10\n mlacp port-priority 10\n bundle wait-while 100\n lacp switchover suppress-flaps 300\n no shutdown\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode active\n no shutdown\n!\ninterface TenGigE0/0/0/9\n ipv4 address 192.0.2.1 255.255.255.252\n no shutdown\n!\nmpls ldp\n router-id 192.0.2.1\n interface TenGigE0/0/0/9\n!\n",
+    "scope": "Cisco ASR 9000 pair running IOS XR 26.x with mLACP-capable Ethernet line cards",
+    "verification": "Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery."
+  },
+  {
+    "id": "iosxr-iccp-attachment-2",
+    "feature": "Multichassis aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html",
+    "assumption": "Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching system and bundle MACs, distinct nodes and one active Ethernet member per attachment point. The dual-homed partner and traffic tests are external.",
+    "native": "redundancy iccp group 10\n member neighbor 192.0.2.1\n backbone interface TenGigE0/0/0/9\n isolation recovery-delay 30\n mlacp system mac 0200.0000.0010\n mlacp system priority 10\n mlacp node 2\n!\ninterface Bundle-Ether10\n mac-address 0200.0000.0011\n mlacp iccp-group 10\n mlacp port-priority 20\n bundle wait-while 100\n lacp switchover suppress-flaps 300\n no shutdown\n!\ninterface TenGigE0/0/0/0\n bundle id 10 mode active\n no shutdown\n!\ninterface TenGigE0/0/0/9\n ipv4 address 192.0.2.2 255.255.255.252\n no shutdown\n!\nmpls ldp\n router-id 192.0.2.2\n interface TenGigE0/0/0/9\n!\n",
+    "scope": "Cisco ASR 9000 pair running IOS XR 26.x with mLACP-capable Ethernet line cards",
+    "verification": "Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery."
   }
 ]

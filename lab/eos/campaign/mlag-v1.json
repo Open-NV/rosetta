@@ -1,0 +1,159 @@
+{
+  "case_set_id": "eos-mlag-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "vlan 4094",
+    "LAB-MLAG",
+    "LAB-MLAG-PEER",
+    "mlag configuration",
+    "interface Port-Channel100",
+    "peer-address heartbeat"
+  ],
+  "cases": [
+    {
+      "id": "mlag-vlan-trunk-group",
+      "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+      "assumption": "Create the dedicated peer VLAN and assign its EOS trunk group without attaching a physical peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "vlan 4094",
+          "mode": "vlan"
+        },
+        {
+          "command": "trunk group LAB-MLAG-PEER",
+          "mode": "vlan"
+        }
+      ],
+      "expected": [
+        "vlan 4094",
+        "   trunk group LAB-MLAG-PEER"
+      ]
+    },
+    {
+      "id": "mlag-svi-no-autostate",
+      "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+      "assumption": "Configure one side of a documentation-address peer SVI and disable autostate. This does not create or verify a second peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Vlan4094",
+          "mode": "interface"
+        },
+        {
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface"
+        },
+        {
+          "command": "no autostate",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Vlan4094",
+        "   ip address 192.0.2.1/30",
+        "   no autostate"
+      ]
+    },
+    {
+      "id": "mlag-peer-vlan-stp-exclusion",
+      "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+      "assumption": "Exclude only the peer VLAN from spanning tree on this isolated synthetic switch.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "no spanning-tree vlan-id 4094",
+          "mode": "global"
+        }
+      ],
+      "expected": [
+        "no spanning-tree vlan-id 4094"
+      ]
+    },
+    {
+      "id": "mlag-port-channel-trunk-group",
+      "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+      "assumption": "Create an unbound peer-link aggregate and apply the dedicated trunk group. No Ethernet member or peer is attached.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Port-Channel100",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport mode trunk",
+          "mode": "interface"
+        },
+        {
+          "command": "switchport trunk group LAB-MLAG-PEER",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Port-Channel100",
+        "   switchport mode trunk",
+        "   switchport trunk group LAB-MLAG-PEER"
+      ]
+    },
+    {
+      "id": "mlag-domain-readback",
+      "source": "https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation",
+      "assumption": "Add one side of the MLAG domain, including its expected reciprocal documentation peer address, heartbeat address, peer-link and reload delay. No peer exists and no state or failover is tested.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "mlag configuration",
+          "mode": "mlag"
+        },
+        {
+          "command": "domain-id LAB-MLAG",
+          "mode": "mlag"
+        },
+        {
+          "command": "local-interface Vlan4094",
+          "mode": "mlag"
+        },
+        {
+          "command": "peer-address 192.0.2.2",
+          "mode": "mlag"
+        },
+        {
+          "command": "peer-address heartbeat 198.51.100.2",
+          "mode": "mlag"
+        },
+        {
+          "command": "peer-link Port-Channel100",
+          "mode": "mlag"
+        },
+        {
+          "command": "reload-delay mlag 300",
+          "mode": "mlag"
+        }
+      ],
+      "expected": [
+        "mlag configuration",
+        "   domain-id LAB-MLAG",
+        "   local-interface Vlan4094",
+        "   peer-address 192.0.2.2",
+        "   peer-address heartbeat 198.51.100.2",
+        "   peer-link Port-Channel100",
+        "   reload-delay mlag 300"
+      ]
+    }
+  ]
+}

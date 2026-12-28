@@ -2210,5 +2210,68 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/service/tftp-server.html",
     "assumption": "The directory is rooted under /config and uploads remain disabled by default. The address must be assigned locally and the named VRF must already exist. The candidate is syntax-only.",
     "native": "set service tftp-server directory '/config/tftpboot'\nset service tftp-server listen-address '2001:db8::1' vrf 'MGMT'\nset service tftp-server port '6969'"
+  },
+  {
+    "id": "vyos-aaa-radius-server-disabled-retained",
+    "feature": "radius",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "An isolated disabled RADIUS endpoint preserves port and timeout. Device review must require at least one active server and a key for every endpoint.",
+    "native": "set system login radius server 192.0.2.61 port 1812\nset system login radius server 192.0.2.61 timeout 3\nset system login radius server 192.0.2.61 disable\n"
+  },
+  {
+    "id": "vyos-aaa-radius-source-timeout",
+    "feature": "radius",
+    "source": "https://docs.vyos.io/en/rolling/configuration/system/login.html",
+    "assumption": "Explicit RADIUS request source with a per-server timeout. Supply routing, the source interface and shared credentials separately.",
+    "native": "set system login radius server 192.0.2.62 port 1812\nset system login radius server 192.0.2.62 timeout 5\nset system login radius source-address 192.0.2.1\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-source-timeout-mandatory",
+    "feature": "tacacs",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "Set the TACACS+ timeout globally alongside the IPv4 request source and mandatory reject handling. Rejection and transport failure are separate outcomes. No shared key is supplied.",
+    "native": "set system login tacacs server 192.0.2.63 port 49\nset system login tacacs timeout 5\nset system login tacacs source-address 192.0.2.1\nset system login tacacs security-mode mandatory\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-implicit-optional-security-mode",
+    "feature": "tacacs",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "Leave security mode implicit for a TACACS+ endpoint. The pinned schema defaults to optional. Test reject and timeout paths separately with a recovery console. No key is present.",
+    "native": "set system login tacacs server 192.0.2.64 port 49\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-active-disabled",
+    "feature": "tacacs",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/system_login.py#L160-L221",
+    "assumption": "One enabled and one disabled TACACS+ endpoint. Both require keys before commit. See the isolated live ISO capture for the non-secret readback only.",
+    "native": "set interfaces ethernet eth0 address 192.0.2.71/24\nset system login tacacs server 192.0.2.63 port 5049\nset system login tacacs server 192.0.2.64 port 5049\nset system login tacacs server 192.0.2.64 disable\nset system login tacacs security-mode mandatory\nset system login tacacs timeout 5\nset system login tacacs source-address 192.0.2.71\n"
+  },
+  {
+    "id": "vyos-aaa-tacacs-vrf",
+    "feature": "tacacs",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "Select a previously defined VRF and a global timeout for TACACS+ requests. The operator must supply the referenced VRF and endpoint key.",
+    "native": "set system login tacacs server 192.0.2.68 port 5049\nset system login tacacs vrf MGMT\nset system login tacacs timeout 12\nset system login tacacs security-mode optional\n"
+  },
+  {
+    "id": "vyos-aaa-radius-dual-source-priority",
+    "feature": "radius",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/radius-server-ipv4-ipv6.xml.i",
+    "assumption": "One request source for each address family. The two active endpoints use independent timeouts and priorities. Mandatory applies on an explicit reject. Keys and source interfaces are external.",
+    "native": "set system login radius source-address 192.0.2.71\nset system login radius source-address 2001:db8:71::1\nset system login radius server 2001:db8:71::8 port 2812\nset system login radius server 2001:db8:71::8 priority 1\nset system login radius server 2001:db8:71::8 timeout 4\nset system login radius server 192.0.2.68 port 1812\nset system login radius server 192.0.2.68 priority 255\nset system login radius server 192.0.2.68 timeout 6\nset system login radius security-mode mandatory\n"
+  },
+  {
+    "id": "vyos-aaa-radius-time-budget",
+    "feature": "radius",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/src/conf_mode/system_login.py#L160-L221",
+    "assumption": "The two active timeouts sum to 50 seconds. The disabled server retains its larger timeout. All three need separate credentials for commit. This tests configuration limits only.",
+    "native": "set system login radius server 192.0.2.65 timeout 30\nset system login radius server 192.0.2.66 timeout 20\nset system login radius server 192.0.2.67 timeout 240\nset system login radius server 192.0.2.67 disable\nset system login radius security-mode optional\n"
+  },
+  {
+    "id": "vyos-aaa-radius-vrf",
+    "feature": "radius",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/system_login.xml.in",
+    "assumption": "Bind RADIUS to an external VRF. Confirm the VRF, routing and credentials before attempting any access-policy change.",
+    "native": "set system login radius server 192.0.2.64 port 2812\nset system login radius server 192.0.2.64 priority 128\nset system login radius vrf MGMT\n"
   }
 ]

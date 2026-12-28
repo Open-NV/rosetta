@@ -1,0 +1,285 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-mlag-v1",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "mlag-vlan-trunk-group",
+      "expected_readback": [
+        "vlan 4094",
+        "   trunk group LAB-MLAG-PEER"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "vlan 4094",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "trunk group LAB-MLAG-PEER",
+          "mode": "vlan",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "vlan 4094",
+        "   trunk group LAB-MLAG-PEER"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "mlag-svi-no-autostate",
+      "expected_readback": [
+        "interface Vlan4094",
+        "   ip address 192.0.2.1/30",
+        "   no autostate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Vlan4094",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "ip address 192.0.2.1/30",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "no autostate",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Vlan4094",
+        "   no autostate",
+        "   ip address 192.0.2.1/30"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "mlag-peer-vlan-stp-exclusion",
+      "expected_readback": [
+        "no spanning-tree vlan-id 4094"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "no spanning-tree vlan-id 4094",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "no spanning-tree vlan-id 4094"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "mlag-port-channel-trunk-group",
+      "expected_readback": [
+        "interface Port-Channel100",
+        "   switchport mode trunk",
+        "   switchport trunk group LAB-MLAG-PEER"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Port-Channel100",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "switchport mode trunk",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "switchport trunk group LAB-MLAG-PEER",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Port-Channel100",
+        "   switchport mode trunk",
+        "   switchport trunk group LAB-MLAG-PEER"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "mlag-domain-readback",
+      "expected_readback": [
+        "mlag configuration",
+        "   domain-id LAB-MLAG",
+        "   local-interface Vlan4094",
+        "   peer-address 192.0.2.2",
+        "   peer-address heartbeat 198.51.100.2",
+        "   peer-link Port-Channel100",
+        "   reload-delay mlag 300"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "mlag configuration",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "domain-id LAB-MLAG",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "local-interface Vlan4094",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "peer-address 192.0.2.2",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "peer-address heartbeat 198.51.100.2",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 6,
+          "command": "peer-link Port-Channel100",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 7,
+          "command": "reload-delay mlag 300",
+          "mode": "mlag",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 8,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "mlag configuration",
+        "   domain-id LAB-MLAG",
+        "   local-interface Vlan4094",
+        "   peer-address 192.0.2.2",
+        "   peer-address heartbeat 198.51.100.2",
+        "   peer-link Port-Channel100",
+        "   reload-delay mlag 300"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T19:17:34.806698+00:00"
+}

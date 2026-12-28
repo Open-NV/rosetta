@@ -1,0 +1,260 @@
+# Inspect the fixed endpoint plan in an isolated disposable C8000V.
+# Only fixed status labels, counts and per-command match bits leave the process.
+set aaa_model [expr {[info exists env(ROSETTA_C8000V_AAA_MODEL)] && $env(ROSETTA_C8000V_AAA_MODEL) eq "1"}]
+proc aaa_status {value} {
+    global capture
+    set path [file join [file dirname $capture] c8000v-aaa-status.txt]
+    set fd [open "$path.part" w]
+    puts $fd $value
+    close $fd
+    file rename -force -- "$path.part" $path
+}
+proc aaa_stop {reason} {
+    puts stderr "C8000V stage: stopped at fixed AAA check $reason"
+    aaa_status runner-failed
+    exit 1
+}
+proc aaa_send {command prompt top index} {
+    global timeout command_timeout_seconds terms_prompt_pattern
+    set_stage_timeout "AAA endpoint command" $command_timeout_seconds "step $index"
+    set status accepted
+    send -- "$command\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { aaa_stop terms }
+        -nocase -re {% invalid input} {
+            set status rejected-invalid-input
+            exp_continue -continue_timer
+        }
+        -nocase -re {% incomplete command} {
+            set status rejected-incomplete-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% ambiguous command} {
+            set status rejected-ambiguous-command
+            exp_continue -continue_timer
+        }
+        -nocase -re {% ?(error|aaa:|aaa |please |cannot|must |not allowed)|unknown command} {
+            set status rejected-command-error
+            exp_continue -continue_timer
+        }
+        -re $prompt {
+            # Entering submode is the only permission to issue child commands.
+            if {$top && $status ne "accepted"} { aaa_stop "ambiguous-mode-$index" }
+            return $status
+        }
+        -re {ROSETTA-C8000V\(config\)# *$} {
+            if {!$top} { aaa_stop "lost-submode-$index" }
+            if {$status eq "accepted"} { set status rejected-command-error }
+            return $status
+        }
+        -re {ROSETTA-C8000V\([a-zA-Z0-9+_-]+\)# *$} { aaa_stop "unexpected-mode-$index" }
+        timeout { aaa_stop "command-timeout-$index" }
+        eof { qemu_failure "AAA endpoint step $index" }
+    }
+}
+proc aaa_read {phase rows} {
+    global terms_prompt_pattern readback_timeout_seconds timeout aaa_model
+    set model_matches 0
+    set target {}
+    set keys {}
+    set owner ""
+    set expected_order [dict create]
+    foreach cmd $rows {
+        if {[string trim $cmd] eq "exit"} { continue }
+        set token [string trim $cmd]
+        if {[string index $cmd 0] ne " "} {
+            set owner $token
+            dict set target $owner 1
+        } elseif {[string match "aaa group *" $owner]} {
+            dict lappend expected_order $owner $token
+        }
+        lappend keys [list $owner $token]
+    }
+    if {[llength $keys] != 20 || [dict size $target] != 6} { aaa_stop plan }
+    set seen [dict create]
+    set actual_order [dict create]
+    set block ""
+    set unmodeled 0
+    set opening 0
+    set banner ""
+    # IOS can redraw the CLI asynchronously after "end". Allow those
+    # messages to finish before the terminal command synchronizes the prompt.
+    if {[info exists ::env(ROSETTA_C8000V_SETTLE)] && $::env(ROSETTA_C8000V_SETTLE) eq "1"} {
+        after 25000
+    }
+    set ends 0
+    set hostname 0
+    checked_command "terminal length 0" {ROSETTA-C8000V# *$} "disable AAA $phase pagination"
+    set_stage_timeout "AAA $phase readback" $readback_timeout_seconds "checking selected endpoints"
+    send -- "show running-config\r"
+    expect {
+        -nocase -re $terms_prompt_pattern { aaa_stop terms }
+        -re {([^\r\n]*)[\r\n]+} {
+            set raw $expect_out(1,string)
+            regsub -all {\x1b\[[0-9;]*m} $raw "" raw
+            # Ignore bytes outside the configuration frame only. A banner,
+            # terminal redraw or startup message must never become a match.
+            if {[regexp -nocase {% invalid input|% incomplete command|% ambiguous command|% error|unknown command|--more--|press any key} $raw]} {
+                aaa_stop "framing-$phase"
+            }
+            if {!$opening} {
+                if {[regexp {^Current configuration[ \t]*:[ \t]+[0-9]+ bytes[ \t]*$} $raw]} {
+                    set opening 1
+                    puts stderr "C8000V stage: AAA $phase configuration frame opened"
+                } elseif {[regexp -nocase {^[ \t]*(banner |hostname |aaa group |tacacs server |radius server |end$)} $raw]} {
+                    aaa_stop "unexpected-preamble-$phase"
+                }
+                exp_continue -continue_timer
+            }
+            if {$banner ne ""} {
+                if {$raw eq $banner} { set banner "" }
+                exp_continue -continue_timer
+            }
+            if {[regexp {^banner[ \t]+[^ \t]+[ \t]+(\^.|[^\r\n\t ])$} $raw -> delimiter]} {
+                if {$block ne "" || $ends} { aaa_stop "unexpected-banner-$phase" }
+                set banner $delimiter
+                exp_continue -continue_timer
+            }
+            if {[regexp {[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]} $raw]} {
+                if {[string first "\033" $raw] >= 0} { aaa_stop "escape-in-frame-$phase" }
+                if {[string first "\010" $raw] >= 0} { aaa_stop "backspace-in-frame-$phase" }
+                aaa_stop "controls-in-frame-$phase"
+            }
+            regsub -all {[ \t]+} [string trim $raw] { } line
+            if {$line eq ""} { exp_continue -continue_timer }
+            if {$ends || [regexp -nocase {^banner |^Current configuration} $line]} {
+                aaa_stop "framing-$phase"
+            } elseif {$line eq "hostname ROSETTA-C8000V"} {
+                incr hostname
+                set block ""
+            } elseif {$line eq "end"} {
+                incr ends
+                set block ""
+            } elseif {$line eq "!"} {
+                set block ""
+            } elseif {[string index $raw 0] ni {" " "\t"}} {
+                set block ""
+                if {$aaa_model && $line eq "aaa new-model"} {
+                    if {$phase eq "pre"} { aaa_status preexisting-target; exit 1 }
+                    incr model_matches
+                } elseif {$aaa_model && $phase eq "post" && $line eq "no aaa new-model"} {
+                    aaa_stop model-disabled
+                } elseif {[dict exists $target $line]} {
+                    if {$phase eq "pre"} { aaa_status preexisting-target; exit 1 }
+                    set block $line
+                    set key [list $block $line]
+                    if {[dict exists $seen $key]} { aaa_stop duplicate-header }
+                    dict set seen $key 1
+                } elseif {[regexp -nocase {^(tacacs server LAB-TAC[12]|radius server LAB-RAD[12]|aaa group server (tacacs\+|radius) LAB-(TAC|RAD))($| )} $line]} {
+                    if {$phase eq "pre"} { aaa_status preexisting-target; exit 1 }
+                    incr unmodeled
+                }
+            } elseif {$block ne ""} {
+                set key [list $block $line]
+                if {$key ni $keys || [dict exists $seen $key]} {
+                    incr unmodeled
+                } else {
+                    dict set seen $key 1
+                }
+                if {[dict exists $expected_order $block] && [string match "server *" $line]} {
+                    dict lappend actual_order $block $line
+                }
+            }
+            exp_continue -continue_timer
+        }
+        -re {^(\x1b\[[0-9;]*m)*ROSETTA-C8000V#[ \t]*(\x1b\[[0-9;]*m)*$} {}
+        timeout { aaa_stop "readback-$phase" }
+        eof { qemu_failure "AAA $phase readback" }
+    }
+    if {$ends != 1 || $opening != 1 || $hostname != 1 || $banner ne ""} { aaa_stop "incomplete-$phase" }
+    if {$phase eq "pre"} { return }
+    set bits {}
+    foreach key $keys {
+        lassign $key parent line
+        set found [dict exists $seen $key]
+        if {$parent ne $line && [dict exists $expected_order $parent]} {
+            if {![dict exists $actual_order $parent] || [dict get $actual_order $parent] ne [dict get $expected_order $parent]} {
+                set found 0
+            }
+        }
+        lappend bits $found
+    }
+    if {$phase eq "post" && $aaa_model && $model_matches != 1} { aaa_stop model-readback }
+    return [list $bits $unmodeled]
+}
+proc aaa_readback {} {
+    global capture aaa_model
+    set model_digest add800e1cc76ccc85fc6a154e780fcd6a7c6f6324fb16c55d5b06607e1d6dd04
+    if {$aaa_model} {
+        set model_plan [file join [file dirname [info script]] aaa-new-model.cfg]
+        if {[lindex [exec sha256sum $model_plan] 0] ne $model_digest} { aaa_stop model-digest }
+    }
+    set plan [file join [file dirname [info script]] aaa.cfg]
+    set digest 82c565d14d64b8b9e2e7c0a7820dab566ffbd31dee5ce8f607283168ff7e5676
+    if {[lindex [exec sha256sum $plan] 0] ne $digest} { aaa_stop digest }
+    set fd [open $plan r]
+    set rows [split [string trimright [read $fd] "\n"] "\n"]
+    close $fd
+    if {[llength $rows] != 26} { aaa_stop count }
+    checked_command "end" {ROSETTA-C8000V# *$} "start AAA preflight"
+    aaa_read pre $rows
+    checked_command "configure terminal" {ROSETTA-C8000V\(config\)# *$} "configure isolated AAA endpoints"
+    if {$aaa_model} {
+        checked_command "aaa new-model" {ROSETTA-C8000V\(config\)# *$} "enable isolated AAA model"
+    }
+    set outcomes {}
+    set parent_ok 0
+    set i 0
+    foreach raw $rows {
+        incr i
+        set line [string trim $raw]
+        set top [expr {[string index $raw 0] ne " "}]
+        if {$top} {
+            if {[string match "tacacs server *" $line]} {
+                set prompt {ROSETTA-C8000V\(config-(server-tacacs|tacacs-server)\)# *$}
+            } elseif {[string match "radius server *" $line]} {
+                set prompt {ROSETTA-C8000V\(config-(radius-server|server-radius)\)# *$}
+            } elseif {[string match "aaa group server tacacs+ *" $line]} {
+                set prompt {ROSETTA-C8000V\(config-sg-tacacs\+?\)# *$}
+            } elseif {[string match "aaa group server radius *" $line]} {
+                set prompt {ROSETTA-C8000V\(config-sg-radius\)# *$}
+            } else { aaa_stop plan }
+        } elseif {!$parent_ok} {
+            lappend outcomes skipped-parent-rejected
+            continue
+        } elseif {$line eq "exit"} {
+            set prompt {ROSETTA-C8000V\(config\)# *$}
+        }
+        set result [aaa_send $line $prompt $top $i]
+        if {$line eq "exit" && $result ne "accepted"} { aaa_stop exit }
+        if {$top} { set parent_ok [expr {$result eq "accepted"}] }
+        lappend outcomes $result
+        puts stderr "C8000V stage: AAA command $i $result"
+    }
+    checked_command "end" {ROSETTA-C8000V# *$} "end AAA configuration"
+    lassign [aaa_read post $rows] bits unmodeled
+    set fd [open "$capture.part" w]
+    if {$aaa_model} {
+        puts $fd "C8000V AAA endpoint projection v2"
+        puts $fd "model-enabled $model_digest"
+    } else {
+        puts $fd "C8000V AAA endpoint projection v1"
+    }
+    puts $fd "plan $digest"
+    puts $fd "baseline clear"
+    puts $fd "unmodeled $unmodeled"
+    set i 0
+    foreach result $outcomes { incr i; puts $fd [format "command-%02d %s" $i $result] }
+    set i 0
+    foreach bit $bits { incr i; puts $fd [format "match-%02d %s" $i $bit] }
+    close $fd
+    file rename -force -- "$capture.part" $capture
+    if {[lsearch -exact [lrange $bits 0 13] 0] >= 0 || [lsearch -not -exact [lrange $outcomes 0 17] accepted] >= 0} {
+        aaa_status endpoint-readback-partial
+    } elseif {[lsearch -exact [lrange $bits 14 19] 0] >= 0 || [lsearch -not -exact [lrange $outcomes 18 end] accepted] >= 0} {
+        aaa_status groups-rejected
+    } elseif {$unmodeled} {
+        aaa_status endpoint-readback-partial
+    } else { aaa_status complete }
+}
+aaa_readback

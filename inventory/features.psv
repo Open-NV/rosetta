@@ -10,11 +10,11 @@ System|Console and VTY|Line ranges, timeout, access-class, transport and termina
 System|Local users and RBAC|Privilege, groups, command roles, password references and SSH keys|V|V|C|V|V|V|P|V
 System|AAA method lists|Login, exec, commands, accounting, named/default and fallback|V|V|C|V|V|V|P|P
 System|RADIUS|Servers, groups, ports, retransmit, source, VRF and failover|V|V|C|V|V|V|V|V
-System|TACACS+|Legacy hosts, named groups, deadtime and command authorization|V|V|C|V|V|V|V|P
+System|TACACS+|Endpoints, VRFs, ordered groups, deadtime and command authorization|V|V|C|V|V|V|V|P
 System|SSH|Version, client source interface and VRF, source filtering, idle timeout, host key references and algorithms|V|V|C|V|V|V|V|V
 System|TLS and trust|Trustpoint, enrollment, CA chain, expiry and rotation without key material|P|P|C|P|P|P|P|P
 System|File services|SCP, SFTP and TFTP source, VRF and permissions|V|V|C|V|V|V|?|P
-System|Redundancy|Standby supervisor, SSO, NSF and switchover on redundant hardware|H|H|H|H|H|H|H|-
+System|Redundancy|Standby supervisor, SSO, NSF, BGP NSR, switchover, redundant power feeds and managed application HA|H|H|H|H|H|H|H|-
 System|Boot and upgrade|Image variables, install/boot modes, rollback, ISSU, warm restart|P|P|C|P|P|P|P|P
 System|Configuration transactions|Archive, checkpoint, rollback, commit confirmed and persistence|P|V|C|V|V|V|V|V
 System|Event automation|Applet, scheduler, event trigger, on-box script and restricted runtime|V|V|C|V|P|V|P|V
@@ -44,7 +44,7 @@ Interfaces|NIC offload|Checksum, segmentation, merging, switchdev, driver capabi
 Interfaces|Hardware flow offload|Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback|?|?|?|?|?|?|?|H
 Interfaces|Breakout and lanes|Profile selection, child interfaces, naming, reload and dependency order|?|H|H|H|H|H|H|?
 Interfaces|PoE|Inline power, class, policing, negotiation and fault recovery|H|H|H|H|?|H|?|-
-Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, VDC and module provisioning|H|H|H|H|H|H|H|-
+Interfaces|Chassis and stacking|Stack member IDs, priorities, virtual chassis, SVL and dual-active detection, VDC, slot power and module provisioning|H|H|H|H|H|H|H|-
 Interfaces|Link detection|Carrier delay, debounce, dampening, UDLD, errdisable and recovery|P|P|?|P|P|P|P|P
 Interfaces|Loopback|Numbered, host routes, secondary addresses, VRF, source use|V|V|C|T|V|V|V|V
 Interfaces|Ethernet WAN|Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection|V|V|C|P|P|V|P|V
@@ -65,7 +65,7 @@ Switching|STP edge protection|PortFast/edge, BPDU guard/filter, root/loop guard 
 Switching|Storm control|Broadcast/multicast thresholds, pps/bps, traps and shutdown action|P|P|?|P|P|P|P|?
 Switching|CDP|Version, timers, holdtime, global and per-interface overrides|T|T|C|T|V|?|?|P
 Switching|LLDP|Transmit/receive, timers, optional TLVs, management addresses and MED|V|V|C|V|V|V|V|V
-Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, consistency checks|H|P|?|T|P|V|P|?
+Switching|Multichassis aggregation|vPC domain, peer link, keepalive, MLAG, ICCP, mLACP, isolation timers and peer consistency checks|H|P|?|T|P|V|P|?
 Switching|Fabric extenders|FEX IDs, pinning, parent fabric, host ports, dual homing|-|?|-|H|?|?|-|-
 Switching|TRILL and FabricPath|Switch IDs, IS-IS fabric, edge ports and multi-destination trees|-|-|-|H|-|-|-|-
 Switching|Storage Ethernet|FCoE, VSAN membership, vFC, FIP snooping and zoning|?|?|-|H|?|?|?|-
@@ -122,8 +122,8 @@ BGP|Prefix limits|Threshold, warning only, teardown, restart, IPv4/v6 per AF and
 BGP|Origination|Network mask, aggregate, summary-only, suppress and unsuppress, default originate|V|V|C|V|V|V|V|V
 BGP|Path selection|Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath|V|V|C|V|V|V|V|V
 BGP|Route reflection|Client, cluster ID, advertise additional paths, route server and next hop|V|V|?|V|V|V|V|V
-BGP|RPKI|Validator endpoints, polling, source VRF, failure modes and origin validation policy|?|P|?|P|V|V|?|V
-BGP|BGP monitoring|BMP targets, pre/post policy, initial dump, VRF and timestamps|?|V|?|P|V|V|V|V
+BGP|RPKI|Validator endpoints, polling, source VRF, failure modes and origin validation policy|P|P|?|P|V|V|?|V
+BGP|BGP monitoring|BMP targets, pre/post policy, initial dump, VRF and timestamps|P|V|?|P|V|V|V|V
 BGP|FlowSpec|Match components, address families, validation, actions and TCAM distribution|?|P|?|?|P|P|?|P
 BGP|Link state|BGP-LS, topology export, traffic engineering attributes and policy|?|V|?|P|V|V|?|P
 Multicast|IGMP and MLD|Version, source filters, joins, querier, timers, last member and groups|V|V|C|V|V|V|P|V
@@ -158,7 +158,7 @@ Security|ACL bindings|Routed, bridged, management, control plane, ingress/egress
 Security|Control-plane policing|Class maps, system policies, ACL match, exception rates and punt paths|P|P|C|P|P|P|P|P
 Security|Firewall|Zones, pairs, state, inspect, default actions, groups, logs and session timeouts|P|V|C|?|?|?|?|V
 Security|Threat and content policy|IDS/IPS, URL filtering, app classification, update feeds and inspection|X|P|C|-|-|-|-|P
-Security|MACsec policy|MKA, pre-shared key references, EAP, cipher suite, SCI, confidentiality and replay|P|P|C|P|P|P|P|V
+Security|MACsec policy|MKA, pre-shared key references, EAPoL mapping, cipher suite, SCI, confidentiality, tag visibility and replay|P|P|C|P|P|P|P|V
 Security|MACsec forwarding|Key rollover, peer fallback, encrypted packet counters, replay drops and line rate|H|H|H|H|H|H|H|P
 Security|IPsec and IKE|v1/v2, proposals, selectors, profiles, certificate refs, VTI, NAT-T, DPD and rekey|V|V|C|X|P|P|?|V
 Security|Remote access|L2TP, SSL, user pools, split routing, accounting and policy|P|P|C|-|?|-|-|V

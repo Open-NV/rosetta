@@ -47,7 +47,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
 - [Ethernet pair checks](docs/ethernet-controls.md#compare-two-handoff-configurations) compare the configured rate, duplex, negotiation, FEC and pause directions at opposite ends.
 - [RIPv2 lab results](lab/eos/rip/README.md#observed-filter-behavior-on-ceosarm-lab-4358m) flag a cEOS interface-filter mismatch. The [VyOS passive port trial](lab/vyos/rip_guard/) checked local imports before and after adding explicit filters.
-- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
+- [Partner route checks](docs/ethernet-wan.md#checking-an-extranet-agreement) compare both sides of a RIPv2 extranet against an independent exchange agreement. Examples cover [IOS with autonomous XE](fixtures/devices/extranet/), [IOS with IOS XR](docs/examples/extranet-xr/) [two Nexus switches](docs/examples/extranet-nxos/) and autonomous XE with VyOS on [untagged](docs/examples/extranet-vyos/) or [single-tagged Ethernet](docs/examples/extranet-vyos-tagged/).
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
@@ -123,10 +123,11 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Offline scale checks](docs/scale.md) generate larger configurations and check each rendered statement.
 - [Local authorization](docs/local-access.md) covers offline privilege, role, task and operator-group fragments.
 - [AAA method lists](docs/aaa-method-lists.md) preserve method order, check dependencies and flag management access changes for review.
-- [AAA server configuration](docs/aaa-servers.md) models non-secret RADIUS and TACACS+ endpoints, groups and selected transport options.
+- [Boot and provisioning settings](docs/boot-settings.md) covers local Cisco and EOS image selectors, console rates and Cisco 8000 Bootz configuration.
+- [AAA server configuration](docs/aaa-servers.md) covers RADIUS and TACACS+ endpoint identity, ordered groups, managed XE private members and VyOS commit checks. See the [isolated readbacks](docs/aaa-servers.md#reproduce-the-observations).
 - [VyOS NAT64 and CGNAT](docs/vyos-nat64-cgnat.md) cover translation pools and subscriber capacity. [VyOS base firewall filters](docs/vyos-firewall-base.md) cover IPv4 and IPv6 input and forwarding rules.
 - [NAT44 profiles](docs/nat44.md) preserve the native match and translation settings of static, pool, interface and selected service mappings.
-- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
+- [MACsec peer checks](docs/macsec-pair.md) compare explicit link settings on autonomous and managed XE, NX-OS, XR, EOS, VyOS and [redacted SONiC templates](docs/sonic-macsec.md).
 - [MACsec support](docs/macsec.md) separates named policies, port bindings and physical acceptance checks.
 - [SONiC warm restart](docs/sonic-warm.md) and [event-driven diagnostic settings](docs/sonic-techsupport.md) cover process timers, collection triggers and storage limits.
 - [Standalone FRR configuration](docs/frr-split.md) covers OSPFv3, IS-IS and policy-based routing files separately from CONFIG_DB. [Ethernet link failure and recovery](lab/sonic/split/interior/) checks OSPFv3 and dual-stack IS-IS routes and reachability.
@@ -142,6 +143,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [SONiC VXLAN and EVPN](docs/sonic-vxlan.md) covers tunnel, VLAN, VNI, NVO and VRF mapping.
 - [SONiC path checker](docs/sonic-paths.md) compares CONFIG_DB table and field names with a pinned model extract.
 - [VyOS path checker](docs/vyos-paths.md) checks 9,489 paths and argument counts, including 618 paths with explicit literal choices. The [VyOS lab](lab/vyos/README-extra.md) records why this matters for ICMPv6 filters.
+- [Chassis redundancy and power](docs/redundancy.md) covers supervisor and module controls, StackWise Virtual ports, IOS XR mLACP pairs and managed XE firewall HA pairs.
 - [First-hop redundancy](docs/first-hop.md) documents the HSRP, VRRP and GLBP profiles, timer units and outstanding failover checks.
 - [SONiC readback differences](docs/sonic-readbacks.md) separate exact CONFIG_DB comparisons from typed model equivalence.
 - [Managed IOS XE transport and probes](docs/sdwan-transport.md) covers tunnel limits, BFD, OMP, endpoint trackers and CLI add-on bodies.

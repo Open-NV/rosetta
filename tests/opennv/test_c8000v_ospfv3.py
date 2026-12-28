@@ -292,7 +292,13 @@ def test_second_trial_complete_scoped_readback_and_provenance():
     )
     assert set(retry["input_sha256"]) == set(first["input_sha256"])
     for name, digest in retry["input_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+        # The shared dispatcher gained an AAA branch after this trial.
+        # Pin the actual dispatcher in Open-NV/rosetta at 56e61bc, without
+        # rewriting the capture to claim a later version ran in the guest.
+        if name == "lab/c8000v/run-c8000v.exp":
+            assert digest == "9f58209c13f9cefcdc998c37351218a5a7f44e7054b76b2326b094165e9ab62b"
+        else:
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
     assert retry["scoped_matches"] == ["1" * len(COMMANDS)]
     assert retry["candidate_lines"] == len(COMMANDS) == 27
     assert retry["console_steps"] == retry["confirmed_step_count"] == 31

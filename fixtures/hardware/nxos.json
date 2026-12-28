@@ -340,5 +340,32 @@
     "native": "interface Ethernet1/2\n priority-flow-control mode auto",
     "scope": "Cisco Nexus 9300-FX3-class physical Ethernet port, NX-OS 10.7(x)",
     "verification": "show interface priority-flow-control displays negotiated PFC state. Verify policy mapping and DCBX compatibility on both endpoints."
+  },
+  {
+    "id": "nxos-n9k-grid-redundancy-default",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html",
+    "assumption": "Synthetic negated form for parser polarity coverage. It does not assert a safe or desirable resulting power mode.",
+    "native": "no power redundancy-mode insrc-redundant",
+    "scope": "Cisco Nexus 9500 modular chassis, NX-OS 10.5(x), global configuration, negation of input-source grid redundancy",
+    "verification": "Parse the negated form offline and distinguish it from an active grid-redundancy selection."
+  },
+  {
+    "id": "nxos-n9k-psu-redundancy-default",
+    "feature": "Redundancy",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html",
+    "assumption": "Synthetic negated form for parser polarity coverage. No resulting default mode is assumed.",
+    "native": "no power redundancy-mode ps-redundant",
+    "scope": "Cisco Nexus 9000, NX-OS 10.5(x), global configuration, negation of PSU redundancy mode",
+    "verification": "Parse the negated form offline and distinguish it from active N+1 mode selection."
+  },
+  {
+    "id": "nxos-n7k-linecard-poweroff",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/system-management/command/reference/n7k_sm_cmd_ref/sm_cmd_p.pdf",
+    "assumption": "Synthetic offline grammar sample only. Powering off a populated module can interrupt service. Module 3 is a synthetic slot within the documented module-number range.",
+    "native": "poweroff module 3",
+    "scope": "Cisco Nexus 7000, NX-OS global configuration, I/O module number 1 through 18",
+    "verification": "Parse module poweroff intent offline. Do not infer that an installed module is expendable or that its dependent traffic is protected."
   }
 ]

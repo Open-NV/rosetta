@@ -1342,5 +1342,96 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide.pdf#page=92",
     "assumption": "Cisco’s SD-WAN OSPFv3 CLI example directly shows IPv6 retransmit interval. Cost and transmit-delay are omitted because the cited managed OSPFv3 example does not evidence those commands.",
     "native": "interface Ethernet0/2\n ospfv3 3 ipv6 area 0\n ospfv3 3 ipv6 retransmit-interval 8\n"
+  },
+  {
+    "id": "iosxe-sdwan-qualified-tacacs-server-private",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Catalyst SD-WAN group-private IPv4 host with port and timeout controls documented for 17.10.1a. Manager qualification and deployment preview are still required. The server key is external.",
+    "native": "aaa group server tacacs+ LAB-TAC\n server-private 192.0.2.43 port 49 timeout 100\n"
+  },
+  {
+    "id": "iosxe-sdwan-tacacs-inline-endpoint",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Qualified global named IPv4 endpoint, port and timeout using the inline form. Check the template preview for this exact combination on the target Manager release. Shared keys are separate.",
+    "native": "tacacs server NORTH address ipv4 192.0.2.45\ntacacs server NORTH port 5049\ntacacs server NORTH timeout 20\n"
+  },
+  {
+    "id": "iosxe-sdwan-tacacs-private-group-order",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Group-private address order with IPv4 and IPv6. Verify dual-stack usage, server reachability and support in the target Manager template before attachment. No login method is bound.",
+    "native": "aaa group server tacacs+ SOUTH\n server-private 2001:db8:71::6 port 5049\n server-private 192.0.2.46 timeout 10\n"
+  },
+  {
+    "id": "iosxe-sdwan-tacacs-private-scope",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Two independent groups use the same private address with distinct ports. The second member uses implicit transport defaults. This is a template scoping hypothesis pending Manager validation.",
+    "native": "aaa group server tacacs+ BLUE\n server-private 192.0.2.47 port 5049\n server-private 192.0.2.48\n!\naaa group server tacacs+ RED\n server-private 192.0.2.47 port 6049\n"
+  },
+  {
+    "id": "iosxe-sdwan-tacacs-submode",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html",
+    "assumption": "Managed CLI server submode port example combined with IPv4 address and timeout statements. Exact submode rendering needs a device preview. No credentials are included.",
+    "native": "tacacs server LAB-TAC\n address ipv4 192.0.2.41\n port 6049\n timeout 11\n"
+  },
+  {
+    "id": "iosxe-sdwan-ip-hash-src-ip-only",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Catalyst SD-WAN IOS XE 17.8.1a or later. The explicit algorithm is scoped to one address family in SD-WAN mode. Validate Manager preview, transport paths and measured traffic distribution separately.",
+    "native": "sdwan\n ip load-sharing algorithm src-ip-only\n"
+  },
+  {
+    "id": "iosxe-sdwan-ip-hash-src-dst-ip",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Catalyst SD-WAN IOS XE 17.8.1a or later. The explicit algorithm is scoped to one address family in SD-WAN mode. Validate Manager preview, transport paths and measured traffic distribution separately.",
+    "native": "sdwan\n ip load-sharing algorithm src-dst-ip\n"
+  },
+  {
+    "id": "iosxe-sdwan-ipv6-hash-ip-and-ports",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Catalyst SD-WAN IOS XE 17.8.1a or later. The explicit algorithm is scoped to one address family in SD-WAN mode. Validate Manager preview, transport paths and measured traffic distribution separately.",
+    "native": "sdwan\n ipv6 load-sharing algorithm ip-and-ports\n"
+  },
+  {
+    "id": "iosxe-sdwan-ipv6-hash-src-ip-only",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Catalyst SD-WAN IOS XE 17.8.1a or later. The explicit algorithm is scoped to one address family in SD-WAN mode. Validate Manager preview, transport paths and measured traffic distribution separately.",
+    "native": "sdwan\n ipv6 load-sharing algorithm src-ip-only\n"
+  },
+  {
+    "id": "iosxe-sdwan-ipv6-hash-src-dst-ip",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-ip-commands.html",
+    "assumption": "Catalyst SD-WAN IOS XE 17.8.1a or later. The explicit algorithm is scoped to one address family in SD-WAN mode. Validate Manager preview, transport paths and measured traffic distribution separately.",
+    "native": "sdwan\n ipv6 load-sharing algorithm src-dst-ip\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-hash-ipv4",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Manager CLI template on Catalyst SD-WAN IOS XE 17.14.1a. Assume an existing transport EtherChannel. Check member eligibility and on-wire path selection. The dual-stack combination is a synthetic composition of the two family commands.",
+    "native": "port-channel load-balance-hash-algo sdwan\nsdwan\n ip load-sharing algorithm src-dst-ip\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-hash-ipv6",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Manager CLI template on Catalyst SD-WAN IOS XE 17.14.1a. Assume an existing transport EtherChannel. Check member eligibility and on-wire path selection. The dual-stack combination is a synthetic composition of the two family commands.",
+    "native": "port-channel load-balance-hash-algo sdwan\nsdwan\n ipv6 load-sharing algorithm ip-and-ports\n"
+  },
+  {
+    "id": "iosxe-sdwan-transport-hash-dual",
+    "feature": "ecmp-and-hashing",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Manager CLI template on Catalyst SD-WAN IOS XE 17.14.1a. Assume an existing transport EtherChannel. Check member eligibility and on-wire path selection. The dual-stack combination is a synthetic composition of the two family commands.",
+    "native": "port-channel load-balance-hash-algo sdwan\nsdwan\n ip load-sharing algorithm ip-and-ports\n ipv6 load-sharing algorithm src-ip-only\n"
   }
 ]

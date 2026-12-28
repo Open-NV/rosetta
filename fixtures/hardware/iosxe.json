@@ -295,5 +295,41 @@
     "native": "snmp-server enable traps envmon shutdown supply",
     "scope": "Physical Catalyst 9300 environmental monitor",
     "verification": "The running configuration should retain the two selected envmon event names."
+  },
+  {
+    "id": "iosxe-stackwise-virtual-domain-pair",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/ha/svl/svl-configuration-guide/configuring_cisco_stackwise_virtual.html",
+    "assumption": "Both physical switches require a consistent domain. The links, dual-active detection, compatible supervisors, software and reload are independent prerequisites.",
+    "native": "stackwise-virtual\n domain 42",
+    "scope": "Catalyst 9600 with compatible StackWise Virtual supervisor and IOS XE release",
+    "verification": "Check the peer domain, dual-active detection and virtual link status, then verify recovery after an isolated event."
+  },
+  {
+    "id": "iosxe-c9500-40x-svl-dad-switch-1",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan-cloud-onramp-for-colocation/solution-user-guide/cisco-sdwan-cloud-onramp-colocation-solution-guide-20-8.pdf#page=68",
+    "assumption": "Modeled as autonomous Catalyst switch configuration. The Cloud OnRamp example has domain 10 and link 1. Port positions and switch numbers are synthetic peer assignments. Verify exact model, port compatibility, cabling, supported speeds and reload plan.",
+    "native": "stackwise-virtual\n domain 10\n!\ninterface TenGigabitEthernet1/0/38\n stackwise-virtual link 1\ninterface TenGigabitEthernet1/0/39\n stackwise-virtual link 1\ninterface TenGigabitEthernet1/0/40\n stackwise-virtual dual-active-detection",
+    "scope": "Cisco Catalyst C9500-40X fixed 10G ports. Check software support against the release-specific StackWise Virtual guide.",
+    "verification": "show stackwise-virtual link lists TenGigabitEthernet1/0/38 and TenGigabitEthernet1/0/39 under SVL 1. show stackwise-virtual dual-active-detection lists TenGigabitEthernet1/0/40."
+  },
+  {
+    "id": "iosxe-c9500-40x-svl-dad-switch-2",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/high_availability_commands.html",
+    "assumption": "Modeled as autonomous Catalyst switch configuration. The Cloud OnRamp example has domain 10 and link 1. Port positions and switch numbers are synthetic peer assignments. Verify exact model, port compatibility, cabling, supported speeds and reload plan.",
+    "native": "stackwise-virtual\n domain 10\n!\ninterface TenGigabitEthernet2/0/38\n stackwise-virtual link 1\ninterface TenGigabitEthernet2/0/39\n stackwise-virtual link 1\ninterface TenGigabitEthernet2/0/40\n stackwise-virtual dual-active-detection",
+    "scope": "Cisco Catalyst C9500-40X fixed 10G ports. Check software support against the release-specific StackWise Virtual guide.",
+    "verification": "show stackwise-virtual link lists TenGigabitEthernet2/0/38 and TenGigabitEthernet2/0/39 under SVL 1. show stackwise-virtual dual-active-detection lists TenGigabitEthernet2/0/40."
+  },
+  {
+    "id": "iosxe-c9500-svl-link-id-255-dad",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9500-series-switches/catalyst-migration-4500x-6880x-to-9500-switches.html",
+    "assumption": "This synthetic boundary case exercises the documented upper per-interface SVL identifier. SVL identifier and global domain ID are separate settings. The DAD interface is distinct from the SVL interface.",
+    "native": "interface FortyGigabitEthernet1/1/1\n stackwise-virtual link 255\ninterface TenGigabitEthernet1/0/40\n stackwise-virtual dual-active-detection",
+    "scope": "Cisco Catalyst 9500 C9500-40X with a supported 40G uplink module and fixed 10G port, IOS XE 17.13 or later. A single switch member only.",
+    "verification": "show stackwise-virtual link reports FortyGigabitEthernet1/1/1 as an SVL port. show stackwise-virtual dual-active-detection reports TenGigabitEthernet1/0/40 as DAD."
   }
 ]

@@ -38,3 +38,7 @@ committed statements and delivered three echo replies in each direction.
 The Linux peer used a separate network namespace inside the same guest.
 Independent implementations, an IPv6 underlay and path MTU behavior
 still need separate verification.
+
+## EOS coexistence checks
+
+The [EOS IPv4 guide](https://www.arista.com/en/um-eos/eos-ipv4) lists GRE tunnel interfaces with VXLAN or MLAG as unsupported combinations. Rosetta preserves the input for review and reports each conflict in `check-device`. Validate the restriction against the target EOS release and platform. The check concerns the modeled GRE tunnel interface. It does not classify GRE mirroring, GRETAP or Geneve.

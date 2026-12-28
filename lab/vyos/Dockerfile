@@ -13,5 +13,7 @@ COPY run-vyos-policy.exp /lab/run-vyos-policy.exp
 COPY run-vyos-config.exp /lab/run-vyos-config.exp
 RUN chmod 0555 /lab/run-vyos.exp /lab/run-container.sh /lab/run-vyos-extra.exp /lab/run-vyos-policy.exp /lab/run-vyos-config.exp
 COPY macsec/run.exp /lab/macsec/run.exp
+COPY aaa/run.exp /lab/aaa/run.exp
+RUN chmod 0555 /lab/aaa/run.exp
 RUN mkdir -p /inputs /scratch /captures
 ENTRYPOINT ["/lab/run-container.sh"]

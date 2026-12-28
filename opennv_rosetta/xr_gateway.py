@@ -6,8 +6,9 @@ from ipaddress import ip_address
 from .fhrp import put, unicast
 from .model import ConfigError, ip
 from .policy import decimal
+from .xr_interfaces import normalize_name
 
-PORT = r"(?:GigabitEthernet|TenGigE|HundredGigE) ?[0-9]+(?:/[0-9]+){3}(?:\.[0-9]+)?"
+PORT = r"(?:GigabitEthernet|TenGigE|HundredGigE) ?[0-9]+(?:/[0-9]+){3}(?:\.[0-9]+)?|Bundle-Ether ?[0-9]+(?:\.[0-9]+)?"
 ROOTS = {"router hsrp", "router vrrp"}
 
 
@@ -41,7 +42,7 @@ def command(rows, statement, has_child):
             return False
         version, number, explicit = m.groups()
         depth = 3
-    device = port[1].replace(" ", "")
+    device = normalize_name(port[1])
     n = decimal(number, 4095)
     key = (proto, device, "ipv" + version, n)
     if len(path) == depth:
@@ -71,7 +72,7 @@ def command(rows, statement, has_child):
     elif m := re.fullmatch(
         ("track interface " if proto == "vrrp" else "track ") + f"({PORT}) ([0-9]+)", line
     ):
-        track = {"interface": m[1].replace(" ", ""), "decrement": decimal(m[2], 255)}
+        track = {"interface": normalize_name(m[1]), "decrement": decimal(m[2], 255)}
         tracks = row.setdefault("xr-track", [])
         if any(item["interface"] == track["interface"] for item in tracks):
             raise ConfigError("Duplicate XR gateway tracking interface")
@@ -86,7 +87,10 @@ def validate(rows):
         is_hsrp = row["protocol"] == "hsrp"
         ipv6 = row["family"] == "ipv6"
         n = row["group-id"]
-        if not re.fullmatch(PORT, row["interface"]):
+        if (
+            not re.fullmatch(PORT, row["interface"])
+            or normalize_name(row["interface"]) != row["interface"]
+        ):
             raise ConfigError("Unsupported XR gateway interface")
         if "version" in row and (ipv6 or row["version"] != (2 if is_hsrp else 3)):
             raise ConfigError("Unexpected explicit XR version")
@@ -108,6 +112,7 @@ def validate(rows):
         for track in row.get("xr-track", []):
             if (
                 not re.fullmatch(PORT, track["interface"])
+                or normalize_name(track["interface"]) != track["interface"]
                 or track["interface"] in seen_tracks
                 or not 1 <= track["decrement"] <= 255
             ):

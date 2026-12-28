@@ -79,6 +79,7 @@ from .bgp import (
     PEER_ACTIVATION,
     family_header,
     network_prefix,
+    parse_process_setting,
     session_options,
     update_source,
     vrf_family_header,
@@ -454,6 +455,10 @@ class Projection:
             or self.aaa.source_address
             or self.aaa.enabled
             or self.aaa.method_lists
+            or self.aaa.vyos_login
+            or self.aaa.eos_endpoints
+            or self.aaa.xe_tacacs
+            or self.aaa.xr_radius
         ):
             device["aaa-servers"] = self.aaa.candidate()
             aaa_servers.render(self.platform, device["aaa-servers"])
@@ -718,7 +723,8 @@ class Projection:
             sdwan.set_once(self.overlay.setdefault("tracked", {}), m[1], True)
             return True
         if os == "iosxe_sdwan" and (
-            (s.parents or (line,))[0] in {"sdwan", "policy"}
+            (s.parents or (line,))[0]
+            in {"sdwan", "policy", "port-channel load-balance-hash-algo sdwan"}
             or (s.parents or (line,))[0].startswith(("bfd color ", "endpoint-tracker "))
         ):
             return sdwan.parse_statement(self.overlay, s)
@@ -860,8 +866,9 @@ class Projection:
                 return True
             if xr and (bundle_setting := xr_bundle.parse_parent_setting(interface_name, line)):
                 bundle = cfg.setdefault("iosxr-bundle", {"profile": "iosxr"})
-                for setting, value in bundle_setting.items():
-                    assign(bundle, setting, value)
+                if bundle.keys() & bundle_setting.keys():
+                    raise ConfigError("Repeated IOS XR Bundle-Ether parent setting")
+                bundle.update(bundle_setting)
                 return True
             if xr and (member_setting := xr_bundle.parse_member_setting(interface_name, line)):
                 member = cfg.setdefault("iosxr-bundle-member", {"profile": "iosxr"})
@@ -1103,6 +1110,10 @@ class Projection:
                 if af := family_header(os, s.parents[1]):
                     return self.bgp_af(af, line)
             if len(s.parents) == 1:
+                if os == "iosxr" and (setting := parse_process_setting(os, line)):
+                    for key, value in setting.items():
+                        assign(self.bgp, key, value)
+                    return True
                 if os == "iosxr" and line == "bgp graceful-restart":
                     assign(self.bgp, "iosxr-graceful-restart", True)
                     return True
@@ -1625,10 +1636,10 @@ def parse(platform, text):
     )
     process = {"sonic": project.sonic, "vyos": project.vyos}.get(platform, project.cli)
     statements = snapshot.statements
-    if platform in {"ios", "iosxe"}:
+    if platform in {"ios", "iosxe", "eos"}:
         from .ethernet_ranges import expand as expand_ranges
 
-        statements = expand_ranges(statements)
+        statements = expand_ranges(statements, eos=platform == "eos")
     # Reserve a complete EOS CPU session for the original chassis model, even
     # when the source precedes the destination or another session interleaves.
     cpu_sessions = (

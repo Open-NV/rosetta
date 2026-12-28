@@ -57,6 +57,8 @@ def main() -> int:
         "bgppolicy",
         "transit",
         "v3links",
+        "aaa",
+        "aaa-radius",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
@@ -114,6 +116,8 @@ def main() -> int:
             "bgppolicy",
             "transit",
             "v3links",
+            "aaa",
+            "aaa-radius",
         }
         else None
     )
@@ -190,7 +194,19 @@ def main() -> int:
             probe = Path(__file__).parent / guest_probe / "probe.py"
             shutil.copyfile(probe, scratch_dir / "probe.py")
         if config_phase:
-            if config_phase == "bond":
+            if config_phase in {"aaa", "aaa-radius"}:
+                plan = "candidate.set" if config_phase == "aaa" else "radius.set"
+                candidate = Path(__file__).parent / "aaa" / plan
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).parent / "aaa/validate.py"),
+                        str(candidate),
+                        config_phase,
+                    ],
+                    check=True,
+                )
+            elif config_phase == "bond":
                 candidate = Path(__file__).parent / "bond/candidate.set"
             elif config_phase == "access":
                 candidate = Path(__file__).parent / "access/candidate.set"
@@ -345,6 +361,14 @@ def main() -> int:
                     str(Path(__file__).parent / "bond/sanitize.py"),
                     str(scratch_dir),
                     str(capture_dir),
+                ]
+            elif config_phase in {"aaa", "aaa-radius"}:
+                sanitize_command = [
+                    sys.executable,
+                    str(Path(__file__).parent / "aaa/sanitize.py"),
+                    str(scratch_dir),
+                    str(capture_dir),
+                    config_phase,
                 ]
             else:
                 sanitize_command = [

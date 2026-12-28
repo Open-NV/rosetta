@@ -1937,5 +1937,82 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_cts/configuration/15-sy/sec-cts-15-sy-book.pdf#page=120",
     "assumption": "Cisco IOS Release 15SY named RADIUS endpoints referenced by explicit `server name` group members. The group keeps authored member order. No secret, method list, or authentication use is configured.",
     "native": "radius server IOS-GROUP-B\n address ipv4 192.0.2.72 auth-port 1812 acct-port 1813\n!\nradius server IOS-GROUP-C\n address ipv4 192.0.2.73 auth-port 1912 acct-port 1913\n!\naaa group server radius IOS-ORDERED-GROUP\n server name IOS-GROUP-C\n server name IOS-GROUP-B\n"
+  },
+  {
+    "id": "ios-tacacs-pair-named-login",
+    "feature": "tacacs",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_tacacs/configuration/15-s/sec-usr-tacacs-15-s-book/sec-cfg-tacacs.html",
+    "assumption": "Classic IOS 15S address members in an explicit order with a named login list. The external hosts, keys and line binding are outside this fragment. Review activation and recovery access separately.",
+    "native": "aaa new-model\naaa group server tacacs+ EXTRANET\n server 192.0.2.42\n server 192.0.2.41\n!\naaa authentication login PARTNERS group EXTRANET local\n"
+  },
+  {
+    "id": "ios-c6500-vss-domain-switch-one",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/virtual_switching_systems.html",
+    "assumption": "Catalyst 6500 Supervisor Engine 2T, IOS 15.5SY. Domain 100 is synthetic and must be configured identically on both chassis. This fragment identifies chassis one only. VSS conversion, compatible hardware, virtual switch links and reload are separate planned steps.",
+    "native": "switch virtual domain 100\n switch 1"
+  },
+  {
+    "id": "ios-c6500-vss-domain-switch-two",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/virtual_switching_systems.html",
+    "assumption": "Catalyst 6500 Supervisor Engine 2T, IOS 15.5SY. Domain 100 is synthetic and must match the peer chassis. This fragment identifies chassis two only. VSS conversion, compatible hardware, virtual switch links and reload are separate planned steps.",
+    "native": "switch virtual domain 100\n switch 2"
+  },
+  {
+    "id": "ios-c6500-vss-switch-priority",
+    "feature": "multichassis-aggregation",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T.pdf#page=117",
+    "assumption": "Catalyst 6500 VSS on IOS 15.5SY with Supervisor Engine 6T. Priority 150 is synthetic and within 1 to 255, where 1 is lowest, 255 highest and default 100. New priority takes effect after saving and reloading the VSS. Switch number must be 1 or 2 and match actual chassis assignment.",
+    "native": "switch virtual domain 100\n switch 1 priority 150"
+  },
+  {
+    "id": "ios-boot-variable-local-fallbacks",
+    "feature": "boot-and-upgrade",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/access/1900/software/configuration/guide/Software_Configuration/upgrade.html",
+    "assumption": "Synthetic ordered fallback entries using the documented Cisco 1900 flash0 command. Preserve order and check platform fallback behavior, image compatibility and recovery independently. This fragment neither saves startup settings nor boots anything.",
+    "native": "boot system flash0: LAB-IOS-PRIMARY.bin\nboot system flash0: LAB-IOS-FALLBACK.bin\n"
+  },
+  {
+    "id": "ios-15s-rpki-origin-validation-7200",
+    "feature": "rpki",
+    "native": "router bgp 65000\n bgp rpki server tcp 192.0.2.10 port 1033 refresh 600\n",
+    "assumption": "Classic Cisco IOS on a Cisco 7200 router, IOS 15.2(4)S. Cisco documents the command as router-configuration mode, TCP port range 1 through 65535, and refresh range 1 through 65535 seconds. The RPKI server is an external dependency represented by a documentation-address placeholder. No route policy or validation enforcement behavior is assumed.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html"
+  },
+  {
+    "id": "ios-15s-ipv6-rpki-server",
+    "feature": "rpki",
+    "native": "router bgp 64512\n bgp rpki server tcp 2001:db8::10 port 323 refresh 3600\n",
+    "assumption": "Classic IOS 15.2S IPv6 cache address and explicit TCP port. Requires IPv6 reachability to an external validator and a supported image. No policy is inferred.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html"
+  },
+  {
+    "id": "ios-15s-two-rpki-servers",
+    "feature": "rpki",
+    "native": "router bgp 65000\n bgp rpki server tcp 192.0.2.10 port 1033 refresh 600\n bgp rpki server tcp 2001:db8::10 port 323 refresh 3600\n",
+    "assumption": "Two explicit cache endpoints using IPv4 and IPv6 on a supported 15S image. Check independent cache state, record freshness and origin policy. Ordering here does not imply failover priority.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/command/irg-cr-book/bgp-a1.html"
+  },
+  {
+    "id": "ios-15s-bmp-server-and-client",
+    "feature": "bgp-monitoring",
+    "native": "router bgp 65000\n bmp server 1\n  activate\n  address 192.0.2.20 port-number 5000\n exit-bmp-server-mode\n neighbor 192.0.2.2 remote-as 65001\n neighbor 192.0.2.2 bmp-activate server 1\n",
+    "assumption": "The Cisco IOS 15S BGP guide lists BMP from 15.4(1)S. This synthetic Ethernet peer has a remote AS and explicit monitoring on server 1. Confirm image, server and peer reachability, protocol version and actual exported records separately.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf"
+  },
+  {
+    "id": "ios-15s-ipv6-bmp-target",
+    "feature": "bgp-monitoring",
+    "native": "router bgp 64512\n bmp server 2\n  address 2001:db8::20 port-number 5001\n exit-bmp-server-mode\n",
+    "assumption": "IOS 15.4(1)S BMP configuration with an IPv6 collector address on server 2. No activation or neighbor selection is requested in this fragment. Check the exact release and collector protocol.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf"
+  },
+  {
+    "id": "ios-15s-bmp-two-servers",
+    "feature": "bgp-monitoring",
+    "native": "router bgp 65000\n bmp server 1\n  activate\n  address 192.0.2.20 port-number 5000\n exit-bmp-server-mode\n bmp server 2\n  activate\n  address 2001:db8::20 port-number 5001\n exit-bmp-server-mode\n neighbor 192.0.2.2 remote-as 65001\n neighbor 192.0.2.2 bmp-activate server 1\n neighbor 192.0.2.3 remote-as 65002\n neighbor 192.0.2.3 bmp-activate server 2\n",
+    "assumption": "IOS 15.4(1)S synthetic composition with distinct collectors and one selected target per neighbor. Actual export and connectivity require a lab collector and established sessions.",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_bgp/configuration/15-s/irg-15-s-book/irg-15-s-book_chapter_01000110.pdf"
   }
 ]

@@ -119,6 +119,48 @@ LAB_BASELINE = {
 }
 
 
+def _has_operational_command(platform, text):
+    # "reload-delay" is an EOS MLAG configuration token. Only permit that
+    # specific grammar inside the MLAG block, retaining the raw command guard.
+    matches = re.finditer(r"(?im)^[^\S\n]*(?:show|sudo|reload|write|copy|commit)\b.*$", text)
+    allowed = (
+        {
+            s.index
+            for s in inspect(platform, text).statements
+            if platform == "eos"
+            and s.parents == ("mlag configuration",)
+            and re.fullmatch(
+                r"reload-delay (?:(?:(?:mlag|non-mlag) )?(?:[0-9]{1,5}|infinity)|mode lacp standby)",
+                s.command,
+            )
+        }
+        if platform == "eos"
+        else set()
+    )
+    return any(text.count("\n", 0, m.start()) + 1 not in allowed for m in matches)
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        "reload",
+        "reload in 10",
+        "reload now",
+        "reload-delay 300; reload",
+        "reload-delay now",
+        "commit",
+        "show running-config",
+        "write memory",
+        "copy running-config startup-config",
+    ],
+)
+def test_executable_commands_still_blocked_in_hardware_cases(operation):
+    text = f"mlag configuration\n domain-id LAB\n reload-delay mlag 300\n {operation}\n"
+    assert _has_operational_command("eos", text)
+    assert _has_operational_command("eos", "reload-delay 300\n")
+    assert _has_operational_command("iosxe", text)
+
+
 @pytest.mark.parametrize(
     ("platform", "case"),
     [pytest.param(p, row, id=row["id"]) for p in PLATFORMS for row in HARDWARE[p]],
@@ -139,7 +181,7 @@ def test_hardware_or_controller_case(platform, case):
     for field in ("assumption", "scope", "verification"):
         assert len(case[field].strip()) > 25
     text = case["native"]
-    assert not re.search(r"(?im)^\s*(show|sudo|reload|write memory|copy run|commit)\b", text)
+    assert not _has_operational_command(platform, text)
     snap = inspect(platform, text)
     assert snap.statements and snap.native() == text
     if platform == "vyos":

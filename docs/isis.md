@@ -6,6 +6,10 @@ A combined interface block carries its IP, IS-IS and BFD commands together. Ambi
 
 The parser uses the native statement tree, so commands are accepted only under a recognized `router isis` process, its documented address-family/interface scopes, or the exact VyOS `set protocols isis` path. Unrecognized commands under these scopes remain errors. Translation to a different profile is rejected because native process and interface forms differ.
 
+### IOS XR Ethernet candidates
+
+The four [IS-IS candidates](../fixtures/research/iosxr.json) beginning `iosxr-pure-isis-` cover a level-2 point-to-point port, a dual-stack bundle with an active Ethernet member, an IPv6 attachment and a two-link transit router. They follow the [Cisco 8000 routing guide](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.pdf#page=95). The current projection includes an IPv4 process family even in the IPv6 attachment example. A dual-stack link omits per-family metrics because the model has one metric per link. Verify adjacency formation, MTUs, levels, learned routes, and recovery on the target.
+
 ## Validation
 
 Each NET must have a 1 to 13 octet area, a six-octet system ID, and a one-octet zero selector. Multiple NETs on one process must share the system ID. The parser rejects duplicate NETs and duplicate settings. NX-OS also requires the existing explicit `feature isis` system setting. EOS, NX-OS, and IOS XR require an IPv4 unicast address family in this subset. IOS and IOS XE use their process/interface forms, while VyOS exposes one default process in its `protocols isis` hierarchy. IOS XR wide metric style is represented only when exactly one address family is configured, because the native setting belongs inside each AF. Metrics are positive. IOS and IOS XE values above the narrow range require explicit wide style, and NX-OS uses its documented lower maximum.

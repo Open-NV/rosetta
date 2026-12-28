@@ -164,3 +164,7 @@ and persistence after a reboot remain untested.
 ## OSPFv3 Ethernet and loopback controls
 
 Run `./lab/vyos/run.sh v3links` with the verified rolling ISO and the shared guest slot free. The [candidate](v3links/candidate.set) configures an Ethernet link in area zero and a passive loopback. The [published trial](../../fixtures/captures/vyos/v3links/) includes the sixteen committed settings and a separate, scoped FRR observation. The [replay tests](../../tests/opennv/test_vyos_v3links.py) check the capture filter. Compare the [two views](../../docs/ospfv3.md#vyos-20261224-0014-rolling) separately when qualifying a new build. Reboot, adjacency and transit traffic need additional trials.
+
+## Login backend configuration
+
+Use [separate isolated boot sessions](aaa/README.md) for `lab/vyos/run.sh aaa` and `lab/vyos/run.sh aaa-radius`. Each starts with an empty scoped configuration. End the first guest before starting the second. The two plans exercise commit validation and non-secret readback only.

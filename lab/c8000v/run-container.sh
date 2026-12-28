@@ -19,6 +19,24 @@ rm -f "$capture"
 if [ "${ROSETTA_C8000V_READBACK:-scoped}" = ospfv3 ]; then
     rm -f /captures/c8000v-ospfv3-status.txt /captures/c8000v-ospfv3-status.txt.part
 fi
+
+if [ "${ROSETTA_C8000V_READBACK:-scoped}" = aaa ]; then
+    status=/captures/c8000v-aaa-status.txt
+    export ROSETTA_C8000V_SETTLE=1
+    rm -f "$status" "$status.part" "$capture"
+    runner_status=0
+    timeout --signal=TERM --kill-after=30s 50m \
+        expect -f /lab/run-c8000v.exp "$image" "$capture" || runner_status=$?
+    test -s "$status" || { echo 'C8000V AAA runner did not produce a fixed result category.' >&2; exit 1; }
+    case "$(cat "$status")" in
+        complete|groups-rejected|endpoint-readback-partial)
+            [ "$runner_status" -eq 0 ] && test -s "$capture" || { echo 'C8000V AAA endpoint evidence is incomplete.' >&2; exit 1; }
+            echo 'C8000V AAA endpoint-only projection completed.'
+            exit 0
+            ;;
+        *) echo 'C8000V AAA preflight or endpoint readback failed closed.' >&2; exit 1 ;;
+    esac
+fi
 rm -f /captures/c8000v-fabric-bgp-checkpoint.txt /captures/c8000v-fabric-base.txt
 
 if [ "$(printenv ROSETTA_C8000V_READBACK 2>/dev/null || true)" = te ]; then

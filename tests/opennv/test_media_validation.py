@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from opennv_rosetta import parse
+from opennv_rosetta import parse, translate
 from opennv_rosetta.model import ROOT, ConfigError, validate
 
 
@@ -44,6 +44,12 @@ def candidate_with_interfaces(*names):
         "PPPoE0",
         "T10/0/0",
         "E10/0/0",
+        "ATM0/0/0.100",
+        "FrameRelay0",
+        "Frame-Relay0/1",
+        "frame_relay0.3",
+        "PPPoe1",
+        "Serial0/0/0.100",
     ],
 )
 def test_model_rejects_known_non_ethernet_data_interfaces(name):
@@ -81,8 +87,14 @@ def test_parser_rejects_legacy_media_and_pppoe_or_pagp_commands():
     for text in (
         "interface Serial0/0/0\n description LAB-SERIAL\n",
         "interface GigabitEthernet0/0/1\n pppoe enable group LAB\n",
+        "interface GigabitEthernet0/0/1\n pppoe-client dial-pool-number 10\n",
+        "interface GigabitEthernet0/0/1\n channel-protocol pagp\n",
         "interface GigabitEthernet0/0/1\n channel-group 10 mode desirable\n",
         "interface GigabitEthernet0/0/1\n channel-group 10 mode auto\n",
+        "interface GigabitEthernet0/0/1\n encapsulation frame-relay\n",
+        "interface GigabitEthernet0/0/1\n encapsulation ppp\n",
+        "interface ATM0/0/0.100\n ip address 192.0.2.1 255.255.255.252\n",
+        "interface Serial0/0/0.100\n encapsulation frame-relay\n",
     ):
         with pytest.raises(ConfigError):
             parse("iosxe", text)
@@ -105,6 +117,21 @@ def test_lacp_and_virtual_routing_interfaces_remain_valid():
     parse("iosxe", "interface GigabitEthernet0/0/1\n description Serial PPPoE lab endpoint\n")
 
 
+def test_ethernet_ripv2_and_virtual_loopback_remain_valid_together():
+    model = parse(
+        "iosxe",
+        "interface GigabitEthernet0/0/1\n"
+        " ip address 192.0.2.1 255.255.255.252\n"
+        " ip rip send version 2\n"
+        " ip rip receive version 2\n"
+        "interface Loopback10\n ip address 198.51.100.1 255.255.255.0\n"
+        "router rip\n version 2\n no auto-summary\n"
+        " passive-interface default\n no passive-interface GigabitEthernet0/0/1\n"
+        " network 192.0.2.0\n network 198.51.100.0\n",
+    )
+    assert parse("iosxe", translate("iosxe", model)) == model
+
+
 def test_rip_reference_cannot_bypass_media_validation_without_interface_block():
     with pytest.raises(ConfigError, match="non-Ethernet"):
         parse("iosxe", "router rip\n version 2\ninterface Serial0/0/0\n ip rip send version 2\n")
@@ -124,6 +151,20 @@ def test_nested_route_interface_reference_uses_the_same_media_boundary():
             }
         }
     }
+    with pytest.raises(ConfigError, match="non-Ethernet"):
+        validate(candidate)
+
+
+def test_typed_rip_interface_reference_cannot_bypass_media_boundary():
+    candidate = parse(
+        "iosxe",
+        "interface GigabitEthernet0/0/1\n ip rip send version 2\n"
+        "router rip\n version 2\n network 192.0.2.0\n",
+    )
+    device = candidate[ROOT]
+    device["interfaces"]["interface"][0]["name"] = "ATM0/0/0.100"
+    device["interfaces"]["interface"][0]["config"]["name"] = "ATM0/0/0.100"
+    device["rip"]["rip-process"][0]["rip-interface"][0]["name"] = "ATM0/0/0.100"
     with pytest.raises(ConfigError, match="non-Ethernet"):
         validate(candidate)
 

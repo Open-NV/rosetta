@@ -8,6 +8,7 @@ from .native import inspect
 from .parsers import parse
 from .render import translate
 from .session import parse_xr_session, render_xr_session
+from .xr_admin import parse_xr_admin, render_xr_admin
 
 __all__ = [
     "PLATFORMS",
@@ -20,6 +21,8 @@ __all__ = [
     "parse",
     "parse_cli_addon",
     "render_cli_addon",
+    "parse_xr_admin",
+    "render_xr_admin",
     "parse_xr_session",
     "render_xr_session",
     "translate",

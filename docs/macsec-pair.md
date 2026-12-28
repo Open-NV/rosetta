@@ -1,6 +1,6 @@
 # Offline MACsec pair comparison
 
-Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `nxos` for Nexus, `iosxr` for XR, `eos` for Arista EOS and `vyos` for a logical MKA interface on an Ethernet parent.
+Run the command on two sanitized endpoint fragments. Use `iosxe` for autonomous XE, `iosxe_sdwan` for managed XE, `nxos` for Nexus, `iosxr` for XR, `eos` for Arista EOS and `vyos` for a logical MKA interface on an Ethernet parent.
 
 ```sh
 rosetta check-macsec-pair iosxe left.cfg nxos right.cfg
@@ -16,7 +16,7 @@ from opennv_rosetta.macsec_pair import check_macsec_pair
 def endpoint(profile, side):
     cases = json.loads(Path("fixtures/hardware", profile + ".json").read_text())
     return next(case["native"] for case in cases
-                if case["id"] == f"{profile}-macsec-link-{side}")
+                if case["id"] == f"{profile.replace('_', '-')}-macsec-link-{side}")
 
 print(check_macsec_pair("iosxe", endpoint("iosxe", "a"), "nxos", endpoint("nxos", "b")))
 ```
@@ -49,6 +49,19 @@ forms, or that protected traffic forwards. Secret material is intentionally
 not accepted or compared. Hardware, license, authentication, key provisioning,
 peer negotiation, and forwarding remain separate deployment checks.
 
+
+## Managed IOS XE
+
+Use the `endpoint` helper above with the [source-linked cEdge pair](../fixtures/hardware/iosxe_sdwan.json).
+
+```python
+edge = "iosxe_sdwan"
+result = check_macsec_pair(edge, endpoint(edge, "a"), edge, endpoint(edge, "b"))
+assert result.passed_pair_checks
+print(result.reviews)
+```
+
+Supply one physical binding per side. The comparison requires explicit MACsec enablement, `must-secure`, a local named MKA policy, a key-chain reference, compatible cipher and distinct explicit key-server priorities. Conflicting clear-tag policies or different explicit EAPoL EtherTypes fail. An EtherType on only one side and destination rewriting require review. Check [Manager delivery and inheritance](macsec.md#managed-service-side-ethernet) separately. A managed channel-group member is outside the standalone pair check. Use the device check with an independent member list. Explicit mismatches in confidentiality offset, ICV indication or Ethernet header format block a managed pair. One-sided options, directional delay protection, rekey intervals and zero replay windows require review.
 
 ## VyOS encrypted Ethernet link
 

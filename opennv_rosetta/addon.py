@@ -13,6 +13,8 @@ EDGE = "iosxe_sdwan"
 # Only explicitly modeled modes are safe to close. The generic renderer also
 # emits separators after some global commands, so replacing every ! is unsafe.
 ROOT_MODES = (
+    r"redundancy",
+    r"mka policy \S+",
     r"system",
     r"l2vpn sdwan instance [0-9]+ (point-to-point|multipoint)",
     r"bridge-domain [0-9]+",
@@ -52,6 +54,10 @@ def _opening(parents, line):
             return "exit"
         if line not in {"cdp run", "no cdp run"} and not line.startswith(GLOBAL_LEAVES):
             raise ConfigError("Unsupported top-level CLI add-on command")
+    elif parents == ["redundancy"] and line == "application redundancy":
+        return "exit"
+    elif parents == ["redundancy", "application redundancy"] and re.fullmatch(r"group [12]", line):
+        return "exit"
     elif len(parents) == 1:
         if parents[0].startswith("interface ") and re.fullmatch(
             r"service instance [0-9]+ ethernet", line

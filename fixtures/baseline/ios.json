@@ -1,4 +1,215 @@
 {
+  "ios-15s-bmp-server-and-client": {
+    "native_sha256": "9252f9b454396fc502449e5ecd0a20dfa30fbe285c354afe32b207e102f95317",
+    "statements": 7,
+    "syntax_sha256": "4f5a220bb4fc5dfac0c2afbc101196d4a5a25b6918a6254c825110c541356750",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 65000
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 65001
+                }
+              }
+            ]
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "activate": true,
+                "address": "192.0.2.20",
+                "name": "1",
+                "port": 5000
+              }
+            ],
+            "monitored-peer": [
+              {
+                "address": "192.0.2.2",
+                "target": "1"
+              }
+            ],
+            "profile": "ios"
+          }
+        }
+      }
+    }
+  },
+  "ios-15s-bmp-two-servers": {
+    "native_sha256": "ecee35c584ab20cc8248081fd123680e6e1c20b834661c1bb02cd010f0b905f5",
+    "statements": 13,
+    "syntax_sha256": "4a22d8e373e630edd4346ff8f3e50a16d582506c704082474c53b5735828e6c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 65000
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 65001
+                }
+              },
+              {
+                "address": "192.0.2.3",
+                "config": {
+                  "remote-as": 65002
+                }
+              }
+            ]
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "activate": true,
+                "address": "192.0.2.20",
+                "name": "1",
+                "port": 5000
+              },
+              {
+                "activate": true,
+                "address": "2001:db8::20",
+                "name": "2",
+                "port": 5001
+              }
+            ],
+            "monitored-peer": [
+              {
+                "address": "192.0.2.2",
+                "target": "1"
+              },
+              {
+                "address": "192.0.2.3",
+                "target": "2"
+              }
+            ],
+            "profile": "ios"
+          }
+        }
+      }
+    }
+  },
+  "ios-15s-ipv6-bmp-target": {
+    "native_sha256": "c6d145157066f90e27779b76606a5fbe72225dd5347deab1d9e5d49bcb6e2afb",
+    "statements": 4,
+    "syntax_sha256": "f63a218623fc892c4b5abec6f683d744f9a904052ba5cafeaeb9dca04f169bbb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::20",
+                "name": "2",
+                "port": 5001
+              }
+            ],
+            "profile": "ios"
+          }
+        }
+      }
+    }
+  },
+  "ios-15s-ipv6-rpki-server": {
+    "native_sha256": "b9a005086705e898f4fe808674add25682c9d71f588d135b47ca8d5c00ac1d7b",
+    "statements": 2,
+    "syntax_sha256": "f32dfff9731a2e5067a63ac0dde99c6651fdf18f4b0070419505ab2154a137cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "2001:db8::10",
+              "id": "2001:db8::10",
+              "port": 323,
+              "refresh": 3600
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-15s-rpki-origin-validation-7200": {
+    "native_sha256": "26c1ce0c8e3cbc1373755ac1958cd275404ade4db92c8749e9d7de9708eea20c",
+    "statements": 2,
+    "syntax_sha256": "be26602412ee45535b8b31a280c486195188433ade8b6e67c9602418800954c1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 65000
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.10",
+              "id": "192.0.2.10",
+              "port": 1033,
+              "refresh": 600
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-15s-two-rpki-servers": {
+    "native_sha256": "0fc5e4ec5b582b48ed7f22e3ecb7a5ac08c3cf80d50fc63691c9d12d5439c53b",
+    "statements": 3,
+    "syntax_sha256": "1ae03ca81935ac21e03e9f2173863ac2db66202172713324205e552ad3836e97",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 65000
+            }
+          }
+        },
+        "rpki": {
+          "cache": [
+            {
+              "address": "192.0.2.10",
+              "id": "192.0.2.10",
+              "port": 1033,
+              "refresh": 600
+            },
+            {
+              "address": "2001:db8::10",
+              "id": "2001:db8::10",
+              "port": 323,
+              "refresh": 3600
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-aaa-named-local-method-list": {
     "native_sha256": "baf5d7da9bd54c7e78dbb2a6aa0b7f395c9925dfba2e5ee28e14b134cdcc87cb",
     "statements": 2,
@@ -1339,7 +1550,41 @@
     "native_sha256": "9da025b4124441b1521ec48dc7077087b684bdb45eecc8d52fe2158fd11c8774",
     "statements": 1,
     "syntax_sha256": "d120c706b1f1184e9cf5877103c7258a69582cc863da32d7651157d286461697",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "flash0:LAB-ROUTER-IMAGE.bin"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
+  "ios-boot-variable-local-fallbacks": {
+    "native_sha256": "45d737950bd1b70bb810e6cb60d621b6254880364357c26808822dea3e746837",
+    "statements": 2,
+    "syntax_sha256": "2992706bdfcd0553df9d3d2b18f713faff31a0a7a92c1509ad3059d74304360d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-boot": {
+          "boot-entry": [
+            {
+              "order": 1,
+              "path": "flash0:LAB-IOS-PRIMARY.bin"
+            },
+            {
+              "order": 2,
+              "path": "flash0:LAB-IOS-FALLBACK.bin"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-c1000-sflow-dual-collector": {
     "native_sha256": "ea291ab82dc360527ba20f0ea264baf4e02b52312028bcc0836fcc996d6ca1f6",
@@ -1409,17 +1654,100 @@
       }
     }
   },
+  "ios-c6500-vss-domain-switch-one": {
+    "native_sha256": "e8d09135a049cdb71bead2515412fbbeb5d21206d5656791775c514894def8a4",
+    "statements": 2,
+    "syntax_sha256": "cb20030e643612cb22f21aed446e82ce887493c05cc571aac7b53d96afea76af",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 100,
+            "local-member": 1
+          }
+        }
+      }
+    }
+  },
+  "ios-c6500-vss-domain-switch-two": {
+    "native_sha256": "b349b90df8b07b8f4cd2bff3b7d1c662f2a3dd2e1f32db34f8d453a90159fd4d",
+    "statements": 2,
+    "syntax_sha256": "9bd65d66851aa1f94c10dfe118e4ee67b3012815261b0ca9452f8cd9504d4f8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 100,
+            "local-member": 2
+          }
+        }
+      }
+    }
+  },
+  "ios-c6500-vss-switch-priority": {
+    "native_sha256": "ec64fb2b6db9164a08b70fee46770b03d1b9f39be9628627afcd9d3ef0738d4c",
+    "statements": 2,
+    "syntax_sha256": "29236ccaf1d19d2f2623914fff843dac30e1275904a6a3314f81791cd547aa42",
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 100,
+            "member-priority": [
+              {
+                "member": 1,
+                "priority": 150
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "ios-catalyst6500-vss-deferred-activation": {
     "native_sha256": "73a1d00942387698b2066260bb3171efee1af2a1b3b52c883495074a011ea548",
     "statements": 3,
     "syntax_sha256": "6092900626f93c88d836383327d6bc9f29c131608f400b1fa3fa71f5f2951ab5",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "activation-delay": 90,
+            "bringup": {
+              "interval": 3,
+              "ports": 15
+            },
+            "domain": 100
+          }
+        }
+      }
+    }
   },
   "ios-catalyst6500-vss-domain-membership": {
     "native_sha256": "62e252fb471e42ddcd04ab9ac70ed7a336497c8fc5127fa66d9a7e07ad9ee8dc",
     "statements": 3,
     "syntax_sha256": "a22af8907d007b985fe1ed78fbb95497d842cc2f1dcd1f7dfac25f26d5864e29",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "chassis-control": {
+          "profile": "ios",
+          "virtual-switch": {
+            "domain": 100,
+            "local-member": 1,
+            "member-priority": [
+              {
+                "member": 1,
+                "priority": 150
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-cdp-advertisement-timer": {
     "native_sha256": "e413b1599d51e938e71ca9aa2f688de0d53e8cab17073409032acd30c5f61e19",
@@ -7389,6 +7717,49 @@
           "server": [
             {
               "address": "192.0.2.20",
+              "protocol": "tacacs-plus"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-tacacs-pair-named-login": {
+    "native_sha256": "f038bf07832982162cda1bf068a66faed6d4306d9852092558744395187dc1f6",
+    "statements": 5,
+    "syntax_sha256": "6e0eb13ad82473c0c77f3767760eddddbe202a4c43ef9b5e4fc915484255f2c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "aaa-servers": {
+          "enabled": true,
+          "group": [
+            {
+              "member": [
+                "192.0.2.42",
+                "192.0.2.41"
+              ],
+              "name": "EXTRANET",
+              "protocol": "tacacs-plus"
+            }
+          ],
+          "method-list": [
+            {
+              "kind": "authentication-login",
+              "method": [
+                "group EXTRANET",
+                "local"
+              ],
+              "name": "PARTNERS",
+              "profile": "ios"
+            }
+          ],
+          "server": [
+            {
+              "address": "192.0.2.42",
+              "protocol": "tacacs-plus"
+            },
+            {
+              "address": "192.0.2.41",
               "protocol": "tacacs-plus"
             }
           ]

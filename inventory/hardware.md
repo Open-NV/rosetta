@@ -262,6 +262,22 @@ IOS 15S command reference. Selects fan and temperature environmental notificatio
 
 **Verification required**  Confirm the selected running-config line and verify sensor availability and receiver configuration separately.
 
+### ios-vss-election-chassis-1
+
+**Chassis and stacking** · Catalyst 6500 VSS Supervisor 6T lab running IOS 15.5SY · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T.pdf#page=117)
+
+Paired synthetic election preferences in a single VSS domain. The local member differs on the two chassis. Domain conversion, links, dual-active detection and reload are separate operations.
+
+**Verification required**  Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill.
+
+### ios-vss-election-chassis-2
+
+**Chassis and stacking** · Catalyst 6500 VSS Supervisor 6T lab running IOS 15.5SY · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup6T/15_5_sy_swcg_6T.pdf#page=117)
+
+Paired synthetic election preferences in a single VSS domain. The local member differs on the two chassis. Domain conversion, links, dual-active detection and reload are separate operations.
+
+**Verification required**  Verify distinct switch numbers, shared domain and election preference on both chassis before a controlled lab drill.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -527,6 +543,38 @@ Procedure step 3 uses all. The worked example uses enable. Confirm command avail
 Catalyst 9300 IOS XE 17.18.x. Selects environmental shutdown and power-supply notifications. Configure a receiver separately and check the exact chassis sensors.
 
 **Verification required**  The running configuration should retain the two selected envmon event names.
+
+### iosxe-stackwise-virtual-domain-pair
+
+**Chassis and stacking** · Catalyst 9600 with compatible StackWise Virtual supervisor and IOS XE release · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/ha/svl/svl-configuration-guide/configuring_cisco_stackwise_virtual.html)
+
+Both physical switches require a consistent domain. The links, dual-active detection, compatible supervisors, software and reload are independent prerequisites.
+
+**Verification required**  Check the peer domain, dual-active detection and virtual link status, then verify recovery after an isolated event.
+
+### iosxe-c9500-40x-svl-dad-switch-1
+
+**Chassis and stacking** · Cisco Catalyst C9500-40X fixed 10G ports. Check software support against the release-specific StackWise Virtual guide. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan-cloud-onramp-for-colocation/solution-user-guide/cisco-sdwan-cloud-onramp-colocation-solution-guide-20-8.pdf#page=68)
+
+Modeled as autonomous Catalyst switch configuration. The Cloud OnRamp example has domain 10 and link 1. Port positions and switch numbers are synthetic peer assignments. Verify exact model, port compatibility, cabling, supported speeds and reload plan.
+
+**Verification required**  show stackwise-virtual link lists TenGigabitEthernet1/0/38 and TenGigabitEthernet1/0/39 under SVL 1. show stackwise-virtual dual-active-detection lists TenGigabitEthernet1/0/40.
+
+### iosxe-c9500-40x-svl-dad-switch-2
+
+**Chassis and stacking** · Cisco Catalyst C9500-40X fixed 10G ports. Check software support against the release-specific StackWise Virtual guide. · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/high_availability_commands.html)
+
+Modeled as autonomous Catalyst switch configuration. The Cloud OnRamp example has domain 10 and link 1. Port positions and switch numbers are synthetic peer assignments. Verify exact model, port compatibility, cabling, supported speeds and reload plan.
+
+**Verification required**  show stackwise-virtual link lists TenGigabitEthernet2/0/38 and TenGigabitEthernet2/0/39 under SVL 1. show stackwise-virtual dual-active-detection lists TenGigabitEthernet2/0/40.
+
+### iosxe-c9500-svl-link-id-255-dad
+
+**Chassis and stacking** · Cisco Catalyst 9500 C9500-40X with a supported 40G uplink module and fixed 10G port, IOS XE 17.13 or later. A single switch member only. · [Reference](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9500-series-switches/catalyst-migration-4500x-6880x-to-9500-switches.html)
+
+This synthetic boundary case exercises the documented upper per-interface SVL identifier. SVL identifier and global domain ID are separate settings. The DAD interface is distinct from the SVL interface.
+
+**Verification required**  show stackwise-virtual link reports FortyGigabitEthernet1/1/1 as an SVL port. show stackwise-virtual dual-active-detection reports TenGigabitEthernet1/0/40 as DAD.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -1178,6 +1226,166 @@ Match the opposite lab port before testing a fixed half-duplex link. Verify coll
 
 **Verification required**  Check the Manager preview and attachment for the exact device and release. Compare show running-config yang to the requested fields and confirm the resulting link state, speed, duplex and error counters on both Ethernet peers.
 
+### iosxe-sdwan-ha-group-control-data
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later with the matching supported Manager release and HA-capable peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic single-group case based on Cisco's active-standby CLI example. The Ethernet interface must exist on the supported device pair.
+
+**Verification required**  Check CLI add-on preview and the peer control and data link design before any lab failover evaluation.
+
+### iosxe-sdwan-ha-group-init-role
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later with the matching supported Manager release and HA-capable peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic group role sample from Cisco's documented active and standby examples. Peer role coordination is outside this fragment.
+
+**Verification required**  Review both peer group role assignments and priorities in the Manager preview.
+
+### iosxe-sdwan-ha-preempt-path-optimization
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN Release 17.15.1a qualified command grammar · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html)
+
+Synthetic group sample using documented preempt and path-optimization commands. Cisco recommends preempt for active-active and does not recommend it for active-standby.
+
+**Verification required**  Confirm the intended group mode and WAN routing behavior across both devices before evaluating failover.
+
+### iosxe-sdwan-ha-asymmetric-routing
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN firewall high availability group on an HA-capable device pair · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic Ethernet interface sample from Cisco's CLI examples. Always-divert behavior changes where standby-arriving traffic is handled.
+
+**Verification required**  Check the interface mapping and peer diversion policy in the configuration preview and isolated topology.
+
+### iosxe-sdwan-ha-tracking
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN redundancy group, explicit tracking statements only · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic example uses the documented tracker object and track-enable values. Tracker definitions and dependencies are external.
+
+**Verification required**  Confirm the referenced tracker exists and understand which downstream feature consumes the track-enable identifier.
+
+### iosxe-sdwan-ha-service-vpns
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN high availability redundancy group with service VPN associations · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic VPN associations from Cisco's group example. VPN definitions and route-leaking relationships are external.
+
+**Verification required**  Review the VPN-to-group mapping on both devices and confirm that route-leaking relationships remain in one group.
+
+### iosxe-sdwan-ha-two-groups
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN active-active model with two redundancy groups · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic active-active pair of groups adapted from Cisco's example. Group roles and VPN assignments must be complementary on the peer.
+
+**Verification required**  Compare group IDs, roles, preempt settings, and disjoint VPN assignments across both lab peers.
+
+### iosxe-sdwan-ha-rii-wan-interface
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later, interface configuration, Ethernet LAN or WAN interface · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-high-availability.html)
+
+Synthetic interface binding based on the qualified command and Cisco HA guidance that LAN and WAN interfaces need matching RII values on both peers.
+
+**Verification required**  Compare the interface-to-RII mapping on both peers and confirm that identifiers are unique within the HA design.
+
+### iosxe-sdwan-ha-rii-port-channel
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later, interface configuration, Ethernet port-channel example · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic aggregate interface binding. Cisco documents port-channel interconnect support and RII interface pairing. This does not prove that every port-channel role is eligible.
+
+**Verification required**  Confirm the aggregate is the intended HA interface and that its matching peer has the same RII.
+
+### iosxe-sdwan-ha-pair-active-standby-left
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later active-standby group intent on one HA-capable peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic left endpoint for an active-standby pair. The peer uses the same group, VPN, tracker, protocol, track-enable value, and exact RII interface mapping with init-role standby. Control, data and diversion share a separate Ethernet interconnect. Tracker definition, HA transport, firewall policy, addressing and live state are external.
+
+**Verification required**  Compare the pair with its peer configuration and check Manager preview, eligible matching devices, peer interface mapping, tracking definitions, and service VPN ownership.
+
+### iosxe-sdwan-ha-pair-active-standby-right
+
+**Redundancy** · Cisco IOS XE Catalyst SD-WAN 17.15.1a or later active-standby group intent on the HA peer · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html)
+
+Synthetic right endpoint complementary to iosxe-sdwan-ha-pair-active-standby-left. This case shares its exact group settings and RII mapping while selecting standby role. Control, data and diversion share a separate Ethernet interconnect. Tracker definition, HA transport, firewall policy, addressing and live state are external.
+
+**Verification required**  Compare the pair with its peer configuration and check Manager preview, eligible matching devices, peer interface mapping, tracking definitions, and service VPN ownership.
+
+### iosxe-sdwan-macsec-link-a
+
+**MACsec forwarding** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html)
+
+Synthetic managed service-side peer. Local policy and chain labels differ by endpoint. Combine the Manager attachment syntax with explicit values from the qualified reference. Actual key provisioning, transport transparency, effective access policy and port eligibility require a secure lab.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-link-b
+
+**MACsec forwarding** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html)
+
+Synthetic managed service-side peer. Local policy and chain labels differ by endpoint. Combine the Manager attachment syntax with explicit values from the qualified reference. Actual key provisioning, transport transparency, effective access policy and port eligibility require a secure lab.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-default-template
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html)
+
+A direct key-chain reference with no explicit MKA profile. Leave policy properties unknown until a Manager preview and device readback establish effective defaults.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-vlan-clear
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html)
+
+Explicit outer VLAN tag visibility follows the Manager configuration guide. Exclude a native VLAN, confirm the release-specific syntax and review the visibility of tags before lab use.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-replay-inheritance
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+The tagged subinterface has an explicit strict receive window. Its parent has a different configured value. The command reference gives inconsistent defaults so neither value is inferred.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-eapol-override
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+Custom Ethernet type on the parent and subinterface destination override. Verify provider transparency, interoperability and ACL handling. The tag and service must be independently provisioned.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-eapol-broadcast
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+A synthetic provider Ethernet destination. This checks explicit formatting only. The provider must carry EAPoL between the intended peers and isolate other ports.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-eapol-address
+
+**MACsec policy** · Service-side Ethernet on an eligible C8300-2N2S-4T2X 10G port with a MACsec license, managed IOS XE 17.12.1a and Manager 20.12.1. Verify the exact release pair. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-macsec.html)
+
+A synthetic provider Ethernet destination. This checks explicit formatting only. The provider must carry EAPoL between the intended peers and isolate other ports.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
+### iosxe-sdwan-macsec-bundle-members
+
+**MACsec forwarding** · Eligible C8300 C-NIM Ethernet member ports with MACsec licensing, managed IOS XE 17.12.1a and Manager 20.12.1. Verify module, channel and port combination against the deployed release. · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-macsec-in-cisco-sd-wan.html)
+
+Two explicit members, each with its own MKA reference. The port-channel and policies are outside this fragment. Confirm individual port capability and that every active and standby member is protected.
+
+**Verification required**  Compare the Manager preview and running settings. Inspect MKA state on both physical ports, confirm protected traffic and verify handling of loss, reordering and restoration without collecting keys.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on
@@ -1484,6 +1692,30 @@ NX-OS 10.7(x) on a supported Nexus 9000 port. Auto advertises the active policy'
 
 **Verification required**  show interface priority-flow-control displays negotiated PFC state. Verify policy mapping and DCBX compatibility on both endpoints.
 
+### nxos-n9k-grid-redundancy-default
+
+**Redundancy** · Cisco Nexus 9500 modular chassis, NX-OS 10.5(x), global configuration, negation of input-source grid redundancy · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html)
+
+Synthetic negated form for parser polarity coverage. It does not assert a safe or desirable resulting power mode.
+
+**Verification required**  Parse the negated form offline and distinguish it from an active grid-redundancy selection.
+
+### nxos-n9k-psu-redundancy-default
+
+**Redundancy** · Cisco Nexus 9000, NX-OS 10.5(x), global configuration, negation of PSU redundancy mode · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/command-reference/config/b_n9k_config_commands_1051/m_p_cmds.html)
+
+Synthetic negated form for parser polarity coverage. No resulting default mode is assumed.
+
+**Verification required**  Parse the negated form offline and distinguish it from active N+1 mode selection.
+
+### nxos-n7k-linecard-poweroff
+
+**Chassis and stacking** · Cisco Nexus 7000, NX-OS global configuration, I/O module number 1 through 18 · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/system-management/command/reference/n7k_sm_cmd_ref/sm_cmd_p.pdf)
+
+Synthetic offline grammar sample only. Powering off a populated module can interrupt service. Module 3 is a synthetic slot within the documented module-number range.
+
+**Verification required**  Parse module poweroff intent offline. Do not infer that an installed module is expendable or that its dependent traffic is protected.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1782,6 +2014,30 @@ IOS XR 26.x NCS 5500 with a PFC-qualified 40G or 100G physical port, required 8-
 
 **Verification required**  show controllers HundredGigE0/0/0/1 priority-flow-control reports per-CoS state and counters. Verify line-card prerequisites separately.
 
+### iosxr-asr9k-unused-slice-power-save-clear
+
+**Chassis and stacking** · Cisco ASR 9000 IOS XR admin configuration, supported line-card location, slice 1 through 3 only · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/system_management/command/reference/b-system-managment-cr-asr9000/hardware-redundancy-and-node-administration-commands.html)
+
+Synthetic offline sample for the documented no form. Slice 3 is a synthetic target in the documented 1 through 3 range.
+
+**Verification required**  Parse removal of the power-saving option offline. Physical port restoration and traffic recovery need separate lab evidence.
+
+### iosxr-iccp-attachment-1
+
+**Multichassis aggregation** · Cisco ASR 9000 pair running IOS XR 26.x with mLACP-capable Ethernet line cards · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html)
+
+Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching system and bundle MACs, distinct nodes and one active Ethernet member per attachment point. The dual-homed partner and traffic tests are external.
+
+**Verification required**  Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery.
+
+### iosxr-iccp-attachment-2
+
+**Multichassis aggregation** · Cisco ASR 9000 pair running IOS XR 26.x with mLACP-capable Ethernet line cards · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-link-bundling.html)
+
+Synthetic directly connected LDP router IDs, reciprocal ICCP peers, matching system and bundle MACs, distinct nodes and one active Ethernet member per attachment point. The dual-homed partner and traffic tests are external.
+
+**Verification required**  Compare peer LDP sessions and group state, then check DHD partner identity, selected links, packet loss on isolation and recovery.
+
 ## [eos](../fixtures/hardware/eos.json)
 
 ### eos-7050-ptp-boundary-clock
@@ -2047,6 +2303,102 @@ EOS 4.37.x. Enables global entity SNMP notification generation. A receiver and S
 EOS 4.37.1F on an ASIC and Ethernet port that support PFC. Priority 5 and the no-drop setting are synthetic and must agree with QoS classification, buffer allocation, and the peer.
 
 **Verification required**  show interfaces priority-flow-control reports the selected PFC priority and state. Hardware support and counters require a qualified port and PFC peer.
+
+### eos-chassis-linecard-power-off
+
+**Chassis and stacking** · Modular Arista EOS, global configuration, line-card module number 4 as a synthetic example · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Synthetic offline sample for the documented negated polarity. Powering down a populated line card can interrupt service.
+
+**Verification required**  Parse the no form as powering down the specified module. Do not infer supported module-number bounds from this syntax example.
+
+### eos-modular-linecard-default
+
+**Chassis and stacking** · Modular Arista EOS chassis equipped with the selected linecard in a compatible slot · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.
+
+**Verification required**  Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately.
+
+### eos-modular-fabric-power-cycle-start
+
+**Chassis and stacking** · Modular Arista EOS chassis equipped with the selected fabric in a compatible slot · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.
+
+**Verification required**  Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately.
+
+### eos-modular-fabric-power-cycle-end
+
+**Chassis and stacking** · Modular Arista EOS chassis equipped with the selected fabric in a compatible slot · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.
+
+**Verification required**  Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately.
+
+### eos-modular-supervisor-default
+
+**Chassis and stacking** · Modular Arista EOS chassis equipped with the selected supervisor in a compatible slot · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.
+
+**Verification required**  Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately.
+
+### eos-modular-switchcard-enable
+
+**Chassis and stacking** · Modular Arista EOS chassis equipped with the selected switchcard in a compatible slot · [Reference](https://www.arista.com/en/um-eos/eos-switch-administration-commands)
+
+Arista documents this command family. Module class, slot, load and dependencies are chassis specific. A power change may interrupt service. This is an offline polarity example.
+
+**Verification required**  Compare effective module power, redundancy and link state with the lab baseline. Verify restoration and module health separately.
+
+### eos-mlag-heartbeat-peer-a
+
+**Redundancy** · Arista EOS 4.37.x fixed configuration switch with Ethernet peer-link members and a separate routed Ethernet heartbeat path · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Synthetic peer A in a two-switch MLAG pair. The Ethernet3 point-to-point address is a separate default-VRF path for dual-primary heartbeat messages. The reciprocal peer uses the corresponding peer B values. The sample assumes the VLAN, ports and physical links exist on compatible hardware.
+
+**Verification required**  Confirm the exact platform supports the selected ports and that both peers reach the reciprocal heartbeat address over the separate Ethernet path. Inspect MLAG state in an isolated lab after a controlled peer-link fault.
+
+### eos-mlag-heartbeat-peer-b
+
+**Redundancy** · Arista EOS 4.37.x fixed configuration switch with Ethernet peer-link members and a separate routed Ethernet heartbeat path · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Synthetic peer B complementary to peer A. The Ethernet3 point-to-point address is a separate default-VRF path for dual-primary heartbeat messages. The peer address and heartbeat destination are reciprocal. The sample assumes the VLAN, ports and physical links exist on compatible hardware.
+
+**Verification required**  Confirm the exact platform supports the selected ports and that both peers reach the reciprocal heartbeat address over the separate Ethernet path. Inspect MLAG state in an isolated lab after a controlled peer-link fault.
+
+### eos-mlag-reload-delay-peer-a
+
+**Redundancy** · Arista EOS fixed configuration MLAG peer with Ethernet peer-link members and Ethernet downstream ports · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Synthetic fixed-configuration peer A. EOS documents 300 seconds as the fixed-platform default reload-delay. The explicit peer link and reciprocal domain configuration are required on peer B. The holdoff intentionally delays downstream Ethernet links after a reboot while topology state stabilizes.
+
+**Verification required**  Confirm the platform-specific effective reload-delay on both peers. Check that non-peer links remain held until topology convergence after a planned isolated reboot test.
+
+### eos-mlag-reload-delay-peer-b
+
+**Redundancy** · Arista EOS fixed configuration MLAG peer with Ethernet peer-link members and Ethernet downstream ports · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Synthetic fixed-configuration peer B complementary to peer A. EOS documents 300 seconds as the fixed-platform default reload-delay. This example applies the same MLAG and non-MLAG holdoff values on both peers.
+
+**Verification required**  Confirm the platform-specific effective reload-delay on both peers. Check that non-peer links remain held until topology convergence after a planned isolated reboot test.
+
+### eos-mlag-routed-heartbeat-a
+
+**Redundancy** · Arista EOS, direct routed Ethernet heartbeat, peer trunk and one MLAG service · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.
+
+**Verification required**  Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.
+
+### eos-mlag-routed-heartbeat-b
+
+**Redundancy** · Arista EOS, direct routed Ethernet heartbeat, peer trunk and one MLAG service · [Reference](https://www.arista.com/en/um-eos/eos-multi-chassis-link-aggregation)
+
+Independent IPv4 heartbeat subnet. A synthetic 300-second MLAG holdoff, 320-second non-MLAG holdoff and LACP standby mode need platform verification. The peer trunk explicitly carries the service VLANs and the isolated SVI.
+
+**Verification required**  Verify reciprocal control and heartbeat reachability, active LACP negotiation, VLAN isolation, dual-primary behavior and recovery after a supervised reload with test traffic.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

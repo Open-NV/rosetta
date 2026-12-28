@@ -133,6 +133,22 @@ def check_references(
                 index,
                 sub["source-interface"].casefold() in cli_interfaces,
             )
+    if stack := device.get("stackwise-ports"):
+        ref("stackwise-virtual-domain", 1, "stackwise-domain" in device.get("chassis-control", {}))
+        for index, row in enumerate(stack["interface"], 1):
+            ref("stackwise-physical-interface", index, row["name"] in interface_names)
+    managed_ha = device.get("managed-ha", {})
+    for index, row in enumerate(managed_ha.get("group", []), 1):
+        if control := row.get("control"):
+            ref("sdwan-ha-control-interface", index, control["interface"] in interface_names)
+        if "data-interface" in row:
+            ref("sdwan-ha-data-interface", index, row["data-interface"] in interface_names)
+        for port in row.get("asymmetric-routing-interface", []):
+            ref("sdwan-ha-asymmetric-interface", index, port in interface_names)
+        for vpn in row.get("vpn", []):
+            ref("sdwan-ha-service-vpn", index, str(vpn) in vrfs)
+    for index, row in enumerate(managed_ha.get("rii", []), 1):
+        ref("sdwan-ha-rii-interface", index, row["interface"] in interface_names)
     managed_nat = device.get("iosxe-sdwan-nat", {})
     for index, row in enumerate(managed_nat.get("nat64-mapping", []), 1):
         ref("managed-nat64-vrf", index, row["vrf"] in vrfs)
@@ -192,6 +208,19 @@ def check_references(
             "sonic-fg-ecmp-link", index, not member.get("link") or member["link"] in interface_names
         )
     vlan_ids = {row["vlan-id"] for row in device.get("vlans", {}).get("vlan", [])}
+    if controls := device.get("eos-vlan-controls"):
+        groups = controls.get("vlan-trunk-groups", [])
+        names = {r["name"] for r in groups}
+        for index, row in enumerate(groups, 1):
+            ref("eos-trunk-group-vlan", index, row["vlan-id"] in vlan_ids)
+        for index, row in enumerate(controls.get("interface-trunk-groups", []), 1):
+            ref("eos-trunk-group-interface", index, row["interface"] in interface_names)
+            ref("eos-trunk-group-name", index, row["name"] in names)
+        for index, vid in enumerate(controls.get("autostate-disabled", []), 1):
+            ref("eos-autostate-vlan", index, vid in vlan_ids)
+            ref("eos-autostate-svi", index, f"Vlan{vid}" in interface_names)
+        for index, vid in enumerate(controls.get("stp-disabled-vlans", []), 1):
+            ref("eos-spanning-tree-vlan", index, vid in vlan_ids)
     for index, port in enumerate(device.get("interfaces", {}).get("interface", []), 1):
         cfg = port["config"]
         if cfg.get("mode") == "dot1q-tunnel" and "access-vlan" in cfg:
@@ -557,7 +586,50 @@ def check_references(
                         ref("bgp-route-map", index, config[field] in route_maps)
 
     aaa = device.get("aaa-servers", {})
-    configured = {server["protocol"] for server in aaa.get("server", [])}
+    endpoints = [*aaa.get("server", []), *aaa.get("eos-endpoints", {}).get("eos-host", [])]
+    configured = {
+        server["protocol"]
+        for server in endpoints
+        if not server.get("disabled") and server.get("auth-port") != 0
+    }
+    xr_radius = aaa.get("xr-radius", {})
+    if any(host.get("auth-port") != 0 for host in xr_radius.get("radius-host", [])):
+        configured.add("radius")
+    xr_accounting_only = set()
+    for i, group in enumerate(xr_radius.get("radius-group", []), 1):
+        if all(member.get("auth-port") == 0 for member in group["radius-member"]):
+            xr_accounting_only.add("group " + group["name"])
+        if "vrf" in group:
+            ref("aaa-xr-radius-group-vrf", i, group["vrf"] in vrfs)
+    if aaa.get("xe-tacacs", {}).get("named-server"):
+        configured.add("tacacs-plus")
+    # A managed group-private endpoint cannot satisfy the global TACACS+ method.
+    for index, host in enumerate(aaa.get("eos-endpoints", {}).get("eos-host", []), 1):
+        if "vrf" in host:
+            ref("aaa-eos-host-vrf", index, host["vrf"] in vrfs)
+    login = aaa.get("vyos-login", {})
+    for i, proto in enumerate(("radius", "tacacs"), 1):
+        if target := login.get(proto + "-vrf"):
+            ref("aaa-vyos-login-vrf", i, target in vrfs)
+    for i, (proto, src) in enumerate(
+        (
+            ("radius", aaa.get("source-address")),
+            ("radius", login.get("radius-additional-source")),
+            ("tacacs", login.get("tacacs-source-address")),
+        ),
+        1,
+    ):
+        if src:
+            vrf = login.get(proto + "-vrf")
+            ref(
+                "aaa-vyos-source-address",
+                i,
+                any(
+                    cfg.get("vrf") == vrf
+                    and any(address.split("/")[0] == src for address in cfg.get("address", []))
+                    for cfg in (row["config"] for row in interfaces)
+                ),
+            )
     if "xr-mab" in device:
         ref("xr-mab-radius-server", 1, "radius" in configured)
         for index, policy in enumerate(device["xr-mab"]["dot1x-profile"], 1):
@@ -569,6 +641,8 @@ def check_references(
         if row["profile"] in {"ios", "iosxe"}:
             ref("aaa-new-model", index, aaa.get("enabled") is True)
         for method in row["method"]:
+            if method in xr_accounting_only and row["kind"] == "authentication-login":
+                ref("aaa-xr-radius-login-disabled", index, False)
             if method in {"group radius", "radius"}:
                 ref("aaa-radius-servers", index, "radius" in configured)
             if method == "group tacacs+":
@@ -578,7 +652,16 @@ def check_references(
     for section in ("server", "group"):
         for index, row in enumerate(device.get("aaa-servers", {}).get(section, []), start=1):
             if "vrf" in row:
-                ref("aaa-" + section + "-vrf", index, row["vrf"] in vrfs)
+                ref(
+                    "aaa-" + section + "-vrf",
+                    index,
+                    row["vrf"] in vrfs
+                    or (
+                        row["vrf"] == "management"
+                        and "tacacs+"
+                        in device.get("system", {}).get("config", {}).get("nxos-feature", [])
+                    ),
+                )
 
     vlans = {r["vlan-id"] for r in device.get("vlans", {}).get("vlan", [])}
     for index, session in enumerate(device.get("eos-chassis", {}).get("cpu-mirror-session", []), 1):
@@ -591,7 +674,8 @@ def check_references(
             if r["config"].get("ip-tunnel", {}).get("mode") in {"gre-ipv4", "gre-ipv6"}
         }
         for index, session in enumerate(xr_mirrors["session"], 1):
-            ref("mirror-destination-gre-tunnel", index, session["destination"] in tunnels)
+            if "destination" in session:
+                ref("mirror-destination-gre-tunnel", index, session["destination"] in tunnels)
             for src in session["source"]:
                 ref("mirror-source-interface", index, src["interface"] in interface_names)
     for index, binding in enumerate(device.get("mirroring", {}).get("port-mirror", []), 1):
@@ -694,13 +778,43 @@ def check_references(
         for peer in row["vpls-pw"]:
             if "pw-class" in peer:
                 ref("xr-vpls-vfi-pw-class", index, peer["pw-class"] in pw_classes)
+    for index, gateway in enumerate(routing.get("xr-gateway", []), 1):
+        ref("xr-gateway-interface", index, gateway["interface"].casefold() in cli_interfaces)
+        for track in gateway.get("xr-track", []):
+            ref(
+                "xr-gateway-track-interface", index, track["interface"].casefold() in cli_interfaces
+            )
+
     from . import xr_bundle
+
+    if context := device.get("xr-bootz", {}).get("context"):
+        ref("xr-bootz-vrf", 1, context["vrf"] in vrfs)
+        ref("xr-bootz-interface", 1, context["interface"] in interface_names)
+        for port in interfaces:
+            if port["name"] == context["interface"]:
+                ref("xr-bootz-interface-vrf", 1, port["config"].get("vrf") == context["vrf"])
+    groups = device.get("xr-config-groups", {})
+    definitions = groups.get("xr-group-definition", [])
+    defined = {row["name"] for row in definitions}
+    for index, name in enumerate(groups.get("apply-groups", []), 1):
+        ref("xr-apply-group-definition", index, name in defined)
+    targets = (port for row in definitions for port in row["xr-group-interface"])
+    for index, port in enumerate(targets, 1):
+        ref("xr-group-interface", index, port["name"] in interface_names)
+    iccp = device.get("xr-iccp", {}).get("iccp-group", [])
+    group_ids = {row["id"] for row in iccp}
+    for index, row in enumerate(iccp, 1):
+        ref("xr-iccp-member-neighbor", index, "member-neighbor" in row)
+        for interface in row.get("backbone-interface", []):
+            ref("xr-iccp-backbone-interface", index, interface in interface_names)
 
     for index, entry in enumerate(interfaces, 1):
         name, cfg = entry["name"], entry["config"]
         if group := cfg.get("channel-group"):
             if xr_bundle.is_member(name):
                 ref("xr-bundle-parent", index, f"Bundle-Ether{group['id']}" in interface_names)
+        if "mlacp-iccp-group" in cfg.get("iosxr-bundle", {}):
+            ref("xr-mlacp-iccp-group", index, cfg["iosxr-bundle"]["mlacp-iccp-group"] in group_ids)
         if "iosxr-bundle-member" in cfg:
             ref("xr-bundle-lacp-membership", index, "channel-group" in cfg)
         if name.startswith("Bundle-Ether") and "." in name:
@@ -812,6 +926,14 @@ def check_references(
             ref("gretap-local-source", index, source in local_addresses)
         if source := config.get("ip-tunnel", {}).get("source-interface"):
             ref("gre-source-interface", index, source in interface_names)
+        if "managed-macsec" in config and "." in interface["name"]:
+            ref(
+                "managed-macsec-parent-interface",
+                index,
+                interface["name"].split(".")[0] in interface_names,
+            )
+        if "policy" in config.get("managed-macsec", {}):
+            ref("managed-macsec-policy", index, config["managed-macsec"]["policy"] in policies)
         if "macsec" in config:
             ref("interface-macsec-policy", index, config["macsec"]["policy"] in policies)
         if "vyos-macsec" in config:
@@ -982,6 +1104,8 @@ def check_references(
                 ref("eos-ssh-" + family + "-acl", index, ("eos", family, name) in acl_definitions)
 
     if mc := device.get("multi-chassis"):
+        if "vrf" in mc.get("heartbeat", {}):
+            ref("mlag-heartbeat-vrf", 1, mc["heartbeat"]["vrf"] in vrfs)
         if mc["profile"] == "nxos":
             ref("vpc-feature", 1, "vpc" in nxos_features)
             if ka := mc.get("keepalive"):
