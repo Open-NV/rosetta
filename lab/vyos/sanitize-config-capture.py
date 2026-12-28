@@ -339,8 +339,11 @@ def offload_tables(text, marker):
                 return None
             entry = item["flowtable"]
             if (
-                entry.get("family") not in {"ip", "ip6", "inet"}
-                or entry.get("name") != "LABFLOW"
+                entry.get("family") not in {"ip", "ip6"}
+                or entry.get("name") != "VYOS_FLOWTABLE_LABFLOW"
+                or entry.get("table") != "vyos_filter"
+                or type(entry.get("prio")) is not int
+                or entry["prio"] != 0
                 or entry.get("hook") != "ingress"
                 or entry.get("dev") != ["eth0"]
             ):
@@ -576,7 +579,7 @@ def main() -> int:
             if tokens in allowed:
                 print("The candidate overlaps the boot configuration.", file=sys.stderr)
                 return 1
-            if phase in {"rings","offload"} and tokens[:3] == ("set", "system", "host-name"):
+            if phase in {"rings", "offload"} and tokens[:3] == ("set", "system", "host-name"):
                 # Each of these trials leaves the guest hostname untouched. A single
                 # boot default must recur verbatim and never enters the export.
                 if len(tokens) != 4 or any(t[:3] == tokens[:3] for t in boot_defaults):
@@ -685,6 +688,19 @@ def main() -> int:
             print("Incomplete management state check", message, file=sys.stderr)
             return 1
 
+    if phase == "offload":
+        early = source[last + len(after) : start_index]
+        late = source[end_index + len(end_marker) :]
+        observations = {
+            "eth0_before": nic_features(early, "NIC0"),
+            "eth0_after": nic_features(late, "NIC1"),
+            "flowtable_families_before": offload_tables(early, "NFT0"),
+            "flowtable_families_after": offload_tables(late, "NFT1"),
+        }
+        if any(value is None for value in observations.values()):
+            print("Incomplete offload observations. No export was made.", file=sys.stderr)
+            return 1
+
     capture_dir.mkdir(parents=True, exist_ok=True)
     capture_dir.chmod(0o700)
     write_private(capture_dir / "candidate.set", "\n".join(expected) + "\n")
@@ -724,7 +740,7 @@ def main() -> int:
         "readback_statement_count": spec["count"],
         "raw_transcript_removed_after_sanitization": True,
     }
-    if phase in EDGE_PHASES and phase not in {"rings","offload"}:
+    if phase in EDGE_PHASES and phase not in {"rings", "offload"}:
         provenance.update(
             {
                 "readback_scope": "Ethernet, host name and exact firewall or address translation settings in candidate order",
@@ -824,16 +840,11 @@ def main() -> int:
             }
         )
     if phase == "offload":
-        early = source[last + len(after) : start_index]
-        late = source[end_index + len(end_marker) :]
         provenance.update(
             {
                 "readback_scope": "Exact eth0 address, four packet offloads and software flowtable configuration",
                 "candidate_sha256": hashlib.sha256(candidate_path.read_bytes()).hexdigest(),
-                "eth0_before": nic_features(early, "NIC0"),
-                "eth0_after": nic_features(late, "NIC1"),
-                "flowtable_families_before": offload_tables(early, "NFT0"),
-                "flowtable_families_after": offload_tables(late, "NFT1"),
+                **observations,
                 "hardware_acceleration_asserted": False,
                 "test_traffic_generated": False,
                 "flow_enrollment_asserted": False,
