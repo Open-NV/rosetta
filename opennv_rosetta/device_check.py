@@ -205,6 +205,15 @@ def _check(profile, text, implicit_vrfs):
         issues.update(vyos_firewall_base.issues(firewall))
     if services := device.get("sonic-management"):
         issues.update(sonic_management.issues(services))
+    if "sonic-techsupport" in device:
+        issues.update(
+            {
+                "sonic-techsupport-diagnostic-collection-review-required",
+                "sonic-techsupport-rate-and-trigger-review-required",
+                "sonic-techsupport-storage-cleanup-review-required",
+                "sonic-techsupport-data-handling-and-retention-review-required",
+            }
+        )
     if chassis := device.get("sonic-chassis"):
         if "module" in chassis:
             issues.add("chassis-power-and-redundancy-review-required")

@@ -2036,3 +2036,17 @@ sonic-crm-ip-forwarding|Counters and thresholds
 sonic-crm-fdb-acl|Counters and thresholds
 sonic-crm-nat-multicast|Counters and thresholds
 sonic-crm-mpls-srv6|Counters and thresholds
+sonic-warm-teamd-min-timer|Boot and upgrade
+sonic-warm-teamd-max-timer|Boot and upgrade
+sonic-warm-swss-min-timer|Boot and upgrade
+sonic-warm-swss-max-timer|Boot and upgrade
+sonic-warm-teamd-swss-independent-timers|Boot and upgrade
+sonic-warm-bgp-teamd-swss-modules|Boot and upgrade
+sonic-techsupport-global-baseline|Event automation
+sonic-techsupport-global-off-and-cleanup-disabled|Event automation
+sonic-techsupport-global-precise-decimal-spelling|Event automation
+sonic-techsupport-global-iso-since|Event automation
+sonic-techsupport-feature-disabled-swss|Event automation
+sonic-techsupport-feature-enabled-bgp|Event automation
+sonic-techsupport-feature-memory-disabled-zero|Event automation
+sonic-techsupport-feature-mixed-overrides|Event automation

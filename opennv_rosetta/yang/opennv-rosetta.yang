@@ -1018,10 +1018,15 @@ module opennv-rosetta {
       }
       list warm-restart-module {
         key module;
-        max-elements 1;
-        leaf module { type enumeration { enum bgp; } }
+        max-elements 3;
+        leaf module { type enumeration { enum bgp; enum teamd; enum swss; } }
         leaf timer { type uint16 { range "1..3600"; } }
         leaf eoiu { type boolean; }
+        leaf teamsyncd-timer { type uint16 { range "1..3600"; } }
+        leaf neighsyncd-timer { type uint16 { range "1..9999"; } }
+        must "not(timer or eoiu) or module = 'bgp'";
+        must "not(teamsyncd-timer) or module = 'teamd'";
+        must "not(neighsyncd-timer) or module = 'swss'";
       }
       container ztp-mode {
         presence "Explicit SONiC ZTP mode controls.";
@@ -4490,6 +4495,45 @@ module opennv-rosetta {
       }
       leaf rest-server-port { type uint16 { range "1..65535"; } }
       leaf timezone { type string { length "1..128"; } }
+    }
+    container sonic-techsupport {
+      presence "Explicit SONiC event-driven diagnostics controls.";
+      description "SONiC event-driven diagnostic collection controls. Values are policy intent only.";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container global {
+        leaf state { type enumeration { enum enabled; enum disabled; } }
+        leaf available-mem-threshold {
+          type string { pattern '(0|[1-9][0-9]?)(\.[0-9]{1,2})?'; }
+        }
+        leaf min-available-mem { type uint32; }
+        leaf rate-limit-interval { type uint16; }
+        leaf max-techsupport-limit {
+          type string { pattern '(0|[1-9][0-9]?)(\.[0-9]{1,2})?'; }
+        }
+        leaf max-core-limit {
+          type string { pattern '(0|[1-9][0-9]?)(\.[0-9]{1,2})?'; }
+        }
+        leaf since {
+          type string {
+            pattern '([0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])|([1-9]|[1-9][0-9]{1,2}) (day|days|hour|hours) ago)';
+          }
+        }
+      }
+      list feature {
+        key name;
+        leaf name {
+          type enumeration {
+            enum bgp; enum database; enum dhcp_relay; enum lldp; enum macsec;
+            enum mgmt-framework; enum nat; enum pmon; enum radv; enum restapi;
+            enum sflow; enum snmp; enum swss;
+          }
+        }
+        leaf state { type enumeration { enum enabled; enum disabled; } }
+        leaf available-mem-threshold {
+          type string { pattern '(0|[1-9][0-9]?)(\.[0-9]{1,2})?'; }
+        }
+        leaf rate-limit-interval { type uint16; }
+      }
     }
     container sonic-mirroring {
       presence "Explicit SONiC source-bound SPAN or ERSPAN sessions.";

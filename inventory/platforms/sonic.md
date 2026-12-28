@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **114** have primary examples, **111** have strict offline cases and **102** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **116** have primary examples, **113** have strict offline cases and **104** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -41,9 +41,9 @@ Example links open the first case in each group. Vector includes independent exp
 | TLS and trust | P | [local-readback 284](#source-284) · [local-readback 622](#source-622) | — | [Strict 2](../../fixtures/research/sonic.json#L787) | Trustpoint, enrollment, CA chain, expiry and rotation without key material |
 | File services | P | — | — | — | SCP, SFTP and TFTP source, VRF and permissions |
 | Redundancy | H | [local-readback 676](#source-676) · [local-readback 677](#source-677) | — | [Strict 2](../../fixtures/research/sonic.json#L2264) · [Plan 2](../../fixtures/hardware/sonic.json#L66) | Standby supervisor, SSO, NSF and switchover on redundant hardware |
-| Boot and upgrade | P | — | — | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
+| Boot and upgrade | P | [local-readback 682](#source-682) · [local-readback 683](#source-683) · [local-readback 684](#source-684) · [local-readback 685](#source-685) · [local-readback 686](#source-686) · [local-readback 687](#source-687) | — | [Strict 6](../../fixtures/research/sonic.json#L2341) | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | V | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L885) | Archive, checkpoint, rollback, commit confirmed and persistence |
-| Event automation | P | — | — | — | Applet, scheduler, event trigger, on-box script and restricted runtime |
+| Event automation | P | [local-readback 688](#source-688) · [local-readback 689](#source-689) · [local-readback 690](#source-690) · [local-readback 691](#source-691) · [local-readback 692](#source-692) · [local-readback 693](#source-693) · [local-readback 694](#source-694) · [local-readback 695](#source-695) | — | [Strict 8](../../fixtures/research/sonic.json#L2383) | Applet, scheduler, event trigger, on-box script and restricted runtime |
 | Zero-touch provisioning | P | [local-readback 262](#source-262) · [local-readback 263](#source-263) · [local-readback 264](#source-264) · [local-readback 634](#source-634) | [Path](../schema/search.md#match-sonic-zero-touch-provisioning) | [Strict 5](../../fixtures/research/sonic.json#L633) | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | P | — | — | — | Entitlements, evaluation tags, feature gates and offline registration |
 
@@ -309,7 +309,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | Device resource behavior | H | [local-readback 675](#source-675) | — | [Strict 1](../../fixtures/research/sonic.json#L2257) · [Plan 1](../../fixtures/hardware/sonic.json#L120) | TCAM, FIB, MAC and neighbor limits, policy scale, latency, churn and exhaustion |
-| Failure and upgrade behavior | P | [local-readback 249](#source-249) · [local-readback 634](#source-634) | — | [Strict 3](../../fixtures/research/sonic.json#L542) | Boot order, concurrent management, failover, restart, rollback and route convergence |
+| Failure and upgrade behavior | P | [local-readback 249](#source-249) · [local-readback 634](#source-634) · [local-readback 682](#source-682) · [local-readback 683](#source-683) · [local-readback 684](#source-684) · [local-readback 685](#source-685) · [local-readback 686](#source-686) · [local-readback 687](#source-687) | — | [Strict 3](../../fixtures/research/sonic.json#L542) | Boot order, concurrent management, failover, restart, rollback and route convergence |
 
 ## Services
 
@@ -1892,3 +1892,87 @@ Exact CRM threshold field storage only. No resource consumption, ASIC limits, ev
 **local-readback** · [SONiC VS 70edc086 CONFIG_DB resources](../../fixtures/captures/sonic/campaigns/sonic-resources-8/sonic-crm-mpls-srv6.json)
 
 Exact CRM threshold field storage only. No resource consumption, ASIC limits, events or recovery measured.
+
+### Source 682
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-teamd-min-timer.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 683
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-teamd-max-timer.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 684
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-swss-min-timer.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 685
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-swss-max-timer.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 686
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-teamd-swss-independent-timers.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 687
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-warm-bgp-teamd-swss-modules.json)
+
+Warm-restart timer storage only. No restart, upgrade, neighbor recovery or forwarding continuity measured.
+
+### Source 688
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-global-baseline.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 689
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-global-off-and-cleanup-disabled.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 690
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-global-precise-decimal-spelling.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 691
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-global-iso-since.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 692
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-feature-disabled-swss.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 693
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-feature-enabled-bgp.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 694
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-feature-memory-disabled-zero.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.
+
+### Source 695
+
+**local-readback** · [SONiC VS 70edc086 CONFIG_DB restart and events](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/sonic-techsupport-feature-mixed-overrides.json)
+
+Event-driven diagnostics settings stored. No trigger, archive generation, retention, cleanup or resource threshold tested.

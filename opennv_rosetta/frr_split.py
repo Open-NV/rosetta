@@ -1,0 +1,584 @@
+"""Strict typed parser for a small standalone FRR split-daemon syntax subset.
+
+This is syntax and configuration validation only. It does not invoke FRR or
+claim platform packaging, daemon startup, persistence, or forwarding behavior.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import re
+from dataclasses import dataclass
+
+from .model import ConfigError
+
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}\Z")
+_UINT = re.compile(r"(?:0|[1-9][0-9]{0,9})\Z")
+_IFNAME = re.compile(r"(?:Ethernet|Loopback|eth|lo)(?:0|[1-9][0-9]{0,7})\Z")
+
+
+@dataclass(frozen=True)
+class Ospf6Interface:
+    name: str
+    area: str | None = None
+    cost: int | None = None
+    passive: bool = False
+
+
+@dataclass(frozen=True)
+class Ospf6Router:
+    router_id: str
+
+
+@dataclass(frozen=True)
+class IsisInterface:
+    name: str
+    process: str
+    ipv6: bool = False
+    point_to_point: bool = False
+
+
+@dataclass(frozen=True)
+class IsisRouter:
+    name: str
+    net: str
+    level: str | None = None
+    metric_style: str | None = None
+    ipv6_unicast: bool = False
+
+
+@dataclass(frozen=True)
+class NexthopGroup:
+    name: str
+    nexthops: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
+class PbrMap:
+    name: str
+    sequence: int
+    match_kind: str
+    prefix: str
+    action_kind: str
+    target: str
+    interface: str | None = None
+
+
+@dataclass(frozen=True)
+class PbrAttachment:
+    interface: str
+    policy: str
+
+
+@dataclass(frozen=True)
+class FrrSplitConfig:
+    ospf6_interfaces: tuple[Ospf6Interface, ...] = ()
+    ospf6_router: Ospf6Router | None = None
+    isis_interfaces: tuple[IsisInterface, ...] = ()
+    isis_router: IsisRouter | None = None
+    nexthop_groups: tuple[NexthopGroup, ...] = ()
+    pbr_maps: tuple[PbrMap, ...] = ()
+    pbr_attachments: tuple[PbrAttachment, ...] = ()
+
+
+def _bad() -> ConfigError:
+    return ConfigError("Invalid or unsupported FRR OSPFv3/IS-IS/PBR configuration")
+
+
+def _valid_name(value: object) -> bool:
+    return isinstance(value, str) and bool(_NAME.fullmatch(value))
+
+
+def _valid_interface(value: object) -> bool:
+    return isinstance(value, str) and bool(_IFNAME.fullmatch(value))
+
+
+def _valid_ip(value: object, version: int | None = None) -> bool:
+    if not isinstance(value, str) or "%" in value:
+        return False
+    try:
+        address = ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    return (version is None or address.version == version) and str(address) == value
+
+
+def _valid_prefix(value: object) -> bool:
+    if not isinstance(value, str) or "%" in value:
+        return False
+    try:
+        prefix = ipaddress.ip_network(value, strict=True)
+    except ValueError:
+        return False
+    return str(prefix) == value
+
+
+def _valid_net(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    chunks = value.split(".")
+    digits = "".join(chunks)
+    return (
+        all(re.fullmatch(r"(?:[0-9A-Fa-f]{2}|[0-9A-Fa-f]{4})", chunk) for chunk in chunks)
+        and len(chunks[0]) == 2
+        and chunks[-1] == "00"
+        and len(digits) % 2 == 0
+        and 16 <= len(digits) <= 40
+    )
+
+
+def validate_frr_split(config: FrrSplitConfig) -> FrrSplitConfig:
+    if not isinstance(config, FrrSplitConfig):
+        raise _bad()
+    fields = (
+        config.ospf6_interfaces,
+        config.isis_interfaces,
+        config.nexthop_groups,
+        config.pbr_maps,
+        config.pbr_attachments,
+    )
+    if any(not isinstance(value, tuple) for value in fields):
+        raise _bad()
+
+    ospf_names: set[str] = set()
+    for item in config.ospf6_interfaces:
+        if (
+            not isinstance(item, Ospf6Interface)
+            or not _valid_interface(item.name)
+            or item.name in ospf_names
+            or (item.area is not None and not _valid_ip(item.area, 4))
+            or (
+                item.cost is not None
+                and (type(item.cost) is not int or not 1 <= item.cost <= 65535)
+            )
+            or type(item.passive) is not bool
+            or (item.area is None and item.cost is None and not item.passive)
+        ):
+            raise _bad()
+        ospf_names.add(item.name)
+    if config.ospf6_router is not None:
+        if not isinstance(config.ospf6_router, Ospf6Router) or not _valid_ip(
+            config.ospf6_router.router_id, 4
+        ):
+            raise _bad()
+        if not config.ospf6_interfaces:
+            raise _bad()
+    elif config.ospf6_interfaces:
+        raise _bad()
+
+    if config.isis_router is not None:
+        router = config.isis_router
+        if (
+            not isinstance(router, IsisRouter)
+            or not _valid_name(router.name)
+            or not _valid_net(router.net)
+            or (
+                router.level is not None
+                and (
+                    not isinstance(router.level, str)
+                    or router.level not in {"level-1", "level-2-only", "level-1-2"}
+                )
+            )
+            or (
+                router.metric_style is not None
+                and (
+                    not isinstance(router.metric_style, str)
+                    or router.metric_style not in {"narrow", "transition", "wide"}
+                )
+            )
+            or type(router.ipv6_unicast) is not bool
+        ):
+            raise _bad()
+    if bool(config.isis_interfaces) != (config.isis_router is not None):
+        raise _bad()
+    isis_names: set[str] = set()
+    for item in config.isis_interfaces:
+        if (
+            not isinstance(item, IsisInterface)
+            or not _valid_interface(item.name)
+            or item.name in isis_names
+            or not _valid_name(item.process)
+            or item.process != config.isis_router.name
+            or type(item.ipv6) is not bool
+            or type(item.point_to_point) is not bool
+        ):
+            raise _bad()
+        isis_names.add(item.name)
+
+    group_index: dict[str, NexthopGroup] = {}
+    for group in config.nexthop_groups:
+        if (
+            not isinstance(group, NexthopGroup)
+            or not _valid_name(group.name)
+            or group.name in group_index
+            or not isinstance(group.nexthops, tuple)
+            or not group.nexthops
+        ):
+            raise _bad()
+        for hop in group.nexthops:
+            if (
+                not isinstance(hop, tuple)
+                or len(hop) != 2
+                or not _valid_ip(hop[0])
+                or not _valid_interface(hop[1])
+            ):
+                raise _bad()
+        if len(set(group.nexthops)) != len(group.nexthops):
+            raise _bad()
+        group_index[group.name] = group
+
+    map_index: dict[str, set[int]] = {}
+    for item in config.pbr_maps:
+        if (
+            not isinstance(item, PbrMap)
+            or not _valid_name(item.name)
+            or type(item.sequence) is not int
+            or not 1 <= item.sequence <= 700
+            or not isinstance(item.match_kind, str)
+            or item.match_kind not in {"src-ip", "dst-ip"}
+            or not _valid_prefix(item.prefix)
+            or not isinstance(item.action_kind, str)
+            or item.action_kind not in {"nexthop-group", "nexthop"}
+            or not isinstance(item.target, str)
+        ):
+            raise _bad()
+        if item.action_kind == "nexthop-group":
+            if item.target not in group_index or item.interface is not None:
+                raise _bad()
+        elif not _valid_ip(item.target) or not _valid_interface(item.interface):
+            raise _bad()
+        sequences = map_index.setdefault(item.name, set())
+        if item.sequence in sequences:
+            raise _bad()
+        sequences.add(item.sequence)
+        version = ipaddress.ip_network(item.prefix).version
+        hops = (
+            [hop[0] for hop in group_index[item.target].nexthops]
+            if item.action_kind == "nexthop-group"
+            else [item.target]
+        )
+        if any(ipaddress.ip_address(hop).version != version for hop in hops):
+            raise _bad()
+    if bool(config.pbr_maps) != bool(config.pbr_attachments):
+        raise _bad()
+    attachment_names: set[str] = set()
+    for attachment in config.pbr_attachments:
+        if (
+            not isinstance(attachment, PbrAttachment)
+            or not _valid_interface(attachment.interface)
+            or attachment.interface in attachment_names
+            or not _valid_name(attachment.policy)
+            or attachment.policy not in map_index
+        ):
+            raise _bad()
+        attachment_names.add(attachment.interface)
+    if not any((config.ospf6_router, config.isis_router, config.pbr_maps)):
+        raise _bad()
+    return config
+
+
+def parse_frr_split(text: str) -> FrrSplitConfig:
+    """Parse the strict subset represented by ``lab/sonic/split/cases.json``."""
+    if (
+        not isinstance(text, str)
+        or not text
+        or any(not (" " <= char <= "~" or char in "\r\n") for char in text)
+    ):
+        raise _bad()
+
+    ospf_interfaces: dict[str, dict[str, object]] = {}
+    isis_interfaces: dict[str, dict[str, object]] = {}
+    pbr_attachments: dict[str, str] = {}
+    ospf_router: dict[str, object] | None = None
+    isis_router: dict[str, object] | None = None
+    groups: dict[str, list[tuple[str, str]]] = {}
+    maps: dict[tuple[str, int], dict[str, object]] = {}
+    current_type: str | None = None
+    current_name: str | None = None
+    current: dict[str, object] | list[tuple[str, str]] | None = None
+
+    def finish() -> None:
+        nonlocal current, current_type, current_name
+        if current_type == "interface" and isinstance(current, dict) and current_name is not None:
+            if "area" in current or "cost" in current or "ospf6" in current:
+                if current_name in ospf_interfaces:
+                    raise _bad()
+                ospf_interfaces[current_name] = current.copy()
+            if "point_to_point" in current and "isis" not in current:
+                raise _bad()
+            if "isis" in current:
+                if current_name in isis_interfaces:
+                    raise _bad()
+                isis_interfaces[current_name] = current.copy()
+            if "pbr" in current:
+                if current_name in pbr_attachments:
+                    raise _bad()
+                pbr_attachments[current_name] = str(current["pbr"])
+            if not any(key in current for key in ("area", "cost", "ospf6", "isis", "pbr")):
+                raise _bad()
+        if current_type == "router-ospf6" and isinstance(current, dict):
+            if set(current) != {"router_id"}:
+                raise _bad()
+        if current_type == "router-isis" and isinstance(current, dict):
+            if "net" not in current:
+                raise _bad()
+        if current_type == "pbr-map" and isinstance(current, dict):
+            if set(current) != {"match", "action"}:
+                raise _bad()
+        current = None
+        current_type = None
+        current_name = None
+
+    for raw in text.splitlines():
+        if not raw.strip():
+            continue
+        if raw.strip() == "!":
+            finish()
+            continue
+        if raw.startswith(" "):
+            if current is None or raw.startswith("  "):
+                raise _bad()
+            command = raw[1:]
+            parts = command.split()
+            if not parts or command != " ".join(parts):
+                raise _bad()
+            if current_type == "interface":
+                assert isinstance(current, dict)
+                if parts == ["ipv6", "ospf6", "passive"] and "ospf6" not in current:
+                    current["ospf6"] = True
+                elif len(parts) == 4 and parts[:2] == ["ipv6", "ospf6"]:
+                    field, value = parts[2:]
+                    if field not in {"area", "cost"} or field in current:
+                        raise _bad()
+                    if field == "area":
+                        if not _valid_ip(value, 4):
+                            raise _bad()
+                        current[field] = value
+                    else:
+                        if not _UINT.fullmatch(value) or not 1 <= int(value) <= 65535:
+                            raise _bad()
+                        current[field] = int(value)
+                elif (
+                    len(parts) == 4
+                    and parts[:2] in (["ip", "router"], ["ipv6", "router"])
+                    and parts[2] == "isis"
+                ):
+                    name = parts[3]
+                    if not _valid_name(name) or "isis" in current:
+                        raise _bad()
+                    current["isis"] = (name, parts[0] == "ipv6")
+                elif (
+                    parts == ["isis", "network", "point-to-point"]
+                    and "point_to_point" not in current
+                ):
+                    current["point_to_point"] = True
+                elif len(parts) == 2 and parts[0] == "pbr-policy" and "pbr" not in current:
+                    if not _valid_name(parts[1]):
+                        raise _bad()
+                    current["pbr"] = parts[1]
+                else:
+                    raise _bad()
+            elif current_type == "router-ospf6":
+                assert isinstance(current, dict)
+                if len(parts) != 3 or parts[:2] != ["ospf6", "router-id"] or "router_id" in current:
+                    raise _bad()
+                if not _valid_ip(parts[2], 4):
+                    raise _bad()
+                current["router_id"] = parts[2]
+            elif current_type == "router-isis":
+                assert isinstance(current, dict)
+                if len(parts) == 2 and parts[0] == "net" and "net" not in current:
+                    if not _valid_net(parts[1]):
+                        raise _bad()
+                    current["net"] = parts[1]
+                elif len(parts) == 2 and parts[0] == "is-type" and "level" not in current:
+                    if parts[1] not in {"level-1", "level-2-only", "level-1-2"}:
+                        raise _bad()
+                    current["level"] = parts[1]
+                elif (
+                    len(parts) == 2
+                    and parts[0] == "metric-style"
+                    and parts[1] in {"narrow", "transition", "wide"}
+                    and "metric_style" not in current
+                ):
+                    current["metric_style"] = parts[1]
+                elif parts == ["topology", "ipv6-unicast"] and "ipv6_unicast" not in current:
+                    current["ipv6_unicast"] = True
+                else:
+                    raise _bad()
+            elif current_type == "nexthop-group":
+                assert isinstance(current, list)
+                if (
+                    len(parts) != 3
+                    or parts[0] != "nexthop"
+                    or not _valid_ip(parts[1])
+                    or not _valid_interface(parts[2])
+                ):
+                    raise _bad()
+                current.append((parts[1], parts[2]))
+            elif current_type == "pbr-map":
+                assert isinstance(current, dict)
+                if (
+                    len(parts) == 3
+                    and parts[0] == "match"
+                    and parts[1] in {"src-ip", "dst-ip"}
+                    and "match" not in current
+                ):
+                    if not _valid_prefix(parts[2]):
+                        raise _bad()
+                    current["match"] = (parts[1], parts[2])
+                elif (
+                    len(parts) == 3
+                    and parts[:2] == ["set", "nexthop-group"]
+                    and "action" not in current
+                ):
+                    if not _valid_name(parts[2]):
+                        raise _bad()
+                    current["action"] = ("nexthop-group", parts[2], None)
+                elif (
+                    len(parts) == 4 and parts[:2] == ["set", "nexthop"] and "action" not in current
+                ):
+                    if not _valid_ip(parts[2]) or not _valid_interface(parts[3]):
+                        raise _bad()
+                    current["action"] = ("nexthop", parts[2], parts[3])
+                else:
+                    raise _bad()
+            else:
+                raise _bad()
+            continue
+
+        if raw != raw.strip() or raw != " ".join(raw.split()):
+            raise _bad()
+        finish()
+        parts = raw.split()
+        if len(parts) == 2 and parts[0] == "interface" and _valid_interface(parts[1]):
+            current_type, current_name, current = "interface", parts[1], {}
+        elif raw == "router ospf6":
+            if ospf_router is not None:
+                raise _bad()
+            ospf_router = {}
+            current_type, current = "router-ospf6", ospf_router
+        elif len(parts) == 3 and parts[:2] == ["router", "isis"] and _valid_name(parts[2]):
+            if isis_router is not None:
+                raise _bad()
+            isis_router = {"name": parts[2]}
+            current_type, current_name, current = "router-isis", parts[2], isis_router
+        elif len(parts) == 2 and parts[0] == "nexthop-group" and _valid_name(parts[1]):
+            if parts[1] in groups:
+                raise _bad()
+            groups[parts[1]] = []
+            current_type, current_name, current = "nexthop-group", parts[1], groups[parts[1]]
+        elif (
+            len(parts) == 4
+            and parts[0] == "pbr-map"
+            and parts[2] == "seq"
+            and _valid_name(parts[1])
+            and _UINT.fullmatch(parts[3])
+        ):
+            seq = int(parts[3])
+            key = (parts[1], seq)
+            if not 1 <= seq <= 700 or key in maps:
+                raise _bad()
+            maps[key] = {}
+            current_type, current = "pbr-map", maps[key]
+        else:
+            raise _bad()
+    finish()
+
+    ospf_items = tuple(
+        Ospf6Interface(name, data.get("area"), data.get("cost"), data.get("ospf6") is True)
+        for name, data in sorted(ospf_interfaces.items())
+    )
+    if ospf_router is not None and set(ospf_router) != {"router_id"}:
+        raise _bad()
+    ospf_typed = Ospf6Router(str(ospf_router["router_id"])) if ospf_router is not None else None
+
+    isis_typed = None
+    if isis_router is not None:
+        isis_typed = IsisRouter(
+            str(isis_router["name"]),
+            str(isis_router["net"]),
+            isis_router.get("level"),
+            isis_router.get("metric_style"),
+            isis_router.get("ipv6_unicast") is True,
+        )
+    isis_items = tuple(
+        IsisInterface(
+            name, str(data["isis"][0]), bool(data["isis"][1]), data.get("point_to_point") is True
+        )
+        for name, data in sorted(isis_interfaces.items())
+    )
+    group_items = tuple(NexthopGroup(name, tuple(hops)) for name, hops in sorted(groups.items()))
+    map_items = tuple(
+        PbrMap(
+            name,
+            seq,
+            data["match"][0],
+            data["match"][1],
+            data["action"][0],
+            data["action"][1],
+            data["action"][2],
+        )
+        for (name, seq), data in sorted(maps.items())
+    )
+    attachment_items = tuple(
+        PbrAttachment(name, policy) for name, policy in sorted(pbr_attachments.items())
+    )
+    return validate_frr_split(
+        FrrSplitConfig(
+            ospf_items, ospf_typed, isis_items, isis_typed, group_items, map_items, attachment_items
+        )
+    )
+
+
+def render_frr_split(config: FrrSplitConfig) -> str:
+    """Render a validated config in deterministic canonical order."""
+    validate_frr_split(config)
+    lines: list[str] = []
+    for item in config.ospf6_interfaces:
+        lines.append(f"interface {item.name}")
+        if item.area is not None:
+            lines.append(f" ipv6 ospf6 area {item.area}")
+        if item.cost is not None:
+            lines.append(f" ipv6 ospf6 cost {item.cost}")
+        if item.passive:
+            lines.append(" ipv6 ospf6 passive")
+        lines.append("!")
+    if config.ospf6_router is not None:
+        lines.extend(("router ospf6", f" ospf6 router-id {config.ospf6_router.router_id}", "!"))
+    for item in config.isis_interfaces:
+        lines.extend(
+            (
+                f"interface {item.name}",
+                f" {'ipv6' if item.ipv6 else 'ip'} router isis {item.process}",
+            )
+        )
+        if item.point_to_point:
+            lines.append(" isis network point-to-point")
+        lines.append("!")
+    if config.isis_router is not None:
+        router = config.isis_router
+        lines.extend((f"router isis {router.name}", f" net {router.net}"))
+        if router.level is not None:
+            lines.append(f" is-type {router.level}")
+        if router.metric_style is not None:
+            lines.append(f" metric-style {router.metric_style}")
+        if router.ipv6_unicast:
+            lines.append(" topology ipv6-unicast")
+        lines.append("!")
+    for group in config.nexthop_groups:
+        lines.append(f"nexthop-group {group.name}")
+        lines.extend(f" nexthop {address} {interface}" for address, interface in group.nexthops)
+        lines.append("!")
+    for item in config.pbr_maps:
+        lines.extend(
+            (f"pbr-map {item.name} seq {item.sequence}", f" match {item.match_kind} {item.prefix}")
+        )
+        if item.action_kind == "nexthop-group":
+            lines.append(f" set nexthop-group {item.target}")
+        else:
+            lines.append(f" set nexthop {item.target} {item.interface}")
+        lines.append("!")
+    for attachment in config.pbr_attachments:
+        lines.extend((f"interface {attachment.interface}", f" pbr-policy {attachment.policy}", "!"))
+    return "\n".join(lines) + "\n"

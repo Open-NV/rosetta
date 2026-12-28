@@ -51,6 +51,7 @@ from . import (
     sonic_qos,
     sonic_routes,
     sonic_services,
+    sonic_techsupport,
     sonic_vrrp,
     sonic_vxlan,
     static_fdb,
@@ -146,6 +147,7 @@ class Projection:
     nvgre: dict = field(default_factory=dict)
     sonic_vxlan_db: dict = field(default_factory=dict)
     sonic_services_db: dict = field(default_factory=dict)
+    sonic_techsupport_db: dict = field(default_factory=dict)
     families: dict = field(default_factory=dict)
     vrf_families: dict = field(default_factory=dict)
     access: local_access.Access = field(default_factory=local_access.Access)
@@ -472,6 +474,8 @@ class Projection:
             candidate = sonic_services.to_candidate(profile)
             if candidate:
                 device["sonic-services"] = candidate
+        if self.sonic_techsupport_db:
+            device["sonic-techsupport"] = sonic_techsupport.parse_db(self.sonic_techsupport_db)
         if self.sonic_mirror_rows:
             device["sonic-mirroring"] = {
                 "profile": "sonic",
@@ -1305,6 +1309,14 @@ class Projection:
         fields = s.fields
         if not key:
             return False
+        if table in {"AUTO_TECHSUPPORT", "AUTO_TECHSUPPORT_FEATURE"}:
+            if not all(isinstance(v, str) for v in fields.values()):
+                raise ConfigError("Expected string-valued SONiC techsupport fields")
+            rows = self.sonic_techsupport_db.setdefault(table, {})
+            if key in rows:
+                raise ConfigError("Duplicate SONiC techsupport row")
+            rows[key] = dict(fields)
+            return True
         if table == "MACSEC_PROFILE":
             self.sonic_macsec_rows.append(sonic_macsec.parse_row(key, fields))
             return True

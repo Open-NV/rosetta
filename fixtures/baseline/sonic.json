@@ -8323,6 +8323,165 @@
       }
     }
   },
+  "sonic-techsupport-feature-disabled-swss": {
+    "native_sha256": "947e10e20f639dbbafd864c35b3ab11cb3e9f8207d4e9af58efa4537c2338a11",
+    "statements": 1,
+    "syntax_sha256": "4a81c6ee500c2d550a74422b4369f3542e64d94188013644f722fb2cff587802",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "feature": [
+            {
+              "available-mem-threshold": "10.0",
+              "name": "swss",
+              "rate-limit-interval": 800,
+              "state": "disabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-feature-enabled-bgp": {
+    "native_sha256": "02118c987ba61cabfb810417376200aa7a8f108006dc8ee8ab851f5599785605",
+    "statements": 1,
+    "syntax_sha256": "2ee558038761832141d8fb02808c155b555cf82bfb02d0e4a46a99d2a94963f4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "feature": [
+            {
+              "available-mem-threshold": "10.0",
+              "name": "bgp",
+              "rate-limit-interval": 600,
+              "state": "enabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-feature-memory-disabled-zero": {
+    "native_sha256": "8b90a1951e0549033d109906e76454ea4a161607d1671b36d6a01766300651cc",
+    "statements": 1,
+    "syntax_sha256": "2ff73d5486b6728d0e0ca8803ea849daea3448dc0217d3641b5cd00a23e10fa8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "feature": [
+            {
+              "available-mem-threshold": "0.0",
+              "name": "restapi",
+              "rate-limit-interval": 0,
+              "state": "disabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-feature-mixed-overrides": {
+    "native_sha256": "844473e75b028990fa1953e71d04ed8f2ae70402fe958b594b41b355f42c9084",
+    "statements": 2,
+    "syntax_sha256": "cfadb1397f442ecd97d6f29d90a514b943333a8eedc419835825ffd5cfa5f76f",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "feature": [
+            {
+              "available-mem-threshold": "12.50",
+              "name": "database",
+              "rate-limit-interval": 900,
+              "state": "enabled"
+            },
+            {
+              "available-mem-threshold": "10.00",
+              "name": "snmp",
+              "rate-limit-interval": 0,
+              "state": "disabled"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-global-baseline": {
+    "native_sha256": "109077d3f9badefb8b4fe61abef3486c5c4f0d6c6dff775b71d9d96d2e392f6f",
+    "statements": 1,
+    "syntax_sha256": "54aa459c1fe39932158c58d9c9ac4fb884377ee466aff01f0d3234c3eef89ceb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "global": {
+            "available-mem-threshold": "10.0",
+            "max-core-limit": "5.0",
+            "max-techsupport-limit": "10.0",
+            "min-available-mem": 200,
+            "rate-limit-interval": 180,
+            "since": "2 days ago",
+            "state": "enabled"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-global-iso-since": {
+    "native_sha256": "ee24858f5012461edb86cf387f72d2bde6a5b5f1ba18cf5b41adfc2f05a0ab80",
+    "statements": 1,
+    "syntax_sha256": "888b56b84fe2409676928dbf29bf27b9b92cdbcd4968fb3c9ed059d9f30054d0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "global": {
+            "since": "2026-12-01",
+            "state": "enabled"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-global-off-and-cleanup-disabled": {
+    "native_sha256": "c790e54a94e775b4d394db57b635a95961da48d32a24a0caf64ee0d390fa177c",
+    "statements": 1,
+    "syntax_sha256": "a869f248847abd83fb4cc257fad70f473bfdd2207567d66f40bbc1d8744b332c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "global": {
+            "max-core-limit": "0.00",
+            "max-techsupport-limit": "0.0",
+            "rate-limit-interval": 0,
+            "state": "disabled"
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-techsupport-global-precise-decimal-spelling": {
+    "native_sha256": "5f0f8bdbec0903e02baac12af3dd23c523a2ab84b7d3a1e09a239f0e90d9ef35",
+    "statements": 1,
+    "syntax_sha256": "82ae4e907c40142210d630aab5203807e7005f22885729e5b38ebb314e25441d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-techsupport": {
+          "global": {
+            "available-mem-threshold": "0.00",
+            "max-core-limit": "0.01",
+            "max-techsupport-limit": "99.99",
+            "min-available-mem": 4294967295
+          },
+          "profile": "sonic"
+        }
+      }
+    }
+  },
   "sonic-telemetry": {
     "native_sha256": "2c2f4241492eb814bf209641be44f1d95f9ec2a7a004bac9bbe6e04903037d4d",
     "statements": 1,
@@ -9277,6 +9436,33 @@
       }
     }
   },
+  "sonic-warm-bgp-teamd-swss-modules": {
+    "native_sha256": "0ca97f3517acd51f9f02e870ac1180d516fad5669699ddc027f2e03e0fb8d685",
+    "statements": 3,
+    "syntax_sha256": "bef9b122ead3aa285574cd684ad125b5fba506fcf4d5ea698f77ca69a43d21b3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "eoiu": true,
+              "module": "bgp",
+              "timer": 90
+            },
+            {
+              "module": "teamd",
+              "teamsyncd-timer": 120
+            },
+            {
+              "module": "swss",
+              "neighsyncd-timer": 500
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-warm-restart-bgp-max-timer-eoiu-omitted": {
     "native_sha256": "dd604f19e6efa5a97d14a82b74974ea411bb6305ccef9ed49345751e16719ea8",
     "statements": 1,
@@ -9327,6 +9513,100 @@
               "eoiu": true,
               "module": "bgp",
               "timer": 90
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-swss-max-timer": {
+    "native_sha256": "94b0f5751a79c8579dcd51286e929c8d4ccd1933e571de9cabf885dcb7644eca",
+    "statements": 1,
+    "syntax_sha256": "5b8ddc4dba1d61f13462b5886e91fd1e360a3b3d0d81ec84b5af8a63587a6c98",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "swss",
+              "neighsyncd-timer": 9999
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-swss-min-timer": {
+    "native_sha256": "816da3af5c622f74beac43ad5a16784d916c9072acab65db94925d68e7d67c77",
+    "statements": 1,
+    "syntax_sha256": "e26f142536f87026c94a5b51b2ad96098c84ef3c5737a30eae4abe04de479dbb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "swss",
+              "neighsyncd-timer": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-teamd-max-timer": {
+    "native_sha256": "a70fff1330232e043b0430d9a9e880f0a13b7d0439fb0d4d9d60bd0b40ef6bef",
+    "statements": 1,
+    "syntax_sha256": "f45b811b8473a76bf8e0359c75c7fc78effdb9c21ab35be38caf352107b54aa9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "teamd",
+              "teamsyncd-timer": 3600
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-teamd-min-timer": {
+    "native_sha256": "8967c43d02f79b76b35e2aa32516a43817b3faa442e5ffc18defa0b2800f1c33",
+    "statements": 1,
+    "syntax_sha256": "2e5c5b8fed7198af5672b42f5b492c2cc5f00a4dad4b91fe1b91c546510a4399",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "teamd",
+              "teamsyncd-timer": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-warm-teamd-swss-independent-timers": {
+    "native_sha256": "a065265ab30ed7829c81788b5a0908c72ad6abf3785223635f9172d1525941e6",
+    "statements": 2,
+    "syntax_sha256": "82e8dd395d1cc1052e991e0b8d2345b8aac2371942ac5674c71b7b2438de4a8b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-non-bgp-ops": {
+          "profile": "sonic",
+          "warm-restart-module": [
+            {
+              "module": "teamd",
+              "teamsyncd-timer": 120
+            },
+            {
+              "module": "swss",
+              "neighsyncd-timer": 500
             }
           ]
         }

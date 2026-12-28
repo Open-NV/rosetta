@@ -231,6 +231,7 @@ def validate(candidate):
         sonic_qos,
         sonic_routes,
         sonic_services,
+        sonic_techsupport,
         sonic_vrrp,
         tunnels,
         voice,
@@ -303,6 +304,8 @@ def validate(candidate):
 
         sonic_buffers.validate(device["sonic-buffers"])
     sonic_services.from_candidate(device.get("sonic-services", {}))
+    if "sonic-techsupport" in device:
+        sonic_techsupport.from_candidate(device["sonic-techsupport"])
     if "sonic-mirroring" in device:
         sonic_mirror.validate(device["sonic-mirroring"])
     relay = device.get("dhcp-relay")
@@ -937,6 +940,8 @@ def merge(candidate, running):
             and old != new
         ):
             raise ConfigError("Review replacement of interface controls separately")
+        if member == "sonic-techsupport" and old != new:
+            raise ConfigError("Review diagnostic collection changes as a unit")
         if member == "sonic-macsec-profile" and old != new:
             raise ConfigError(
                 "Review SONiC MACsec policy replacement and key provisioning separately"

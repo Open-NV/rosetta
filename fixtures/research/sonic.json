@@ -2336,5 +2336,103 @@
     "native": "{\n  \"CRM\": {\n    \"Config\": {\n      \"polling_interval\": \"15\",\n      \"mpls_inseg_threshold_type\": \"PERCENTAGE\",\n      \"mpls_inseg_high_threshold\": \"80\",\n      \"mpls_inseg_low_threshold\": \"60\",\n      \"mpls_nexthop_threshold_type\": \"PERCENTAGE\",\n      \"mpls_nexthop_high_threshold\": \"81\",\n      \"mpls_nexthop_low_threshold\": \"61\",\n      \"srv6_my_sid_entry_threshold_type\": \"PERCENTAGE\",\n      \"srv6_my_sid_entry_high_threshold\": \"82\",\n      \"srv6_my_sid_entry_low_threshold\": \"62\",\n      \"srv6_nexthop_threshold_type\": \"PERCENTAGE\",\n      \"srv6_nexthop_high_threshold\": \"83\",\n      \"srv6_nexthop_low_threshold\": \"63\"\n    }\n  }\n}\n",
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang",
     "assumption": "Synthetic thresholds only. The 15-second polling example tests how the database stores these settings. Check resource accounting support, effective values and alarm hysteresis with real load on the specific platform."
+  },
+  {
+    "id": "sonic-warm-teamd-min-timer",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; teamd timer lower bound. CONFIG_DB shape only; confirm teamd warm-restart activation and recovery on the target image.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"teamd\": {\n      \"teamsyncd_timer\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-teamd-max-timer",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; teamd timer upper bound. CONFIG_DB shape only; timer value does not guarantee a successful teamd restart.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"teamd\": {\n      \"teamsyncd_timer\": \"3600\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-swss-min-timer",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; swss timer lower bound. CONFIG_DB shape only; confirm neighsyncd behavior and recovery on the target image.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"swss\": {\n      \"neighsyncd_timer\": \"1\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-swss-max-timer",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; swss timer upper bound. CONFIG_DB shape only; timer value does not guarantee neighbor restoration.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"swss\": {\n      \"neighsyncd_timer\": \"9999\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-teamd-swss-independent-timers",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; simultaneous teamd and swss module rows with distinct timer fields. No restart or convergence behavior is inferred.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"teamd\": {\n      \"teamsyncd_timer\": \"120\"\n    },\n    \"swss\": {\n      \"neighsyncd_timer\": \"500\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-warm-bgp-teamd-swss-modules",
+    "feature": "boot-and-upgrade",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang",
+    "assumption": "Community SONiC at 07b0b1a; all three modeled modules coexist with module-scoped leaves. Treat as CONFIG_DB shape only and qualify coordinated recovery separately.",
+    "native": "{\n  \"WARM_RESTART\": {\n    \"bgp\": {\n      \"bgp_timer\": \"90\",\n      \"bgp_eoiu\": \"true\"\n    },\n    \"teamd\": {\n      \"teamsyncd_timer\": \"120\"\n    },\n    \"swss\": {\n      \"neighsyncd_timer\": \"500\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-global-baseline",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang",
+    "assumption": "Synthetic declarative CONFIG_DB controls only. The upstream design shows these global values; actual defaults and support depend on image build and release.",
+    "native": "{\n  \"AUTO_TECHSUPPORT\": {\n    \"global\": {\n      \"state\": \"enabled\",\n      \"rate_limit_interval\": \"180\",\n      \"available_mem_threshold\": \"10.0\",\n      \"min_available_mem\": \"200\",\n      \"max_techsupport_limit\": \"10.0\",\n      \"max_core_limit\": \"5.0\",\n      \"since\": \"2 days ago\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-global-off-and-cleanup-disabled",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang",
+    "assumption": "Zero rate explicitly disables automatic invocation; zero cleanup percentages mean no size-based cleanup per the source YANG descriptions. No runtime action is implied.",
+    "native": "{\n  \"AUTO_TECHSUPPORT\": {\n    \"global\": {\n      \"state\": \"disabled\",\n      \"rate_limit_interval\": \"0\",\n      \"max_techsupport_limit\": \"0.0\",\n      \"max_core_limit\": \"0.00\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-global-precise-decimal-spelling",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang",
+    "assumption": "Boundary-oriented synthetic values within decimal64 range 0.0..99.99; the exact decimal text is preserved as CONFIG_DB string data.",
+    "native": "{\n  \"AUTO_TECHSUPPORT\": {\n    \"global\": {\n      \"available_mem_threshold\": \"0.00\",\n      \"min_available_mem\": \"4294967295\",\n      \"max_techsupport_limit\": \"99.99\",\n      \"max_core_limit\": \"0.01\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-global-iso-since",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang",
+    "assumption": "Synthetic ISO calendar date within the adapter's restricted safe subset of the upstream free-form GNU date input. It is not a request to collect data.",
+    "native": "{\n  \"AUTO_TECHSUPPORT\": {\n    \"global\": {\n      \"state\": \"enabled\",\n      \"since\": \"2026-12-01\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-feature-disabled-swss",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md",
+    "assumption": "Uses a feature name and disabled/rate combination shown in the primary design example. This is declarative intent; feature registration and runtime behavior are not tested.",
+    "native": "{\n  \"AUTO_TECHSUPPORT_FEATURE\": {\n    \"swss\": {\n      \"state\": \"disabled\",\n      \"available_mem_threshold\": \"10.0\",\n      \"rate_limit_interval\": \"800\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-feature-enabled-bgp",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md",
+    "assumption": "Uses a feature name and 10.0/600 example values shown in the primary design; no core event or diagnostic archive is generated.",
+    "native": "{\n  \"AUTO_TECHSUPPORT_FEATURE\": {\n    \"bgp\": {\n      \"state\": \"enabled\",\n      \"available_mem_threshold\": \"10.0\",\n      \"rate_limit_interval\": \"600\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-feature-memory-disabled-zero",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang",
+    "assumption": "Zero memory threshold disables the memory-trigger path as documented. The feature's core-trigger and rate behavior remain separate runtime concerns.",
+    "native": "{\n  \"AUTO_TECHSUPPORT_FEATURE\": {\n    \"restapi\": {\n      \"state\": \"disabled\",\n      \"available_mem_threshold\": \"0.0\",\n      \"rate_limit_interval\": \"0\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-techsupport-feature-mixed-overrides",
+    "feature": "event-automation",
+    "source": "https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md",
+    "assumption": "Two illustrative feature rows use names shown in the primary design. Feature overrides are configuration only; global/feature interval interaction requires runtime validation.",
+    "native": "{\n  \"AUTO_TECHSUPPORT_FEATURE\": {\n    \"database\": {\n      \"state\": \"enabled\",\n      \"available_mem_threshold\": \"12.50\",\n      \"rate_limit_interval\": \"900\"\n    },\n    \"snmp\": {\n      \"state\": \"disabled\",\n      \"available_mem_threshold\": \"10.00\",\n      \"rate_limit_interval\": \"0\"\n    }\n  }\n}\n"
   }
 ]

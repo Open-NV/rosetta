@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [172](../fixtures/typed/nxos.json) | [261](../fixtures/research/nxos.json) | 211 | 0 | 136 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [266](../fixtures/research/iosxr.json) | 176 | 35 | 126 |
 | eos | [160](../fixtures/typed/eos.json) | [233](../fixtures/research/eos.json) | 191 | 0 | 140 |
-| sonic | [119](../fixtures/typed/sonic.json) | [334](../fixtures/research/sonic.json) | 327 | 0 | 167 |
+| sonic | [119](../fixtures/typed/sonic.json) | [348](../fixtures/research/sonic.json) | 341 | 0 | 169 |
 | vyos | [147](../fixtures/typed/vyos.json) | [259](../fixtures/research/vyos.json) | 219 | 0 | 144 |
 
 ## ios
@@ -1827,6 +1827,20 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-crm-fdb-acl | crm-fdb-acl | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang) |
 | sonic-crm-nat-multicast | crm-nat-multicast | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang) |
 | sonic-crm-mpls-srv6 | crm-mpls-srv6 | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-crm.yang) |
+| sonic-warm-teamd-min-timer | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-warm-teamd-max-timer | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-warm-swss-min-timer | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-warm-swss-max-timer | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-warm-teamd-swss-independent-timers | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-warm-bgp-teamd-swss-modules | boot-and-upgrade | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-warm-restart.yang) |
+| sonic-techsupport-global-baseline | event-automation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang) |
+| sonic-techsupport-global-off-and-cleanup-disabled | event-automation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang) |
+| sonic-techsupport-global-precise-decimal-spelling | event-automation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang) |
+| sonic-techsupport-global-iso-since | event-automation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang) |
+| sonic-techsupport-feature-disabled-swss | event-automation | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md) |
+| sonic-techsupport-feature-enabled-bgp | event-automation | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md) |
+| sonic-techsupport-feature-memory-disabled-zero | event-automation | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-auto_techsupport.yang) |
+| sonic-techsupport-feature-mixed-overrides | event-automation | Typed | [Source](https://github.com/sonic-net/SONiC/blob/master/doc/auto-techsupport/auto_techsupport_and_coredump_mgmt.md) |
 
 ## vyos
 

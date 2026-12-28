@@ -218,3 +218,18 @@ Two store reciprocal [MCLAG peer configurations](../../docs/sonic-mclag.md) with
 Ethernet members and PortChannels. Each peer ran independently. This
 does not test a dual-chassis system, traffic, resource exhaustion or alarms.
 MACsec templates remain outside this campaign.
+
+## Warm restart and automatic diagnostics
+
+The [14-case plan](campaign-restart-events-14.json) produced
+[14 exact CONFIG_DB matches](../../fixtures/captures/sonic/campaigns/sonic-restart-events-14/manifest.json)
+in the isolated SONiC VS build. Six cases cover [restart timers](../../docs/sonic-warm.md)
+for teamd and swss, including a combined case with BGP. Eight cover
+[diagnostic settings](../../docs/sonic-techsupport.md), including global and
+per-feature controls, disabled thresholds and decimal precision.
+
+The runner used an isolated Redis instance and the image's configuration
+tools. It did not restart daemons, upgrade the image, trigger diagnostics,
+read logs or core files, or verify retention and deletion behavior. Check
+the available services, diagnostic data policy and operational effects on
+the specific release before enabling these settings.

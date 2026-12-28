@@ -7,6 +7,12 @@ from .model import ConfigError
 
 PROFILES = {"sonic"}
 TABLES = {"COPP_GROUP", "CRM", "WARM_RESTART", "ZTP", "SRV6_MY_LOCATORS"}
+# Native field, model leaf and inclusive upper bound for each timer.
+WARM_TIMERS = {
+    "bgp": ("bgp_timer", "timer", 3600),
+    "teamd": ("teamsyncd_timer", "teamsyncd-timer", 3600),
+    "swss": ("neighsyncd_timer", "neighsyncd-timer", 9999),
+}
 CRM_RESOURCES = {
     "dnat_entry",
     "snat_entry",
@@ -44,7 +50,7 @@ def _uint(value, maximum):
 
 
 def _bool(value):
-    if value not in {"true", "false"}:
+    if not isinstance(value, str) or value not in {"true", "false"}:
         _fail()
     return value == "true"
 
@@ -191,17 +197,16 @@ def parse(tables):
             _fail()
         data["warm-restart-module"] = []
         for module, fields in warm.items():
-            if (
-                module != "bgp"
-                or not isinstance(fields, dict)
-                or not fields
-                or set(fields) - {"bgp_timer", "bgp_eoiu"}
-            ):
+            if module not in WARM_TIMERS or not isinstance(fields, dict) or not fields:
+                _fail()
+            native_timer, model_timer, timer_max = WARM_TIMERS[module]
+            allowed = {native_timer, "bgp_eoiu"} if module == "bgp" else {native_timer}
+            if set(fields) - allowed:
                 _fail()
             row = {"module": module}
-            if "bgp_timer" in fields:
-                row["timer"] = _decode_uint(fields["bgp_timer"], 3600)
-                if row["timer"] < 1:
+            if native_timer in fields:
+                row[model_timer] = _decode_uint(fields[native_timer], timer_max)
+                if row[model_timer] < 1:
                     _fail()
             if "bgp_eoiu" in fields:
                 row["eoiu"] = _bool(fields["bgp_eoiu"])
@@ -400,17 +405,27 @@ def validate(data):
         ):
             _fail()
     warm = data.get("warm-restart-module", [])
-    if not isinstance(warm, list) or len(warm) > 1:
+    if not isinstance(warm, list) or len(warm) > 3:
         _fail()
+    warm_modules = set()
     for row in warm:
         if (
             not isinstance(row, dict)
-            or row.get("module") != "bgp"
-            or set(row) - {"module", "timer", "eoiu"}
+            or not isinstance(row.get("module"), str)
+            or row["module"] not in WARM_TIMERS
             or len(row) == 1
+            or row["module"] in warm_modules
         ):
             _fail()
-        if "timer" in row and (type(row["timer"]) is not int or not 1 <= row["timer"] <= 3600):
+        module = row["module"]
+        warm_modules.add(module)
+        _, timer_field, timer_max = WARM_TIMERS[module]
+        allowed = {timer_field, "eoiu"} if module == "bgp" else {timer_field}
+        if set(row) - {"module"} - allowed:
+            _fail()
+        if timer_field in row and (
+            type(row[timer_field]) is not int or not 1 <= row[timer_field] <= timer_max
+        ):
             _fail()
         if "eoiu" in row and type(row["eoiu"]) is not bool:
             _fail()
@@ -539,8 +554,9 @@ def config_db(data):
         rows = {}
         for row in data["warm-restart-module"]:
             fields = {}
-            if "timer" in row:
-                fields["bgp_timer"] = str(row["timer"])
+            native_timer, model_timer, _ = WARM_TIMERS[row["module"]]
+            if model_timer in row:
+                fields[native_timer] = str(row[model_timer])
             if "eoiu" in row:
                 fields["bgp_eoiu"] = _encode_bool(row["eoiu"])
             rows[row["module"]] = fields

@@ -36,6 +36,8 @@ The [VyOS IGP run](../fixtures/captures/vyos/igp/) matched all 21 settings after
 
 The [VyOS VXLAN packet trial](vyos/vxlan/#captured-trial-1) matched all six committed settings and delivered all three echo replies each way on VNI 10120. Both tunnel packet counters agreed with their counterparts. The peer was a Linux namespace in the same isolated guest.
 
+The [SONiC timer and diagnostics trial](sonic/README.md#warm-restart-and-automatic-diagnostics) matched 14 CONFIG_DB examples. No services were restarted and no diagnostic archives were collected.
+
 [SONiC split-mode FRR](sonic/split/) accepted six OSPFv3, IS-IS and policy routing fragments and rejected the three deliberate errors. These parser checks left the daemons stopped.
 
 The [VyOS GRE trial](vyos/gre/#captured-trial-1) matched all five statements and returned three echo replies in each direction over an isolated link to a Linux namespace peer. Both endpoints shared the guest kernel.

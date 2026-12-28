@@ -55,6 +55,7 @@ from . import (
     sonic_qos,
     sonic_routes,
     sonic_services,
+    sonic_techsupport,
     sonic_vrrp,
     sonic_vxlan,
     static_fdb,
@@ -647,6 +648,7 @@ def _sonic(
     qos,
     buffers,
     services,
+    techsupport,
     macsec_profiles,
     mirroring,
 ):
@@ -738,6 +740,8 @@ def _sonic(
         )
         result = sonic_vxlan.render(typed, result)
     result = sonic_services.render(sonic_services.from_candidate(services), result)
+    if techsupport:
+        result = sonic_techsupport.render(techsupport, result)
     return json.dumps(result, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -928,6 +932,8 @@ def translate(platform, candidate):
         raise ConfigError("SONiC buffer configuration requires the SONiC renderer")
     if platform != "sonic" and any("sonic-portchannel" in row["config"] for row in args[1]):
         raise ConfigError("Explicit SONiC aggregation properties need the SONiC renderer")
+    if "sonic-techsupport" in device and platform != "sonic":
+        raise ConfigError("Diagnostics controls require the SONiC target")
     if "sonic-macsec-profile" in device and platform != "sonic":
         raise ConfigError("Redacted MACSEC_PROFILE templates require the SONiC renderer")
     if "sonic-mirroring" in device and platform != "sonic":
@@ -978,6 +984,7 @@ def translate(platform, candidate):
             device.get("sonic-qos", {}),
             device.get("sonic-buffers", {}),
             device.get("sonic-services", {}),
+            device.get("sonic-techsupport", {}),
             device.get("sonic-macsec-profile", []),
             device.get("sonic-mirroring", {}),
         )
