@@ -1113,13 +1113,57 @@
     "native_sha256": "836e7309bfae382aeccfb989187f302add65870d8275b2c3663302f6aad284ec",
     "statements": 3,
     "syntax_sha256": "94df767ceaae9299512147d70a269c63d4f336e03b524c0c6ce0e5621477709b",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "default-originate": true,
+                    "profile": "ios"
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-bgp-inbound-soft-reconfiguration": {
     "native_sha256": "4ae8a3c0d21a29f74f34ac90290239550bb542dce88ad8e8b138dbd6a51fad9b",
     "statements": 3,
     "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "ios",
+                    "soft-reconfiguration-inbound": true
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-bgp-ipv6-ibgp-reflector-client": {
     "native_sha256": "8f06aacbce482b9ad3a82f9750de8a9318153ebb7b8c095d31e7f826ff76b4c9",
@@ -1674,7 +1718,29 @@
     "native_sha256": "4d1a5f8e0588d1e2fa90c876bf354f778ee288c13abb65b7f5edc01c06996a8c",
     "statements": 3,
     "syntax_sha256": "bf675040d89dd242aa4ec437a1186aaab866a24281baa0438df4ed373305500e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "ios",
+                    "ttl-security-hops": 1
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "ios-boot-variable-flash": {
     "native_sha256": "9da025b4124441b1521ec48dc7077087b684bdb45eecc8d52fe2158fd11c8774",

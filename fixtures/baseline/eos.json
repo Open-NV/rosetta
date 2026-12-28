@@ -778,7 +778,29 @@
     "native_sha256": "a44654d25c9a1650744b00dc54ab6ac1a6c127230091d6235c989dff5122acb0",
     "statements": 3,
     "syntax_sha256": "081fd59ce4ff5ba9470171872894dbc9a1ac1fce911a8eec273860b2436aefd0",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "eos",
+                    "ttl-security-hops": 2
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "eos-bgp-instance-as": {
     "native_sha256": "336111f402bb06d0487995b8f49585d6a15690db1a7a8d38ae10149900e49b28",

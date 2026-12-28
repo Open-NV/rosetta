@@ -671,8 +671,8 @@ def check_references(
                 if field in peer.get("config", {}):
                     ref("bgp-route-map", index, peer["config"][field] in route_maps)
     for index, peer in enumerate(bgp.get("neighbor", []), start=1):
-        for field in ("route-map-in", "route-map-out"):
-            controls = peer["config"].get("peer-controls", {})
+        controls = peer["config"].get("peer-controls", {})
+        for field in ("route-map-in", "route-map-out", "default-originate-route-map"):
             if field in controls:
                 ref("bgp-neighbor-route-map", index, controls[field] in route_maps)
         for family in peer.get("neighbor-afi-safi", []):

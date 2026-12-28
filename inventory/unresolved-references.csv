@@ -25,6 +25,9 @@ ios,typed,rip-extranet-out,rip-interface,1
 ios,typed,rip-extranet-out,rip-prefix-list,1
 ios,typed,rip-extranet-in-out,rip-interface,1
 ios,typed,rip-extranet-in-out,rip-prefix-list,1
+ios,typed,origination-neighbor-conditional,bgp-neighbor-route-map,1
+ios,typed,policy-soft-directional,bgp-neighbor-route-map,1
+ios,typed,policy-global-session,bgp-neighbor-route-map,1
 ios,research,ios-1542t-nat64-dynamic-one-to-one,ios-nat64-ipv6-list,1
 ios,research,ios-1542t-nat64-dynamic-pat,ios-nat64-ipv6-list,1
 ios,research,ios-bgp-peer-af,bgp-route-map,1
@@ -97,6 +100,9 @@ iosxe,typed,rip-extranet-in-out,rip-prefix-list,1
 iosxe,typed,snoop-version-1-vlan-120,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-700,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-1006,snooping-vlan,1
+iosxe,typed,origination-neighbor-conditional,bgp-neighbor-route-map,1
+iosxe,typed,policy-soft-directional,bgp-neighbor-route-map,1
+iosxe,typed,policy-global-session,bgp-neighbor-route-map,1
 iosxe,research,iosxe-17-nat64-dynamic-pat,ios-nat64-ipv6-list,1
 iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-ipv6-list,1
 iosxe,research,iosxe-17-nat64-vrf-aware-pat,ios-nat64-mapping-vrf,1
@@ -536,6 +542,7 @@ eos,typed,redistribute-igp-connected,isis-process-route-map,1
 eos,typed,redistribute-igp-static,isis-process-route-map,1
 eos,typed,rip-wan-partner,rip-vrf,1
 eos,typed,rip-wan-partner-b,rip-vrf,1
+eos,typed,gtsm-policy,bgp-neighbor-route-map,1
 eos,research,eos-bgp-evpn,evpn-vlan,1
 eos,research,eos-bgp-evpn,evpn-vlan-vni,1
 eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1

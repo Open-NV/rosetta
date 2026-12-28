@@ -244,6 +244,22 @@ module opennv-rosetta {
       leaf route-reflector-client { type boolean; }
       leaf route-map-in { type identifier; }
       leaf route-map-out { type identifier; }
+      leaf default-originate {
+        type boolean;
+        description "Explicit router-mode origination for an IOS or autonomous IOS XE IPv4 peer.";
+      }
+      leaf default-originate-route-map {
+        type identifier;
+        description "Condition for default origination, distinct from outbound route policy.";
+      }
+      leaf soft-reconfiguration-inbound {
+        type boolean;
+        description "Explicitly retained inbound updates. Does not imply negotiated route refresh.";
+      }
+      leaf ttl-security-hops {
+        type uint8 { range "0..254"; }
+        description "Maximum GTSM hop count. Only EOS permits zero in this profile.";
+      }
     }
   }
   grouping bgp-session-options {

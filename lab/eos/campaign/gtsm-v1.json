@@ -1,0 +1,93 @@
+{
+  "case_set_id": "eos-gtsm-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "router bgp"
+  ],
+  "cases": [
+    {
+      "id": "ipv4-gtsm-2",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Static external IPv4 peer with no connected partner. Observe only explicit TTL configuration, including whether a boundary value is displayed. No packet or session checks.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.11 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.11 ttl maximum-hops 2",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.11 remote-as 64513",
+        "   neighbor 192.0.2.11 ttl maximum-hops 2"
+      ]
+    },
+    {
+      "id": "ipv4-gtsm-0",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Static external IPv4 peer with no connected partner. Observe only explicit TTL configuration, including whether a boundary value is displayed. No packet or session checks.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.12 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.12 ttl maximum-hops 0",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.12 remote-as 64513",
+        "   neighbor 192.0.2.12 ttl maximum-hops 0"
+      ]
+    },
+    {
+      "id": "ipv4-gtsm-254",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Static external IPv4 peer with no connected partner. Observe only explicit TTL configuration, including whether a boundary value is displayed. No packet or session checks.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.13 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.13 ttl maximum-hops 254",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.13 remote-as 64513",
+        "   neighbor 192.0.2.13 ttl maximum-hops 254"
+      ]
+    }
+  ]
+}

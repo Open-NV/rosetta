@@ -1155,7 +1155,7 @@ eos,BGP,Instance and AS,V,typed fragment,,local-readback local-rejection,52 88,r
 eos,BGP,Neighbors,V,typed fragment,,local-incomplete local-readback local-control-plane,88 211 353 639 640 641 665,deployment qualification,Run isolated image checks on the target release,,,,,,
 eos,BGP,Templates,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,
 eos,BGP,Address families,V,typed fragment,,local-incomplete local-readback local-control-plane,88 211 353 639 640 641 665,deployment qualification,Run isolated image checks on the target release,,,,,,
-eos,BGP,Session protection,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,
+eos,BGP,Session protection,V,typed fragment,,local-readback,856,deployment qualification,Run isolated image checks on the target release,,,,,,
 eos,BGP,Timers and restart,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,
 eos,BGP,Policy attachment,V,typed fragment,,local-incomplete local-readback local-control-plane,352 353 639 640 641,deployment qualification,Run isolated image checks on the target release,,,,,,
 eos,BGP,Prefix limits,V,typed fragment,,,,readback / deployment qualification,Run isolated image checks on the target release,,,,,,

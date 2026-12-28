@@ -4406,5 +4406,234 @@
         }
       }
     }
+  },
+  {
+    "id": "origination-neighbor-default",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "default-originate": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-neighbor-conditional",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate route-map EDGE-DEFAULT\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "default-originate": true,
+                    "default-originate-route-map": "EDGE-DEFAULT"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-soft-inbound",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 soft-reconfiguration inbound\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "soft-reconfiguration-inbound": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-soft-directional",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 soft-reconfiguration inbound\n neighbor 192.0.2.2 route-map EDGE-IN in\n neighbor 192.0.2.2 route-map EDGE-OUT out\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "soft-reconfiguration-inbound": true,
+                    "route-map-in": "EDGE-IN",
+                    "route-map-out": "EDGE-OUT"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "origination-default-soft",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate\n neighbor 192.0.2.2 soft-reconfiguration inbound\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "default-originate": true,
+                    "soft-reconfiguration-inbound": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "gtsm-minimum",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl-security hops 1\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "ttl-security-hops": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "gtsm-maximum-timers",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl-security hops 254\n neighbor 192.0.2.2 timers 10 30\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "ttl-security-hops": 254
+                  },
+                  "keepalive": 10,
+                  "hold-time": 30
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "policy-global-session",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 default-originate route-map EDGE-DEFAULT\n neighbor 192.0.2.2 soft-reconfiguration inbound\n neighbor 192.0.2.2 ttl-security hops 5\n neighbor 192.0.2.2 route-map EDGE-IN in\n neighbor 192.0.2.2 route-map EDGE-OUT out\n neighbor 192.0.2.2 timers 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "default-originate": true,
+                    "default-originate-route-map": "EDGE-DEFAULT",
+                    "soft-reconfiguration-inbound": true,
+                    "ttl-security-hops": 5,
+                    "route-map-in": "EDGE-IN",
+                    "route-map-out": "EDGE-OUT"
+                  },
+                  "keepalive": 15,
+                  "hold-time": 45
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   }
 ]

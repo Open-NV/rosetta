@@ -1525,6 +1525,65 @@ def platform_service_vectors(platform, case):
         )
 
 
+def global_bgp_vectors(platform, case):
+    """Specify the expected global policy separately from address-family cases."""
+    if platform not in {"ios", "iosxe", "eos"}:
+        return
+
+    def peer(key, commands, controls, timers=None):
+        neighbor = " neighbor 192.0.2.2 "
+        config = {"remote-as": 64513, "peer-controls": {"profile": platform, **controls}}
+        if timers:
+            config.update({"keepalive": timers[0], "hold-time": timers[1]})
+        text = "\n".join(
+            ["router bgp 64512", neighbor + "remote-as 64513", *(neighbor + c for c in commands)]
+        )
+        bgp = {
+            "config": {"local-as": 64512},
+            "neighbor": [{"address": "192.0.2.2", "config": config}],
+        }
+        return case(key, text, routing={"bgp": bgp})
+
+    maps = ["route-map EDGE-IN in", "route-map EDGE-OUT out"]
+    directions = {"route-map-in": "EDGE-IN", "route-map-out": "EDGE-OUT"}
+    if platform == "eos":
+        yield peer("gtsm-zero", ["ttl maximum-hops 0"], {"ttl-security-hops": 0})
+        yield peer("gtsm-maximum", ["ttl maximum-hops 254"], {"ttl-security-hops": 254})
+        yield peer(
+            "gtsm-policy", ["ttl maximum-hops 0", *maps], {"ttl-security-hops": 0, **directions}
+        )
+        yield peer(
+            "gtsm-timers",
+            ["ttl maximum-hops 254", "timers 15 45"],
+            {"ttl-security-hops": 254},
+            (15, 45),
+        )
+        return
+    originate = {"default-originate": True}
+    conditional = {**originate, "default-originate-route-map": "EDGE-DEFAULT"}
+    inbound = {"soft-reconfiguration-inbound": True}
+    soft = "soft-reconfiguration inbound"
+    default = "default-originate route-map EDGE-DEFAULT"
+    yield peer("origination-neighbor-default", ["default-originate"], originate)
+    yield peer("origination-neighbor-conditional", [default], conditional)
+    yield peer("policy-soft-inbound", [soft], inbound)
+    yield peer("policy-soft-directional", [soft, *maps], {**inbound, **directions})
+    yield peer("origination-default-soft", ["default-originate", soft], {**originate, **inbound})
+    yield peer("gtsm-minimum", ["ttl-security hops 1"], {"ttl-security-hops": 1})
+    yield peer(
+        "gtsm-maximum-timers",
+        ["ttl-security hops 254", "timers 10 30"],
+        {"ttl-security-hops": 254},
+        (10, 30),
+    )
+    yield peer(
+        "policy-global-session",
+        [default, soft, "ttl-security hops 5", *maps, "timers 15 45"],
+        {**conditional, **inbound, "ttl-security-hops": 5, **directions},
+        (15, 45),
+    )
+
+
 def vectors(platform):
     port = PORTS[platform]
     xr = platform == "iosxr"
@@ -3174,6 +3233,7 @@ def vectors(platform):
     yield from rip_vectors(platform, port, case)
     yield from extension_vectors(platform, port, case)
     yield from platform_service_vectors(platform, case)
+    yield from global_bgp_vectors(platform, case)
 
 
 def write():

@@ -100,6 +100,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [IPv6 eBGP on EOS](lab/eos/ipv6/README.md) checks permitted and denied prefixes in both directions and explicit withdrawals. [VyOS BGP policy](docs/vyos-bgp-policy.md) covers family-specific filters and session settings.
 - The [VyOS forwarding test](lab/vyos/forwarding/README.md) checks UDP filtering, established replies and DSCP rewriting over two isolated Ethernet segments.
 - [DHCP snooping and ARP inspection](docs/l2-protection.md) covers VLAN scope, trusted uplinks and IP source guard on client ports.
+- [IPv4 BGP neighbor policy](docs/bgp-session-policy.md) covers conditional defaults, inbound update retention and TTL security.
 - [BGP path selection](docs/bgp-paths.md) covers MED, weight, multipath limits and Add-Path controls.
 - [BGP templates](docs/bgp-templates.md) covers peer groups, inherited sessions and address-family policy references.
 - [BGP neighbor controls](docs/bgp-controls.md) documents prefix limits, restart units, route reflection and peer policy bindings.

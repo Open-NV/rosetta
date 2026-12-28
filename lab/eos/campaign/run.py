@@ -567,6 +567,8 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("rip-peer-v1.json")
     elif case_set_id == "eos-stp-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("stp-v1.json")
+    elif case_set_id == "eos-gtsm-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("gtsm-v1.json")
     elif case_set_id == "eos-copp-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("copp-v1.json")
     elif case_set_id == "eos-counters-v1":
@@ -1058,6 +1060,7 @@ def run_campaign(
             "eos-stp-v1",
             "eos-mlag-v1",
             "eos-counters-v1",
+            "eos-gtsm-v1",
             "eos-copp-v1",
             "eos-rip-peer-v1",
             "eos-l2-services-v1",

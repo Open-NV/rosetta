@@ -1183,14 +1183,8 @@ class Projection:
                 if not xr and (m := re.fullmatch(r"neighbor (\S+) remote-as (\d+)", line)):
                     return self.peer(m[1], {"remote-as": number(m[2])})
                 if os in PEER_ACTIVATION and (m := re.fullmatch(r"neighbor (\S+) (.+)", line)):
-                    if os in {"ios", "iosxe"} and (
-                        route_map := re.fullmatch(r"route-map (\S+) (in|out)", m[2])
-                    ):
-                        bgp_controls.attach(
-                            self.peers.setdefault(ip(m[1]), {}),
-                            os,
-                            {"route-map-" + route_map[2]: route_map[1]},
-                        )
+                    if policy := bgp_controls.parse_router_policy(os, m[2]):
+                        bgp_controls.attach(self.peers.setdefault(ip(m[1]), {}), os, policy)
                         return True
                     if source := update_source(os, m[2]):
                         return self.peer(m[1], source)

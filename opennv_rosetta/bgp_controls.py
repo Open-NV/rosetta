@@ -2,7 +2,7 @@
 
 import re
 
-from .model import ConfigError
+from .model import ConfigError, ip
 
 IOS = {"ios", "iosxe", "iosxe_sdwan"}
 SUBMODE = {"iosxr", "nxos"}
@@ -26,6 +26,25 @@ def attach(config, profile, items):
     if options["profile"] != profile or set(options) & set(items):
         raise ConfigError("Conflicting or duplicate BGP neighbor control")
     options.update(items)
+
+
+def parse_router_policy(profile, command):
+    """Accept only router-mode controls on a direct IPv4 neighbor."""
+    if profile in {"ios", "iosxe"}:
+        if route_map := re.fullmatch(r"route-map (\S+) (in|out)", command):
+            return {"route-map-" + route_map[2]: route_map[1]}
+        if default := re.fullmatch(r"default-originate(?: route-map (\S+))?", command):
+            opts = {"default-originate": True}
+            if default[1]:
+                opts["default-originate-route-map"] = default[1]
+            return opts
+        if command == "soft-reconfiguration inbound":
+            return {"soft-reconfiguration-inbound": True}
+        if ttl := re.fullmatch(r"ttl-security hops ([0-9]+)", command):
+            return {"ttl-security-hops": decimal(ttl[1])}
+    if profile == "eos" and (ttl := re.fullmatch(r"ttl maximum-hops ([0-9]+)", command)):
+        return {"ttl-security-hops": decimal(ttl[1])}
+    return None
 
 
 def parse_cli(profile, command):
@@ -81,6 +100,16 @@ def lines(profile, config, lead):
         if "restart-minutes" in opts:
             cmd += " restart " + str(opts["restart-minutes"])
         yield cmd
+    if "ttl-security-hops" in opts:
+        command = "ttl maximum-hops" if profile == "eos" else "ttl-security hops"
+        yield lead + f"{command} {opts['ttl-security-hops']}"
+    if opts.get("default-originate"):
+        command = lead + "default-originate"
+        if name := opts.get("default-originate-route-map"):
+            command += " route-map " + name
+        yield command
+    if opts.get("soft-reconfiguration-inbound"):
+        yield lead + "soft-reconfiguration inbound"
     if "weight" in opts:
         yield lead + "weight " + str(opts["weight"])
     if opts.get("route-reflector-client"):
@@ -119,12 +148,36 @@ def render_sonic(peer, db):
         db.setdefault("BGP_NEIGHBOR_AF", {})[key] = values
 
 
-def _validate(config, allowed, local_as, remote_as, *, session=False):
+def _validate_router_policy(config, options, address, local_as, remote_as):
+    policy = {"default-originate", "default-originate-route-map", "soft-reconfiguration-inbound"}
+    if not options.keys() & (policy | {"ttl-security-hops"}):
+        return
+    if not address or not remote_as:
+        raise ConfigError("Direct router-mode BGP neighbor with remote AS required")
+    ip(address, family=4)
+    profile = options["profile"]
+    if options.keys() & policy:
+        if profile not in {"ios", "iosxe"}:
+            raise ConfigError("Unsupported global IPv4 BGP policy profile")
+        for key in ("default-originate", "soft-reconfiguration-inbound"):
+            if key in options and options[key] is not True:
+                raise ConfigError("Expected an enabled BGP neighbor policy")
+        if "default-originate-route-map" in options and "default-originate" not in options:
+            raise ConfigError("Conditional origination requires default-originate")
+    if "ttl-security-hops" in options:
+        if "ebgp-multihop" in config:
+            raise ConfigError("Combined multihop and TTL security is outside the session profile")
+        if profile != "eos" and (remote_as == local_as or not options["ttl-security-hops"]):
+            raise ConfigError("Cisco TTL security needs an external peer and a positive hop count")
+
+
+def _validate(config, allowed, local_as, remote_as, *, session_address=None):
     if not (options := config.get("peer-controls")):
         return
     profile = options["profile"]
     if profile not in allowed or len(options) == 1:
         raise ConfigError("Missing BGP control or incorrect native scope")
+    _validate_router_policy(config, options, session_address, local_as, remote_as)
     if options.get("route-reflector-client") and (not local_as or remote_as != local_as):
         raise ConfigError("Route reflector clients require an internal peer")
     if profile != "sonic" and any(options.get(flag) is False for flag in FLAGS.values()):
@@ -136,7 +189,7 @@ def _validate(config, allowed, local_as, remote_as, *, session=False):
     if profile != "eos" and options.keys() & {"threshold-routes", "weight"}:
         raise ConfigError("Expected an EOS neighbor option")
     if options.keys() & {"route-map-in", "route-map-out"} and not (
-        profile == "eos" or (profile in {"ios", "iosxe"} and session)
+        profile == "eos" or (profile in {"ios", "iosxe"} and session_address)
     ):
         raise ConfigError("Unsupported route-map location on this peer")
     if profile == "vyos" and set(options) - {"maximum-prefix", "route-reflector-client", "profile"}:
@@ -196,7 +249,9 @@ def validate(bgp):
         config = peer["config"]
         remote_as = config.get("remote-as")
         neighbors[peer["address"]] = remote_as
-        _validate(config, {"ios", "iosxe", "eos"}, local_as, remote_as, session=True)
+        _validate(
+            config, {"ios", "iosxe", "eos"}, local_as, remote_as, session_address=peer["address"]
+        )
         for af in peer.get("neighbor-afi-safi", []):
             profile = af["profile"]
             cfg = af["config"]

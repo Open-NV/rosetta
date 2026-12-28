@@ -1187,7 +1187,29 @@
     "native_sha256": "e646003f58ba67a34c972014789d12feca7611e330e75e2affff7de78f003aad",
     "statements": 3,
     "syntax_sha256": "316c58ce41a3131e86bdf43f3561803710e356e4dbce9996f5f0e7256098c6d8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "peer-controls": {
+                    "profile": "iosxe",
+                    "soft-reconfiguration-inbound": true
+                  },
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-ipv4-af-ibgp-reflection-policy": {
     "native_sha256": "a6f022a5f2be6e1d471c406a7f3db3715430aa75b1db96859679d3bf66595655",

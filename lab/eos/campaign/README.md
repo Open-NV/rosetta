@@ -222,3 +222,15 @@ the runner recognized an explicit unsupported-platform response for each
 class selection. Every attempted case returned to exec mode. No rate step
 ran. These observations cover only the selected image and classes. Use a
 supported switch to validate [hardware rates](../../../docs/control-plane-rates.md).
+
+## IPv4 BGP TTL settings
+
+Run ```sh
+bash lab/eos/run.sh campaign-gtsm
+```
+
+The [fixed inputs](gtsm-v1.json) use separate peers on an isolated guest.
+The [4.35.8M result](../../../fixtures/captures/eos/gtsm/trial-1.json)
+includes all three hop settings and their parent scopes. No peer was present
+to establish a session or test TTL enforcement. See the
+[model and test limits](../../../docs/bgp-session-policy.md).

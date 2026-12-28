@@ -85,6 +85,14 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    for peer in device.get("routing", {}).get("bgp", {}).get("neighbor", []):
+        controls = peer["config"].get("peer-controls", {})
+        if "default-originate" in controls:
+            issues.add("bgp-default-origination-policy-review-required")
+        if "soft-reconfiguration-inbound" in controls:
+            issues.add("bgp-inbound-update-storage-review-required")
+        if "ttl-security-hops" in controls:
+            issues.add("bgp-ttl-security-peer-and-path-review-required")
     if profile in {"eos", "nxos"} and (
         any(
             "eos-isis-passive" in row["config"]

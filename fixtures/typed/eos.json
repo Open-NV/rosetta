@@ -4070,5 +4070,117 @@
         }
       }
     }
+  },
+  {
+    "id": "gtsm-zero",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl maximum-hops 0\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "eos",
+                    "ttl-security-hops": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "gtsm-maximum",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl maximum-hops 254\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "eos",
+                    "ttl-security-hops": 254
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "gtsm-policy",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl maximum-hops 0\n neighbor 192.0.2.2 route-map EDGE-IN in\n neighbor 192.0.2.2 route-map EDGE-OUT out\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "eos",
+                    "ttl-security-hops": 0,
+                    "route-map-in": "EDGE-IN",
+                    "route-map-out": "EDGE-OUT"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "gtsm-timers",
+    "native": "router bgp 64512\n neighbor 192.0.2.2 remote-as 64513\n neighbor 192.0.2.2 ttl maximum-hops 254\n neighbor 192.0.2.2 timers 15 45\n",
+    "expected": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513,
+                  "peer-controls": {
+                    "profile": "eos",
+                    "ttl-security-hops": 254
+                  },
+                  "keepalive": 15,
+                  "hold-time": 45
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   }
 ]

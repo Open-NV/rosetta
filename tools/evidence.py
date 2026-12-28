@@ -82,6 +82,7 @@ VECTOR_FEATURE = {
     "bgp": "Neighbors",
     "peertimers": "Timers and restart",
     "multihop": "Session protection",
+    "gtsm": "Session protection",
     "origination": "Origination",
     "policy": "Policy attachment",
     "system": "Mode and onboarding",
