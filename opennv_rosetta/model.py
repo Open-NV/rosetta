@@ -239,6 +239,7 @@ def validate(candidate):
         voice,
         vyos_bonding,
         vyos_bridge,
+        vyos_l2_tunnel,
         vyos_macsec,
         xr_gateway,
     )
@@ -268,6 +269,20 @@ def validate(candidate):
         device.get("routing", {}).get("isis-process", []),
         nxos_feature="isis" in system.get("nxos-feature", []),
     )
+    passive_ports = {
+        r["name"]
+        for r in device.get("interfaces", {}).get("interface", [])
+        if "eos-isis-passive" in r["config"]
+    }
+    if passive_ports:
+        if any(not re.fullmatch(r"Ethernet[0-9]+(?:/[0-9]+){0,2}", name) for name in passive_ports):
+            raise ConfigError("Expected passive EOS Ethernet ports")
+        if any(
+            proc["profile"] != "eos"
+            or any(link["name"] in passive_ports for link in proc.get("interface", []))
+            for proc in device.get("routing", {}).get("isis-process", [])
+        ):
+            raise ConfigError("Ambiguous passive EOS IS-IS configuration")
     if "bfd" in device.get("routing", {}):
         bfd.validate_parents(device)
     from . import profiles
@@ -296,6 +311,7 @@ def validate(candidate):
     if "voice" in device:
         voice.validate(device["voice"])
     vyos_bonding.validate_interfaces(device.get("interfaces", {}).get("interface", []))
+    vyos_l2_tunnel.validate(device.get("interfaces", {}).get("interface", []))
     vyos_bridge.validate_interfaces(
         device.get("interfaces", {}).get("interface", []), device.get("multicast", {})
     )
@@ -914,6 +930,9 @@ KEYS = {
     "member": ("vlan-id", "interface"),
     "static-peer": ("name",),
     "neighbor": ("address",),
+    "address-family": ("family", "neighbor"),
+    "static-map": ("protocol-address",),
+    "nhs": ("protocol-address",),
     "afi-safi": ("name",),
     "neighbor-afi-safi": ("profile", "name"),
     "vrf-afi-safi": ("profile", "vrf", "name"),
@@ -983,6 +1002,7 @@ def merge(candidate, running):
                 "xr-efp",
                 "dot1x",
                 "vyos-bridge",
+                "vyos-ethernet-tunnel",
                 "vyos-anycast",
             }
             and old != new

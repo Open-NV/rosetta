@@ -1,0 +1,435 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-flowspec-v4",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "enable-routing",
+      "expected_readback": [
+        "ip routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 2
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "peer-ipv4",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.64 activate",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "peer-ipv6",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 2001:db8::65 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 2001:db8::65 activate",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "port-dual-stack",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "flow-spec ipv4 ipv6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bmp-bestpaths",
+      "expected_readback": [
+        "router bgp 64512",
+        "   monitoring bgp rib bestpaths"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitoring bgp rib bestpaths",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   monitoring bgp rib bestpaths"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bmp-station",
+      "expected_readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection address 192.0.2.82",
+        "      connection mode passive"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "connection address 192.0.2.82",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "connection mode passive",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection address 192.0.2.82",
+        "      connection mode passive"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bmp-rib",
+      "expected_readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      export-policy bgp rib bestpaths"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "export-policy bgp rib bestpaths",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      export-policy bgp rib bestpaths"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bmp-timers",
+      "expected_readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection keepalive 6000 1800 500"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "connection keepalive 6000 1800 500",
+          "mode": "bmp-lab",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection keepalive 6000 1800 500"
+      ],
+      "missing": [],
+      "status": "passed"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "passed",
+  "captured_utc": "2026-12-28T14:54:10.636372+00:00"
+}

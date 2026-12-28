@@ -4,7 +4,7 @@
 
 Lab target — [Nexus 9000v](https://developer.cisco.com/docs/modeling-labs/nx-os-9000/), CML 9500v test subset.
 
-Of 208 feature families, **158** have primary examples, **124** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **158** have primary examples, **125** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -160,7 +160,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | [documented 17](#source-17) | [Path](../schema/search.md#match-nxos-ospfv3) | [Vector 5](../../fixtures/typed/nxos.json#L688) · [Strict 2](../../fixtures/research/nxos.json#L941) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | — | [Strict 5](../../fixtures/research/nxos.json#L948) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/nxos.json#L955) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [caveat 18](#source-18) | [Path](../schema/search.md#match-nxos-is-is) | [Strict 3](../../fixtures/research/nxos.json#L2026) · [Inspect 4](../../fixtures/research/nxos.json#L969) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | ? | [caveat 492](#source-492) · [caveat 493](#source-493) | — | — | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | — | [Path](../schema/search.md#match-nxos-redistribution) | [Vector 6](../../fixtures/typed/nxos.json#L3136) · [Strict 6](../../fixtures/research/nxos.json#L990) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | — | — | [Vector 7](../../fixtures/typed/nxos.json#L1003) · [Strict 4](../../fixtures/research/nxos.json#L213) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |

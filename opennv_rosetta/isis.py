@@ -99,6 +99,23 @@ class Projection:
 
     profile: str
     processes: dict = field(default_factory=dict)
+    passive_ports: dict = field(default_factory=dict)
+
+    def finish_passive_ports(self, interface):
+        """EOS stores router-mode passive Ethernet independently of activation."""
+        owners = {
+            link["name"]: (proc["id"], link)
+            for proc in self.processes.values()
+            for link in proc.get("interface", [])
+        }
+        for port, requested in self.passive_ports.items():
+            if port in owners:
+                owner, link = owners[port]
+                if requested is not None and owner != requested:
+                    raise ConfigError("Conflicting EOS IS-IS interface ownership")
+                _put(link, "passive", True)
+            else:
+                _put(interface(port), "eos-isis-passive", True)
 
     def cli(self, statement) -> bool:
         if self.profile not in PROFILES or self.profile == "vyos":
@@ -138,6 +155,33 @@ class Projection:
                 if name in rows:
                     raise ConfigError("Duplicate IS-IS passive interface")
                 rows.append(name)
+                return True
+            if self.profile == "eos" and (
+                passive := re.fullmatch(r"passive (?i:ethernet) ?([0-9]+(?:/[0-9]+){0,2})", command)
+            ):
+                _put(self.passive_ports, _name("Ethernet" + passive[1]), process["id"])
+                return True
+            if self.profile in {"nxos", "eos"} and (
+                overload := re.fullmatch(
+                    r"set-overload-bit(?: (always|on-startup)(?: ([0-9]+))?)?", command
+                )
+            ):
+                mode = overload[1]
+                seconds = overload[2]
+                if self.profile == "nxos" and mode is None:
+                    return False
+                if self.profile == "eos" and mode == "always":
+                    return False
+                if mode == "on-startup":
+                    minimum = 5 if self.profile == "nxos" else 1
+                    maximum = 86400 if self.profile == "nxos" else 4294967295
+                    if seconds is None or not minimum <= int(seconds) <= maximum:
+                        raise ConfigError("Invalid IS-IS overload startup interval")
+                elif seconds is not None:
+                    raise ConfigError("Unexpected IS-IS overload interval")
+                _put(process, "overload-mode", mode or "always")
+                if seconds is not None:
+                    _put(process, "overload-seconds", int(seconds))
                 return True
             if (
                 af := _af(command.removeprefix("address-family "))
@@ -224,11 +268,26 @@ class Projection:
         activation = (
             re.fullmatch(r"isis enable (\S+)", line)
             if self.profile == "eos"
+            else re.fullmatch(r"(ip|ipv6) router isis (\S+)", line)
+            if self.profile == "nxos"
             else re.fullmatch(r"ip router isis (\S+)", line)
         )
         if activation:
-            process = _process(self.processes, self.profile, activation[1])
-            _put(_link(process, interface), "enabled", True)
+            if self.profile == "nxos":
+                family, name = activation.groups()
+            else:
+                family, name = "ip", activation[1]
+            process = _process(self.processes, self.profile, name)
+            row = _link(process, interface)
+            if self.profile != "nxos" or "enabled" not in row:
+                _put(row, "enabled", True)
+            if self.profile == "nxos":
+                native_family = "ipv6" if family == "ipv6" else "ipv4"
+                families = row.setdefault("activation-family", [])
+                if native_family in families:
+                    raise ConfigError("Duplicate IS-IS interface activation family")
+                families.append(native_family)
+                families.sort(key=("ipv4", "ipv6").index)
             return True
         if match := re.fullmatch(
             r"isis circuit-type (level-1|level-1-2|level-2|level-2-only)", line
@@ -266,13 +325,8 @@ class Projection:
                     )
                     return True
         if self.profile == "eos" and line == "isis passive":
-            for process in self.processes.values():
-                row = next(
-                    (x for x in process.get("interface", []) if x["name"] == interface), None
-                )
-                if row is not None:
-                    _put(row, "passive", True)
-                    return True
+            _put(self.passive_ports, interface, None)
+            return True
         if self.profile == "nxos" and line == "medium p2p":
             for process in self.processes.values():
                 row = next(
@@ -370,6 +424,12 @@ def settings(profile: str, processes: list[dict], *, xr_sr=()) -> list[str]:
             out.append(f"{indent}metric-style wide")
         if profile == "eos":
             out.extend(eos_segment.isis_lines(process))
+        if profile in {"nxos", "eos"} and process.get("overload-mode"):
+            mode = process["overload-mode"]
+            if mode == "always":
+                out.append(f"{indent}set-overload-bit" + (" always" if profile == "nxos" else ""))
+            else:
+                out.append(f"{indent}set-overload-bit on-startup {process['overload-seconds']}")
         out.extend(redistribution.lines(profile, process, isis=True))
         if profile in {"eos", "nxos", "iosxr"}:
             for af in process.get("address-family", []):
@@ -410,7 +470,15 @@ def attachments(profile, processes):
         name = process["id"]
         for row in process.get("interface", []):
             out = result.setdefault(row["name"], [])
-            out.append(f" {'isis enable' if profile == 'eos' else 'ip router isis'} {name}")
+            if profile == "eos":
+                out.append(f" isis enable {name}")
+            elif profile == "nxos" and row.get("activation-family"):
+                for family in ("ipv4", "ipv6"):
+                    if family in row["activation-family"]:
+                        protocol = "ip" if family == "ipv4" else "ipv6"
+                        out.append(f" {protocol} router isis {name}")
+            else:
+                out.append(f" ip router isis {name}")
             if row.get("circuit-type") and profile in {"ios", "iosxe", "nxos"}:
                 out.append(f" isis circuit-type {_native_level(row['circuit-type'], profile)}")
             if row.get("network-type") == "point-to-point" and profile == "nxos":
@@ -462,6 +530,21 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
             raise ConfigError("Invalid IS-IS process level")
         if process.get("metric-style") not in (None, "wide"):
             raise ConfigError("Unsupported IS-IS metric style")
+        overload_mode = process.get("overload-mode")
+        if overload_mode is not None and (
+            profile not in {"nxos", "eos"} or overload_mode not in {"always", "on-startup"}
+        ):
+            raise ConfigError("Unsupported IS-IS overload mode")
+        if (overload_mode == "on-startup") != ("overload-seconds" in process):
+            raise ConfigError("IS-IS overload startup mode requires its interval")
+        if "overload-seconds" in process and (
+            isinstance(process["overload-seconds"], bool)
+            or not isinstance(process["overload-seconds"], int)
+            or not (5 if profile == "nxos" else 1)
+            <= process["overload-seconds"]
+            <= (86400 if profile == "nxos" else 4294967295)
+        ):
+            raise ConfigError("Invalid IS-IS overload startup interval")
         afs = process.get("address-family", [])
         if len(afs) != len(set(afs)) or set(afs) - AFS:
             raise ConfigError("Invalid IS-IS address family")
@@ -485,6 +568,20 @@ def validate(processes: list[dict], *, nxos_feature: bool = False) -> None:
             _name(row["name"])
             if row["name"] in links or row.get("enabled") is not True:
                 raise ConfigError("Invalid or duplicate IS-IS interface activation")
+            if "activation-family" in row and (
+                profile != "nxos"
+                or not isinstance(row["activation-family"], list)
+                or not row["activation-family"]
+                or len(row["activation-family"]) != len(set(row["activation-family"]))
+                or set(row["activation-family"]) - {"ipv4", "ipv6"}
+            ):
+                raise ConfigError("Unsupported IS-IS interface activation family")
+            if (
+                row.get("activation-family")
+                and "ipv6" in row["activation-family"]
+                and "ipv6-unicast" not in afs
+            ):
+                raise ConfigError("NX-OS IPv6 IS-IS activation requires the IPv6 address family")
             links.add(row["name"])
             if profile in {"ios", "iosxe", "eos", "nxos"}:
                 if row["name"] in attachments:

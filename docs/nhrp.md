@@ -1,0 +1,11 @@
+# Multipoint GRE and NHRP over Ethernet
+
+Classic IOS, autonomous IOS XE and VyOS have IPv4 hub and spoke examples in the [fixture index](../inventory/matrix.csv). The `ip-tunnel` model keeps the source interface and mGRE mode with the NHRP network ID, static protocol-to-NBMA and multicast mappings, dynamic multicast, next-hop servers, holdtime, redirect and shortcut options. A spoke can name a server's tunnel address and, in supported forms, its underlay address. The optional Cisco multicast flag belongs to a server with an NBMA address. VyOS can pair a dynamic tunnel address with a fixed server NBMA address.
+
+Cisco examples follow the [IOS XE DMVPN guide](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html). Earlier IOS releases may differ. The [VyOS DMVPN guide](https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html) and pinned command paths inform the VyOS fixtures. Every example uses synthetic values. Authentication material is rejected and absent from the fixtures. Check the [regression tests](../tests/opennv/test_nhrp.py) for duplicate IDs, invalid addresses, misplaced multicast flags, unsupported authentication and encapsulation conflicts.
+
+## Guest evidence and limitations
+
+The [VyOS candidate](../lab/vyos/transit/candidate.set) configures a hub on eth0, two BGP neighbors and their [FlowSpec families](flowspec.md). The [signed image run](../fixtures/captures/vyos/transit/provenance.json) committed and returned all 17 statements. The [readback](../fixtures/captures/vyos/transit/running-readback.set) and [expected model](../fixtures/captures/vyos/transit/expected.json) can be compared offline. Run `sh lab/vyos/run.sh transit` after the [VyOS prerequisites](../lab/vyos/README.md) to repeat the isolated check.
+
+This run had no second router. Verify registration, mappings, IPsec protection, route convergence, spoke-to-spoke shortcuts, packet size and failover in a separate topology. The [IOS](../fixtures/research/ios.json) and [autonomous IOS XE](../fixtures/research/iosxe.json) examples remain offline for this family. IPv6 NHRP, groups, advanced registration controls and key management are outside this subset.

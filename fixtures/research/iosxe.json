@@ -2161,5 +2161,33 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html",
     "assumption": "Per-instance bridge priority is an explicit setting.",
     "native": "spanning-tree mst 2 priority 8192\n"
+  },
+  {
+    "id": "iosxe-autonomous-dmvpn-mgre-spoke",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "Autonomous IOS XE IPv4 DMVPN spoke fragment. Loopback0 is assumed to have a reachable underlay address. Hub, routing, IPsec, authentication, and platform-specific defaults are outside this subset.",
+    "native": "interface GigabitEthernet1\n ip address 198.51.100.12 255.255.255.0\n no shutdown\ninterface Loopback0\n ip address 192.0.2.12 255.255.255.255\ninterface Tunnel100\n ip address 10.20.0.2 255.255.255.0\n tunnel source Loopback0\n tunnel mode gre multipoint\n ip nhrp network-id 200\n ip nhrp map multicast dynamic\n ip nhrp nhs 10.20.0.1\n"
+  },
+  {
+    "id": "iosxe-dmvpn-mgre-hub-ethernet",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "Autonomous IOS XE hub fragment with Ethernet underlay. Ethernet2 must have working NBMA reachability. Peer registrations and dynamic routing are outside this model. Authentication and IPsec are omitted.",
+    "native": "interface Ethernet2\n ip address 198.51.100.10 255.255.255.0\n no shutdown\ninterface Tunnel210\n ip address 10.50.0.1 255.255.255.0\n tunnel source Ethernet2\n tunnel mode gre multipoint\n ip nhrp network-id 210\n ip nhrp map multicast dynamic\n ip nhrp redirect\n"
+  },
+  {
+    "id": "iosxe-dmvpn-mgre-spoke-nhs-nbma",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "Autonomous IOS XE spoke fragment with explicitly paired NHS protocol and NBMA addresses. Ethernet2 must reach the hub NBMA address. Routing, IPsec, and authentication are omitted.",
+    "native": "interface Ethernet2\n ip address 198.51.100.20 255.255.255.0\n no shutdown\ninterface Tunnel211\n ip address 10.51.0.2 255.255.255.0\n tunnel source Ethernet2\n tunnel mode gre multipoint\n ip nhrp network-id 211\n ip nhrp map multicast 198.51.100.10\n ip nhrp nhs 10.51.0.1 nbma 198.51.100.10 multicast\n ip nhrp holdtime 300\n ip nhrp shortcut\n"
+  },
+  {
+    "id": "iosxe-flowspec-af-typed",
+    "feature": "flowspec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_bgp-flow-specification-client.html",
+    "assumption": "Autonomous IOS XE only. Unicast and FlowSpec use the same peer. Confirm release support, controller policy and hardware behavior before activation.",
+    "native": "router bgp 64523\n neighbor 192.0.2.53 remote-as 64524\n address-family ipv4 unicast\n  neighbor 192.0.2.53 activate\n exit-address-family\n address-family ipv4 flowspec\n  neighbor 192.0.2.53 activate\n exit-address-family\n"
   }
 ]

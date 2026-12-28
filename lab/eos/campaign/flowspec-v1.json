@@ -1,0 +1,185 @@
+{
+  "case_set_id": "eos-flowspec-v1",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "flow-spec",
+    "192.0.2.64",
+    "2001:db8::65",
+    "monitoring bgp"
+  ],
+  "cases": [
+    {
+      "id": "peer-ipv4",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The neighbor has no reachable external peer. Check only the explicit remote AS, family, and activation in running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "neighbor 192.0.2.64 activate",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ]
+    },
+    {
+      "id": "poll-ipv4",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Read the scoped polling interval. No external update, TCAM entry, or counter increment is expected.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "flow-spec counters poll interval 60 seconds",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv4",
+        "      flow-spec counters poll interval 60 seconds"
+      ]
+    },
+    {
+      "id": "peer-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The neighbor has no reachable external peer. Check only the explicit remote AS, family, and activation in running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8::65 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "neighbor 2001:db8::65 activate",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ]
+    },
+    {
+      "id": "poll-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Read the scoped polling interval. No external update, TCAM entry, or counter increment is expected.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "flow-spec counters poll interval 60 seconds",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv6",
+        "      flow-spec counters poll interval 60 seconds"
+      ]
+    },
+    {
+      "id": "port-dual-stack",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Detached routed port with no host connection. Hardware and rule behavior are outside this readback.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "flow-spec ipv4 ipv6",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ]
+    },
+    {
+      "id": "bmp-without-station",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Enable BMP in the BGP process with no monitoring station or export destination. Check the stanza only.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring bgp",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring bgp"
+      ]
+    }
+  ]
+}

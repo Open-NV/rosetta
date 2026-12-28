@@ -26,6 +26,7 @@ from . import (
     evpn,
     fhrp,
     filter_native,
+    flowspec,
     icmp,
     irb,
     isis,
@@ -68,6 +69,7 @@ from . import (
     vpn,
     vyos_bonding,
     vyos_bridge,
+    vyos_l2_tunnel,
     vyos_macsec,
     vyos_qinq,
     xr_bundle,
@@ -113,6 +115,7 @@ def _cli(
     xr_sr=(),
     xr_repairs=(),
     managed_ip=None,
+    flow_settings=None,
 ):
     wan = overlay.get("config", {})
     lines = []
@@ -241,6 +244,8 @@ def _cli(
         if "name" in row["config"]:
             lines.append(" name " + row["config"]["name"])
         lines.append("!")
+    flow_ports = {port["name"] for port in (flow_settings or {}).get("interface", [])}
+    flow_process, flow_peers = flowspec.cli_groups(os, flow_settings)
     for row in interfaces:
         cfg = row["config"]
         lines.append(
@@ -312,8 +317,12 @@ def _cli(
             lines.extend(macsec_lines(os, cfg["macsec"]))
         if "routed" in cfg:
             lines.append(" no switchport" if cfg["routed"] else " switchport")
+        if row["name"] in flow_ports:
+            lines.append(" flow-spec ipv4 ipv6")
         lines.extend(bfd_interfaces.pop(row["name"], []))
         lines.extend(isis_links.pop(row["name"], []))
+        if cfg.get("eos-isis-passive"):
+            lines.append(" isis passive")
         if "mode" in cfg:
             if cfg["mode"] == "dot1q-tunnel" and os not in {"ios", "iosxe", "nxos", "eos"}:
                 raise ConfigError("No dot1q tunnel switchport mapping for this target")
@@ -486,6 +495,8 @@ def _cli(
             lines.extend(evpn.global_lines(os, fabric))
         lines.extend(vpn.bgp_lines(os, bgp))
         lines.extend(bgp_templates.render(os, bgp))
+        if xr:
+            lines.extend(flow_process)
         for peer in bgp.get("neighbor", []):
             if binding := peer["config"].get("inherit-session"):
                 if peer["address"] in monitored:
@@ -506,6 +517,7 @@ def _cli(
                 command = "bmp-activate-server" if os == "nxos" else "bmp-activate server"
                 lines.append(f"{lead}{command} {monitored[name]}")
             lines.extend(render_peer_families(os, peer))
+            lines.extend(flow_peers.get(name, []))
             if name in nested:
                 lines.extend(evpn.peer_lines(os, nested[name]))
         lines.extend(" " + cmd for cmd in embedded_bgp)
@@ -519,6 +531,8 @@ def _cli(
             )
         lines.extend(render_families(os, bgp))
         lines.extend(render_vrf_families(os, bgp))
+        if not xr:
+            lines.extend(flow_process)
         if cfg.get("ios-ipv4-mdt"):
             if os != "ios":
                 raise ConfigError("MDT family selection requires classic IOS")
@@ -542,7 +556,11 @@ def _vyos(system, interfaces, vlans, routing):
     for row in interfaces:
         name = row["name"]
         cfg = row["config"]
-        if "ip-tunnel" in cfg:
+        if settings := cfg.get(vyos_l2_tunnel.KEY):
+            kind = "geneve" if settings["encapsulation"] == "geneve" else "tunnel"
+            base = f"set interfaces {kind} {name}"
+            lines.extend(vyos_l2_tunnel.lines(base, settings))
+        elif "ip-tunnel" in cfg:
             base = f"set interfaces tunnel {name}"
             lines.extend(tunnels.render_vyos(name, cfg["ip-tunnel"]))
         elif "vyos-macsec" in cfg:
@@ -858,6 +876,11 @@ def translate(platform, candidate):
     if platform not in PLATFORMS:
         raise ConfigError("Unknown platform")
     device = validate(candidate)[ROOT]
+    if platform != "eos" and any(
+        "eos-isis-passive" in row["config"]
+        for row in device.get("interfaces", {}).get("interface", [])
+    ):
+        raise ConfigError("EOS passive IS-IS ports require an EOS target")
     if platform != "vyos" and any(
         "vyos-qinq" in row["config"] for row in device.get("interfaces", {}).get("interface", [])
     ):
@@ -1032,6 +1055,7 @@ def translate(platform, candidate):
             device.get("sflow"),
             profiles.embedded(platform, device),
             managed_ip=device.get(managed_lan.KEY),
+            flow_settings=device.get("flowspec"),
             xr_sr={
                 (row["instance"], row["family"] + "-unicast")
                 for row in device.get("xr-segment", {}).get("isis", [])

@@ -3072,6 +3072,63 @@
       }
     }
   },
+  "nxos-isis-dual-stack-overload": {
+    "native_sha256": "d8a7309d23cd65515884f6c1d35714368f8c4518918153d173e3b26d48fd7630",
+    "statements": 13,
+    "syntax_sha256": "ba63812e363747a1bb8fe1649f614383fef91d7c5006791da7af89b0bb7a105c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/4"
+              },
+              "name": "Ethernet1/4"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "DUAL",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4",
+                    "ipv6"
+                  ],
+                  "enabled": true,
+                  "metric-level-1": 40,
+                  "metric-level-2": 60,
+                  "name": "Ethernet1/4"
+                }
+              ],
+              "level": "level-1-2",
+              "net": [
+                "49.0001.0000.0000.0010.00",
+                "49.0002.0000.0000.0010.00"
+              ],
+              "overload-mode": "on-startup",
+              "overload-seconds": 60,
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
   "nxos-isis-ecmp-path-limit": {
     "native_sha256": "3b8551c2b36c3628b9a1b3d7c65830169f4d44abccac44f671b1797313f9b272",
     "statements": 2,
@@ -3089,6 +3146,111 @@
     "statements": 2,
     "syntax_sha256": "dfae331b7467415c9a00459e5ef6dd76a9c22b9ebaf605744b43ae1fa0e16ae6",
     "typed": null
+  },
+  "nxos-isis-ipv4-interface": {
+    "native_sha256": "a6378334ff3a8fb9770d20cee524bc5d80bb10a1d6e855ff3d0d4059aa8c9da4",
+    "statements": 10,
+    "syntax_sha256": "9d05ce3c994f54623937f955b5ec4d38a26c678dea350139958844f8b51987cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast"
+              ],
+              "id": "FABRIC",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv4"
+                  ],
+                  "enabled": true,
+                  "metric-level-2": 120,
+                  "name": "Ethernet1/2",
+                  "network-type": "point-to-point",
+                  "passive-level": "level-2-only"
+                }
+              ],
+              "level": "level-2-only",
+              "net": [
+                "49.0001.0000.0000.0002.00"
+              ],
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "nxos-isis-ipv6-family": {
+    "native_sha256": "70ee6cc6300f33704e03cee6ef7410ea54cd44c8399679393a5f3fb0f3ffa791",
+    "statements": 9,
+    "syntax_sha256": "97057a068bf545cb7b06407d4cac91fc8d377fc75392a9c51b7cacb09a6e6b67",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/3"
+              },
+              "name": "Ethernet1/3"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "FABRIC6",
+              "interface": [
+                {
+                  "activation-family": [
+                    "ipv6"
+                  ],
+                  "enabled": true,
+                  "metric": 90,
+                  "name": "Ethernet1/3"
+                }
+              ],
+              "level": "level-1-2",
+              "net": [
+                "49.0001.0000.0000.0006.00"
+              ],
+              "profile": "nxos"
+            }
+          ]
+        },
+        "system": {
+          "config": {
+            "nxos-feature": [
+              "isis"
+            ]
+          }
+        }
+      }
+    }
   },
   "nxos-isis-level-instance": {
     "native_sha256": "e3255e3106a4077ba0f197e11860513c60074bfea23aefb8cbb2a9627a1c9b00",

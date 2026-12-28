@@ -1,0 +1,54 @@
+{
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "minisign_verified": true,
+  "probe_sha256": "f8e4e5437e7d664924ad0df2eff6fe74ee4b0b041afd6d7b2d994701d0eeff36",
+  "topology": "one VyOS live ISO, one in-guest peer namespace, one internal QEMU hub",
+  "last_step": "restored-traffic",
+  "candidate_sha256": "5c56bcf1a318b5092d0f7610dade1aa587f802789636162277f9fc591130a936",
+  "tests_hardware": false,
+  "checks": [
+    {
+      "phase": "geneve",
+      "payload_bytes": 1372,
+      "sent_per_direction": 3,
+      "forward_replies": 3,
+      "reverse_replies": 3,
+      "peer_geneve_vni": 10120
+    },
+    {
+      "phase": "gretap",
+      "payload_bytes": 1372,
+      "sent_per_direction": 3,
+      "forward_replies": 3,
+      "reverse_replies": 3,
+      "peer_geneve_vni": 10120
+    },
+    {
+      "phase": "wrong-vni",
+      "payload_bytes": 1372,
+      "sent_per_direction": 3,
+      "forward_replies": 0,
+      "reverse_replies": 0,
+      "peer_geneve_vni": 10121
+    },
+    {
+      "phase": "gretap-control",
+      "payload_bytes": 1372,
+      "sent_per_direction": 3,
+      "forward_replies": 3,
+      "reverse_replies": 3,
+      "peer_geneve_vni": 10121
+    },
+    {
+      "phase": "restored",
+      "payload_bytes": 1372,
+      "sent_per_direction": 3,
+      "forward_replies": 3,
+      "reverse_replies": 3,
+      "peer_geneve_vni": 10120
+    }
+  ],
+  "status": "pass",
+  "capture_time_utc": "2026-12-28T14:52:42.693096+00:00"
+}

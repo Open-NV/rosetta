@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from ipaddress import IPv4Address, IPv4Interface
+from ipaddress import IPv4Address, IPv4Interface, ip_interface
 from typing import Any
 
 from .model import ROOT, ConfigError
@@ -49,6 +49,12 @@ def check_references(
         # NX-OS provides the management VRF intrinsically; it need not be
         # redeclared in a fragment for its scoped route to resolve.
         vrfs.add("management")
+    monitoring = routing.get("bmp", {})
+    if monitoring.get("profile") == "eos":
+        ref("bmp-station", 1, bool(monitoring.get("bmp-target")))
+        for i, target in enumerate(monitoring.get("bmp-target", []), 1):
+            if "eos-vrf" in target:
+                ref("bmp-station-vrf", i, target["eos-vrf"] in vrfs)
     if ipsec := device.get("ipsec"):
         proposals = {row["name"] for row in ipsec.get("ike-proposal", [])}
         ike_profiles = {row["name"] for row in ipsec.get("ike-profile", [])}
@@ -90,7 +96,11 @@ def check_references(
             ref("eos-ipsec-external-authentication-material", index, False)
     interfaces = device.get("interfaces", {}).get("interface", [])
     interface_names = {row["name"] for row in interfaces}
+    cli_interfaces = {name.casefold() for name in interface_names}
     for index, proc in enumerate(device.get("routing", {}).get("isis-process", []), 1):
+        if proc.get("profile") in {"nxos", "eos"}:
+            for interface in proc.get("interface", []):
+                ref("isis-interface", index, interface["name"].casefold() in cli_interfaces)
         if proc.get("profile") == "vyos" and (
             "vyos-segment" in device or proc.get("vyos-distribute-link-state")
         ):
@@ -107,7 +117,6 @@ def check_references(
     for index, process in enumerate(device.get("routing", {}).get("ospfv2-process", []), 1):
         if process.get("iosxe-sr-mpls"):
             ref("ios-te-ospf-sr-activation", index, bool(te.get("sr-mpls-enabled")))
-    cli_interfaces = {name.casefold() for name in interface_names}
     xr_te = device.get("xr-te", {})
     interface_by_name = {row["name"]: row for row in interfaces}
     for index, tunnel in enumerate(xr_te.get("rsvp-tunnel", []), 1):
@@ -475,6 +484,9 @@ def check_references(
         if "update-source" in config:
             ref("bgp-template-source-interface", index, config["update-source"] in interface_names)
     neighbors = {peer["address"] for peer in bgp.get("neighbor", [])}
+    for index, row in enumerate(device.get("flowspec", {}).get("address-family", []), 1):
+        if row["neighbor"] != "global":
+            ref("flowspec-neighbor", index, row["neighbor"] in neighbors)
     for index, neighbor in enumerate(
         device.get("vyos-bgp-policy", {}).get("neighbor", []), start=1
     ):
@@ -749,6 +761,16 @@ def check_references(
         device.get("overlays", {}).get("nvgre", {}).get("nvgre-map", []), 1
     ):
         ref("nvgre-vlan", index, mapping["vlan-id"] in vlans)
+    local_addresses = (
+        {
+            str(ip_interface(prefix).ip)
+            for row in interfaces
+            if "vyos-ethernet-tunnel" not in row["config"]
+            for prefix in row["config"].get("address", [])
+        }
+        if any("vyos-ethernet-tunnel" in row["config"] for row in interfaces)
+        else set()
+    )
     policies = {r["name"] for r in device.get("macsec", {}).get("policy", [])}
     policies.update(r["name"] for r in device.get("sonic-macsec-profile", []))
     for index, interface in enumerate(interfaces, start=1):
@@ -763,6 +785,8 @@ def check_references(
             if gateway.get("profile") == "eos":
                 for track in gateway.get("priority-track", []):
                     ref("eos-gateway-track", index, track["object"] in object_names)
+        if source := config.get("vyos-ethernet-tunnel", {}).get("source-address"):
+            ref("gretap-local-source", index, source in local_addresses)
         if source := config.get("ip-tunnel", {}).get("source-interface"):
             ref("gre-source-interface", index, source in interface_names)
         if "macsec" in config:

@@ -21,6 +21,7 @@ from . import (
     ethernet_oam,
     ethernet_services,
     flow_export,
+    flowspec,
     ios_te,
     ipsec_policy,
     ipv6_fhs,
@@ -114,6 +115,7 @@ FEATURES = {
     "sonic-prefix-sets": sonic_prefix_sets,
     "sonic-flex-counters": sonic_flex,
     "flow-export": flow_export,
+    "flowspec": flowspec,
     "ethernet-breakout": ethernet_breakout,
     "ethernet-oam": ethernet_oam,
     "ethernet-services": ethernet_services,
@@ -166,6 +168,9 @@ def validate(device):
     eos_segment.validate_device(device)
     for key, module in FEATURES.items():
         if key in device:
+            if key == "flowspec":
+                module.validate_device(device[key], device)
+                continue
             if key == "xr-te":
                 module.validate_device(device[key], device)
             if key == "xr-segment":
@@ -287,6 +292,10 @@ def render(profile, device, native):
             continue
         if key == "vyos-bgp-policy":
             native += "".join(line + "\n" for line in module.render(profile, data))
+            continue
+        if key == "flowspec":
+            if profile == "vyos":
+                native += "".join(module.vyos_lines(data))
             continue
         if key in EMBEDDED and profile != "vyos":
             # CLI policy definitions are emitted after the ACL, before the binding.

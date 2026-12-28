@@ -1,0 +1,11 @@
+set interfaces ethernet eth0 address 192.0.2.1/30
+set interfaces geneve gnv120 remote 192.0.2.2
+set interfaces geneve gnv120 vni 10120
+set interfaces geneve gnv120 port 6082
+set interfaces geneve gnv120 mtu 1400
+set interfaces geneve gnv120 address 198.51.100.1/30
+set interfaces tunnel tun42 encapsulation gretap
+set interfaces tunnel tun42 source-address 192.0.2.1
+set interfaces tunnel tun42 remote 192.0.2.2
+set interfaces tunnel tun42 mtu 1400
+set interfaces tunnel tun42 address 203.0.113.1/30

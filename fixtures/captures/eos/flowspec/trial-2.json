@@ -1,0 +1,388 @@
+{
+  "container_name": "opennv-rosetta-lab",
+  "network_mode": "none",
+  "case_set_id": "eos-flowspec-v2",
+  "campaign_deadline_seconds": 900,
+  "cases": [
+    {
+      "id": "enable-routing",
+      "expected_readback": [
+        "ip routing"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "ip routing",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "ip routing"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "peer-ipv4",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 192.0.2.64 activate",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "poll-ipv4",
+      "expected_readback": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv4",
+        "      flow-spec counters poll interval 60 seconds"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "flow-spec counters poll interval 60 seconds",
+          "mode": "flowspec-af",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv4"
+      ],
+      "missing": [
+        "      flow-spec counters poll interval 60 seconds"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "flow-spec counters poll interval 60 seconds",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "peer-ipv6",
+      "expected_readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "neighbor 2001:db8::65 remote-as 64513",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "neighbor 2001:db8::65 activate",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 5,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "poll-ipv6",
+      "expected_readback": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv6",
+        "      flow-spec counters poll interval 60 seconds"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "flow-spec counters poll interval 60 seconds",
+          "mode": "flowspec-af",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "invalid_input"
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router bgp 64512",
+        "   address-family flow-spec ipv6"
+      ],
+      "missing": [
+        "      flow-spec counters poll interval 60 seconds"
+      ],
+      "failed_command_index": 3,
+      "failed_command": "flow-spec counters poll interval 60 seconds",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    },
+    {
+      "id": "port-dual-stack",
+      "expected_readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "interface Ethernet1",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "no switchport",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 3,
+          "command": "flow-spec ipv4 ipv6",
+          "mode": "interface",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 4,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "accepted",
+      "readback": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ],
+      "missing": [],
+      "status": "passed"
+    },
+    {
+      "id": "bmp-without-station",
+      "expected_readback": [
+        "router bgp 64512",
+        "   monitoring bgp"
+      ],
+      "commands": [
+        {
+          "index": 0,
+          "command": "configure",
+          "mode": "global",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 1,
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp",
+          "status": "accepted",
+          "attempts": 1
+        },
+        {
+          "index": 2,
+          "command": "monitoring bgp",
+          "mode": "fabric-bgp",
+          "status": "cli_rejected",
+          "attempts": 1,
+          "cli_reason": "incomplete_command"
+        },
+        {
+          "index": 3,
+          "command": "end",
+          "mode": "exec",
+          "status": "accepted",
+          "attempts": 1
+        }
+      ],
+      "cli_status": "cli_rejected",
+      "readback": [
+        "router bgp 64512"
+      ],
+      "missing": [
+        "   monitoring bgp"
+      ],
+      "failed_command_index": 2,
+      "failed_command": "monitoring bgp",
+      "failure_category": "cli_rejected",
+      "status": "cli_rejected"
+    }
+  ],
+  "raw_cli_output_retained": false,
+  "overall_status": "mismatches",
+  "captured_utc": "2026-12-28T14:46:11.392599+00:00"
+}

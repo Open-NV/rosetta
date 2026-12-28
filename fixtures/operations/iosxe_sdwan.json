@@ -68,5 +68,26 @@
     "source": "https://developer.cisco.com/docs/sdwan/get-device-interface/",
     "assumption": "Manager 26.1 interface status query using a synthetic device ID. This reads operational state. Streaming telemetry, gNMI, and subscription setup still require separate tests.",
     "native": "GET /dataservice/device/interface?deviceId=192.0.2.10"
+  },
+  {
+    "id": "iosxe-sdwan-ops-onboarding-certificate-validity",
+    "feature": "Zero-touch provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "assumption": "Managed cEdge privileged EXEC. Check validity of the certificate used in PnP or bootstrap onboarding. Verify the clock and controller authorization independently. Keep device identity and certificate output private.",
+    "native": "show sdwan certificate validity"
+  },
+  {
+    "id": "iosxe-sdwan-ops-onboarding-local-properties",
+    "feature": "Zero-touch provisioning",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "assumption": "Managed cEdge privileged EXEC. Compare local identity to the authorized WAN edge and expected fabric before checking control connections. No enrollment, claim or template attachment is implied. Keep serial numbers and addresses private.",
+    "native": "show sdwan control local-properties"
+  },
+  {
+    "id": "iosxe-sdwan-ops-chassis-inventory",
+    "feature": "Chassis and stacking",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html",
+    "assumption": "Managed cEdge privileged EXEC. Review the installed chassis and module product IDs against the supported bill of materials for the exact release. This does not establish stacking, redundancy or hot-swap support. Exclude serial numbers from public evidence.",
+    "native": "show inventory"
   }
 ]

@@ -2315,5 +2315,12 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4",
     "assumption": "Per-helper VRF and giaddr values are preserved independently; verify route reachability and server policy.",
     "native": "dhcp ipv4\n profile SERVICES relay\n  helper-address vrf default 192.0.2.53 giaddr 192.0.2.1\n  helper-address vrf BACKEND 198.51.100.53 giaddr 192.0.2.1\n !\n interface TenGigE0/0/0/6 relay profile SERVICES\n!\n"
+  },
+  {
+    "id": "iosxr-flowspec-af-typed",
+    "feature": "flowspec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
+    "assumption": "The local IPv4 FlowSpec family is enabled for two peers. Verify client or server roles and platform-specific policy before any session is established.",
+    "native": "router bgp 64525\n address-family ipv4 flowspec\n !\n neighbor 192.0.2.54\n  remote-as 64526\n  address-family ipv4 flowspec\n !\n neighbor 192.0.2.55\n  remote-as 64527\n  address-family ipv4 flowspec\n !\n!\n"
   }
 ]

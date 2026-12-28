@@ -2007,5 +2007,145 @@
     "source": "https://docs.vyos.io/en/rolling/configuration/highavailability/",
     "assumption": "Single gateway with explicit administrative disable.",
     "native": "set interfaces ethernet eth0 address 192.0.2.101/29\nset interfaces ethernet eth1 address 198.51.100.1/30\nset high-availability vrrp group GATE interface eth0\nset high-availability vrrp group GATE vrid 42\nset high-availability vrrp group GATE priority 120\nset high-availability vrrp group GATE address 192.0.2.100/29\nset high-availability vrrp group GATE disable\n"
+  },
+  {
+    "id": "vyos-dmvpn-nhrp-spoke",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html",
+    "assumption": "VyOS 1.5 NHRP spoke syntax. Interface eth0 must exist and have underlay reachability. Authentication, IPsec, routing, MTU tuning, and runtime behavior are not part of this modeled fragment.",
+    "native": "set interfaces ethernet eth0 address '198.51.100.22/24'\nset interfaces tunnel tun100 address '10.30.0.2/32'\nset interfaces tunnel tun100 encapsulation 'gre'\nset interfaces tunnel tun100 source-interface 'eth0'\nset protocols nhrp tunnel tun100 network-id '300'\nset protocols nhrp tunnel tun100 multicast 'dynamic'\nset protocols nhrp tunnel tun100 nhs tunnel-ip dynamic nbma '198.51.100.1'\n"
+  },
+  {
+    "id": "vyos-dmvpn-mgre-hub-ethernet",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html",
+    "assumption": "VyOS 1.5 hub fragment with Ethernet underlay. Interface eth0 must have NBMA reachability. IPsec and routing are omitted. No authentication value is included.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.30/24\nset interfaces tunnel tun110 address 10.60.0.1/32\nset interfaces tunnel tun110 enable-multicast\nset interfaces tunnel tun110 encapsulation gre\nset interfaces tunnel tun110 source-interface eth0\nset protocols nhrp tunnel tun110 network-id 110\nset protocols nhrp tunnel tun110 multicast dynamic\nset protocols nhrp tunnel tun110 holdtime 300\nset protocols nhrp tunnel tun110 redirect\n"
+  },
+  {
+    "id": "vyos-dmvpn-mgre-spoke-static-nhs",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html",
+    "assumption": "VyOS 1.5 spoke fragment with Ethernet underlay and a dynamically assigned NHS tunnel address paired to a static NBMA address. Interface eth0 must reach the hub. IPsec, routing, and authentication are omitted.",
+    "native": "set interfaces ethernet eth0 address 198.51.100.31/24\nset interfaces tunnel tun111 address 10.61.0.2/32\nset interfaces tunnel tun111 enable-multicast\nset interfaces tunnel tun111 encapsulation gre\nset interfaces tunnel tun111 source-interface eth0\nset protocols nhrp tunnel tun111 network-id 111\nset protocols nhrp tunnel tun111 multicast dynamic\nset protocols nhrp tunnel tun111 nhs tunnel-ip dynamic nbma 198.51.100.30\nset protocols nhrp tunnel tun111 holdtime 300\nset protocols nhrp tunnel tun111 shortcut\n"
+  },
+  {
+    "id": "vyos-flowspec-af-typed",
+    "feature": "flowspec",
+    "source": "https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html",
+    "assumption": "IPv4 and IPv6 FlowSpec use separate peers on one BGP process. No installation, action or exchange with a controller is assumed.",
+    "native": "set protocols bgp system-as 64532\nset protocols bgp neighbor 198.51.100.31 remote-as 64533\nset protocols bgp neighbor 198.51.100.31 address-family ipv4-flowspec\nset protocols bgp neighbor 2001:db8:1::31 remote-as 64534\nset protocols bgp neighbor 2001:db8:1::31 address-family ipv6-flowspec\n"
+  },
+  {
+    "id": "vyos-geneve-ipv4-bridge",
+    "feature": "geneve-ipv4-bridge",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "Rolling VyOS Geneve syntax. The underlay route to the remote endpoint and bridge peer are external requirements.",
+    "native": "set interfaces geneve gnv31 remote 192.0.2.31\nset interfaces geneve gnv31 vni 31031\nset interfaces bridge br31 member interface gnv31\n"
+  },
+  {
+    "id": "vyos-geneve-ipv6-underlay-dual-stack",
+    "feature": "geneve-ipv6-underlay-dual-stack",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "The documentation permits IPv6 Geneve underlay endpoints and both IPv4 and IPv6 interface addresses. The routed underlay is not modeled.",
+    "native": "set interfaces geneve gnv32 remote 2001:db8:ffff::32\nset interfaces geneve gnv32 vni 32032\nset interfaces geneve gnv32 address 198.51.100.32/24\nset interfaces geneve gnv32 address 2001:db8:32::1/64\n"
+  },
+  {
+    "id": "vyos-geneve-vni-low-boundary",
+    "feature": "geneve-vni-boundary",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "VNI 1 is the lowest nonzero 24-bit VNI. This checks a valid boundary without implying a larger deployment allocation.",
+    "native": "set interfaces geneve gnv33 remote 192.0.2.33\nset interfaces geneve gnv33 vni 1\n"
+  },
+  {
+    "id": "vyos-geneve-vni-high-boundary",
+    "feature": "geneve-vni-boundary",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i",
+    "assumption": "The pinned numeric validator ends at 16777214. Verify the forwarding implementation and local allocation separately.",
+    "native": "set interfaces geneve gnv34 remote 192.0.2.34\nset interfaces geneve gnv34 vni 16777214\n"
+  },
+  {
+    "id": "vyos-geneve-custom-port-mtu",
+    "feature": "geneve-custom-port-mtu",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "The custom destination UDP port must match the remote endpoint. MTU 1400 is an explicit lab value sized for an unspecified underlay.",
+    "native": "set interfaces geneve gnv35 remote 192.0.2.35\nset interfaces geneve gnv35 vni 35035\nset interfaces geneve gnv35 port 6082\nset interfaces geneve gnv35 mtu 1400\n"
+  },
+  {
+    "id": "vyos-geneve-explicit-unicast-mac",
+    "feature": "geneve-mac",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_geneve.xml.in",
+    "assumption": "The pinned CLI includes the MAC leaf. Confirm the override is unique and honored by the target image.",
+    "native": "set interfaces geneve gnv36 remote 192.0.2.36\nset interfaces geneve gnv36 vni 36036\nset interfaces geneve gnv36 mac 02:00:00:00:36:01\n"
+  },
+  {
+    "id": "vyos-geneve-admin-disabled",
+    "feature": "geneve-disable",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "The interface is intentionally administratively disabled while retaining its tunnel identity for a staged change.",
+    "native": "set interfaces geneve gnv37 remote 192.0.2.37\nset interfaces geneve gnv37 vni 37037\nset interfaces geneve gnv37 disable\n"
+  },
+  {
+    "id": "vyos-geneve-vrf-address",
+    "feature": "geneve-vrf",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "VRF TENANT-37 is expected to exist. Route leaking and underlay reachability are not established by this interface fragment.",
+    "native": "set interfaces geneve gnv38 remote 192.0.2.38\nset interfaces geneve gnv38 vni 38038\nset interfaces geneve gnv38 address 198.51.100.38/24\nset interfaces geneve gnv38 vrf TENANT-38\n"
+  },
+  {
+    "id": "vyos-geneve-bridge-vrf-disable",
+    "feature": "geneve-bridge-vrf-disable",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html",
+    "assumption": "Bridge membership and VRF placement are represented as separate interface concerns. Confirm the intended L2/VRF topology on the target system.",
+    "native": "set interfaces geneve gnv39 remote 192.0.2.39\nset interfaces geneve gnv39 vni 39039\nset interfaces geneve gnv39 disable\nset interfaces geneve gnv39 vrf TENANT-39\n"
+  },
+  {
+    "id": "vyos-gretap-ipv4-bridge",
+    "feature": "gretap-ipv4-bridge",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "IPv4 GRETAP endpoints must be reachable underlay addresses. The Ethernet tunnel is attached to a bridge per the documented example.",
+    "native": "set interfaces tunnel tun40 encapsulation gretap\nset interfaces tunnel tun40 source-address 198.51.100.40\nset interfaces tunnel tun40 remote 203.0.113.40\nset interfaces bridge br40 member interface tun40\n"
+  },
+  {
+    "id": "vyos-ip6gretap-ipv6-bridge",
+    "feature": "ip6gretap-ipv6-bridge",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "The ip6gretap tunnel uses IPv6 underlay endpoints. Bridge membership carries Ethernet frames over the tunnel.",
+    "native": "set interfaces tunnel tun41 encapsulation ip6gretap\nset interfaces tunnel tun41 source-address 2001:db8:ffff::41\nset interfaces tunnel tun41 remote 2001:db8:ffff::42\nset interfaces bridge br41 member interface tun41\n"
+  },
+  {
+    "id": "vyos-gretap-l2-address-and-mtu",
+    "feature": "gretap-address-mtu",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "The tunnel interface carries an IPv4 address and explicit MTU for this point-to-point L2 transport. Validate path MTU with the peer.",
+    "native": "set interfaces tunnel tun42 encapsulation gretap\nset interfaces tunnel tun42 source-address 198.51.100.42\nset interfaces tunnel tun42 remote 203.0.113.42\nset interfaces tunnel tun42 address 192.0.2.42/30\nset interfaces tunnel tun42 mtu 1400\n"
+  },
+  {
+    "id": "vyos-ip6gretap-dual-stack-inner-addresses",
+    "feature": "ip6gretap-dual-stack-address",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "The IPv6 underlay encapsulation can carry Ethernet frames whose bridge or interface has both IPv4 and IPv6 addresses. Endpoint routing remains external.",
+    "native": "set interfaces tunnel tun43 encapsulation ip6gretap\nset interfaces tunnel tun43 source-address 2001:db8:ffff::43\nset interfaces tunnel tun43 remote 2001:db8:ffff::44\nset interfaces tunnel tun43 address 198.51.100.43/24\nset interfaces tunnel tun43 address 2001:db8:43::1/64\n"
+  },
+  {
+    "id": "vyos-ip6gretap-vrf-disable",
+    "feature": "ip6gretap-vrf-disable",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "The existing VRF TENANT-44 and remote IPv6 endpoint route are prerequisites. The tunnel remains disabled for staged rollout.",
+    "native": "set interfaces tunnel tun44 encapsulation ip6gretap\nset interfaces tunnel tun44 source-address 2001:db8:ffff::44\nset interfaces tunnel tun44 remote 2001:db8:ffff::45\nset interfaces tunnel tun44 disable\nset interfaces tunnel tun44 vrf TENANT-44\n"
+  },
+  {
+    "id": "vyos-gretap-explicit-mtu-bridge",
+    "feature": "gretap-explicit-mtu-bridge",
+    "source": "https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html",
+    "assumption": "The bridge member's MTU must be compatible with the peer and physical underlay. 1450 is a lab value that requires underlay verification.",
+    "native": "set interfaces tunnel tun45 encapsulation gretap\nset interfaces tunnel tun45 source-address 198.51.100.45\nset interfaces tunnel tun45 remote 203.0.113.45\nset interfaces tunnel tun45 mtu 1450\nset interfaces bridge br45 member interface tun45\n"
+  },
+  {
+    "id": "vyos-geneve-vni-zero",
+    "feature": "geneve-vni-boundary",
+    "source": "https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i",
+    "assumption": "The pinned VyOS CLI accepts a zero VNI syntactically. Commit and interoperability with the actual peer still require testing.",
+    "native": "set interfaces geneve gnv99 vni 0\nset interfaces geneve gnv99 remote 192.0.2.99\n"
   }
 ]

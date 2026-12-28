@@ -2169,6 +2169,146 @@
       }
     }
   },
+  "vyos-dmvpn-mgre-hub-ethernet": {
+    "native_sha256": "48117dcf860aeeacf1243d991c616ee3a3da0a4174ff1d4c8b3047b682406e15",
+    "statements": 9,
+    "syntax_sha256": "9179469257b30f9d5ca87f4f313fcda3fc27d5e33b5a0c144e9ae13cf1799e13",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.30/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.60.0.1/32"
+                ],
+                "ip-tunnel": {
+                  "enable-multicast": true,
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "map-multicast-dynamic": true,
+                    "network-id": 110,
+                    "redirect": true
+                  },
+                  "profile": "vyos",
+                  "source-interface": "eth0"
+                },
+                "name": "tun110"
+              },
+              "name": "tun110"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dmvpn-mgre-spoke-static-nhs": {
+    "native_sha256": "90b70fec0154cfa9def1a6fce521070518126f9c143d6b22bc4b01262b5442cf",
+    "statements": 10,
+    "syntax_sha256": "cfa6a3aecaadf45c935c9ce051b85e30e4d5ee42ad82439fa69679051640ace1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.31/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.61.0.2/32"
+                ],
+                "ip-tunnel": {
+                  "enable-multicast": true,
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "map-multicast-dynamic": true,
+                    "network-id": 111,
+                    "nhs": [
+                      {
+                        "dynamic": true,
+                        "nbma-address": "198.51.100.30",
+                        "protocol-address": "dynamic"
+                      }
+                    ],
+                    "shortcut": true
+                  },
+                  "profile": "vyos",
+                  "source-interface": "eth0"
+                },
+                "name": "tun111"
+              },
+              "name": "tun111"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-dmvpn-nhrp-spoke": {
+    "native_sha256": "bcea0457dcda7e65c0d81c16d31e2c3bef78f0c896e235be048fa4d40ec75dd1",
+    "statements": 7,
+    "syntax_sha256": "572e5d1a8953cea910b72e37f23f9b6876c807e072f41f42f262a3e19f12baef",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.22/24"
+                ],
+                "name": "eth0"
+              },
+              "name": "eth0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.30.0.2/32"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "map-multicast-dynamic": true,
+                    "network-id": 300,
+                    "nhs": [
+                      {
+                        "dynamic": true,
+                        "nbma-address": "198.51.100.1",
+                        "protocol-address": "dynamic"
+                      }
+                    ]
+                  },
+                  "profile": "vyos",
+                  "source-interface": "eth0"
+                },
+                "name": "tun100"
+              },
+              "name": "tun100"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-dns-forwarding": {
     "native_sha256": "d089494e9d33797fad06b9649638609b1b0e85ef2b13763fdfc866ae49aa985a",
     "statements": 3,
@@ -2773,6 +2913,422 @@
       }
     }
   },
+  "vyos-flowspec-af-typed": {
+    "native_sha256": "79e559e7f6d28f905a528ade49eface159ca8541cac84f7579a68e351dc0931a",
+    "statements": 5,
+    "syntax_sha256": "e5fa281b2d5ac56e3faf4072c10270d95b8e7a09cb8a373d7d33660571b6033c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "198.51.100.31"
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "2001:db8:1::31"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64532
+            },
+            "neighbor": [
+              {
+                "address": "198.51.100.31",
+                "config": {
+                  "remote-as": 64533
+                }
+              },
+              {
+                "address": "2001:db8:1::31",
+                "config": {
+                  "remote-as": 64534
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vyos-geneve-admin-disabled": {
+    "native_sha256": "f1a8337d34a5e9a5e849e40536ab0f7f72774a463fff1397760f65bc5607fb3e",
+    "statements": 3,
+    "syntax_sha256": "b0e0e7d8ca51ee226f918900a614f9a591399ca3c620b5d1390532ab830c178e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": false,
+                "name": "gnv37",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.37",
+                  "vni": 37037
+                }
+              },
+              "name": "gnv37"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-bridge-vrf-disable": {
+    "native_sha256": "500f6b1c85f77eacde0f8c7c440835fb7c981a009d433df53ddb49a9ddd9e109",
+    "statements": 4,
+    "syntax_sha256": "0fa588eb16e10549b68727ed37c537b17fc26b3166a616f8d81c55a722b38720",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": false,
+                "name": "gnv39",
+                "vrf": "TENANT-39",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.39",
+                  "vni": 39039
+                }
+              },
+              "name": "gnv39"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-custom-port-mtu": {
+    "native_sha256": "dcaa2e3385ae7a3bcb5034b4a0fdb24c097ca2aac51c17237c626fc0262ab0f9",
+    "statements": 4,
+    "syntax_sha256": "68b45f3a7cb34115bafaac05f83a24586c3f9d982370d64bfe11f29a0a72bc2a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 1400,
+                "name": "gnv35",
+                "vyos-ethernet-tunnel": {
+                  "destination-port": 6082,
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.35",
+                  "vni": 35035
+                }
+              },
+              "name": "gnv35"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-explicit-unicast-mac": {
+    "native_sha256": "c6edfddac9df65f24f7dfa12dd7989722722153b04422cf3eee891794aaf1b11",
+    "statements": 3,
+    "syntax_sha256": "b16f7433939b3582efa60c9356b119684aad673b347e3763ede77c56bd77ea67",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "gnv36",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "mac": "02:00:00:00:36:01",
+                  "remote": "192.0.2.36",
+                  "vni": 36036
+                }
+              },
+              "name": "gnv36"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-ipv4-bridge": {
+    "native_sha256": "385910c20ea9da026a3c03fce8043cbf7361646f3eaaeaf79241dc5aea794602",
+    "statements": 3,
+    "syntax_sha256": "2e9549a44f3aa33e745ae599b7a25f6fbd1d0e5d71adc0789e4fa224d10f79d3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "gnv31",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.31",
+                  "vni": 31031
+                }
+              },
+              "name": "gnv31"
+            },
+            {
+              "config": {
+                "name": "br31",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "gnv31"
+                    }
+                  ]
+                }
+              },
+              "name": "br31"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-ipv6-underlay-dual-stack": {
+    "native_sha256": "d91aa5533e9fb43d56134fe9824e18854da58b627ba671e8b80c26e0379a1551",
+    "statements": 4,
+    "syntax_sha256": "c34a09015a905728e21416b0b44699e7571c404bba4c198892820dcc161092bc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.32/24",
+                  "2001:db8:32::1/64"
+                ],
+                "name": "gnv32",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "2001:db8:ffff::32",
+                  "vni": 32032
+                }
+              },
+              "name": "gnv32"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-vni-high-boundary": {
+    "native_sha256": "21bc1f9f715222174b9d083808321af7d4de009e2a4da54ca33a0b0c7715be44",
+    "statements": 2,
+    "syntax_sha256": "8abb4eb22c2f9a9c8087a66dda73842576e9cb92c40ce23e88d580cc14c1c947",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "gnv34",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.34",
+                  "vni": 16777214
+                }
+              },
+              "name": "gnv34"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-vni-low-boundary": {
+    "native_sha256": "229377bd80b1d59d902ce99f8f56f7f1a9aaed908c75c8564687c58a6feaad11",
+    "statements": 2,
+    "syntax_sha256": "ad62e65d726b539519b6240c025242f382a5b5a587a103557f7c6554b9401a1b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "gnv33",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.33",
+                  "vni": 1
+                }
+              },
+              "name": "gnv33"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-vni-zero": {
+    "native_sha256": "fdf04e1ac4f468b886ade2b026d5ba9caee3739271aceec3322d1c3d68b7a73b",
+    "statements": 2,
+    "syntax_sha256": "2070a4145c1bd385b6fcfdbc8ef8f02c2a1d5398c6ca2efd517c06001c6050dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "gnv99",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.99",
+                  "vni": 0
+                }
+              },
+              "name": "gnv99"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-geneve-vrf-address": {
+    "native_sha256": "6c2c23ced29c7ca2acb0e9abafac7e4facc03578baccdb8ceb1b8e4d664ac2b3",
+    "statements": 4,
+    "syntax_sha256": "19957fbdcc1a1bd13bf32ce63260bc9f9be9d08bcb0786e53d17b513de1e0e32",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.38/24"
+                ],
+                "name": "gnv38",
+                "vrf": "TENANT-38",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.38",
+                  "vni": 38038
+                }
+              },
+              "name": "gnv38"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-gretap-explicit-mtu-bridge": {
+    "native_sha256": "d1a5615f57e98d88149cf3dbdbaefbc8618de8c012544667fbf693c9cf4bf5a3",
+    "statements": 5,
+    "syntax_sha256": "211af7439bd47ee9f0e3e0be7179d7615473529d4d4bab80d0ebc2e8b3ae23b6",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "mtu": 1450,
+                "name": "tun45",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "gretap",
+                  "remote": "203.0.113.45",
+                  "source-address": "198.51.100.45"
+                }
+              },
+              "name": "tun45"
+            },
+            {
+              "config": {
+                "name": "br45",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "tun45"
+                    }
+                  ]
+                }
+              },
+              "name": "br45"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-gretap-ipv4-bridge": {
+    "native_sha256": "7455ebf5ec5eb18832691b2e6d0db04ce6cdfea135efeeee6e5716277180f77a",
+    "statements": 4,
+    "syntax_sha256": "711d2e3197fcf5a2e5bd0fd362041c9e64660b05b73798a5acab6d42912c3cb0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "tun40",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "gretap",
+                  "remote": "203.0.113.40",
+                  "source-address": "198.51.100.40"
+                }
+              },
+              "name": "tun40"
+            },
+            {
+              "config": {
+                "name": "br40",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "tun40"
+                    }
+                  ]
+                }
+              },
+              "name": "br40"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-gretap-l2-address-and-mtu": {
+    "native_sha256": "a64a374ee107b6e9d336d7ad8673bb1d7f2885e34119148bf1ad7ec307ab3cf3",
+    "statements": 5,
+    "syntax_sha256": "1000af76412fb26016c1479cd547adb7a6180f9266af2645933a16d6ffd0a240",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.42/30"
+                ],
+                "mtu": 1400,
+                "name": "tun42",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "gretap",
+                  "remote": "203.0.113.42",
+                  "source-address": "198.51.100.42"
+                }
+              },
+              "name": "tun42"
+            }
+          ]
+        }
+      }
+    }
+  },
   "vyos-igmp-proxy-upstream-downstream": {
     "native_sha256": "556d119f6fd6c0ccac0f7a29badbce5128ae11064bb320865e5186eabbf0fe8b",
     "statements": 4,
@@ -2793,6 +3349,98 @@
               "interface": "eth1",
               "role": "downstream",
               "threshold": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ip6gretap-dual-stack-inner-addresses": {
+    "native_sha256": "8aa0926858d7505dc4afc47a878e2fd5cee44f85dc095deee4a43e9becdfad87",
+    "statements": 5,
+    "syntax_sha256": "dbc027583d1c592e72c07115a8c79f3e3e683396b0601729e300ddedbc2e04c2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.43/24",
+                  "2001:db8:43::1/64"
+                ],
+                "name": "tun43",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "ip6gretap",
+                  "remote": "2001:db8:ffff::44",
+                  "source-address": "2001:db8:ffff::43"
+                }
+              },
+              "name": "tun43"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ip6gretap-ipv6-bridge": {
+    "native_sha256": "21e0749b329023ecb37ebc446fcc4ad1567a84dd96f4ce32bf3bfc2b489cfcc6",
+    "statements": 4,
+    "syntax_sha256": "5573494155e0261e916388e2401236256f8ac358d55ae0d9e4cdfeb7a67424cb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "tun41",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "ip6gretap",
+                  "remote": "2001:db8:ffff::42",
+                  "source-address": "2001:db8:ffff::41"
+                }
+              },
+              "name": "tun41"
+            },
+            {
+              "config": {
+                "name": "br41",
+                "vyos-bridge": {
+                  "bridge-member": [
+                    {
+                      "explicit-member": true,
+                      "interface": "tun41"
+                    }
+                  ]
+                }
+              },
+              "name": "br41"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vyos-ip6gretap-vrf-disable": {
+    "native_sha256": "aeeddd1f03d4cc651bee3868222ac9239fcaac67d16be8e184cbc80c35187e7e",
+    "statements": 5,
+    "syntax_sha256": "d83fdda3464fdb74f9047dcd84984e62e6a018179871ac8ad93f933c6e391ee8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "enabled": false,
+                "name": "tun44",
+                "vrf": "TENANT-44",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "ip6gretap",
+                  "remote": "2001:db8:ffff::45",
+                  "source-address": "2001:db8:ffff::44"
+                }
+              },
+              "name": "tun44"
             }
           ]
         }
@@ -3727,7 +4375,28 @@
     "native_sha256": "9df86f3347eef358389d6f2474e9c5db2e40ff9c9b1a833164b93b37c508b48a",
     "statements": 3,
     "syntax_sha256": "34f3f9a29050d8333321d45c95ab6161d646434796a6eb5393d4640658dcbc19",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/30"
+                ],
+                "name": "gnv120",
+                "vyos-ethernet-tunnel": {
+                  "encapsulation": "geneve",
+                  "remote": "192.0.2.22",
+                  "vni": 120
+                }
+              },
+              "name": "gnv120"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-more-gre-keyed": {
     "native_sha256": "44e23f6238bad9f6747a4e6b7d92fe60607dea75e46d325117e32b6c39a171f4",
@@ -4823,7 +5492,34 @@
     "native_sha256": "e517fcba90b1aa5d8bc40bbf6bd4de6c5a98b9104af380abd95a60e8514e60fd",
     "statements": 3,
     "syntax_sha256": "0b07cf60898fbc8128dfa7103432c1f03859a88986a3a148389eb1b29d1f65cb",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.2"
+            }
+          ],
+          "profile": "vyos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.2",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "vyos-phase3-bgp-link-state-family": {
     "native_sha256": "a179518ae61fc34b73ae2bcf91abcd01e1f1bb0ae25bc5703053351d2fe6e089",
@@ -4862,13 +5558,76 @@
     "native_sha256": "6142dac48e559cb7f9a6d75208cca30da9f46083dae454ebf396aedfb5ae9a59",
     "statements": 8,
     "syntax_sha256": "07a45c6005b5ec280d7b79ac43b9ff730cf1304e4a242bf9a3bc5d40012af9de",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.1/32"
+                ],
+                "ip-tunnel": {
+                  "enable-multicast": true,
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "map-multicast-dynamic": true,
+                    "network-id": 100,
+                    "redirect": true
+                  },
+                  "profile": "vyos",
+                  "source-interface": "eth0"
+                },
+                "name": "tun100"
+              },
+              "name": "tun100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-dmvpn-nhrp-spoke": {
     "native_sha256": "273c5309c4c7af71fa5f8dcbbbb6cc77d0b9926925cb7c13d6af6f9d8fc84466",
     "statements": 8,
     "syntax_sha256": "87c73845ac148132bdcd53c66f1d4fb3cdf9695a359e45a61347bb23dba43072",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.11/32"
+                ],
+                "ip-tunnel": {
+                  "enable-multicast": true,
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "multicast-map": [
+                      "198.51.100.1"
+                    ],
+                    "network-id": 100,
+                    "nhs": [
+                      {
+                        "nbma-address": "198.51.100.1",
+                        "protocol-address": "192.0.2.1"
+                      }
+                    ]
+                  },
+                  "profile": "vyos",
+                  "source-interface": "eth0"
+                },
+                "name": "tun100"
+              },
+              "name": "tun100"
+            }
+          ]
+        }
+      }
+    }
   },
   "vyos-phase3-eapol-certificate-references": {
     "native_sha256": "212d1ac204f8103e820e0a067f630163dc1670c02b3fd4fdfee491d92cfb3ce3",

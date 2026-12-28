@@ -618,13 +618,54 @@
     "native_sha256": "bb5d695ab87b2da8fa36a1c7f3de36181f8a9b7e1b55b685dec5c7f30a72bb60",
     "statements": 2,
     "syntax_sha256": "5addd07d917300a27c58a820b48ce9a44b12a996cc15fc926f9e02ce29ae0570",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet5"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-bgp-flowspec-family": {
     "native_sha256": "60f0ffef7d26463217d18835b5f05def8ccdf69a4b8ff49732e26e21be399743",
     "statements": 2,
     "syntax_sha256": "482852adb81cc54cb5031c6e580c82becac6ef04e5e459c34808910b03948cb8",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "eos-bgp-gtsm": {
     "native_sha256": "a44654d25c9a1650744b00dc54ab6ac1a6c127230091d6235c989dff5122acb0",
@@ -1165,11 +1206,183 @@
       }
     }
   },
+  "eos-bmp-active-vrf": {
+    "native_sha256": "5c47fad1494cddff273ac9c98c16a2c5f2684f26b6ee7609e16f022b416dee2b",
+    "statements": 4,
+    "syntax_sha256": "b5e462ba108817b13e11ae1ce483c0ed9c02a99b5665d99c17a685bae7b271a8",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "192.0.2.10",
+                "eos-mode": "active",
+                "eos-vrf": "MGMT",
+                "name": "S1",
+                "port": 5000
+              }
+            ],
+            "profile": "eos"
+          }
+        }
+      }
+    }
+  },
   "eos-bmp-enable-no-station": {
     "native_sha256": "16788117cde6cb5fe1e6fccec968e91773b24455e699e4fabea4fb9680899669",
     "statements": 2,
     "syntax_sha256": "25a2e8155df20a30d57403808796f844b9b69fb4e8e5df48a9db21b565d58b12",
     "typed": null
+  },
+  "eos-bmp-lab-passive-keepalive": {
+    "native_sha256": "5a6d89c9df36fb4347a4d50bfd9d0e2187fd6659d4b08d42cf10f5bb41f7e5b0",
+    "statements": 7,
+    "syntax_sha256": "6998b7421719b33c338feddbd5eee11bb3fb31b54b97b342b44596bc8152f87c",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "192.0.2.82",
+                "eos-bestpaths": true,
+                "eos-keepalive": {
+                  "idle": 6000,
+                  "interval": 1800,
+                  "probes": 500
+                },
+                "eos-mode": "passive",
+                "name": "LAB"
+              }
+            ],
+            "eos-export-bestpaths": true,
+            "profile": "eos"
+          }
+        }
+      }
+    }
+  },
+  "eos-bmp-local-rib-and-addpath": {
+    "native_sha256": "0a4c836a8135c15b4719fbb4c98e7cb498c6acfd04335911dee82aa194260f9f",
+    "statements": 6,
+    "syntax_sha256": "0dbb9b79dd57b4e9b45d0c957a2655447d86942f3692b50232d15e7a18fd82f0",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512,
+              "router-id": "192.0.2.1"
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "203.0.113.20",
+                "eos-additional-paths": true,
+                "name": "RIB1"
+              }
+            ],
+            "eos-export-bestpaths": true,
+            "profile": "eos"
+          }
+        }
+      }
+    }
+  },
+  "eos-bmp-passive-address": {
+    "native_sha256": "ad965a0fad1bc8d980bd2626a29fdb2c04f2be0123a69141dc7ee65a49bf6266",
+    "statements": 4,
+    "syntax_sha256": "26408950c350597f163e8e557b330dee9841176fccd09a3541402792b5116fcb",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "2001:db8::10",
+                "eos-mode": "passive",
+                "name": "COLLECTOR_2"
+              }
+            ],
+            "profile": "eos"
+          }
+        }
+      }
+    }
+  },
+  "eos-bmp-station-bestpath-override": {
+    "native_sha256": "b5a74ced0814680a58220bd33e7aeafd5f5ec76283cdb9adadda78e3411e6be4",
+    "statements": 5,
+    "syntax_sha256": "7fcf23477363c18214740c6814d8fb11d28dc3e20d6ece8ca901cbfa2f097e7a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "203.0.113.21",
+                "eos-bestpaths": true,
+                "name": "RIB2"
+              }
+            ],
+            "eos-export-bestpaths": true,
+            "profile": "eos"
+          }
+        }
+      }
+    }
+  },
+  "eos-bmp-station-keepalive": {
+    "native_sha256": "c63b60db24b4c47ef370b7109a9b6c1b327bf1bb149c491670b5f097c6a3a437",
+    "statements": 4,
+    "syntax_sha256": "aa14c3fac59a88f6060080e5ab6334d10368ef399872b0d8a5425d9bc4f5d9e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          },
+          "bmp": {
+            "bmp-target": [
+              {
+                "address": "198.51.100.20",
+                "eos-keepalive": {
+                  "idle": 600,
+                  "interval": 60,
+                  "probes": 8
+                },
+                "name": "PROBE"
+              }
+            ],
+            "profile": "eos"
+          }
+        }
+      }
+    }
   },
   "eos-config-session-description": {
     "native_sha256": "b460870969e0f74e80768bbfa9b68880ff988f69165852d3c064342c6d5ae609",
@@ -2696,6 +2909,111 @@
     "syntax_sha256": "b3d33542c28d7ac3c2ebb04edaad1155432cfada1576ac2857e17acfc7c6ab63",
     "typed": null
   },
+  "eos-flowspec-af-typed": {
+    "native_sha256": "46116e9d12788ee00d4485fcc255d67cf552aaa73cf54c61404ee36bc789f64a",
+    "statements": 4,
+    "syntax_sha256": "6b32e9d1afb83af189fd663297df3f7d26c43f6595418bed1ffc73cfaf503720",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.64"
+            }
+          ],
+          "profile": "eos"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.64",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "eos-flowspec-mixed-family": {
+    "native_sha256": "fb5d932de3ed16f7d469aa426bbaef0cf0b9f66b2455d94ee82b9f38d91203f5",
+    "statements": 10,
+    "syntax_sha256": "32d90e23c64c29bbcf712b275c16c48b8c48b10f9931c413658e3848e7127ad3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.64"
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv6",
+              "neighbor": "2001:db8::65"
+            }
+          ],
+          "interface": [
+            {
+              "enabled": true,
+              "name": "Ethernet1"
+            }
+          ],
+          "profile": "eos"
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1",
+                "routed": true
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.64",
+                "config": {
+                  "remote-as": 64513
+                }
+              },
+              {
+                "address": "2001:db8::65",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "eos-gnmi-enable": {
     "native_sha256": "9c67744518faf100c18520eb6720169a8172ffa474dc0cb84ccf36027fa0b382",
     "statements": 2,
@@ -3339,11 +3657,100 @@
       }
     }
   },
+  "eos-isis-overload-dual-stack": {
+    "native_sha256": "620f10c212e9e9273620798f41d88a3ce521ceb367603e75671b5baf2a3077ce",
+    "statements": 11,
+    "syntax_sha256": "ddac53b3173d0a8bb1f6682bfdc63eb72926b7325480ca615cc37b24fd021f4b",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet5/6"
+              },
+              "name": "Ethernet5/6"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "EDGE",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 45,
+                  "name": "Ethernet5/6",
+                  "passive": true
+                }
+              ],
+              "level": "level-1-2",
+              "net": [
+                "49.0001.0000.0000.0020.00",
+                "49000200000000002000"
+              ],
+              "overload-mode": "on-startup",
+              "overload-seconds": 90,
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
   "eos-isis-passive-interface": {
     "native_sha256": "b3b3b377be7fcf24571f185be00daeab7b17ee141e08613c0bc3b9ba1b279e75",
     "statements": 2,
     "syntax_sha256": "934477c939089fff51261b13f793ff47574b6a993d88cc8f1a6cdf224431c458",
     "typed": null
+  },
+  "eos-isis-passive-metric": {
+    "native_sha256": "fa1422e4ac9674db6f8c5cdd5d5f3c1d686e7588856bdb5b55977583271cccd9",
+    "statements": 9,
+    "syntax_sha256": "5bb6de8623fe34acfdde4d307bec388c9031d51ecd5221a1443b425ec96d7085",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet5"
+              },
+              "name": "Ethernet5"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "CORE",
+              "interface": [
+                {
+                  "enabled": true,
+                  "metric": 35,
+                  "name": "Ethernet5",
+                  "passive": true
+                }
+              ],
+              "level": "level-1-2",
+              "net": [
+                "49.0001.0000.0000.0003.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
   },
   "eos-isis-redistribute-connected": {
     "native_sha256": "5f7b8409d265fee4d09d53cf0ff7e8a0d20bf753a4a7f8434390f8a786eb316d",
@@ -3428,6 +3835,41 @@
               },
               "net": [
                 "49.0001.0000.0000.0002.00"
+              ],
+              "profile": "eos"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "eos-isis-router-passive": {
+    "native_sha256": "ad8cdfbdf79cc133aa49dbaefb90ee91b1b416a95435b3a9e36fd3866e55950f",
+    "statements": 5,
+    "syntax_sha256": "788410feef844e7e422af1045f2031337d5d6fd3443f56f12f8df109be77190a",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "eos-isis-passive": true,
+                "name": "Ethernet7"
+              },
+              "name": "Ethernet7"
+            }
+          ]
+        },
+        "routing": {
+          "isis-process": [
+            {
+              "address-family": [
+                "ipv4-unicast",
+                "ipv6-unicast"
+              ],
+              "id": "CORE",
+              "net": [
+                "49.0001.0000.0000.0004.00"
               ],
               "profile": "eos"
             }

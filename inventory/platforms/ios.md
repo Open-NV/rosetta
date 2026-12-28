@@ -4,7 +4,7 @@
 
 Lab target — [IOSv](https://developer.cisco.com/docs/modeling-labs/iosv/) and [IOSvL2](https://developer.cisco.com/docs/modeling-labs/iosvl2/) separately.
 
-Of 208 feature families, **149** have primary examples, **116** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **149** have primary examples, **117** have strict offline cases and **0** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -219,7 +219,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | GRE and IP tunnels | V | [documented 5](#source-5) | — | [Strict 1](../../fixtures/research/ios.json#L696) · [Inspect 1](../../fixtures/research/ios.json#L724) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
-| DMVPN and NHRP | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1025) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
+| DMVPN and NHRP | P | — | — | [Strict 4](../../fixtures/research/ios.json#L1025) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | ? | — | — | — | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | ? | — | — | — | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | ? | — | — | — | ESI, DF election, aliasing, mass withdrawal and split horizon |

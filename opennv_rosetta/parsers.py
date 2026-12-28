@@ -64,6 +64,7 @@ from . import (
     vpn,
     vyos_bonding,
     vyos_bridge,
+    vyos_l2_tunnel,
     vyos_macsec,
     vyos_qinq,
     xr_bundle,
@@ -399,6 +400,15 @@ class Projection:
         self.routes.append({"prefix": ip(prefix, "network"), "next-hop": hop})
 
     def data(self, extensions):
+        if self.isis_config.passive_ports:
+            self.isis_config.finish_passive_ports(self.interface)
+        if self.platform == "vyos":
+            for cfg in self.interfaces.values():
+                tunnel = cfg.get("ip-tunnel", {})
+                if "nhrp" in tunnel:
+                    if tunnel.get("mode") != "gre-ipv4":
+                        raise ConfigError("VyOS NHRP requires explicit IPv4 GRE encapsulation")
+                    tunnel["mode"] = "gre-ipv4-multipoint"
         device = {
             name: value
             for name, extension in extensions.items()
@@ -1165,6 +1175,10 @@ class Projection:
                 return ospfv3.vyos(self.v3_processes, parts)
             case ("set", "protocols", "ospf", *parts):
                 return ospf.vyos(self.ospf_processes, parts)
+            case ("set", "protocols", "nhrp", "tunnel", name, *parts):
+                return tunnels.vyos_nhrp(
+                    ("set", "protocols", "nhrp", "tunnel", name, *parts), self.interface(name)
+                )
             case (
                 "set",
                 "vrf",
@@ -1616,7 +1630,18 @@ def parse(platform, text):
         # JSON object ordering cannot determine whether a custom type resolves.
         statements = sorted(statements, key=lambda s: s.parents[0] != "ACL_TABLE_TYPE")
     snooping_only = vyos_bridge.inventory(statements) if platform == "vyos" else set()
+    gretap_names = vyos_l2_tunnel.gretap_names(statements) if platform == "vyos" else set()
+    flow = extensions.get("flowspec")
+    remaining = [ext for ext in extensions.values() if ext is not flow]
     for index, stmt in enumerate(statements):
+        if flow and flow.consume(stmt):
+            if platform == "iosxe" and stmt.command.startswith("address-family "):
+                project.open_family = stmt.parents
+            continue
+        if platform == "vyos" and vyos_l2_tunnel.consume(
+            stmt.fields, gretap_names, project.interface
+        ):
+            continue
         if (
             platform == "vyos"
             and stmt.fields[:3] == ("set", "interfaces", "bridge")
@@ -1642,7 +1667,7 @@ def parse(platform, text):
             if not project.eos_chassis_config.consume(stmt):
                 raise ConfigError("Unsupported command for an EOS CPU mirror session")
             continue
-        if any(extension.consume(stmt) for extension in extensions.values()):
+        if any(extension.consume(stmt) for extension in remaining):
             continue
         if project.eos_chassis_config.consume(stmt):
             continue

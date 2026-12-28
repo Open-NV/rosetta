@@ -1,0 +1,79 @@
+{
+  "opennv-rosetta:device": {
+    "flowspec": {
+      "profile": "vyos",
+      "address-family": [
+        {
+          "family": "ipv4",
+          "neighbor": "198.51.100.31"
+        },
+        {
+          "family": "ipv6",
+          "neighbor": "2001:db8:1::31"
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "hostname": "rosetta-vyos-transit"
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "198.51.100.30/24",
+              "2001:db8:1::30/64"
+            ]
+          }
+        },
+        {
+          "name": "tun110",
+          "config": {
+            "name": "tun110",
+            "ip-tunnel": {
+              "profile": "vyos",
+              "enable-multicast": true,
+              "mode": "gre-ipv4-multipoint",
+              "source-interface": "eth0",
+              "nhrp": {
+                "network-id": 110,
+                "map-multicast-dynamic": true,
+                "holdtime": 300,
+                "redirect": true
+              }
+            },
+            "address": [
+              "10.60.0.1/32"
+            ]
+          }
+        }
+      ]
+    },
+    "routing": {
+      "bgp": {
+        "config": {
+          "local-as": 64532,
+          "router-id": "198.51.100.30"
+        },
+        "neighbor": [
+          {
+            "address": "198.51.100.31",
+            "config": {
+              "remote-as": 64533
+            }
+          },
+          {
+            "address": "2001:db8:1::31",
+            "config": {
+              "remote-as": 64534
+            }
+          }
+        ]
+      }
+    }
+  }
+}

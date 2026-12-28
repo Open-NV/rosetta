@@ -209,7 +209,15 @@ def write_private(path: Path, content: str) -> None:
 
 
 # Bounded single-NIC trials, each in a separate live session.
-EDGE_PHASES = {"rings": 3, "nat64": 7, "cgnat": 9, "filter": 12, "ipsec": 13, "bgppolicy": 26}
+EDGE_PHASES = {
+    "rings": 3,
+    "nat64": 7,
+    "cgnat": 9,
+    "filter": 12,
+    "ipsec": 13,
+    "bgppolicy": 26,
+    "transit": 17,
+}
 for label, count in EDGE_PHASES.items():
     PHASES[label] = {
         "candidate": f"{label}.set",
@@ -229,6 +237,9 @@ for label, count in EDGE_PHASES.items():
             "set policy ",
         ),
     }
+
+
+PHASES["transit"]["strict_prefixes"] += ("set interfaces tunnel ", "set protocols nhrp ")
 
 
 def ring_state(source, marker):
@@ -469,7 +480,7 @@ def main() -> int:
         and bare_eth0 in boot_defaults
         and observed.keys() == allowed.keys()
         and sum(tokens[:5] == (*bare_eth0, "address") for tokens in observed)
-        == (2 if phase in {"pbr", "mgmt", "bgppolicy"} else 1)
+        == (2 if phase in {"pbr", "mgmt", "bgppolicy", "transit"} else 1)
     )
     if populated:
         boot_defaults.remove(bare_eth0)
@@ -540,6 +551,15 @@ def main() -> int:
                 "translation_behavior_asserted": False,
                 "firewall_behavior_asserted": False,
                 "bare_ethernet_parent_replaced_by_addresses": populated,
+            }
+        )
+    if phase == "transit":
+        provenance.update(
+            {
+                "readback_scope": "Host name, dual-stack Ethernet, mGRE, NHRP hub and BGP FlowSpec families",
+                "peer_exchange_asserted": False,
+                "nhrp_registration_asserted": False,
+                "rule_installation_asserted": False,
             }
         )
     if phase == "bgppolicy":

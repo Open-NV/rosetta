@@ -13,7 +13,7 @@ from opennv_rosetta.vyos_paths import require_valid
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "lab/vyos"
-COUNTS = {"filter": 12, "nat64": 7, "cgnat": 9, "ipsec": 13, "bgppolicy": 26}
+COUNTS = {"filter": 12, "nat64": 7, "cgnat": 9, "ipsec": 13, "bgppolicy": 26, "transit": 17}
 
 
 def source(phase):
@@ -23,7 +23,8 @@ def source(phase):
 @pytest.mark.parametrize("phase", COUNTS)
 def test_fixed_edge_candidate(phase):
     text = source(phase)
-    assert text.splitlines()[1] == "set interfaces ethernet eth0 address 192.0.2.1/24"
+    address = "198.51.100.30/24" if phase == "transit" else "192.0.2.1/24"
+    assert text.splitlines()[1] == "set interfaces ethernet eth0 address " + address
     assert len(require_valid(text).commands) == COUNTS[phase]
     model = parse("vyos", text)
     assert parse("vyos", translate("vyos", model)) == model
@@ -53,7 +54,10 @@ def test_edge_phase_rejects_unexpected_configuration(tmp_path, phase, change):
     if change == "extra":
         lines.append("set interfaces ethernet eth1 address 198.51.100.1/24")
     if change == "other-phase":
-        lines.append(source("filter" if phase != "filter" else "nat64").splitlines()[-1])
+        if phase == "transit":
+            lines.append("set protocols nhrp tunnel tun110 shortcut")
+        else:
+            lines.append(source("filter" if phase != "filter" else "nat64").splitlines()[-1])
     tag = "ROSETTA_" + phase.upper()
     hw = "set interfaces ethernet eth0 hw-id '02:00:00:00:00:01'"
     raw = "\n".join(
@@ -158,6 +162,11 @@ def test_signed_image_projection_matches_pinned_input_and_model(phase):
     assert provenance["guest_resources"]["vcpus"] == 1
     assert provenance["container_limits"]["network"] == "none"
     assert provenance["raw_transcript_removed_after_sanitization"]
+    if phase == "transit":
+        assert not provenance["peer_exchange_asserted"]
+        assert not provenance["rule_installation_asserted"]
+        assert not provenance["nhrp_registration_asserted"]
+        assert parse("vyos", source(phase)) == json.loads((directory / "expected.json").read_text())
     if phase == "bgppolicy":
         assert provenance["peer_exchange_asserted"] is False
     if phase == "ipsec":

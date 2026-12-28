@@ -1,0 +1,453 @@
+{
+  "case_set_id": "eos-flowspec-v6",
+  "platform_scope": "Arista EOS documented CLI for a cEOS lab candidate",
+  "collision_markers": [
+    "flow-spec",
+    "192.0.2.64",
+    "2001:db8::65",
+    "monitoring bgp",
+    "monitoring station LAB",
+    "192.0.2.82",
+    "router isis",
+    "EOS-ISIS-LAB",
+    "monitoring station EAST",
+    "192.0.2.83"
+  ],
+  "cases": [
+    {
+      "id": "enable-routing",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Enable routing inside the isolated guest. There is no external peer.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "ip routing",
+          "mode": "global",
+          "retries": 6,
+          "retry_delay": 15
+        }
+      ],
+      "expected": [
+        "ip routing"
+      ]
+    },
+    {
+      "id": "peer-ipv4",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The neighbor has no reachable external peer. Check only the explicit remote AS, family, and activation in running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 192.0.2.64 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv4",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "neighbor 192.0.2.64 activate",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 192.0.2.64 remote-as 64513",
+        "   address-family flow-spec ipv4",
+        "      neighbor 192.0.2.64 activate"
+      ]
+    },
+    {
+      "id": "peer-ipv6",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The neighbor has no reachable external peer. Check only the explicit remote AS, family, and activation in running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "neighbor 2001:db8::65 remote-as 64513",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "address-family flow-spec ipv6",
+          "mode": "flowspec-af"
+        },
+        {
+          "command": "neighbor 2001:db8::65 activate",
+          "mode": "flowspec-af"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   neighbor 2001:db8::65 remote-as 64513",
+        "   address-family flow-spec ipv6",
+        "      neighbor 2001:db8::65 activate"
+      ]
+    },
+    {
+      "id": "port-dual-stack",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Detached routed port with no host connection. Hardware and rule behavior are outside this readback.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "no switchport",
+          "mode": "interface"
+        },
+        {
+          "command": "flow-spec ipv4 ipv6",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   no switchport",
+        "   flow-spec ipv4 ipv6"
+      ]
+    },
+    {
+      "id": "bmp-bestpaths",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Set the global BMP best-path selection with no monitoring station or reachable collector. Test only the selected setting, with no connection or export.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring bgp rib bestpaths",
+          "mode": "fabric-bgp"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring bgp rib bestpaths"
+      ]
+    },
+    {
+      "id": "bmp-station",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The documentation shows this station syntax. Check readback with no collector on an isolated network. No session or export claim.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab"
+        },
+        {
+          "command": "connection address 192.0.2.82",
+          "mode": "bmp-lab"
+        },
+        {
+          "command": "connection mode passive",
+          "mode": "bmp-lab"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection address 192.0.2.82",
+        "      connection mode passive"
+      ]
+    },
+    {
+      "id": "bmp-rib",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The documentation shows this station syntax. Check readback with no collector on an isolated network. No session or export claim.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab"
+        },
+        {
+          "command": "export-policy bgp rib bestpaths",
+          "mode": "bmp-lab"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      export-policy bgp rib bestpaths"
+      ]
+    },
+    {
+      "id": "bmp-timers",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "The documentation shows this station syntax. Check readback with no collector on an isolated network. No session or export claim.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring station LAB",
+          "mode": "bmp-lab"
+        },
+        {
+          "command": "connection keepalive 6000 1800 500",
+          "mode": "bmp-lab"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring station LAB",
+        "      connection keepalive 6000 1800 500"
+      ]
+    },
+    {
+      "id": "isis-net",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Single process on isolated cEOS with a test system ID, no adjacencies.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "net 49.0001.0000.0000.0020.00",
+          "mode": "isis"
+        }
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "   net 49.0001.0000.0000.0020.00"
+      ]
+    },
+    {
+      "id": "isis-af4",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "IPv4 process context. Empty families may be omitted from running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv4 unicast",
+          "mode": "isis-af"
+        }
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv4 unicast"
+      ]
+    },
+    {
+      "id": "isis-af6",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "IPv6 process context. Empty families may be omitted from running configuration.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "address-family ipv6 unicast",
+          "mode": "isis-af6"
+        }
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "   address-family ipv6 unicast"
+      ]
+    },
+    {
+      "id": "isis-overload",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Check startup timer syntax and persistence in running configuration. No reboot or advertisement measured.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "set-overload-bit on-startup 90",
+          "mode": "isis"
+        }
+      ],
+      "expected": [
+        "router isis EOS-ISIS-LAB",
+        "   set-overload-bit on-startup 90"
+      ]
+    },
+    {
+      "id": "isis-port",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Check whether a routed port shared with FlowSpec retains the IS-IS metric and local passive form.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "interface Ethernet1",
+          "mode": "interface"
+        },
+        {
+          "command": "isis enable EOS-ISIS-LAB",
+          "mode": "interface"
+        },
+        {
+          "command": "isis metric 45",
+          "mode": "interface"
+        },
+        {
+          "command": "isis passive",
+          "mode": "interface"
+        }
+      ],
+      "expected": [
+        "interface Ethernet1",
+        "   isis enable EOS-ISIS-LAB",
+        "   isis metric 45",
+        "   isis passive"
+      ]
+    },
+    {
+      "id": "isis-passive",
+      "source": "https://www.arista.com/en/um-eos/eos-is-is",
+      "assumption": "Trial 5 accepted passive ethernet 2 in router mode. Test whether the same command is stored as a passive interface setting. Do not enable IS-IS on that port.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router isis EOS-ISIS-LAB",
+          "mode": "isis"
+        },
+        {
+          "command": "passive ethernet 2",
+          "mode": "isis"
+        }
+      ],
+      "expected": [
+        "interface Ethernet2",
+        "   isis passive"
+      ]
+    },
+    {
+      "id": "bmp-active",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Test a second BMP station on an isolated guest without a reachable destination. This cannot demonstrate establishment or export.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring station EAST",
+          "mode": "bmp-east"
+        },
+        {
+          "command": "connection address 192.0.2.83",
+          "mode": "bmp-east"
+        },
+        {
+          "command": "connection mode active port 5000",
+          "mode": "bmp-east"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring station EAST",
+        "      connection address 192.0.2.83",
+        "      connection mode active port 5000"
+      ]
+    },
+    {
+      "id": "bmp-received",
+      "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+      "assumption": "Test a second BMP station on an isolated guest without a reachable destination. This cannot demonstrate establishment or export.",
+      "steps": [
+        {
+          "command": "configure",
+          "mode": "global"
+        },
+        {
+          "command": "router bgp 64512",
+          "mode": "fabric-bgp"
+        },
+        {
+          "command": "monitoring station EAST",
+          "mode": "bmp-east"
+        },
+        {
+          "command": "export-policy received routes additional-paths",
+          "mode": "bmp-east"
+        }
+      ],
+      "expected": [
+        "router bgp 64512",
+        "   monitoring station EAST",
+        "      export-policy received routes additional-paths"
+      ]
+    }
+  ]
+}

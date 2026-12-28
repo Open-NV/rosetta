@@ -43,7 +43,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Boot and upgrade | C | [documented 558](#source-558) | [Path](../schema/search.md#match-iosxe_sdwan-boot-and-upgrade) | — | Image variables, install/boot modes, rollback, ISSU, warm restart |
 | Configuration transactions | C | [documented 132](#source-132) | [Path](../schema/search.md#match-iosxe_sdwan-configuration-transactions) | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L417) | Archive, checkpoint, rollback, commit confirmed and persistence |
 | Event automation | C | [documented 128](#source-128) | — | [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L399) | Applet, scheduler, event trigger, on-box script and restricted runtime |
-| Zero-touch provisioning | C | [documented 559](#source-559) · [caveat 584](#source-584) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
+| Zero-touch provisioning | C | [documented 559](#source-559) · [caveat 584](#source-584) · [documented 743](#source-743) | — | — | DHCP options, identity, bootstrap, template assignment, image drift |
 | Licensing | C | [documented 196](#source-196) | [Path](../schema/search.md#match-iosxe_sdwan-licensing) | [Inspect 1](../../fixtures/research/iosxe_sdwan.json#L766) · [Plan 1](../../fixtures/hardware/iosxe_sdwan.json#L408) | Entitlements, evaluation tags, feature gates and offline registration |
 
 ## API
@@ -84,7 +84,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [documented 144](#source-144) | [Path](../schema/search.md#match-iosxe_sdwan-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L93) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | [documented 610](#source-610) · [caveat 611](#source-611) | [Path](../schema/search.md#match-iosxe_sdwan-poe) | [Plan 3](../../fixtures/hardware/iosxe_sdwan.json#L624) | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | [documented 650](#source-650) | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | [documented 650](#source-650) · [documented 743](#source-743) | [Path](../schema/search.md#match-iosxe_sdwan-chassis-and-stacking) | — | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | ? | — | [Path](../schema/search.md#match-iosxe_sdwan-link-detection) | — | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | C | — | [Path](../schema/search.md#match-iosxe_sdwan-loopback) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L640) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | C | [documented 437](#source-437) | [Path](../schema/search.md#match-iosxe_sdwan-ethernet-wan) | [Strict 1](../../fixtures/research/iosxe_sdwan.json#L962) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -1147,3 +1147,9 @@ BGP MPLS service-side VPNs and IPv4 eBGP route targets with a global VRF MPLS in
 **documented** · [Managed IOS XE 17.7.1a NAT66](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-NAT-commands.html)
 
 DIA source-prefix translation on eligible WAN links. Scope is the Cisco NAT66 feature. No general NPTv6 interoperability claim.
+
+### Source 743
+
+**documented** · [Catalyst SD-WAN privileged EXEC diagnostics](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+
+Onboarding certificate validity, local control properties and chassis inventory can be inspected separately. No Manager claim, template attachment, hardware stacking or failover is established by those commands.

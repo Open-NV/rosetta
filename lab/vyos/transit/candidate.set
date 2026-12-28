@@ -1,0 +1,17 @@
+set system host-name rosetta-vyos-transit
+set interfaces ethernet eth0 address 198.51.100.30/24
+set interfaces ethernet eth0 address 2001:db8:1::30/64
+set interfaces tunnel tun110 address 10.60.0.1/32
+set interfaces tunnel tun110 enable-multicast
+set interfaces tunnel tun110 encapsulation gre
+set interfaces tunnel tun110 source-interface eth0
+set protocols nhrp tunnel tun110 network-id 110
+set protocols nhrp tunnel tun110 multicast dynamic
+set protocols nhrp tunnel tun110 holdtime 300
+set protocols nhrp tunnel tun110 redirect
+set protocols bgp system-as 64532
+set protocols bgp parameters router-id 198.51.100.30
+set protocols bgp neighbor 198.51.100.31 remote-as 64533
+set protocols bgp neighbor 198.51.100.31 address-family ipv4-flowspec
+set protocols bgp neighbor 2001:db8:1::31 remote-as 64534
+set protocols bgp neighbor 2001:db8:1::31 address-family ipv6-flowspec

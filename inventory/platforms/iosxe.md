@@ -4,7 +4,7 @@
 
 Lab target — [Catalyst 8000V](https://developer.cisco.com/docs/modeling-labs/cat-8000v/) for routing. Check Catalyst hardware for switching.
 
-Of 208 feature families, **167** have primary examples, **130** have strict offline cases and **16** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **167** have primary examples, **132** have strict offline cases and **16** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -185,7 +185,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Route reflection | V | — | [Path](../schema/search.md#match-iosxe-route-reflection) | [Strict 3](../../fixtures/research/iosxe.json#L745) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | P | [local-incomplete 603](#source-603) · [local-incomplete 613](#source-613) · [local-mismatch 618](#source-618) · [local-readback 619](#source-619) | [Path](../schema/search.md#match-iosxe-rpki) | [Vector 1](../../fixtures/typed/iosxe.json#L3490) · [Strict 3](../../fixtures/research/iosxe.json#L752) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-iosxe-bgp-monitoring) | [Strict 2](../../fixtures/research/iosxe.json#L1214) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Inspect 1](../../fixtures/research/iosxe.json#L759) | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | — | [Path](../schema/search.md#match-iosxe-flowspec) | [Strict 2](../../fixtures/research/iosxe.json#L759) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | — | — | [Strict 6](../../fixtures/research/iosxe.json#L1144) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -218,7 +218,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | GRE and IP tunnels | V | — | [Path](../schema/search.md#match-iosxe-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/iosxe.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
-| DMVPN and NHRP | V | — | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Inspect 1](../../fixtures/research/iosxe.json#L871) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
+| DMVPN and NHRP | V | — | [Path](../schema/search.md#match-iosxe-dmvpn-and-nhrp) | [Strict 3](../../fixtures/research/iosxe.json#L2166) · [Inspect 1](../../fixtures/research/iosxe.json#L871) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | P | — | [Path](../schema/search.md#match-iosxe-vxlan) | [Strict 2](../../fixtures/research/iosxe.json#L878) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | P | [local-incomplete 566](#source-566) · [local-incomplete 592](#source-592) | [Path](../schema/search.md#match-iosxe-evpn) | [Vector 5](../../fixtures/typed/iosxe.json#L3258) · [Strict 2](../../fixtures/research/iosxe.json#L885) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | [Path](../schema/search.md#match-iosxe-evpn-multihoming) | [Strict 3](../../fixtures/research/iosxe.json#L1151) | ESI, DF election, aliasing, mass withdrawal and split horizon |

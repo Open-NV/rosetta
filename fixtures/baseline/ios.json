@@ -2087,11 +2087,190 @@
       }
     }
   },
+  "ios-dmvpn-mgre-hub-ethernet": {
+    "native_sha256": "d83b2f8ec1c0b5d73ff5b9f9c62042806de11977bf955def94a06f0ad39192a2",
+    "statements": 10,
+    "syntax_sha256": "635ddea622fae9da8ecbc29c3ef237b97cd2f2caa8854802f8c08375b34f6424",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.1/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet0/1"
+              },
+              "name": "Ethernet0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.40.0.1/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "map-multicast-dynamic": true,
+                    "network-id": 110,
+                    "redirect": true
+                  },
+                  "profile": "ios",
+                  "source-interface": "Ethernet0/1"
+                },
+                "name": "Tunnel110"
+              },
+              "name": "Tunnel110"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dmvpn-mgre-spoke": {
+    "native_sha256": "d89f98b3824bbd9c348f8e3da5d7a131e0547da49e4d5883fdcbceb24f18052b",
+    "statements": 12,
+    "syntax_sha256": "150113431f41a53b0596ab17c64ab0027abc2a6ff14c2a4e2c40f86846e06da3",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.2/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet0/0"
+              },
+              "name": "GigabitEthernet0/0"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.2/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.10.0.2/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "map-multicast-dynamic": true,
+                    "network-id": 100,
+                    "nhs": [
+                      {
+                        "protocol-address": "10.10.0.1"
+                      }
+                    ]
+                  },
+                  "profile": "ios",
+                  "source-interface": "Loopback0"
+                },
+                "name": "Tunnel100"
+              },
+              "name": "Tunnel100"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ios-dmvpn-mgre-spoke-static-hub": {
+    "native_sha256": "0755bf12fc134471dbc13d687ae510235e5e8f6d0df604e6e9df3d78523bfd2a",
+    "statements": 13,
+    "syntax_sha256": "e5991275218ee884ca27e605631b06aa747be807e54fd4c8975cd3a3270281b1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.22/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet0/1"
+              },
+              "name": "Ethernet0/1"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.41.0.2/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "multicast-map": [
+                      "198.51.100.1"
+                    ],
+                    "network-id": 111,
+                    "nhs": [
+                      {
+                        "multicast": true,
+                        "nbma-address": "198.51.100.1",
+                        "protocol-address": "10.41.0.1"
+                      }
+                    ],
+                    "shortcut": true,
+                    "static-map": [
+                      {
+                        "nbma-address": "198.51.100.1",
+                        "protocol-address": "10.41.0.1"
+                      }
+                    ]
+                  },
+                  "profile": "ios",
+                  "source-interface": "Ethernet0/1"
+                },
+                "name": "Tunnel111"
+              },
+              "name": "Tunnel111"
+            }
+          ]
+        }
+      }
+    }
+  },
   "ios-dmvpn-nhrp-mgre-base": {
     "native_sha256": "759ae662c48f24dfa348cd895eeeb40c95481c1af4b3cdd260ea91c43c000b87",
     "statements": 5,
     "syntax_sha256": "cb4cf366eeca4ededd2e5aa1426bae819c1fe5ffb5ed3582e807fe8f7c9c30f2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "192.0.2.10/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "network-id": 100
+                  },
+                  "profile": "ios",
+                  "source-interface": "GigabitEthernet0/0"
+                },
+                "name": "Tunnel100"
+              },
+              "name": "Tunnel100"
+            }
+          ]
+        }
+      }
+    }
   },
   "ios-dns-proxy-cache-forwarder": {
     "native_sha256": "56f670e01805b915ea5af048e4ab61150f42810a05dbe525513d36c80eaf03e8",

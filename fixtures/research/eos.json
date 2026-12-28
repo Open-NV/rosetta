@@ -1825,5 +1825,82 @@
     "source": "https://www.arista.com/en/um-eos/eos-vrrp-and-varp",
     "assumption": "Single gateway with explicit administrative disable.",
     "native": "ip routing\ninterface Ethernet1\n   no switchport\n   ip address 192.0.2.101/29\n   vrrp 42 priority-level 120\n   vrrp 42 ipv4 192.0.2.100\n   vrrp 42 disabled\ninterface Ethernet2\n   no switchport\n   ip address 198.51.100.1/30\n"
+  },
+  {
+    "id": "eos-isis-passive-metric",
+    "feature": "routing-isis",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS documents wide interface metrics and passive Ethernet interfaces. Interface addressing and target release support must be checked separately.",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0003.00\n is-type level-1-2\n address-family ipv4 unicast\n address-family ipv6 unicast\ninterface Ethernet5\n isis enable CORE\n isis metric 35\n isis passive\n"
+  },
+  {
+    "id": "eos-isis-router-passive",
+    "feature": "routing-isis",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "EOS router-level passive Ethernet syntax is represented at process level. No enabled interface is inferred.",
+    "native": "router isis CORE\n net 49.0001.0000.0000.0004.00\n address-family ipv4 unicast\n address-family ipv6 unicast\n passive ethernet 7\n"
+  },
+  {
+    "id": "eos-isis-overload-dual-stack",
+    "feature": "routing-isis",
+    "source": "https://www.arista.com/en/um-eos/eos-is-is",
+    "assumption": "Complete EOS process with multiple NETs sharing a system ID, including compact and dotted encodings, both unicast families, documented Ethernet passive/metric forms, and timed overload-bit behavior.",
+    "native": "router isis EDGE\n net 49.0001.0000.0000.0020.00\n net 49000200000000002000\n is-type level-1-2\n address-family ipv4 unicast\n address-family ipv6 unicast\n set-overload-bit on-startup 90\ninterface ethernet 5/6\n isis enable EDGE\n isis metric 45\n isis passive\n"
+  },
+  {
+    "id": "eos-flowspec-af-typed",
+    "feature": "flowspec",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Requires the multi-agent routing model and compatible hardware for enforcement. The peer address is a placeholder. No match or action is defined.",
+    "native": "router bgp 64512\n   neighbor 192.0.2.64 remote-as 64513\n   address-family flow-spec ipv4\n      neighbor 192.0.2.64 activate\n"
+  },
+  {
+    "id": "eos-bmp-active-vrf",
+    "feature": "bmp-active-station",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "On EOS 4.37.1F, the station is reachable in VRF MGMT and listens on the configured TCP port.",
+    "native": "router bgp 64512\n   monitoring station S1\n      connection mode active port 5000\n      connection address 192.0.2.10 vrf MGMT\n"
+  },
+  {
+    "id": "eos-bmp-passive-address",
+    "feature": "bmp-passive-station",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "On EOS 4.37.1F, the configured address identifies the source address used by the collector that initiates TCP.",
+    "native": "router bgp 64512\n   monitoring station COLLECTOR_2\n      connection mode passive\n      connection address 2001:db8::10\n"
+  },
+  {
+    "id": "eos-bmp-station-keepalive",
+    "feature": "bmp-tcp-keepalive",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "On EOS 4.37.1F, values are the idle time, probe interval, and probe count described by the EOS command.",
+    "native": "router bgp 64512\n   monitoring station PROBE\n      connection address 198.51.100.20\n      connection keepalive 600 60 8\n"
+  },
+  {
+    "id": "eos-bmp-local-rib-and-addpath",
+    "feature": "bmp-rib-and-additional-paths",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "On EOS 4.37.1F, BGP router ID and peer-side Add-Path capability are configured elsewhere when required.",
+    "native": "router bgp 64512\n   router-id 192.0.2.1\n   monitoring bgp rib bestpaths\n   monitoring station RIB1\n      connection address 203.0.113.20\n      export-policy received routes additional-paths\n"
+  },
+  {
+    "id": "eos-bmp-station-bestpath-override",
+    "feature": "bmp-station-bestpath-export",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "On EOS 4.37.1F, the global and per-station best-path export commands are independently represented.",
+    "native": "router bgp 64512\n   monitoring bgp rib bestpaths\n   monitoring station RIB2\n      connection address 203.0.113.21\n      export-policy bgp rib bestpaths\n"
+  },
+  {
+    "id": "eos-flowspec-mixed-family",
+    "feature": "flowspec",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Both neighbor families and a routed port use the cEOS lab addresses. Forwarding and hardware prerequisites are separate checks.",
+    "native": "interface Ethernet1\n   no switchport\n   flow-spec ipv4 ipv6\nrouter bgp 64512\n   neighbor 192.0.2.64 remote-as 64513\n   neighbor 2001:db8::65 remote-as 64513\n   address-family flow-spec ipv4\n      neighbor 192.0.2.64 activate\n   address-family flow-spec ipv6\n      neighbor 2001:db8::65 activate\n"
+  },
+  {
+    "id": "eos-bmp-lab-passive-keepalive",
+    "feature": "bmp-station",
+    "source": "https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp",
+    "assumption": "Passive station with explicit keepalive and a per-station best-path policy. Session establishment and collection require a real endpoint.",
+    "native": "router bgp 64512\n   monitoring bgp rib bestpaths\n   monitoring station LAB\n      connection address 192.0.2.82\n      connection mode passive\n      connection keepalive 6000 1800 500\n      export-policy bgp rib bestpaths\n"
   }
 ]

@@ -1783,5 +1783,26 @@
     "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf",
     "assumption": "MST instance priority uses supported bridge priority increments.",
     "native": "spanning-tree mst 1 priority 4096\n"
+  },
+  {
+    "id": "ios-dmvpn-mgre-spoke",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "Classic IOS interface-scoped IPv4 DMVPN spoke fragment. Loopback0 must exist with reachable underlay addressing. Hub and routing protocol are not configured. NHRP authentication, IPsec, routing, and release-specific defaults are omitted.",
+    "native": "interface GigabitEthernet0/0\n ip address 198.51.100.2 255.255.255.0\n no shutdown\ninterface Loopback0\n ip address 192.0.2.2 255.255.255.255\ninterface Tunnel100\n ip address 10.10.0.2 255.255.255.0\n tunnel source Loopback0\n tunnel mode gre multipoint\n ip nhrp network-id 100\n ip nhrp map multicast dynamic\n ip nhrp nhs 10.10.0.1\n"
+  },
+  {
+    "id": "ios-dmvpn-mgre-hub-ethernet",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "DMVPN hub using Ethernet underlay. Ethernet0/1 needs an assigned and reachable NBMA address. Dynamic registrations are outside the fixture. NHRP network ID, dynamic multicast mapping and redirect are represented explicitly. Authentication, routing and IPsec are omitted.",
+    "native": "interface Ethernet0/1\n ip address 198.51.100.1 255.255.255.0\n no shutdown\ninterface Tunnel110\n ip address 10.40.0.1 255.255.255.0\n tunnel source Ethernet0/1\n tunnel mode gre multipoint\n ip nhrp network-id 110\n ip nhrp map multicast dynamic\n ip nhrp redirect\n"
+  },
+  {
+    "id": "ios-dmvpn-mgre-spoke-static-hub",
+    "feature": "dmvpn-and-nhrp",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html",
+    "assumption": "DMVPN spoke using an Ethernet underlay and a statically mapped hub. Ethernet0/1 must reach the hub NBMA address. Holdtime and shortcut behavior are release and topology dependent. Authentication, routing and IPsec are omitted.",
+    "native": "interface Ethernet0/1\n ip address 198.51.100.22 255.255.255.0\n no shutdown\ninterface Tunnel111\n ip address 10.41.0.2 255.255.255.0\n tunnel source Ethernet0/1\n tunnel mode gre multipoint\n ip nhrp network-id 111\n ip nhrp map 10.41.0.1 198.51.100.1\n ip nhrp map multicast 198.51.100.1\n ip nhrp nhs 10.41.0.1 nbma 198.51.100.1 multicast\n ip nhrp holdtime 300\n ip nhrp shortcut\n"
   }
 ]

@@ -319,6 +319,9 @@ CASES: list[dict[str, Any]] = [
 ]
 
 MODES = {
+    "bmp-east": r"\(config-router-bgp-monitoring-station-EAST\)#",
+    "isis-af6": r"\(config-router-isis-af(?:-ipv6(?:-unicast)?)?\)#",
+    "bmp-lab": r"\(config-router-bgp-monitoring-station-LAB\)#",
     "exec": r"#",
     "pbr-4-acl": r"\(config-acl-PBRA4\)#",
     "pbr-6-acl": r"\(config-ipv6-acl-PBRA6\)#",
@@ -337,6 +340,7 @@ MODES = {
     "dhcp-ipv4": r"\(config-dhcp-subnet-ipv4(?:-range)?\)#",
     "dhcp-ipv6": r"\(config-dhcp-subnet-ipv6(?:-range)?\)#",
     "rpki-cache": r"\(config-(?:router-bgp-)?rpki(?:-cache)?(?:-LAB-RTR)?\)#",
+    "flowspec-af": r"\(config-router-bgp-af(?:-flow-spec(?:-ipv[46])?)?\)#",
     "fabric-bgp": r"\(config-router-bgp\)#",
     "fabric-af": r"\(config-router-bgp-af\)#",
     "fabric-mac": r"\(config-macvrf-120\)#",
@@ -559,6 +563,18 @@ def get_case_set(case_set_id: str) -> tuple[str, list[dict[str, Any]], tuple[str
         manifest_path = SWITCH_CASE_SET_PATH.with_name("pvlan-v1.json")
     elif case_set_id == "eos-servers-v1":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("servers-v1.json")
+    elif case_set_id == "eos-flowspec-v6":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v6.json")
+    elif case_set_id == "eos-flowspec-v5":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v5.json")
+    elif case_set_id == "eos-flowspec-v4":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v4.json")
+    elif case_set_id == "eos-flowspec-v3":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v3.json")
+    elif case_set_id == "eos-flowspec-v2":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v2.json")
+    elif case_set_id == "eos-flowspec-v1":
+        manifest_path = SWITCH_CASE_SET_PATH.with_name("flowspec-v1.json")
     elif case_set_id == "eos-queues-v3":
         manifest_path = SWITCH_CASE_SET_PATH.with_name("queues-v3.json")
     elif case_set_id == "eos-queues-v2":
@@ -994,6 +1010,12 @@ def run_campaign(
             "eos-dhcpv6-server-v1",
             "eos-segment-v1",
             "eos-segment-v2",
+            "eos-flowspec-v6",
+            "eos-flowspec-v5",
+            "eos-flowspec-v4",
+            "eos-flowspec-v3",
+            "eos-flowspec-v2",
+            "eos-flowspec-v1",
             "eos-queues-v3",
             "eos-queues-v2",
             "eos-queues-v1",

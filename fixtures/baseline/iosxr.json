@@ -925,7 +925,38 @@
     "native_sha256": "38c776464f7428b6d340ba0c8a2ad5af45f8ddf294aaaa5cfb148682d5fa21ea",
     "statements": 5,
     "syntax_sha256": "f3494b91cf73ea04b2c987d96c1c9ed351e78398ffd1c838b89abb785cc6947f",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.20"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.20",
+                "config": {
+                  "remote-as": 64513
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-bgp-graceful-restart-neighbor": {
     "native_sha256": "48a9c2a072acecd8be1ba25a903f5dd8df495258d0f2cbf6d9c932d4e9b0181d",
@@ -3548,6 +3579,53 @@
     "statements": 1,
     "syntax_sha256": "11e57019926bb49522f187cbf2d3e9934e2d6a37cd3935b3d28a62e02a57843d",
     "typed": null
+  },
+  "iosxr-flowspec-af-typed": {
+    "native_sha256": "b8736e85343798c87895d47e8ba11187154032f63e4f69391faffbe4d44bf8c6",
+    "statements": 8,
+    "syntax_sha256": "906d2d8c59f22b608b05305c870bc07dc4a60b2c3b1bc476edc6ba0859f250e2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.54"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.55"
+            }
+          ],
+          "profile": "iosxr"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64525
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.54",
+                "config": {
+                  "remote-as": 64526
+                }
+              },
+              {
+                "address": "192.0.2.55",
+                "config": {
+                  "remote-as": 64527
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxr-gnmi-grpc-agent": {
     "native_sha256": "15df2b2fbcb706c2631a5d571c7b2a5b9429a0b082285b5dea102c479b2ec814",

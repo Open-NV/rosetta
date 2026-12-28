@@ -15,14 +15,14 @@ if [ "${1:-basic}" = extra ]; then
     exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-extra.exp "$iso" /scratch
 fi
 case "${1:-basic}" in
-    vrrp|rip|vxlan|macsec|macsec-recovery|qos|qinq|forwarding|nat44|gre|failover|dns-probe|dhcp-lease)
+    ethernet-tunnels|vrrp|rip|vxlan|macsec|macsec-recovery|qos|qinq|forwarding|nat44|gre|failover|dns-probe|dhcp-lease)
         probe=/scratch/probe.py
         # Supply only the probe to the guest. Pad the raw read-only disk to a block boundary.
         n=$(stat -c %s "$probe")
         sum=$(sha256sum "$probe" | cut -d ' ' -f 1)
         dd if="$probe" of=/tmp/probe.disk bs=512 conv=sync status=none
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/macsec/run.exp "$iso" /scratch /tmp/probe.disk "$n" "$sum" "$1" ;;
-    rings|policy|ospfv3|bgpcontrols|segment|igp|multicast|discovery|wan|links|bond|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
+    transit|rings|policy|ospfv3|bgpcontrols|segment|igp|multicast|discovery|wan|links|bond|access|pbr|fabric|edge-services|mgmt|nat64|cgnat|filter|ipsec|bgppolicy)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;
     dhcp-rpki)
         exec timeout --signal=TERM --kill-after=20s 22m expect -f /lab/run-vyos-config.exp "$iso" /scratch "$1" ;;

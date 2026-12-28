@@ -4,7 +4,7 @@
 
 Lab target — [Signed rolling ISO](https://vyos.io/vyos-rolling-release) in an isolated VM.
 
-Of 208 feature families, **141** have primary examples, **119** have strict offline cases and **76** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **141** have primary examples, **122** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -185,7 +185,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Route reflection | V | [local-readback 369](#source-369) | [Path](../schema/search.md#match-vyos-route-reflection) | [Strict 3](../../fixtures/research/vyos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | [local-readback 574](#source-574) · [local-readback 582](#source-582) | [Path](../schema/search.md#match-vyos-rpki) | [Vector 1](../../fixtures/typed/vyos.json#L1985) · [Strict 3](../../fixtures/research/vyos.json#L444) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
 | BGP monitoring | V | — | [Path](../schema/search.md#match-vyos-bgp-monitoring) | [Strict 6](../../fixtures/research/vyos.json#L451) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | [documented 219](#source-219) | — | [Inspect 1](../../fixtures/research/vyos.json#L1067) | Match components, address families, validation, actions and TCAM distribution |
+| FlowSpec | P | [documented 219](#source-219) · [local-commit 738](#source-738) · [local-readback 739](#source-739) | — | [Strict 2](../../fixtures/research/vyos.json#L1067) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | P | [documented 219](#source-219) | — | [Strict 5](../../fixtures/research/vyos.json#L1074) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -218,14 +218,14 @@ Example links open the first case in each group. Vector includes independent exp
 | Feature | Plan | Image or platform evidence | Schema lookup | Examples | Variations to investigate |
 |---|---|---|---|---|---|
 | GRE and IP tunnels | V | [local-readback 385](#source-385) · [local-software-forwarding 386](#source-386) | [Path](../schema/search.md#match-vyos-gre-and-ip-tunnels) | [Strict 1](../../fixtures/research/vyos.json#L864) | Source/destination, key, keepalives, DF, tunnel VRF, IPv6 and PMTUD |
-| DMVPN and NHRP | P | — | [Path](../schema/search.md#match-vyos-dmvpn-and-nhrp) | [Inspect 2](../../fixtures/research/vyos.json#L1081) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
+| DMVPN and NHRP | P | [local-commit 738](#source-738) · [local-readback 739](#source-739) | [Path](../schema/search.md#match-vyos-dmvpn-and-nhrp) | [Strict 5](../../fixtures/research/vyos.json#L1081) | Hub/spoke, NHS, redirect, shortcut, multicast mapping and tunnel protection |
 | VXLAN | V | [local-readback 552](#source-552) · [local-readback 563](#source-563) · [local-software-forwarding 564](#source-564) | [Path](../schema/search.md#match-vyos-vxlan) | [Vector 2](../../fixtures/typed/vyos.json#L1825) · [Strict 4](../../fixtures/research/vyos.json#L129) | VTEP/NVE, source loopback, UDP port, VLAN/VNI, VRF/VNI, replication and flood lists |
 | EVPN | V | [documented 219](#source-219) · [local-readback 552](#source-552) | [Path](../schema/search.md#match-vyos-evpn) | [Vector 2](../../fixtures/typed/vyos.json#L1849) · [Strict 4](../../fixtures/research/vyos.json#L472) | Type 2/3/5, route targets, MAC mobility, symmetric/asymmetric IRB and suppression |
 | EVPN multihoming | P | — | — | [Strict 2](../../fixtures/research/vyos.json#L1172) | ESI, DF election, aliasing, mass withdrawal and split horizon |
 | DC interconnect | ? | — | — | — | Multisite, border gateway, split horizon, VNI translation and storm control |
 | LISP and fabric access | - | — | — | — | EID, RLOC, map resolver/server, instance IDs and policy groups |
 | OTV | - | — | — | — | Join interface, internal VLAN, adjacency server and AED election |
-| GENEVE and GRETAP | V | — | [Path](../schema/search.md#match-vyos-geneve-and-gretap) | [Inspect 1](../../fixtures/research/vyos.json#L857) | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
+| GENEVE and GRETAP | V | [local-commit 735](#source-735) · [local-readback 736](#source-736) · [local-software-forwarding 737](#source-737) | [Path](../schema/search.md#match-vyos-geneve-and-gretap) | [Strict 17](../../fixtures/research/vyos.json#L857) | Encapsulation, bridge membership, UDP, learning, MTU and mappings |
 
 ## Security
 
@@ -854,3 +854,33 @@ Kernel VIP ownership on eth0 was present, absent, then present in three consecut
 **local-software-forwarding** · [VyOS rolling 2026.12.24-0014 VRRP trial 2](../../fixtures/captures/vyos/vrrp/trial-2.json)
 
 Three routed echo replies through the virtual gateway, zero while disabled and three after restoration. Direct controls all passed. Two internal QEMU Ethernet hubs.
+
+### Source 735
+
+**local-commit** · [VyOS rolling 2026.12.24-0014 Ethernet tunnels trial 1](../../fixtures/captures/vyos/ethernet_tunnels/trial-1.json)
+
+The isolated guest committed eleven statements for Ethernet, Geneve on UDP 6082 and IPv4 GRETAP on the same underlay.
+
+### Source 736
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 Ethernet tunnels trial 1](../../fixtures/captures/vyos/ethernet_tunnels/running-readback.set)
+
+All eleven statements matched. No defaults beyond the fixed boot ports were assumed. No persistence check.
+
+### Source 737
+
+**local-software-forwarding** · [VyOS rolling 2026.12.24-0014 Ethernet tunnels trial 1](../../fixtures/captures/vyos/ethernet_tunnels/trial-1.json)
+
+Three 1400-byte IPv4 replies each direction over both tunnels. Wrong VNI blocked Geneve only. Correct VNI restored delivery. The peer is Linux in the same guest.
+
+### Source 738
+
+**local-commit** · [VyOS rolling 2026.12.24-0014 transit trial 1](../../fixtures/captures/vyos/transit/provenance.json)
+
+One commit combined dual-stack Ethernet, a GRE tunnel with dynamic multicast mapping, NHRP holdtime and redirect, and two BGP FlowSpec neighbors.
+
+### Source 739
+
+**local-readback** · [VyOS rolling 2026.12.24-0014 transit trial 1](../../fixtures/captures/vyos/transit/running-readback.set)
+
+All seventeen statements matched on the running guest. No NHRP registration, encryption, BGP adjacency, rule exchange or enforcement was tested.

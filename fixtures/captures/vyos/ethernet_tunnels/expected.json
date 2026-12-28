@@ -1,0 +1,48 @@
+{
+  "opennv-rosetta:device": {
+    "interfaces": {
+      "interface": [
+        {
+          "name": "eth0",
+          "config": {
+            "name": "eth0",
+            "address": [
+              "192.0.2.1/30"
+            ]
+          }
+        },
+        {
+          "name": "gnv120",
+          "config": {
+            "name": "gnv120",
+            "vyos-ethernet-tunnel": {
+              "encapsulation": "geneve",
+              "remote": "192.0.2.2",
+              "vni": 10120,
+              "destination-port": 6082
+            },
+            "mtu": 1400,
+            "address": [
+              "198.51.100.1/30"
+            ]
+          }
+        },
+        {
+          "name": "tun42",
+          "config": {
+            "name": "tun42",
+            "vyos-ethernet-tunnel": {
+              "encapsulation": "gretap",
+              "source-address": "192.0.2.1",
+              "remote": "192.0.2.2"
+            },
+            "mtu": 1400,
+            "address": [
+              "203.0.113.1/30"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

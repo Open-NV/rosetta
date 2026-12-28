@@ -6,14 +6,14 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 
 | Profile | Typed vectors | Research | Strict | Candidate only | Research topics |
 |---|---:|---:|---:|---:|---:|
-| ios | [179](../fixtures/typed/ios.json) | [255](../fixtures/research/ios.json) | 222 | 0 | 140 |
-| iosxe | [192](../fixtures/typed/iosxe.json) | [309](../fixtures/research/iosxe.json) | 257 | 0 | 153 |
+| ios | [179](../fixtures/typed/ios.json) | [258](../fixtures/research/ios.json) | 226 | 0 | 140 |
+| iosxe | [192](../fixtures/typed/iosxe.json) | [313](../fixtures/research/iosxe.json) | 262 | 0 | 153 |
 | iosxe_sdwan | [200](../fixtures/typed/iosxe_sdwan.json) | [189](../fixtures/research/iosxe_sdwan.json) | 168 | 0 | 89 |
-| nxos | [172](../fixtures/typed/nxos.json) | [289](../fixtures/research/nxos.json) | 245 | 0 | 141 |
-| iosxr | [135](../fixtures/typed/iosxr.json) | [331](../fixtures/research/iosxr.json) | 232 | 51 | 128 |
-| eos | [160](../fixtures/typed/eos.json) | [261](../fixtures/research/eos.json) | 223 | 0 | 144 |
+| nxos | [172](../fixtures/typed/nxos.json) | [292](../fixtures/research/nxos.json) | 248 | 0 | 142 |
+| iosxr | [135](../fixtures/typed/iosxr.json) | [332](../fixtures/research/iosxr.json) | 234 | 51 | 128 |
+| eos | [160](../fixtures/typed/eos.json) | [272](../fixtures/research/eos.json) | 236 | 0 | 151 |
 | sonic | [119](../fixtures/typed/sonic.json) | [357](../fixtures/research/sonic.json) | 350 | 0 | 170 |
-| vyos | [147](../fixtures/typed/vyos.json) | [287](../fixtures/research/vyos.json) | 249 | 0 | 146 |
+| vyos | [147](../fixtures/typed/vyos.json) | [307](../fixtures/research/vyos.json) | 273 | 0 | 160 |
 
 ## ios
 
@@ -165,7 +165,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-mpls-te-interface-advertisement | rsvp-te | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_te_path_setup/configuration/15-s/mp-te-path-setup-15-s-book.pdf) |
 | ios-l2vpn-static-ethernet-pseudowire | l2vpn | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l2_vpns/configuration/15-s/mp-l2-vpns-15-s-book/mp-vpls.pdf#page=27) |
 | ios-mvpn-default-mdt | vpn-multicast | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipmulti_mvpn/configuration/15-mt/imc-mvpn-15-mt-book/imc_cfg_mc_vpn.pdf) |
-| ios-dmvpn-nhrp-mgre-base | dmvpn-and-nhrp | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-mt/sec-conn-dmvpn-15-mt-book/sec-conn-dmvpn-dmvpn.html) |
+| ios-dmvpn-nhrp-mgre-base | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/15-mt/sec-conn-dmvpn-15-mt-book/sec-conn-dmvpn-dmvpn.html) |
 | ios-zbf-lab-zone-policy | firewall | Inspect only | [Source](https://www.cisco.com/en/US/docs/ios-xml/ios/sec_data_zbf/configuration/15-1s/sec-zone-pol-fw.html) |
 | ios-management-aaa-session-auth | aaa-method-lists | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html) |
 | ios-tacacs-command-authorization-policy | tacacs | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-s/sec-usr-aaa-15-s-book/sec-config-auth.pdf) |
@@ -274,6 +274,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | ios-dtp-fixed-trunk-suppressed | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_2_e/consolidated_guide/command_reference/b_consolidated_2960x_1522e_cr/b_consolidated_152ex_2960-X_cr_chapter_01.html) |
 | ios-mst-region-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf) |
 | ios-mst-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_4_e/configurationguide/b_1524e_consolidated_2960x_cg/b_1524e_consolidated_2960x_cg_chapter_01110.pdf) |
+| ios-dmvpn-mgre-spoke | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| ios-dmvpn-mgre-hub-ethernet | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| ios-dmvpn-mgre-spoke-static-hub | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
 
 ## iosxe
 
@@ -387,7 +390,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-bgp-prefix-limit | prefix-limits | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-bgp-route-reflector | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html) |
 | iosxe-rpki-cache | rpki | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-origin-as-0.pdf#page=5) |
-| iosxe-bgp-flowspec | flowspec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
+| iosxe-bgp-flowspec | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.html) |
 | iosxe-igmp-snooping | snooping | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/ip_multicast_routing.html) |
 | iosxe-igmp-version | igmp-and-mld | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_customizing_igmp-0.html) |
 | iosxe-pim-rp | pim | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-multicast/b-ip-multicast/m_imc_basic_cfg-0.html) |
@@ -588,6 +591,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxe-dtp-suppressed-trunk | switching-dtp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html) |
 | iosxe-mst-region-map | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html) |
 | iosxe-mst-instance-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr/layer_2_3_commands.html) |
+| iosxe-autonomous-dmvpn-mgre-spoke | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| iosxe-dmvpn-mgre-hub-ethernet | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| iosxe-dmvpn-mgre-spoke-nhs-nbma | dmvpn-and-nhrp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m_sec-conn-dmvpn-dmvpn-0.html) |
+| iosxe-flowspec-af-typed | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_bgp-flow-specification-client.html) |
 
 ## iosxe_sdwan
 
@@ -1076,6 +1083,9 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos-mst-instance-priority | switching-mstp | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-106x/m-configuring-mst.pdf) |
 | nxos-fixed-access | access-vlan | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html) |
 | nxos-fixed-trunk | trunk-vlans | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x/m_configuring_layer_2_interfaces_9x.html) |
+| nxos-isis-ipv4-interface | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-ipv6-family | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
+| nxos-isis-dual-stack-overload | routing-isis | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/105x/unicast-routing-configuration/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide/m-n9k-configuring-is-is-101x.html) |
 
 ## iosxr
 
@@ -1192,7 +1202,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-bgp-route-reflector-client | route-reflection | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/routing/25xx/configuration/guide/b-routing-cg-cisco8000-25xx.html) |
 | iosxr-qos-egress-shape-policy-map | shaping-and-scheduling | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/qos/25xx/configuration/b-qos-cg-8k-25xx.pdf#page=200) |
 | iosxr-netflow-exporter-sampler | netflow-and-ipfix | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/25xx/netflow/configuration/guide/b-netflow-cg-asr9k-25xx/configuring-netflow.html) |
-| iosxr-bgp-flowspec-af | flowspec | Inspect only | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-flowspec/c-bgp-flowspec.html) |
+| iosxr-bgp-flowspec-af | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-flowspec/c-bgp-flowspec.html) |
 | iosxr-mgmt-vrf-interface | management-vrf | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ipaddresses-and-services/configuration-guide/ip-addresses-and-services-config-cisco8000/network-stack-ipv4-and-ipv6-addressing/how-to-implement-network-stack-ipv4-and-ipv6.html) |
 | iosxr-console-vty-aaa-local | console-and-vty | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-terminal-services-commands.html) |
 | iosxr-local-user-taskgroup | local-users-and-rbac | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/security/b-system-security-cr-cisco8000/authentication-authorization-and-accounting-commands.html) |
@@ -1412,6 +1422,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | iosxr-dhcpv4-relay-multiple-helpers | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
 | iosxr-dhcpv4-relay-profile-shared-binding | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
 | iosxr-dhcpv4-relay-mixed-vrfs | dhcp-relay | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/ip-addresses/25xx/configuration/guide/b-ip-addresses-cg-8k-25xx/implementing-dhcp.pdf#page=4) |
+| iosxr-flowspec-af-typed | flowspec | Typed | [Source](https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html) |
 
 ## eos
 
@@ -1543,7 +1554,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-isis-redistribute-connected | redistribution | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
 | eos-bgp-community-list | community-sets | Typed | [Source](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=3432) |
 | eos-bgp-as-path-list | as-path-lists | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
-| eos-bgp-flowspec-family | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-flowspec-family | flowspec | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-bgp-link-state-af | link-state | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-srv6-default-vrf-local-address | srv6 | Typed | [Source](https://www.arista.com/en/um-eos/eos-segment-routing-over-ipv6-srv6) |
 | eos-ipsec-key-length-check | ipsec-and-ike | Typed | [Source](https://www.arista.com/en/um-eos/eos-data-plane-security) |
@@ -1557,7 +1568,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-private-vlan-promiscuous | private-vlan | Typed | [Source](https://www.arista.com/en/um-eos/eos-virtual-lans-vlans) |
 | eos-ospfv3-area-range | ospf-areas | Typed | [Source](https://www.arista.com/en/um-eos/eos-open-shortest-path-first-version-3) |
 | eos-pbr-ipv6-policy | policy-based-routing | Typed | [Source](https://www.arista.com/en/um-eos/eos-traffic-management) |
-| eos-bgp-flow-spec-interface-enable | flowspec | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bgp-flow-spec-interface-enable | flowspec | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 | eos-mgmt-ssh-access-list | ssh | Typed | [Source](https://www.arista.com/en/um-eos/eos-acls-and-route-maps) |
 | eos-restconf-vrf-context | restconf | Inspect only | [Source](https://www.arista.com/en/um-eos/eos-session-management-commands) |
 | eos-netconf-vrf-context | netconf | Typed | [Source](https://aristanetworks.github.io/openmgmt/configuration/netconf/) |
@@ -1678,6 +1689,17 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | eos-queue-ecn-delay-mixed-units-one-port | buffers-and-wred | Typed | [Source](https://www.arista.com/en/um-eos/eos-quality-of-service) |
 | eos-vrrp-ethernet-enabled | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
 | eos-vrrp-ethernet-disabled | fhrp-vrrp | Typed | [Source](https://www.arista.com/en/um-eos/eos-vrrp-and-varp) |
+| eos-isis-passive-metric | routing-isis | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-router-passive | routing-isis | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-isis-overload-dual-stack | routing-isis | Typed | [Source](https://www.arista.com/en/um-eos/eos-is-is) |
+| eos-flowspec-af-typed | flowspec | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-active-vrf | bmp-active-station | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-passive-address | bmp-passive-station | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-station-keepalive | bmp-tcp-keepalive | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-local-rib-and-addpath | bmp-rib-and-additional-paths | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-station-bestpath-override | bmp-station-bestpath-export | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-flowspec-mixed-family | flowspec | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
+| eos-bmp-lab-passive-keepalive | bmp-station | Typed | [Source](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp) |
 
 ## sonic
 
@@ -2167,7 +2189,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-more-isis-fast-reroute | igp-fast-reroute | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/isis.html) |
 | vyos-more-bgp-community-list | community-sets | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-more-bgp-as-path-filter | as-path-lists | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-more-geneve-basic | geneve-and-gretap | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-more-geneve-basic | geneve-and-gretap | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
 | vyos-more-gre-keyed | gre-and-ip-tunnels | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
 | vyos-more-bridge-mac-filter | mac-acls | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/bridge.html) |
 | vyos-more-control-plane-limit | control-plane-policing | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
@@ -2197,10 +2219,10 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-phase3-span-egress-mirror | span-and-erspan | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-ethernet-speed-duplex | optics-and-phy | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-phase3-eapol-certificate-references | 802-1x-and-mab | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
-| vyos-phase3-bgp-flowspec-family | flowspec | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-phase3-bgp-flowspec-family | flowspec | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
 | vyos-phase3-bgp-link-state-family | link-state | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
-| vyos-phase3-dmvpn-nhrp-hub | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
-| vyos-phase3-dmvpn-nhrp-spoke | dmvpn-and-nhrp | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
+| vyos-phase3-dmvpn-nhrp-hub | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
+| vyos-phase3-dmvpn-nhrp-spoke | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/vpn/dmvpn.html) |
 | vyos-phase3-ipv4-base-chain-acl | acl-bindings | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv4.html) |
 | vyos-phase3-ipv6-base-chain-acl | acl-bindings | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/firewall/ipv6.html) |
 | vyos-phase3-prometheus-host-counters | counters-and-thresholds | Inspect only | [Source](https://docs.vyos.io/en/rolling/configuration/service/monitoring.html) |
@@ -2332,3 +2354,23 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | vyos-ring-high-capacity | buffers-and-wred | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/ethernet.html) |
 | vyos-vrrp-ethernet-enabled | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/) |
 | vyos-vrrp-ethernet-disabled | fhrp-vrrp | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/highavailability/) |
+| vyos-dmvpn-nhrp-spoke | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html) |
+| vyos-dmvpn-mgre-hub-ethernet | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html) |
+| vyos-dmvpn-mgre-spoke-static-nhs | dmvpn-and-nhrp | Typed | [Source](https://docs.vyos.io/en/1.5/configuration/vpn/dmvpn.html) |
+| vyos-flowspec-af-typed | flowspec | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/protocols/bgp.html) |
+| vyos-geneve-ipv4-bridge | geneve-ipv4-bridge | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-ipv6-underlay-dual-stack | geneve-ipv6-underlay-dual-stack | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-vni-low-boundary | geneve-vni-boundary | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-vni-high-boundary | geneve-vni-boundary | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i) |
+| vyos-geneve-custom-port-mtu | geneve-custom-port-mtu | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-explicit-unicast-mac | geneve-mac | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/interfaces_geneve.xml.in) |
+| vyos-geneve-admin-disabled | geneve-disable | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-vrf-address | geneve-vrf | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-geneve-bridge-vrf-disable | geneve-bridge-vrf-disable | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/geneve.html) |
+| vyos-gretap-ipv4-bridge | gretap-ipv4-bridge | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-ip6gretap-ipv6-bridge | ip6gretap-ipv6-bridge | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-gretap-l2-address-and-mtu | gretap-address-mtu | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-ip6gretap-dual-stack-inner-addresses | ip6gretap-dual-stack-address | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-ip6gretap-vrf-disable | ip6gretap-vrf-disable | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-gretap-explicit-mtu-bridge | gretap-explicit-mtu-bridge | Typed | [Source](https://docs.vyos.io/en/rolling/configuration/interfaces/tunnel.html) |
+| vyos-geneve-vni-zero | geneve-vni-boundary | Typed | [Source](https://github.com/vyos/vyos-1x/blob/879ddc3b32f6bc39e50c897b29afe77f919a80dd/interface-definitions/include/vni.xml.i) |

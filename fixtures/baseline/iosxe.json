@@ -665,6 +665,61 @@
       }
     }
   },
+  "iosxe-autonomous-dmvpn-mgre-spoke": {
+    "native_sha256": "602cc74d89bed7138a628978b71dbb55025e8aed0c4a0c3e0a0486ed11fd8793",
+    "statements": 12,
+    "syntax_sha256": "33debb675be638d76a450f79cdd710c323da306375bef320b97a178e3bb4f624",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.12/24"
+                ],
+                "enabled": true,
+                "name": "GigabitEthernet1"
+              },
+              "name": "GigabitEthernet1"
+            },
+            {
+              "config": {
+                "address": [
+                  "192.0.2.12/32"
+                ],
+                "name": "Loopback0"
+              },
+              "name": "Loopback0"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.20.0.2/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "map-multicast-dynamic": true,
+                    "network-id": 200,
+                    "nhs": [
+                      {
+                        "protocol-address": "10.20.0.1"
+                      }
+                    ]
+                  },
+                  "profile": "iosxe",
+                  "source-interface": "Loopback0"
+                },
+                "name": "Tunnel100"
+              },
+              "name": "Tunnel100"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-bfd-ospf": {
     "native_sha256": "6f46db3bda25d17d7b8017cf2ffc7be0a326a3e609fd9ba31c829a1f43670013",
     "statements": 2,
@@ -772,7 +827,30 @@
     "native_sha256": "bf24494bfe2a05aff3f151398d9d1d41f79747209456fba42e5b524ce311c3d1",
     "statements": 3,
     "syntax_sha256": "223da9012afbddd4b8c9f0dd8ed4e5a31e75f9b2c8af54fd9e9a7ecbd8b16e1a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.2"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "routing": {
+          "bgp": {
+            "config": {
+              "local-as": 64512
+            }
+          }
+        }
+      }
+    }
   },
   "iosxe-bgp-inbound-update-retention": {
     "native_sha256": "e646003f58ba67a34c972014789d12feca7611e330e75e2affff7de78f003aad",
@@ -2255,6 +2333,100 @@
       }
     }
   },
+  "iosxe-dmvpn-mgre-hub-ethernet": {
+    "native_sha256": "8ed0964a69cc9c85b18eb1f64be823f0cce1b0c19b4e8ff8799429dcf852ab48",
+    "statements": 10,
+    "syntax_sha256": "2b58a4169ab71a8831eeb628d2564d11feb30384fef085b2ca0f5e3dc0fabb48",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.10/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.50.0.1/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "map-multicast-dynamic": true,
+                    "network-id": 210,
+                    "redirect": true
+                  },
+                  "profile": "iosxe",
+                  "source-interface": "Ethernet2"
+                },
+                "name": "Tunnel210"
+              },
+              "name": "Tunnel210"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-dmvpn-mgre-spoke-nhs-nbma": {
+    "native_sha256": "763b14b25df7622013dcf6b091d633e32aef78fa664dccd3991be3cfba02b0df",
+    "statements": 12,
+    "syntax_sha256": "7798753cf33b2805ae1a05cfd6d0d8be6e6491200dd0f55e7855fc390afba4c4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "address": [
+                  "198.51.100.20/24"
+                ],
+                "enabled": true,
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            },
+            {
+              "config": {
+                "address": [
+                  "10.51.0.2/24"
+                ],
+                "ip-tunnel": {
+                  "mode": "gre-ipv4-multipoint",
+                  "nhrp": {
+                    "holdtime": 300,
+                    "multicast-map": [
+                      "198.51.100.10"
+                    ],
+                    "network-id": 211,
+                    "nhs": [
+                      {
+                        "multicast": true,
+                        "nbma-address": "198.51.100.10",
+                        "protocol-address": "10.51.0.1"
+                      }
+                    ],
+                    "shortcut": true
+                  },
+                  "profile": "iosxe",
+                  "source-interface": "Ethernet2"
+                },
+                "name": "Tunnel211"
+              },
+              "name": "Tunnel211"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-dmvpn-nhrp": {
     "native_sha256": "702be1f1a2026d5bdcff1d72d62d11e74e28f25670b68e03b8c52b61f7531bbd",
     "statements": 8,
@@ -3043,6 +3215,56 @@
     "statements": 3,
     "syntax_sha256": "12817d5d7f56d6399780540b381770bfd11090249445c38619f83beba851134e",
     "typed": null
+  },
+  "iosxe-flowspec-af-typed": {
+    "native_sha256": "8a29c9dada812706c12c0d4cc0b4202b19b76bae274840ff5134a7da6f516ba7",
+    "statements": 8,
+    "syntax_sha256": "9d8b0693559f6ed0503028809162083a4ed032abb5a67ed42a131aa21288f9f1",
+    "typed": {
+      "opennv-rosetta:device": {
+        "flowspec": {
+          "address-family": [
+            {
+              "family": "ipv4",
+              "neighbor": "global"
+            },
+            {
+              "family": "ipv4",
+              "neighbor": "192.0.2.53"
+            }
+          ],
+          "profile": "iosxe"
+        },
+        "routing": {
+          "bgp": {
+            "afi-safi": [
+              {
+                "name": "ipv4-unicast",
+                "peer": [
+                  {
+                    "address": "192.0.2.53",
+                    "config": {
+                      "activate": true
+                    }
+                  }
+                ]
+              }
+            ],
+            "config": {
+              "local-as": 64523
+            },
+            "neighbor": [
+              {
+                "address": "192.0.2.53",
+                "config": {
+                  "remote-as": 64524
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "iosxe-glbp-host-dependent": {
     "native_sha256": "497e71b8e0c24bfe16994147eb8cf6882902259dd47b68736e6302e452a8514f",

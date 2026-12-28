@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass, field
+from ipaddress import ip_address
 
 from .model import ConfigError, ip
 from .policy import decimal, store
@@ -25,9 +26,55 @@ class Projection:
     def target(self, name):
         return self.targets.setdefault(name, {"name": name})
 
+    def eos(self, line, parents):
+        if not parents or not re.fullmatch(r"router bgp [0-9]+", parents[0]):
+            return False
+        station = r"monitoring station ([a-zA-Z][a-zA-Z0-9_-]{0,31})"
+        if len(parents) == 1:
+            if line == "monitoring bgp rib bestpaths":
+                store(self.settings, "eos-export-bestpaths", True)
+                return True
+            if m := re.fullmatch(station, line):
+                store(self.targets, m[1], {"name": m[1]})
+                return True
+            return False
+        if len(parents) != 2 or not (m := re.fullmatch(station, parents[1])):
+            return False
+        row = self.targets.get(m[1])
+        if row is None:
+            raise ConfigError("Expected a BMP station parent")
+        if host := re.fullmatch(r"connection address (\S+)(?: vrf ([A-Za-z0-9_-]+))?", line):
+            store(row, "address", ip(host[1]))
+            if host[2]:
+                store(row, "eos-vrf", host[2])
+        elif active := re.fullmatch(r"connection mode active port ([0-9]+)", line):
+            store(row, "eos-mode", "active")
+            store(row, "port", decimal(active[1], 65535))
+        elif line == "connection mode passive":
+            store(row, "eos-mode", "passive")
+        elif keep := re.fullmatch(r"connection keepalive ([0-9]+) ([0-9]+) ([0-9]+)", line):
+            store(
+                row,
+                "eos-keepalive",
+                {
+                    "idle": decimal(keep[1], 86400),
+                    "interval": decimal(keep[2], 3600),
+                    "probes": decimal(keep[3], 65535),
+                },
+            )
+        elif line == "export-policy bgp rib bestpaths":
+            store(row, "eos-bestpaths", True)
+        elif line == "export-policy received routes additional-paths":
+            store(row, "eos-additional-paths", True)
+        else:
+            raise ConfigError("Unsupported BMP station setting")
+        return True
+
     def cli(self, platform, stmt):
         line = stmt.command
         parents = stmt.parents
+        if platform == "eos":
+            return self.eos(line, parents)
         if (
             platform == "iosxr"
             and not parents
@@ -145,6 +192,43 @@ def validate(routing):
         if not keys or keys - set(TABLES.values()):
             raise ConfigError("Expected a SONiC BMP table selection")
         return
+    if platform == "eos":
+        if (
+            not routing.get("bgp", {}).get("config", {}).get("local-as")
+            or not keys
+            or keys - {"bmp-target", "eos-export-bestpaths"}
+            or settings.get("eos-export-bestpaths", True) is not True
+        ):
+            raise ConfigError("Expected explicit EOS BGP monitoring under a BGP process")
+        for row in settings.get("bmp-target", []):
+            if (
+                set(row)
+                - {
+                    "name",
+                    "address",
+                    "eos-mode",
+                    "port",
+                    "eos-vrf",
+                    "eos-keepalive",
+                    "eos-bestpaths",
+                    "eos-additional-paths",
+                }
+                or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,31}", row["name"])
+                or not re.fullmatch(r"[a-zA-Z0-9_-]+", row.get("eos-vrf", "default"))
+                or (row.get("eos-mode") == "active") != ("port" in row)
+                or row.get("eos-bestpaths", True) is not True
+                or row.get("eos-additional-paths", True) is not True
+            ):
+                raise ConfigError("Unexpected EOS BMP mode or target option")
+            host = ip_address(ip(row["address"]))
+            if (
+                str(host) != row["address"]
+                or host.is_unspecified
+                or host.is_multicast
+                or str(host) == "255.255.255.255"
+            ):
+                raise ConfigError("Expected a unicast EOS BMP endpoint")
+        return
     allowed = {"bmp-target"}
     bgp = routing.get("bgp", {})
     if platform in {"iosxe", "nxos"}:
@@ -191,6 +275,26 @@ def validate(routing):
 
 def render(settings):
     platform = settings["profile"]
+    if platform == "eos":
+        lines = []
+        if settings.get("eos-export-bestpaths"):
+            lines.append("   monitoring bgp rib bestpaths")
+        for row in settings.get("bmp-target", []):
+            lines.append(f"   monitoring station {row['name']}")
+            suffix = f" vrf {row['eos-vrf']}" if "eos-vrf" in row else ""
+            lines.append(f"      connection address {row['address']}{suffix}")
+            if mode := row.get("eos-mode"):
+                port = f" port {row['port']}" if mode == "active" else ""
+                lines.append(f"      connection mode {mode}{port}")
+            if k := row.get("eos-keepalive"):
+                lines.append(
+                    f"      connection keepalive {k['idle']} {k['interval']} {k['probes']}"
+                )
+            if row.get("eos-bestpaths"):
+                lines.append("      export-policy bgp rib bestpaths")
+            if row.get("eos-additional-paths"):
+                lines.append("      export-policy received routes additional-paths")
+        return lines
     if platform == "sonic":
         return {
             "BMP": {

@@ -3,7 +3,7 @@
 log_user 0
 set timeout 720
 lassign $argv iso work disk size sha phase
-if {$phase ni {{} vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip}} { exit 2 }
+if {$phase ni {{} ethernet-tunnels vrrp macsec macsec-recovery qos qinq forwarding nat44 gre failover vxlan dhcp-lease dns-probe rip}} { exit 2 }
 if {![regexp {^[1-9][0-9]{1,5}$} $size] || ![regexp {^[a-f0-9]{64}$} $sha]} {
     exit 2
 }
@@ -189,6 +189,29 @@ if {$phase eq "qos"} {
             exit [expr {$expect_out(2,string) eq "pass" ? 0 : 1}]
         }
         -re {(^|\n)ROSETTA_TC_FAIL (preflight|isolation|show|internal)\r*\n} {
+            puts $out "fail $expect_out(2,string)"
+            exit 1
+        }
+        -re {(^|\n)ROSETTA_EXIT\r*\n} { exit 1 }
+        timeout { exit 124 }
+        eof { exit 1 }
+    }
+}
+if {$phase eq "ethernet-tunnels"} {
+    expect {
+        -re {(^|\n)L2_READBACK ([0-9,]{1,70})\r*\n} {
+            puts $out "readback $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)L2_RESULT ((geneve|gretap|wrong-vni|gretap-control|restored) [0-3] [0-3])\r*\n} {
+            puts $out "result $expect_out(2,string)"
+            exp_continue -continue_timer
+        }
+        -re {(^|\n)L2_FINAL pass\r*\n} {
+            puts $out "pass"
+            exit 0
+        }
+        -re {(^|\n)L2_FINAL fail (preflight|isolation|configure|commit|readback|namespace|peer|local-geneve|local-gretap|peer-geneve|peer-gretap|route|ping|delivery|cleanup|internal)\r*\n} {
             puts $out "fail $expect_out(2,string)"
             exit 1
         }

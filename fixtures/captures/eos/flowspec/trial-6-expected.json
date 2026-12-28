@@ -1,0 +1,122 @@
+{
+  "opennv-rosetta:device": {
+    "flowspec": {
+      "profile": "eos",
+      "address-family": [
+        {
+          "family": "ipv4",
+          "neighbor": "global"
+        },
+        {
+          "family": "ipv4",
+          "neighbor": "192.0.2.64"
+        },
+        {
+          "family": "ipv6",
+          "neighbor": "global"
+        },
+        {
+          "family": "ipv6",
+          "neighbor": "2001:db8::65"
+        }
+      ],
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "enabled": true
+        }
+      ]
+    },
+    "system": {
+      "config": {
+        "ipv4-routing": true
+      }
+    },
+    "interfaces": {
+      "interface": [
+        {
+          "name": "Ethernet1",
+          "config": {
+            "name": "Ethernet1",
+            "routed": true
+          }
+        },
+        {
+          "name": "Ethernet2",
+          "config": {
+            "name": "Ethernet2",
+            "eos-isis-passive": true
+          }
+        }
+      ]
+    },
+    "routing": {
+      "bmp": {
+        "profile": "eos",
+        "eos-export-bestpaths": true,
+        "bmp-target": [
+          {
+            "name": "LAB",
+            "address": "192.0.2.82",
+            "eos-mode": "passive",
+            "eos-bestpaths": true,
+            "eos-keepalive": {
+              "idle": 6000,
+              "interval": 1800,
+              "probes": 500
+            }
+          },
+          {
+            "name": "EAST",
+            "address": "192.0.2.83",
+            "eos-mode": "active",
+            "port": 5000,
+            "eos-additional-paths": true
+          }
+        ]
+      },
+      "isis-process": [
+        {
+          "id": "EOS-ISIS-LAB",
+          "profile": "eos",
+          "net": [
+            "49.0001.0000.0000.0020.00"
+          ],
+          "interface": [
+            {
+              "name": "Ethernet1",
+              "enabled": true,
+              "metric": 45,
+              "passive": true
+            }
+          ],
+          "address-family": [
+            "ipv4-unicast",
+            "ipv6-unicast"
+          ],
+          "overload-mode": "on-startup",
+          "overload-seconds": 90
+        }
+      ],
+      "bgp": {
+        "config": {
+          "local-as": 64512
+        },
+        "neighbor": [
+          {
+            "address": "192.0.2.64",
+            "config": {
+              "remote-as": 64513
+            }
+          },
+          {
+            "address": "2001:db8::65",
+            "config": {
+              "remote-as": 64513
+            }
+          }
+        ]
+      }
+    }
+  }
+}

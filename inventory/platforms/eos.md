@@ -4,7 +4,7 @@
 
 Lab target — [cEOS-lab](https://www.arista.com/en/support/software-download) ARM on Apple Silicon.
 
-Of 208 feature families, **152** have primary examples, **124** have strict offline cases and **77** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **152** have primary examples, **126** have strict offline cases and **79** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -158,7 +158,7 @@ Example links open the first case in each group. Vector includes independent exp
 | OSPFv3 | V | — | — | [Vector 5](../../fixtures/typed/eos.json#L513) · [Strict 2](../../fixtures/research/eos.json#L836) | AF IPv4/IPv6, instances, per-link enablement and IPsec authentication |
 | OSPF areas | V | — | [Path](../schema/search.md#match-eos-ospf-areas) | [Strict 2](../../fixtures/research/eos.json#L843) | Stub/NSSA, no-summary, translation, virtual links, range cost and filters |
 | OSPF convergence | V | — | — | [Strict 1](../../fixtures/research/eos.json#L136) | Network type, MTU ignore, dead/hello, SPF/LSA pacing, cost, priority and BFD |
-| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) | [Path](../schema/search.md#match-eos-is-is) | [Strict 1](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
+| IS-IS | V | [local-readback 381](#source-381) · [local-readback 387](#source-387) · [local-readback 595](#source-595) · [local-readback 698](#source-698) · [local-readback 740](#source-740) · [local-mismatch 741](#source-741) · [local-readback 742](#source-742) | [Path](../schema/search.md#match-eos-is-is) | [Strict 4](../../fixtures/research/eos.json#L850) · [Inspect 3](../../fixtures/research/eos.json#L934) | NET, levels, topology, circuit type, wide metrics, authentication and overload |
 | IGP fast reroute | P | [local-readback 698](#source-698) | — | [Strict 4](../../fixtures/research/eos.json#L1655) · [Inspect 1](../../fixtures/research/eos.json#L857) | LFA, remote LFA, TI-LFA, repair paths and link/node protection |
 | Redistribution | V | [local-readback 595](#source-595) | [Path](../schema/search.md#match-eos-redistribution) | [Vector 2](../../fixtures/typed/eos.json#L2928) · [Strict 2](../../fixtures/research/eos.json#L864) | Connected/static/IGP/BGP, tags, default metric, filters and feedback prevention |
 | Prefix sets | V | [local-rejection 212](#source-212) · [local-readback 214](#source-214) · [local-readback 302](#source-302) · [local-readback 352](#source-352) · [local-control-plane 353](#source-353) · [local-control-plane 640](#source-640) · [local-control-plane 641](#source-641) | [Path](../schema/search.md#match-eos-prefix-sets) | [Vector 7](../../fixtures/typed/eos.json#L849) · [Strict 4](../../fixtures/research/eos.json#L220) | Numbered/named, sequence, IPv4/v6, exact/ge/le, ranges and implicit deny |
@@ -183,8 +183,8 @@ Example links open the first case in each group. Vector includes independent exp
 | Path selection | V | — | — | [Strict 2](../../fixtures/research/eos.json#L430) | Local preference, weight, MED, AS prepend, next-hop self/unchanged, multipath |
 | Route reflection | V | — | [Path](../schema/search.md#match-eos-route-reflection) | [Strict 2](../../fixtures/research/eos.json#L437) | Client, cluster ID, advertise additional paths, route server and next hop |
 | RPKI | V | [local-readback 573](#source-573) | — | [Vector 1](../../fixtures/typed/eos.json#L2990) · [Strict 3](../../fixtures/research/eos.json#L1025) | Validator endpoints, polling, source VRF, failure modes and origin validation policy |
-| BGP monitoring | V | — | — | [Inspect 1](../../fixtures/research/eos.json#L1137) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
-| FlowSpec | P | — | — | [Inspect 3](../../fixtures/research/eos.json#L885) | Match components, address families, validation, actions and TCAM distribution |
+| BGP monitoring | V | [local-mismatch 729](#source-729) · [local-rejection 731](#source-731) · [local-readback 733](#source-733) · [local-readback 734](#source-734) · [local-readback 740](#source-740) · [local-readback 742](#source-742) | — | [Strict 6](../../fixtures/research/eos.json#L1858) · [Inspect 1](../../fixtures/research/eos.json#L1137) | BMP targets, pre/post policy, initial dump, VRF and timestamps |
+| FlowSpec | P | [local-mismatch 729](#source-729) · [local-readback 730](#source-730) · [local-rejection 731](#source-731) · [local-rejection 732](#source-732) · [local-readback 733](#source-733) · [local-readback 734](#source-734) · [local-readback 740](#source-740) · [local-readback 742](#source-742) | — | [Strict 4](../../fixtures/research/eos.json#L885) · [Inspect 1](../../fixtures/research/eos.json#L948) | Match components, address families, validation, actions and TCAM distribution |
 | Link state | V | [local-mismatch 696](#source-696) · [local-mismatch 697](#source-697) · [local-readback 698](#source-698) | — | [Strict 1](../../fixtures/research/eos.json#L1676) · [Inspect 1](../../fixtures/research/eos.json#L892) | BGP-LS, topology export, traffic engineering attributes and policy |
 
 ## Multicast
@@ -1075,3 +1075,57 @@ The local Ethernet1 VRRPv2 group 42 at priority 120 showed Master, no group row 
 **local-software-forwarding** · [cEOSarm-lab 4.35.8M VRRP trial 3](../../fixtures/captures/eos/vrrp/trial-3.json)
 
 Two routed echo replies through the VIP, zero while disabled and two after restoration. Both direct controls returned two replies per phase on isolated software ports.
+
+### Source 729
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M FlowSpec trial 1](../../fixtures/captures/eos/flowspec/trial-1.json)
+
+Five cases failed to reach expected prompts. These are inconclusive. Dual-stack Ethernet interface activation matched separately.
+
+### Source 730
+
+**local-readback** · [cEOSarm-lab 4.35.8M FlowSpec trial 2](../../fixtures/captures/eos/flowspec/trial-2.json)
+
+IPv4 and IPv6 peer activation and dual-stack activation on a routed Ethernet port matched. No rules were exchanged or installed.
+
+### Source 731
+
+**local-rejection** · [cEOSarm-lab 4.35.8M FlowSpec trial 2](../../fixtures/captures/eos/flowspec/trial-2.json)
+
+Both FlowSpec families rejected the documented 60 second counter command. Bare monitoring bgp was incomplete.
+
+### Source 732
+
+**local-rejection** · [cEOSarm-lab 4.35.8M FlowSpec trial 3](../../fixtures/captures/eos/flowspec/trial-3.json)
+
+The alternative unicast IPv4 and IPv6 family contexts also rejected the poll command. No counter support inferred.
+
+### Source 733
+
+**local-readback** · [cEOSarm-lab 4.35.8M FlowSpec trial 3](../../fixtures/captures/eos/flowspec/trial-3.json)
+
+Both peer families, Ethernet activation and explicit monitoring bgp rib bestpaths matched. No collector session.
+
+### Source 734
+
+**local-readback** · [cEOSarm-lab 4.35.8M FlowSpec trial 4](../../fixtures/captures/eos/flowspec/trial-4.json)
+
+Eight cases matched including a passive station, address, keepalive and best-path export. No rule, enforcement, BGP adjacency or station connection was tested.
+
+### Source 740
+
+**local-readback** · [cEOSarm-lab 4.35.8M FlowSpec trial 5](../../fixtures/captures/eos/flowspec/trial-5.json)
+
+Thirteen cases matched including the NET, both unicast families, the 90 second overload timer, and interface metric and passive settings on Ethernet1.
+
+### Source 741
+
+**local-mismatch** · [cEOSarm-lab 4.35.8M FlowSpec trial 5](../../fixtures/captures/eos/flowspec/trial-5.json)
+
+The process accepted passive ethernet 2. The same statement did not appear under the process. The next trial checked the interface hierarchy.
+
+### Source 742
+
+**local-readback** · [cEOSarm-lab 4.35.8M FlowSpec trial 6](../../fixtures/captures/eos/flowspec/trial-6.json)
+
+All sixteen cases matched including isis passive directly on Ethernet2, active and passive BMP stations, and the additional paths export setting. No peer or collector session was verified.

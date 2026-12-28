@@ -16,6 +16,34 @@ module opennv-rosetta {
       mandatory true;
     }
   }
+  grouping bgp-flowspec-address-families {
+    description
+      "Profile-bound, explicit BGP FlowSpec address-family activation. This
+       grouping models no match components, validation or traffic actions.";
+    container flowspec {
+      presence "Explicit FlowSpec AF activation in a native profile.";
+      leaf profile {
+        type enumeration { enum eos; enum iosxe; enum iosxr; enum vyos; }
+        mandatory true;
+      }
+      list address-family {
+        key "family neighbor";
+        leaf family { type enumeration { enum ipv4; enum ipv6; } }
+        leaf neighbor {
+          type union { type enumeration { enum global; } type ip-literal; }
+          description "Peer address, or global for a locally enabled AF.";
+        }
+        must "../profile != 'vyos' or neighbor != 'global'";
+      }
+      list interface {
+        key name;
+        leaf name { type string { pattern 'Ethernet[0-9]+(/[0-9]+){0,3}'; } }
+        leaf enabled { type boolean; mandatory true; must ". = 'true'"; }
+      }
+      must "address-family or interface";
+      must "profile = 'eos' or not(interface)";
+    }
+  }
   grouping ospfv2-intervals {
     leaf hello-interval { type uint16 { range "1..65535"; } units seconds; }
     leaf dead-interval { type uint16 { range "1..65535"; } units seconds; }
@@ -220,6 +248,7 @@ module opennv-rosetta {
   }
 
   container device {
+    uses bgp-flowspec-address-families;
     container dc-queues {
       presence "Typed Ethernet egress congestion-management settings.";
       leaf profile { type enumeration { enum eos; } mandatory true; }
@@ -5086,6 +5115,11 @@ module opennv-rosetta {
         container config {
           leaf name { type identifier; mandatory true; }
           leaf description { type string { length "1..240"; } }
+          leaf eos-isis-passive {
+            type boolean;
+            must ". = 'true'";
+            description "Passive EOS Ethernet port without explicit IS-IS activation.";
+          }
           container irb-gateway {
             presence "Explicit routed bridge MAC or BDI VLAN.";
             leaf profile { type enumeration { enum iosxe; enum iosxr; } mandatory true; }
@@ -5117,7 +5151,7 @@ module opennv-rosetta {
               type enumeration { enum ios; enum iosxe; enum iosxe_sdwan; enum eos; enum vyos; enum nxos; enum iosxr; }
               mandatory true;
             }
-            leaf mode { type enumeration { enum gre-ipv4; enum gre-ipv6; enum gre-ipv4-encap; } mandatory true; }
+            leaf mode { type enumeration { enum gre-ipv4; enum gre-ipv6; enum gre-ipv4-encap; enum gre-ipv4-multipoint; } mandatory true; }
             leaf gre-identifier {
               type uint32;
               description "Optional GRE Key field. This identifies traffic flows and provides no confidentiality.";
@@ -5127,12 +5161,34 @@ module opennv-rosetta {
               leaf source-address { type ip-literal; }
               leaf source-interface { type identifier; }
             }
-            leaf destination { type ip-literal; mandatory true; }
+            leaf destination { type ip-literal; }
             leaf path-mtu-discovery { type boolean; }
+            leaf enable-multicast { type boolean; }
             container keepalive {
               presence "GRE keepalive parameters.";
               leaf period { type uint16 { range "1..32767"; } units seconds; mandatory true; }
               leaf retries { type uint8 { range "1..255"; } mandatory true; }
+            }
+            container nhrp {
+              presence "Bounded IPv4 NHRP configuration for mGRE.";
+              leaf network-id { type uint32 { range "1..4294967295"; } mandatory true; }
+              leaf map-multicast-dynamic { type boolean; }
+              leaf-list multicast-map { type string; }
+              list static-map {
+                key protocol-address;
+                leaf protocol-address { type string; }
+                leaf nbma-address { type string; mandatory true; }
+              }
+              list nhs {
+                key protocol-address;
+                leaf protocol-address { type string; }
+                leaf nbma-address { type string; }
+                leaf dynamic { type boolean; }
+                leaf multicast { type boolean; }
+              }
+              leaf holdtime { type uint16 { range "1..65535"; } }
+              leaf redirect { type boolean; }
+              leaf shortcut { type boolean; }
             }
           }
           leaf enabled { type boolean; }
@@ -5582,6 +5638,21 @@ module opennv-rosetta {
               type string { pattern '(eth|lan)[0-9]+'; }
               must "../mode = 'active-backup'";
             }
+          }
+          container vyos-ethernet-tunnel {
+            presence "An Ethernet tunnel on a VyOS interface.";
+            description "Point-to-point GENEVE or Ethernet over GRE. Addresses on the parent are inner addresses.";
+            leaf encapsulation {
+              type enumeration { enum geneve; enum gretap; enum ip6gretap; }
+              mandatory true;
+            }
+            leaf remote { type ip-literal; mandatory true; }
+            leaf source-address { type ip-literal; }
+            leaf vni { type uint32 { range "0..16777214"; } }
+            leaf destination-port { type uint16 { range "1..65535"; } }
+            leaf mac { type string { pattern '([0-9a-f]{2}:){5}[0-9a-f]{2}'; } }
+            must "(encapsulation = 'geneve' and vni and not(source-address)) or "
+               + "(encapsulation != 'geneve' and source-address and not(vni or destination-port or mac))";
           }
           container vyos-macsec {
             presence "A VyOS logical MACsec interface without secret material.";
@@ -6126,9 +6197,10 @@ module opennv-rosetta {
           "BGP Monitoring Protocol. Collector configuration, peer activation
            and local table selection have different native meanings.";
         leaf profile {
-          type enumeration { enum iosxe; enum iosxr; enum nxos; enum vyos; enum sonic; }
+          type enumeration { enum iosxe; enum iosxr; enum nxos; enum eos; enum vyos; enum sonic; }
           mandatory true;
         }
+        leaf eos-export-bestpaths { type boolean; }
         leaf frr-enabled { type boolean; }
         leaf refresh-delay { type uint16 { range "1..3600"; } units "seconds"; }
         leaf neighbors { type boolean; }
@@ -6139,6 +6211,16 @@ module opennv-rosetta {
           leaf name { type identifier; }
           leaf address { type ip-literal; mandatory true; }
           leaf port { type uint16 { range "1..65535"; } }
+          leaf eos-mode { type enumeration { enum active; enum passive; } }
+          leaf eos-vrf { type identifier; }
+          leaf eos-bestpaths { type boolean; }
+          leaf eos-additional-paths { type boolean; }
+          container eos-keepalive {
+            presence "Explicit inline TCP keepalive settings";
+            leaf idle { type uint32 { range "1..86400"; } mandatory true; units seconds; }
+            leaf interval { type uint16 { range "1..3600"; } mandatory true; units seconds; }
+            leaf probes { type uint16 { range "1..65535"; } mandatory true; }
+          }
           leaf activate { type boolean; }
           leaf initial-delay { type uint16 { range "1..3600"; } units "seconds"; }
           leaf stats-reporting-period { type uint16 { range "1..3600"; } units "seconds"; }
@@ -6274,6 +6356,16 @@ module opennv-rosetta {
           description "Distribute IS-IS topology to external services.";
         }
         leaf-list net { type string { length "8..80"; } min-elements 1; }
+        leaf overload-mode {
+          type enumeration { enum always; enum on-startup; }
+          must "../profile = 'nxos' or ../profile = 'eos'";
+          description "Profile-specific native IS-IS overload-bit behavior.";
+        }
+        leaf overload-seconds {
+          type uint32 { range "1..4294967295"; }
+          must "../overload-mode = 'on-startup'";
+          units seconds;
+        }
         leaf level {
           type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
         }
@@ -6286,6 +6378,11 @@ module opennv-rosetta {
           key name;
           leaf name { type identifier; }
           leaf enabled { type boolean; mandatory true; }
+          leaf-list activation-family {
+            type enumeration { enum ipv4; enum ipv6; }
+            must "../../profile = 'nxos'";
+            description "Explicit NX-OS ip and ipv6 router isis interface activation forms.";
+          }
           leaf circuit-type {
             type enumeration { enum level-1; enum level-1-2; enum level-2-only; }
           }

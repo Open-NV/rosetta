@@ -147,7 +147,10 @@ def validate_interfaces(rows, multicast):
         for port in bridge.get("bridge-member", []):
             member = port["interface"]
             match = PORT.fullmatch(member)
-            require(match and (match[1] is None or int(match[1]) <= 4094))
+            if re.fullmatch(r"(?:gnv|tun)(?:0|[1-9][0-9]{0,11})", member):
+                require("vyos-ethernet-tunnel" in cfgs.get(member, {}))
+            else:
+                require(match and (match[1] is None or int(match[1]) <= 4094))
             require(
                 member not in occupied and not {"address", "vrf"}.intersection(cfgs.get(member, {}))
             )

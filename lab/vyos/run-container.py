@@ -37,6 +37,7 @@ def main() -> int:
         "macsec",
         "macsec-recovery",
         "qos",
+        "ethernet-tunnels",
         "vrrp",
         "qinq",
         "forwarding",
@@ -54,6 +55,7 @@ def main() -> int:
         "filter",
         "ipsec",
         "bgppolicy",
+        "transit",
         "dhcp-rpki",
         "dhcp-lease",
         "dns-probe",
@@ -108,6 +110,7 @@ def main() -> int:
             "filter",
             "ipsec",
             "bgppolicy",
+            "transit",
         }
         else None
     )
@@ -115,6 +118,8 @@ def main() -> int:
         config_phase = phase
     phases = ("routing", "services") if extra else ()
     phase_args = [] if phase == "basic" else [phase]
+    if phase == "ethernet-tunnels":
+        guest_probe = "ethernet_tunnels"
     if phase == "macsec-recovery":
         guest_probe = "macsec_recovery"
     if phase == "rip-tagged":
@@ -158,7 +163,15 @@ def main() -> int:
             scratch_file = scratch_dir / f"{phase}.set"
             shutil.copyfile(candidate, scratch_file)
             scratch_file.chmod(0o600)
-        if guest_probe in {"vrrp", "qos", "qinq", "rip", "rip_tagged", "macsec_recovery"}:
+        if guest_probe in {
+            "ethernet_tunnels",
+            "vrrp",
+            "qos",
+            "qinq",
+            "rip",
+            "rip_tagged",
+            "macsec_recovery",
+        }:
             subprocess.run(
                 [
                     sys.executable,
@@ -187,6 +200,7 @@ def main() -> int:
                 "filter",
                 "ipsec",
                 "bgppolicy",
+                "transit",
             }:
                 candidate = Path(__file__).parent / config_phase / "candidate.set"
             elif config_phase == "fabric":

@@ -72,6 +72,24 @@ def _check(profile, text, implicit_vrfs):
         return InputCheck(count, False, ("invalid-or-unsupported-configuration",), ()), None
 
     device = candidate[ROOT]
+    if profile in {"eos", "nxos"} and (
+        any(
+            "eos-isis-passive" in row["config"]
+            for row in device.get("interfaces", {}).get("interface", [])
+        )
+        or any(
+            "overload-mode" in proc
+            or any(
+                "activation-family" in row or "passive" in row for row in proc.get("interface", [])
+            )
+            for proc in device.get("routing", {}).get("isis-process", [])
+        )
+    ):
+        issues.add("isis-adjacency-and-transit-impact-review-required")
+    if "flowspec" in device:
+        issues.add("flowspec-validation-actions-and-capacity-review-required")
+    if profile == "eos" and "bmp" in device.get("routing", {}):
+        issues.add("eos-bmp-station-connectivity-and-export-review-required")
     if "xr-te" in device:
         issues.add("xr-te-reservation-topology-and-repair-review-required")
     if profile == "vyos":
@@ -163,11 +181,13 @@ def _check(profile, text, implicit_vrfs):
         for item in device.get("network-instances", {}).get("network-instance", [])
     ):
         issues.add("sdwan-l3vpn-manager-preview-and-route-exchange-review-required")
+    if any("nhrp" in cfg.get("ip-tunnel", {}) for cfg in port_configs):
+        issues.add("nhrp-registration-reachability-and-security-review-required")
     if "vyos-bgp-policy" in device:
         issues.add("vyos-bgp-policy-peer-policy-and-family-review-required")
     if (
         device.keys() & {"cisco-nve", "vyos-vxlan", "eos-vxlan", "xr-evpn", "sonic-fabric"}
-        or any("irb-gateway" in cfg for cfg in port_configs)
+        or any("irb-gateway" in cfg or "vyos-ethernet-tunnel" in cfg for cfg in port_configs)
         or "evpn" in device.get("routing", {}).get("bgp", {})
     ):
         issues.add("fabric-underlay-and-forwarding-review-required")

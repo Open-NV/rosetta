@@ -2277,3 +2277,45 @@ eos-vrrp-ethernet-enabled|FHRP VRRP
 eos-vrrp-ethernet-disabled|FHRP VRRP
 vyos-vrrp-ethernet-enabled|FHRP VRRP
 vyos-vrrp-ethernet-disabled|FHRP VRRP
+eos-isis-passive-metric|IS-IS
+eos-isis-router-passive|IS-IS
+eos-isis-overload-dual-stack|IS-IS
+eos-flowspec-af-typed|FlowSpec
+eos-bmp-active-vrf|BGP monitoring
+eos-bmp-passive-address|BGP monitoring
+eos-bmp-station-keepalive|BGP monitoring
+eos-bmp-local-rib-and-addpath|BGP monitoring
+eos-bmp-station-bestpath-override|BGP monitoring
+eos-flowspec-mixed-family|FlowSpec
+eos-bmp-lab-passive-keepalive|BGP monitoring
+ios-dmvpn-mgre-spoke|DMVPN and NHRP
+ios-dmvpn-mgre-hub-ethernet|DMVPN and NHRP
+ios-dmvpn-mgre-spoke-static-hub|DMVPN and NHRP
+iosxe-autonomous-dmvpn-mgre-spoke|DMVPN and NHRP
+iosxe-dmvpn-mgre-hub-ethernet|DMVPN and NHRP
+iosxe-dmvpn-mgre-spoke-nhs-nbma|DMVPN and NHRP
+iosxe-flowspec-af-typed|FlowSpec
+iosxr-flowspec-af-typed|FlowSpec
+nxos-isis-ipv4-interface|IS-IS
+nxos-isis-ipv6-family|IS-IS
+nxos-isis-dual-stack-overload|IS-IS
+vyos-dmvpn-nhrp-spoke|DMVPN and NHRP
+vyos-dmvpn-mgre-hub-ethernet|DMVPN and NHRP
+vyos-dmvpn-mgre-spoke-static-nhs|DMVPN and NHRP
+vyos-flowspec-af-typed|FlowSpec
+vyos-geneve-ipv4-bridge|GENEVE and GRETAP
+vyos-geneve-ipv6-underlay-dual-stack|GENEVE and GRETAP
+vyos-geneve-vni-low-boundary|GENEVE and GRETAP
+vyos-geneve-vni-high-boundary|GENEVE and GRETAP
+vyos-geneve-custom-port-mtu|GENEVE and GRETAP
+vyos-geneve-explicit-unicast-mac|GENEVE and GRETAP
+vyos-geneve-admin-disabled|GENEVE and GRETAP
+vyos-geneve-vrf-address|GENEVE and GRETAP
+vyos-geneve-bridge-vrf-disable|GENEVE and GRETAP
+vyos-gretap-ipv4-bridge|GENEVE and GRETAP
+vyos-ip6gretap-ipv6-bridge|GENEVE and GRETAP
+vyos-gretap-l2-address-and-mtu|GENEVE and GRETAP
+vyos-ip6gretap-dual-stack-inner-addresses|GENEVE and GRETAP
+vyos-ip6gretap-vrf-disable|GENEVE and GRETAP
+vyos-gretap-explicit-mtu-bridge|GENEVE and GRETAP
+vyos-geneve-vni-zero|GENEVE and GRETAP

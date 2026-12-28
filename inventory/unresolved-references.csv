@@ -33,6 +33,7 @@ ios,research,ios-console-vty-session-limits,console-access-class,2
 ios,research,ios-dai,snooping-vlan,1
 ios,research,ios-dhcp-snooping,snooping-vlan,1
 ios,research,ios-dhcp-vrf-pool-reference,dhcp-server-vrf,1
+ios,research,ios-dmvpn-nhrp-mgre-base,gre-source-interface,1
 ios,research,ios-explicit-deny-sequence,route-map-prefix-list,1
 ios,research,ios-gre,gre-source-interface,1
 ios,research,ios-igmp-snooping,snooping-vlan,1
@@ -95,6 +96,7 @@ iosxe,typed,snoop-version-2-vlan-700,snooping-vlan,1
 iosxe,typed,snoop-version-2-vlan-1006,snooping-vlan,1
 iosxe,research,iosxe-aaa-exec-authorization-list,aaa-tacacs-servers,1
 iosxe,research,iosxe-active-probe-icmp,probe-source-interface,1
+iosxe,research,iosxe-bgp-flowspec,flowspec-neighbor,2
 iosxe,research,iosxe-bgp-ipv4-af-ibgp-reflection-policy,bgp-route-map,1
 iosxe,research,iosxe-bgp-limit-vrf-warning-only,bgp-vrf,1
 iosxe,research,iosxe-bgp-peer-policy-template,bgp-template-route-map,1
@@ -466,6 +468,7 @@ eos,research,eos-bgp-evpn,evpn-vlan-vni,1
 eos,research,eos-bgp-mpls-vrf,vpn-bgp-vrf,1
 eos,research,eos-bgp-peer-template,bgp-template-source-interface,1
 eos,research,eos-bgp-policy-attachment,bgp-neighbor-route-map,1
+eos,research,eos-bmp-active-vrf,bmp-station-vrf,1
 eos,research,eos-core-absolute-sid,eos-isis-sr-activation,1
 eos,research,eos-core-dual-family-sid,eos-isis-sr-activation,1
 eos,research,eos-core-interface-opt-out,eos-isis-sr-activation,1
@@ -606,8 +609,17 @@ vyos,research,vyos-dhcp4-lease-dns-domain-options,dhcp-serving-interface,1
 vyos,research,vyos-dhcp4-static-mapping,dhcp-serving-interface,1
 vyos,research,vyos-dhcp4-two-ranges-and-exclusion,dhcp-serving-interface,1
 vyos,research,vyos-explicit-deny-sequence,route-map-prefix-list,1
+vyos,research,vyos-geneve-bridge-vrf-disable,interface-vrf,1
+vyos,research,vyos-geneve-vrf-address,interface-vrf,1
+vyos,research,vyos-gretap-explicit-mtu-bridge,gretap-local-source,1
+vyos,research,vyos-gretap-ipv4-bridge,gretap-local-source,1
+vyos,research,vyos-gretap-l2-address-and-mtu,gretap-local-source,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,1
 vyos,research,vyos-igmp-proxy-upstream-downstream,multicast-interface,2
+vyos,research,vyos-ip6gretap-dual-stack-inner-addresses,gretap-local-source,1
+vyos,research,vyos-ip6gretap-ipv6-bridge,gretap-local-source,1
+vyos,research,vyos-ip6gretap-vrf-disable,gretap-local-source,1
+vyos,research,vyos-ip6gretap-vrf-disable,interface-vrf,1
 vyos,research,vyos-ls-isis-to-bgp,vyos-isis-routing-interface,1
 vyos,research,vyos-ls-source,vyos-isis-routing-interface,1
 vyos,research,vyos-macsec-software-traffic,macsec-source-interface,1
@@ -635,6 +647,8 @@ vyos,research,vyos-partner-ospf-connected,ospfv2-process-route-map,1
 vyos,research,vyos-partner-ospf-static,ospfv2-process-route-map,1
 vyos,research,vyos-phase3-access-port-native-vlan,bridge-member-interface,1
 vyos,research,vyos-phase3-access-port-tagged-vif,bridge-member-interface,1
+vyos,research,vyos-phase3-dmvpn-nhrp-hub,gre-source-interface,1
+vyos,research,vyos-phase3-dmvpn-nhrp-spoke,gre-source-interface,1
 vyos,research,vyos-phase3-span-egress-mirror,mirror-destination-interface,1
 vyos,research,vyos-phase3-span-egress-mirror,mirror-source-interface,1
 vyos,research,vyos-phase3-span-ingress-mirror,mirror-destination-interface,1
