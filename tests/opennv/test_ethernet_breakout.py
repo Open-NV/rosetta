@@ -162,3 +162,113 @@ def test_module_port_choices_preserve_stack_member_and_reject_overlap(selection)
     assert translate("iosxe", parse("iosxe", native)).strip() == native.strip()
     with pytest.raises(ConfigError):
         parse("iosxe", native + f"hw-module breakout module 1 port {selection[-1]} switch 8\n")
+
+
+@pytest.mark.parametrize(
+    ("profile", "native"),
+    [
+        ("nxos", "interface breakout module 1 port 1 map 10g-4x\n"),
+        ("nxos", "interface breakout module 1 port 52-53 map 10g-4x\n"),
+        ("nxos", "interface breakout module 1 port 1 map 25g-4x\n"),
+        ("iosxr", "hw-module port-range 0 1 location 0/RP0/CPU0 mode 4x25\n"),
+        ("iosxr", "hw-module port-range 2 3 location 0/RP0/CPU0 mode 4x10\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/2 breakout 10g port native_port_0\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/2 breakout 10g port native_port_4\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/2 breakout 10g port all\n"),
+    ],
+)
+def test_added_platform_commands_parse_and_roundtrip(profile, native):
+    from opennv_rosetta import parse, translate
+
+    first = parse(profile, native)
+    assert first["opennv-rosetta:device"]["ethernet-breakout"]["profile"] == profile
+    assert parse(profile, translate(profile, first)) == first
+
+
+@pytest.mark.parametrize(
+    ("profile", "native"),
+    [
+        ("nxos", "interface breakout module 2 port 1 map 10g-4x\n"),
+        ("nxos", "interface breakout module 1 port 2-2 map 10g-4x\n"),
+        ("nxos", "interface breakout module 1 port 2-1 map 10g-4x\n"),
+        ("nxos", "interface breakout module 1 port 1 map 100g-1x\n"),
+        ("iosxr", "hw-module port-range 1 2 location 0/RP0/CPU0 mode 4x25\n"),
+        ("iosxr", "hw-module port-range 0 2 location 0/RP0/CPU0 mode 4x25\n"),
+        ("iosxr", "hw-module port-range 0 1 location 0/0/CPU0 mode 4x25\n"),
+        ("iosxr", "hw-module port-range 0 1 location 0/RP0/CPU0 mode 4x100\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/3 breakout 10g port native_port_0\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/2 breakout 25g port native_port_0\n"),
+        ("iosxe_sdwan", "hw-module subslot 0/2 breakout 10g port native_port_3\n"),
+    ],
+)
+def test_added_platform_malformed_and_out_of_scope_forms_fail_closed(profile, native):
+    from opennv_rosetta import parse
+
+    with pytest.raises(ConfigError):
+        parse(profile, native)
+
+
+@pytest.mark.parametrize(
+    ("profile", "first", "second"),
+    [
+        (
+            "nxos",
+            "interface breakout module 1 port 1-3 map 10g-4x\n",
+            "interface breakout module 1 port 3 map 25g-4x\n",
+        ),
+        (
+            "iosxr",
+            "hw-module port-range 0 1 location 0/RP0/CPU0 mode 4x25\n",
+            "hw-module port-range 0 1 location 0/RP0/CPU0 mode 4x10\n",
+        ),
+        (
+            "iosxe_sdwan",
+            "hw-module subslot 0/2 breakout 10g port all\n",
+            "hw-module subslot 0/2 breakout 10g port native_port_4\n",
+        ),
+    ],
+)
+def test_added_platform_conflicts_fail_closed(profile, first, second):
+    from opennv_rosetta import parse
+
+    with pytest.raises(ConfigError):
+        parse(profile, first + second)
+
+
+def test_added_platform_profiles_keep_native_hardware_example_sources():
+    import json
+    from pathlib import Path
+
+    from opennv_rosetta import parse, translate
+
+    root = Path(__file__).resolve().parents[2] / "fixtures" / "hardware"
+    expected = {"nxos": 1, "iosxr": 1, "iosxe_sdwan": 1}
+    for profile, minimum in expected.items():
+        cases = [
+            case
+            for case in json.loads((root / f"{profile}.json").read_text())
+            if case["feature"] == "Breakout and lanes"
+        ]
+        assert len(cases) >= minimum
+        for case in cases:
+            model = parse(profile, case["native"])
+            assert parse(profile, translate(profile, model)) == model
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"profile": "nxos", "nxos-breakout": [{"module": 1, "port-range": "1", "map": []}]},
+        {
+            "profile": "iosxr",
+            "xr-port-range": [{"start-port": 0, "end-port": 1, "location": [], "mode": "4x25"}],
+        },
+        {
+            "profile": "iosxe_sdwan",
+            "sdwan-subslot-breakout": [{"subslot": "0/2", "speed": "10g", "port-id": []}],
+        },
+    ],
+)
+def test_added_profiles_reject_unhashable_typed_fields(data):
+    with pytest.raises(ConfigError):
+        validate(data)

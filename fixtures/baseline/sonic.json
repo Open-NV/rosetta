@@ -847,6 +847,203 @@
       }
     }
   },
+  "sonic-chassis-fabric": {
+    "native_sha256": "42228a9c1c312d52366885291a3fa6bd6a5fb66ef884ece29ad55557804ed02e",
+    "statements": 2,
+    "syntax_sha256": "eac1f4dbbbdd7739bd507598b3a2e89859a430370ad2da9ec470426dafd7540e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "module": [
+            {
+              "admin-status": "up",
+              "name": "FABRIC-CARD0"
+            },
+            {
+              "admin-status": "up",
+              "name": "DPU1"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-chassis-linecards": {
+    "native_sha256": "873de34d110b0d785261e59454a1e7dfbc7888cd1972a13d21b73bd03d536229",
+    "statements": 2,
+    "syntax_sha256": "7f08112c54e5821899be075a3d01e0d50220fe2bf4cdbf77b1d56ac4f4e0dd51",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "module": [
+            {
+              "admin-status": "up",
+              "name": "LINE-CARD1"
+            },
+            {
+              "admin-status": "down",
+              "name": "LINE-CARD2"
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-chassis-switch-host": {
+    "native_sha256": "6970f7a4137a0997e0944053dac88e6e239069b28290cfd23ac0f2d6d6830221",
+    "statements": 1,
+    "syntax_sha256": "5961ff4ab89f537f2a7256d618bd92f6060ab519c9560acbe2f483e9a8266ea4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "module": [
+            {
+              "graceful-shutdown-timeout": 180,
+              "name": "SWITCH-HOST",
+              "power-on-delay": 15
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-fast": {
+    "native_sha256": "97cc7de861e16ae1677659b6bf183316fe2fe1a3975c1af4871e34c62e201c09",
+    "statements": 2,
+    "syntax_sha256": "3934bc4736ea414fc2617cfb3671a6a164250ac8237b8c77b524358028c7b7cd",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": true,
+            "interval": 1
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-interval": {
+    "native_sha256": "b48a40e28b37e02be1b8525f76c8abc3eb3cc72c51af4a528533ad3bb708b794",
+    "statements": 1,
+    "syntax_sha256": "0d00156e53099b96bd1674c22b45bbf05f99f67c0a5eed1ce529db629a612b0d",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "interval": 45
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-slow": {
+    "native_sha256": "4b8e13d52df00fb62ea9db039c012b8c5f6a03559396c008f17b77916568d887",
+    "statements": 2,
+    "syntax_sha256": "88baada80f2bfd360b3cb647c8456e81be7fdaf7ecc8906eb58b6db38f3fc044",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": false,
+            "interval": 999
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-thermal-status": {
+    "native_sha256": "03c800281c6180ce0663875248af9df07ba7c68538d8bc54a218f42aae591878",
+    "statements": 1,
+    "syntax_sha256": "42cf516391156c0ed9f4290fa8a605f9b0cfe842e8236a5884f767df07783593",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": true
+          }
+        }
+      }
+    }
+  },
+  "sonic-chassis-voq-fabric": {
+    "native_sha256": "cb9b0dcc98bd39d625cfd9bdf294a63381d92e1321f430d0c3a65556738a0082",
+    "statements": 2,
+    "syntax_sha256": "3bce8d469d210c8e9cbd3020670409eff5cdd1ee6600c13861c17733eb2319c7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "system-port": [
+            {
+              "asic": "asic7",
+              "core-index": 7,
+              "core-port-index": 5,
+              "hostname": "linecard02",
+              "interface": "Ethernet32",
+              "num-voq": 8,
+              "speed": 800000,
+              "switch-id": 3,
+              "system-port-id": 300
+            },
+            {
+              "asic": "ASIC0",
+              "core-index": 1,
+              "core-port-index": 5,
+              "hostname": "linecard03",
+              "interface": "Ethernet32",
+              "num-voq": 1,
+              "speed": 25000,
+              "switch-id": 4,
+              "system-port-id": 400
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sonic-chassis-voq-pair": {
+    "native_sha256": "8229d9d72411af18c67f9b4d710734cae6b8ac8c2a3e8901e6b7fe68ea001d8d",
+    "statements": 2,
+    "syntax_sha256": "2076c13b3b663419b38dc1c64b81146192fab886e026bbfe358cc2af132757e7",
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "system-port": [
+            {
+              "asic": "asic0",
+              "core-index": 0,
+              "core-port-index": 5,
+              "hostname": "linecard01",
+              "interface": "Ethernet0",
+              "num-voq": 8,
+              "speed": 100000,
+              "switch-id": 1,
+              "system-port-id": 100
+            },
+            {
+              "asic": "asic1",
+              "core-index": 0,
+              "core-port-index": 5,
+              "hostname": "linecard01",
+              "interface": "Ethernet4",
+              "num-voq": 8,
+              "speed": 400000,
+              "switch-id": 2,
+              "system-port-id": 200
+            }
+          ]
+        }
+      }
+    }
+  },
   "sonic-clock-ntp-pool": {
     "native_sha256": "e241c0d5affe521ab0dda693f55b2982fd71808e5993b96d03155601ba2db2bc",
     "statements": 1,

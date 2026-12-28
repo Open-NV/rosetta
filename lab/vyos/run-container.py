@@ -10,6 +10,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 
 
@@ -282,32 +283,44 @@ def main() -> int:
     finally:
         for signum in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
             signal.signal(signum, signal.SIG_IGN)
-        password_path.unlink(missing_ok=True)
-        if guest_probe:
-            (scratch_dir / "probe.py").unlink(missing_ok=True)
-        if container_id:
-            subprocess.run(
-                ["docker", "rm", "--force", container_id],
-                check=True,
-                capture_output=True,
-                timeout=40,
-            )
-        if start is not None and start.poll() is None:
-            start.terminate()
-            try:
-                start.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                start.kill()
-                start.wait()
-        if raw_path.is_file():
-            raw_path.chmod(0o600)
-        else:
-            if config_phase and not (scratch_dir / f"{config_phase}.raw.txt").is_file():
-                (scratch_dir / f"{config_phase}.set").unlink(missing_ok=True)
-            for phase in phases:
-                (scratch_dir / f"{phase}.set").unlink(missing_ok=True)
-            if not any(scratch_dir.iterdir()):
-                scratch_dir.rmdir()
+        # All cleanup steps must run even if the Docker daemon goes away.
+        # The launcher propagates removal failures to keep the lab slot closed.
+        with ExitStack() as cleanup:
+            cleanup.callback(_finish_scratch, scratch_dir, raw_path, config_phase, phases)
+            cleanup.callback(_finish_attachment, start)
+            if container_id:
+                cleanup.callback(
+                    subprocess.run,
+                    ["docker", "rm", "--force", container_id],
+                    check=True,
+                    capture_output=True,
+                    timeout=40,
+                )
+            if guest_probe:
+                cleanup.callback((scratch_dir / "probe.py").unlink, missing_ok=True)
+            cleanup.callback(password_path.unlink, missing_ok=True)
+
+
+def _finish_attachment(start):
+    if start is not None and start.poll() is None:
+        start.terminate()
+        try:
+            start.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            start.kill()
+            start.wait()
+
+
+def _finish_scratch(scratch_dir, raw_path, config_phase, phases):
+    if raw_path.is_file():
+        raw_path.chmod(0o600)
+    else:
+        if config_phase and not (scratch_dir / f"{config_phase}.raw.txt").is_file():
+            (scratch_dir / f"{config_phase}.set").unlink(missing_ok=True)
+        for phase in phases:
+            (scratch_dir / f"{phase}.set").unlink(missing_ok=True)
+        if not any(scratch_dir.iterdir()):
+            scratch_dir.rmdir()
 
 
 if __name__ == "__main__":

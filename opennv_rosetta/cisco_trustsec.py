@@ -54,16 +54,25 @@ def _sgt(profile, text):
 
 
 def validate(data):
-    if not isinstance(data, dict) or set(data) - {"profile", "manual-interface", "monitor-enabled"}:
+    if not isinstance(data, dict) or set(data) - {
+        "profile",
+        "manual-interface",
+        "monitor-enabled",
+        "monitor-keyword",
+    }:
         _fail()
     profile = data.get("profile")
     if not isinstance(profile, str) or profile not in PROFILES:
         _fail()
     if profile == "iosxe":
-        if set(data) != {"profile", "monitor-enabled"} or data["monitor-enabled"] is not True:
+        if (
+            "manual-interface" in data
+            or data.get("monitor-enabled") is not True
+            or ("monitor-keyword" in data and data["monitor-keyword"] != "all")
+        ):
             _fail()
         return
-    if "monitor-enabled" in data:
+    if "monitor-enabled" in data or "monitor-keyword" in data:
         _fail()
     rows = data.get("manual-interface")
     if not isinstance(rows, list) or not rows:
@@ -100,8 +109,13 @@ class Projection:
         line, parents = statement.command, statement.parents
         profile = self.profile
         if profile == "iosxe":
-            if not parents and line == "cts role-based monitor enable":
+            if not parents and line in {
+                "cts role-based monitor enable",
+                "cts role-based monitor all",
+            }:
                 _put(self.config, "monitor-enabled", True)
+                if line.endswith(" all"):
+                    _put(self.config, "monitor-keyword", "all")
                 return True
             if line.startswith("cts role-based monitor"):
                 _fail()
@@ -153,7 +167,7 @@ def render(profile, data):
         _fail()
     validate(data)
     if profile == "iosxe":
-        return "cts role-based monitor enable\n"
+        return f"cts role-based monitor {data.get('monitor-keyword', 'enable')}\n"
     lines = []
     for row in data["manual-interface"]:
         sgt = str(row["sgt"]) if profile == "ios" else f"0x{row['sgt']:x}"

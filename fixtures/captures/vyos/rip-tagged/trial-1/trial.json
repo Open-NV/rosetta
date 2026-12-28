@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "75e9df020cc1086b3af44085414e5f741d8fe28c5519c74cf2970f7143f8feac",
+  "authentication_tested": false,
+  "candidate_sha256": "a1b62be7dfd009f78b79b0e6d87cbfd956c16356c0c90c5f0b6d167ff249c458",
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "independent_router_interoperability_tested": false,
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "observations": {
+    "accepted_route_via_partner": true,
+    "denied_import_absent_in_samples": true,
+    "namespace_deleted": true,
+    "permitted_export_received": true,
+    "unexpected_exports_absent_in_observed_updates": true,
+    "withdrawn_route_removed": true
+  },
+  "observed_utc": "2026-12-28T06:00:48.911258+00:00",
+  "packet_forwarding_tested": false,
+  "physical_wire_capture": false,
+  "planned_vlan": 217,
+  "readback_statements": 25,
+  "reason": null,
+  "schema": "opennv-vyos-ripv2-vlan/v1",
+  "status": "pass",
+  "topology": "One guest with eth0.217 and a synthetic peer on eth1.217 in an isolated namespace"
+}

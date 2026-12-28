@@ -83,3 +83,7 @@ Exit code 0 means the selected configuration and agreement checks passed. Code 1
 ## Physical validation
 
 For each target release and line card, verify link negotiation, optics, FEC, MTU at the actual encapsulation depth and tagged ingress/egress with traffic. Test bundle member failure, per-service isolation, policer and queue behavior under load. Where MACsec is required, verify hardware cipher support, MKA sessions, encrypted counters, rekey, replay policy and fail-closed behavior with a compatible peer. The [hardware catalog](../inventory/hardware.md) records assumptions and required checks. The [VyOS software MACsec test](../lab/vyos/macsec/) covers a separate software implementation.
+
+### Tagged VyOS trial
+
+The [VLAN 217 trial](../lab/vyos/rip_tagged/) verified the VyOS handoff with a synthetic peer, including RIPv2 learning, filtering, export and withdrawal. The Cisco end of the separate agreement remains an offline example.

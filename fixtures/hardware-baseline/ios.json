@@ -5,6 +5,28 @@
     "syntax_sha256": "e2feeb8851bb8fce4e04909ec7fd76e3e08c84e70b7a7026ec54a33726262eec",
     "typed": null
   },
+  "ios-3750x-envmon-selected-variant": {
+    "native_sha256": "409a292399a7da5420337e7a2f02360e8cc94006d58a640205c6736159172f90",
+    "statements": 1,
+    "syntax_sha256": "67fd4e0786fda898ffa4f216188f92c629087f77fee63994c6f6960aa966f170",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "fan",
+                "temperature"
+              ],
+              "family": "envmon",
+              "scope": "selected"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
+  },
   "ios-3750x-poe-budget-cap": {
     "native_sha256": "1b929fa4653c6dcf5f6eb1e604e860ac0f9d6bfe272b56797d3773812cecde3b",
     "statements": 2,
@@ -225,7 +247,26 @@
     "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",
     "statements": 1,
     "syntax_sha256": "0aa8d5b31ab425a59f733607a0f064794bc8f0ba19b803ea09e9b3768c951cbe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "fan",
+                "shutdown",
+                "status",
+                "supply",
+                "temperature"
+              ],
+              "family": "envmon",
+              "scope": "selected"
+            }
+          ],
+          "profile": "ios"
+        }
+      }
+    }
   },
   "ios-lab-hardware-pause-receive": {
     "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",

@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "0be8b78081df7741f85379c7d2ccf472ccc3f9434cd5d394bc0a5c0d236e13f4",
+  "capture_time_utc": "2026-12-28T06:05:23.355618+00:00",
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "key_rollover_tested": false,
+  "minisign_verified": true,
+  "physical_link_tested": false,
+  "reason": "down_ping",
+  "schema": "opennv-vyos-macsec-link-recovery/v1",
+  "status": "fail",
+  "topology": "one live ISO, two guest-only Ethernet ports, VyOS and a namespaced Linux peer",
+  "wire_confidentiality_tested": false
+}

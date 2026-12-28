@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | V | — | — | [Inspect 1](../../fixtures/research/iosxe.json#L472) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | — | [Path](../schema/search.md#match-iosxe-active-probes) | [Strict 2](../../fixtures/research/iosxe.json#L458) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Strict 1](../../fixtures/research/iosxe.json#L465) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 1](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | [Path](../schema/search.md#match-iosxe-environmental-alarms) | [Plan 2](../../fixtures/hardware/iosxe.json#L84) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -245,7 +245,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Remote access | P | — | — | [Inspect 2](../../fixtures/research/iosxe.json#L1396) | L2TP, SSL, user pools, split routing, accounting and policy |
 | WireGuard | - | — | — | — | Key references, endpoint, addresses, allowed IPs, MTU and persistent keepalive |
 | OpenVPN and SSTP | - | — | — | — | Client/server, pool, PKI references, transport and tunnel options |
-| TrustSec | H | — | [Path](../schema/search.md#match-iosxe-trustsec) | [Plan 1](../../fixtures/hardware/iosxe.json#L102) | SGT classification, exchange, inline tagging, SGACL and counters |
+| TrustSec | H | — | [Path](../schema/search.md#match-iosxe-trustsec) | [Plan 2](../../fixtures/hardware/iosxe.json#L102) | SGT classification, exchange, inline tagging, SGACL and counters |
 
 ## Access
 

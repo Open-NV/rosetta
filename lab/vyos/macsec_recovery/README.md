@@ -8,3 +8,17 @@ From the repository root run `./lab/vyos/run.sh macsec-recovery` after the previ
 4. For **each** successful exchange, each endpoint must show increases of at least three encrypted packets and 252 decrypted octets. The test takes fresh counter baselines after recovery. Cleanup must succeed.
 
 The report retains the archive and ISO digests, packet counts and counter deltas or a bounded failure code. No live configuration, secret, raw device output or packet capture is exported. This single-guest software test cannot establish wire confidentiality, physical link behavior, ASIC offload, key rollover, fail-closed behavior on an unsecured live link, or recovery time on production hardware.
+
+## Trial history
+
+[Trial 1](../../../fixtures/captures/vyos/macsec-recovery/trial-1.json) stopped at the outage check. The original command combined `-c 3` and `-w 7`. With a deadline, [iputils ping](https://man7.org/linux/man-pages/man8/ping.8.html) can send additional probes while waiting for the requested number of answers. The failure marker alone cannot establish the observed packet count. The revised probe uses `-c 3 -W 1` and an outer eight-second process timeout. The check still requires a successful exit for 3/3 and exit code 1 for 3/0.
+
+[Trial 2](../../../fixtures/captures/vyos/macsec-recovery/trial-2.json) on the same rolling ISO passed. The peer parent was administratively down for the middle sample. The endpoint counters include any additional protected traffic during the observation window.
+
+| Stage | Echo replies / requests | VyOS encrypted packets | VyOS decrypted octets | Peer encrypted packets | Peer decrypted octets |
+|---|---:|---:|---:|---:|---:|
+| Baseline | 3 / 3 | 3 | 316 | 5 | 258 |
+| Peer down | 0 / 3 | — | — | — | — |
+| Restored | 3 / 3 | 3 | 258 | 4 | 258 |
+
+The public trial records no supplicant restart count. Successful recovery therefore includes the probe's bounded process restart allowance. It cannot establish whether the peer process recovered unaided.

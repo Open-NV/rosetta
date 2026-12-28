@@ -116,6 +116,28 @@
     "syntax_sha256": "4e0995c29b1cdbc8cbf290dd6af927927906224af88f3b60e6e7370ace8ec5bb",
     "typed": null
   },
+  "iosxe-c9300-envmon-selected-variant": {
+    "native_sha256": "36fec07edb612df213d43f96d46c0bbcb9adab2cad209f20429a5d13b362a5c7",
+    "statements": 1,
+    "syntax_sha256": "903fdc3844c86b98355a9e7d76cdbacee7bb21c8df01f6fcc31c0d43a42fea10",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "shutdown",
+                "supply"
+              ],
+              "family": "envmon",
+              "scope": "selected"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-c9300-legacy-cli-full": {
     "native_sha256": "c2e5b28f12d9c131090af51c388dd9ef30972a8c0354fb2e905523b647bc1a43",
     "statements": 3,
@@ -354,6 +376,20 @@
     "syntax_sha256": "b694ba71a4ab0f1e5fc3c51af3f48d086a3eea75718cf65d50c2267cbb9a8efa",
     "typed": null
   },
+  "iosxe-c9300-trustsec-monitor-all": {
+    "native_sha256": "1a067b82481a98e8829e4d29b419e8261d238fcbc7deed62e89794d6790fac03",
+    "statements": 1,
+    "syntax_sha256": "6e29c5703a04671a04600eadaaf0350d42f3fdfd101132ae3c2c80bc2b5549b9",
+    "typed": {
+      "opennv-rosetta:device": {
+        "cisco-trustsec": {
+          "monitor-enabled": true,
+          "monitor-keyword": "all",
+          "profile": "iosxe"
+        }
+      }
+    }
+  },
   "iosxe-c9300x-nm4c-breakout": {
     "native_sha256": "6fbf31c313b3a26dbc58777c9600e21f2ae0c9e96e97151136eba77109148c22",
     "statements": 1,
@@ -440,7 +476,26 @@
     "native_sha256": "3f907aa183d5f7dbe1845a66c6d0af029487e66e8ddf60164fdc6cdf93746cc1",
     "statements": 1,
     "syntax_sha256": "0aa8d5b31ab425a59f733607a0f064794bc8f0ba19b803ea09e9b3768c951cbe",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "fan",
+                "shutdown",
+                "status",
+                "supply",
+                "temperature"
+              ],
+              "family": "envmon",
+              "scope": "selected"
+            }
+          ],
+          "profile": "iosxe"
+        }
+      }
+    }
   },
   "iosxe-lab-c9300-pause-receive": {
     "native_sha256": "e3fdb2985eab0f9fe57964c2fd205093fb17e18443a89d5efac2c7426220b80e",

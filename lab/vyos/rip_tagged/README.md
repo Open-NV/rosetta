@@ -13,3 +13,7 @@ The deterministic archive includes the tagged guest and peer and the two untagge
 VyOS uses eth0.217 with 192.0.2.1/30. The peer uses eth1.217 with 192.0.2.2/30. The guest verifies the VLAN ID and parent before moving the peer interface to a separate network namespace. The peer checks its address and VLAN ID there before sending updates. The router must learn the permitted route through eth0.217 and remove it after the peer advertises metric 16. A response containing an unexpected prefix fails the trial. The guest is discarded after the checks.
 
 This experiment measures one software link. Testing tagged frames on a physical handoff, untagged or wrong-tag rejection, forwarding through the router, authentication and a separate vendor peer requires additional evidence. The [Cisco and VyOS configurations](../../../docs/examples/extranet-vyos-tagged/) are a separate offline comparison.
+
+## Signed ISO result
+
+[Trial 1](../../../fixtures/captures/vyos/rip-tagged/trial-1/) on VyOS rolling 2026.12.24-0014 matched all 25 settings. The peer announced the permitted route and a second, excluded route. The guest learned the permitted route on eth0.217, the excluded route was absent from the samples and the permitted route was removed on withdrawal. The peer received the intended export. Each statement in the public readback was reconstructed only after matching the guest's returned fields. The archive digest binds this result to the four files used in that trial.

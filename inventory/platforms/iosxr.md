@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L1165) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | — | [Path](../schema/search.md#match-iosxr-active-probes) | [Strict 1](../../fixtures/research/iosxr.json#L864) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/iosxr.json#L871) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L147) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/iosxr.json#L147) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -83,7 +83,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L111) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxr-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/iosxr.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | — | [Path](../schema/search.md#match-iosxr-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/iosxr.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/iosxr.json#L120) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | [Path](../schema/search.md#match-iosxr-link-detection) | [Plan 3](../../fixtures/hardware/iosxr.json#L39) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
@@ -262,7 +262,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-iosxr-policing) | [Strict 1](../../fixtures/research/iosxr.json#L1158) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-iosxr-shaping-and-scheduling) | [Strict 1](../../fixtures/research/iosxr.json#L766) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-iosxr-buffers-and-wred) | [Plan 1](../../fixtures/hardware/iosxr.json#L93) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 1](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | [Path](../schema/search.md#match-iosxr-lossless-ethernet) | [Plan 2](../../fixtures/hardware/iosxr.json#L30) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | [Path](../schema/search.md#match-iosxr-tcam-and-hardware-profiles) | [Plan 1](../../fixtures/hardware/iosxr.json#L102) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

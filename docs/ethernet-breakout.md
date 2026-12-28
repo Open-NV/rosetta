@@ -15,3 +15,22 @@ The adapter rejects unknown forms, duplicate EOS group declarations, and overlap
 - [Cisco Catalyst 9300 Series Switches, IOS XE 17.14 Interface and Hardware Components Configuration Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg.pdf#page=24)
 - [Arista EOS 4.37 Ethernet Ports](https://www.arista.com/en/um-eos/eos-ethernet-ports)
 - [Arista EOS User Manual, Ethernet port groups](https://www.arista.com/assets/data/pdf/user-manual/EOS-User-Manual.pdf#page=1362)
+
+## NX-OS, IOS XR, and managed IOS XE
+
+The NX-OS projection supports per-port `interface breakout module 1 port N map 10g-4x|25g-4x` for a single port or ascending port range. Cisco NX-OS 10.7 documentation shows the per-port form and explains that applying it removes prior configuration from affected 40G interfaces. It differs from the module-level form, which can reload the module. This subset bounds the module to 1 and ports to 1–64 because the reviewed examples target Nexus 9300 hardware; it does not assert that all of those ports support either map. Some models restrict breakout to selected port groups or require a reload for other forms.
+
+The IOS XR projection supports one even/odd adjacent port pair at location `0/RP0/CPU0` in `4x10` or `4x25` mode. The sourced example is NCS 5500 IOS XR 25.x. Port groups, line cards, supported optics, sibling-port state, and mixed-mode restrictions remain platform-specific. The command changes physical interface inventory and is not a lab-safe action by itself.
+
+For managed IOS XE, the typed form is limited to `hw-module subslot 0/2 breakout 10g port native_port_0|native_port_4|native_port_8|all`. Cisco’s qualified command reference describes the 8500-12X4QC Bay 2 mapping and says the command is qualified for SD-WAN Manager CLI templates beginning in 17.14.1a. Controller mode also requires `no interface` commands to clear obsolete parent or child interface configuration so Manager-visible configuration matches the breakout. Those destructive cleanup commands are deliberately outside this projection, so the breakout command alone is not a complete controller-mode change plan.
+
+The three added platform forms model persistent command syntax and reject overlapping selections. They do not test whether a real port supports a selected mode, apply any command, or claim a resulting physical link. Hardware qualification must use the exact chassis, module, port map, transceiver and software release in an isolated change window.
+
+The [hardware inventory](../inventory/hardware.md) records each example, source, port assumption and remaining checks.
+
+## Additional references
+
+- [Cisco Nexus 9000 NX-OS Interfaces Configuration Guide, Release 10.7(x)](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_overview_9x.html)
+- [Cisco Nexus 9000 NX-OS Interfaces Configuration Guide, Release 10.6(x), breakout syntax and 25G map](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=140)
+- [Cisco NCS 5500 IOS XR 25.x, Preconfiguring Physical Interfaces](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/preconfiguring-physical-interfaces.pdf#page=8)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Interface Commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)

@@ -57,7 +57,17 @@
     "native_sha256": "133c74daa35b1274469b5289102882be5216c8ebcf64be3c7a25baac2aa20b61",
     "statements": 2,
     "syntax_sha256": "86dba7ea5fb576387d6f5121b12311fdf1e8e272fd6a21048c0f46806650a946",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "thermal-poller": {
+            "enabled": true,
+            "interval": 30
+          }
+        }
+      }
+    }
   },
   "sonic-hw-breakout-4x25": {
     "native_sha256": "a2a4241aa37342dfb221f05d7df33f54ea6d4aeaae2e536fe27e30eee6db5b42",
@@ -92,7 +102,21 @@
     "native_sha256": "d357cece120ffa2a3f02e99b525316dfe7fda2291b01ba0517969af4408d7cab",
     "statements": 1,
     "syntax_sha256": "948eec3806ae1d560e07f4bf2094a28fd862873d257979884da662aeffd5c9a9",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "module": [
+            {
+              "admin-status": "up",
+              "graceful-shutdown-timeout": 120,
+              "name": "SWITCH-HOST",
+              "power-on-delay": 30
+            }
+          ],
+          "profile": "sonic"
+        }
+      }
+    }
   },
   "sonic-hw-crm-acl-tcam-thresholds": {
     "native_sha256": "3bf05da876e798f33d34aea92e4fa56a36c706d1cb8bfd9f883b3694eaeedc1f",
@@ -274,6 +298,25 @@
     "native_sha256": "e3c91db45f497291902fd3d7afb6b770d59b1e29cc8fc5eca56b242d1f1b8a11",
     "statements": 1,
     "syntax_sha256": "0bb02153dd2ec43c3964e6076143275ddc98a09d0462f34fd0f7e0bf983f23dd",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "sonic-chassis": {
+          "profile": "sonic",
+          "system-port": [
+            {
+              "asic": "asic0",
+              "core-index": 0,
+              "core-port-index": 0,
+              "hostname": "linecard01",
+              "interface": "Ethernet0",
+              "num-voq": 8,
+              "speed": 400000,
+              "switch-id": 1,
+              "system-port-id": 1001
+            }
+          ]
+        }
+      }
+    }
   }
 }

@@ -90,3 +90,34 @@ def test_failure_after_readback_never_credits_route_exchange(tmp_path):
         ).returncode
         == 2
     )
+
+
+def test_signed_iso_vlan_trial_matches_its_exact_candidate_archive_and_observations():
+    trial = LAB.parents[1] / "fixtures/captures/vyos/rip-tagged/trial-1"
+    result = json.loads((trial / "trial.json").read_text())
+    assert result["schema"] == "opennv-vyos-ripv2-vlan/v1"
+    assert result["iso"] == {
+        "name": untagged_report.ISO,
+        "sha256": untagged_report.ISO_SHA,
+        "signature_verified": True,
+    }
+    assert result["archive_sha256"] == hashlib.sha256(bundle.archive()).hexdigest()
+    assert result["planned_vlan"] == 217 and result["physical_wire_capture"] is False
+    assert (
+        result["status"] == "pass"
+        and result["reason"] is None
+        and result["last_step"] == "complete"
+    )
+    assert result["observations"] == dict.fromkeys(untagged_report.CLAIMS, True)
+    for field in ("authentication", "packet_forwarding", "independent_router_interoperability"):
+        assert result[field + "_tested"] is False
+    candidate = (trial / "candidate.set").read_text()
+    running = (trial / "running-readback.set").read_text()
+    assert candidate == probe.CANDIDATE == (TAG / "candidate.set").read_text()
+    assert result["candidate_sha256"] == hashlib.sha256(candidate.encode("ascii")).hexdigest()
+    assert result["readback_statements"] == len(running.splitlines()) == 25
+    assert "eth0 vif 217 address" in running
+    assert "rip distribute-list interface eth0.217 prefix-list in" in running
+    assert "rip distribute-list interface eth0.217 prefix-list out" in running
+    assert parse("vyos", running) == parse("vyos", candidate)
+    assert check_device("vyos", candidate, readback=running).passed_offline_checks

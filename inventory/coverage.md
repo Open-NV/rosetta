@@ -12,7 +12,7 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | nxos | [172](../fixtures/typed/nxos.json) | [247](../fixtures/research/nxos.json) | 188 | 0 | 135 |
 | iosxr | [135](../fixtures/typed/iosxr.json) | [229](../fixtures/research/iosxr.json) | 134 | 30 | 125 |
 | eos | [160](../fixtures/typed/eos.json) | [215](../fixtures/research/eos.json) | 158 | 0 | 140 |
-| sonic | [119](../fixtures/typed/sonic.json) | [258](../fixtures/research/sonic.json) | 220 | 0 | 108 |
+| sonic | [119](../fixtures/typed/sonic.json) | [267](../fixtures/research/sonic.json) | 229 | 0 | 111 |
 | vyos | [147](../fixtures/typed/vyos.json) | [227](../fixtures/research/vyos.json) | 162 | 0 | 137 |
 
 ## ios
@@ -1620,6 +1620,15 @@ The [per-feature matrix](matrix.csv) identifies native cases and test gaps by pl
 | sonic-dhcp4-and-ranges | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-dhcp4-circuit-range | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
 | sonic-dhcp4-custom-port | dhcp-server | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang) |
+| sonic-chassis-thermal-fast | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-slow | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-status | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-thermal-interval | sonic-asic-sensors | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang) |
+| sonic-chassis-linecards | sonic-chassis-module | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang) |
+| sonic-chassis-fabric | sonic-chassis-module | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang) |
+| sonic-chassis-switch-host | sonic-chassis-module | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang) |
+| sonic-chassis-voq-pair | sonic-system-port | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang) |
+| sonic-chassis-voq-fabric | sonic-system-port | Typed | [Source](https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang) |
 
 ## vyos
 

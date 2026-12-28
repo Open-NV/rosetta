@@ -70,7 +70,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L1480) · [Inspect 1](../../fixtures/research/nxos.json#L1487) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | — | [Path](../schema/search.md#match-nxos-active-probes) | [Strict 3](../../fixtures/research/nxos.json#L794) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/nxos.json#L1298) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/nxos.json#L138) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -84,7 +84,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Ethernet pause | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L84) | Transmit and receive control, advertisement, peer response and pause counters |
 | NIC offload | ? | — | — | — | Checksum, segmentation, merging, switchdev, driver capability and packet captures |
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
-| Breakout and lanes | H | — | [Path](../schema/search.md#match-nxos-breakout-and-lanes) | [Plan 1](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
+| Breakout and lanes | H | — | [Path](../schema/search.md#match-nxos-breakout-and-lanes) | [Plan 3](../../fixtures/hardware/nxos.json#L12) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | H | [documented 298](#source-298) | [Path](../schema/search.md#match-nxos-poe) | [Plan 4](../../fixtures/hardware/nxos.json#L201) | Inline power, class, policing, negotiation and fault recovery |
 | Chassis and stacking | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L129) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | — | — | [Strict 1](../../fixtures/research/nxos.json#L808) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
@@ -263,7 +263,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-nxos-policing) | [Strict 1](../../fixtures/research/nxos.json#L668) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | — | [Path](../schema/search.md#match-nxos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/nxos.json#L675) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | — | [Inspect 1](../../fixtures/research/nxos.json#L689) · [Plan 1](../../fixtures/hardware/nxos.json#L30) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | — | [Inspect 1](../../fixtures/research/nxos.json#L682) · [Plan 1](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | — | [Inspect 1](../../fixtures/research/nxos.json#L682) · [Plan 2](../../fixtures/hardware/nxos.json#L3) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 1](../../fixtures/hardware/nxos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

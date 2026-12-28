@@ -68,7 +68,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | [Plan 1](../../fixtures/hardware/eos.json#L174) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | P | [local-rejection 512](#source-512) · [local-mismatch 521](#source-521) · [local-readback 522](#source-522) | — | [Strict 2](../../fixtures/research/eos.json#L710) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/eos.json#L1123) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1130) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Inspect 1](../../fixtures/research/eos.json#L1130) · [Plan 1](../../fixtures/hardware/eos.json#L282) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -261,7 +261,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Policing | P | — | [Path](../schema/search.md#match-eos-policing) | [Strict 1](../../fixtures/research/eos.json#L598) | Single/two rate, burst, units, color actions, counters and service hierarchy |
 | Shaping and scheduling | P | [local-readback 416](#source-416) | [Path](../schema/search.md#match-eos-shaping-and-scheduling) | [Strict 1](../../fixtures/research/eos.json#L605) | Hierarchy, weighted queues, priority, WFQ, rates, attachment and fairness |
 | Buffers and WRED | H | — | [Path](../schema/search.md#match-eos-buffers-and-wred) | [Inspect 1](../../fixtures/research/eos.json#L612) · [Plan 1](../../fixtures/hardware/eos.json#L138) | Pool allocation, headroom, thresholds, ECN, color profiles and microbursts |
-| Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 1](../../fixtures/hardware/eos.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
+| Lossless Ethernet | H | — | [Path](../schema/search.md#match-eos-lossless-ethernet) | [Inspect 1](../../fixtures/research/eos.json#L619) · [Plan 2](../../fixtures/hardware/eos.json#L12) | PFC, watchdog, pause, DCBX, ETS, RoCEv2 congestion and packet loss |
 | TCAM and hardware profiles | H | — | — | [Plan 2](../../fixtures/hardware/eos.json#L21) | Region carving, ACL slices, scale templates, NPU limits, reload and exhaustion |
 
 ## SD-WAN

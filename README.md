@@ -23,6 +23,7 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Traffic mirroring](docs/mirroring.md) covers selected SPAN, ERSPAN and VyOS port bindings. [TLS and trust profiles](docs/trust-profiles.md) cover declarative settings and certificate review checks.
 - [Route redistribution](docs/redistribution.md) covers selected OSPF, IS-IS and RIP export policies and [SONiC exports into BGP](docs/sonic-redistribution.md).
 - [RPKI cache clients](docs/rpki.md) cover endpoint settings and dependencies for five profiles.
+- [SONiC chassis](docs/sonic-chassis.md) covers internal thermal polling, module settings and distributed Ethernet system ports.
 - [SONiC DHCP tables](docs/sonic-dhcp.md) distinguish relay targets from server scopes, options and port or match assignments.
 - [Cisco DHCP servers](docs/cisco-dhcp.md) and [EOS and VyOS address pools](docs/dhcp-scopes.md) keep server settings separate from relay behavior.
 - [VPN route target check](docs/vpn-pair.md) compares explicit export and import directions, including one-way partner agreements. [VyOS VPN policy](docs/vyos-vpn.md) covers its VRF-specific settings.
@@ -31,7 +32,8 @@ Rosetta targets [Ethernet LAN and WAN handoffs](docs/ethernet-wan.md), including
 - [Managed XE application visibility](docs/sdwan-coverage.md) covers Cloud OnRamp telemetry and documented limits.
 - [SONiC distribution scope](docs/sonic-coverage.md) distinguishes community CONFIG_DB from vendor MAC ACLs and [Dell DHCP snooping and PTP examples](docs/sonic-distribution.md).
 - [Cisco TrustSec](docs/trustsec-adapter.md) covers manual Ethernet security group tags and selected monitoring settings.
-- [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst and Arista module and port group settings.
+- [Priority flow control](docs/pfc.md) and [SNMP notifications](docs/snmp-notifications.md) cover selected physical Ethernet and chassis settings.
+- [Ethernet breakout](docs/ethernet-breakout.md) maps selected Catalyst, Nexus, IOS XR, managed XE and Arista port settings.
 - [Ethernet port power](docs/poe.md) and [PTP and SyncE](docs/ethernet-timing.md) cover offline settings and the measurements that require physical ports.
 - [Hardware and controller qualification cases](inventory/hardware.md) give platform dependencies, documentation, candidate configurations and outstanding checks.
 - [Release-specific model index](inventory/schema/README.md) records source links, configuration branches, path counts and unresolved schema diagnostics. Classic IOS uses platform documentation.

@@ -1797,3 +1797,12 @@ iosxe-sdwan-transport-nms|Transport VPN
 iosxe-sdwan-transport-explicit-denials|Transport VPN
 iosxe-sdwan-transport-routing-services|Transport VPN
 iosxe-sdwan-transport-netconf|Transport VPN
+sonic-chassis-thermal-fast|Environmental alarms
+sonic-chassis-thermal-slow|Environmental alarms
+sonic-chassis-thermal-status|Environmental alarms
+sonic-chassis-thermal-interval|Environmental alarms
+sonic-chassis-linecards|Chassis and stacking
+sonic-chassis-fabric|Chassis and stacking
+sonic-chassis-switch-host|Chassis and stacking
+sonic-chassis-voq-pair|SONiC ASIC namespaces
+sonic-chassis-voq-fabric|SONiC ASIC namespaces

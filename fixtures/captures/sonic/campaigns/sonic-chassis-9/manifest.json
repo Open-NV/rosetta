@@ -1,0 +1,57 @@
+{
+  "schema": "opennv-rosetta-sonic-campaign-manifest/v1",
+  "campaign_id": "sonic-chassis-9",
+  "artifact_sha256": "70edc08645b119c226d217b0be2265e79af7dd9c52c23e5317e5d214f29b7f15",
+  "image_config_id": "sha256:dd6f7b5f5c96daf6bf7c4ad39420b291f21a09178dff1e4865166fe00a180934",
+  "build_label": "master.1318746-cbd805516",
+  "source_revision": "cbd805516d447590cbfaa934ee0a444a66673b2f",
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "case_id": "sonic-chassis-thermal-fast",
+      "status": "passed",
+      "input_sha256": "6590277dfe6615ead99ccbe1bc817b885d9573a9f225e8e41a223b2ce9a8a6e9"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-slow",
+      "status": "passed",
+      "input_sha256": "db8d307c1e9fc534b1a8eb410514dc5f0408e4d200b0747553bc7282cf08a5ea"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-status",
+      "status": "passed",
+      "input_sha256": "4c34b19a81faa21f7357478f328203151cd61f9fababaa8ca25c93922f02c066"
+    },
+    {
+      "case_id": "sonic-chassis-thermal-interval",
+      "status": "passed",
+      "input_sha256": "2df8852647e14894a82f6dd26aecb1774e33c28ef60b9b0ff1cc8c44513f99dd"
+    },
+    {
+      "case_id": "sonic-chassis-linecards",
+      "status": "passed",
+      "input_sha256": "d1a5a94a60238c4beac84afbccf2d209520c96e108ea24a46e7b88632fd5a160"
+    },
+    {
+      "case_id": "sonic-chassis-fabric",
+      "status": "passed",
+      "input_sha256": "7431d9301418a876419d14768b2d3aa98f14a2f1d30e4b0a3320d002db47143d"
+    },
+    {
+      "case_id": "sonic-chassis-switch-host",
+      "status": "passed",
+      "input_sha256": "721a4e8585f2f25957e9d0fc2dcaecfef278e0ac0caabd4b89a15f1bf8c80914"
+    },
+    {
+      "case_id": "sonic-chassis-voq-pair",
+      "status": "passed",
+      "input_sha256": "49b8aef178a51f70d661be15b25ff8f2f1b93c38dcf4a1edbb3fa0e83e7db85f"
+    },
+    {
+      "case_id": "sonic-chassis-voq-fabric",
+      "status": "passed",
+      "input_sha256": "769c7552bd989e7df18ebe7c7475808d6543c232a8ace38c124f66aaf70ae24b"
+    }
+  ]
+}

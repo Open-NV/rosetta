@@ -1,4 +1,26 @@
 {
+  "iosxr-8000-entity-sensor-variant": {
+    "native_sha256": "878d2169bc7da4fde996338ee8f1d74e1e0f1239f344a7ad25021028366883fc",
+    "statements": 2,
+    "syntax_sha256": "079a62a77e8647e90bf071cc39a4c53b6faf844ffaa6cf905ab5c8d987cbcd2e",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "family": "entity",
+              "scope": "all"
+            },
+            {
+              "family": "sensor",
+              "scope": "all"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
+  },
   "iosxr-8000-loss-recovery-delay": {
     "native_sha256": "e41ec9cc7257a16fe21f9ba28d21bb7f343d711cfcb6e10c781c27561ed0bbcc",
     "statements": 2,
@@ -613,13 +635,47 @@
     "native_sha256": "4c09dd6c7d5e5ba55b4bdd29696f51786db97f295065d4acfb445be2239d5fb8",
     "statements": 2,
     "syntax_sha256": "7b0478b2fd8ffcca7650830e3d18859f6d3af7a1a7157465143bbf634747b6d2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/0"
+              },
+              "name": "HundredGigE0/0/0/0"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "HundredGigE0/0/0/0"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-entity-sensor-notifications": {
     "native_sha256": "004b0da433e8764ff4b1ba793d9ad487ec9945d002728a115aa6b762dc349003",
     "statements": 1,
     "syntax_sha256": "c05b313cb08838a249ec203beb63be559aba9531a1ae162a72a7c0710f51d46a",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "family": "sensor",
+              "scope": "all"
+            }
+          ],
+          "profile": "iosxr"
+        }
+      }
+    }
   },
   "iosxr-macsec-link-a": {
     "native_sha256": "523dfac1ae5e7c36950ee95f41c5bbc95c5e17e047075e92d0deb2ad43b66d2d",
@@ -703,11 +759,65 @@
     "syntax_sha256": "9e9154b5a5f4f3027e5e23e134b13bf793f5a69d2720ff5da4b7dcb7c49982bc",
     "typed": null
   },
+  "iosxr-ncs5500-breakout-4x10-variant": {
+    "native_sha256": "37a9d41fbb56c754bb0cb1351658eab19f1bef30a06d7c02d9dc2422c2550bdb",
+    "statements": 1,
+    "syntax_sha256": "32d972c2830969b96312ab82bdd979d7364743041b7483d5f948b756a7b222dc",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxr",
+          "xr-port-range": [
+            {
+              "end-port": 3,
+              "location": "0/RP0/CPU0",
+              "mode": "4x10",
+              "start-port": 2
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxr-ncs5500-breakout-4x25": {
     "native_sha256": "5917467508535cd9c0e23f3bece47b14b4d09adc2101dcd3834cf1c147e2a5d3",
     "statements": 1,
     "syntax_sha256": "c44251bd112d396e1042dfb51e7cea2223de5c478f564d609731ed3dfdd32388",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxr",
+          "xr-port-range": [
+            {
+              "end-port": 1,
+              "location": "0/RP0/CPU0",
+              "mode": "4x25",
+              "start-port": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs5500-breakout-4x25-pair-variant": {
+    "native_sha256": "6d7bb7dd1ebe047f3452b37dcad39d612a8ed2f429cce8e1fed8d2596b5692c1",
+    "statements": 1,
+    "syntax_sha256": "bb079a12d14c82e8bf48f14559509a63f3c14737d3d0c885e6bc82ad0c68da66",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxr",
+          "xr-port-range": [
+            {
+              "end-port": 3,
+              "location": "0/RP0/CPU0",
+              "mode": "4x25",
+              "start-port": 2
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxr-ncs5500-gige-speed": {
     "native_sha256": "6e446660725e64c5bd14cc4399e5c9998517ad6a502684ea7cfd157bdaebee48",
@@ -777,6 +887,34 @@
               "name": "TenGigE0/0/0/1"
             }
           ]
+        }
+      }
+    }
+  },
+  "iosxr-ncs5500-pfc-100g-interface": {
+    "native_sha256": "f911f2835e9544218fac0bf14ef678c0ddb869fafd75a8d5e3e3e1ca0aca497d",
+    "statements": 2,
+    "syntax_sha256": "54783cdb7018d64fbf7ccfc0256b74bfc73b91f700b5b6d8dd84827854913c70",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "HundredGigE0/0/0/1"
+              },
+              "name": "HundredGigE0/0/0/1"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "HundredGigE0/0/0/1"
+            }
+          ],
+          "profile": "iosxr"
         }
       }
     }

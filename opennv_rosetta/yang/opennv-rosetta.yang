@@ -1285,7 +1285,7 @@ module opennv-rosetta {
     container ethernet-breakout {
       presence "Explicit Ethernet breakout or port group settings";
       leaf profile {
-        type enumeration { enum iosxe; enum eos; }
+        type enumeration { enum iosxe; enum eos; enum nxos; enum iosxr; enum iosxe_sdwan; }
         mandatory true;
       }
       list module-breakout {
@@ -1307,6 +1307,34 @@ module opennv-rosetta {
           mandatory true;
         }
       }
+      list nxos-breakout {
+        when "../profile = 'nxos'";
+        key "module port-range";
+        ordered-by user;
+        min-elements 1;
+        leaf module { type uint8 { range "1"; } }
+        leaf port-range { type string { pattern '[1-9][0-9]?(-[1-9][0-9]?)?'; } }
+        leaf map { type enumeration { enum "10g-4x"; enum "25g-4x"; } mandatory true; }
+      }
+      list xr-port-range {
+        when "../profile = 'iosxr'";
+        key "start-port end-port";
+        ordered-by user;
+        min-elements 1;
+        leaf start-port { type uint8 { range "0..254"; } }
+        leaf end-port { type uint8 { range "1..255"; } }
+        leaf location { type string { pattern '0/RP0/CPU0'; } mandatory true; }
+        leaf mode { type enumeration { enum "4x10"; enum "4x25"; } mandatory true; }
+      }
+      list sdwan-subslot-breakout {
+        when "../profile = 'iosxe_sdwan'";
+        key "subslot port-id";
+        ordered-by user;
+        min-elements 1;
+        leaf subslot { type string { pattern '0/2'; } }
+        leaf speed { type enumeration { enum "10g"; } mandatory true; }
+        leaf port-id { type enumeration { enum native_port_0; enum native_port_4; enum native_port_8; enum all; } mandatory true; }
+      }
     }
     container cisco-trustsec {
       presence "Bounded Cisco TrustSec manual SGT or monitor-mode configuration.";
@@ -1319,6 +1347,11 @@ module opennv-rosetta {
         type boolean;
         must ". = 'true'";
         mandatory true;
+      }
+      leaf monitor-keyword {
+        when "../profile = 'iosxe'";
+        type enumeration { enum all; }
+        description "Keep the procedure's all spelling distinct from enable in the worked example.";
       }
       list manual-interface {
         when "../profile = 'ios' or ../profile = 'nxos'";
@@ -2227,6 +2260,109 @@ module opennv-rosetta {
         leaf interface { type string; }
         leaf trust { type enumeration { enum cos; enum dscp; } }
         leaf shape-rate-kbps { type uint32; }
+      }
+    }
+    container pfc {
+      presence "Ethernet Priority Flow Control settings are configured.";
+      leaf profile {
+        type enumeration {
+          enum eos;
+          enum nxos;
+          enum iosxr;
+        }
+        mandatory true;
+      }
+      list interface {
+        key "name";
+        min-elements 1;
+        leaf name {
+          type string;
+        }
+        leaf mode {
+          type enumeration {
+            enum auto;
+            enum on;
+            enum off;
+          }
+          mandatory true;
+        }
+        list priority {
+          key "id";
+          leaf id {
+            type uint8 {
+              range "0..7";
+            }
+          }
+          leaf disposition {
+            type enumeration {
+              enum drop;
+              enum no-drop;
+            }
+            mandatory true;
+          }
+        }
+      }
+    }
+    container snmp-notifications {
+      presence "SNMP notification generation settings";
+      leaf profile {
+        type enumeration { enum ios; enum iosxe; enum nxos; enum iosxr; enum eos; }
+        mandatory true;
+      }
+      list notification-group {
+        key "family";
+        min-elements 1;
+        ordered-by user;
+        must "(scope = 'all' and count(event) = 0) or (scope = 'selected' and count(event) > 0)";
+        leaf family {
+          type enumeration { enum envmon; enum entity; enum sensor; }
+        }
+        leaf scope {
+          type enumeration { enum all; enum selected; }
+          mandatory true;
+        }
+        leaf-list event {
+          ordered-by user;
+          type enumeration {
+            enum fan; enum shutdown; enum status; enum supply; enum temperature;
+            enum entity_fan_status_change; enum entity_mib_change;
+            enum entity_module_inserted; enum entity_module_removed;
+            enum entity_module_status_change; enum entity_power_out_change;
+            enum entity_power_status_change; enum entity_unrecognised_module;
+          }
+        }
+      }
+    }
+    container sonic-chassis {
+      presence "Explicit SONiC thermal sensor, chassis module or VoQ settings";
+      must "thermal-poller or module or system-port";
+      leaf profile { type enumeration { enum sonic; } mandatory true; }
+      container thermal-poller {
+        presence "Internal ASIC thermal sensor polling";
+        must "enabled or interval";
+        leaf enabled { type boolean; }
+        leaf interval { type uint32 { range "1..999"; } units seconds; }
+      }
+      list module {
+        key name;
+        must "admin-status or power-on-delay or graceful-shutdown-timeout";
+        leaf name { type string { pattern '(LINE-CARD|FABRIC-CARD|DPU)[0-9]+|SWITCH-HOST'; } }
+        leaf admin-status { type enumeration { enum up; enum down; } }
+        leaf power-on-delay { when "../name = 'SWITCH-HOST'"; type uint32; units seconds; }
+        leaf graceful-shutdown-timeout { when "../name = 'SWITCH-HOST'"; type uint32; units seconds; }
+      }
+      list system-port {
+        key "hostname asic interface";
+        unique "system-port-id";
+        leaf hostname { type string { length "1..63"; } }
+        leaf asic { type string { pattern '[Aa][Ss][Ii][Cc][0-9]{1,2}'; } }
+        leaf interface { type string { pattern 'Ethernet[0-9]{1,120}'; } }
+        leaf core-index { type uint8 { range "0..7"; } mandatory true; }
+        leaf core-port-index { type uint16; mandatory true; }
+        leaf num-voq { type uint8 { range "1..8"; } mandatory true; }
+        leaf speed { type uint32 { range "1..800000"; } units Mbps; mandatory true; }
+        leaf switch-id { type uint16; mandatory true; }
+        leaf system-port-id { type uint32; mandatory true; }
       }
     }
     container sonic-flex-counters {

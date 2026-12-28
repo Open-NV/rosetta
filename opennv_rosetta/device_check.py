@@ -88,6 +88,25 @@ def _check(profile, text, implicit_vrfs):
                     issues.add("sdwan-transport-ntp-server-review-required")
             elif name in {"dhcp", "dns", "ntp", "stun"}:
                 issues.add("sdwan-transport-service-denial-release-review-required")
+    if "ethernet-breakout" in device:
+        issues.add("breakout-hardware-and-port-migration-review-required")
+        if profile == "iosxe_sdwan":
+            issues.add("sdwan-breakout-manager-preview-review-required")
+    if "pfc" in device:
+        issues.add("pfc-queue-and-peer-review-required")
+    if "cisco-trustsec" in device:
+        issues.add("trustsec-tag-and-enforcement-review-required")
+    if "snmp-notifications" in device:
+        issues.add("snmp-notification-delivery-review-required")
+    if chassis := device.get("sonic-chassis"):
+        if "module" in chassis:
+            issues.add("chassis-power-and-redundancy-review-required")
+            if any(module.get("graceful-shutdown-timeout") == 0 for module in chassis["module"]):
+                issues.add("chassis-immediate-power-off")
+        if "system-port" in chassis:
+            issues.add("voq-asic-topology-review-required")
+        if "thermal-poller" in chassis:
+            issues.add("thermal-sensor-polling-review-required")
     if device.keys() & {"eos-ptp", "cisco-ptp"}:
         issues.add("clock-hardware-profile-and-lock-review-required")
     if "telemetry" in device:

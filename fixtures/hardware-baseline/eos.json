@@ -21,7 +21,35 @@
     "native_sha256": "c07fda46d0a565084206934e8ea05f94ad3326851b22b4a7f8d6e17ee2daf5e1",
     "statements": 3,
     "syntax_sha256": "2c07d62319c23c27a9d226686690fee5a54e2cfc999bafc03a727bfd9f2429ca",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1"
+              },
+              "name": "Ethernet1"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "Ethernet1",
+              "priority": [
+                {
+                  "disposition": "no-drop",
+                  "id": 3
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
   },
   "eos-7050-ptp-boundary-clock": {
     "native_sha256": "1123201431276268b13f40d3d9c0199c5e0dcca550d6444f99a6289284569eda",
@@ -189,6 +217,40 @@
     "syntax_sha256": "18009bfb9456cbb13df7b56eea179aa56be6a2cafb36e760f2534b46dad13253",
     "typed": null
   },
+  "eos-dcs7050-pfc-priority5": {
+    "native_sha256": "3238bbb277e1ec35877d6c6051d82551d2910a8192cfe415f18dfeb1a4a29281",
+    "statements": 3,
+    "syntax_sha256": "32cb6c70f98f50b88d262b3167f076bacafd1787744985e1897bf1a71c601340",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet2"
+              },
+              "name": "Ethernet2"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "Ethernet2",
+              "priority": [
+                {
+                  "disposition": "no-drop",
+                  "id": 5
+                }
+              ]
+            }
+          ],
+          "profile": "eos"
+        }
+      }
+    }
+  },
   "eos-dual-supervisor-sso": {
     "native_sha256": "60dfe8f72bc210d330726627e6d3d6c9a296ce599450e76e75656c0379bf91fe",
     "statements": 2,
@@ -198,6 +260,24 @@
         "eos-chassis": {
           "profile": "eos",
           "redundancy-protocol": "sso"
+        }
+      }
+    }
+  },
+  "eos-entity-trap-variant": {
+    "native_sha256": "cc0bc956a2266d7eafed649108f2fd4ff61198512a951f3fdfcbe82d96072018",
+    "statements": 1,
+    "syntax_sha256": "abfbc51472508ecec22cf26408ab83c8837d379aeb3c78bea5e3656177d9c6d2",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "family": "entity",
+              "scope": "all"
+            }
+          ],
+          "profile": "eos"
         }
       }
     }

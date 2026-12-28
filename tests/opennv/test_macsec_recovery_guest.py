@@ -221,3 +221,16 @@ def test_wrong_interface_never_counts_as_down():
     )
     with pytest.raises(recovery.RecoveryFailure, match="down_state"):
         recovery._parent_is_up(runtime)
+
+
+def test_down_link_bounds_transmissions_independently_of_missing_responses():
+    def run(argv, timeout):
+        assert "-w" not in argv
+        assert argv[argv.index("-c") + 1] == "3"
+        assert argv[argv.index("-W") + 1] == "1"
+        assert timeout == recovery.PING_TIMEOUT_SECONDS == 8
+        return SimpleNamespace(
+            returncode=1, stdout=b"3 packets transmitted, 0 received, 100% packet loss"
+        )
+
+    assert recovery._ping(SimpleNamespace(run=run), (3, 0), "down_ping") == (3, 0)

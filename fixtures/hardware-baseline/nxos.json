@@ -522,11 +522,62 @@
       }
     }
   },
+  "nxos-n9k-breakout-1port-10g-variant": {
+    "native_sha256": "3ce9cbb0373304589e4f0a94920ed928023380e69f32c0eca536d576a6ed3236",
+    "statements": 1,
+    "syntax_sha256": "7aec6769523d5b64de15a6b6f4d35a4b8589315fffe6de1f5d2d3c48591431ab",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "nxos-breakout": [
+            {
+              "map": "10g-4x",
+              "module": 1,
+              "port-range": "2"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n9k-breakout-25g-variant": {
+    "native_sha256": "acbd26fe61ceaeb9777feee36a96694fc376f459d4d7a568265f373fa37410af",
+    "statements": 1,
+    "syntax_sha256": "e507ceb1d12fecf6b372b6d4b1931df6975cfe611000cc6d38f13a3f12718068",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "nxos-breakout": [
+            {
+              "map": "25g-4x",
+              "module": 1,
+              "port-range": "1"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
   "nxos-n9k-breakout-4x10": {
     "native_sha256": "299a469fc4ac9c4893ce291160e8d6384937bf617efae8ff73a52631b644abd8",
     "statements": 1,
     "syntax_sha256": "683c4d9950957f7abb09e6472bcbfd295b63a219f944f49a569dce4dd00ab13e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "nxos-breakout": [
+            {
+              "map": "10g-4x",
+              "module": 1,
+              "port-range": "1"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n9k-dual-host-scale": {
     "native_sha256": "e7a8bc3484dd087cf7bb33842b833612cf4e08d67e5f831199443be5fe346f0a",
@@ -538,7 +589,41 @@
     "native_sha256": "cc0bc956a2266d7eafed649108f2fd4ff61198512a951f3fdfcbe82d96072018",
     "statements": 1,
     "syntax_sha256": "abfbc51472508ecec22cf26408ab83c8837d379aeb3c78bea5e3656177d9c6d2",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "family": "entity",
+              "scope": "all"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
+  "nxos-n9k-entity-selected-variant": {
+    "native_sha256": "9dcfc712b88756b18009a39b961466a24d83868eedd0c6eead35a6938da9dd43",
+    "statements": 1,
+    "syntax_sha256": "e0872dafdcbbfc0eda4997a5e4e6e116af4eaf5e70a483679b61b83d9766ae91",
+    "typed": {
+      "opennv-rosetta:device": {
+        "snmp-notifications": {
+          "notification-group": [
+            {
+              "event": [
+                "entity_fan_status_change",
+                "entity_module_inserted"
+              ],
+              "family": "entity",
+              "scope": "selected"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n9k-grid-redundancy": {
     "native_sha256": "944252e0ae5ebba15c249e618cb9b55e6fc4c88f4617b3876d7a0acfb1aead7d",
@@ -615,11 +700,61 @@
       }
     }
   },
+  "nxos-n9k-pfc-dcbx-auto": {
+    "native_sha256": "84b3749e458408e6d91655fd1c775039539c1e358b8d811437f5807bfe5d4c45",
+    "statements": 2,
+    "syntax_sha256": "1eeefb7194635ecf888b383b4698f93380ff1bc1d7909ffbab6d4b44c1aa1b67",
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/2"
+              },
+              "name": "Ethernet1/2"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "auto",
+              "name": "Ethernet1/2"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
+  },
   "nxos-n9k-pfc-on": {
     "native_sha256": "130e2ab6df5c1692edb5303ba96c5b5c49f3486f5560c40001a1feb4a7f1eb38",
     "statements": 2,
     "syntax_sha256": "1d52cd919ea8314268bc65614223ff2831defac7fa55929a2dcb1a15f1d4a6b1",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "interfaces": {
+          "interface": [
+            {
+              "config": {
+                "name": "Ethernet1/1"
+              },
+              "name": "Ethernet1/1"
+            }
+          ]
+        },
+        "pfc": {
+          "interface": [
+            {
+              "mode": "on",
+              "name": "Ethernet1/1"
+            }
+          ],
+          "profile": "nxos"
+        }
+      }
+    }
   },
   "nxos-n9k-port-fec-assertion": {
     "native_sha256": "a3d23974ee3479efb70ad5184c756bdcd874d4fa863c8808147216711e2afd39",

@@ -304,5 +304,41 @@
     "native": "interface Ethernet2/8\n cts manual\n  policy static sgt 2\ninterface Ethernet2/9\n cts manual\n  policy static sgt 0xffef\n",
     "scope": "Nexus 7000 with TrustSec-capable module and trusted lab link",
     "verification": "Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports."
+  },
+  {
+    "id": "nxos-n9k-entity-selected-variant",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=307",
+    "assumption": "Nexus 9000 NX-OS 10.6(x). Selects fan-state and module-inserted entity notifications. A recipient and compatible platform hardware are configured separately.",
+    "native": "snmp-server enable traps entity entity_fan_status_change entity_module_inserted",
+    "scope": "Nexus 9000 entity notification selection",
+    "verification": "Confirm the selected entity notification keywords in running configuration."
+  },
+  {
+    "id": "nxos-n9k-breakout-1port-10g-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_overview_9x.html",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.7(x); per-port breakout form is documented, but port capability and 10G mode are exact chassis, line-card, port-quad, optic and release dependent. The change removes prior interface configuration on the affected 40G port.",
+    "native": "interface breakout module 1 port 2 map 10g-4x",
+    "scope": "Cisco Nexus 9300 class, NX-OS 10.7(x), one documented 40G-capable parent port",
+    "verification": "Check child interface enumeration and link state on the exact parent port and compatible four-lane cable."
+  },
+  {
+    "id": "nxos-n9k-breakout-25g-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=140",
+    "assumption": "Cisco Nexus 9000 NX-OS 10.6(x); documentation includes the 25g-4x map form. Exact model and port support is not inferred from command syntax.",
+    "native": "interface breakout module 1 port 1 map 25g-4x",
+    "scope": "Cisco Nexus 9000 hardware with a supported 100G-to-4x25G parent port, NX-OS 10.6(x)",
+    "verification": "Confirm the hardware capability, child interface list, compatible optics and all four lane links on an isolated port."
+  },
+  {
+    "id": "nxos-n9k-pfc-dcbx-auto",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/configure-priority-flow-control_2.html",
+    "assumption": "NX-OS 10.7(x) on a supported Nexus 9000 port. Auto advertises the active policy's no-drop CoS and depends on successful DCBX negotiation with the peer.",
+    "native": "interface Ethernet1/2\n priority-flow-control mode auto",
+    "scope": "Cisco Nexus 9300-FX3-class physical Ethernet port, NX-OS 10.7(x)",
+    "verification": "show interface priority-flow-control displays negotiated PFC state. Verify policy mapping and DCBX compatibility on both endpoints."
   }
 ]

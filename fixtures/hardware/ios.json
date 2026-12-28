@@ -277,5 +277,14 @@
     "native": "interface GigabitEthernet2/22\n cts manual\n  policy static sgt 1\ninterface GigabitEthernet2/23\n cts manual\n  policy static sgt 65533\n",
     "scope": "IOS 15SY, TrustSec-enabled Catalyst interface",
     "verification": "Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports."
+  },
+  {
+    "id": "ios-3750x-envmon-selected-variant",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s4.html",
+    "assumption": "IOS 15S command reference. Selects fan and temperature environmental notifications. A separately configured SNMP receiver and supported chassis sensors are required for delivery.",
+    "native": "snmp-server enable traps envmon fan temperature",
+    "scope": "IOS global environmental notification selection",
+    "verification": "Confirm the selected running-config line and verify sensor availability and receiver configuration separately."
   }
 ]

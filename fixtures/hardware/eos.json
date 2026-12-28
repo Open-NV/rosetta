@@ -277,5 +277,23 @@
     "native": "hardware port-group 1 select Et17-20\n",
     "scope": "Arista DCS-7050Q-16 group 1, EOS 4.37 Ethernet Ports guide",
     "verification": "After an isolated mode change check the active SFP+ group, inactive QSFP+ group, and forwarding on each active port."
+  },
+  {
+    "id": "eos-entity-trap-variant",
+    "feature": "Environmental alarms",
+    "source": "https://www.arista.com/en/um-eos/eos-snmp",
+    "assumption": "EOS 4.37.x. Enables global entity SNMP notification generation. A receiver and SNMP-enabled delivery VRF are separate prerequisites.",
+    "native": "snmp-server enable traps entity",
+    "scope": "EOS global entity notification generation",
+    "verification": "Confirm the trap-family setting in running configuration and verify receiver reachability independently."
+  },
+  {
+    "id": "eos-dcs7050-pfc-priority5",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control",
+    "assumption": "EOS 4.37.1F on an ASIC and Ethernet port that support PFC. Priority 5 and the no-drop setting are synthetic and must agree with QoS classification, buffer allocation, and the peer.",
+    "native": "interface Ethernet2\n priority-flow-control on\n priority-flow-control priority 5 no-drop",
+    "scope": "Arista DCS-7050X3-class physical Ethernet port, EOS 4.37.1F",
+    "verification": "show interfaces priority-flow-control reports the selected PFC priority and state. Hardware support and counters require a qualified port and PFC peer."
   }
 ]

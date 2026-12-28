@@ -547,5 +547,23 @@
     "native": "interface GigabitEthernet2\n control-plane input LAB-PUNT",
     "scope": "Managed Catalyst IOS XE 17.9.1a qualification, interface control input",
     "verification": "Review the policy attachment and control packet counters. Verify routing traffic still reaches the control plane."
+  },
+  {
+    "id": "iosxe-sdwan-breakout-native-port-4-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN 17.14.1a qualified command reference; port native_port_4 maps to physical port 0/2/4 in Bay 2 of supported platforms. The source shows a required no interface cleanup after breakout in controller mode, which this command-only example intentionally omits.",
+    "native": "hw-module subslot 0/2 breakout 10g port native_port_4",
+    "scope": "Cisco 8500-12X4QC Bay 2 in Catalyst SD-WAN controller mode, IOS XE SD-WAN 17.14.1a",
+    "verification": "In a dedicated rack, verify four Te0/2/4 through Te0/2/7 child interfaces and synchronize Manager-visible configuration after the documented interface cleanup."
+  },
+  {
+    "id": "iosxe-sdwan-breakout-all-ports-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html",
+    "assumption": "Cisco IOS XE Catalyst SD-WAN 17.14.1a command reference documents `all` for all Bay 2 ports. This can affect multiple physical ports and requires the documented controller-mode interface cleanup; it is not intended as a deployment recommendation.",
+    "native": "hw-module subslot 0/2 breakout 10g port all",
+    "scope": "Cisco 8500-12X4QC Bay 2 in Catalyst SD-WAN controller mode, IOS XE SD-WAN 17.14.1a",
+    "verification": "Only on an isolated platform, enumerate all resulting child interfaces and confirm Manager configuration consistency and link operation."
   }
 ]

@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "d7d4b8f6698c1263868499a4638c35b47c90c2438d07032828b8e8bb5b5da906",
+  "baseline": {
+    "counter_delta": {
+      "local_rx_decrypted_octets": 316,
+      "local_tx_encrypted_packets": 3,
+      "peer_rx_decrypted_octets": 258,
+      "peer_tx_encrypted_packets": 5
+    },
+    "received": 3,
+    "sent": 3
+  },
+  "capture_time_utc": "2026-12-28T06:10:50.324148+00:00",
+  "iso": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+  "iso_sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+  "key_rollover_tested": false,
+  "minisign_verified": true,
+  "peer_parent_down": {
+    "received": 0,
+    "sent": 3
+  },
+  "physical_link_tested": false,
+  "restored": {
+    "counter_delta": {
+      "local_rx_decrypted_octets": 258,
+      "local_tx_encrypted_packets": 3,
+      "peer_rx_decrypted_octets": 258,
+      "peer_tx_encrypted_packets": 4
+    },
+    "received": 3,
+    "sent": 3
+  },
+  "schema": "opennv-vyos-macsec-link-recovery/v1",
+  "status": "pass",
+  "topology": "one live ISO, two guest-only Ethernet ports, VyOS and a namespaced Linux peer",
+  "wire_confidentiality_tested": false
+}

@@ -4,7 +4,7 @@
 
 Lab target — [SONiC VS](https://github.com/sonic-net/sonic-buildimage/blob/master/platform/vs/README.vsdocker.md) CONFIG_DB and software paths.
 
-Of 208 feature families, **114** have primary examples, **82** have strict offline cases and **96** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
+Of 208 feature families, **114** have primary examples, **85** have strict offline cases and **99** have at least one local readback. Counts overlap. One successful case cannot qualify a whole family, release or platform.
 
 | Plan | Families | Evidence needed or available |
 |---|---:|---|
@@ -69,7 +69,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L899) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | ? | — | — | — | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | [local-readback 232](#source-232) | — | [Inspect 1](../../fixtures/research/sonic.json#L423) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | [local-readback 607](#source-607) | — | [Strict 4](../../fixtures/research/sonic.json#L1809) · [Plan 1](../../fixtures/hardware/sonic.json#L93) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 
@@ -85,7 +85,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Hardware flow offload | ? | — | — | — | Flow table attachment, NIC acceleration, eligibility, hardware counts and software fallback |
 | Breakout and lanes | H | [local-readback 49](#source-49) | [Path](../schema/search.md#match-sonic-breakout-and-lanes) | [Vector 1](../../fixtures/typed/sonic.json#L214) · [Strict 1](../../fixtures/research/sonic.json#L192) · [Plan 1](../../fixtures/hardware/sonic.json#L3) | Profile selection, child interfaces, naming, reload and dependency order |
 | PoE | ? | — | — | — | Inline power, class, policing, negotiation and fault recovery |
-| Chassis and stacking | H | — | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | [Plan 1](../../fixtures/hardware/sonic.json#L102) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
+| Chassis and stacking | H | [local-readback 607](#source-607) | [Path](../schema/search.md#match-sonic-chassis-and-stacking) | [Strict 3](../../fixtures/research/sonic.json#L1837) · [Plan 1](../../fixtures/hardware/sonic.json#L102) | Stack member IDs, priorities, virtual chassis, VDC and module provisioning |
 | Link detection | P | [local-readback 310](#source-310) | — | [Strict 1](../../fixtures/research/sonic.json#L906) · [Plan 1](../../fixtures/hardware/sonic.json#L165) | Carrier delay, debounce, dampening, UDLD, errdisable and recovery |
 | Loopback | V | [local-readback 28](#source-28) · [local-readback 41](#source-41) | [Path](../schema/search.md#match-sonic-loopback) | [Strict 2](../../fixtures/research/sonic.json#L38) | Numbered, host routes, secondary addresses, VRF, source use |
 | Ethernet WAN | P | [documented 442](#source-442) · [documented 443](#source-443) · [local-readback 478](#source-478) · [local-readback 479](#source-479) · [local-readback 480](#source-480) · [local-readback 481](#source-481) · [local-readback 482](#source-482) · [local-readback 483](#source-483) | [Path](../schema/search.md#match-sonic-ethernet-wan) | [Strict 6](../../fixtures/research/sonic.json#L1648) | Routed and tagged handoffs, /31 and /127 endpoints, service VRFs, MTU, edge policy and link protection |
@@ -299,7 +299,7 @@ Example links open the first case in each group. Vector includes independent exp
 | IOS XR hierarchy | - | — | — | — | Admin versus XR, interface preconfigure, bundles, groups, inherit and commit model |
 | EOS extensions | - | — | — | — | Daemon config, aliases, extensions, management API transport and config sessions |
 | SONiC persistence | V | [local-readback 228](#source-228) | — | [Inspect 1](../../fixtures/research/sonic.json#L395) | CONFIG_DB saved versus running, incremental patch, defaults, FRR split versus unified |
-| SONiC ASIC namespaces | H | — | — | [Plan 1](../../fixtures/hardware/sonic.json#L111) | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
+| SONiC ASIC namespaces | H | [local-readback 607](#source-607) | — | [Strict 2](../../fixtures/research/sonic.json#L1858) · [Plan 1](../../fixtures/hardware/sonic.json#L111) | Front-end/back-end ASIC, VOQ, fabric, per-namespace config and synchronization |
 | VyOS configuration tree | - | — | — | — | Set/delete, show commands, config.boot, groups, commit-confirm and rollback |
 | VyOS VPP | - | — | — | — | Dataplane selection, NIC binding, XDP, cross-connect, interface mapping and isolation |
 | SONiC counter polling | P | [caveat 431](#source-431) · [local-readback 447](#source-447) · [local-readback 448](#source-448) · [local-readback 449](#source-449) · [local-readback 450](#source-450) · [local-readback 451](#source-451) · [local-readback 452](#source-452) · [local-readback 453](#source-453) · [local-readback 454](#source-454) · [local-readback 455](#source-455) · [local-readback 456](#source-456) · [local-readback 457](#source-457) · [local-readback 458](#source-458) · [local-readback 459](#source-459) · [local-readback 460](#source-460) · [local-readback 461](#source-461) · [local-readback 462](#source-462) · [local-readback 463](#source-463) · [local-readback 464](#source-464) · [local-readback 465](#source-465) · [local-readback 466](#source-466) · [local-readback 467](#source-467) · [local-readback 468](#source-468) · [local-readback 469](#source-469) · [local-readback 470](#source-470) · [local-readback 471](#source-471) · [local-readback 472](#source-472) · [local-readback 473](#source-473) · [local-readback 474](#source-474) · [local-readback 475](#source-475) · [local-readback 476](#source-476) | [Path](../schema/search.md#match-sonic-sonic-counter-polling) | [Strict 30](../../fixtures/research/sonic.json#L1438) | Flex counter groups, enable state, startup delay, polling interval, bulk size and ASIC support |
@@ -1814,3 +1814,9 @@ The upstream model and VS database cover VLAN server and binding settings. Verif
 **local-readback** · [Docker VS master.1318746-cbd805516 buffer trial 1](../../fixtures/captures/sonic/buffers/trial-1.json)
 
 Seven synthetic CONFIG_DB tables returned matching pool, profile, priority group, queue, scheduler and WRED values on a disposable VS. No orchagent, ASIC programming, queue service, ECN marking or traffic test.
+
+### Source 607
+
+**local-readback** · [Docker VS master.1318746-cbd805516 chassis trial 1](../../fixtures/captures/sonic/campaigns/sonic-chassis-9/manifest.json)
+
+Nine isolated CONFIG_DB comparisons matched four thermal polling configurations, three chassis module policies and two VoQ Ethernet topologies. No sensor event, module action, queue programming or forwarding was tested.

@@ -70,7 +70,7 @@ Example links open the first case in each group. Vector includes independent exp
 | Packet capture | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1137) | Embedded capture, direction, circular buffer, ACL and export |
 | Active probes | V | [documented 3](#source-3) | — | [Strict 2](../../fixtures/research/ios.json#L206) | IP SLA, track objects, UDP jitter, ICMP, HTTP and thresholds |
 | Counters and thresholds | P | — | — | [Inspect 1](../../fixtures/research/ios.json#L1144) | Counter width, refresh, clear, link transitions, rates and storms |
-| Environmental alarms | H | — | — | [Plan 1](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |
+| Environmental alarms | H | — | — | [Plan 2](../../fixtures/hardware/ios.json#L111) | Power budget, sensors, fan thresholds and failure notifications |
 
 ## Interfaces
 

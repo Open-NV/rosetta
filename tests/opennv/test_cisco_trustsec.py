@@ -125,3 +125,22 @@ def test_manual_tags_remain_bound_to_their_ports():
         parse("nxos", native + native)
     with pytest.raises(ConfigError):
         validate({"profile": []})
+
+
+def test_global_monitor_spellings_do_not_collapse_without_device_evidence():
+    procedure = "cts role-based monitor all\n"
+    example = "cts role-based monitor enable\n"
+    explicit = parse("iosxe", procedure)
+    assert explicit != parse("iosxe", example)
+    assert translate("iosxe", explicit) == procedure
+    assert translate("iosxe", parse("iosxe", example)) == example
+    for malformed in (
+        procedure + example,
+        procedure + procedure,
+        "cts role-based monitor permissions from 2 to 3 ipv4\n",
+    ):
+        with pytest.raises(ConfigError):
+            parse("iosxe", malformed)
+    explicit["opennv-rosetta:device"]["cisco-trustsec"]["monitor-keyword"] = "all\nextra"
+    with pytest.raises(ConfigError):
+        translate("iosxe", explicit)

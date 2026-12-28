@@ -254,6 +254,14 @@ Separate isolated Ethernet ports use the documented numeric endpoints. Confirm t
 
 **Verification required**  Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports.
 
+### ios-3750x-envmon-selected-variant
+
+**Environmental alarms** · IOS global environmental notification selection · [Reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/nm-snmp-cr-book/nm-snmp-cr-s4.html)
+
+IOS 15S command reference. Selects fan and temperature environmental notifications. A separately configured SNMP receiver and supported chassis sensors are required for delivery.
+
+**Verification required**  Confirm the selected running-config line and verify sensor availability and receiver configuration separately.
+
 ## [iosxe](../fixtures/hardware/iosxe.json)
 
 ### iosxe-c9300-ptp-boundary
@@ -503,6 +511,22 @@ Range inferred from the module-specific port limit. Requires compatible 40G opti
 Each stack member has two eligible uplinks. The same port number on different members names distinct interfaces.
 
 **Verification required**  Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change.
+
+### iosxe-c9300-trustsec-monitor-all
+
+**TrustSec** · Physical Catalyst 9300 TrustSec SGACL monitor mode · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/cts/b_1718_cts_9300_cg/configuring_security_group_acl_policies.html)
+
+Procedure step 3 uses all. The worked example uses enable. Confirm command availability and readback on the target build before treating them as equivalent. Requires TrustSec and counters enabled.
+
+**Verification required**  Inspect the running configuration and show cts role-based permissions with controlled test groups. Verify the monitored state and counters independently of policy enforcement.
+
+### iosxe-c9300-envmon-selected-variant
+
+**Environmental alarms** · Physical Catalyst 9300 environmental monitor · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/network_management_commands.html)
+
+Catalyst 9300 IOS XE 17.18.x. Selects environmental shutdown and power-supply notifications. Configure a receiver separately and check the exact chassis sensors.
+
+**Verification required**  The running configuration should retain the two selected envmon event names.
 
 ## [iosxe_sdwan](../fixtures/hardware/iosxe_sdwan.json)
 
@@ -994,6 +1018,22 @@ The named policy and eligible platform must be validated. This is the interface 
 
 **Verification required**  Review the policy attachment and control packet counters. Verify routing traffic still reaches the control plane.
 
+### iosxe-sdwan-breakout-native-port-4-variant
+
+**Breakout and lanes** · Cisco 8500-12X4QC Bay 2 in Catalyst SD-WAN controller mode, IOS XE SD-WAN 17.14.1a · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Cisco IOS XE Catalyst SD-WAN 17.14.1a qualified command reference; port native_port_4 maps to physical port 0/2/4 in Bay 2 of supported platforms. The source shows a required no interface cleanup after breakout in controller mode, which this command-only example intentionally omits.
+
+**Verification required**  In a dedicated rack, verify four Te0/2/4 through Te0/2/7 child interfaces and synchronize Manager-visible configuration after the documented interface cleanup.
+
+### iosxe-sdwan-breakout-all-ports-variant
+
+**Breakout and lanes** · Cisco 8500-12X4QC Bay 2 in Catalyst SD-WAN controller mode, IOS XE SD-WAN 17.14.1a · [Reference](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-interface-commands.html)
+
+Cisco IOS XE Catalyst SD-WAN 17.14.1a command reference documents `all` for all Bay 2 ports. This can affect multiple physical ports and requires the documented controller-mode interface cleanup; it is not intended as a deployment recommendation.
+
+**Verification required**  Only on an isolated platform, enumerate all resulting child interfaces and confirm Manager configuration consistency and link operation.
+
 ## [nxos](../fixtures/hardware/nxos.json)
 
 ### nxos-n9k-pfc-on
@@ -1268,6 +1308,38 @@ Separate isolated Ethernet ports use the documented numeric endpoints. Confirm t
 
 **Verification required**  Compare each configured tag with the operational tag on its own port and inspect tagged frames at the peer. Check that no policy is inherited across ports.
 
+### nxos-n9k-entity-selected-variant
+
+**Environmental alarms** · Nexus 9000 entity notification selection · [Reference](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x.pdf#page=307)
+
+Nexus 9000 NX-OS 10.6(x). Selects fan-state and module-inserted entity notifications. A recipient and compatible platform hardware are configured separately.
+
+**Verification required**  Confirm the selected entity notification keywords in running configuration.
+
+### nxos-n9k-breakout-1port-10g-variant
+
+**Breakout and lanes** · Cisco Nexus 9300 class, NX-OS 10.7(x), one documented 40G-capable parent port · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-107x/m_overview_9x.html)
+
+Cisco Nexus 9000 NX-OS 10.7(x); per-port breakout form is documented, but port capability and 10G mode are exact chassis, line-card, port-quad, optic and release dependent. The change removes prior interface configuration on the affected 40G port.
+
+**Verification required**  Check child interface enumeration and link state on the exact parent port and compatible four-lane cable.
+
+### nxos-n9k-breakout-25g-variant
+
+**Breakout and lanes** · Cisco Nexus 9000 hardware with a supported 100G-to-4x25G parent port, NX-OS 10.6(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/interfaces/cisco-nexus-9000-series-nx-os-interfaces-configuration-guide-release-106x.pdf#page=140)
+
+Cisco Nexus 9000 NX-OS 10.6(x); documentation includes the 25g-4x map form. Exact model and port support is not inferred from command syntax.
+
+**Verification required**  Confirm the hardware capability, child interface list, compatible optics and all four lane links on an isolated port.
+
+### nxos-n9k-pfc-dcbx-auto
+
+**Lossless Ethernet** · Cisco Nexus 9300-FX3-class physical Ethernet port, NX-OS 10.7(x) · [Reference](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/configuration/qos/cisco-n9000-series-nx-os-quality-of-service-configuration-guide-release-10-7-x/configuring-priority-flow-control/configure-priority-flow-control_2.html)
+
+NX-OS 10.7(x) on a supported Nexus 9000 port. Auto advertises the active policy's no-drop CoS and depends on successful DCBX negotiation with the peer.
+
+**Verification required**  show interface priority-flow-control displays negotiated PFC state. Verify policy mapping and DCBX compatibility on both endpoints.
+
 ## [iosxr](../fixtures/hardware/iosxr.json)
 
 ### iosxr-ncs5500-ptp-clock
@@ -1296,7 +1368,7 @@ FEC availability is constrained by line card, port speed, and optic. Standard FE
 
 ### iosxr-cisco8000-pfc
 
-**Lossless Ethernet** · Cisco 8000 physical Ethernet interface, IOS XR 24.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular_qos/modular-qos-config-cisco8000/wrapper-qos-pfc/configurable-ecn-threshold-and-marking-probability-values.html)
+**Lossless Ethernet** · Cisco 8000 physical Ethernet interface, IOS XR 24.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular_qos/modular-qos-config-cisco8000/wrapper-qos-pfc/configure-pfc-on-interfaces.html)
 
 Assumes an applicable hardware PFC profile has already been selected. Requires compatible queue mapping, peer and line card.
 
@@ -1533,6 +1605,38 @@ Cisco NCS 5500 IOS XR 24.x hybrid timing configuration. Use only an Ethernet por
 Cisco IOS XR NCS 5500 Release 24.4.1 or later. This preference links SyncE source selection to the selected PTP receiver only among equal candidates. lower-quality or lower-priority SyncE sources still follow normal G.781 selection. The interface must be visible in show frequency synchronization selection.
 
 **Verification required**  Confirm the preference in show running-config frequency synchronization and inspect selected SyncE/PTP inputs and lock state.
+
+### iosxr-8000-entity-sensor-variant
+
+**Environmental alarms** · Cisco 8000 IOS XR entity and sensor notification families · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-snmp-server-commands.html)
+
+Cisco 8000 IOS XR 7.x command reference. Enables entity modification and sensor notifications. Hardware support, notification receiver, and task authorization must be checked on the target.
+
+**Verification required**  Confirm both notification family commands in the running configuration.
+
+### iosxr-ncs5500-breakout-4x25-pair-variant
+
+**Breakout and lanes** · Cisco NCS 5500 with a supported line card at location 0/RP0/CPU0, IOS XR 25.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/preconfiguring-physical-interfaces.pdf#page=8)
+
+Cisco NCS 5500 IOS XR 25.x; an even/odd port pair is selected for the documented 4x25 mode. Pair eligibility and optics are line-card/port-group specific and a pair cannot be treated as four software-only lanes.
+
+**Verification required**  Verify the resulting four 25G child interfaces, disabled sibling behavior, optics and line-card state on the exact pair.
+
+### iosxr-ncs5500-breakout-4x10-variant
+
+**Breakout and lanes** · Cisco NCS 5500 with a supported line card at location 0/RP0/CPU0, IOS XR 25.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/preconfiguring-physical-interfaces.pdf#page=8)
+
+Cisco NCS 5500 IOS XR 25.x; the source documents 4x10 mode using an even/odd pair. This model does not capture per-line-card port limits or other mode combinations.
+
+**Verification required**  Verify the four 10G child interfaces, port-group conflicts, compatible optics and forwarding state in a lab.
+
+### iosxr-ncs5500-pfc-100g-interface
+
+**Lossless Ethernet** · Cisco NCS 5500 100G physical Ethernet port, IOS XR 26.x · [Reference](https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/26xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-26xx/configuring-ethernet-interfaces.html)
+
+IOS XR 26.x NCS 5500 with a PFC-qualified 40G or 100G physical port, required 8-priority egress queueing profile, compatible line-card PFC profile, and matching peer. PFC settings must be consistent across bundle members if a bundle is present; this example deliberately uses a standalone port.
+
+**Verification required**  show controllers HundredGigE0/0/0/1 priority-flow-control reports per-CoS state and counters. Verify line-card prerequisites separately.
 
 ## [eos](../fixtures/hardware/eos.json)
 
@@ -1783,6 +1887,22 @@ This example assumes EOS support for a one-step boundary clock on the selected E
 On DCS-7050Q-16, Et17-20 selects four SFP+ ports in group 1. A forwarding agent restart can interrupt service.
 
 **Verification required**  After an isolated mode change check the active SFP+ group, inactive QSFP+ group, and forwarding on each active port.
+
+### eos-entity-trap-variant
+
+**Environmental alarms** · EOS global entity notification generation · [Reference](https://www.arista.com/en/um-eos/eos-snmp)
+
+EOS 4.37.x. Enables global entity SNMP notification generation. A receiver and SNMP-enabled delivery VRF are separate prerequisites.
+
+**Verification required**  Confirm the trap-family setting in running configuration and verify receiver reachability independently.
+
+### eos-dcs7050-pfc-priority5
+
+**Lossless Ethernet** · Arista DCS-7050X3-class physical Ethernet port, EOS 4.37.1F · [Reference](https://www.arista.com/en/um-eos/eos-dcbx-and-flow-control)
+
+EOS 4.37.1F on an ASIC and Ethernet port that support PFC. Priority 5 and the no-drop setting are synthetic and must agree with QoS classification, buffer allocation, and the peer.
+
+**Verification required**  show interfaces priority-flow-control reports the selected PFC priority and state. Hardware support and counters require a qualified port and PFC peer.
 
 ## [sonic](../fixtures/hardware/sonic.json)
 

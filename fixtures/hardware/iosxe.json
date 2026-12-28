@@ -277,5 +277,23 @@
     "native": "hw-module breakout module 1 port 1-2 switch 1\nhw-module breakout module 1 port 1-2 switch 2\n",
     "scope": "Cisco Catalyst 9300 with C9300-NM-2Q dual-mode uplinks, IOS XE 17.14",
     "verification": "Check child interface enumeration, parent port state, optics and forwarding on each lane after the required hardware change."
+  },
+  {
+    "id": "iosxe-c9300-trustsec-monitor-all",
+    "feature": "TrustSec",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/cts/b_1718_cts_9300_cg/configuring_security_group_acl_policies.html",
+    "assumption": "Procedure step 3 uses all. The worked example uses enable. Confirm command availability and readback on the target build before treating them as equivalent. Requires TrustSec and counters enabled.",
+    "native": "cts role-based monitor all\n",
+    "scope": "Physical Catalyst 9300 TrustSec SGACL monitor mode",
+    "verification": "Inspect the running configuration and show cts role-based permissions with controlled test groups. Verify the monitored state and counters independently of policy enforcement."
+  },
+  {
+    "id": "iosxe-c9300-envmon-selected-variant",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/command_reference/b_1718_9300_cr/network_management_commands.html",
+    "assumption": "Catalyst 9300 IOS XE 17.18.x. Selects environmental shutdown and power-supply notifications. Configure a receiver separately and check the exact chassis sensors.",
+    "native": "snmp-server enable traps envmon shutdown supply",
+    "scope": "Physical Catalyst 9300 environmental monitor",
+    "verification": "The running configuration should retain the two selected envmon event names."
   }
 ]

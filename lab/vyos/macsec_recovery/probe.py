@@ -90,6 +90,8 @@ def _run(runtime, argv, reason: str, *, timeout: float = 5.0) -> str:
 
 
 def _ping(runtime, expected: tuple[int, int], reason: str) -> tuple[int, int]:
+    # With iputils -w, count limits answers instead of transmissions.
+    # Bound the process externally so a down link still gets exactly 3 probes.
     try:
         result = runtime.run(
             [
@@ -103,8 +105,6 @@ def _ping(runtime, expected: tuple[int, int], reason: str) -> tuple[int, int]:
                 "3",
                 "-W",
                 "1",
-                "-w",
-                str(PING_TIMEOUT_SECONDS - 1),
                 base_probe.PEER_ADDR.split("/")[0],
             ],
             timeout=PING_TIMEOUT_SECONDS,

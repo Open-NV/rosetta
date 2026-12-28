@@ -123,6 +123,44 @@
     "syntax_sha256": "502c3d44a2c0c0208f5d097693ba48235ddf833adbf25b9f5878fa6bb177dac0",
     "typed": null
   },
+  "iosxe-sdwan-breakout-all-ports-variant": {
+    "native_sha256": "1c0591be6b10b6f8344eccec0e7ed31e0cb2618bb285d15e43e0bc6f7da1fb90",
+    "statements": 1,
+    "syntax_sha256": "9bab7872591326c00b39ea1b0d17e48bcbbfc21918c080161957ff39051c86b4",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxe_sdwan",
+          "sdwan-subslot-breakout": [
+            {
+              "port-id": "all",
+              "speed": "10g",
+              "subslot": "0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "iosxe-sdwan-breakout-native-port-4-variant": {
+    "native_sha256": "341515a9afb1b9d37ce2aa3035cccdb12ce3fbbc27551f668aea049df7e55b74",
+    "statements": 1,
+    "syntax_sha256": "4893133bcb537ac073dcfdc1fa89076fb342b60b404fe54ed41baa02b4999e34",
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxe_sdwan",
+          "sdwan-subslot-breakout": [
+            {
+              "port-id": "native_port_4",
+              "speed": "10g",
+              "subslot": "0/2"
+            }
+          ]
+        }
+      }
+    }
+  },
   "iosxe-sdwan-c8200-bootstrap-transport": {
     "native_sha256": "8fbba284e13cf1f85cee9f48de559f17ca12ada9c62dd0ada30dac3ee5d3fe3c",
     "statements": 13,
@@ -516,7 +554,20 @@
     "native_sha256": "a912e0cce74cebe03988df81123f63bfd33906106e1c1f8d6c1ed61ef72ce557",
     "statements": 1,
     "syntax_sha256": "59abac67e94259df5f6f3d60188e84ade21907542cb6ff811731e5ce8706944e",
-    "typed": null
+    "typed": {
+      "opennv-rosetta:device": {
+        "ethernet-breakout": {
+          "profile": "iosxe_sdwan",
+          "sdwan-subslot-breakout": [
+            {
+              "port-id": "native_port_0",
+              "speed": "10g",
+              "subslot": "0/2"
+            }
+          ]
+        }
+      }
+    }
   },
   "iosxe-sdwan-sw-access": {
     "native_sha256": "7122aee5d52a443799fc00595acff6b3f773ad1e122c7c3e7e65e168d37ebe13",

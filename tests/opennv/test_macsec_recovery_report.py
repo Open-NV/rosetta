@@ -96,3 +96,38 @@ def test_recovery_archive_identity_is_bound_to_both_guest_sources(tmp_path):
     path.write_bytes(packed + b"changed")
     with pytest.raises(ValueError):
         report.evidence(tmp_path, 0)
+
+
+def test_original_deadline_trial_retains_failure_without_sample_credit():
+    import json
+
+    path = SCRIPT.parents[3] / "fixtures/captures/vyos/macsec-recovery/trial-1.json"
+    actual = json.loads(path.read_text())
+    assert actual.pop("capture_time_utc")
+    digest = "0be8b78081df7741f85379c7d2ccf472ccc3f9434cd5d394bc0a5c0d236e13f4"
+    assert actual == report.decode_progress(
+        START.replace(SHA, digest) + "fail down_ping\n", digest, 1
+    )
+    assert "baseline" not in actual and "restored" not in actual
+
+
+def test_signed_iso_outage_and_recovery_replay_strict_marker():
+    import json
+
+    path = SCRIPT.parents[3] / "fixtures/captures/vyos/macsec-recovery/trial-2.json"
+    actual = json.loads(path.read_text())
+    assert actual.pop("capture_time_utc")
+    digest = hashlib.sha256(bundle.archive()).hexdigest()
+    assert actual["archive_sha256"] == digest
+    assert actual["peer_parent_down"] == {"sent": 3, "received": 0}
+    samples = []
+    for key in ("baseline", "restored"):
+        stage = actual[key]
+        assert stage["sent"] == stage["received"] == 3
+        samples.extend(str(stage["counter_delta"][col]) for col in report.COLUMNS)
+    value = START.replace(SHA, digest) + "PASS 3 3 3 0 3 3 " + " ".join(samples) + "\n"
+    assert actual == report.decode_progress(value, digest, 0)
+    assert not any(
+        actual[key]
+        for key in ("key_rollover_tested", "wire_confidentiality_tested", "physical_link_tested")
+    )

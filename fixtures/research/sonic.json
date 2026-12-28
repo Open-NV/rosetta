@@ -1804,5 +1804,68 @@
     "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-dhcp-server-ipv4.yang",
     "assumption": "Synthetic CONFIG_DB fragment. Requires Vlan100 and Ethernet0 with an unambiguous alias or matching port name. Verify IPv4 service activation, port membership, client selection, and leases separately. Match conditions combine by AND. Database field fidelity alone cannot prove daemon support.",
     "native": "{\n  \"DHCP_SERVER_IPV4\": {\n    \"Vlan100\": {\n      \"gateway\": \"192.0.2.1\",\n      \"lease_time\": \"3600\",\n      \"mode\": \"PORT\",\n      \"netmask\": \"255.255.255.0\",\n      \"state\": \"up\",\n      \"customized_options\": \"LAB-OPT\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_CUSTOMIZED_OPTIONS\": {\n    \"LAB-OPT\": {\n      \"always_send\": \"false\",\n      \"id\": \"224\",\n      \"type\": \"string\",\n      \"value\": \"lab-value\"\n    }\n  },\n  \"DHCP_SERVER_IPV4_PORT\": {\n    \"Vlan100|Ethernet0\": {\n      \"ips\": \"192.0.2.55\"\n    }\n  }\n}\n"
+  },
+  {
+    "id": "sonic-chassis-thermal-fast",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Explicit thermal polling fields only. Omitted settings are unspecified. Confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"1\"\n    },\n    \"ASIC_SENSORS_POLLER_STATUS\": {\n      \"admin_status\": \"enable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-slow",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Explicit thermal polling fields only. Omitted settings are unspecified. Confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"999\"\n    },\n    \"ASIC_SENSORS_POLLER_STATUS\": {\n      \"admin_status\": \"disable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-status",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Explicit thermal polling fields only. Omitted settings are unspecified. Confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_STATUS\": {\n      \"admin_status\": \"enable\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-thermal-interval",
+    "feature": "sonic-asic-sensors",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-asic-sensors.yang",
+    "assumption": "Explicit thermal polling fields only. Omitted settings are unspecified. Confirm sensor availability and cadence on physical silicon separately.",
+    "native": "{\n  \"ASIC_SENSORS\": {\n    \"ASIC_SENSORS_POLLER_INTERVAL\": {\n      \"interval\": \"45\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-linecards",
+    "feature": "sonic-chassis-module",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang",
+    "assumption": "Synthetic module IDs. Use only with the disposable database. Changing module state or BMC power timers on a real chassis can interrupt service.",
+    "native": "{\n  \"CHASSIS_MODULE\": {\n    \"LINE-CARD1\": {\n      \"admin_status\": \"up\"\n    },\n    \"LINE-CARD2\": {\n      \"admin_status\": \"down\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-fabric",
+    "feature": "sonic-chassis-module",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang",
+    "assumption": "Synthetic module IDs. Use only with the disposable database. Changing module state or BMC power timers on a real chassis can interrupt service.",
+    "native": "{\n  \"CHASSIS_MODULE\": {\n    \"FABRIC-CARD0\": {\n      \"admin_status\": \"up\"\n    },\n    \"DPU1\": {\n      \"admin_status\": \"up\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-switch-host",
+    "feature": "sonic-chassis-module",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-chassis-module.yang",
+    "assumption": "Synthetic module IDs. Use only with the disposable database. Changing module state or BMC power timers on a real chassis can interrupt service.",
+    "native": "{\n  \"CHASSIS_MODULE\": {\n    \"SWITCH-HOST\": {\n      \"power_on_delay\": \"15\",\n      \"graceful_shutdown_timeout\": \"180\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-voq-pair",
+    "feature": "sonic-system-port",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang",
+    "assumption": "Synthetic VoQ Ethernet topology only. Verify ASIC namespace, switch ownership, physical port indices and queue assignments against the HWSKU on each card.",
+    "native": "{\n  \"SYSTEM_PORT\": {\n    \"linecard01|asic0|Ethernet0\": {\n      \"core_index\": \"0\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"8\",\n      \"speed\": \"100000\",\n      \"switch_id\": \"1\",\n      \"system_port_id\": \"100\"\n    },\n    \"linecard01|asic1|Ethernet4\": {\n      \"core_index\": \"0\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"8\",\n      \"speed\": \"400000\",\n      \"switch_id\": \"2\",\n      \"system_port_id\": \"200\"\n    }\n  }\n}"
+  },
+  {
+    "id": "sonic-chassis-voq-fabric",
+    "feature": "sonic-system-port",
+    "source": "https://github.com/sonic-net/sonic-buildimage/blob/07b0b1a0c25ee58a97959932c46ac11afcce4982/src/sonic-yang-models/yang-models/sonic-system-port.yang",
+    "assumption": "Synthetic VoQ Ethernet topology only. Verify ASIC namespace, switch ownership, physical port indices and queue assignments against the HWSKU on each card.",
+    "native": "{\n  \"SYSTEM_PORT\": {\n    \"linecard02|asic7|Ethernet32\": {\n      \"core_index\": \"7\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"8\",\n      \"speed\": \"800000\",\n      \"switch_id\": \"3\",\n      \"system_port_id\": \"300\"\n    },\n    \"linecard03|ASIC0|Ethernet32\": {\n      \"core_index\": \"1\",\n      \"core_port_index\": \"5\",\n      \"num_voq\": \"1\",\n      \"speed\": \"25000\",\n      \"switch_id\": \"4\",\n      \"system_port_id\": \"400\"\n    }\n  }\n}"
   }
 ]

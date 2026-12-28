@@ -22,11 +22,14 @@ from . import (
     multicast,
     multichassis,
     pbr_policy,
+    pfc,
     qos,
     rip,
     rpki,
     sflow,
+    snmp_notifications,
     sonic_access,
+    sonic_chassis,
     sonic_dhcp,
     sonic_fabric,
     sonic_flex,
@@ -59,6 +62,9 @@ FEATURES = {
     "eos-vxlan": eos_vxlan,
     "eos-ptp": eos_ptp,
     "vyos-vxlan": vyos_vxlan,
+    "pfc": pfc,
+    "snmp-notifications": snmp_notifications,
+    "sonic-chassis": sonic_chassis,
     "sonic-dhcp": sonic_dhcp,
     "sonic-redistribution": sonic_redistribution,
     "sonic-fabric": sonic_fabric,
@@ -116,7 +122,11 @@ def validate(device):
                     raise ConfigError("EOS CPU mirror sessions belong to the chassis profile")
             if key == "sonic-redistribution":
                 sonic_redistribution.validate_ownership(device)
-            if key == "pbr-policy":
+            if key == "pfc":
+                pfc.validate_pause_conflicts(
+                    device[key], device.get("interfaces", {}).get("interface", [])
+                )
+            elif key == "pbr-policy":
                 pbr_policy.validate(device[key], device.get("access-lists", {}))
             else:
                 module.validate(device[key])
@@ -125,6 +135,7 @@ def validate(device):
 # Definitions for these subtrees have to follow ACLs and precede the port
 # stanzas. VyOS emits a flat command set through render() as usual.
 EMBEDDED = (
+    "pfc",
     "cisco-ptp",
     "eos-ptp",
     "ipv6-first-hop-security",

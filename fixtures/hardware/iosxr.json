@@ -29,7 +29,7 @@
   {
     "id": "iosxr-cisco8000-pfc",
     "feature": "Lossless Ethernet",
-    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular_qos/modular-qos-config-cisco8000/wrapper-qos-pfc/configurable-ecn-threshold-and-marking-probability-values.html",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/modular_qos/modular-qos-config-cisco8000/wrapper-qos-pfc/configure-pfc-on-interfaces.html",
     "assumption": "Assumes an applicable hardware PFC profile has already been selected. Requires compatible queue mapping, peer and line card.",
     "native": "interface HundredGigE0/0/0/0\n priority-flow-control mode on",
     "scope": "Cisco 8000 physical Ethernet interface, IOS XR 24.x",
@@ -295,5 +295,41 @@
     "native": "frequency synchronization\n synchronous-ethernet prefer-interface ptp-receiver\n",
     "scope": "Cisco NCS 5500 with PTP and SyncE inputs in hybrid mode, IOS XR 24.4.1 or later",
     "verification": "Confirm the preference in show running-config frequency synchronization and inspect selected SyncE/PTP inputs and lock state."
+  },
+  {
+    "id": "iosxr-8000-entity-sensor-variant",
+    "feature": "Environmental alarms",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-snmp-server-commands.html",
+    "assumption": "Cisco 8000 IOS XR 7.x command reference. Enables entity modification and sensor notifications. Hardware support, notification receiver, and task authorization must be checked on the target.",
+    "native": "snmp-server traps entity\nsnmp-server traps sensor",
+    "scope": "Cisco 8000 IOS XR entity and sensor notification families",
+    "verification": "Confirm both notification family commands in the running configuration."
+  },
+  {
+    "id": "iosxr-ncs5500-breakout-4x25-pair-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/preconfiguring-physical-interfaces.pdf#page=8",
+    "assumption": "Cisco NCS 5500 IOS XR 25.x; an even/odd port pair is selected for the documented 4x25 mode. Pair eligibility and optics are line-card/port-group specific and a pair cannot be treated as four software-only lanes.",
+    "native": "hw-module port-range 2 3 location 0/RP0/CPU0 mode 4x25",
+    "scope": "Cisco NCS 5500 with a supported line card at location 0/RP0/CPU0, IOS XR 25.x",
+    "verification": "Verify the resulting four 25G child interfaces, disabled sibling behavior, optics and line-card state on the exact pair."
+  },
+  {
+    "id": "iosxr-ncs5500-breakout-4x10-variant",
+    "feature": "Breakout and lanes",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/25xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-25xx/preconfiguring-physical-interfaces.pdf#page=8",
+    "assumption": "Cisco NCS 5500 IOS XR 25.x; the source documents 4x10 mode using an even/odd pair. This model does not capture per-line-card port limits or other mode combinations.",
+    "native": "hw-module port-range 2 3 location 0/RP0/CPU0 mode 4x10",
+    "scope": "Cisco NCS 5500 with a supported line card at location 0/RP0/CPU0, IOS XR 25.x",
+    "verification": "Verify the four 10G child interfaces, port-group conflicts, compatible optics and forwarding state in a lab."
+  },
+  {
+    "id": "iosxr-ncs5500-pfc-100g-interface",
+    "feature": "Lossless Ethernet",
+    "source": "https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/interfaces/26xx/configuration/guide/b-interfaces-hardware-component-cg-ncs5500-26xx/configuring-ethernet-interfaces.html",
+    "assumption": "IOS XR 26.x NCS 5500 with a PFC-qualified 40G or 100G physical port, required 8-priority egress queueing profile, compatible line-card PFC profile, and matching peer. PFC settings must be consistent across bundle members if a bundle is present; this example deliberately uses a standalone port.",
+    "native": "interface HundredGigE0/0/0/1\n priority-flow-control mode on",
+    "scope": "Cisco NCS 5500 100G physical Ethernet port, IOS XR 26.x",
+    "verification": "show controllers HundredGigE0/0/0/1 priority-flow-control reports per-CoS state and counters. Verify line-card prerequisites separately."
   }
 ]

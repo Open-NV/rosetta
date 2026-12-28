@@ -6,11 +6,21 @@ import re
 
 from .model import ConfigError
 
-PROFILES = {"iosxe", "eos"}
+PROFILES = {"iosxe", "eos", "nxos", "iosxr", "iosxe_sdwan"}
 _CISCO = re.compile(r"hw-module breakout module (1) port ([1-4](?:-[1-4])?) switch ([1-8])\Z")
 _EOS = re.compile(r"hardware port-group (1) select (Et15/1-4|Et17-20)\Z")
+_NXOS = re.compile(
+    r"interface breakout module ([1-9][0-9]?) port ([1-9][0-9]{0,2}(?:-[1-9][0-9]{0,2})?) map (10g-4x|25g-4x)\Z"
+)
+_IOSXR = re.compile(
+    r"hw-module port-range ([0-9]{1,3}) ([0-9]{1,3}) location (0/RP0/CPU0) mode (4x10|4x25)\Z"
+)
+_SDWAN = re.compile(r"hw-module subslot (0/2) breakout (10g) port (native_port_(?:0|4|8)|all)\Z")
 _CISCO_HEAD = "hw-module breakout module"
 _EOS_HEAD = "hardware port-group"
+_NXOS_HEAD = "interface breakout module"
+_IOSXR_HEAD = "hw-module port-range"
+_SDWAN_HEAD = "hw-module subslot"
 
 
 def _fail():
@@ -27,8 +37,21 @@ def _ports(port_range: str) -> set[int]:
     _fail()
 
 
+def _port_numbers(port_range: str, *, minimum: int, maximum: int) -> set[int]:
+    if not re.fullmatch(r"[1-9][0-9]{0,2}(?:-[1-9][0-9]{0,2})?", port_range):
+        _fail()
+    bounds = [int(part) for part in port_range.split("-")]
+    if any(not minimum <= value <= maximum for value in bounds):
+        _fail()
+    if len(bounds) == 1:
+        return {bounds[0]}
+    if bounds[0] >= bounds[1] or bounds[1] - bounds[0] > 63:
+        _fail()
+    return set(range(bounds[0], bounds[1] + 1))
+
+
 class Projection:
-    """Consume only documented global IOS XE or EOS breakout statements."""
+    """Consume documented global Ethernet lane selections for the selected profile."""
 
     def __init__(self, profile: str):
         if not isinstance(profile, str) or profile not in PROFILES:
@@ -64,12 +87,50 @@ class Projection:
             validate(candidate)
             self.entries.append(item)
             return True
+        if self.profile == "nxos" and command.startswith(_NXOS_HEAD):
+            match = _NXOS.fullmatch(command)
+            if not match:
+                _fail()
+            item = {"module": int(match[1]), "port-range": match[2], "map": match[3]}
+            candidate = {"profile": self.profile, "nxos-breakout": [*self.entries, item]}
+            validate(candidate)
+            self.entries.append(item)
+            return True
+        if self.profile == "iosxr" and command.startswith(_IOSXR_HEAD):
+            match = _IOSXR.fullmatch(command)
+            if not match:
+                _fail()
+            item = {
+                "start-port": int(match[1]),
+                "end-port": int(match[2]),
+                "location": match[3],
+                "mode": match[4],
+            }
+            candidate = {"profile": self.profile, "xr-port-range": [*self.entries, item]}
+            validate(candidate)
+            self.entries.append(item)
+            return True
+        if self.profile == "iosxe_sdwan" and command.startswith(_SDWAN_HEAD):
+            match = _SDWAN.fullmatch(command)
+            if not match:
+                _fail()
+            item = {"subslot": match[1], "speed": match[2], "port-id": match[3]}
+            candidate = {"profile": self.profile, "sdwan-subslot-breakout": [*self.entries, item]}
+            validate(candidate)
+            self.entries.append(item)
+            return True
         return False
 
     def data(self) -> dict | None:
         if not self.entries:
             return None
-        key = "module-breakout" if self.profile == "iosxe" else "port-group"
+        key = {
+            "iosxe": "module-breakout",
+            "eos": "port-group",
+            "nxos": "nxos-breakout",
+            "iosxr": "xr-port-range",
+            "iosxe_sdwan": "sdwan-subslot-breakout",
+        }[self.profile]
         result = {"profile": self.profile, key: list(self.entries)}
         return validate(result)
 
@@ -82,7 +143,13 @@ def validate(data: dict) -> dict:
     ):
         _fail()
     profile = data["profile"]
-    key = "module-breakout" if profile == "iosxe" else "port-group"
+    key = {
+        "iosxe": "module-breakout",
+        "eos": "port-group",
+        "nxos": "nxos-breakout",
+        "iosxr": "xr-port-range",
+        "iosxe_sdwan": "sdwan-subslot-breakout",
+    }[profile]
     if set(data) != {"profile", key} or not isinstance(data[key], list) or not data[key]:
         _fail()
     entries = data[key]
@@ -105,7 +172,7 @@ def validate(data: dict) -> dict:
             if previous & ports:
                 _fail()
             previous.update(ports)
-    else:
+    elif profile == "eos":
         groups: set[int] = set()
         for item in entries:
             if (
@@ -119,6 +186,69 @@ def validate(data: dict) -> dict:
             ):
                 _fail()
             groups.add(item["group"])
+    elif profile == "nxos":
+        occupied: dict[int, set[int]] = {}
+        for item in entries:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"module", "port-range", "map"}
+                or type(item["module"]) is not int
+                or item["module"] != 1
+                or not isinstance(item["port-range"], str)
+                or not isinstance(item["map"], str)
+                or item["map"] not in {"10g-4x", "25g-4x"}
+            ):
+                _fail()
+            ports = _port_numbers(item["port-range"], minimum=1, maximum=64)
+            previous = occupied.setdefault(item["module"], set())
+            if previous & ports:
+                _fail()
+            previous.update(ports)
+    elif profile == "iosxr":
+        occupied: set[int] = set()
+        for item in entries:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"start-port", "end-port", "location", "mode"}
+                or type(item["start-port"]) is not int
+                or type(item["end-port"]) is not int
+                or not 0 <= item["start-port"] <= 254
+                or not 1 <= item["end-port"] <= 255
+                or item["start-port"] % 2 != 0
+                or item["end-port"] % 2 != 1
+                or item["end-port"] != item["start-port"] + 1
+                or not isinstance(item["location"], str)
+                or item["location"] != "0/RP0/CPU0"
+                or not isinstance(item["mode"], str)
+                or item["mode"] not in {"4x10", "4x25"}
+            ):
+                _fail()
+            ports = set(range(item["start-port"], item["end-port"] + 1))
+            if occupied & ports:
+                _fail()
+            occupied.update(ports)
+    elif profile == "iosxe_sdwan":
+        ports: set[str] = set()
+        for item in entries:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"subslot", "speed", "port-id"}
+                or not isinstance(item["subslot"], str)
+                or item["subslot"] != "0/2"
+                or not isinstance(item["speed"], str)
+                or item["speed"] != "10g"
+                or not isinstance(item["port-id"], str)
+                or item["port-id"] not in {"native_port_0", "native_port_4", "native_port_8", "all"}
+            ):
+                _fail()
+            selected = (
+                {"native_port_0", "native_port_4", "native_port_8"}
+                if item["port-id"] == "all"
+                else {item["port-id"]}
+            )
+            if ports & selected:
+                _fail()
+            ports.update(selected)
     return data
 
 
@@ -135,6 +265,21 @@ def render(profile: str, data: dict) -> str:
         lines = [
             f"hardware port-group {item['group']} select {item['mode']}"
             for item in data["port-group"]
+        ]
+    elif profile == "nxos":
+        lines = [
+            f"interface breakout module {item['module']} port {item['port-range']} map {item['map']}"
+            for item in data["nxos-breakout"]
+        ]
+    elif profile == "iosxr":
+        lines = [
+            f"hw-module port-range {item['start-port']} {item['end-port']} location {item['location']} mode {item['mode']}"
+            for item in data["xr-port-range"]
+        ]
+    elif profile == "iosxe_sdwan":
+        lines = [
+            f"hw-module subslot {item['subslot']} breakout {item['speed']} port {item['port-id']}"
+            for item in data["sdwan-subslot-breakout"]
         ]
     else:
         _fail()
