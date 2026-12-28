@@ -29,3 +29,7 @@ does not prove that the NICs support bonding, that the upstream LACP partner is
 matched, or that failover traffic behaves correctly. Review switch-side LACP,
 physical member state, NIC driver/kernel support, and expected failover before
 deployment. Parent interface addressing is not evidence of reachability.
+
+## Active-backup traffic
+
+A [separate isolated trial](../lab/vyos/failover/) used two virtual links and a Linux bridge peer in the same guest. After the active link was taken down, the other member became active. The peer returned three replies at baseline, three after the switch and three after the original link returned. The [recorded counters](../fixtures/captures/vyos/failover/trial-2.json) describe reachability at these checkpoints. Loss during convergence, independent peer behavior and physical failover remain open.

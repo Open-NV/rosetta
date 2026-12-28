@@ -32,3 +32,9 @@ measurements on the intended equipment.
 The generator also injects one unsupported last statement or field in each full-size document. It reports success only when the strict parser rejects that change. The negative check is excluded from the positive timing measurements.
 
 A run with 5,000 entries per document processes 80,000 entries across 16 independent documents. The RIP cases exercise parsing and order preservation. Their synthetic interface counts and externally named filters do not imply hardware capacity or a complete partner deployment.
+
+## Fleet comparisons
+
+Run `python tools/scale_fleet.py --copies 128` from the repository root with the project installed. The [batch checker](fleet.md) processes each of 1,024 synthetic device pairs in sequence. The generator uses a different hostname for every device and changes the observed hostname in 64 pairs, spread across all eight profiles. All other pairs retain the alternate native formatting.
+
+The test verifies the row number, profile, comparison, issue code and result for every pair. It also requires the batch to fail when deliberate changes are present. The timer covers comparison, excluding input creation and cleanup. Temporary files are removed at the end. This measures repeated processing of eight configuration shapes. It cannot establish how often unseen production syntax will be supported.

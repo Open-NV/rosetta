@@ -524,9 +524,11 @@ def marker(status: str, details: dict[str, int] | str) -> str:
 
 
 def main() -> int:
-    print("ROSETTA_STARTED", flush=True)
+    # A serial shell can end its redraw with CR and no LF. Start a distinct line
+    # so the terminal reader never needs to match within an echoed command.
+    print("\nROSETTA_STARTED", flush=True)
     status, details = probe()
-    print(marker(status, details), flush=True)
+    print("\n" + marker(status, details), flush=True)
     return 0 if status == "PASS" else 1
 
 

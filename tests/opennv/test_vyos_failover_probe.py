@@ -1,6 +1,7 @@
 """Offline safety and report-contract tests for the VyOS failover probe."""
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -205,3 +206,60 @@ def test_counters_before_readback_do_not_count_as_partial_evidence():
         report.decode(
             f"start {sha}\nlogin\nshell\nverified\nstarted\nbase 3 3\nfail member_down", sha, 1
         )
+
+
+def test_launch_and_result_use_hard_line_boundaries(monkeypatch, capsys):
+    monkeypatch.setattr(probe, "probe", lambda: ("FAIL", "preflight"))
+    assert probe.main() == 1
+    assert (
+        capsys.readouterr().out
+        == "\nROSETTA_STARTED\n\nROSETTA_FAILOVER status=FAIL reason=preflight\n"
+    )
+
+
+def test_first_guest_attempt_lacks_a_confirmed_launch():
+    result = json.loads(
+        (Path(__file__).parents[2] / "fixtures/captures/vyos/failover/trial-1.json").read_text()
+    )
+    assert result["status"] == "fail" and result["last_step"] == "verified"
+    assert result["reason"] == "incomplete"
+    assert not result["configuration_readback_verified"] and not result["metrics"]
+    assert not result["observations"] and not result["physical_failover_asserted"]
+
+
+def test_second_guest_verified_candidate_member_change_and_traffic():
+    folder = ROOT / "fixtures/captures/vyos/failover"
+    result = json.loads((folder / "trial-2.json").read_text())
+    earlier = json.loads((folder / "trial-1.json").read_text())
+    assert result["status"] == "pass" and result["last_step"] == "complete"
+    assert result["reason"] is None
+    assert (
+        result["candidate_sha256"]
+        == earlier["candidate_sha256"]
+        == hashlib.sha256((FAILOVER.parent / "bond/candidate.set").read_bytes()).hexdigest()
+    )
+    assert (
+        result["probe_sha256"] == hashlib.sha256((FAILOVER / "probe.py").read_bytes()).hexdigest()
+    )
+    assert result["probe_sha256"] != earlier["probe_sha256"]
+    assert (
+        result["iso"]
+        == earlier["iso"]
+        == {"name": report.ISO_NAME, "sha256": report.ISO_SHA256, "signature_verified": True}
+    )
+    assert result["container"] == {"cpus": 1, "network": "none", "memory_gib": 3}
+    assert result["guest"]["vcpus"] == 1
+    assert result["configuration_readback_verified"] and result["readback_statement_count"] == 7
+    assert result["active_member_switch_confirmed"] and result["member_restore_confirmed"]
+    assert not result["physical_failover_asserted"]
+    assert result["observations"] == [
+        {"stage": "base", "rx": 3, "tx": 3},
+        {"stage": "down", "rx": 3, "tx": 3},
+        {"stage": "member-switch-confirmed"},
+        {"stage": "restore", "rx": 3, "tx": 3},
+    ]
+    assert result["metrics"] == {
+        f"{stage}_{direction}": 3
+        for stage in ("base", "down", "restore")
+        for direction in ("tx", "rx")
+    }

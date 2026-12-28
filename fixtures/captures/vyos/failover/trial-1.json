@@ -1,0 +1,30 @@
+{
+  "candidate_sha256": "e5f68fb68cd586d5102c15c7300f9034c44bb2492c6ac2aaa7793058ce32a64f",
+  "configuration_readback_verified": false,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "verified",
+  "metrics": {},
+  "observations": [],
+  "observed_utc": "2026-12-28T01:17:59.793363+00:00",
+  "physical_failover_asserted": false,
+  "physical_interfaces_or_identifiers_exported": false,
+  "probe_sha256": "40bc669d913b06cf0b48f5ef791e52e8fd6b9e46475c904f1a0a787e74adc4d4",
+  "reason": "incomplete",
+  "schema": "opennv-vyos-active-backup-failover/v1",
+  "status": "fail",
+  "topology": "one live VyOS guest with four guest-only NICs across two private QEMU hubs and one Linux bridge peer namespace"
+}

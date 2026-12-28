@@ -1,0 +1,59 @@
+{
+  "active_member_switch_confirmed": true,
+  "candidate_sha256": "e5f68fb68cd586d5102c15c7300f9034c44bb2492c6ac2aaa7793058ce32a64f",
+  "configuration_readback_verified": true,
+  "container": {
+    "cpus": 1,
+    "memory_gib": 3,
+    "network": "none"
+  },
+  "guest": {
+    "emulation": "qemu-system-x86_64 TCG",
+    "memory_mib": 2048,
+    "vcpus": 1
+  },
+  "iso": {
+    "name": "vyos-2026.12.24-0014-rolling-generic-amd64.iso",
+    "sha256": "ed8184f90b56282b5ed61c6300b7b4d801cd94c7245bcdf6e310211ce22819f7",
+    "signature_verified": true
+  },
+  "last_step": "complete",
+  "member_restore_confirmed": true,
+  "metrics": {
+    "base_rx": 3,
+    "base_tx": 3,
+    "down_rx": 3,
+    "down_tx": 3,
+    "restore_rx": 3,
+    "restore_tx": 3
+  },
+  "observations": [
+    {
+      "rx": 3,
+      "stage": "base",
+      "tx": 3
+    },
+    {
+      "rx": 3,
+      "stage": "down",
+      "tx": 3
+    },
+    {
+      "stage": "member-switch-confirmed"
+    },
+    {
+      "rx": 3,
+      "stage": "restore",
+      "tx": 3
+    }
+  ],
+  "observed_utc": "2026-12-28T01:23:05.376751+00:00",
+  "physical_failover_asserted": false,
+  "physical_interfaces_or_identifiers_exported": false,
+  "probe_sha256": "34e84049d0b6a94183100ba7ab5cd1b4ed5c2ab5ecc15a1b5a560ea6ed36ff2c",
+  "readback_statement_count": 7,
+  "reason": null,
+  "schema": "opennv-vyos-active-backup-failover/v1",
+  "status": "pass",
+  "topology": "one live VyOS guest with four guest-only NICs across two private QEMU hubs and one Linux bridge peer namespace"
+}

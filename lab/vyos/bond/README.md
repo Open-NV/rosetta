@@ -17,3 +17,5 @@ This mode can test syntax and running state. Proving active-backup failover requ
 The [first trial](../../../fixtures/captures/vyos/bond/) used the rolling 2026.12.24-0014 live image. The initial export stopped because the image listed bare Ethernet interfaces. The original filter required hardware IDs. Rechecking the same private transcript after correcting that assumption confirmed both port names before and after the commit, each input command in order, and all seven values in the running configuration. Readback preserves guest quoting and uses input order. The raw transcript was then removed.
 
 The checker accepts a pair of bare names or two distinct hardware IDs. In either case, both initial rows must match the final rows exactly after tokenization. Mixed formats, missing members, extra settings and ambiguous commands stop the export. The [record](../../../fixtures/captures/vyos/bond/provenance.json) distinguishes the original recording time from the subsequent sanitization.
+
+A [separate four-port guest](../failover/) exercised the same candidate and measured reachability after a member change.
