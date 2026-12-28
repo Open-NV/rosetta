@@ -57,7 +57,7 @@ The [classic IOS cases](../fixtures/research/ios.json) and [standalone IOS XE ca
 | Basic timers | Update, invalid, holddown and flush in seconds. Each value is bounded to 65535. Only holddown may be zero. Output delay is a separate value from 8 to 50 milliseconds. | Compare both peers and measure convergence. The device report flags invalid or holddown intervals below three updates and flush intervals no greater than invalid. |
 | Default origination | Unconditional, passive-only and route-map forms. A missing route map blocks the reference check. | Check every export policy and withdraw the upstream route in a lab. Passive-only origination can advertise a default on passive links. The device report always flags default export for review. |
 
-The isolated [C8000V RIP runner](../lab/c8000v/rip.cfg) adds a second connected network to the basic autonomous XE fixture. It omits the optional authentication, metric, default and timer variations above. Its readback checks cannot establish route exchange.
+The isolated [C8000V RIP runner](../lab/c8000v/rip.cfg) adds a second connected network to the basic autonomous XE fixture. It omits the optional authentication, metric, default and timer variations above. The [recorded readback](../fixtures/captures/iosxe/c8000v-trial-7/) matched all 19 selected lines. Verify route exchange separately.
 
 ## Community SONiC
 

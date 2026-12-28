@@ -1,0 +1,149 @@
+{
+  "platform": "iosxe",
+  "release": "17.18.5",
+  "image": "c8000v-universalk9_8G_serial.17.18.05.qcow2",
+  "image_sha512": "4bada9586fe6caf77e39257bfb12090f01929dcf3102fd6fbfb44f5fd6b640167320c4e355e27015a00920de167330cc742db92a7310c451d1b50ded71edceac",
+  "source": "https://software.cisco.com/download/home/286327102/type/282046477/release/IOSXE-17.18.5",
+  "emulator": "QEMU x86_64 TCG, snapshot disk, isolated NICs",
+  "date_utc": "2026-12-28",
+  "runner_commit": "60a0b072bf6447c957a452cc18150336e8c48209",
+  "commands": [
+    {
+      "command": "configure terminal",
+      "confirmation": "enter global configuration"
+    },
+    {
+      "command": "hostname ROSETTA-C8000V",
+      "confirmation": "set hostname"
+    },
+    {
+      "command": "interface GigabitEthernet2",
+      "confirmation": "Ethernet/RIP command 2"
+    },
+    {
+      "command": "ip address 203.0.113.1 255.255.255.0",
+      "confirmation": "Ethernet/RIP command 3"
+    },
+    {
+      "command": "no shutdown",
+      "confirmation": "Ethernet/RIP command 4"
+    },
+    {
+      "command": "exit",
+      "confirmation": "leave Ethernet interface"
+    },
+    {
+      "command": "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "confirmation": "Ethernet/RIP command 6"
+    },
+    {
+      "command": "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24",
+      "confirmation": "Ethernet/RIP command 7"
+    },
+    {
+      "command": "interface GigabitEthernet1",
+      "confirmation": "Ethernet/RIP command 8"
+    },
+    {
+      "command": "description Partner Ethernet handoff",
+      "confirmation": "Ethernet/RIP command 9"
+    },
+    {
+      "command": "ip address 192.0.2.2 255.255.255.252",
+      "confirmation": "Ethernet/RIP command 10"
+    },
+    {
+      "command": "ip rip send version 2",
+      "confirmation": "Ethernet/RIP command 11"
+    },
+    {
+      "command": "ip rip receive version 2",
+      "confirmation": "Ethernet/RIP command 12"
+    },
+    {
+      "command": "no shutdown",
+      "confirmation": "Ethernet/RIP command 13"
+    },
+    {
+      "command": "exit",
+      "confirmation": "leave Ethernet interface"
+    },
+    {
+      "command": "router rip",
+      "confirmation": "Ethernet/RIP command 15"
+    },
+    {
+      "command": "version 2",
+      "confirmation": "Ethernet/RIP command 16"
+    },
+    {
+      "command": "no auto-summary",
+      "confirmation": "Ethernet/RIP command 17"
+    },
+    {
+      "command": "passive-interface default",
+      "confirmation": "Ethernet/RIP command 18"
+    },
+    {
+      "command": "no passive-interface GigabitEthernet1",
+      "confirmation": "Ethernet/RIP command 19"
+    },
+    {
+      "command": "network 192.0.2.0",
+      "confirmation": "Ethernet/RIP command 20"
+    },
+    {
+      "command": "network 203.0.113.0",
+      "confirmation": "Ethernet/RIP command 21"
+    },
+    {
+      "command": "distribute-list prefix PARTNER-IN in GigabitEthernet1",
+      "confirmation": "Ethernet/RIP command 22"
+    },
+    {
+      "command": "distribute-list prefix PARTNER-OUT out GigabitEthernet1",
+      "confirmation": "Ethernet/RIP command 23"
+    },
+    {
+      "command": "end",
+      "confirmation": "return to privileged EXEC"
+    }
+  ],
+  "evidence": "local-readback",
+  "method": "A fresh transient autonomous guest accepted 25 input commands. An in-memory filter checked the final prompt and end marker, retaining only explicitly matched lines in their parent contexts.",
+  "readback": {
+    "command": "show running-config",
+    "outcome": "matched-projection",
+    "verified_lines": [
+      "hostname ROSETTA-C8000V",
+      "interface GigabitEthernet1",
+      " description Partner Ethernet handoff",
+      " ip address 192.0.2.2 255.255.255.252",
+      " ip rip send version 2",
+      " ip rip receive version 2",
+      "interface GigabitEthernet2",
+      " ip address 203.0.113.1 255.255.255.0",
+      "router rip",
+      " version 2",
+      " passive-interface default",
+      " no passive-interface GigabitEthernet1",
+      " network 192.0.2.0",
+      " network 203.0.113.0",
+      " distribute-list prefix PARTNER-IN in GigabitEthernet1",
+      " distribute-list prefix PARTNER-OUT out GigabitEthernet1",
+      " no auto-summary",
+      "ip prefix-list PARTNER-IN seq 10 permit 198.51.100.0/24",
+      "ip prefix-list PARTNER-OUT seq 10 permit 203.0.113.0/24"
+    ],
+    "full_candidate_comparison": "different",
+    "outside_projection": [
+      "interface GigabitEthernet2 / no shutdown",
+      "interface GigabitEthernet1 / no shutdown"
+    ]
+  },
+  "limitations": "The selected projection excludes both no shutdown commands. No operational link, packet exchange, learned routes, policy behavior, saved configuration or restart was verified.",
+  "filtered_artifact_sha256": "e60b8b3137eaf79f26f8b77725a257e94a17fec0f792334eca65276c933d3d09",
+  "routing_exchange_verified": false,
+  "controller_delivery_verified": false,
+  "saved_configuration_verified": false
+}

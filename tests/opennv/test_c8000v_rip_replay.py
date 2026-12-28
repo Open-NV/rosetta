@@ -64,3 +64,55 @@ def test_trial_six_did_not_reach_the_privileged_prompt():
     assert record["failure"] == "unexpected-setup-prompt"
     assert record["planned_input"] == "lab/c8000v/rip.cfg"
     assert not (trial / "running-readback.cfg").exists()
+
+
+def test_trial_seven_rebuilds_the_exact_filtered_result_without_inferring_port_state():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from opennv_rosetta import ROOT, check_device, parse
+    from opennv_rosetta.extranet import check_extranet
+
+    fixtures = Path(__file__).parents[2] / "fixtures"
+    trial = fixtures / "captures/iosxe/c8000v-trial-7"
+    pair = fixtures / "devices/extranet"
+    record = json.loads((trial / "result.json").read_text())
+    prior = json.loads((trial.parent / "c8000v-trial-5/result.json").read_text())
+    assert record["evidence"] == "local-readback"
+    assert record["release"] == "17.18.5" and record["platform"] == "iosxe"
+    assert record["image_sha512"] == prior["image_sha512"]
+    source = (trial / "input.cfg").read_text()
+    assert source == SOURCE.read_text() == (pair / "iosxe.cfg").read_text()
+    commands = [item["command"] for item in record["commands"]]
+    assert all(item["confirmation"] for item in record["commands"])
+    assert commands == input_commands() and len(commands) == 25
+    body = (trial / "running-readback.cfg").read_text()
+    selected = record["readback"]
+    assert selected["command"] == "show running-config"
+    assert selected["outcome"] == "matched-projection"
+    assert selected["verified_lines"] == body.splitlines()
+    assert len(selected["verified_lines"]) == 19
+    block = "\n".join([INPUT, *commands, "terminal length 0", OUTPUT]) + "\n" + body
+    assert hashlib.sha256(block.encode("ascii")).hexdigest() == record["filtered_artifact_sha256"]
+    assert verify(block.encode("ascii")) == body
+    result = check_device("iosxe", source, readback=body)
+    assert result.comparison == selected["full_candidate_comparison"] == "different"
+    assert result.candidate.passed and result.readback.passed and not result.passed_offline_checks
+    model = parse("iosxe", body)[ROOT]
+    assert all("enabled" not in row["config"] for row in model["interfaces"]["interface"])
+    assert len(selected["outside_projection"]) == 2
+    assert not any(
+        record[k]
+        for k in (
+            "routing_exchange_verified",
+            "saved_configuration_verified",
+            "controller_delivery_verified",
+        )
+    )
+    agreement = (pair / "agreement.json").read_text()
+    left = (pair / "ios.cfg").read_text()
+    assert check_extranet(agreement, left, source).passed_agreement_checks
+    assert check_extranet(agreement, left, body).issues == (
+        "right-interface-not-explicitly-enabled",
+    )

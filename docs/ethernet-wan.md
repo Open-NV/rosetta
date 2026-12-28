@@ -32,6 +32,8 @@ The [RIP model](rip.md) retains the process, interface, VRF, address family, pas
 
 The local /24s must already exist on other connected interfaces. Tests check both directions, missing prefix lists, passive exceptions and drift. Treat the examples as offline fragments. Before connecting companies, agree on the exact exchange policy, isolate the routing domain, configure authentication and ingress controls, and verify both accepted and denied routes. Passive settings alone do not provide inbound filtering. Exercise withdrawal, recovery and monitoring at both ends.
 
+On [autonomous C8000V 17.18.5](../fixtures/captures/iosxe/c8000v-trial-7/), the guest retained the exact inbound and outbound prefix lists and their bindings on GigabitEthernet1. The [readback](../fixtures/captures/iosxe/c8000v-trial-7/running-readback.cfg) also confirms the connected /24, passive default, partner exception and explicit RIPv2 settings. Both Ethernet ports were isolated. Administrative state and actual accepted or rejected routes remain open.
+
 The [isolated EOS RIPv2 test](../fixtures/captures/eos/rip/) verified learning, advertisement and withdrawal on an untagged Ethernet link in the default VRF. It used a synthetic peer and different addresses from these Cisco examples.
 
 ## Checking an extranet agreement
